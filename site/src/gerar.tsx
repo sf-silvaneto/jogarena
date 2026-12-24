@@ -2,6 +2,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { LimiteDeErro } from './LimiteDeErro';
+import { jogos } from './jogos';
 import { paginas } from './paginas';
 
 const SITE = 'https://jogarena.pages.dev';
@@ -44,7 +45,7 @@ ${css.map(c => `<link rel="stylesheet" href="/${c}">`).join('\n')}
 </html>
 `,
   }));
-  const enderecos = [...Object.values(paginas).flatMap(p => p.endereco ?? []), '/jogar/brasa/'];
+  const enderecos = [...Object.values(paginas).flatMap(p => p.endereco ?? []), ...jogos.flatMap(j => (j.situacao === 'pronto' ? j.endereco : []))];
   saida.push({
     arquivo: 'sitemap.xml',
     conteudo: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${enderecos.map(e => `  <url><loc>${SITE}${e}</loc></url>`).join('\n')}\n</urlset>\n`,

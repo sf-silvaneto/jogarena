@@ -1,5 +1,5 @@
 // Tempo jogado no dia e limite opcional, escolhido em /tempo/. Fica so no aparelho.
-// As chaves e a conta do dia tambem existem em site/src/tempo.ts. Mude nos dois.
+// As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/poeira/src/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
   let soma = 0, aviso = false, memoria = '';

@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {
-    "construir": "tsc -p site && tsc -p servidor && node ferramentas/construir-brasa.mjs && node ferramentas/construir-site.mjs",
-    "construir:teste": "node ferramentas/construir-brasa.mjs --dev",
+    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/poeira && node ferramentas/construir-brasa.mjs && node ferramentas/construir-poeira.mjs && node ferramentas/construir-site.mjs",
+    "construir:teste": "node ferramentas/construir-brasa.mjs --dev && node ferramentas/construir-poeira.mjs --dev",
     "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
     "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
     "testar:api": "node ferramentas/testar-api.mjs",
@@ -18,13 +18,15 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@fontsource/londrina-solid": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

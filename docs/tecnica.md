@@ -21,6 +21,25 @@
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
 
+## Como o Poeira é montado
+
+`ferramentas/construir-poeira.mjs` monta `jogos/poeira/` (TypeScript e three.js do npm) com o Vite, em `public/jogar/poeira/`, fora do Git. Com `--dev`, sai em `jogos/poeira/teste/`, com os atalhos `__poeira` usados nos testes.
+
+| Arquivo em `jogos/poeira/src/` | Cuida de |
+| --- | --- |
+| `nucleo/` | Vem do Fuji Drift (MIT): física a 120 passos por segundo, traçado, suspensão, câmbio, pontuação, piloto simulado e som do motor |
+| `mundo.ts`, `formas.ts` | Terreno, estrada, pontes, árvores, casas e céu, gerados em código |
+| `carro.ts`, `efeitos.ts` | Carro sem marca, caramelo de copiloto, poeira e marcas no chão |
+| `comandos.ts`, `ajuda.ts` | Teclado, toque e controle; ajuda que freia antes da curva e não deixa rodar |
+| `jogo.ts` | Largada, volta, resultado, pausa, câmera e ajuste de qualidade |
+| `som.ts`, `tempo.ts` | Som e tempo de jogo do dia |
+
+- Do original só vieram as partes de `nucleo/`. Modelos, fotos, texturas e nomes de marca **não podem entrar**.
+- A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
+- `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos e não vale para ranking.
+- No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores.
+- As fotos do portal saem de `ferramentas/fotos-poeira.mjs`.
+
 ## Portal
 
 React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.mjs` gera cada página já em HTML dentro de `public/` (bom para o Google e para abrir rápido) e o React assume no navegador.

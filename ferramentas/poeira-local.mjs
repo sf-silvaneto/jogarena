@@ -1,0 +1,23 @@
+// Abre a versao de teste do Poeira no Chrome. Usado pelo teste e pelas fotos.
+import { createServer } from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+let chromium;
+try { ({ chromium } = await import('playwright-core')); }
+catch { console.error('Falta o playwright-core. Rode: npm install'); process.exit(1); }
+
+export const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pasta = join(raiz, 'jogos', 'poeira', 'teste'), tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+export async function abrirPoeira() {
+  const servidor = createServer((q, r) => {
+    const c = normalize(decodeURIComponent(q.url.split('?')[0])), f = join(pasta, c.endsWith('/') || c.endsWith('\\') ? c + 'index.html' : c);
+    if (!f.startsWith(pasta) || !existsSync(f)) { r.writeHead(404); return r.end(); }
+    r.writeHead(200, { 'content-type': tipos[extname(f)] ?? 'application/octet-stream' }); r.end(readFileSync(f));
+  });
+  await new Promise(ok => servidor.listen(0, '127.0.0.1', ok));
+  const args = process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];
+  const nav = await chromium.launch({ channel: 'chrome', args }), base = `http://127.0.0.1:${servidor.address().port}/`;
+  return { nav, base, fechar: async () => { await nav.close(); servidor.close(); } };
+}
