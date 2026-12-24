@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 export function Topo() {
   return (
     <header className="topo">
-      <a className="marca" href="/">
+      <a className="pular" href="#conteudo">Pular para o conteúdo</a>
+      <a className="marca" href="/" translate="no">
         <img src="/icone.svg" alt="" width={28} height={28} />
         Jogarena
       </a>

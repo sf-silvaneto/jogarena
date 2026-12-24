@@ -36,8 +36,8 @@ async function pagina(caminho, nome, viewport) {
   const d = await p.evaluate(() => ({
     sobra: document.documentElement.scrollWidth - innerWidth,
     h1: document.querySelectorAll('h1').length,
-    baixos: [...document.querySelectorAll('header a, footer a, .botao')].filter(a => a.getBoundingClientRect().height < 44).map(a => a.textContent),
-    links: [...document.querySelectorAll('a')].map(a => a.href),
+    baixos: [...document.querySelectorAll('header a:not(.pular), footer a, .botao')].filter(a => a.getBoundingClientRect().height < 44).map(a => a.textContent),
+    links: [...document.querySelectorAll('a:not(.pular)')].map(a => a.href),
   }));
   exigir(d.sobra <= 0, `${onde}: passa ${d.sobra}px da largura da tela`);
   exigir(d.h1 === 1, `${onde}: deveria ter um titulo principal`);
@@ -63,6 +63,19 @@ try {
     exigir(r.ok, `link quebrado: ${l}`);
     exigir(!ancora || corpo.includes(`id="${ancora}"`), `ancora nao encontrada: ${l}`);
   }
+  // O jogo publicado precisa abrir com a politica de seguranca ligada.
+  const p = await nav.newPage(), erros = [];
+  p.on('pageerror', e => erros.push(e.message));
+  p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
+  await p.goto(base + '/jogar/brasa/');
+  await p.locator('#jogar').click({ timeout: 40000 });
+  await p.locator('#tela').waitFor({ state: 'hidden' });
+  exigir(!erros.length, `jogo publicado: ${erros.join(' | ')}`);
+  // Teclado: o primeiro Tab mostra o atalho e ele leva ao conteudo.
+  await p.goto(base + '/'); await p.keyboard.press('Tab');
+  exigir(await p.locator('.pular').evaluate(a => a === document.activeElement && a.getBoundingClientRect().height >= 44), 'o atalho para o conteudo nao apareceu');
+  await p.keyboard.press('Enter');
+  exigir(await p.evaluate(() => document.activeElement?.id) === 'conteudo', 'o atalho nao levou ao conteudo');
   console.log(`ok  site: ${paginas.length} paginas e ${links.size} links`);
 } catch (e) { console.error('FALHOU:', e.message); process.exitCode = 1; }
 finally { await nav?.close(); servidor.kill(); }

@@ -9,7 +9,28 @@ const pasta = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const porta = Number(process.env.PORT) || 5173;
 const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 
+// Aplica public/_headers como a Cloudflare: todas as regras que casam somam, e "! Nome" remove.
+const regras = [];
+for (const l of (await readFile(join(pasta, '_headers'), 'utf8')).split(/\r?\n/)) {
+  if (!l.trim() || l.startsWith('#')) continue;
+  if (/^\S/.test(l)) regras.push({ caminho: l.trim(), linhas: [] }); else regras.at(-1).linhas.push(l.trim());
+}
+function cabecalhos(caminho) {
+  const h = {};
+  for (const r of regras) {
+    if (r.caminho.endsWith('*') ? !caminho.startsWith(r.caminho.slice(0, -1)) : caminho !== r.caminho) continue;
+    for (const l of r.linhas) {
+      if (l.startsWith('!')) { delete h[l.slice(1).trim().toLowerCase()]; continue; }
+      const i = l.indexOf(':'), n = l.slice(0, i).toLowerCase(), v = l.slice(i + 1).trim();
+      h[n] = h[n] ? `${h[n]}, ${v}` : v;
+    }
+  }
+  delete h['cache-control']; // no servidor local, sempre a versao mais nova
+  return h;
+}
+
 createServer(async (req, res) => {
+  for (const [n, v] of Object.entries(cabecalhos(req.url.split('?')[0]))) res.setHeader(n, v);
   try {
     let p = normalize(join(pasta, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
     if (p !== pasta && !p.startsWith(pasta + sep)) throw 0;

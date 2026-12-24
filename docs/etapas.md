@@ -22,6 +22,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [ ] Ligar o aviso de início e fim da partida (o jogo já envia)
 - [ ] Apelido com filtro de nomes ofensivos
 - [ ] Regras contra trapaça
+- [ ] ECA Digital, antes de abrir o ranking: avaliar as obrigações para jogos, apelido oculto ou aleatório por padrão, canal de denúncia de apelido e prazo para apagar os dados
+- [ ] Completar a página de privacidade (responsável, direitos, prazos) e pedir revisão jurídica
 
 ## Etapa 3: motivo para voltar e lançamento
 

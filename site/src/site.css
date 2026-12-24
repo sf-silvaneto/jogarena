@@ -3,6 +3,8 @@ html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#17121d;color:#f6ead8;font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:#ffc48f;text-underline-offset:3px}
+a{touch-action:manipulation;-webkit-tap-highlight-color:#ff8a3c40}
+main:focus{outline:none}
 a:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px;border-radius:4px}
 h1,h2,h3,p,figure,dl,dd,ul{margin:0}
 h1,h2{color:#ffd9a8;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
@@ -12,6 +14,8 @@ h3{font-size:20px;line-height:1.25}
 .intro{max-width:36em;margin-top:14px;color:#d8c9b4}
 
 /* topo e rodapé */
+.topo .pular{position:absolute;top:8px;left:8px;z-index:1;padding:0 16px;border-radius:6px;background:#ffd9a8;color:#1a0d05;font-weight:650}
+.topo .pular:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden}
 .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,5vw,calc((100% - 1240px)/2))}
 .topo a,.rodape a{display:inline-flex;align-items:center;min-height:44px}
 .topo nav{display:flex;gap:clamp(16px,3vw,32px)}
@@ -36,7 +40,7 @@ h3{font-size:20px;line-height:1.25}
 .cartao a:hover{box-shadow:0 0 0 3px #ff8a3c}
 .cartao a:focus-visible{border-radius:10px}
 .legenda{position:absolute;inset:auto 0 0;display:grid;padding:44px 16px 14px;background:linear-gradient(#100c1500,#100c15cc 50%,#100c15f2);font-size:15px;line-height:1.35}
-.legenda strong{font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.legenda h2{color:inherit;font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .legenda .aparelhos{color:#ffc48f}
 .selo{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:5px;background:#100c15e0;font-size:14px;font-weight:650}
 .selo.recorde{background:#ff8a3c;color:#1a0d05}
@@ -97,7 +101,7 @@ h3{font-size:20px;line-height:1.25}
   .cartao:first-child,.cartao:last-child:nth-child(even){grid-column:1/-1}
   .cartao:first-child>*{aspect-ratio:3/2}
   .cartao:last-child:nth-child(even)>*{aspect-ratio:2/1}
-  .cartao:last-child:nth-child(even) img{object-position:50% 58%}
+  .cartao:last-child:nth-child(even) img{object-position:50% 42%}
 }
 @media(max-width:900px){.lista,.modos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){

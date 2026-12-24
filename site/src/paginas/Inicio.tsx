@@ -26,16 +26,16 @@ function Recorde({ chave }: { chave: string }) {
   return onda > 0 ? <span className="selo recorde">Seu recorde: onda {onda}</span> : null;
 }
 
-function Cartao({ jogo }: { jogo: Jogo }) {
+function Cartao({ jogo, primeiro }: { jogo: Jogo; primeiro: boolean }) {
   const pronto = jogo.situacao === 'pronto';
   const conteudo = (
     <>
-      <img src={jogo.imagem} alt="" width={700} height={700} />
-      <span className="legenda">
-        <strong>{jogo.nome}</strong>
-        <span>{jogo.genero}</span>
-        {pronto && <span className="aparelhos">Para {new Intl.ListFormat('pt-BR').format(jogo.aparelhos.map(a => nomeAparelho[a]))}</span>}
-      </span>
+      <img src={jogo.imagem} alt="" width={700} height={700} fetchPriority={primeiro ? 'high' : undefined} />
+      <div className="legenda">
+        <h2 translate="no">{jogo.nome}</h2>
+        <p>{jogo.genero}</p>
+        {pronto && <p className="aparelhos">Para {new Intl.ListFormat('pt-BR').format(jogo.aparelhos.map(a => nomeAparelho[a]))}</p>}
+      </div>
       {pronto ? <Recorde chave={jogo.chaveRecorde} /> : <span className="selo">Em breve</span>}
     </>
   );
@@ -49,15 +49,18 @@ function Cartao({ jogo }: { jogo: Jogo }) {
 export function Inicio() {
   return (
     <Moldura>
-      <main className="faixa vitrine">
+      <main className="faixa vitrine" id="conteudo" tabIndex={-1}>
         <h1>Escolha um jogo e comece</h1>
         <p className="intro">Grátis, em português, direto no navegador. Sem baixar nada e sem cadastro.</p>
-        <ul className="grade">
-          {jogos.map(j => <Cartao key={j.id} jogo={j} />)}
+        {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
+        <ul className="grade" role="list">
+          {jogos.map((j, i) => <Cartao key={j.id} jogo={j} primeiro={i === 0} />)}
         </ul>
-        <p className="ajuda">
-          Primeira vez em Brasa? <a href="/jogos/brasa/">Veja como jogar</a>
-        </p>
+        {jogos.map(j => j.situacao === 'pronto' && (
+          <p className="ajuda" key={j.id}>
+            <a href={j.detalhes}>Como jogar {j.nome}</a>
+          </p>
+        ))}
       </main>
     </Moldura>
   );

@@ -35,8 +35,8 @@ export function Brasa() {
           <img src="/img/capa.webp" alt="" width={1600} height={900} fetchPriority="high" />
         </picture>
         <Topo />
-        <main className="faixa chamada">
-          <h1>Brasa</h1>
+        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
+          <h1 translate="no">Brasa</h1>
           <p>Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
           <a className="botao" href="/jogar/brasa/">Jogar</a>
         </main>

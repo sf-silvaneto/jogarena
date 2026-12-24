@@ -3,7 +3,7 @@ import { Moldura } from '../Moldura';
 export function Sobre() {
   return (
     <Moldura>
-      <main className="texto">
+      <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Sobre a Jogarena</h1>
         <p>A Jogarena é um site brasileiro de jogos grátis, em português, que rodam direto no navegador. O primeiro jogo é Brasa, uma defesa de torre em 3D.</p>
         <p>Não há cadastro, chat, compras nem anúncios.</p>

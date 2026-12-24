@@ -33,7 +33,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 
 - O HTML gerado e `public/assets/` ficam fora do Git: a Cloudflare monta tudo a cada envio.
 - Sem `404.html`, a Cloudflare Pages responde a qualquer endereço errado com a página inicial.
-- `public/_headers` define segurança e cache. O servidor local não o aplica. Ao trocar uma imagem de `/img/`, mude o nome dela.
+- `public/_headers` define segurança (CSP) e cache; o servidor local aplica a parte de segurança. Serviço externo novo (fonte, métrica, script) precisa ser liberado ali. Ao trocar uma imagem de `/img/`, mude o nome dela.
 - `X-Frame-Options: SAMEORIGIN` deixa só o próprio site abrir o jogo em `iframe`.
 - Preços, comandos e nomes em `paginas/Brasa.tsx` são copiados do jogo. Se mudarem lá, mude aqui.
 - O jogo continua em JavaScript puro, separado do portal.
