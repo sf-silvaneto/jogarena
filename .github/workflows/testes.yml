@@ -24,6 +24,13 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      # A mesma letra dos aparelhos Android, para o tamanho dos textos valer.
+      - name: Letra Roboto
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-roboto
+          mkdir -p ~/.config/fontconfig
+          echo '<fontconfig><alias binding="same"><family>system-ui</family><prefer><family>Roboto</family></prefer></alias><alias binding="same"><family>sans-serif</family><prefer><family>Roboto</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f && fc-match system-ui | grep -i roboto
       - name: Testes
         env:
           SEM_GPU: 1
