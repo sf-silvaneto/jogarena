@@ -5,7 +5,7 @@
 const downloads = new Map<string, Promise<Blob>>()
 async function openCache() {
   try {
-    return await caches.open('jogarena-fuji-v1')
+    return await caches.open('jogarena-cerejeira-v1')
   } catch {
     // Private browsing and some embedded contexts can disable storage.
     return undefined

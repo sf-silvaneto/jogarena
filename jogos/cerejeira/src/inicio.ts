@@ -1,6 +1,7 @@
 // Abertura: aviso no celular, mapa visto de cima e carga da pista. O jogo em 3D so entra depois, em jogo.ts.
 import './jogo.css'
-import { vigiarControle } from './controle.ts'
+import { criarTutorial } from '../../tutorial.ts'
+import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
@@ -11,6 +12,7 @@ import { $, avisar, HASH, META, numero } from './telas.ts'
 const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 const mapa = $('map'), aerea = $('aerial'), marca = $('marker'), carga = $('loading'), comandos = $<HTMLDetailsElement>('comandos')
 const som = sound()
+const tutorial = criarTutorial('cerejeira', () => lerControle() ? 'controle' : 'teclado')
 const parar = new AbortController()
 const fracao = (f: number) => carga.style.setProperty('--ready', String(f))
 
@@ -27,14 +29,17 @@ async function jogar() {
   document.body.classList.remove('mapping')
   mapa.hidden = true
   carga.hidden = false
+  // Na primeira vez, da para ler enquanto a pista abre.
+  if (!tutorial.visto) tutorial.abrir('Entendi, jogar', () => { som.unlock(); document.querySelector('canvas')!.focus({ preventScroll: true }) })
   try {
     await baixar().catch(() => { baixa = undefined })
     const { abrir } = await import('./jogo.ts')
     await abrir(som, largada, f => fracao(.7 + .28 * f))
     carga.hidden = true
+    if (tutorial.aberto) tutorial.focar()
   } catch (e) {
     console.error(e)
-    avisar('Não deu para abrir a pista', 'Confira a internet e tente de novo. Fuji também precisa de um computador com placa de vídeo razoável.', 'Tentar de novo', location.href)
+    avisar('Não deu para abrir a pista', 'Confira a internet e tente de novo. Cerejeira Drift também precisa de um computador com placa de vídeo razoável.', 'Tentar de novo', location.href)
   }
 }
 function escolher(s: number) {
@@ -74,7 +79,7 @@ function comecar() {
   if (!document.createElement('canvas').getContext('webgl2'))
     return avisar('Este navegador não abre o jogo em 3D', 'Atualize o navegador ou ligue a aceleração de vídeo nas configurações dele.', 'Escolher outro jogo', '/')
   if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`; $('convite').hidden = false }
-  else if (Number(ler('fuji.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('fuji.recorde')))} pontos`; $('convite').hidden = false }
+  else if (Number(ler('cerejeira.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('cerejeira.recorde')))} pontos`; $('convite').hidden = false }
   const fim = tempoAcabou()
   if (fim) { $('jogar').hidden = true; $('peso').textContent = `${fraseDoTempo()} O limite de hoje acabou. Até amanhã!` }
   $('jogar').addEventListener('click', jogar)
@@ -82,6 +87,8 @@ function comecar() {
     if (comecou || e.key !== 'Enter' || e.repeat || (e.target instanceof Element && e.target.closest('a, button, summary'))) return
     void jogar()
   })
+  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })))
+  naCorrida.fecharTutorial = tutorial.fechar
   vigiarControle()
   if (HASH.has('direto') && !fim) void jogar()
   else mostrarMapa()

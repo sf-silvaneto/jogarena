@@ -13,7 +13,7 @@ export const relogio = (ms: number) => {
 /** Para tudo e mostra um aviso com um caminho a seguir. Sem textos, e o aviso de celular que ja esta na pagina. */
 export function avisar(titulo?: string, texto?: string, acao?: string, destino?: string) {
   document.body.className = ''
-  for (const id of ['loading', 'map', 'pausa', 'fim']) $(id).hidden = true
+  for (const id of ['loading', 'map', 'pausa', 'fim', 'tutorial']) $(id).hidden = true
   for (const e of document.querySelectorAll<HTMLElement>('header, #actions, #comandos, #north')) e.hidden = true
   if (titulo) {
     const a = $<HTMLAnchorElement>('aviso-acao')

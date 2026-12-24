@@ -50,23 +50,23 @@ export const poeira: JogoPronto = {
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
 
-export const fuji: JogoPronto = {
+export const cerejeira: JogoPronto = {
   situacao: 'pronto',
-  id: 'fuji',
-  nome: 'Fuji',
-  imagem: '/img/fuji-figurinha.webp',
-  endereco: '/jogar/fuji/',
-  detalhes: '/jogos/fuji/',
-  resumo: 'Derrape em volta do lago, com visual de foto. Só para computador: baixa cerca de 90 MB na primeira vez.',
+  id: 'cerejeira',
+  nome: 'Cerejeira Drift',
+  imagem: '/img/cerejeira-figurinha.webp',
+  endereco: '/jogar/cerejeira/',
+  detalhes: '/jogos/cerejeira/',
+  resumo: 'Dê uma volta entre o lago e a mata, com visual de foto. Só para computador: baixa cerca de 90 MB na primeira vez.',
   onde: { computador: 'sim', controle: 'em-teste' },
-  chaveRecorde: 'fuji.recorde',
+  chaveRecorde: 'cerejeira.recorde',
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
 
 export const jogos: Jogo[] = [
   brasa,
   poeira,
-  fuji,
+  cerejeira,
   { situacao: 'em-breve', id: 'barco', nome: 'Barco na tempestade', genero: 'Aventura no mar', imagem: '/img/vaga-barco.svg' },
   { situacao: 'em-breve', id: 'surfe', nome: 'Surfe', genero: 'Manobras na onda', imagem: '/img/vaga-surfe.svg' },
   { situacao: 'em-breve', id: 'ladeira', nome: 'Ladeira', genero: 'Descida de skate', imagem: '/img/vaga-ladeira.svg' },

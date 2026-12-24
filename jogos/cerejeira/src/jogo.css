@@ -585,3 +585,22 @@ body:not(.driving) #lap-hud, .clean #lap-hud { display: none; }
 :focus-visible, body[data-controle] :focus { outline: 3px solid #fff; outline-offset: 3px; }
 canvas:focus-visible { outline: none; }
 @media (max-height: 640px) { .folha > div { padding: 16px 22px 8px; } .folha .fraco, .folha .forte { min-height: 44px; margin-top: 8px; } }
+
+/* resumo e tutorial */
+#tutorial{position:fixed;inset:0;z-index:4;overflow-y:auto;display:flex;padding:14px;background:#061820d9;color:#fff;font:500 16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;touch-action:pan-y}
+#tutorial[hidden]{display:none}
+#tutorial>div{width:min(100%,34em);margin:auto;padding:20px 22px 0;border-radius:16px;background:#10272f}
+#tutorial h2{margin:0;color:#ffbd38;font-size:30px;line-height:1.1}
+#tutorial p{margin:8px 0 0;text-align:left;text-wrap:pretty}
+#tt-passos{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none;counter-reset:p}
+#tt-passos li{position:relative;padding-left:36px;counter-increment:p}
+#tt-passos li::before{content:counter(p);position:absolute;left:0;top:1px;display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#ffbd38;color:#0d2127;font-weight:800;line-height:1}
+#tt-comandos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:5px 20px;margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff33;font-size:15px}
+#tt-comandos div{display:flex;gap:8px;justify-content:space-between}
+#tt-comandos dt{font-weight:700}
+#tt-comandos dd{margin:0;text-align:right;opacity:.85}
+#tt-passos strong{display:block;color:#ffbd38;font-weight:800}
+.tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
+#tutorial>div>.tt-fim{background:#10272f}
+#tutorial .forte{margin:0}
+button.sair{display:inline-flex;background:none;font:inherit;font-size:16px;text-decoration:underline}

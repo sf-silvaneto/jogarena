@@ -1,10 +1,11 @@
 // Controle nas telas: direcional escolhe, A confirma, B volta e Start pausa.
 import { $ } from './telas.ts'
 
-export const naCorrida = { pausar() {}, continuar() {}, pista() {} }
+export const naCorrida = { pausar() {}, continuar() {}, pista() {}, fecharTutorial() {} }
 
 export const lerControle = () => (navigator.getGamepads ? [...navigator.getGamepads()].find(p => p?.connected) : null) ?? undefined
 function telaAberta(): HTMLElement | null {
+  if (!$('tutorial').hidden) return $('tutorial')
   if (!$('loading').hidden) return null
   return ['aviso', 'pausa', 'fim'].map(id => $(id)).find(e => !e.hidden) ?? (document.body.classList.contains('mapping') ? $('actions') : null)
 }
@@ -32,6 +33,7 @@ export function vigiarControle() {
     if (!passo && !confirma && !fecha && !pausa) return
     document.body.dataset.controle = ''
     if (agora - desde < 500) return // ninguem pula o resultado sem querer
+    if (tela.id === 'tutorial' && fecha) return naCorrida.fecharTutorial()
     if (tela.id === 'pausa' && (pausa || fecha)) return naCorrida.continuar()
     // O navegador pode barrar a abertura do WhatsApp pelo controle.
     const l = [...tela.querySelectorAll<HTMLElement>('button, a[href]')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank')

@@ -1,6 +1,6 @@
 # Jogarena
 
-Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com três jogos: **Brasa**, defesa de torre em 3D (JavaScript com three.js em `jogos/brasa/`), **Poeira**, corrida de derrapagem (TypeScript com three.js em `jogos/poeira/`), e **Fuji**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/fuji/`). O portal é React com TypeScript em `site/`.
+Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com três jogos: **Brasa**, defesa de torre em 3D (JavaScript com three.js em `jogos/brasa/`), **Poeira**, corrida de derrapagem (TypeScript com three.js em `jogos/poeira/`), e **Cerejeira Drift**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/cerejeira/`). O portal é React com TypeScript em `site/`.
 
 ## Antes de começar
 
@@ -22,8 +22,8 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 - **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Toda mudança vai em uma branch, que ganha um endereço de prévia, e entra na `main` por PR.
 - Versionamento em `docs/fluxo-git.md`: tarefa numerada no GitHub, branch `área/número-assunto`, commit com `(#número)` e PR com `Closes #número`.
 - Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Jogo novo entra em `site/src/jogos.ts`.
-- Poeira: edite `jogos/poeira/src/`; `public/jogar/poeira/` é gerado e fica fora do Git. Tudo gerado em código e leve: modelos e imagens do Fuji Drift original só entram no Fuji.
-- Fuji: edite `jogos/fuji/src/`; `public/jogar/fuji/` é gerado e fica fora do Git. Nenhuma marca de carro em modelo, imagem, texto ou nome de arquivo; o teste confere. Arquivo novo em `jogos/fuji/assets/` precisa ser comprimido e ter menos de 25 MiB.
+- Poeira: edite `jogos/poeira/src/`; `public/jogar/poeira/` é gerado e fica fora do Git. Tudo gerado em código e leve: modelos e imagens do Fuji Drift original só entram no Cerejeira Drift.
+- Cerejeira Drift: edite `jogos/cerejeira/src/`; `public/jogar/cerejeira/` é gerado e fica fora do Git. Nenhuma marca de carro em modelo, imagem, texto ou nome de arquivo; o teste confere. Arquivo novo em `jogos/cerejeira/assets/` precisa ser comprimido e ter menos de 25 MiB.
 - Brasa: edite `jogos/brasa/src/`. Nunca edite `public/jogar/brasa/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
 - Os arquivos de `jogos/brasa/src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
 - Celular primeiro: teste em 390x844, alvos de toque com 44 px ou mais, e cuide do desempenho em aparelhos simples.

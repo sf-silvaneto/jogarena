@@ -5,6 +5,7 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { comTutorialVisto } from './tutorial-visto.mjs';
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
@@ -15,7 +16,7 @@ const fotos = join(jogo, 'tools', 'shots');
 mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const args = process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];
-const nav = await chromium.launch({ channel: 'chrome', args });
+const nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args }));
 
 async function partida(nome, viewport, celular) {
   try { await jogar(nome, viewport, celular); } catch (e) { throw new Error(`${nome}: ${e.message}`); }
@@ -89,9 +90,12 @@ async function controle() {
   await apertar(0); exigir((await G()).menu, 'controle: A nao abriu as torres');
   await apertar(0); exigir((await G()).torres === 1, 'controle: A nao construiu');
   await apertar(9); exigir((await G()).pausado && await p.isVisible('#pausa'), 'controle: Start nao pausou');
-  await andar(1); await apertar(13); exigir((await G()).foco === 'encerrar', `controle: o direcional parou em ${(await G()).foco}`);
+  await andar(1); await apertar(13); exigir((await G()).foco === 'como-pausa', 'controle: o direcional pulou Como jogar');
+  await apertar(13); exigir((await G()).foco === 'encerrar', `controle: o direcional parou em ${(await G()).foco}`);
   await p.screenshot({ path: join(fotos, 'controle-pausa.png') });
-  await apertar(12); await apertar(0); e = await G();
+  await apertar(12); await apertar(0); exigir(await p.isVisible('#tutorial'), 'controle: A nao abriu Como jogar');
+  await andar(1); await apertar(1); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), 'controle: B nao voltou do tutorial para a pausa');
+  await andar(1); await apertar(12); await apertar(0); e = await G();
   exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');
   await apertar(9); await andar(1); await apertar(1); exigir(!(await G()).pausado, 'controle: B nao voltou da pausa');
   // Quem segura ou repete o A na hora da derrota ainda ve o resultado.

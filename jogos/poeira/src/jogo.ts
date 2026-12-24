@@ -11,6 +11,7 @@ import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type 
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
 import { criarSom } from './som.ts';
+import { criarTutorial } from '../../tutorial.ts';
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -50,6 +51,7 @@ function comecar() {
   let comAjuda = ler('poeira.ajuda') !== 'nao', recorde = Math.max(0, Number(ler('poeira.recorde')) || 0);
   const correndo = () => (fase === 'corrida' || fase === 'largada') && !pausado;
   const cmd = criarComandos(correndo);
+  const tutorial = criarTutorial('poeira', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- tamanho e qualidade
   const limite = Math.min(devicePixelRatio || 1, celular ? 1.5 : 1.75);
@@ -102,6 +104,7 @@ function comecar() {
     zerar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar();
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
+  function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
   let ultimoNumero = 0;
   function terminar() {
     fase = 'fim'; guardarTempo(); const r = volta.result, novo = r.points > recorde, completa = volta.finished;
@@ -136,7 +139,8 @@ function comecar() {
   function pausar(v: boolean) { if (fase !== 'corrida' && fase !== 'largada') return; if (!v && esgotou) return; pausado = v; cmd.soltar(); guardarTempo(); mostrarTelas(); }
   function voltarParaPista() { Object.assign(car, spawn(car.s)); car.recovered = true; volta.advance(car, true); anterior = { ...car }; recado('De volta à pista'); }
 
-  $('jogar').addEventListener('click', iniciar);
+  $('jogar').addEventListener('click', jogar);
+  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })));
   // Pausa ja no toque: logo depois de soltar o volante, o navegador as vezes nao gera o clique.
   for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
   $('continuar').addEventListener('click', () => { som.ligar(); pausar(false); });
@@ -157,11 +161,12 @@ function comecar() {
   // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
   let telaAberta: HTMLElement | null = null, desde = 0;
   function menus(dt: number) {
-    const b = cmd.botoes(dt), el = !$('pausa').hidden ? $('pausa') : !$('tela').hidden ? $('tela') : null;
+    const b = cmd.botoes(dt), el = tutorial.aberto ? $('tutorial') : !$('pausa').hidden ? $('pausa') : !$('tela').hidden ? $('tela') : null;
     if (el !== telaAberta) { telaAberta = el; desde = 0; } desde += dt;
     if (!el) { if (b.pausa) pausar(true); if (b.pista && fase === 'corrida') voltarParaPista(); return; }
     if (!b.passo && !b.confirma && !b.fecha && !b.pausa) return;
     document.body.dataset.controle = ''; if (desde < .5) return;
+    if (el.id === 'tutorial' && b.fecha) { tutorial.fechar(); return; }
     if (el.id === 'pausa' && (b.pausa || b.fecha)) { pausar(false); return; }
     const l = [...el.querySelectorAll<HTMLElement>('button, a[href]')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
     if (b.passo) l[(Math.max(0, i) + b.passo + l.length) % l.length].focus(); else if (b.confirma) (l[i] ?? l[0]).click();
@@ -232,7 +237,7 @@ function comecar() {
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`;
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }
   avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();
-  if (HASH.has('direto') && !tempoAcabou()) iniciar();
+  if (HASH.has('direto') && !tempoAcabou()) jogar();
   const robo = (derrapar: boolean): Input => {
     const veloz = Math.hypot(car.forward, car.sideways), p = at(car.s + Math.max(9, veloz * .75 + 4) / meters), erro = Math.sin(Math.atan2(p.x - car.x, car.z - p.z) - (car.yaw - slip(car)) - car.yawRate * .13);
     const a = frame(car.s + 10 / meters).dir, b = frame(car.s + 35 / meters).dir, curva = Math.abs(a.x * b.z - a.z * b.x);

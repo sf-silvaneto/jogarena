@@ -1,22 +1,22 @@
 <!doctype html>
-<!-- Fuji e uma versao modificada do Fuji Drift, Copyright (c) 2026 Diffusion Studio Inc., licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
+<!-- Cerejeira Drift e uma versao modificada do Fuji Drift, Copyright (c) 2026 Diffusion Studio Inc., licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Fuji: derrape ao pé da montanha | Jogarena</title>
-    <meta name="description" content="Fuji é um jogo grátis de derrapagem para computador, direto no navegador. Dê uma volta entre o lago e a montanha e passe a pontuação dos amigos." />
+    <title>Cerejeira Drift: derrape ao pé da montanha | Jogarena</title>
+    <meta name="description" content="Cerejeira Drift é um jogo grátis de derrapagem para computador, direto no navegador. Dê uma volta entre o lago e a montanha e passe a pontuação dos amigos." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#12222a" />
-    <meta property="og:title" content="Fuji: derrape ao pé da montanha" />
+    <meta property="og:title" content="Cerejeira Drift: derrape ao pé da montanha" />
     <meta property="og:description" content="Dê uma volta entre o lago e a montanha e derrape o máximo que puder. Grátis, no computador." />
-    <meta property="og:url" content="https://jogarena.pages.dev/jogar/fuji/" />
-    <meta property="og:image" content="https://jogarena.pages.dev/img/capa-fuji-link.jpg" />
-    <link rel="canonical" href="https://jogarena.pages.dev/jogar/fuji/" />
+    <meta property="og:url" content="https://jogarena.pages.dev/jogar/cerejeira/" />
+    <meta property="og:image" content="https://jogarena.pages.dev/img/capa-cerejeira-link.jpg" />
+    <link rel="canonical" href="https://jogarena.pages.dev/jogar/cerejeira/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbe38' d='M9 6h13l-9 20H0zm16 0h6l-9 20h-6z'/%3E%3C/svg%3E" />
     <script type="module" src="./src/inicio.ts"></script>
   </head>
   <body>
-    <canvas tabindex="-1" aria-label="Pista de Fuji"></canvas>
+    <canvas tabindex="-1" aria-label="Pista de Cerejeira Drift"></canvas>
     <div id="map" hidden>
       <div id="aerial">
         <img alt="Pista vista de cima, entre o lago e a mata" draggable="false" />
@@ -25,7 +25,7 @@
       </div>
     </div>
     <header>
-      <div class="brand"><i></i><span translate="no">Fuji</span></div>
+      <div class="brand"><i></i><span translate="no">Cerejeira Drift</span></div>
       <h1>Volta do lago</h1>
       <div id="subtitle">3,56 km ao pé da montanha</div>
       <div id="status" role="status"></div>
@@ -70,6 +70,7 @@
         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.87l12 7a1 1 0 0 1 0 1.74l-12 7A1 1 0 0 1 4 17Z"/></svg>
         Jogar <kbd aria-hidden="true">Enter</kbd>
       </button>
+      <button id="como-jogar" class="sair" type="button">Como jogar</button>
       <a class="sair" href="/">Voltar à Jogarena</a>
       <p id="peso">Baixa cerca de 90 MB na primeira vez. Clique na estrada para mudar a largada.</p>
     </main>
@@ -106,6 +107,7 @@
       <button id="continuar" class="forte" type="button">Continuar</button>
       <button id="mais-tempo" class="forte" type="button" hidden>Mais 5 minutos</button>
       <button id="recomecar" class="fraco" type="button">Recomeçar a volta</button>
+      <button id="como-pausa" class="fraco" type="button">Como jogar</button>
       <button id="encerrar" class="fraco" type="button">Encerrar corrida</button>
       <button id="som" class="fraco" type="button" aria-pressed="true">Som</button>
       <a class="sair" href="/">Sair para a Jogarena</a>
@@ -123,9 +125,16 @@
     </div></section>
     <section id="aviso" class="folha" aria-label="Aviso" hidden><div>
       <h2 id="aviso-titulo">Este jogo é só para computador</h2>
-      <p id="aviso-texto">Fuji é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>
+      <p id="aviso-texto">Cerejeira Drift é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>
       <a class="forte" id="aviso-acao" href="/jogar/poeira/">Jogar Poeira no celular</a>
       <a class="sair" href="/">Voltar à Jogarena</a>
     </div></section>
+<section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
+  <h2 id="tt-titulo">Como jogar</h2>
+  <p id="tt-resumo"></p>
+  <ol id="tt-passos"></ol>
+  <dl id="tt-comandos" aria-label="Comandos"></dl>
+  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Entendi, jogar</button></div>
+</div></section>
   </body>
 </html>

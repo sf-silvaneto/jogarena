@@ -26,6 +26,8 @@ function codigo() {
   const pasta = join(jogo, 'src');
   let js = readdirSync(pasta).filter(f => f.endsWith('.js')).sort().map(f => ler(join(pasta, f))).join('\n');
   exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
+  exigir(js.split('/*__TUTORIAL__*/null').length === 2, 'marca __TUTORIAL__ nao encontrada');
+  js = js.replace('/*__TUTORIAL__*/null', () => JSON.stringify(JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa));
   if (dev) js = js.replace('/*__DEV__*/false', 'true');
   return `(function(){\n'use strict';\n${js}\n})();`;
 }

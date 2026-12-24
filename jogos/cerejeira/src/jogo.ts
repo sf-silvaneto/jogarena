@@ -24,7 +24,7 @@ import { installTerrainOcclusion } from './visibility.ts'
 import { buildWorld, worldRenderer } from './world.ts'
 
 const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 'Bronze']]
-const convite = (pontos: number) => `https://wa.me/?text=${encodeURIComponent(`Fiz ${numero(pontos)} pontos derrapando no Fuji. Duvido você passar! Abra no computador: https://jogarena.pages.dev/jogar/fuji/#meta=${pontos}`)}`
+const convite = (pontos: number) => `https://wa.me/?text=${encodeURIComponent(`Fiz ${numero(pontos)} pontos derrapando no Cerejeira Drift. Duvido você passar! Abra no computador: https://jogarena.pages.dev/jogar/cerejeira/#meta=${pontos}`)}`
 
 export async function abrir(som: ReturnType<typeof sound>, largada: number, progresso: (f: number) => void) {
   const canvas = document.querySelector('canvas')!
@@ -51,7 +51,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
 
   let car = spawn(largada), previous = { ...car }, lap = new Lap(largada)
   let fase: 'corrida' | 'fim' = 'corrida', pausado = false, esgotou = false, elapsed = 0, giro = 0
-  let recorde = Math.max(0, Number(ler('fuji.recorde')) || 0)
+  let recorde = Math.max(0, Number(ler('cerejeira.recorde')) || 0)
   let robo: ((tick: number) => Input) | undefined
   const keys = new Set<string>()
   let input = drivingInput(keys)
@@ -130,7 +130,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     fase = 'fim'
     guardarTempo()
     const r = lap.result, novo = r.points > recorde
-    if (novo) { recorde = r.points; gravar('fuji.recorde', String(recorde)) }
+    if (novo) { recorde = r.points; gravar('cerejeira.recorde', String(recorde)) }
     const proxima = [...MEDALHAS].reverse().find(([n]) => r.points < n)
     $('titulo').textContent = `${numero(r.points)} ${r.points === 1 ? 'ponto' : 'pontos'}`
     $('texto').textContent = META ? (r.points > META ? `Desafio vencido! Você passou os ${numero(META)} pontos.` : `Faltaram ${numero(META - r.points + 1)} pontos para vencer o desafio. Tente de novo!`)
@@ -158,7 +158,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('pausa').hidden = !pausado
     if (pausado) {
       $('esgotou').hidden = !esgotou
-      $('continuar').hidden = $('recomecar').hidden = esgotou
+      $('continuar').hidden = $('recomecar').hidden = $('como-pausa').hidden = esgotou
       $('mais-tempo').hidden = !esgotou || !podePedirMais()
       $('pausa-tempo').textContent = fraseDoTempo()
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
@@ -296,7 +296,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       const a = frame(car.s + 10 / meters).dir, b = frame(car.s + 35 / meters).dir, curva = Math.abs(a.x * b.z - a.z * b.x)
       return { steer: Math.abs(erro) < .06 ? 0 : Math.sign(erro), throttle: veloz > 24 ? .3 : 1, brake: 0, nitro: false, handbrake: curva > .5 && veloz > 13 && Math.abs(slip(car)) < .2 && t % 120 < 30 }
     }
-    Object.assign(window, { __fuji: {
+    Object.assign(window, { __cerejeira: {
       estado: () => ({ fase, pausado, pontos: lap.result.points, progresso: lap.progress, ticks: lap.ticks, v: car.forward, s: car.s, angulo: driftAngle(car), giro: car.yaw, escala: scale, tri: renderer.info.render.triangles, chamadas: renderer.info.render.calls }),
       /** Dirige sozinho, com a mesma fisica de quem joga. */
       correr(seg: number, derrapar = false) { robo = derrapar ? solto : t => gravados[Math.min(t + 1, gravados.length - 1)]; for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); robo = undefined; painel() },

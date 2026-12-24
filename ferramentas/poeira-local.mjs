@@ -1,8 +1,9 @@
-// Abre a versao de teste do Poeira ou do Fuji no Chrome. Usado pelos testes e pelas fotos.
+// Abre a versao de teste do Poeira ou do Cerejeira Drift no Chrome. Usado pelos testes e pelas fotos.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { comTutorialVisto } from './tutorial-visto.mjs';
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
@@ -19,6 +20,6 @@ export async function abrirPoeira(jogo = 'poeira') {
   });
   await new Promise(ok => servidor.listen(0, '127.0.0.1', ok));
   const args = process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];
-  const nav = await chromium.launch({ channel: 'chrome', args }), base = `http://127.0.0.1:${servidor.address().port}/`;
+  const nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args })), base = `http://127.0.0.1:${servidor.address().port}/`;
   return { nav, base, fechar: async () => { await nav.close(); servidor.close(); } };
 }

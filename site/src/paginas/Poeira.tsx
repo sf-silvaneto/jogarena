@@ -1,18 +1,8 @@
 import { Rodape, Topo } from '../Moldura';
 import { poeira } from '../jogos';
 import { Selos } from '../Selos';
+import { Tutorial } from '../Tutorial';
 
-const comandos: { modo: string; nota?: string; lista: [string, string][] }[] = [
-  { modo: 'Celular', nota: 'O carro acelera sozinho. Com o celular deitado, dá para ver mais estrada.', lista: [['Setas', 'Viram o carro'], ['Derrapar', 'Puxa o freio de mão'], ['Freio', 'Freia e dá ré'], ['Nitro', 'Dá um impulso de até 2 segundos']] },
-  { modo: 'Computador', lista: [['Setas ou WASD', 'Dirigem'], ['Espaço', 'Derrapa'], ['Shift', 'Solta o nitro'], ['R', 'Volta para a pista'], ['P', 'Pausa']] },
-  { modo: 'Controle', nota: 'Em teste. Se o jogo não responder, aperte qualquer botão do controle para o navegador reconhecê-lo.', lista: [['Analógico', 'Vira o carro'], ['Gatilho direito', 'Acelera'], ['Gatilho esquerdo', 'Freia'], ['A ou ✕', 'Derrapa'], ['RB ou R1', 'Solta o nitro'], ['Y ou △', 'Volta para a pista'], ['Start ou Options', 'Pausa']] },
-];
-const dicas = [
-  { nome: 'Entre virando', texto: 'Vire para dentro da curva e dê um toque curto em Derrapar.' },
-  { nome: 'Segure de lado', texto: 'Vire para o outro lado para o carro não rodar. Quanto mais de lado e mais rápido, mais pontos.' },
-  { nome: 'Emende as curvas', texto: 'Troque de lado sem parar de derrapar. Cada troca aumenta o multiplicador, até x3.' },
-  { nome: 'Não bata', texto: 'Encostar na cerca ou no muro zera o multiplicador.' },
-];
 const lugares = [
   { arquivo: 'poeira-vila', nome: 'Vila da represa', alt: 'Carro verde na rua da vila, entre casas coloridas de telha' },
   { arquivo: 'poeira-serra', nome: 'Subida da serra', alt: 'Carro derrapando em uma curva fechada de terra vermelha, ao lado do guard-rail' },
@@ -36,28 +26,11 @@ export function Poeira() {
         </main>
       </div>
 
-      <section className="faixa comandos" id="como-jogar">
-        <h2>Como jogar</h2>
-        <p className="intro">São 3,5 km e uma volta leva de 2 a 3 minutos. Na pausa, você pode desligar a ajuda, que freia antes das curvas e segura o carro para não rodar.</p>
-        <div className="modos">
-          {comandos.map(c => (
-            <div key={c.modo}>
-              <h3>{c.modo}</h3>
-              <dl>{c.lista.map(([tecla, acao]) => <div key={tecla}><dt>{tecla}</dt><dd>{acao}</dd></div>)}</dl>
-              {c.nota && <p className="nota">{c.nota}</p>}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="faixa torres">
-        <h2>Como fazer mais pontos</h2>
-        <p className="intro">Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.</p>
-        <div className="lista">{dicas.map(d => <div key={d.nome}><h3>{d.nome}</h3><p>{d.texto}</p></div>)}</div>
-      </section>
+      <Tutorial jogo="poeira" />
 
       <section className="faixa">
         <h2>Da represa ao alto da serra</h2>
+        <p className="intro">Uma volta leva de 2 a 3 minutos. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil. A ajuda na direção freia antes das curvas e pode ser desligada na pausa.</p>
         <div className="terras tres">
           {lugares.map(l => (
             <figure key={l.arquivo}>

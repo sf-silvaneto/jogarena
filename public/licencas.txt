@@ -23,7 +23,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
-Fuji é uma versão modificada do Fuji Drift (https://github.com/diffusionstudio/fuji-drift): o carro perdeu as marcas, as imagens foram comprimidas, o ranking saiu e as telas foram traduzidas.
+Cerejeira Drift é uma versão modificada do Fuji Drift (https://github.com/diffusionstudio/fuji-drift): o carro perdeu as marcas, as imagens foram comprimidas, o ranking saiu e as telas foram traduzidas.
 Poeira usa a direção, o traçado, a pontuação e o som do motor do mesmo jogo, modificados.
 
 MIT License
@@ -49,7 +49,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
-Imagens de terceiros no Fuji
+Imagens de terceiros no Cerejeira Drift
 
 Céu: derivado de "Kloofendal 48d Partly Cloudy (Pure Sky)", de Greg Zaal e Jarod Guest, Poly Haven, CC0 (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).
 Montanhas: Terrain Tiles, AWS Open Data / Mapzen. SRTM data courtesy of the U.S. Geological Survey (https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
@@ -57,7 +57,7 @@ Montanhas: Terrain Tiles, AWS Open Data / Mapzen. SRTM data courtesy of the U.S.
 ----------------------------------------
 three.js (https://threejs.org)
 
-three.js r170 (no Brasa) e r187 (no Poeira e no Fuji)
+three.js r170 (no Brasa) e r187 (no Poeira e no Cerejeira Drift)
 
 The MIT License
 

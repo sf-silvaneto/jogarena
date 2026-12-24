@@ -96,9 +96,9 @@ function Album() {
 
 const perguntas = [
   { p: 'É grátis mesmo?', r: 'É. Não há cadastro, compra nem propaganda.' },
-  { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, e Poeira e Fuji são corridas de carro sem ninguém na pista. Vale jogar uma partida antes e decidir.' },
-  { p: 'Preciso baixar alguma coisa?', r: 'Não. Os jogos abrem no navegador. Fuji é só para computador; os outros também funcionam no celular.' },
-  { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Brasa, quem receber joga no mesmo mapa e vê a onda a passar. Em Poeira e Fuji, vê os pontos a passar na mesma pista.' },
+  { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, e Poeira e Cerejeira Drift são corridas de carro sem ninguém na pista. Vale jogar uma partida antes e decidir.' },
+  { p: 'Preciso baixar alguma coisa?', r: 'Não. Os jogos abrem no navegador. Cerejeira Drift é só para computador; os outros também funcionam no celular.' },
+  { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Brasa, quem receber joga no mesmo mapa e vê a onda a passar. Em Poeira e Cerejeira Drift, vê os pontos a passar na mesma pista.' },
   { p: 'Meu recorde fica salvo?', r: 'Fica, mas só neste aparelho e neste navegador. Se você trocar de celular ou limpar os dados do site, ele some.' },
 ];
 

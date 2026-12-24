@@ -44,7 +44,23 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#encerrar{min-width:200px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#mais-tempo:hover,#encerrar:hover{background:#ffd9a822}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa p{margin:0;font-size:14px;color:#c9bda6}
 #continuar{min-width:200px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
-body[data-controle] :is(#tela,#pausa) :focus{outline:3px solid #ffe2a0;outline-offset:3px}
+body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0;outline-offset:3px}
+#tutorial{position:fixed;inset:0;z-index:4;overflow-y:auto;display:flex;padding:14px;background:#020308b3;color:#fff;font:500 16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;touch-action:pan-y}
+#tutorial[hidden]{display:none}
+#tutorial>div{width:min(100%,34em);margin:auto;padding:20px 22px 0;border-radius:16px;background:#0a0c14}
+#tutorial h2{margin:0;color:#ffd9a8;font-size:30px;line-height:1.1}
+#tutorial p{margin:8px 0 0;text-align:left;text-wrap:pretty}
+#tt-passos{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none;counter-reset:p}
+#tt-passos li{position:relative;padding-left:36px;counter-increment:p}
+#tt-passos li::before{content:counter(p);position:absolute;left:0;top:1px;display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#ffd9a8;color:#1a0d05;font-weight:800;line-height:1}
+#tt-comandos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:5px 20px;margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff33;font-size:15px}
+#tt-comandos div{display:flex;gap:8px;justify-content:space-between}
+#tt-comandos dt{font-weight:700}
+#tt-comandos dd{margin:0;text-align:right;opacity:.85}
+#tt-passos strong{display:block;color:#ffd9a8;font-weight:800}
+.tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
+#tutorial>div>.tt-fim{background:#0a0c14}
+#tutorial .forte,#como-jogar,#como-pausa{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}#como-jogar{display:block;margin:8px auto 0}#como-jogar:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -71,6 +87,7 @@ body[data-controle] :is(#tela,#pausa) :focus{outline:3px solid #ffe2a0;outline-o
 </section>
 <button id="jogar" type="button">Jogar</button>
 <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
+<button id="como-jogar" type="button">Como jogar</button>
 <a id="voltar" href="/">Voltar à Jogarena</a>
 <p id="tela-tempo" hidden></p>
 </div>
@@ -79,11 +96,19 @@ body[data-controle] :is(#tela,#pausa) :focus{outline:3px solid #ffe2a0;outline-o
 <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
 <button id="continuar" type="button">Continuar</button>
 <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+<button id="como-pausa" type="button">Como jogar</button>
 <button id="encerrar" type="button">Encerrar partida</button>
 <a href="/">Sair para a Jogarena</a>
 <p>Se você sair, esta partida termina.</p>
 <p id="pausa-tempo"></p>
 </section>
+<section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
+  <h2 id="tt-titulo">Como jogar</h2>
+  <p id="tt-resumo"></p>
+  <ol id="tt-passos"></ol>
+  <dl id="tt-comandos" aria-label="Comandos"></dl>
+  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Entendi, jogar</button></div>
+</div></section>
 <script>var THREE=(function(){/**
  * @license
  * Copyright 2010-2024 Three.js Authors
@@ -4075,11 +4100,11 @@ const TELA = (() => {
   const $ = id => document.getElementById(id);
   const T = { aberta: true };
   T.init = () => {
-    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
-    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
-    RANK.init(); TEMPO.init();
+    RANK.init(); TEMPO.init(); TUTORIAL.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
@@ -4087,6 +4112,7 @@ const TELA = (() => {
     else if (HASH.semente && G.semente === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: todo mundo joga neste mesmo mapa. Até que onda você segura?';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
+    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; }
     if (HASH.direto && !semTempo) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $(semTempo ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
@@ -4201,10 +4227,10 @@ const MENU = (() => {
   let aberta = null, desde = 0;
   const T = {};
   /** A tela que esta na frente do jogo, ou null. */
-  T.tela = () => ['tela', 'pausa'].map($).find(e => !e.hidden) || null;
+  T.tela = () => ['tutorial', 'tela', 'pausa'].map($).find(e => !e.hidden) || null;
   // Links que abrem outra aba ficam de fora: sem toque ou clique, o navegador bloqueia.
   const opcoes = el => [...el.querySelectorAll('button, a[href]')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
-  const principal = lista => ['jogar', 'continuar', 'mais-tempo', 'encerrar', 'voltar'].map($).find(e => lista.includes(e)) || lista[0];
+  const principal = lista => ['tt-ok', 'jogar', 'continuar', 'mais-tempo', 'encerrar', 'voltar'].map($).find(e => lista.includes(e)) || lista[0];
   /** passo: -1, 0 ou 1. Quem aperta botoes sem parar no fim da partida nao pula o resultado: a tela espera meio segundo. */
   T.usar = (el, dt, { passo, confirma, fecha }) => {
     if (el !== aberta) { aberta = el; desde = 0; }
@@ -4214,10 +4240,40 @@ const MENU = (() => {
     const lista = opcoes(el), i = lista.indexOf(document.activeElement);
     if (passo) { (i < 0 ? principal(lista) : lista[(i + passo + lista.length) % lista.length]).focus(); sfx('uiHover', CAM.x, CAM.z, .6); }
     else if (confirma) { const b = i < 0 ? principal(lista) : lista[i]; if (!b.disabled) b.click(); }
+    else if (el.id === 'tutorial') TUTORIAL.fechar();
     else if (el.id === 'pausa' && lista.includes($('continuar'))) $('continuar').click();
   };
   T.fechou = () => { aberta = null; };
   window.addEventListener('pointerdown', () => { delete document.body.dataset.controle; }, true);
+  return T;
+})();
+
+// Resumo e tutorial. Abre sozinho so na primeira vez. Os textos vem de jogos/tutoriais.json, postos aqui na montagem.
+const TUTORIAL = (() => {
+  const dados = {"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. A partida acaba quando o fogo apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro para construir mais."],["Melhore","Escolha uma torre pronta para subir o nível dela. São três níveis."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["1 a 4","Escolhe a torre"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["P","Pausa"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
+  let depois = null, visto = false;
+  const criar = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
+  const modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
+  T.visto = () => visto;
+  T.fechar = () => {
+    if ($('tutorial').hidden) return;
+    $('tutorial').hidden = true; visto = true; try { localStorage.setItem('brasa.tutorial', '1'); } catch (e) {}
+    const f = depois; depois = null; if (f) f();
+  };
+  T.abrir = (botao, aoFechar) => {
+    depois = aoFechar; $('tt-ok').textContent = botao;
+    $('tt-comandos').replaceChildren(...dados.comandos[modo()].map(([t, a]) => { const d = document.createElement('div'); d.append(criar('dt', t), criar('dd', a)); return d; }));
+    $('tutorial').hidden = false; $('tutorial').scrollTop = 0; $('tt-ok').focus({ preventScroll: true });
+  };
+  T.init = () => {
+    try { visto = localStorage.getItem('brasa.tutorial') === '1'; } catch (e) {}
+    $('tt-resumo').textContent = dados.resumo;
+    $('tt-passos').replaceChildren(...dados.passos.map(([t, x]) => { const li = document.createElement('li'); li.append(criar('strong', t), ' ', criar('span', x)); return li; }));
+    $('tt-ok').addEventListener('click', T.fechar);
+    $('tutorial').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); T.fechar(); } });
+    $('como-jogar').addEventListener('click', () => T.abrir('Voltar', () => $('como-jogar').focus({ preventScroll: true })));
+    $('como-pausa').addEventListener('click', () => T.abrir('Voltar', () => $('como-pausa').focus({ preventScroll: true })));
+  };
   return T;
 })();
 

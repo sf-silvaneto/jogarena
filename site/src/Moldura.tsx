@@ -46,12 +46,12 @@ export function Rodape() {
     <footer className="faixa rodape">
       <div>
         <p className="assina" translate="no">jogarena</p>
-        <p>Feito no Brasil. Brasa é uma versão modificada de Cinderwatch, de kevintngo. Fuji é uma versão modificada do Fuji Drift, da Diffusion Studio, e Poeira usa partes dele.</p>
+        <p>Feito no Brasil. Brasa é uma versão modificada de Cinderwatch, de kevintngo. Cerejeira Drift é uma versão modificada do Fuji Drift, da Diffusion Studio, e Poeira usa partes dele.</p>
       </div>
       <nav aria-label="Rodapé">
         <a href="/jogos/brasa/">Como jogar Brasa</a>
         <a href="/jogos/poeira/">Como jogar Poeira</a>
-        <a href="/jogos/fuji/">Como jogar Fuji</a>
+        <a href="/jogos/cerejeira/">Como jogar Cerejeira Drift</a>
         <a href="/tempo/">Tempo de jogo</a>
         <a href="/privacidade/">Privacidade</a>
         <a href="/sobre/#denuncias">Denúncias</a>

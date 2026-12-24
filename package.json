@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {
-    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/poeira && tsc -p jogos/fuji && node ferramentas/construir-brasa.mjs && node ferramentas/construir-poeira.mjs && node ferramentas/construir-fuji.mjs && node ferramentas/construir-site.mjs",
-    "construir:teste": "node ferramentas/construir-brasa.mjs --dev && node ferramentas/construir-poeira.mjs --dev && node ferramentas/construir-fuji.mjs --dev",
+    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/poeira && tsc -p jogos/cerejeira && node ferramentas/construir-brasa.mjs && node ferramentas/construir-poeira.mjs && node ferramentas/construir-cerejeira.mjs && node ferramentas/construir-site.mjs",
+    "construir:teste": "node ferramentas/construir-brasa.mjs --dev && node ferramentas/construir-poeira.mjs --dev && node ferramentas/construir-cerejeira.mjs --dev",
     "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
     "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
     "testar:api": "node ferramentas/testar-api.mjs",
