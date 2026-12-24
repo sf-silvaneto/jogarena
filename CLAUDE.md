@@ -4,10 +4,13 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 
 ## Antes de começar
 
+Comece por `docs/contexto.md`, o resumo do projeto. Depois, conforme a tarefa:
+
 1. `docs/etapas.md`: o que está feito e o próximo passo.
 2. `docs/tecnica.md`: como o jogo funciona, semente, aviso ao portal e limitações.
 3. `docs/escopo.md`: o que entra e o que não entra em cada etapa.
 4. `docs/marca.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
+5. `docs/decisoes.md`: o que foi decidido e por quê. `docs/novo-jogo.md`: passo a passo para adicionar um jogo.
 
 `docs/analise-de-mercado.md` traz concorrentes, licenças de outros jogos e regras no Brasil. Leia só quando o assunto for esse.
 
@@ -34,4 +37,4 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 - Os jogos de surfe e ladeira usados como referência não têm licença: só a ideia pode ser aproveitada.
 - Sem chat, sem caixa de recompensa, sem prêmio em dinheiro e com o mínimo de dados pessoais, porque menores de idade vão jogar.
 - Nunca versione senhas ou tokens.
-- Ao concluir uma tarefa, atualize `docs/etapas.md`.
+- Ao concluir uma tarefa, atualize `docs/etapas.md`; se mudou recurso ou serviço, também `docs/contexto.md`; se houve uma escolha, registre em `docs/decisoes.md`.

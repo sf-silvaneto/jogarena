@@ -1,0 +1,64 @@
+# Registro de decisões
+
+O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
+
+Modelo:
+
+```
+## AAAA-MM-DD: título curto (#tarefa)
+- **Decisão:**
+- **Motivo:**
+- **Consequência:** (se houver)
+```
+
+## 2026-12-24: Mais jogados separado do ranking (#23)
+- **Decisão:** o banco sozinho liga o Mais jogados; o ranking do desafio pede também `RANKING=ligado`.
+- **Motivo:** o Mais jogados não guarda nada sobre quem joga e pode entrar antes da revisão jurídica.
+
+## 2026-12-24: cartas sem sorteio (#21)
+- **Decisão:** a carta do dia é conhecida antes de jogar e volta a cada oito dias. Faltar não tira nada, e o site não cobra a volta.
+- **Motivo:** menores jogam. O ECA Digital proíbe caixa de recompensa e trata de uso compulsivo.
+- **Consequência:** não crie raridade, pacote surpresa nem carta que só aparece uma vez.
+
+## 2026-12-24: sem aplicativo instalável e sem botão de sugestão, por enquanto (#21)
+- **Decisão:** ficam para depois, a pedido do dono.
+
+## 2026-12-24: Mais jogados conta partidas, não pessoas (#19)
+- **Decisão:** guarda só jogo, período e total.
+- **Motivo:** o mínimo de dados. Não dá para saber quantas pessoas jogaram, e tudo bem.
+
+## 2026-12-24: resumo e tutorial em todo jogo (#17)
+- **Decisão:** cada jogo tem resumo e tutorial, na página e dentro dele, vindos de um só arquivo. No jogo, abre sozinho só na primeira vez.
+
+## 2026-12-24: Fuji Drift original como jogo à parte (#17)
+- **Decisão:** entra com o cenário original, só para computador, com o nome **Cerejeira Drift**. O Poeira continua para o celular.
+- **Motivo:** o original é pesado demais para celular, e o dono quis o visual dele. "Fuji" confundiria com o jogo original, e "Sakura Drift" já existe.
+- **Consequência:** nenhuma marca de carro em modelo, imagem ou texto; o teste confere. O crédito ao original não pode sair.
+
+## 2026-12-24: Poeira com cenário e carro próprios (#15)
+- **Decisão:** aproveitar do Fuji Drift (MIT) a direção, a pista e a pontuação, e refazer o resto em código.
+- **Motivo:** rodar em celular, com menos de 1 MB, e ter cara de Brasil.
+
+## 2026-12-24: tarefas numeradas e `main` protegida (#2)
+- **Decisão:** toda mudança tem tarefa, branch e PR com o mesmo número, e só entra com os testes passando.
+- **Motivo:** enviar para a `main` publica o site na hora.
+
+## 2026-12-24: limite de tempo só no aparelho (#3)
+- **Decisão:** a pessoa escolhe o limite do dia, sem senha nem conta.
+- **Motivo:** ajuda famílias sem pedir dados. Para bloqueio de verdade, a página indica o controle do próprio celular.
+
+## 2026-12-24: nomes sorteados no ranking
+- **Decisão:** a pessoa escolhe entre nomes prontos, em vez de digitar um apelido. Substitui o que o escopo previa.
+- **Motivo:** evita ofensa e nome real de criança, e dispensa moderar texto.
+
+## 2026-12-24: banco na União Europeia
+- **Decisão:** os bancos do ranking ficam na jurisdição `eu`.
+- **Motivo:** a ANPD reconhece a proteção de dados de lá como equivalente à brasileira. Não dá para mudar depois de criar.
+
+## 2026-12-24: álbum de figurinhas e modo de falar
+- **Decisão:** a identidade é um álbum de figurinhas, com um vira-lata caramelo. Nome, ideia do álbum e modo de falar foram aprovados pelo dono.
+- **Consequência:** as regras estão em `marca.md`.
+
+## 2026-12-24: React e TypeScript no portal, jogos por conta própria
+- **Decisão:** portal e servidor em TypeScript. O Brasa continua em JavaScript.
+- **Motivo:** foi pedido do dono para o portal. Reescrever o Brasa daria risco sem melhorar nada para quem joga.
