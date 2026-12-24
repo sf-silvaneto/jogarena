@@ -101,6 +101,14 @@ async function controle() {
   await andar(1); await apertar(12); await apertar(0); e = await G();
   exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');
   await apertar(9); await andar(1); await apertar(1); exigir(!(await G()).pausado, 'controle: B nao voltou da pausa');
+  // RB muda a velocidade; LB aproxima, acompanha a base escolhida e volta. Com o menu aberto, X e Y nao agem.
+  const vista = () => p.evaluate(() => { const g = __cw.UI.gp || {}, C = __cw.CAM; return { vel: __cw.G.speed, zoom: C.man ? C.mzoom : 1, x: C.mx, z: C.mz, man: C.man, ondas: __cw.G.k, bases: __cw.G.B.pads.map(b => [b.x, b.z]) }; });
+  await apertar(5); exigir((await vista()).vel === 2, 'controle: RB nao mudou a velocidade'); await apertar(5); await apertar(5); exigir((await vista()).vel === 1, 'controle: RB nao voltou para 1x');
+  await apertar(4); await andar(2); const v1 = await vista(); exigir(v1.zoom > 1.8 && v1.bases.some(b => Math.hypot(b[0] - v1.x, b[1] - v1.z) < .6), `controle: LB nao aproximou da base ${v1.zoom}`);
+  await p.evaluate(() => __cw.tick(1 / 30, true)); await p.screenshot({ path: join(fotos, 'controle-perto.png') });
+  await apertar(15); await apertar(13); await andar(1.5); const v2 = await vista(); exigir(Math.hypot(v2.x - v1.x, v2.z - v1.z) > 1, 'controle: o mapa nao acompanhou a escolha');
+  await apertar(4); exigir(!(await vista()).man, 'controle: LB nao afastou');
+  await apertar(0); exigir((await G()).menu, 'controle: o menu nao abriu antes do Y'); await p.evaluate(() => { __cw.G.spawning = false; __cw.G.bossWave = false; __cw.G.nextIn = 20; }); await apertar(3); await apertar(2); exigir((await G()).menu && await p.evaluate(() => __cw.G.nextIn) > 10, 'controle: Y ou X agiu com o menu aberto'); await apertar(1);
   // Controle que some no meio da partida pausa e avisa; quem estava no teclado segue jogando.
   await p.evaluate(() => { __gp.connected = false; }); await andar(.2); e = await G(); exigir(e.pausado && await p.isVisible('#sem-controle'), 'controle: desconectar nao pausou');
   await p.screenshot({ path: join(fotos, 'controle-caiu.png') });
