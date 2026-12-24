@@ -1,0 +1,14 @@
+{
+  "name": "jogarena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Jogos de navegador em português, com ranking e desafio do dia",
+  "scripts": {
+    "construir": "node ferramentas/construir-brasa.mjs",
+    "construir:teste": "node ferramentas/construir-brasa.mjs --dev",
+    "abrir": "npm run construir && node ferramentas/servidor.mjs",
+    "publicar": "npm run construir && npx wrangler@4 pages deploy public --project-name jogarena --branch main"
+  },
+  "engines": { "node": ">=22" }
+}

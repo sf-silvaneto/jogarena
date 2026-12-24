@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars
+jogos/*/dev.html
+jogos/brasa/tools/shots/
+*.log
+.DS_Store
+Thumbs.db

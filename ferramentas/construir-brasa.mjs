@@ -1,0 +1,38 @@
+// Junta jogos/brasa/src em uma unica pagina.
+//   node ferramentas/construir-brasa.mjs         -> public/jogar/brasa/index.html (versao publicada)
+//   node ferramentas/construir-brasa.mjs --dev   -> jogos/brasa/dev.html (com atalhos de teste)
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+const jogo = join(raiz, 'jogos', 'brasa');
+const dev = process.argv.includes('--dev');
+const ler = p => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
+
+function three() {
+  const src = ler(join(jogo, 'vendor', 'three.module.min.js'));
+  const i = src.lastIndexOf('export{'), j = src.lastIndexOf('}');
+  const pares = src.slice(i + 7, j).split(',').map(s => s.trim()).filter(Boolean).map(s => {
+    const [local, publico] = s.includes(' as ') ? s.split(' as ') : [s, s];
+    return `${publico.trim()}:${local.trim()}`;
+  });
+  return `var THREE=(function(){${src.slice(0, i)}\nreturn {${pares.join(',')}};})();`;
+}
+
+function codigo() {
+  const pasta = join(jogo, 'src');
+  let js = readdirSync(pasta).filter(f => f.endsWith('.js')).sort().map(f => ler(join(pasta, f))).join('\n');
+  exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
+  if (dev) js = js.replace('/*__DEV__*/false', 'true');
+  return `(function(){\n'use strict';\n${js}\n})();`;
+}
+
+const a = three(), b = codigo();
+exigir(!a.includes('</script') && !b.includes('</script'), 'o codigo nao pode conter </script');
+const html = ler(join(jogo, 'src', 'shell.html')).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
+const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'brasa', 'index.html');
+mkdirSync(dirname(saida), { recursive: true });
+writeFileSync(saida, html);
+console.log(`${(html.length / 1024).toFixed(0)} KB -> ${saida}`);
