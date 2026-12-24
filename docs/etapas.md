@@ -44,6 +44,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 - [x] Desafio do dia, guardado no aparelho (o ranking dele depende do servidor)
 - [x] Link de desafio pelo WhatsApp, com o mesmo mapa e a onda a passar
+- [x] Lista de mais jogados, com filtro de período (aparece quando o banco está ligado)
 - [ ] Medir visitas, partidas e retorno
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
 - [ ] Divulgar

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { linkDoConvite, linkDoDesafio, terraDaSemente, useGuardado, useSementeDoDia } from '../desafio';
 import { jogos, type Entrada, type JogoFuturo, type JogoPronto } from '../jogos';
+import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
 import { RankingDeHoje } from '../Ranking';
 import { Selos } from '../Selos';
@@ -116,6 +117,7 @@ export function Inicio() {
           <DesafioDoDia />
           <RankingDeHoje />
           <Album />
+          <MaisJogados />
         </div>
         <section className="faixa duvidas" aria-labelledby="duvidas">
           <h2 id="duvidas">Dúvidas</h2>

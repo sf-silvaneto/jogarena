@@ -5,6 +5,7 @@ import { join, normalize, extname, dirname, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { abrirBanco } from './banco-local.mjs';
+import { contarJogada, verJogadas } from '../servidor/jogadas.ts';
 import { apagarJogador, comecarPartida, enviarPontos, verRanking } from '../servidor/ranking.ts';
 
 const pasta = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -33,7 +34,7 @@ function cabecalhos(caminho) {
 
 // Os mesmos enderecos de functions/api/. O ranking local some ao fechar; RANKING=desligado imita o site sem banco.
 const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco() };
-const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'DELETE /api/jogador': apagarJogador };
+const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador };
 async function responderApi(fazer, req, res) {
   const partes = []; for await (const p of req) partes.push(p);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: partes.length ? Buffer.concat(partes) : undefined });

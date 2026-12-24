@@ -14,6 +14,8 @@ const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 export async function abrirPoeira(jogo = 'poeira') {
   const pasta = join(raiz, 'jogos', jogo, 'teste');
   const servidor = createServer((q, r) => {
+    // Como o site sem banco.
+    if (q.url.startsWith('/api/')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ligado":false}'); }
     const c = normalize(decodeURIComponent(q.url.split('?')[0])), f = join(pasta, c.endsWith('/') || c.endsWith('\\') ? c + 'index.html' : c);
     if (!f.startsWith(pasta) || !existsSync(f)) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': tipos[extname(f)] ?? 'application/octet-stream' }); r.end(readFileSync(f));

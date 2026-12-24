@@ -27,7 +27,7 @@ function iniciarPartida() {
   G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
-  RANK.comecar();
+  RANK.comecar(); RANK.contar();
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }

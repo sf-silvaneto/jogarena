@@ -1,4 +1,5 @@
 // A corrida: monta o mundo do Fuji Drift, dirige, conta os pontos e mostra pausa e resultado.
+import { contarJogada } from '../../contar.ts'
 import * as T from 'three'
 import { chaseCamera, drivingPose, renderCar } from './chase.ts'
 import { circuit, driftAngle, Lap, maxTicks } from './competition.ts'
@@ -91,6 +92,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     som.unlock()
     mostrar()
     canvas.focus({ preventScroll: true })
+    contarJogada('cerejeira')
   }
   function voltarParaPista() {
     if (fase !== 'corrida' || pausado) return
