@@ -1,11 +1,32 @@
-# Jogarena: orientações para agentes
+# Jogarena
 
-- Português do Brasil em textos, commits e documentação. Público principal: celular.
-- Edite `jogos/brasa/src/` e rode `npm run construir`. Nunca edite `public/jogar/brasa/index.html`, que é gerado.
-- Os arquivos de `src/` são unidos em ordem alfabética em um só escopo, sem import/export.
-- `src/63-partida.js` controla abertura, início, fim e o aviso ao portal (`postMessage` com `tipo: 'inicio' | 'fim'`).
-- Atalhos que mudam a partida só existem com `DEV` (`npm run construir:teste`). Não libere na versão publicada.
-- A fonte do jogo é desenhada em `src/70-pixelfont.js`. Letra nova precisa ser criada lá.
-- Todo jogo de terceiros entra com licença conferida e aviso em `public/licencas.txt`.
-- Sem chat, sem caixa de recompensa e com o mínimo de dados pessoais.
+Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com um jogo: **Brasa**, defesa de torre em 3D.
+
+## Antes de começar
+
+1. `docs/etapas.md`: o que está feito e o próximo passo.
+2. `docs/tecnica.md`: como o jogo funciona, semente, aviso ao portal e limitações.
+3. `docs/escopo.md`: o que entra e o que não entra em cada etapa.
+
+`docs/analise-de-mercado.md` traz concorrentes, licenças de outros jogos e regras no Brasil. Leia só quando o assunto for esse.
+
+## Comandos
+
+- `npm run construir`: monta a versão publicada.
+- `npm run testar`: joga uma partida inteira em tamanho de computador e de celular. Precisa do Chrome e, uma vez, de `npm install --no-save playwright-core`.
+- `npm run abrir`: servidor local, com endereço para testar no celular.
+
+## Regras
+
+- **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Mudança grande ou arriscada vai em outra branch, que ganha um endereço de prévia.
+- Edite `jogos/brasa/src/`. Nunca edite `public/jogar/brasa/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
+- Os arquivos de `src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
+- Celular primeiro: teste em 390x844, alvos de toque com 44 px ou mais, e cuide do desempenho em aparelhos simples.
+- Português do Brasil em textos, commits e documentação. Letra nova na tela do jogo precisa existir em `70-pixelfont.js`.
+- Atalhos que mudam a partida só existem com `DEV`. Não os libere na versão publicada.
+- Tudo precisa caber no plano gratuito da Cloudflare. Pergunte antes de adotar algo pago.
+- Jogo, código ou arte de terceiros só entra com licença conferida e aviso em `public/licencas.txt`. O aviso do Cinderwatch e o do three.js não podem sair.
+- Os jogos de surfe e ladeira usados como referência não têm licença: só a ideia pode ser aproveitada.
+- Sem chat, sem caixa de recompensa, sem prêmio em dinheiro e com o mínimo de dados pessoais, porque menores de idade vão jogar.
 - Nunca versione senhas ou tokens.
+- Ao concluir uma tarefa, atualize `docs/etapas.md`.

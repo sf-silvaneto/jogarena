@@ -1,6 +1,6 @@
 # Etapas
 
-Escopo completo: https://claude.ai/artifact/CYj9B9NYq3zRFE9spHY1F7
+Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Etapa 1: jogo em português rodando
 

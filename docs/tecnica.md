@@ -1,0 +1,59 @@
+# Detalhes técnicos
+
+## Como o Brasa é montado
+
+`ferramentas/construir-brasa.mjs` junta `jogos/brasa/src/*.js`, em ordem alfabética, com o three.js e a página `shell.html`. O resultado é um arquivo único, sem dependências externas. Tudo no jogo (modelos, texturas, sons) é gerado em código.
+
+| Arquivo | Cuida de |
+| --- | --- |
+| `00-util.js` | Matemática, sorteio e opções do endereço (`HASH`, `DEV`) |
+| `10-gfx.js`, `20-post.js` | Texturas, materiais, renderização e efeitos de tela |
+| `29-biome.js` a `33-flora.js` | As cinco terras, estrada, terreno e cenário |
+| `40-fx.js`, `41-weather.js` | Partículas, luzes e clima |
+| `50-rig.js`, `51-bestiary.js` | Corpos e animação dos monstros |
+| `60-towers.js`, `61-monsters.js` | Torres e monstros: nomes, custos, vida, dano |
+| `62-game.js` | Ondas, dificuldade, fases da partida |
+| `63-partida.js` | Abertura, início, fim, recorde e aviso ao portal |
+| `70-pixelfont.js` | Letras (com acentos) e ícones |
+| `72-ui.js` | Painéis, menus, toque, teclado e controle |
+| `80-audio.js` | Sons sintetizados |
+| `90-main.js` | Câmera, laço principal e ajuste de qualidade |
+
+## Partida
+
+- `G.demo` é verdadeiro na abertura e depois da derrota: o comandante automático joga ao fundo. Em partida de verdade ele não age.
+- A pontuação é a onda alcançada, `waveNumber()`.
+- Fases: `rise` (mapa sobe) → `play` → `clear` (chefe vencido, a cada 5 ondas) ou `defeat` → `crumble` (mapa cai).
+- O recorde fica em `localStorage`, na chave `brasa.recorde`.
+
+## Semente
+
+`#semente=N` no endereço fixa a terra, o mapa e o sorteio dos monstros de cada onda. É a base do desafio do dia. Duas ressalvas:
+
+- A quantidade de monstros também depende de como a pessoa joga (`G.press`), então as ondas são parecidas, não idênticas.
+- Efeitos e combate usam outro sorteio (`rnd`), que varia entre aparelhos. Refazer a partida no servidor a partir da semente ainda não é possível.
+
+## Aviso ao portal
+
+Quando o jogo roda dentro de um `iframe` da mesma origem, envia por `postMessage`:
+
+```js
+{ origem: 'jogarena', jogo: 'brasa', tipo: 'inicio', semente }
+{ origem: 'jogarena', jogo: 'brasa', tipo: 'fim', onda, abates, semente, segundos, recorde }
+```
+
+Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então **nada recebe esses avisos ainda**. A etapa 2 precisa criar a página do portal que abriga o jogo e escuta as mensagens, conferindo `event.origin`.
+
+`segundos` é tempo de relógio, com pausas incluídas, e o jogador pode acelerar até 3x. O servidor deve medir o próprio tempo e considerar a aceleração ao julgar se a pontuação é possível.
+
+## Ranking (a fazer)
+
+- Pages Functions em `functions/api/` e banco D1, tudo no plano gratuito.
+- Limites do Pages gratuito: 20 mil arquivos e 25 MB por arquivo.
+- O esquema de jogadores e partidas está em `escopo.md`.
+- O [RallyBench](https://github.com/matthewthedude/rallybench) (código MIT) tem um ranking pronto com Pages Functions e D1, útil como referência em `functions/api/scores.ts`, `schema.sql` e `src/net/rude.ts` (nomes ofensivos). Se copiar trechos, inclua o aviso de licença.
+
+## Verificado e pendente
+
+- Verificado: partida completa simulada em 1280x720 e 390x844; site no ar a 80 quadros por segundo em um PC com Radeon RX 6600.
+- Pendente: celular de verdade, aparelhos simples, Safari no iPhone e controle físico.

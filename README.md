@@ -22,6 +22,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | --- | --- |
 | `npm run abrir` | Monta o jogo e abre o servidor de teste |
 | `npm run construir` | Monta a versão publicada em `public/jogar/brasa/` |
+| `npm run testar` | Joga uma partida inteira sozinho, em tamanho de computador e de celular |
 | `npm run construir:teste` | Monta `jogos/brasa/dev.html`, com atalhos de teste |
 
 ## Pastas
@@ -31,7 +32,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `public/` | O site como vai ao ar |
 | `jogos/brasa/src/` | Código do jogo Brasa |
 | `ferramentas/` | Scripts de montagem e servidor de teste |
-| `docs/` | Etapas do projeto e como publicar |
+| `docs/` | Escopo, etapas, detalhes técnicos, análise de mercado e como publicar |
 
 Não edite `public/jogar/brasa/index.html` à mão: ele é gerado a partir de `jogos/brasa/src/`.
 

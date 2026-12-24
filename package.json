@@ -7,6 +7,7 @@
   "scripts": {
     "construir": "node ferramentas/construir-brasa.mjs",
     "construir:teste": "node ferramentas/construir-brasa.mjs --dev",
+    "testar": "npm run construir:teste && node ferramentas/testar-brasa.mjs",
     "abrir": "npm run construir && node ferramentas/servidor.mjs"
   },
   "engines": { "node": ">=22" }
