@@ -149,26 +149,30 @@ try {
   await perder(k); exigir(await k.locator('#ranking').isHidden(), 'sem banco, o jogo ofereceu o ranking');
   exigir(!errosRanking.length, `ranking: ${errosRanking.join(' | ')}`); await k.close();
   // Limite de tempo: escolhido no site, para a partida; cinco minutos a mais so uma vez.
+  // O teste avanca os quadros, para nao depender da velocidade do computador.
   const t = await nav.newPage({ viewport: { width: 390, height: 640 }, isMobile: true, hasTouch: true }), errosTempo = [];
   t.on('pageerror', e => errosTempo.push(e.message));
-  const tempo = s => t.evaluate(v => localStorage.setItem('jogarena.tempo', v), `${dia}:${s}`);
+  await t.route('**/jogar/brasa/', r => r.fulfill({ contentType: 'text/html', body: dev }));
+  const tempo = s => t.evaluate(v => localStorage.setItem('jogarena.tempo', v), `${dia}:${s}`), guardado = () => t.evaluate(() => localStorage.getItem('jogarena.tempo'));
+  const jogar = async () => { await t.goto('about:blank'); await t.goto(base + '/jogar/brasa/#direto=1&manual=1&noscale=1'); await t.waitForFunction(() => window.__cw, null, { timeout: 60000 }); };
+  const segundos = n => t.evaluate(n => { for (let i = 0; i < n * 30; i++) __cw.avancar(1 / 30, 1 / 30); }, n);
   await t.goto(base + '/tempo/'); await t.getByLabel('Limite por dia').selectOption('15'); await t.getByText('limite de 15 minutos').waitFor({ timeout: 5000 });
-  await tempo(898); await t.reload(); await t.getByText('Hoje: 14 minutos').waitFor({ timeout: 5000 });
+  await tempo(890); await t.reload(); await t.getByText('Hoje: 14 minutos').waitFor({ timeout: 5000 });
   exigir(await t.getByLabel('Limite por dia').inputValue() === '15', 'o limite nao ficou salvo');
-  await t.goto(base + '/jogar/brasa/#direto=1'); await t.locator('#esgotou').waitFor({ timeout: 40000 });
+  await jogar(); await segundos(6); exigir(await t.locator('#pausa').isHidden(), 'parou antes do limite');
+  exigir(await guardado() === `${dia}:895:0`, `tempo guardado errado: ${await guardado()}`);
+  await segundos(5); exigir(await t.locator('#esgotou').isVisible(), 'o limite nao parou a partida');
   await t.screenshot({ path: join(fotos, 'site-jogo-limite.png') });
-  await t.keyboard.press('p'); await t.waitForTimeout(300); exigir(await t.locator('#esgotou').isVisible() && await t.locator('#continuar').isHidden(), 'a tecla P furou o limite');
-  await t.locator('#mais-tempo').tap(); await t.locator('#pausa').waitFor({ state: 'hidden', timeout: 5000 });
-  await t.waitForTimeout(500); exigir(await t.locator('#pausa').isHidden(), 'os cinco minutos a mais nao valeram');
-  exigir(/^\d+:\d+:5$/.test(await t.evaluate(() => localStorage.getItem('jogarena.tempo'))), 'os cinco minutos nao foram guardados');
-  await t.goto('about:blank'); await t.goto(base + '/tempo/'); await tempo('1198:5');
-  await t.goto(base + '/jogar/brasa/#direto=1'); await t.locator('#esgotou').waitFor({ timeout: 40000 });
-  exigir(await t.locator('#mais-tempo').isHidden(), 'ofereceu mais tempo pela segunda vez');
-  await t.locator('#encerrar').tap(); await t.locator('#tela-tempo', { hasText: 'O limite de hoje acabou' }).waitFor({ timeout: 40000 });
+  await t.keyboard.press('p'); await segundos(1); exigir(await t.locator('#esgotou').isVisible() && await t.locator('#continuar').isHidden(), 'a tecla P furou o limite');
+  await t.locator('#mais-tempo').tap(); await segundos(20); exigir(await t.locator('#pausa').isHidden(), 'os cinco minutos a mais nao valeram');
+  exigir((await guardado()).endsWith(':5'), 'os cinco minutos nao foram guardados');
+  await t.goto(base + '/tempo/'); await tempo('1198:5'); await jogar(); await segundos(5);
+  exigir(await t.locator('#esgotou').isVisible() && await t.locator('#mais-tempo').isHidden(), 'ofereceu mais tempo pela segunda vez');
+  await t.locator('#encerrar').tap(); await segundos(8);
+  exigir((await t.locator('#tela-tempo').textContent()).includes('O limite de hoje acabou') && await t.locator('#tela-tempo').isVisible(), 'o fim por limite nao avisou');
   exigir(await t.locator('#jogar').isHidden() && (await t.locator('#tela-titulo').textContent()).startsWith('Onda'), 'o fim por limite nao mostrou o resultado, ou deixou jogar de novo');
   await t.screenshot({ path: join(fotos, 'site-jogo-limite-fim.png') });
-  await t.goto('about:blank'); await t.goto(base + '/jogar/brasa/#direto=1'); await t.locator('#tela-tempo').waitFor({ timeout: 40000 });
-  exigir(await t.locator('#jogar').isHidden(), 'abriu partida nova depois do limite');
+  await jogar(); exigir(await t.locator('#tela').isVisible() && await t.locator('#jogar').isHidden(), 'abriu partida nova depois do limite');
   exigir(!errosTempo.length, `tempo: ${errosTempo.join(' | ')}`); await t.close();
   // Teclado: o primeiro Tab mostra o atalho e ele leva ao conteudo.
   await p.goto(base + '/'); await p.keyboard.press('Tab');
