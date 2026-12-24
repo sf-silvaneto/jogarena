@@ -68,17 +68,26 @@ async function pagina(caminho, nome, viewport) {
     await p.getByRole('button', { name: 'Celular', exact: true }).click();
     exigir(await p.locator('.figurinha').count() === 2 && await p.locator('.vaga').count() === 0, `${onde}: o filtro de celular esta errado`);
     await p.getByRole('button', { name: 'Todos', exact: true }).click(); exigir(await p.locator('.figurinha').count() === 3, `${onde}: o filtro nao voltou`);
+    // Categoria, busca sem acento e favoritos, que passam para a frente e continuam depois de recarregar.
+    const jogos = async () => (await p.locator('.figurinha h3').allTextContents()).join(), botao = n => p.locator('.procurar').getByRole('button', { name: n, exact: true }), busca = p.getByRole('searchbox');
+    await botao('Corrida').click(); exigir(await jogos() === 'Poeira,Cerejeira Drift', `${onde}: categoria errada`); await botao('Todas').click();
+    await busca.fill('ESTRATEGIA'); exigir(await jogos() === 'Brasa', `${onde}: a busca nao ignora acentos`);
+    await busca.fill('xadrez'); await p.getByText('Nenhum jogo combina').waitFor(); await p.getByRole('button', { name: 'Ver todos os jogos' }).click(); exigir(await p.locator('.figurinha').count() === 3 && await p.locator('.vaga').count() === 3, `${onde}: a busca nao voltou`);
+    await botao('Favoritos').click(); await p.getByText('ainda não tem favoritos').waitFor(); await botao('Todas').click();
+    await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Poeira,Brasa,Cerejeira Drift' && new URL(p.url()).pathname === '/', `${onde}: o favorito nao foi para a frente`);
+    await p.reload(); await p.waitForFunction(() => document.querySelector('.figurinha h3').textContent === 'Poeira', null, { timeout: 5000 }); await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Brasa,Poeira,Cerejeira Drift', `${onde}: o favorito nao saiu`);
+    exigir(await p.locator('.provas li:visible').count() === (celular ? 2 : 3), `${onde}: desafios errados para o aparelho`);
   }
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
     h1: document.querySelectorAll('h1').length,
-    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .filtros button')].filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
+    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .filtros button, .favorito, .procurar input')].filter(a => a.checkVisibility()).filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
     cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
     links: [...document.querySelectorAll('a:not(.pular)')].map(a => a.href),
   }), viewport.width);
   exigir(d.sobra <= 0, `${onde}: passa ${d.sobra}px da largura da tela`);
   exigir(!d.cortados.length, `${onde}: texto cortado em ${d.cortados.join(', ')}`);
-  const fora = await p.evaluate(() => [...document.querySelectorAll('.desafio, .figurinha')].flatMap(c => { const k = c.getBoundingClientRect(); return [...c.querySelectorAll('h2, h3, p, a')].filter(e => { const r = e.getBoundingClientRect(); return r.left < k.left - 1 || r.right > k.right + 1 || r.top < k.top - 1 || r.bottom > k.bottom + 1; }).map(e => e.textContent); }));
+  const fora = await p.evaluate(() => [...document.querySelectorAll('.desafio, .figurinha')].flatMap(c => { const k = c.getBoundingClientRect(); return [...c.querySelectorAll('h2, h3, p, a')].filter(e => e.checkVisibility()).filter(e => { const r = e.getBoundingClientRect(); return r.left < k.left - 1 || r.right > k.right + 1 || r.top < k.top - 1 || r.bottom > k.bottom + 1; }).map(e => e.textContent); }));
   exigir(!fora.length, `${onde}: texto fora do cartao em ${fora.join(', ')}`);
   exigir(d.h1 === 1, `${onde}: deveria ter um titulo principal`);
   exigir(!d.baixos.length, `${onde}: toque menor que 44px em ${d.baixos.join(', ')}`);
@@ -116,7 +125,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }));
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.hoje.map(l => [l.jogo, l.vezes]));
@@ -220,7 +229,7 @@ try {
   await p.getByRole('button', { name: 'Tema escuro', pressed: true }).waitFor({ timeout: 5000 });
   exigir(await p.evaluate(() => document.documentElement.dataset.tema) === 'escuro', 'o tema escolhido nao ficou salvo');
   // O portal e o jogo calculam o mesmo desafio do dia.
-  await p.locator('.desafio a').click(); await p.waitForURL('**/jogar/brasa/#semente=*');
+  await p.locator('.desafio .botao').first().click(); await p.waitForURL('**/jogar/brasa/#semente=*');
   // Do portal, a partida comeca sem pedir outro "Jogar"; a pausa oferece a saida.
   await p.locator('#load').waitFor({ state: 'detached', timeout: 40000 });
   exigir(await p.locator('#tela').isHidden(), 'o jogo pediu para tocar em Jogar de novo');
@@ -230,7 +239,7 @@ try {
   await p.locator('#continuar').click(); await p.locator('#pausa').waitFor({ state: 'hidden', timeout: 5000 });
   // No celular, o toque no desafio (fora da tela, precisa rolar) tambem abre o jogo.
   const c = await nav.newPage({ viewport: { width: 390, height: 640 }, isMobile: true, hasTouch: true });
-  await c.goto(base + '/'); await c.locator('.desafio a').tap({ timeout: 5000 });
+  await c.goto(base + '/'); await c.locator('.desafio .botao').first().tap({ timeout: 5000 });
   await c.waitForURL('**/jogar/brasa/#semente=*', { timeout: 10000 }); await c.close();
   // Portal e jogo fazem a mesma conta em volta da meia-noite de Brasilia, e as terras seguem a ordem do jogo.
   const fonte = readFileSync(join(raiz, 'jogos/brasa/src/63-partida.js'), 'utf8').match(/function sementeDoDia\(\) \{(.*)\}/)[1];
@@ -240,13 +249,21 @@ try {
     await q.clock.setFixedTime(new Date(hora));
     await q.addInitScript(d => localStorage.setItem('brasa.desafio', `${d}:9`), noJogo);
     await q.goto(base + '/');
-    await q.getByText('Hoje você chegou à onda 9').waitFor({ timeout: 5000 });
-    const convite = decodeURIComponent(await q.getByRole('link', { name: 'Desafiar no WhatsApp' }).getAttribute('href'));
+    await q.getByText('Vencido: onda 9').waitFor({ timeout: 5000 });
+    const convite = decodeURIComponent(await q.getByRole('link', { name: 'Desafiar no WhatsApp em Brasa' }).getAttribute('href'));
     const texto = new Function('r', readFileSync(join(raiz, 'jogos/brasa/src/63-partida.js'), 'utf8').match(/function linkDoConvite\(r\) \{([\s\S]*?)\n\}/)[1])({ onda: 9, semente: noJogo });
     exigir(convite === decodeURIComponent(texto), 'o convite do site e diferente do convite do jogo');
-    exigir((await q.locator('.desafio strong').textContent()) === nomes[noJogo % nomes.length], `a terra do desafio em ${hora} nao e a do jogo`);
+    exigir((await q.locator('.provas strong').textContent()) === nomes[noJogo % nomes.length], `a terra do desafio em ${hora} nao e a do jogo`);
     await q.close();
   }
+  // Quem ja jogou: continua do ultimo jogo, ve o desafio vencido, os dias seguidos e as cartas, inclusive as de recordes antigos.
+  const v = await nav.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  await v.addInitScript(d => { const l = localStorage; l['jogarena.ultimo'] = 'poeira'; l['brasa.recorde'] = '11'; l['poeira.desafio'] = `${d}:8123`; l['jogarena.album'] ??= JSON.stringify({ cartas: { onca: d - 2 }, dias: [d - 1, d], vencidos: 2, hoje: { dia: d, jogos: ['poeira'] } }); }, dia);
+  await v.goto(base + '/'); await v.getByText('Vencido: 8.123 pontos').waitFor({ timeout: 5000 }); await v.getByText('2 dias seguidos').waitFor();
+  exigir(await v.locator('.continuar').getAttribute('href') === '/jogar/poeira/#direto=1' && await v.locator('.provas .botao').nth(1).getAttribute('href') === `/jogar/poeira/#dia=${dia}&direto=1`, 'continuar ou o desafio do Poeira abre o endereco errado');
+  exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a pagina de quem ja jogou passa da largura');
+  await v.getByRole('link', { name: 'Minhas cartas (4 de 22)' }).tap(); await v.locator('.carta.ganha', { hasText: 'Guarda da brasa' }).waitFor({ timeout: 5000 });
+  exigir(await v.locator('.carta').count() === 22 && await v.locator('.carta.ganha').count() === 4, 'cartas erradas'); await v.close();
   // Convite: mostra a onda a bater. Valor estranho no endereco e ignorado.
   for (const [resto, texto] of [['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
     await p.goto('about:blank'); await p.goto(`${base}/jogar/brasa/#${resto}`);

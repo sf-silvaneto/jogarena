@@ -113,3 +113,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 #tutorial>div>.tt-fim{background:#2b0f3a}
 button.link{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
 #tutorial .forte{max-width:none;margin:0}
+#ganhou{color:#ffe9b8;font-weight:600}
+#ganhou a{display:block;width:max-content;margin:auto;padding:11px 4px;color:inherit}
+#meta{position:absolute;left:var(--e);top:calc(var(--c) + 50px);margin:0;font-size:15px;font-weight:700;text-shadow:0 1px 3px #2b0f3a}
+.com-toque #meta{top:calc(var(--c) + 94px)}

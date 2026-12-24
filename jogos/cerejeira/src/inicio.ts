@@ -1,12 +1,13 @@
 // Abertura: aviso no celular, mapa visto de cima e carga da pista. O jogo em 3D so entra depois, em jogo.ts.
 import './jogo.css'
+import { cartaDoDia } from '../../album.ts'
 import { criarTutorial } from '../../tutorial.ts'
 import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
-import { $, avisar, HASH, META, numero } from './telas.ts'
+import { $, avisar, DESAFIO, DIA, HASH, META, numero } from './telas.ts'
 
 // O iPad pode se apresentar como Mac.
 const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
@@ -16,7 +17,7 @@ const tutorial = criarTutorial('cerejeira', () => lerControle() ? 'controle' : '
 const parar = new AbortController()
 const fracao = (f: number) => carga.style.setProperty('--ready', String(f))
 
-let largada = 0, comecou = false, baixa: Promise<void> | undefined
+let largada = DIA ? DESAFIO.largada * length : 0, comecou = false, baixa: Promise<void> | undefined
 /** Baixa os arquivos da pista uma vez so. O que falhar aqui e pedido de novo na hora de jogar. */
 function baixar() {
   baixa ??= import('./materials.ts').then(m => m.preloadScene(parar.signal, f => fracao(.05 + .65 * f)))
@@ -56,7 +57,7 @@ function mostrarMapa() {
   comandos.open = innerWidth > 900 && innerHeight > 580
   document.body.classList.add('mapping')
   mapa.hidden = false
-  escolher(0)
+  escolher(largada)
   let escala = 1
   new ResizeObserver(() => {
     escala = Math.min(mapa.clientWidth / mapWidth, mapa.clientHeight / mapHeight)
@@ -67,7 +68,7 @@ function mostrarMapa() {
   mapa.addEventListener('click', e => {
     const r = aerea.getBoundingClientRect()
     const s = pickRoad(mapPoint(0).set((e.clientX - r.left) / escala, (e.clientY - r.top) / escala), Math.max(22, 14 / escala))
-    if (s !== undefined) escolher(s % length)
+    if (s !== undefined && !DIA) escolher(s % length)
   })
   // Economia de dados: nada e baixado antes de a pessoa tocar em Jogar.
   const rede = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
@@ -79,6 +80,7 @@ function comecar() {
   if (!document.createElement('canvas').getContext('webgl2'))
     return avisar('Este navegador não abre o jogo em 3D', 'Atualize o navegador ou ligue a aceleração de vídeo nas configurações dele.', 'Escolher outro jogo', '/')
   if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`; $('convite').hidden = false }
+  else if (DIA) { $('convite').textContent = `Desafio do dia: faça ${numero(DESAFIO.meta)} pontos largando daqui e ganhe a carta ${cartaDoDia(DIA).nome}.`; $('convite').hidden = false }
   else if (Number(ler('cerejeira.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('cerejeira.recorde')))} pontos`; $('convite').hidden = false }
   const fim = tempoAcabou()
   if (fim) { $('jogar').hidden = true; $('peso').textContent = `${fraseDoTempo()} O limite de hoje acabou. Até amanhã!` }

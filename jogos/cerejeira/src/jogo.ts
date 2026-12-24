@@ -1,4 +1,5 @@
 // A corrida: monta o mundo do Fuji Drift, dirige, conta os pontos e mostra pausa e resultado.
+import { comecou, conviteDaCorrida, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts'
 import { contarJogada } from '../../contar.ts'
 import * as T from 'three'
 import { chaseCamera, drivingPose, renderCar } from './chase.ts'
@@ -19,13 +20,12 @@ import { renderScale } from './resolution.ts'
 import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
-import { $, avisar, META, numero, relogio, TESTE } from './telas.ts'
+import { $, avisar, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
 import { installTerrainOcclusion } from './visibility.ts'
 import { buildWorld, worldRenderer } from './world.ts'
 
 const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 'Bronze']]
-const convite = (pontos: number) => `https://wa.me/?text=${encodeURIComponent(`Fiz ${numero(pontos)} pontos derrapando no Cerejeira Drift. Duvido você passar! Abra no computador: https://jogarena.pages.dev/jogar/cerejeira/#meta=${pontos}`)}`
 
 export async function abrir(som: ReturnType<typeof sound>, largada: number, progresso: (f: number) => void) {
   const canvas = document.querySelector('canvas')!
@@ -53,6 +53,9 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   let car = spawn(largada), previous = { ...car }, lap = new Lap(largada)
   let fase: 'corrida' | 'fim' = 'corrida', pausado = false, esgotou = false, elapsed = 0, giro = 0
   let recorde = Math.max(0, Number(ler('cerejeira.recorde')) || 0)
+  let vale = false
+  $('meta').hidden = !META && !DIA
+  $('meta').textContent = `Meta: ${lerValor('cerejeira', META ? META + 1 : DESAFIO.meta)}`
   let robo: ((tick: number) => Input) | undefined
   const keys = new Set<string>()
   let input = drivingInput(keys)
@@ -87,6 +90,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   function iniciar() {
     if (tempoAcabou()) return mostrarTempoNoFim()
     zerar()
+    vale = DIA === diaDeHoje()
+    comecou('cerejeira')
     fase = 'corrida'
     pausado = false
     som.unlock()
@@ -142,8 +147,11 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('n-medalha').textContent = MEDALHAS.find(([n]) => r.points >= n)?.[1] ?? 'Nenhuma'
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`
     $('recorde').hidden = novo || !recorde
-    $<HTMLAnchorElement>('desafiar').href = convite(r.points)
+    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('cerejeira', r.points, DIA || null)
     $('desafiar').hidden = r.points < 1
+    const frase = fraseDoResultado('cerejeira', registrar('cerejeira', r.points, vale ? DIA : null))
+    $('ganhou').hidden = !frase
+    $('ganhou').firstChild!.textContent = frase + ' '
     mostrarTempoNoFim()
     mostrar()
   }

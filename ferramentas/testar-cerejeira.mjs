@@ -69,14 +69,15 @@ async function corrida() { // teclado e controle, uma volta inteira
   await fim(); console.log(`ok  cerejeira: volta inteira em ${(e.ticks / 120).toFixed(0)} s, teclado e controle`);
 }
 async function limite() {
-  const { p, pronto, fim } = await abrir('#direto=1', d => { if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
+  const { p, pronto, fim } = await abrir(`#direto=1&dia=${dia}`, d => { if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
   await pronto(); await p.keyboard.down('ArrowUp'); await p.locator('#esgotou').waitFor({ timeout: 15000 }).catch(() => { throw new Error('o limite nao parou a corrida'); }); await p.keyboard.up('ArrowUp');
   await p.keyboard.press('p'); exigir((await estado(p)).pausado && !(await p.isVisible('#continuar')), 'a tecla P fura o limite');
   await p.click('#mais-tempo'); await p.waitForTimeout(500); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
   await p.evaluate(d => localStorage.setItem('jogarena.tempo', `${d}:1300:5`), dia); await p.locator('#encerrar').waitFor({ timeout: 8000 });
   exigir(!(await p.isVisible('#mais-tempo')), 'pediu mais tempo duas vezes'); await p.click('#encerrar');
   exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#de-novo')) && (await p.textContent('#fim-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia');
-  await fim(); console.log('ok  cerejeira: limite de tempo');
+  exigir((await p.textContent('#ganhou')).includes('desafio de hoje') && (await p.getAttribute('#desafiar', 'href') ?? '').includes(encodeURIComponent(`&dia=${dia}`)) && await p.evaluate(d => localStorage.getItem('cerejeira.desafio').startsWith(d + ':') && localStorage.getItem('jogarena.ultimo') === 'cerejeira', dia), 'o desafio do dia nao foi guardado'); await p.screenshot({ path: join(fotos, 'cerejeira-desafio.png') });
+  await fim(); console.log('ok  cerejeira: limite de tempo e desafio do dia');
 }
 try {
   await Promise.all([celular(), mapa()]);

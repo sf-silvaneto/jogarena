@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { Brasa } from './paginas/Brasa';
+import { Cartas } from './paginas/Cartas';
 import { Cerejeira } from './paginas/Cerejeira';
 import { Inicio } from './paginas/Inicio';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
@@ -44,6 +45,11 @@ export const paginas: Record<string, Pagina> = {
     Componente: Cerejeira, arquivo: 'jogos/cerejeira/index.html', endereco: '/jogos/cerejeira/', capa: 'img/capa-cerejeira-link.jpg', capaTexto: 'Cena do jogo Cerejeira Drift: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
     titulo: 'Cerejeira Drift: como jogar | Jogarena',
     descricao: 'Comandos e requisitos de Cerejeira Drift, jogo grátis de derrapagem em 3D para computador.',
+  },
+  cartas: {
+    Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
+    titulo: 'Minhas cartas | Jogarena',
+    descricao: 'Vença desafios do dia nos jogos da Jogarena e junte cartas de bichos do Brasil. Grátis e sem sorteio.',
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,

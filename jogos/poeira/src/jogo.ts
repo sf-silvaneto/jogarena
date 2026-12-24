@@ -11,6 +11,7 @@ import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type 
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
 import { criarSom } from './som.ts';
+import { cartaDoDia, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
@@ -23,7 +24,8 @@ const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 
 const TETO = 480; // segundos: depois disso a corrida termina com o que ja foi feito
 const numero = (n: number) => Math.round(n).toLocaleString('pt-BR');
 const relogio = (ms: number) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const convite = (pontos: number) => `https://wa.me/?text=${encodeURIComponent(`Fiz ${numero(pontos)} pontos derrapando no Poeira. Duvido você passar! https://jogarena.pages.dev/jogar/poeira/#meta=${pontos}`)}`;
+/** Dia do desafio que veio no endereco, ou zero. O link de ontem ainda larga no mesmo lugar, mas nao vale carta. */
+const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0)), DESAFIO = desafioDe('poeira', DIA);
 
 function semJogo(motivo: string) {
   const c = $('carga'); c.hidden = false; c.replaceChildren(motivo, document.createElement('br'));
@@ -102,11 +104,12 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira');
+    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira');
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
-  let ultimoNumero = 0;
+  let ultimoNumero = 0, vale = false;
+  $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
   function terminar() {
     fase = 'fim'; guardarTempo(); const r = volta.result, novo = r.points > recorde, completa = volta.finished;
     if (novo) { recorde = r.points; gravar('poeira.recorde', String(recorde)); }
@@ -117,7 +120,8 @@ function comecar() {
       : novo && r.points > 0 ? 'Novo recorde! Você nunca levantou tanta poeira.' : !completa ? 'A volta não terminou, mas os pontos valem.' : proxima ? `Faltam ${numero(proxima[0] - r.points)} pontos para a medalha de ${proxima[1].toLowerCase()}.` : 'Volta de mestre!';
     $('numeros').hidden = false; $('n-tempo').textContent = relogio(r.ms); $('n-metros').textContent = `${numero(r.distance)} m`; $('n-medalha').textContent = m ?? 'Nenhuma';
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = !(recorde > 0) || novo;
-    $<HTMLAnchorElement>('desafiar').href = convite(r.points); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
+    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('poeira', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
+    const frase = fraseDoResultado('poeira', registrar('poeira', r.points, vale ? DIA : null)); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
     guia = piloto(estilos.bom, 7); mostrarTelas(); som.apito(880, .4);
   }
   /** Mostra o tempo de hoje na tela de inicio e na de resultado. Devolve verdadeiro se o limite acabou. */
@@ -235,6 +239,7 @@ function comecar() {
 
   let ultimo = 0;
   const quadro = (agora: number) => { const ms = Math.min(250, agora - (ultimo || agora)); ultimo = agora; avancar(Math.min(.1, ms / 1000)); desenhar(ms / 1000); if (ms && !pausado) cuidarDoQuadro(ms); };
+  if (DIA && !META) $('texto').textContent = `Desafio do dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.`;
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`;
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }
   avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();

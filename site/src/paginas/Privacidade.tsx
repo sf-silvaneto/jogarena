@@ -14,7 +14,9 @@ export function Privacidade() {
         <h2>Se você só joga</h2>
         <p>Estas coisas ficam guardadas só no seu aparelho, e a Jogarena não as recebe:</p>
         <ul>
-          <li>seu recorde e até onde você chegou no desafio do dia;</li>
+          <li>seu recorde e até onde você chegou nos desafios do dia;</li>
+          <li>suas cartas e os dias em que você venceu desafios;</li>
+          <li>seus jogos favoritos e o último que você abriu;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
           <li>se você deixou o som ligado ou desligado;</li>

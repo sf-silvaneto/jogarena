@@ -37,6 +37,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #tela h1{margin:0;font-size:clamp(64px,17vmin,132px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
 #tela h1.fim{font-size:clamp(52px,13vmin,104px)}
 #tela p{margin:16px 0 0;text-wrap:balance}
+#ganhou{margin-top:8px;color:#ffe2a0}#ganhou a{display:block;width:max-content;margin:auto;padding:11px 4px;color:inherit}
 #recorde{color:#e8b04a;font-weight:650}
 #jogar{margin-top:22px;min-width:200px;min-height:56px;padding:0 32px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font-family:inherit;font-size:21px;font-weight:750;line-height:1;cursor:pointer;touch-action:manipulation}
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}#desafiar:hover{background:#ffd9a822}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
@@ -74,6 +75,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <h1 id="tela-titulo">Brasa</h1>
 <p id="tela-texto">Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
 <p id="recorde" hidden></p>
+<p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
 <section id="ranking" aria-label="Ranking de hoje" hidden>
 <div id="rk-escolha">
 <p>Entre no ranking de hoje como</p>

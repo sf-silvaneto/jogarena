@@ -71,6 +71,7 @@ async function desafio() {
   await p.evaluate(() => { let n = 0; while (!__cw.G.ultima && n++ < 40000) __cw.step(1 / 30); });
   const [fim, salvo] = await p.evaluate(() => [__cw.G.ultima, localStorage.getItem('brasa.desafio')]);
   exigir(fim && salvo === `${dia}:${fim.onda}`, `desafio do dia nao foi guardado: ${salvo}`);
+  await p.evaluate(() => { for (let i = 0; i < 160; i++) __cw.step(1 / 30); }); await p.locator('#ganhou', { hasText: 'desafio de hoje' }).waitFor({ timeout: 5000 }); await p.screenshot({ path: join(fotos, 'brasa-desafio.png') });
   console.log(`ok  desafio do dia: onda ${fim.onda} guardada`);
 }
 

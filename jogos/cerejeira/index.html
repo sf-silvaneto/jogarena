@@ -37,6 +37,7 @@
         <span id="lap-clock"></span>
         <span id="lap-distance"></span>
       </div>
+      <p id="meta" hidden></p>
       <progress id="lap-progress" max="1" value="0" aria-label="Quanto da volta já foi"></progress>
     </div>
     <svg id="speedometer" viewBox="-120 -120 240 240" aria-label="Velocidade e rotação do motor">
@@ -118,6 +119,7 @@
       <p id="texto"></p>
       <dl id="numeros"><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
       <p id="recorde" hidden></p>
+      <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
       <button id="de-novo" class="forte" type="button">Jogar de novo</button>
       <a id="desafiar" class="fraco" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
       <a class="sair" id="fim-sair" href="/">Voltar à Jogarena</a>

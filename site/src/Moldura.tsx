@@ -12,7 +12,7 @@ function BotaoTema() {
   );
 }
 
-type Atual = 'jogos' | 'sobre';
+type Atual = 'jogos' | 'cartas' | 'sobre';
 
 export function Topo({ atual }: { atual?: Atual }) {
   return (
@@ -24,7 +24,7 @@ export function Topo({ atual }: { atual?: Atual }) {
       </a>
       <nav aria-label="Principal">
         <a href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
-        <a href="/sobre/" aria-current={atual === 'sobre' ? 'page' : undefined}>Sobre</a>
+        <a href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
       </nav>
       <BotaoTema />
     </header>
@@ -52,6 +52,7 @@ export function Rodape() {
         <a href="/jogos/brasa/">Como jogar Brasa</a>
         <a href="/jogos/poeira/">Como jogar Poeira</a>
         <a href="/jogos/cerejeira/">Como jogar Cerejeira Drift</a>
+        <a href="/sobre/">Sobre</a>
         <a href="/tempo/">Tempo de jogo</a>
         <a href="/privacidade/">Privacidade</a>
         <a href="/sobre/#denuncias">Denúncias</a>

@@ -61,7 +61,7 @@ a.botao.escuro:hover{background:var(--suave)}
 /* desafio do dia: um convite com canhoto */
 .desafio{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);overflow:hidden;border-radius:22px;background:var(--convite);color:#fff}
 .desafio .arte{order:1;min-height:300px;border-radius:0;border-left:4px dashed var(--fundo);background:none}
-.desafio .arte img{object-position:50% 40%}
+.desafio .arte img{inset:0 0 44px;height:calc(100% - 44px);padding:clamp(8px,2vw,26px);object-fit:contain}
 .desafio::before,.desafio::after{content:"";position:absolute;z-index:1;left:60%;width:32px;height:32px;margin:-16px -14px;border-radius:50%;background:var(--fundo)}
 .desafio::before{top:0}
 .desafio::after{top:100%}
@@ -69,8 +69,40 @@ a.botao.escuro:hover{background:var(--suave)}
 .chamado{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:clamp(20px,3.4vw,44px)}
 .chamado h2{color:#ffc933;font-size:clamp(38px,5vw,64px)}
 .chamado p{max-width:34em}
-.marca-do-dia{color:#ffe9b8;font-size:20px;font-weight:700}
-.chamado .acoes{margin-top:4px}
+.marca-do-dia{color:#ffe9b8;font-weight:700}
+.marca-do-dia a{display:inline-block;padding:9px 0}
+.provas{align-self:stretch;margin:0;padding:0;list-style:none}
+.provas li{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px 0;border-top:2px solid #ffffff2e}
+.provas li>div{flex:1}
+.provas h3{font-size:19px}
+.provas p{font-size:16px;line-height:1.35}
+.provas .botao{flex:none;min-height:48px;min-width:104px;padding:0 18px;font-size:18px}
+.resumo-cartas a{display:inline-block;padding:9px 0;font-weight:650}
+@media(hover:none) and (pointer:coarse){.so-computador,.continuar.so-computador{display:none!important}}
+
+/* continue jogando */
+.continuar{display:flex;align-items:center;gap:14px;max-width:460px;margin-bottom:18px;padding:8px 14px 8px 8px;border-radius:14px;background:var(--folha);font-size:17px;line-height:1.3;text-decoration:none}
+.continuar:hover strong{text-decoration:underline}
+.continuar img{flex:none;width:72px;height:54px;object-fit:cover;border-radius:8px}
+.continuar span{flex:1}
+.continuar small{display:block;color:var(--suave);font-size:15px}
+.continuar svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* minhas cartas */
+.cartas{padding-top:clamp(16px,3vw,40px)}
+.cartas h1{font-size:clamp(46px,7vw,84px)}
+.cartas h2{margin-top:52px;font-size:clamp(32px,4vw,46px)}
+.cartas .acoes{margin-top:28px}
+.cartas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px;margin-top:22px;padding:0;list-style:none}
+.carta{padding:12px 12px 16px;border:2px dashed var(--linha);border-radius:16px;background:var(--vaga);text-align:center}
+.carta img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;filter:grayscale(1);opacity:.4}
+.carta.bicho img{padding:10px;object-fit:contain}
+.carta h3{margin-top:12px}
+.carta p{margin-top:4px;font-size:16px;line-height:1.35}
+.carta.ganha{border:2px solid transparent;background:var(--folha);box-shadow:0 10px 22px -10px var(--sombra)}
+.carta.ganha img{filter:none;opacity:1}
+.carta.ganha.bicho img{background:#4a2566}
+.carta img[src$="caramelo.svg"]{padding:8px;object-fit:contain}
 .desafio a:focus-visible{outline-color:#ffe9b8}
 
 /* álbum: figurinha colada na página, espaço vazio tracejado */
@@ -97,6 +129,16 @@ a.botao.escuro:hover{background:var(--suave)}
 .figurinha:active .arte{transform:rotate(0) scale(.985)}
 @media(hover:hover){.figurinha:hover .arte{transform:rotate(0) translateY(-4px)}}
 .vaga{grid-column:span 2}
+.procurar{display:grid;gap:8px;margin-top:16px}
+.procurar .filtros{margin:0}
+.procurar input{width:100%;max-width:420px;min-height:48px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:transparent;color:var(--tinta);font:inherit}
+.procurar input::placeholder{color:var(--suave);opacity:1}
+.procurar input:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.nada{margin-top:22px}
+.nada .botao{margin-top:14px}
+.favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff6e0;color:#d41f4c;cursor:pointer;touch-action:manipulation}
+.favorito svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.favorito[aria-pressed=true] svg{fill:currentColor}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .filtros button{min-height:44px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:none;color:var(--tinta);font-family:inherit;font-size:16px;font-weight:650;line-height:1.2;cursor:pointer}
 .filtros [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--folha)}
@@ -208,14 +250,18 @@ details p{max-width:42em;padding-bottom:20px}
   .caramelo{grid-area:2/2;width:92px;margin-right:0}
   .desafio,.album{margin-inline:-6px}
   .desafio{grid-template-columns:minmax(0,1fr);border-radius:18px}
-  .desafio .arte{order:0;min-height:0;height:140px;border-left:0;border-bottom:4px dashed var(--fundo)}
-  .desafio::before,.desafio::after{top:138px;left:0;width:26px;height:26px;margin:-13px}
+  .desafio .arte img{inset:6px auto 6px 14px;width:92px;height:calc(100% - 12px);padding:0}
+  .desafio .selo{left:118px;bottom:50%;max-width:calc(100% - 132px);transform:translateY(50%)}
+  .desafio .arte{order:0;min-height:0;height:104px;border-left:0;border-bottom:4px dashed var(--fundo)}
+  .desafio::before,.desafio::after{top:102px;left:0;width:26px;height:26px;margin:-13px}
   .desafio::after{left:100%}
   .chamado{gap:10px;padding:18px 20px 22px}
   .chamado p{line-height:1.45}
-  .chamado .acoes,.figurinha .acoes{align-self:stretch}
+  .provas .botao{min-width:92px;padding:0 14px}
+  .cartas ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .figurinha .acoes{align-self:stretch}
   .botao{padding-inline:16px}
-  .chamado .botao,.figurinha .botao{flex:1 1 100%}
+  .figurinha .botao{flex:1 1 100%}
   .figurinha{grid-column:1/-1;gap:16px}
   .figurinha .ajuda{margin-inline:auto}
   /* os espaços vazios viram linhas, para não alongar a página */
