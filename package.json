@@ -5,10 +5,25 @@
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {
-    "construir": "node ferramentas/construir-brasa.mjs",
+    "construir": "node ferramentas/construir-brasa.mjs && node ferramentas/construir-site.mjs",
     "construir:teste": "node ferramentas/construir-brasa.mjs --dev",
-    "testar": "npm run construir:teste && node ferramentas/testar-brasa.mjs",
+    "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
+    "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
     "abrir": "npm run construir && node ferramentas/servidor.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
 }

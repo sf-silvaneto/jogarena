@@ -19,6 +19,25 @@
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
 
+## Portal
+
+React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.mjs` gera cada página já em HTML dentro de `public/` (bom para o Google e para abrir rápido) e o React assume no navegador.
+
+| Arquivo em `site/src/` | Cuida de |
+| --- | --- |
+| `jogos.ts` | Cadastro dos jogos. Jogo novo entra aqui e vira um quadradinho |
+| `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
+| `paginas/` | O conteúdo de cada página |
+| `Moldura.tsx`, `site.css` | Topo, rodapé e estilo |
+| `cliente.tsx`, `gerar.tsx` | Entrada no navegador e geração do HTML |
+
+- O HTML gerado e `public/assets/` ficam fora do Git: a Cloudflare monta tudo a cada envio.
+- Sem `404.html`, a Cloudflare Pages responde a qualquer endereço errado com a página inicial.
+- `public/_headers` define segurança e cache. O servidor local não o aplica. Ao trocar uma imagem de `/img/`, mude o nome dela.
+- `X-Frame-Options: SAMEORIGIN` deixa só o próprio site abrir o jogo em `iframe`.
+- Preços, comandos e nomes em `paginas/Brasa.tsx` são copiados do jogo. Se mudarem lá, mude aqui.
+- O jogo continua em JavaScript puro, separado do portal.
+
 ## Partida
 
 - `G.demo` é verdadeiro na abertura e depois da derrota: o comandante automático joga ao fundo. Em partida de verdade ele não age.

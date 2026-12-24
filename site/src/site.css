@@ -1,0 +1,110 @@
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#17121d;color:#f6ead8;font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:#ffc48f;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}
+h1,h2{color:#ffd9a8;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px);font-weight:800}
+h3{font-size:20px;line-height:1.25}
+.faixa{padding:clamp(56px,8vw,104px) max(20px,5vw,calc((100% - 1240px)/2))}
+.intro{max-width:36em;margin-top:14px;color:#d8c9b4}
+
+/* topo e rodapé */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,5vw,calc((100% - 1240px)/2))}
+.topo a,.rodape a{display:inline-flex;align-items:center;min-height:44px}
+.topo nav{display:flex;gap:clamp(16px,3vw,32px)}
+.topo nav a{color:#f6ead8;text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+.marca{gap:10px;color:#fff4e2;font-size:22px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:28px;border-top:1px solid #3a2f42;color:#c9baa6;font-size:15px}
+.rodape nav{display:flex;flex-wrap:wrap;gap:0 24px}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 36px;border-radius:6px;background:#ff8a3c;color:#1a0d05;font-size:21px;font-weight:750;text-decoration:none}
+.botao:hover{background:#ffa05c}
+.botao:active{background:#e8762b}
+
+/* vitrine */
+.vitrine{padding-block:clamp(28px,5vw,60px) clamp(48px,7vw,88px)}
+.vitrine h1{font-size:clamp(34px,5vw,54px);font-weight:850}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px;padding:0;list-style:none}
+.cartao>*{position:relative;display:block;height:100%;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#2a2033;color:#fff4e2;text-decoration:none}
+.cartao img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 0}
+.cartao a img{transition:transform .25s ease-out}
+.cartao a:hover img{transform:scale(1.04)}
+.cartao a:hover{box-shadow:0 0 0 3px #ff8a3c}
+.cartao a:focus-visible{border-radius:10px}
+.legenda{position:absolute;inset:auto 0 0;display:grid;padding:44px 16px 14px;background:linear-gradient(#100c1500,#100c15cc 50%,#100c15f2);font-size:15px;line-height:1.35}
+.legenda strong{font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.legenda .aparelhos{color:#ffc48f}
+.selo{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:5px;background:#100c15e0;font-size:14px;font-weight:650}
+.selo.recorde{background:#ff8a3c;color:#1a0d05}
+.ajuda{margin-top:20px}
+.ajuda a{display:inline-flex;align-items:center;min-height:44px}
+
+/* capa */
+.capa{position:relative;display:flex;flex-direction:column;min-height:min(100svh,980px);isolation:isolate}
+.capa picture,.capa::before{position:absolute;inset:0;z-index:-1}
+.capa picture{z-index:-2}
+.capa picture img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
+.capa::before{content:"";background:linear-gradient(#17121dcc,#17121d00 22%,#17121d22 42%,#17121de6 80%,#17121d)}
+.chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
+.chamada h1{margin-left:-.055em;font-size:clamp(80px,15vw,176px);font-weight:850;letter-spacing:-.055em;line-height:.84}
+.chamada p{max-width:27em;margin-top:20px;font-size:18px;text-wrap:pretty}
+.chamada .botao{margin-top:24px}
+.chamada .nota{margin-top:14px;color:#d8c9b4;font-size:15px}
+
+/* torres */
+.torres{background:#2a1a1c}
+.lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px}
+.lista h3{color:#ffd9a8}
+.lista p{margin-top:8px}
+.lista .custo{color:#ffb070;font-weight:650;font-variant-numeric:tabular-nums}
+
+/* terras */
+.terras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.terras figure{position:relative;grid-column:span 2;overflow:hidden;border-radius:6px}
+.terras figure:nth-child(-n+2){grid-column:span 3}
+.terras img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.terras figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 14px;background:linear-gradient(#100c1500,#100c15e6);color:#fff4e2;font-size:19px;font-weight:700}
+
+/* comandos */
+.comandos{background:#211a29}
+.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.modos dl>div{display:contents}
+.modos dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin-top:16px}
+.modos dt{color:#ffc48f;font-weight:650}
+.modos .nota{margin-top:16px;color:#c9baa6;font-size:15px}
+.final{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;background:#ff8a3c}
+.final h2{color:#1a0d05}
+.final .botao{background:#1a0d05;color:#ffd9a8}
+.final .botao:hover{background:#38200f}
+.final a:focus-visible{outline-color:#1a0d05}
+
+/* páginas de texto */
+.texto{max-width:calc(42em + 40px);margin:0 auto;padding:clamp(32px,6vw,72px) 20px 88px}
+.texto h1{font-size:clamp(38px,7vw,56px);font-weight:850}
+.texto h2{margin-top:48px;font-size:26px;letter-spacing:-.02em}
+.texto p,.texto ul{margin-top:14px}
+.texto ul{padding-left:1.2em}
+.texto li+li{margin-top:8px}
+.texto .botao{margin-top:28px}
+
+@media(max-width:900px){
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* o primeiro ocupa a linha toda; se sobrar um sozinho no fim, ele tambem */
+  .cartao:first-child,.cartao:last-child:nth-child(even){grid-column:1/-1}
+  .cartao:first-child>*{aspect-ratio:3/2}
+  .cartao:last-child:nth-child(even)>*{aspect-ratio:2/1}
+  .cartao:last-child:nth-child(even) img{object-position:50% 58%}
+}
+@media(max-width:900px){.lista,.modos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .capa picture img{object-position:100% 0}
+  .lista,.modos{grid-template-columns:minmax(0,1fr)}
+  .lista{gap:24px}
+  .terras figure,.terras figure:nth-child(-n+2){grid-column:1/-1}
+  .chamada .botao,.final .botao{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cartao a img{transition:none}}

@@ -1,5 +1,5 @@
 // Joga uma partida inteira sozinho, em tamanho de computador e de celular, e falha se algo quebrar.
-//   npm install --no-save playwright-core     (uma vez)
+//   npm install     (uma vez)
 //   npm run testar
 // Usa o Google Chrome instalado. As imagens ficam em jogos/brasa/tools/shots/.
 import { mkdirSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
-catch { console.error('Falta o playwright-core. Rode: npm install --no-save playwright-core'); process.exit(1); }
+catch { console.error('Falta o playwright-core. Rode: npm install'); process.exit(1); }
 
 const jogo = join(dirname(fileURLToPath(import.meta.url)), '..', 'jogos', 'brasa');
 const fotos = join(jogo, 'tools', 'shots');
@@ -18,6 +18,9 @@ const args = process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '
 const nav = await chromium.launch({ channel: 'chrome', args });
 
 async function partida(nome, viewport, celular) {
+  try { await jogar(nome, viewport, celular); } catch (e) { throw new Error(`${nome}: ${e.message}`); }
+}
+async function jogar(nome, viewport, celular) {
   const ctx = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, deviceScaleFactor: celular ? 2 : 1 });
   const p = await ctx.newPage(), erros = [];
   p.on('pageerror', e => erros.push(e.message));
@@ -54,7 +57,12 @@ async function partida(nome, viewport, celular) {
 }
 
 try {
-  await partida('pc', { width: 1280, height: 720 }, false);
-  await partida('celular', { width: 390, height: 844 }, true);
+  // As duas partidas nao dependem uma da outra: rodam juntas.
+  const r = await Promise.allSettled([
+    partida('pc', { width: 1280, height: 720 }, false),
+    partida('celular', { width: 390, height: 844 }, true),
+  ]);
+  const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
+  exigir(!falhas.length, falhas.join(' | '));
 } catch (e) { console.error('FALHOU:', e.message); process.exitCode = 1; }
 finally { await nav.close(); }

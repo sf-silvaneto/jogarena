@@ -14,8 +14,11 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Etapa 2: portal e ranking
 
-- [ ] Telas de início, jogo, ranking e créditos
-- [ ] Banco e servidor
+- [x] Portal em React e TypeScript, com os jogos em quadradinhos
+- [x] Página de cada jogo, contato, créditos, privacidade e página de erro
+- [ ] Tela do ranking
+- [ ] Começar a partida pelo botão do controle (hoje precisa clicar em Jogar)
+- [ ] Banco e servidor, em TypeScript (Pages Functions e D1)
 - [ ] Ligar o aviso de início e fim da partida (o jogo já envia)
 - [ ] Apelido com filtro de nomes ofensivos
 - [ ] Regras contra trapaça

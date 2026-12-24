@@ -11,6 +11,7 @@
 <meta property="og:description" content="Construa torres e segure as ondas de monstros. Grátis, no celular ou no computador.">
 <meta property="og:url" content="https://jogarena.pages.dev/jogar/brasa/">
 <meta property="og:image" content="https://jogarena.pages.dev/capa-brasa.jpg">
+<link rel="canonical" href="https://jogarena.pages.dev/jogar/brasa/">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,8 +35,9 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #tela p{margin:16px 0 0;text-wrap:balance}
 #recorde{color:#e8b04a;font-weight:650}
 #jogar{margin-top:22px;min-width:200px;min-height:56px;padding:0 32px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font-family:inherit;font-size:21px;font-weight:750;line-height:1;cursor:pointer;touch-action:manipulation}
+#voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
-@media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}}
+@media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
 <body>
@@ -49,6 +51,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <p id="tela-texto">Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
 <p id="recorde" hidden></p>
 <button id="jogar" type="button">Jogar</button>
+<a id="voltar" href="/">Voltar à Jogarena</a>
 </div>
 </main>
 <script>/*__THREE__*/</script>

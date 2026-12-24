@@ -1,6 +1,6 @@
 # Jogarena
 
-Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com um jogo: **Brasa**, defesa de torre em 3D.
+Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com um jogo: **Brasa**, defesa de torre em 3D. O portal é React com TypeScript em `site/`; o jogo é JavaScript com three.js em `jogos/brasa/`.
 
 ## Antes de começar
 
@@ -13,13 +13,14 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 ## Comandos
 
 - `npm run construir`: monta a versão publicada.
-- `npm run testar`: joga uma partida inteira em tamanho de computador e de celular. Precisa do Chrome e, uma vez, de `npm install --no-save playwright-core`.
+- `npm run testar`: monta tudo, confere os tipos e as páginas e joga uma partida inteira em tamanho de computador e de celular. Precisa do Chrome e, uma vez, de `npm install`.
 - `npm run abrir`: servidor local, com endereço para testar no celular.
 
 ## Regras
 
 - **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Mudança grande ou arriscada vai em outra branch, que ganha um endereço de prévia.
-- Edite `jogos/brasa/src/`. Nunca edite `public/jogar/brasa/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
+- Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Jogo novo entra em `site/src/jogos.ts`.
+- Jogo: edite `jogos/brasa/src/`. Nunca edite `public/jogar/brasa/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
 - Os arquivos de `src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
 - Celular primeiro: teste em 390x844, alvos de toque com 44 px ou mais, e cuide do desempenho em aparelhos simples.
 - Português do Brasil em textos, commits e documentação. Letra nova na tela do jogo precisa existir em `70-pixelfont.js`.

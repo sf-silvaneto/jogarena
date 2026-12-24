@@ -1,0 +1,9 @@
+// Roda no navegador e dá vida ao HTML que já veio pronto do servidor.
+import { StrictMode } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { paginas } from './paginas';
+import './site.css';
+
+const raiz = document.getElementById('raiz');
+const pagina = paginas[raiz?.dataset.pagina ?? ''];
+if (raiz && pagina) hydrateRoot(raiz, <StrictMode><pagina.Componente /></StrictMode>);
