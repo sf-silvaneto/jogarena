@@ -30,6 +30,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Página de privacidade completa
 - [x] Nome do responsável, local do banco e prazos na página de privacidade
 - [ ] Revisão jurídica da privacidade, recomendada antes de abrir o ranking
+- [x] Selos de celular, computador e controle em cada jogo
 - [x] Tempo jogado no dia e limite opcional, só no aparelho (`/tempo/`)
 - [x] Versionamento com tarefas numeradas e testes automáticos no GitHub (`fluxo-git.md`)
 
