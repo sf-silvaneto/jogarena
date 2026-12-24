@@ -51,6 +51,7 @@ async function pagina(caminho, nome, viewport) {
   if (nome === 'inicio') {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
+    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle (em teste)', `${onde}: selos errados`);
     exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
   }
   const d = await p.evaluate(largura => ({

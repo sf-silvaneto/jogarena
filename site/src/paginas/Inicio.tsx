@@ -2,6 +2,7 @@ import { linkDoConvite, linkDoDesafio, terraDaSemente, useGuardado, useSementeDo
 import { jogos, type JogoFuturo, type JogoPronto } from '../jogos';
 import { Moldura } from '../Moldura';
 import { RankingDeHoje } from '../Ranking';
+import { Selos } from '../Selos';
 
 function DesafioDoDia() {
   const semente = useSementeDoDia();
@@ -42,6 +43,7 @@ function Figurinha({ jogo, numero }: { jogo: JogoPronto; numero: number }) {
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
         <p>{jogo.resumo}</p>
+        <Selos onde={jogo.onde} />
         {recorde > 0 && <p className="recorde">Seu recorde: onda{'\u00a0'}{recorde}</p>}
         <div className="acoes">
           {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}

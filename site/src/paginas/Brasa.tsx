@@ -1,5 +1,7 @@
 import { linkDoDesafio, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
+import { brasa } from '../jogos';
+import { Selos } from '../Selos';
 import { terras } from '../terras';
 
 const torres = [
@@ -34,6 +36,7 @@ export function Brasa() {
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
           <h1 translate="no">Brasa</h1>
           <p>Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
+          <Selos onde={brasa.onde} />
           <div className="acoes">
             <a className="botao" href="/jogar/brasa/#direto=1">Jogar</a>
             <a className="botao claro" href={linkDoDesafio(semente)}>Desafio do dia</a>
