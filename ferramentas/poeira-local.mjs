@@ -1,4 +1,4 @@
-// Abre a versao de teste do Poeira no Chrome. Usado pelo teste e pelas fotos.
+// Abre a versao de teste do Poeira ou do Fuji no Chrome. Usado pelos testes e pelas fotos.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
@@ -9,8 +9,9 @@ try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('Falta o playwright-core. Rode: npm install'); process.exit(1); }
 
 export const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pasta = join(raiz, 'jogos', 'poeira', 'teste'), tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-export async function abrirPoeira() {
+const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+export async function abrirPoeira(jogo = 'poeira') {
+  const pasta = join(raiz, 'jogos', jogo, 'teste');
   const servidor = createServer((q, r) => {
     const c = normalize(decodeURIComponent(q.url.split('?')[0])), f = join(pasta, c.endsWith('/') || c.endsWith('\\') ? c + 'index.html' : c);
     if (!f.startsWith(pasta) || !existsSync(f)) { r.writeHead(404); return r.end(); }

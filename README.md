@@ -1,6 +1,6 @@
 # Jogarena
 
-Jogos de navegador em português, com ranking e desafio do dia. São dois: **Brasa**, uma defesa de torre, e **Poeira**, uma corrida de derrapagem na terra.
+Jogos de navegador em português, com ranking e desafio do dia. São três: **Brasa**, uma defesa de torre, **Poeira**, uma corrida de derrapagem na terra, e **Fuji**, outra corrida, só para computador.
 
 **No ar:** https://jogarena.pages.dev
 
@@ -25,7 +25,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `npm run construir` | Monta o portal e o jogo em `public/` |
 | `npm run testar` | Joga uma partida inteira sozinho, em tamanho de computador e de celular, e confere as páginas do site |
 | `npm run testar:site` | Confere só as páginas: links, largura, tamanho dos botões e página de erro |
-| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/brasa/dev.html` e `jogos/poeira/teste/`) |
+| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/brasa/dev.html`, `jogos/poeira/teste/` e `jogos/fuji/teste/`) |
 
 ## Pastas
 
@@ -35,6 +35,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `public/` | O site como vai ao ar |
 | `jogos/brasa/src/` | Código do jogo Brasa |
 | `jogos/poeira/src/` | Código do jogo Poeira |
+| `jogos/fuji/` | Código, modelos e texturas do jogo Fuji |
 | `servidor/`, `functions/` | Servidor do ranking, na Cloudflare |
 | `ferramentas/` | Scripts de montagem e servidor de teste |
 | `docs/` | Escopo, etapas, detalhes técnicos, análise de mercado e como publicar |
@@ -43,4 +44,4 @@ Não edite `public/jogar/brasa/index.html` à mão: ele é gerado a partir de `j
 
 ## Licenças
 
-Brasa é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo, e Poeira usa partes do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, os dois sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.
+Brasa é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Fuji é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Poeira usa partes dele. Os dois originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.

@@ -50,9 +50,23 @@ export const poeira: JogoPronto = {
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
 
+export const fuji: JogoPronto = {
+  situacao: 'pronto',
+  id: 'fuji',
+  nome: 'Fuji',
+  imagem: '/img/fuji-figurinha.webp',
+  endereco: '/jogar/fuji/',
+  detalhes: '/jogos/fuji/',
+  resumo: 'Derrape em volta do lago, com visual de foto. Só para computador: baixa cerca de 90 MB na primeira vez.',
+  onde: { computador: 'sim', controle: 'em-teste' },
+  chaveRecorde: 'fuji.recorde',
+  lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
+};
+
 export const jogos: Jogo[] = [
   brasa,
   poeira,
+  fuji,
   { situacao: 'em-breve', id: 'barco', nome: 'Barco na tempestade', genero: 'Aventura no mar', imagem: '/img/vaga-barco.svg' },
   { situacao: 'em-breve', id: 'surfe', nome: 'Surfe', genero: 'Manobras na onda', imagem: '/img/vaga-surfe.svg' },
   { situacao: 'em-breve', id: 'ladeira', nome: 'Ladeira', genero: 'Descida de skate', imagem: '/img/vaga-ladeira.svg' },

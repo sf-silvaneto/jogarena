@@ -1,0 +1,320 @@
+// A corrida: monta o mundo do Fuji Drift, dirige, conta os pontos e mostra pausa e resultado.
+import * as T from 'three'
+import { chaseCamera, drivingPose, renderCar } from './chase.ts'
+import { circuit, driftAngle, Lap, maxTicks } from './competition.ts'
+import { lerControle, naCorrida } from './controle.ts'
+import { daylight, sunDirection, villageLight } from './daylight.ts'
+import { drive, slip, spawn, step, type Input } from './driving.ts'
+import { forestDust, gravelDust } from './dust.ts'
+import { V, windTime } from './geometry.ts'
+import { driveKeys, drivingInput } from './input.ts'
+import { readout, updateInstruments } from './instruments.ts'
+import { harbourMirror } from './lake.ts'
+import { filmFormat, lens } from './lens.ts'
+import { valley } from './light.ts'
+import { at, frame, lookoutDistance, meters } from './map.ts'
+import { bed, carShadow } from './materials.ts'
+import { renderScale } from './resolution.ts'
+import { roadStones } from './roadStones.ts'
+import type { sound } from './sound.ts'
+import { glassSpray } from './spray.ts'
+import { $, avisar, META, numero, relogio, TESTE } from './telas.ts'
+import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
+import { installTerrainOcclusion } from './visibility.ts'
+import { buildWorld, worldRenderer } from './world.ts'
+
+const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 'Bronze']]
+const convite = (pontos: number) => `https://wa.me/?text=${encodeURIComponent(`Fiz ${numero(pontos)} pontos derrapando no Fuji. Duvido você passar! Abra no computador: https://jogarena.pages.dev/jogar/fuji/#meta=${pontos}`)}`
+
+export async function abrir(som: ReturnType<typeof sound>, largada: number, progresso: (f: number) => void) {
+  const canvas = document.querySelector('canvas')!
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const renderer = worldRenderer(canvas)
+  canvas.addEventListener('webglcontextlost', () => {
+    renderer.setAnimationLoop(null)
+    som.update(undefined, 0, 1, [])
+    avisar('A placa de vídeo parou de responder', 'Feche outras abas pesadas e abra o jogo de novo.', 'Abrir de novo', location.href)
+  })
+  const { scene, sun, skyLight, sky, probe, props, time, roadMesh, flutter, showMeadow, vehicle, floatBoats, reflectMountains } = await buildWorld(renderer, progresso)
+  const warmSun = sun.color.clone(), clearSun = new T.Color(1, .801, .568)
+  const reflectBoats = harbourMirror(renderer, scene)
+  const spray = glassSpray(bed)
+  const photograph = lens(renderer, sun, spray)
+  const drawShadow = carShadow(vehicle.car, sunDirection)
+  const motes = forestDust(scene, sun.shadow)
+  const camera = new T.PerspectiveCamera(28, 1, .24, 11000)
+  roadStones(scene, roadMesh.geometry, camera)
+  const dust = gravelDust(renderer, scene, roadMesh.geometry, sun.shadow, spray, camera)
+  installTerrainOcclusion(scene, camera, props.cover.terrain)
+  const fog = new T.FogExp2(0xbde2fa, .00091)
+  const north = document.querySelector<SVGElement>('#north svg')!
+
+  let car = spawn(largada), previous = { ...car }, lap = new Lap(largada)
+  let fase: 'corrida' | 'fim' = 'corrida', pausado = false, esgotou = false, elapsed = 0, giro = 0
+  let recorde = Math.max(0, Number(ler('fuji.recorde')) || 0)
+  let robo: ((tick: number) => Input) | undefined
+  const keys = new Set<string>()
+  let input = drivingInput(keys)
+
+  // --- tamanho e qualidade: a resolucao cai sozinha quando o computador nao acompanha
+  const quality = renderScale()
+  let scale = 1, baseFov = 28
+  function pixelRatio() {
+    const pixels = innerWidth * innerHeight, full = Math.min(devicePixelRatio, 1.65, Math.sqrt(2304000 / pixels))
+    return Math.min(full, Math.max(Math.sqrt((scale < .7 ? 640000 : 900000) / pixels), full * scale))
+  }
+  function resize() {
+    renderer.setPixelRatio(pixelRatio())
+    renderer.setSize(innerWidth, innerHeight, false)
+    camera.aspect = innerWidth / innerHeight
+    // Janela baixa precisa de mais altura para a montanha aparecer.
+    baseFov = T.MathUtils.clamp(T.MathUtils.radToDeg(2 * Math.atan(Math.tan(T.MathUtils.degToRad(38)) / camera.aspect)), innerHeight <= 540 ? 52 : 47.5, 75)
+    camera.fov = baseFov
+    camera.updateProjectionMatrix()
+  }
+  addEventListener('resize', () => { resize(); if (pausado) desenhar(0) })
+
+  // --- corrida
+  function zerar(s = largada) {
+    car = spawn(s)
+    previous = { ...car }
+    lap = new Lap(s)
+    elapsed = giro = 0
+    keys.clear()
+    dust.clear()
+  }
+  function iniciar() {
+    if (tempoAcabou()) return mostrarTempoNoFim()
+    zerar()
+    fase = 'corrida'
+    pausado = false
+    som.unlock()
+    mostrar()
+    canvas.focus({ preventScroll: true })
+  }
+  function voltarParaPista() {
+    if (fase !== 'corrida' || pausado) return
+    const { mudLeft, mudRight } = car
+    car = Object.assign(spawn(car.s), { mudLeft, mudRight, recovered: true })
+    lap.advance(car, true)
+    previous = { ...car }
+    dust.clear()
+  }
+  function passo() {
+    if (fase !== 'corrida') return
+    input = robo ? robo(lap.ticks) : drivingInput(keys, document.hasFocus() ? lerControle() : undefined)
+    // O relogio so anda depois da primeira acelerada.
+    if (!robo && !lap.ticks && !input.throttle && !input.brake && !input.nitro) return
+    previous = { ...car }
+    const hit = drive(car, input)
+    lap.advance(car, hit)
+    if (car.recovered) { previous = { ...car }; dust.clear() }
+    if (lap.finished || lap.ticks >= maxTicks) terminar()
+  }
+  function simulate(dt: number) {
+    elapsed += dt
+    while (elapsed >= step) { elapsed -= step; passo() }
+    painel()
+  }
+  function painel() {
+    const r = lap.result
+    readout($('points'), numero(r.points))
+    readout($('combo'), lap.combo > 1 ? `${lap.combo.toLocaleString('pt-BR')}×` : '')
+    readout($('lap-clock'), relogio(r.ms))
+    readout($('lap-distance'), `${numero(r.distance)} m derrapando`)
+    $<HTMLProgressElement>('lap-progress').value = Math.max(0, lap.progress / circuit)
+    const a = driftAngle(car)
+    readout($('status'), !lap.ticks ? 'Acelere para começar' : a ? `Derrapando: ${Math.abs(a)}°` : car.forward < -.1 ? 'Ré' : '')
+  }
+  function terminar() {
+    fase = 'fim'
+    guardarTempo()
+    const r = lap.result, novo = r.points > recorde
+    if (novo) { recorde = r.points; gravar('fuji.recorde', String(recorde)) }
+    const proxima = [...MEDALHAS].reverse().find(([n]) => r.points < n)
+    $('titulo').textContent = `${numero(r.points)} ${r.points === 1 ? 'ponto' : 'pontos'}`
+    $('texto').textContent = META ? (r.points > META ? `Desafio vencido! Você passou os ${numero(META)} pontos.` : `Faltaram ${numero(META - r.points + 1)} pontos para vencer o desafio. Tente de novo!`)
+      : novo ? 'Novo recorde!' : !lap.finished ? 'A volta não terminou, mas os pontos valem.' : proxima ? `Faltam ${numero(proxima[0] - r.points)} pontos para a medalha de ${proxima[1].toLowerCase()}.` : 'Volta de mestre!'
+    $('n-tempo').textContent = relogio(r.ms)
+    $('n-metros').textContent = `${numero(r.distance)} m`
+    $('n-medalha').textContent = MEDALHAS.find(([n]) => r.points >= n)?.[1] ?? 'Nenhuma'
+    $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`
+    $('recorde').hidden = novo || !recorde
+    $<HTMLAnchorElement>('desafiar').href = convite(r.points)
+    $('desafiar').hidden = r.points < 1
+    mostrarTempoNoFim()
+    mostrar()
+  }
+  function mostrarTempoNoFim() {
+    const fim = tempoAcabou()
+    $('de-novo').hidden = fim
+    $('fim-tempo').hidden = !fim && jogouHoje() < 60
+    $('fim-tempo').textContent = fraseDoTempo() + (fim ? ' O limite de hoje acabou. Até amanhã!' : '')
+  }
+  function mostrar() {
+    document.body.classList.toggle('driving', fase === 'corrida')
+    if (fase === 'fim') document.body.classList.remove('clean')
+    $('fim').hidden = fase !== 'fim'
+    $('pausa').hidden = !pausado
+    if (pausado) {
+      $('esgotou').hidden = !esgotou
+      $('continuar').hidden = $('recomecar').hidden = esgotou
+      $('mais-tempo').hidden = !esgotou || !podePedirMais()
+      $('pausa-tempo').textContent = fraseDoTempo()
+      $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
+    } else if (fase === 'fim') $($('de-novo').hidden ? 'fim-sair' : 'de-novo').focus({ preventScroll: true })
+  }
+  function pausar(v: boolean) {
+    if (fase !== 'corrida' || (!v && esgotou) || v === pausado) return
+    pausado = v
+    keys.clear()
+    guardarTempo()
+    if (v) som.update(undefined, 0, 1, dust.patches)
+    else som.unlock()
+    mostrar()
+    if (!v) canvas.focus({ preventScroll: true })
+  }
+  Object.assign(naCorrida, { pausar: () => pausar(true), continuar: () => pausar(false), pista: voltarParaPista })
+
+  $('continuar').addEventListener('click', () => pausar(false))
+  $('recomecar').addEventListener('click', iniciar)
+  $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false) })
+  $('encerrar').addEventListener('click', () => { esgotou = pausado = false; terminar() })
+  $('de-novo').addEventListener('click', iniciar)
+  $('som').addEventListener('click', () => { som.alternar(); $('som').setAttribute('aria-pressed', String(!som.mudo)) })
+  addEventListener('blur', () => keys.clear())
+  addEventListener('keyup', e => keys.delete(e.code))
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || fase !== 'corrida') return
+    if (e.code === 'KeyP' || e.code === 'Escape') { if (!e.repeat) { e.preventDefault(); pausar(!pausado) } return }
+    if (pausado) return
+    if (driveKeys.has(e.code)) { e.preventDefault(); keys.add(e.code); som.unlock() }
+    else if (e.repeat) return
+    else if (e.code === 'KeyR') voltarParaPista()
+    else if (e.code === 'KeyH') document.body.classList.toggle('clean')
+  })
+  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) pausar(true) })
+  addEventListener('pagehide', guardarTempo)
+
+  // --- imagem
+  const forward = new V(), lastEye = new V()
+  let resting = 0
+  function positionCamera() {
+    const visto = renderCar(previous, car, elapsed / step), pose = drivingPose(visto)
+    if (calmo) { pose.rig.bank = 0; pose.rig.fovBoost = 0 }
+    vehicle.update(visto.s, pose, visto)
+    if (fase === 'corrida' && !document.body.classList.contains('clean')) updateInstruments(visto, input.brake)
+    // No fim, um passeio lento em volta do carro.
+    chaseCamera(camera, pose, giro, fase === 'fim' ? .12 : 0, Math.min(.84, .52 + camera.aspect * .22), baseFov)
+    ambiente()
+  }
+  function ambiente() {
+    camera.getWorldDirection(forward)
+    north.style.transform = `rotate(${Math.atan2(-forward.x, -forward.z)}rad)`
+    const shade = valley(camera.position), ridge = 1 - T.MathUtils.smoothstep(lookoutDistance(camera.position), 12, 72)
+    fog.density = .00123 + .0039 * shade - .00057 * ridge
+    fog.color.setRGB(.18 - .125 * shade, .26 - .186 * shade, .38 - .292 * shade)
+    daylight(camera.position, true)
+    sun.color.copy(warmSun).lerp(clearSun, villageLight.value)
+    sun.intensity = 5.65 + .83 * shade + .41 * villageLight.value
+    skyLight.intensity = 1.64 - .38 * shade + .24 * ridge - .13 * villageLight.value
+    scene.fog = fog
+  }
+  // Parado, reaproveita a lista do que aparece; os shaders continuam a animar.
+  const lastView = new T.Matrix4(), lastProjection = new T.Matrix4()
+  let lastDensity = -1
+  function selectScenery() {
+    if (fog.density === lastDensity && lastView.equals(camera.matrixWorld) && lastProjection.equals(camera.projectionMatrix)) return
+    lastDensity = fog.density
+    lastView.copy(camera.matrixWorld)
+    lastProjection.copy(camera.projectionMatrix)
+    showMeadow(camera)
+    props.cull(camera, fog.density)
+  }
+  function desenhar(dt: number, posicionar = positionCamera) {
+    posicionar()
+    const mata = valley(camera.position)
+    drawShadow(renderer)
+    dust.update(fase === 'corrida' ? dt : 0, vehicle.car, car)
+    som.update(fase === 'corrida' && !pausado ? car : undefined, mata, 1, dust.patches)
+    motes(time.value, mata, canvas.height)
+    floatBoats(time.value, camera.position)
+    flutter(time.value, camera.position, fase === 'corrida' ? car.forward : 0)
+    selectScenery()
+    reflectMountains(renderer, camera.position)
+    probe.update(vehicle.car)
+    sky.position.copy(camera.position)
+    reflectBoats(camera)
+    photograph(scene, camera, vehicle.car, dt, scale)
+  }
+
+  let last = 0
+  function quadro(now: number) {
+    now = Math.max(last, now)
+    const interval = (now - last) / 1000, dt = T.MathUtils.clamp(interval, 0, .1)
+    last = now
+    if (pausado) return // a ultima imagem continua na tela e a placa de video descansa
+    if (fase === 'corrida') {
+      if (lap.ticks) contarTempo(dt)
+      if (tempoAcabou()) { esgotou = true; pausar(true); return }
+      simulate(dt)
+    } else if (!calmo) giro += dt * .12
+    windTime.value = time.value = now / 1000
+    resting = lastEye.distanceToSquared(camera.position) < .00001 ? resting + dt : 0
+    lastEye.copy(camera.position)
+    const next = quality(interval, resting < .6)
+    if (next !== scale) {
+      scale = next
+      if (pixelRatio() !== renderer.getPixelRatio()) renderer.setPixelRatio(pixelRatio())
+    }
+    desenhar(dt)
+  }
+
+  // --- aquecimento: compila os materiais antes da largada, para nao engasgar na primeira curva
+  resize()
+  positionCamera()
+  selectScenery()
+  drawShadow(renderer)
+  reflectMountains(renderer, camera.position)
+  probe.update(vehicle.car)
+  sky.position.copy(camera.position)
+  const warmup = new T.WebGLRenderTarget(16, 16, filmFormat(renderer))
+  renderer.setRenderTarget(warmup)
+  await renderer.compileAsync(scene, camera)
+  renderer.render(scene, camera)
+  renderer.setRenderTarget(null)
+  warmup.dispose()
+  progresso(1)
+
+  if (TESTE) {
+    const { drivers, simulateLap } = await import('./laps.ts')
+    const gravados: Input[] = []
+    simulateLap(drivers.experienced, 1, false, (_, i) => { gravados.push({ ...i }) })
+    const solto = (t: number): Input => {
+      const veloz = Math.hypot(car.forward, car.sideways), p = at(car.s + Math.max(9, veloz * .75 + 4) / meters)
+      const erro = Math.sin(Math.atan2(p.x - car.x, car.z - p.z) - (car.yaw - slip(car)) - car.yawRate * .13)
+      const a = frame(car.s + 10 / meters).dir, b = frame(car.s + 35 / meters).dir, curva = Math.abs(a.x * b.z - a.z * b.x)
+      return { steer: Math.abs(erro) < .06 ? 0 : Math.sign(erro), throttle: veloz > 24 ? .3 : 1, brake: 0, nitro: false, handbrake: curva > .5 && veloz > 13 && Math.abs(slip(car)) < .2 && t % 120 < 30 }
+    }
+    Object.assign(window, { __fuji: {
+      estado: () => ({ fase, pausado, pontos: lap.result.points, progresso: lap.progress, ticks: lap.ticks, v: car.forward, s: car.s, angulo: driftAngle(car), giro: car.yaw, escala: scale, tri: renderer.info.render.triangles, chamadas: renderer.info.render.calls }),
+      /** Dirige sozinho, com a mesma fisica de quem joga. */
+      correr(seg: number, derrapar = false) { robo = derrapar ? solto : t => gravados[Math.min(t + 1, gravados.length - 1)]; for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); robo = undefined; painel() },
+      ir(s: number) { zerar(s); car.forward = 17 },
+      ligarRobo() { robo = t => gravados[Math.min(t + 1, gravados.length - 1)] },
+      /** Foto parada: gira em volta do carro e desenha alguns quadros para a imagem assentar. */
+      foto(giroCam: number, altura: number, perto = 0) {
+        renderer.setAnimationLoop(null)
+        for (let i = 0; i < 12; i++) desenhar(i ? 0 : 1 / 60, () => {
+          positionCamera()
+          chaseCamera(camera, drivingPose(car), giroCam, altura, .72, baseFov - perto)
+          ambiente()
+        })
+      }
+    } })
+  }
+  if (tempoAcabou()) { esgotou = true; terminar() } else iniciar()
+  last = performance.now()
+  renderer.setAnimationLoop(quadro)
+  await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)))
+}

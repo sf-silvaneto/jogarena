@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { Brasa } from './paginas/Brasa';
+import { Fuji } from './paginas/Fuji';
 import { Inicio } from './paginas/Inicio';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { Poeira } from './paginas/Poeira';
@@ -38,6 +39,11 @@ export const paginas: Record<string, Pagina> = {
     Componente: Poeira, arquivo: 'jogos/poeira/index.html', endereco: '/jogos/poeira/', capa: 'img/capa-poeira-link.jpg', capaTexto: 'Cena do jogo Poeira: um carro verde derrapa em uma estrada de terra vermelha',
     titulo: 'Poeira: como jogar | Jogarena',
     descricao: 'Comandos e dicas de Poeira, jogo grátis de corrida na terra em 3D no navegador.',
+  },
+  fuji: {
+    Componente: Fuji, arquivo: 'jogos/fuji/index.html', endereco: '/jogos/fuji/', capa: 'img/capa-fuji-link.jpg', capaTexto: 'Cena do jogo Fuji: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
+    titulo: 'Fuji: como jogar | Jogarena',
+    descricao: 'Comandos e requisitos de Fuji, jogo grátis de derrapagem em 3D para computador.',
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,

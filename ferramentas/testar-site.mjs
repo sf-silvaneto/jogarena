@@ -1,7 +1,7 @@
 // Abre as paginas do site em tamanho de celular e de computador e falha se algo quebrar.
 //   npm run testar:site     (precisa do Chrome)
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { readdirSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,14 +52,20 @@ async function pagina(caminho, nome, viewport) {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
     await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 5000 });
-    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === Array(2).fill('Celular,Computador,Controle (em teste)').join(), `${onde}: selos errados`);
+    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle (em teste),Celular,Computador,Controle (em teste),Computador,Controle (em teste)', `${onde}: selos errados`);
     exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
     exigir(await p.locator('.figurinha a[href="/jogar/poeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Poeira nao abre o jogo`);
+  }
+  if (nome === 'inicio') { // o filtro esconde o que nao funciona no aparelho
+    exigir(await p.locator('.figurinha a[href="/jogar/fuji/#direto=1"]').count() === 1, `${onde}: o quadradinho do Fuji nao abre o jogo`);
+    await p.getByRole('button', { name: 'Celular', exact: true }).click();
+    exigir(await p.locator('.figurinha').count() === 2 && await p.locator('.vaga').count() === 0, `${onde}: o filtro de celular esta errado`);
+    await p.getByRole('button', { name: 'Todos', exact: true }).click(); exigir(await p.locator('.figurinha').count() === 3, `${onde}: o filtro nao voltou`);
   }
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
     h1: document.querySelectorAll('h1').length,
-    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao')].filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
+    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .filtros button')].filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
     cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
     links: [...document.querySelectorAll('a:not(.pular)')].map(a => a.href),
   }), viewport.width);
@@ -103,7 +109,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/fuji/', 'fuji'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   for (let i = 0; i < telas.length; i += 2)
@@ -126,6 +132,13 @@ try {
   await p.locator('body[data-som=pronto]').waitFor({ timeout: 15000 });
   exigir(!(await p.evaluate(() => '__poeira' in window)), 'poeira publicado com atalhos de teste');
   exigir(!erros.length, `poeira publicado: ${erros.join(' | ')}`);
+  // O Fuji publicado: todos os arquivos existem e, com placa de video, a pista abre com as regras do site.
+  const listaFuji = readdirSync(join(raiz, 'public/jogar/fuji/assets')); exigir(listaFuji.length > 150, 'faltam arquivos do fuji');
+  if (!process.env.SEM_GPU) {
+    await p.goto(base + '/jogar/fuji/#direto=1'); await p.locator('body.driving').waitFor({ timeout: 90000 }); await p.locator('#loading').waitFor({ state: 'hidden', timeout: 60000 });
+    await p.locator('body').press('ArrowUp'); await p.locator('body[data-som=pronto]').waitFor({ timeout: 15000 });
+    exigir(!(await p.evaluate(() => '__fuji' in window)), 'fuji publicado com atalhos de teste'); exigir(!erros.length, `fuji publicado: ${erros.join(' | ')}`);
+  }
   await p.goto('about:blank'); // a partida aberta ocuparia o computador durante os outros testes
   // Ranking, do fim da partida ate apagar. Usa a montagem de teste para a partida correr depressa.
   const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000), dev = readFileSync(join(raiz, 'jogos/brasa/dev.html'), 'utf8');

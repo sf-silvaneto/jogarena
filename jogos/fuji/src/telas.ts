@@ -1,0 +1,28 @@
+// Pecas comuns da abertura e do jogo.
+export const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
+export const HASH = new URLSearchParams(location.hash.slice(1))
+/** Pontos do desafio recebido por link, ou zero. */
+export const META = Math.min(999999, Math.max(0, Math.floor(Number(HASH.get('meta'))) || 0))
+export const TESTE = import.meta.env.MODE === 'teste'
+export const numero = (n: number) => Math.round(n).toLocaleString('pt-BR')
+export const relogio = (ms: number) => {
+  const s = Math.floor(ms / 1000)
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+/** Para tudo e mostra um aviso com um caminho a seguir. Sem textos, e o aviso de celular que ja esta na pagina. */
+export function avisar(titulo?: string, texto?: string, acao?: string, destino?: string) {
+  document.body.className = ''
+  for (const id of ['loading', 'map', 'pausa', 'fim']) $(id).hidden = true
+  for (const e of document.querySelectorAll<HTMLElement>('header, #actions, #comandos, #north')) e.hidden = true
+  if (titulo) {
+    const a = $<HTMLAnchorElement>('aviso-acao')
+    $('aviso-titulo').textContent = titulo
+    $('aviso-texto').textContent = texto!
+    a.textContent = acao!
+    a.href = destino!
+    if (destino === location.href) a.addEventListener('click', e => { e.preventDefault(); location.reload() })
+  }
+  $('aviso').hidden = false
+  $('aviso-acao').focus()
+}

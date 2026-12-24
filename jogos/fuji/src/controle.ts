@@ -1,0 +1,44 @@
+// Controle nas telas: direcional escolhe, A confirma, B volta e Start pausa.
+import { $ } from './telas.ts'
+
+export const naCorrida = { pausar() {}, continuar() {}, pista() {} }
+
+export const lerControle = () => (navigator.getGamepads ? [...navigator.getGamepads()].find(p => p?.connected) : null) ?? undefined
+function telaAberta(): HTMLElement | null {
+  if (!$('loading').hidden) return null
+  return ['aviso', 'pausa', 'fim'].map(id => $(id)).find(e => !e.hidden) ?? (document.body.classList.contains('mapping') ? $('actions') : null)
+}
+
+export function vigiarControle() {
+  let antes: boolean[] = [], tela: HTMLElement | null = null, desde = 0, repete = 0
+  function olhar(agora: number) {
+    requestAnimationFrame(olhar)
+    const p = lerControle(), b = p ? p.buttons.map(q => q.pressed) : [], novo = (i: number) => !!b[i] && !antes[i]
+    const confirma = novo(0), fecha = novo(1), pausa = novo(9), pista = novo(3)
+    const y = (p?.axes[1] ?? 0) + (b[13] ? 1 : 0) - (b[12] ? 1 : 0)
+    let passo = 0
+    if (Math.abs(y) < .5) repete = 0
+    else if (agora > repete) { passo = Math.sign(y); repete = agora + 280 }
+    antes = b
+    const atual = telaAberta()
+    if (atual !== tela) { tela = atual; desde = agora }
+    if (!p) return
+    if (!tela) {
+      if (!$('loading').hidden) return
+      if (pausa) naCorrida.pausar()
+      else if (pista) naCorrida.pista()
+      return
+    }
+    if (!passo && !confirma && !fecha && !pausa) return
+    document.body.dataset.controle = ''
+    if (agora - desde < 500) return // ninguem pula o resultado sem querer
+    if (tela.id === 'pausa' && (pausa || fecha)) return naCorrida.continuar()
+    // O navegador pode barrar a abertura do WhatsApp pelo controle.
+    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href]')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank')
+    const i = l.indexOf(document.activeElement as HTMLElement)
+    if (passo) l[(Math.max(0, i) + passo + l.length) % l.length]?.focus()
+    else if (confirma) (l[i] ?? l[0])?.click()
+  }
+  requestAnimationFrame(olhar)
+  addEventListener('pointerdown', () => { delete document.body.dataset.controle }, true)
+}

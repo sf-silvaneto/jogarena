@@ -1,0 +1,15 @@
+// Monta o Fuji (TypeScript + three.js) com o Vite.
+//   node ferramentas/construir-fuji.mjs         -> public/jogar/fuji/ (versao publicada)
+//   node ferramentas/construir-fuji.mjs --dev   -> jogos/fuji/teste/ (com atalhos de teste)
+import { readdirSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'vite';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), dev = process.argv.includes('--dev');
+const saida = dev ? join(raiz, 'jogos', 'fuji', 'teste') : join(raiz, 'public', 'jogar', 'fuji');
+await build({ root: join(raiz, 'jogos', 'fuji'), base: './', configFile: false, publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production', build: { outDir: saida, emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 1500, assetsInlineLimit: 0 } });
+const arquivos = readdirSync(saida, { recursive: true }).map(f => ({ f, s: statSync(join(saida, f)) })).filter(a => a.s.isFile());
+// A Cloudflare recusa arquivo com mais de 25 MiB.
+for (const { f, s } of arquivos) if (s.size > 24 * 1048576) throw new Error(`${f} passa do limite da Cloudflare`);
+console.log(`fuji: ${arquivos.length} arquivos, ${(arquivos.reduce((t, a) => t + a.s.size, 0) / 1048576).toFixed(0)} MB -> ${saida}`);
