@@ -118,6 +118,7 @@ try {
   await p.locator('#jogar').click({ timeout: 40000 });
   await p.locator('#tela').waitFor({ state: 'hidden' });
   exigir(!erros.length, `jogo publicado: ${erros.join(' | ')}`);
+  await p.goto('about:blank'); // a partida aberta ocuparia o computador durante os outros testes
   // Ranking, do fim da partida ate apagar. Usa a montagem de teste para a partida correr depressa.
   const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000), dev = readFileSync(join(raiz, 'jogos/brasa/dev.html'), 'utf8');
   const perder = async pg => {
