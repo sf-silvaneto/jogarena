@@ -17,7 +17,7 @@
 | `64-ranking.js` | Ranking do desafio do dia |
 | `70-pixelfont.js` | Letras (com acentos) e ícones |
 | `66-controle.js` | Controle nas telas de início, pausa e resultado |
-| `72-ui.js` | Painéis, menus, toque, teclado e controle |
+| `72-ui.js` | Painéis, menus, toque, teclado e controle. Pausa se o controle em uso some (nas corridas, `jogos/controle-caiu.ts`) |
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
 

@@ -81,7 +81,7 @@ async function desafio() {
 async function controle() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), erros = [];
   p.on('pageerror', e => erros.push(e.message));
-  await p.addInitScript(() => { window.__gp = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; navigator.getGamepads = () => [window.__gp]; });
+  await p.addInitScript(() => { window.__gp = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; navigator.getGamepads = () => [window.__gp.connected ? window.__gp : null]; });
   await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1');
   await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
   const andar = s => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __cw.avancar(1 / 30, 1 / 30); }, s);
@@ -101,6 +101,13 @@ async function controle() {
   await andar(1); await apertar(12); await apertar(0); e = await G();
   exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');
   await apertar(9); await andar(1); await apertar(1); exigir(!(await G()).pausado, 'controle: B nao voltou da pausa');
+  // Controle que some no meio da partida pausa e avisa; quem estava no teclado segue jogando.
+  await p.evaluate(() => { __gp.connected = false; }); await andar(.2); e = await G(); exigir(e.pausado && await p.isVisible('#sem-controle'), 'controle: desconectar nao pausou');
+  await p.screenshot({ path: join(fotos, 'controle-caiu.png') });
+  await p.evaluate(() => { __gp.connected = true; }); await andar(.6); exigir((await G()).pausado && await p.isHidden('#sem-controle'), 'controle: o aviso ficou depois de ligar de novo');
+  await apertar(0); exigir(!(await G()).pausado, 'controle: nao continuou depois de ligar de novo');
+  await p.keyboard.press('Shift'); await p.evaluate(() => { __gp.connected = false; }); await andar(.2); exigir(!(await G()).pausado, 'controle: parou quem estava no teclado');
+  await p.evaluate(() => { __gp.connected = true; }); await andar(.2);
   // Encerrar pergunta antes, com o foco em continuar; e quem escolhe parar nao ve uma derrota.
   await apertar(9); await andar(1); await apertar(12); await apertar(12); await apertar(0); exigir(await p.isVisible('#certeza') && (await G()).foco === 'continuar' && (await G()).fase === 'play', `encerrar nao perguntou antes: ${(await G()).foco}`);
   await p.screenshot({ path: join(fotos, 'controle-certeza.png') });

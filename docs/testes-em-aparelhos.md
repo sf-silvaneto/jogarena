@@ -41,6 +41,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 
 - [ ] O jogo reconhece ao apertar qualquer botão
 - [ ] Começar, pausar, continuar e jogar de novo sem usar o mouse
+- [ ] Desligar o controle no meio da partida pausa e mostra o aviso; ligar de novo deixa continuar
 - [ ] Os botões fazem o que o tutorial diz
 
 Passou? Troque `em-teste` por `sim` em `site/src/jogos.ts`.
