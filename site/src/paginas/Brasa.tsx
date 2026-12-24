@@ -2,6 +2,7 @@ import { linkDoDesafio, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { brasa } from '../jogos';
 import { Selos } from '../Selos';
+import { Tutorial } from '../Tutorial';
 import { terras } from '../terras';
 
 const torres = [
@@ -10,19 +11,6 @@ const torres = [
   { nome: 'Raio', custo: 110, texto: 'Salta de um monstro para outro e atrasa todos eles.' },
   { nome: 'Guardas', custo: 80, texto: 'Soldados que fecham a estrada enquanto as torres atiram.' },
 ];
-const comandos: { modo: string; nota?: string; lista: [string, string][] }[] = [
-  { modo: 'Celular', lista: [['Toque na base', 'Abre as torres'], ['Arraste', 'Move o mapa'], ['Dois dedos', 'Aproxima e afasta']] },
-  {
-    modo: 'Computador',
-    lista: [['Clique', 'Abre as torres da base'], ['1 a 4', 'Escolhe a torre'], ['Espaço', 'Chama a próxima onda'], ['U', 'Melhora a torre'], ['P', 'Pausa'], ['Tab', 'Muda a velocidade']],
-  },
-  {
-    modo: 'Controle',
-    nota: 'Em teste. Se o jogo não responder, aperte qualquer botão do controle para o navegador reconhecê-lo.',
-    lista: [['A ou ✕', 'Começa, abre e confirma'], ['Direcional', 'Escolhe a base ou o botão'], ['B ou ○', 'Fecha'], ['X ou □', 'Melhora a torre'], ['Y ou △', 'Chama a próxima onda'], ['Start ou Options', 'Pausa']],
-  },
-];
-
 export function Brasa() {
   const semente = useSementeDoDia();
   return (
@@ -44,21 +32,7 @@ export function Brasa() {
         </main>
       </div>
 
-      <section className="faixa comandos" id="como-jogar">
-        <h2>Como jogar</h2>
-        <p className="intro">Escolha uma base ao lado da estrada, construa uma torre e melhore as que já tem. Cada monstro que passa enfraquece o fogo.</p>
-        <div className="modos">
-          {comandos.map(c => (
-            <div key={c.modo}>
-              <h3>{c.modo}</h3>
-              <dl>
-                {c.lista.map(([tecla, acao]) => <div key={tecla}><dt>{tecla}</dt><dd>{acao}</dd></div>)}
-              </dl>
-              {c.nota && <p className="nota">{c.nota}</p>}
-            </div>
-          ))}
-        </div>
-      </section>
+      <Tutorial jogo="brasa" />
 
       <section className="faixa torres">
         <h2>Quatro torres para defender o fogo</h2>

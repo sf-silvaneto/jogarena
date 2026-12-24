@@ -1,0 +1,60 @@
+import { cerejeira } from '../jogos';
+import { Rodape, Topo } from '../Moldura';
+import { Selos } from '../Selos';
+import { Tutorial } from '../Tutorial';
+
+const lugares = [
+  { arquivo: 'cerejeira-vila', nome: 'Vila', alt: 'Carro azul na rua da vila, entre casas de madeira e uma cerejeira' },
+  { arquivo: 'cerejeira-mata', nome: 'Subida na mata', alt: 'Carro azul derrapando em uma curva de terra molhada, entre árvores altas' },
+  { arquivo: 'cerejeira-cerejeiras', nome: 'Beira do lago', alt: 'Carro azul na estrada de terra, com o lago, uma casa de madeira e cerejeiras ao fundo' },
+];
+
+export function Cerejeira() {
+  return (
+    <>
+      <div className="capa">
+        <picture>
+          <source media="(max-width:640px)" srcSet="/img/cerejeira-capa-celular.webp" />
+          <img src="/img/cerejeira-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />
+        </picture>
+        <Topo />
+        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
+          <h1 className="longo" translate="no">Cerejeira Drift</h1>
+          <p>Uma volta ao pé da montanha, entre o lago e a mata. Quanto mais você derrapa, mais pontos faz.</p>
+          <Selos onde={cerejeira.onde} />
+          <div className="acoes"><a className="botao" href="/jogar/cerejeira/#direto=1">Jogar</a></div>
+        </main>
+      </div>
+
+      <Tutorial jogo="cerejeira">
+        <div>
+          <h3>O que precisa</h3>
+          <dl>
+            <div><dt>Computador</dt><dd>De preferência com placa de vídeo dedicada. Se ficar lento, o jogo baixa a resolução sozinho</dd></div>
+            <div><dt>Internet</dt><dd>São cerca de 90 MB na primeira vez. Depois, abre bem mais rápido</dd></div>
+            <div><dt>Celular</dt><dd>Não funciona. Jogue <a href="/jogos/poeira/">Poeira</a>, que tem a mesma pista em outro cenário</dd></div>
+          </dl>
+        </div>
+      </Tutorial>
+
+      <section className="faixa">
+        <h2>Em volta do lago</h2>
+        <p className="intro">Uma volta leva de 2 a 3 minutos. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.</p>
+        <div className="terras tres">
+          {lugares.map(l => (
+            <figure key={l.arquivo}>
+              <img src={`/img/${l.arquivo}.webp`} alt={l.alt} width={960} height={640} loading="lazy" />
+              <figcaption>{l.nome}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="faixa final">
+        <h2>Quanto você consegue derrapar?</h2>
+        <a className="botao" href="/jogar/cerejeira/#direto=1">Jogar Cerejeira Drift</a>
+      </section>
+      <Rodape />
+    </>
+  );
+}

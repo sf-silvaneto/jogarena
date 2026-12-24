@@ -42,11 +42,11 @@ const TELA = (() => {
   const $ = id => document.getElementById(id);
   const T = { aberta: true };
   T.init = () => {
-    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
-    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
-    RANK.init(); TEMPO.init();
+    RANK.init(); TEMPO.init(); TUTORIAL.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
@@ -54,6 +54,7 @@ const TELA = (() => {
     else if (HASH.semente && G.semente === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: todo mundo joga neste mesmo mapa. Até que onda você segura?';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
+    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; }
     if (HASH.direto && !semTempo) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $(semTempo ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };

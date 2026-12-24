@@ -34,11 +34,35 @@
 | `jogo.ts` | Largada, volta, resultado, pausa, câmera e ajuste de qualidade |
 | `som.ts`, `tempo.ts` | Som e tempo de jogo do dia |
 
-- Do original só vieram as partes de `nucleo/`. Modelos, fotos, texturas e nomes de marca **não podem entrar**.
+- Do original só vieram as partes de `nucleo/`. O cenário completo está no Cerejeira Drift.
 - A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
 - `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos e não vale para ranking.
 - No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores.
 - As fotos do portal saem de `ferramentas/fotos-poeira.mjs`.
+
+## Como o Cerejeira Drift é montado
+
+É o Fuji Drift (MIT, commit `aca04c3`) com telas novas. `ferramentas/construir-cerejeira.mjs` monta `jogos/cerejeira/` em `public/jogar/cerejeira/`, fora do Git. Com `--dev`, sai em `jogos/cerejeira/teste/`, com os atalhos `__cerejeira`.
+
+| Arquivo em `jogos/cerejeira/` | Cuida de |
+| --- | --- |
+| `src/inicio.ts` | Aviso no celular, mapa, download da pista e erros |
+| `src/jogo.ts` | Corrida, pausa, resultado, câmera e ajuste de resolução |
+| `src/controle.ts`, `src/telas.ts`, `src/tempo.ts` | Controle nas telas, peças comuns e tempo de jogo do dia |
+| `src/` (o resto) | Mundo, física e efeitos do original |
+| `assets/` | Modelos e texturas do original, comprimidos de 161 para 73 MB |
+
+- **Saíram do original:** emblemas, placa e nomes de marca do carro, ranking automático, cookie, link externo, reprises e pontos de vista.
+- O formato do carro ainda lembra um modelo real.
+- São cerca de 90 MB na primeira visita. O navegador guarda em `jogarena-cerejeira-v1` e apaga sozinho o que ficou velho.
+- Modelos e texturas passam por endereços `blob:`, liberados em `public/_headers` só para `/jogar/cerejeira/`.
+- `#direto=1` pula o mapa, `#meta=N` mostra os pontos a passar e o recorde fica em `cerejeira.recorde`.
+- **Testes:** a corrida em 3D só roda em computador com placa de vídeo. No GitHub, o teste confere o aviso, o mapa, os arquivos e a ausência de marcas. Rode `npm run testar` no computador antes de publicar mudança no Cerejeira Drift.
+- As fotos do portal saem de `ferramentas/fotos-cerejeira.mjs`.
+
+## Resumo e tutorial
+
+Os textos dos três jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira e o Cerejeira Drift (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho) e depois pelo botão "Como jogar", no início e na pausa.
 
 ## Portal
 

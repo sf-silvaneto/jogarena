@@ -1,0 +1,48 @@
+// Primeira vez em cada jogo: o tutorial abre antes da partida, cabe na tela, nao volta sozinho e reabre pelos botoes.
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { abrirPoeira, raiz } from './poeira-local.mjs';
+
+const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
+const p1 = await abrirPoeira(), p2 = await abrirPoeira('cerejeira');
+const JOGOS = {
+  brasa: { url: pathToFileURL(join(raiz, 'jogos/brasa/dev.html')).href + '#manual=1&noscale=1&direto=1', pronto: () => window.__cw, jogando: () => !__cw.G.demo, andar: () => { for (let i = 0; i < 20; i++) __cw.avancar(1 / 30, 1 / 30); } },
+  poeira: { url: p1.base + '#manual=1&direto=1', pronto: () => window.__poeira, jogando: () => ['largada', 'corrida'].includes(__poeira.estado().fase), andar: () => { for (let i = 0; i < 20; i++) __poeira.avancar(1 / 30); } },
+};
+async function caber(p, onde) {
+  const r = await p.evaluate(() => {
+    const t = document.getElementById('tutorial'), b = document.getElementById('tt-ok').getBoundingClientRect(), fora = [...t.querySelectorAll('h2,p,li,dt,dd,button')].filter(e => { const q = e.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth || e.scrollWidth > e.clientWidth + 1; }).map(e => e.textContent);
+    return { fora, botao: b.top >= 0 && b.bottom <= innerHeight + 1 && b.height >= 44, itens: t.querySelectorAll('li').length, comandos: t.querySelectorAll('dt').length, frente: t.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
+  });
+  exigir(!r.fora.length && r.botao && r.frente && r.itens === 4 && r.comandos >= 3, `${onde}: ${JSON.stringify(r)}`);
+}
+async function primeira(jogo, viewport, celular) {
+  const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
+  p.on('pageerror', e => erros.push(e.message)); const tocar = s => celular ? p.tap(s) : p.click(s), carregar = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.evaluate(andar); };
+  await carregar(); exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
+  exigir((await p.textContent('#tt-comandos')).includes(celular ? (jogo === 'brasa' ? 'Dois dedos' : 'acelera sozinho') : 'Espaço'), `${onde}: comandos de outro aparelho`);
+  await caber(p, onde); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}.png`) });
+  await p.locator('#tutorial').press('p'); exigir(await p.isVisible('#tutorial'), `${onde}: uma tecla fechou o tutorial`);
+  await tocar('#tt-ok'); await p.waitForFunction(jogando, null, { timeout: 8000 }); exigir(await p.isHidden('#tutorial'), `${onde}: o tutorial nao fechou`);
+  await p.evaluate(andar); await p.evaluate(j => { if (j === 'brasa') __cw.G.paused = true; }, jogo); if (jogo === 'poeira') await p.keyboard.press('p'); await p.evaluate(andar);
+  await tocar('#como-pausa'); await p.locator('#tutorial').waitFor(); await p.keyboard.press('Escape'); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), `${onde}: fechar o tutorial saiu da pausa`);
+  await carregar(); exigir(await p.isHidden('#tutorial') && await p.evaluate(jogando), `${onde}: o tutorial voltou na segunda vez`);
+  exigir(!erros.length, `${onde}: ${erros.join(' | ')}`); await ctx.close();
+}
+async function cerejeira() {
+  const p = await (await p2.nav.newContext({ viewport: { width: 1280, height: 720 }, primeiraVez: true })).newPage(); await p.goto(p2.base);
+  await p.click('#como-jogar'); await p.locator('#tutorial').waitFor(); await caber(p, 'cerejeira'); await p.screenshot({ path: join(fotos, 'tutorial-cerejeira-1280.png') });
+  await p.keyboard.press('Enter'); exigir(await p.isHidden('#tutorial') && await p.isVisible('#jogar') && await p.isHidden('#loading'), 'cerejeira: voltar do tutorial comecou o jogo');
+  if (process.env.SEM_GPU) return;
+  await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(p2.base + '#direto=1'); await p.locator('#tutorial').waitFor(); exigir(await p.isVisible('#loading'), 'cerejeira: a pista nao abre durante o tutorial'); await caber(p, 'cerejeira direto');
+  await p.waitForFunction(() => window.__cerejeira && document.getElementById('loading').hidden, null, { timeout: 90000 }); await p.locator('#tutorial').press('ArrowUp', { delay: 400 });
+  exigir(await p.isVisible('#tutorial') && !(await p.evaluate(() => __cerejeira.estado().ticks)), 'cerejeira: a corrida comecou atras do tutorial');
+  await p.click('#tt-ok'); await p.keyboard.down('ArrowUp'); await p.waitForFunction(() => __cerejeira.estado().v > 3, null, { timeout: 8000 }); await p.keyboard.up('ArrowUp');
+}
+try {
+  const provas = ['brasa', 'poeira'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); console.log(`ok  tutorial: ${j}`); });
+  provas.push(async () => { await cerejeira(); console.log('ok  tutorial: cerejeira'); });
+  if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
+} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar()]); }

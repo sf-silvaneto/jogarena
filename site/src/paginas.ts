@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { Brasa } from './paginas/Brasa';
+import { Cerejeira } from './paginas/Cerejeira';
 import { Inicio } from './paginas/Inicio';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { Poeira } from './paginas/Poeira';
@@ -38,6 +39,11 @@ export const paginas: Record<string, Pagina> = {
     Componente: Poeira, arquivo: 'jogos/poeira/index.html', endereco: '/jogos/poeira/', capa: 'img/capa-poeira-link.jpg', capaTexto: 'Cena do jogo Poeira: um carro verde derrapa em uma estrada de terra vermelha',
     titulo: 'Poeira: como jogar | Jogarena',
     descricao: 'Comandos e dicas de Poeira, jogo grátis de corrida na terra em 3D no navegador.',
+  },
+  cerejeira: {
+    Componente: Cerejeira, arquivo: 'jogos/cerejeira/index.html', endereco: '/jogos/cerejeira/', capa: 'img/capa-cerejeira-link.jpg', capaTexto: 'Cena do jogo Cerejeira Drift: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
+    titulo: 'Cerejeira Drift: como jogar | Jogarena',
+    descricao: 'Comandos e requisitos de Cerejeira Drift, jogo grátis de derrapagem em 3D para computador.',
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,

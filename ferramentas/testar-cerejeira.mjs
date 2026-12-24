@@ -1,0 +1,84 @@
+// Confere o Cerejeira Drift: aviso no celular, mapa, corrida inteira, controle, pausa e limite de tempo.
+// Sem placa de video (GitHub), a pista em 3D nao abre em tempo razoavel: la so rodam o aviso, o mapa e os arquivos.
+// As imagens ficam em jogos/brasa/tools/shots/.
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { abrirPoeira, raiz } from './poeira-local.mjs';
+
+const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
+const { nav, base, fechar } = await abrirPoeira('cerejeira');
+const estado = p => p.evaluate(() => __cerejeira.estado());
+const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000);
+
+async function abrir(hash = '', antes, opcoes = { viewport: { width: 1280, height: 720 } }) {
+  const ctx = await nav.newContext(opcoes), p = await ctx.newPage(), erros = [];
+  p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
+  if (antes) await p.addInitScript(antes, dia);
+  await p.goto(base + hash);
+  return { p, pronto: () => p.waitForFunction(() => window.__cerejeira && document.getElementById('loading').hidden, null, { timeout: 90000 }), fim: async () => { exigir(!erros.length, 'erros na pagina: ' + erros.join(' | ')); await ctx.close(); } };
+}
+async function celular() {
+  const { p, fim } = await abrir('#direto=1', null, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36' });
+  const pesados = []; p.on('request', r => { if (/\.(glb|bin|webp)$/.test(r.url())) pesados.push(r.url()); });
+  await p.getByText('Este jogo é só para computador').waitFor({ timeout: 5000 });
+  exigir(await p.getAttribute('#aviso-acao', 'href') === '/jogar/poeira/', 'o aviso nao leva ao Poeira');
+  exigir(await p.evaluate(() => { const r = document.querySelector('#aviso > div').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && [...document.querySelectorAll('#aviso a')].every(a => a.getBoundingClientRect().height >= 44); }), 'o aviso nao cabe na tela');
+  await p.waitForTimeout(600); exigir(!pesados.length, 'o celular baixou a pista: ' + pesados[0]);
+  await p.screenshot({ path: join(fotos, 'cerejeira-celular.png') }); await fim(); console.log('ok  cerejeira: aviso no celular');
+}
+async function mapa() {
+  const { p, fim } = await abrir('#meta=5000'); await p.locator('#jogar').waitFor({ timeout: 10000 });
+  exigir((await p.textContent('#convite')).includes('mais de 5.000 pontos'), 'o desafio nao mostra a meta');
+  exigir(await p.evaluate(() => [...document.querySelectorAll('#jogar, #actions a, #comandos, header')].every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })), 'a abertura nao cabe na tela');
+  const antes = await p.getAttribute('#marker', 'style');
+  const [x, y] = await p.evaluate(() => { const r = document.getElementById('aerial').getBoundingClientRect(), [px, py] = document.querySelector('#aerial polyline').getAttribute('points').split(' ')[600].split(',').map(Number); return [r.left + px / 4608 * r.width, r.top + py / 3072 * r.height]; });
+  await p.mouse.click(x, y); exigir(await p.getAttribute('#marker', 'style') !== antes, 'clicar na estrada nao muda a largada');
+  await p.screenshot({ path: join(fotos, 'cerejeira-mapa.png') }); await fim();
+  // Nenhuma marca do carro original no que vai ao ar.
+  const marcas = /nissan|skyline|gt-r|\br34\b|brembo|bayside|nismo/i, pasta = join(raiz, 'jogos', 'cerejeira', 'teste'), modelo = readFileSync(join(raiz, 'jogos/cerejeira/assets/carro/carro.glb'));
+  exigir(!marcas.test(modelo.subarray(20, 20 + modelo.readUInt32LE(12)).toString()), 'marca no modelo do carro');
+  for (const f of readdirSync(pasta, { recursive: true }).filter(f => /\.(html|css|js)$/.test(f) || marcas.test(f))) exigir(!marcas.test(f) && !marcas.test(readFileSync(join(pasta, f), 'utf8')), 'marca em ' + f);
+  console.log('ok  cerejeira: mapa, largada e nenhuma marca');
+}
+async function corrida() { // teclado e controle, uma volta inteira
+  const { p, pronto, fim } = await abrir('#direto=1', () => {
+    window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__pad = false;
+    navigator.getGamepads = () => window.__pad ? [{ connected: true, buttons: window.__b, axes: [0, 0, 0, 0] }] : [];
+  });
+  const apertar = async (i, ms = 120) => { await p.evaluate(i => { __pad = true; __b[i] = { pressed: true, value: 1 }; }, i); await p.waitForTimeout(ms); await p.evaluate(i => { __b[i] = { pressed: false, value: 0 }; }, i); await p.waitForTimeout(120); };
+  const espera = (f, msg) => p.waitForFunction(f, null, { timeout: 8000 }).catch(() => { throw new Error(msg); });
+  await pronto(); await p.waitForTimeout(500);
+  let e = await estado(p); exigir(e.fase === 'corrida' && !e.ticks && (await p.textContent('#status')).includes('Acelere'), 'o relogio nao esperou a primeira acelerada');
+  await p.keyboard.down('ArrowUp'); await espera(() => __cerejeira.estado().v > 5, 'a seta para cima nao acelera'); const y0 = (await estado(p)).giro;
+  await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await p.keyboard.up('ArrowRight'); await p.keyboard.up('ArrowUp'); exigir((await estado(p)).giro > y0, 'a seta para a direita nao vira');
+  await p.keyboard.press('p'); exigir((await estado(p)).pausado && await p.isVisible('#continuar'), 'P nao pausa'); const parado = (await estado(p)).ticks;
+  await p.waitForTimeout(700); exigir((await estado(p)).ticks === parado, 'o carro andou na pausa'); await p.screenshot({ path: join(fotos, 'cerejeira-pausa.png') });
+  await apertar(13); exigir(await p.evaluate(() => document.activeElement.id) === 'recomecar', 'o direcional nao anda na pausa');
+  await apertar(0); e = await estado(p); exigir(!e.pausado && !e.ticks, 'A nao recomecou a volta');
+  await p.evaluate(() => { __b[7] = { pressed: true, value: 1 }; }); await espera(() => __cerejeira.estado().v > 5, 'o gatilho nao acelera'); await p.evaluate(() => { __b[7] = { pressed: false, value: 0 }; });
+  await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await p.waitForTimeout(600); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
+  // Uma derrapada vale pontos; depois, a volta gravada vai ate o fim.
+  await p.evaluate(() => { __cerejeira.ir(2105); __cerejeira.correr(9, true); }); e = await estado(p); exigir(e.pontos > 50, 'a derrapada nao pontuou: ' + JSON.stringify(e)); const pontos = e.pontos;
+  await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-corrida.png') });
+  await p.keyboard.press('p'); await p.click('#encerrar'); const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
+  e = await estado(p); exigir(e.fase === 'fim' && e.pontos >= pontos && convite.endsWith(`/jogar/cerejeira/#meta=${e.pontos}`), 'encerrar perdeu os pontos ou o convite: ' + convite);
+  exigir(await p.evaluate(() => localStorage.getItem('cerejeira.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
+  await p.click('#de-novo'); await p.evaluate(() => __cerejeira.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e));
+  await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-fim.png') });
+  await fim(); console.log(`ok  cerejeira: volta inteira em ${(e.ticks / 120).toFixed(0)} s, teclado e controle`);
+}
+async function limite() {
+  const { p, pronto, fim } = await abrir('#direto=1', d => { if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
+  await pronto(); await p.keyboard.down('ArrowUp'); await p.locator('#esgotou').waitFor({ timeout: 15000 }).catch(() => { throw new Error('o limite nao parou a corrida'); }); await p.keyboard.up('ArrowUp');
+  await p.keyboard.press('p'); exigir((await estado(p)).pausado && !(await p.isVisible('#continuar')), 'a tecla P fura o limite');
+  await p.click('#mais-tempo'); await p.waitForTimeout(500); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
+  await p.evaluate(d => localStorage.setItem('jogarena.tempo', `${d}:1300:5`), dia); await p.locator('#encerrar').waitFor({ timeout: 8000 });
+  exigir(!(await p.isVisible('#mais-tempo')), 'pediu mais tempo duas vezes'); await p.click('#encerrar');
+  exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#de-novo')) && (await p.textContent('#fim-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia');
+  await fim(); console.log('ok  cerejeira: limite de tempo');
+}
+try {
+  await Promise.all([celular(), mapa()]);
+  if (process.env.SEM_GPU) console.log('--  cerejeira: corrida em 3D nao testada aqui (sem placa de video)'); else await Promise.all([corrida(), limite()]);
+} catch (e) { console.error('FALHOU: cerejeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

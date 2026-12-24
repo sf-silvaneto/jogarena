@@ -1,0 +1,43 @@
+{
+  "brasa": {
+    "resumo": "Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. A partida acaba quando o fogo apaga.",
+    "passos": [
+      ["Construa", "Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],
+      ["Junte ouro", "Cada monstro derrubado vale ouro para construir mais."],
+      ["Melhore", "Escolha uma torre pronta para subir o nível dela. São três níveis."],
+      ["Misture as torres", "O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]
+    ],
+    "comandos": {
+      "toque": [["Toque na base", "Abre as torres"], ["Arraste", "Move o mapa"], ["Dois dedos", "Aproxima e afasta"]],
+      "teclado": [["Clique", "Abre as torres da base"], ["1 a 4", "Escolhe a torre"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["P", "Pausa"], ["Tab", "Muda a velocidade"]],
+      "controle": [["Direcional", "Escolhe a base ou o botão"], ["A ou ✕", "Começa, abre e confirma"], ["B ou ○", "Fecha"], ["X ou □", "Melhora a torre"], ["Y ou △", "Chama a próxima onda"], ["Start ou Options", "Pausa"]]
+    }
+  },
+  "poeira": {
+    "resumo": "Você corre sozinho uma volta de 3,56 km na serra. O que vale não é chegar rápido: é derrapar. Quanto mais o carro anda de lado, mais pontos você faz.",
+    "passos": [
+      ["Entre virando", "Na curva, vire para dentro e derrape com um toque curto."],
+      ["Segure de lado", "Vire para o outro lado para o carro não rodar. Mais rápido e mais de lado vale mais."],
+      ["Emende as curvas", "Troque de lado sem parar de derrapar. Os pontos chegam a valer o triplo."],
+      ["Não bata", "Encostar na cerca ou no muro acaba com a sequência."]
+    ],
+    "comandos": {
+      "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e dá ré"], ["Nitro", "Dá um impulso curto"]],
+      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P", "Pausa"]],
+      "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
+    }
+  },
+  "cerejeira": {
+    "resumo": "Você corre sozinho uma volta de 3,56 km entre o lago, a mata e a vila. O que vale não é chegar rápido: é derrapar. Aqui não há ajuda na direção, então o carro roda mais fácil.",
+    "passos": [
+      ["Acelere", "O relógio só começa quando o carro anda. Solte o acelerador antes das curvas fechadas."],
+      ["Entre virando", "Na curva, vire para dentro e derrape com um toque curto."],
+      ["Segure de lado", "Vire para o outro lado para o carro não rodar. Mais rápido e mais de lado vale mais."],
+      ["Emende as curvas", "Troque de lado sem parar de derrapar. Os pontos chegam a valer o triplo, mas bater zera a sequência."]
+    ],
+    "comandos": {
+      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["H", "Esconde o painel"]],
+      "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
+    }
+  }
+}

@@ -8,10 +8,13 @@ const rodar = args => new Promise(ok => spawn(process.execPath, args, { cwd: rai
 // Sem placa de video (GitHub), as partidas ocupam o processador inteiro: as paginas esperam a vez.
 const brasa = rodar(['ferramentas/testar-brasa.mjs']);
 const poeira = (process.env.SEM_GPU ? brasa : Promise.resolve()).then(() => rodar(['ferramentas/testar-poeira.mjs']));
-const partidas = Promise.all([brasa, poeira]).then(r => r.every(Boolean));
+// O Cerejeira Drift e o mais pesado: espera os outros dois.
+const cerejeira = Promise.all([brasa, poeira]).then(() => rodar(['ferramentas/testar-cerejeira.mjs']));
+const tutorial = cerejeira.then(() => rodar(['ferramentas/testar-tutorial.mjs']));
+const partidas = Promise.all([brasa, poeira, cerejeira, tutorial]).then(r => r.every(Boolean));
 const paginas = (process.env.SEM_GPU ? partidas : Promise.resolve()).then(() => rodar(['ferramentas/testar-site.mjs']));
 const r = await Promise.all([
-  Promise.all(['site', 'servidor', 'jogos/poeira'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
+  Promise.all(['site', 'servidor', 'jogos/poeira', 'jogos/cerejeira'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
   rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-api.mjs']),
   rodar(['ferramentas/testar-fluxo.mjs']),
   partidas,

@@ -1,5 +1,5 @@
 // Tempo jogado no dia e limite escolhido em /tempo/. Fica so no aparelho.
-// As chaves e a conta tambem existem em site/src/tempo.ts e jogos/brasa/src/65-tempo.js. Mude nos tres.
+// As chaves e a conta tambem existem em site/src/tempo.ts e jogos/brasa/src/65-tempo.js e nos outros jogos. Mude em todos.
 const EXTRA = 5;
 let soma = 0, memoria = '';
 export const ler = (k: string): string => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } };
