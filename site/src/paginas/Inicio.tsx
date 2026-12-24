@@ -21,7 +21,7 @@ function DesafioDoDia() {
       </div>
       <div className="chamado">
         <h2 id="desafio">Desafio do dia</h2>
-        <p>Construa torres e segure os monstros no mesmo mapa que todo mundo. Vale até a meia-noite de Brasília, e você pode tentar quantas vezes quiser.</p>
+        <p>Em Brasa, segure os monstros no mesmo mapa que todo mundo. Vale até a meia-noite de Brasília, e você pode tentar quantas vezes quiser.</p>
         {onda > 0 && <p className="marca-do-dia">Hoje você chegou à onda{'\u00a0'}{onda}</p>}
         <div className="acoes">
           <a className="botao" href={linkDoDesafio(semente)}>{onda > 0 ? 'Tentar de novo' : 'Aceitar o desafio'}</a>
@@ -44,7 +44,7 @@ function Figurinha({ jogo, numero }: { jogo: JogoPronto; numero: number }) {
         <h3 translate="no">{jogo.nome}</h3>
         <p>{jogo.resumo}</p>
         <Selos onde={jogo.onde} />
-        {recorde > 0 && <p className="recorde">Seu recorde: onda{'\u00a0'}{recorde}</p>}
+        {recorde > 0 && <p className="recorde">Seu recorde: {jogo.lerRecorde(recorde)}</p>}
         <div className="acoes">
           {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}
           <a className="botao escuro cobre" href={`${jogo.endereco}#direto=1`}>Jogar<span className="so-leitor"> {jogo.nome}</span></a>
@@ -73,9 +73,9 @@ function Vaga({ jogo, numero }: { jogo: JogoFuturo; numero: number }) {
 
 const perguntas = [
   { p: 'É grátis mesmo?', r: 'É. Não há cadastro, compra nem propaganda.' },
-  { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, então vale jogar uma partida antes e decidir.' },
+  { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, e Poeira é uma corrida de carro sem ninguém na pista. Vale jogar uma partida antes e decidir.' },
   { p: 'Preciso baixar alguma coisa?', r: 'Não. O jogo abre no navegador do celular ou do computador.' },
-  { p: 'Como desafio um amigo?', r: 'Jogue uma partida de Brasa e toque em “Desafiar no WhatsApp”. Quem receber joga no mesmo mapa e vê a onda que precisa passar.' },
+  { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Brasa, quem receber joga no mesmo mapa e vê a onda a passar. Em Poeira, vê os pontos a passar na mesma pista.' },
   { p: 'Meu recorde fica salvo?', r: 'Fica, mas só neste aparelho e neste navegador. Se você trocar de celular ou limpar os dados do site, ele some.' },
 ];
 

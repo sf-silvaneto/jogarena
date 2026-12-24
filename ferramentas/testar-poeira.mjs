@@ -1,0 +1,106 @@
+// Corre uma volta inteira no Poeira, em computador e em celular, e confere telas, toque, controle, pausa e limite de tempo.
+// As imagens ficam em jogos/brasa/tools/shots/.
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { abrirPoeira, raiz } from './poeira-local.mjs';
+
+const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
+const { nav, base, fechar } = await abrirPoeira();
+const estado = p => p.evaluate(() => __poeira.estado());
+const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __poeira.avancar(1 / 30); __poeira.desenhar(1 / 30); }, seg);
+
+/** Espera o clique chegar a pagina: no toque, ele vem um pouco depois do dedo. */
+async function tocar(p, s, dedo = true) {
+  await p.evaluate(s => { window.__clicou = false; document.querySelector(s).addEventListener('click', () => { window.__clicou = true; }, { once: true }); }, s);
+  await (dedo ? p.tap(s) : p.click(s)); await p.waitForFunction(s => (s === '#pausar' ? __poeira.estado().pausado : window.__clicou), s, { timeout: 10000 }).catch(() => { throw new Error('o toque nao chegou em ' + s); });
+}
+async function abrir(viewport, celular, hash = '', antes) {
+  const ctx = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, deviceScaleFactor: celular ? 2 : 1 }), p = await ctx.newPage(), erros = [];
+  p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
+  if (antes) await p.addInitScript(antes);
+  await p.goto(`${base}#manual=1${hash}`); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 });
+  return { p, fim: async () => { exigir(!erros.length, 'erros na pagina: ' + erros.join(' | ')); await ctx.close(); } };
+}
+/** Nada fora da tela, nada por cima do outro e toque de 44 px ou mais. */
+async function conferirTela(p, onde, seletor) {
+  const ruim = await p.evaluate(sel => {
+    const l = [...document.querySelectorAll(sel)].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed').map(e => ({ n: e.id || e.dataset.acao || e.dataset.lado || e.className, r: e.getBoundingClientRect(), b: e.matches('button,a,b') })), r = [];
+    for (const { n, r: q, b } of l) { if (q.left < 0 || q.right > innerWidth + 1 || q.top < 0 || q.bottom > innerHeight + 1) r.push(n + ' fora da tela'); if (b && (q.height < 44 || q.width < 44)) r.push(n + ' menor que 44px'); }
+    l.forEach((a, i) => l.forEach((b, j) => { if (j > i && a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 1 && b.r.top < a.r.bottom - 1) r.push(`${a.n} sobre ${b.n}`); }));
+    return r;
+  }, seletor);
+  exigir(!ruim.length, `${onde}: ${ruim.join(', ')}`);
+}
+const PAINEL = '.placar, .volta, #mapa, .painel, #pausar, #volante b, .pedais button';
+
+async function corrida(nome, viewport, celular) {
+  const { p, fim } = await abrir(viewport, celular), clicar = s => tocar(p, s, celular);
+  await passar(p, 1); await p.screenshot({ path: join(fotos, `poeira-${nome}-1-abertura.png`) });
+  await clicar('#jogar'); await passar(p, 3.2);
+  let e = await estado(p); exigir(e.fase === 'corrida' && e.pontos === 0, 'a corrida nao comecou');
+  exigir(e.toque === celular && (await p.isVisible('#volante')) === celular, 'botoes de toque errados');
+  await conferirTela(p, nome, PAINEL);
+  if (celular) { // o carro acelera sozinho e o dedo na esquerda vira para a esquerda
+    const toque = await p.context().newCDPSession(p), r = await p.locator('#volante').boundingBox();
+    const y0 = await p.evaluate(() => __poeira.estado().giro);
+    await toque.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x + 20, y: r.y + 40 }] }); await passar(p, .8);
+    const y1 = await p.evaluate(() => __poeira.estado().giro);
+    await toque.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: r.x + r.width - 20, y: r.y + 40 }] }); await passar(p, .8);
+    const y2 = await p.evaluate(() => __poeira.estado().giro);
+    await toque.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    e = await estado(p); exigir(e.v > 5 && y1 < y0 && y2 > y1, `o toque nao dirige: ${[e.v, y0, y1, y2]}`);
+  } else { await p.keyboard.down('ArrowUp'); await passar(p, 1.5); await p.keyboard.up('ArrowUp'); exigir((await estado(p)).v > 5, 'a seta para cima nao acelera'); }
+  await p.evaluate(() => __poeira.robo(14, true)); await passar(p, .2); await p.screenshot({ path: join(fotos, `poeira-${nome}-2-corrida.png`) });
+  await clicar('#pausar'); await passar(p, .1); e = await estado(p); const parado = e.progresso; exigir(e.pausado && await p.isVisible('#continuar'), 'a pausa nao abriu');
+  await passar(p, 1); exigir((await estado(p)).progresso === parado, 'o carro andou na pausa');
+  await conferirTela(p, nome + ' pausa', '#pausa button, #pausa a'); await p.screenshot({ path: join(fotos, `poeira-${nome}-3-pausa.png`) });
+  await clicar('#ajuda'); exigir(await p.getAttribute('#ajuda', 'aria-pressed') === 'false', 'a ajuda nao desliga'); await clicar('#ajuda');
+  await clicar('#continuar'); await p.evaluate(() => __poeira.robo(470, true));
+  e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500 && e.pontos > 1000, 'a volta nao terminou: ' + JSON.stringify(e));
+  await passar(p, .5); await p.screenshot({ path: join(fotos, `poeira-${nome}-4-fim.png`) });
+  const pontos = e.pontos.toLocaleString('pt-BR'), convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
+  exigir(await p.textContent('#titulo') === `${pontos} pontos` && await p.isVisible('#tela'), 'o resultado nao apareceu');
+  exigir(convite.startsWith('https://wa.me/?text=') && convite.endsWith(`/jogar/poeira/#meta=${e.pontos}`), 'convite errado: ' + convite);
+  exigir(await p.evaluate(() => localStorage.getItem('poeira.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
+  await clicar('#jogar'); await passar(p, 3.2); const nova = await estado(p); exigir(nova.fase === 'corrida' && nova.pontos === 0 && nova.progresso < 30, 'jogar de novo nao zerou');
+  await fim(); console.log(`ok  poeira ${nome}: ${pontos} pontos`);
+}
+async function telas() { // aparelhos pequenos, em pe e deitados
+  for (const [l, a] of [[320, 568], [360, 740], [568, 320], [844, 390]]) {
+    const { p, fim } = await abrir({ width: l, height: a }, true, '&direto=1'); await passar(p, 3.2);
+    exigir((await estado(p)).fase === 'corrida', 'direto=1 nao comecou'); await p.evaluate(() => { __poeira.robo(26, true); }); await passar(p, .2);
+    await conferirTela(p, `${l}x${a}`, PAINEL); await p.screenshot({ path: join(fotos, `poeira-tela-${l}.png`) });
+    await tocar(p, '#pausar'); await passar(p, .1); await p.locator('#pausa .miudo').last().scrollIntoViewIfNeeded(); await p.locator('#continuar').scrollIntoViewIfNeeded(); await fim();
+  }
+  console.log('ok  poeira em telas pequenas');
+}
+async function limite() { // desafio recebido, limite do dia, mais 5 minutos e encerrar
+  const { p, fim } = await abrir({ width: 390, height: 844 }, true, '&meta=5000', () => {
+    if (localStorage.getItem('jogarena.limite')) return;
+    localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:896:0`);
+  });
+  exigir((await p.textContent('#texto')).includes('mais de 5.000 pontos'), 'o desafio nao mostra a meta');
+  await tocar(p, '#jogar'); await passar(p, 6); exigir((await estado(p)).pausado && await p.isVisible('#esgotou') && !(await p.isVisible('#continuar')), 'o limite nao parou a corrida');
+  await p.keyboard.press('p'); exigir((await estado(p)).pausado, 'a tecla P fura o limite');
+  await tocar(p, '#mais-tempo'); await passar(p, 2); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
+  await p.evaluate(() => { const [d, , x] = localStorage.getItem('jogarena.tempo').split(':'); localStorage.setItem('jogarena.tempo', `${d}:1300:${x}`); }); await passar(p, 1);
+  exigir(await p.isVisible('#encerrar') && !(await p.isVisible('#mais-tempo')), 'pediu mais tempo duas vezes');
+  await tocar(p, '#encerrar'); await passar(p, .1); exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#jogar')) && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia');
+  await fim(); console.log('ok  poeira: desafio e limite de tempo');
+}
+async function controle() {
+  const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => {
+    window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0];
+    navigator.getGamepads = () => [{ connected: true, buttons: window.__b, axes: window.__eixos }];
+  });
+  const apertar = async (i, seg = .1) => { await p.evaluate(i => { __b[i] = { pressed: true, value: 1 }; }, i); await passar(p, seg); await p.evaluate(i => { __b[i] = { pressed: false, value: 0 }; }, i); await passar(p, .1); };
+  await passar(p, .7); await apertar(0); await passar(p, 3.2); exigir((await estado(p)).fase === 'corrida', 'A nao comeca');
+  await apertar(7, 1.5); exigir((await estado(p)).v > 5, 'o gatilho nao acelera');
+  await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(13); exigir(await p.evaluate(() => document.activeElement.id) === 'recomecar', 'o direcional nao anda na pausa');
+  await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa'); await fim(); console.log('ok  poeira: controle');
+}
+try {
+  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle];
+  if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
+} catch (e) { console.error('FALHOU: poeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

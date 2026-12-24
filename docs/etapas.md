@@ -30,9 +30,12 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Página de privacidade completa
 - [x] Nome do responsável, local do banco e prazos na página de privacidade
 - [ ] Revisão jurídica da privacidade, recomendada antes de abrir o ranking
+- [ ] Filtros do catálogo por aparelho, quando os jogos prontos funcionarem em aparelhos diferentes
 - [x] Selos de celular, computador e controle em cada jogo
 - [x] Tempo jogado no dia e limite opcional, só no aparelho (`/tempo/`)
 - [x] Versionamento com tarefas numeradas e testes automáticos no GitHub (`fluxo-git.md`)
+- [x] Segundo jogo: Poeira, corrida de derrapagem com partes do Fuji Drift (MIT), carro e cenário próprios
+- [ ] Poeira: testar em celular e controle de verdade e pedir a classificação indicativa
 
 ## Etapa 3: motivo para voltar e lançamento
 

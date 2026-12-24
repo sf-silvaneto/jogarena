@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { Brasa } from './paginas/Brasa';
 import { Inicio } from './paginas/Inicio';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
+import { Poeira } from './paginas/Poeira';
 import { Privacidade } from './paginas/Privacidade';
 import { Ranking } from './paginas/Ranking';
 import { Sobre } from './paginas/Sobre';
@@ -32,6 +33,11 @@ export const paginas: Record<string, Pagina> = {
     Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link.jpg', capaTexto: 'Cena do jogo Brasa: torres acesas ao longo de uma estrada de pedra, à noite',
     titulo: 'Brasa: como jogar | Jogarena',
     descricao: 'Comandos, torres e terras de Brasa, jogo grátis de defesa de torre em 3D no navegador.',
+  },
+  poeira: {
+    Componente: Poeira, arquivo: 'jogos/poeira/index.html', endereco: '/jogos/poeira/', capa: 'img/capa-poeira-link.jpg', capaTexto: 'Cena do jogo Poeira: um carro verde derrapa em uma estrada de terra vermelha',
+    titulo: 'Poeira: como jogar | Jogarena',
+    descricao: 'Comandos e dicas de Poeira, jogo grátis de corrida na terra em 3D no navegador.',
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,

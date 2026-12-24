@@ -48,7 +48,7 @@ export function Privacidade() {
           <li><strong>Exposição:</strong> ninguém entra no ranking sem querer, e os nomes são sorteados. Não dá para escrever nome, telefone ou ofensa.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
           <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e não há prêmio por jogar todos os dias. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
-          <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia.</li>
+          <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia. Poeira é uma corrida de carro, sem outras pessoas na pista.</li>
         </ul>
         <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
 

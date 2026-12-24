@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Poeira usa a direcao, o tracado, a pontuacao e o som do motor do Fuji Drift, Copyright (c) 2026 Diffusion Studio Inc., licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Poeira: derrape na serra | Jogarena</title>
+<meta name="description" content="Poeira é um jogo grátis de corrida na terra, direto no navegador. Dê uma volta na serra, derrape nas curvas e passe a pontuação dos amigos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b0f3a">
+<meta property="og:title" content="Poeira: derrape na serra">
+<meta property="og:description" content="Dê uma volta na serra e derrape o máximo que puder. Grátis, no celular ou no computador.">
+<meta property="og:url" content="https://jogarena.pages.dev/jogar/poeira/">
+<meta property="og:image" content="https://jogarena.pages.dev/img/capa-poeira-link.jpg">
+<link rel="canonical" href="https://jogarena.pages.dev/jogar/poeira/">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d41f4c'/%3E%3Cpath d='M7 6l10 10L7 26M16 6l10 10-10 10' fill='none' stroke='%23ffc933' stroke-width='5'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="gl" aria-label="Pista de Poeira"></canvas>
+<p id="carga" role="status">Abrindo a estrada…</p>
+
+<div id="hud" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span>pontos</span><em id="combo" hidden></em></div>
+  <div class="volta"><div class="trilho"><i id="avanco"></i></div><span id="relogio">0:00</span></div>
+  <canvas id="mapa" width="220" height="180" aria-hidden="true"></canvas>
+  <p id="recado" role="status"></p>
+  <div class="painel"><strong id="veloz">0</strong><span>km/h</span><div class="trilho"><i id="nitro"></i></div><span id="nitro-texto">Nitro</span></div>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="volante" aria-hidden="true"><b data-lado="-1"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></b><b data-lado="1"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></b></div>
+  <div class="pedais"><button type="button" data-acao="freio">Freio</button><button type="button" data-acao="nitro">Nitro</button><button type="button" data-acao="mao">Derrapar</button></div>
+</div>
+
+<main id="tela" hidden><div>
+  <h1 id="titulo">Poeira</h1>
+  <p id="texto">Uma volta na serra. Quanto mais você derrapa, mais pontos faz.</p>
+  <dl id="numeros" hidden><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
+  <p id="recorde" hidden></p>
+  <button id="jogar" class="forte" type="button">Jogar</button>
+  <a id="desafiar" class="fraco" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
+  <p id="dica"></p>
+  <a class="link" id="voltar" href="/">Voltar à Jogarena</a>
+  <p id="tela-tempo" hidden></p>
+</div></main>
+
+<section id="pausa" aria-label="Jogo pausado" hidden><div>
+  <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+  <button id="continuar" class="forte" type="button">Continuar</button>
+  <button id="mais-tempo" class="forte" type="button" hidden>Mais 5 minutos</button>
+  <button id="recomecar" class="fraco" type="button">Recomeçar a volta</button>
+  <button id="encerrar" class="fraco" type="button" hidden>Encerrar corrida</button>
+  <div class="opcoes"><button id="ajuda" type="button" aria-pressed="true">Ajuda na direção</button><button id="som" type="button" aria-pressed="true">Som</button></div>
+  <p class="miudo">A ajuda freia antes das curvas e segura o carro para não rodar.</p>
+  <a class="link" href="/">Sair para a Jogarena</a>
+  <p id="pausa-tempo" class="miudo"></p>
+</div></section>
+</body>
+</html>

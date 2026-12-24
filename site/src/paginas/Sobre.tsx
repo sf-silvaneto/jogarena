@@ -5,7 +5,7 @@ export function Sobre() {
     <Moldura atual="sobre">
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Sobre a Jogarena</h1>
-        <p>A Jogarena é um site brasileiro de jogos grátis, em português, que rodam direto no navegador. O primeiro jogo é Brasa, uma defesa de torre em 3D.</p>
+        <p>A Jogarena é um site brasileiro de jogos grátis, em português, que rodam direto no navegador. Já dá para jogar Brasa, uma defesa de torre, e Poeira, uma corrida na terra.</p>
         <p>Não há cadastro, chat, compras nem anúncios.</p>
 
         <h2 id="contato">Contato</h2>
@@ -25,7 +25,7 @@ export function Sobre() {
         <p>Para jogar, não é preciso se identificar. Veja na página de <a href="/privacidade/">privacidade</a> o que fica guardado, por quanto tempo e como apagar.</p>
 
         <h2 id="creditos">Créditos</h2>
-        <p>Brasa é uma versão modificada de <a href="https://github.com/kevintngo/cinderwatch">Cinderwatch</a>, de kevintngo, e usa a biblioteca <a href="https://threejs.org">three.js</a>. O site usa <a href="https://react.dev">React</a>. Todos têm licença MIT. A letra dos títulos é a Londrina Solid, de Marcelo Magalhães, com licença OFL. Leia os <a href="/licencas.txt">textos completos das licenças</a>.</p>
+        <p>Brasa é uma versão modificada de <a href="https://github.com/kevintngo/cinderwatch">Cinderwatch</a>, de kevintngo. Poeira usa a direção, o traçado, a pontuação e o som do motor do <a href="https://github.com/diffusionstudio/fuji-drift">Fuji Drift</a>, da Diffusion Studio; o carro e o cenário são nossos. Os dois usam a biblioteca <a href="https://threejs.org">three.js</a>. O site usa <a href="https://react.dev">React</a>. Todos têm licença MIT. A letra dos títulos é a Londrina Solid, de Marcelo Magalhães, com licença OFL. Leia os <a href="/licencas.txt">textos completos das licenças</a>.</p>
       </main>
     </Moldura>
   );

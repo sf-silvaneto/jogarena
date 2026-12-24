@@ -6,10 +6,12 @@ import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rodar = args => new Promise(ok => spawn(process.execPath, args, { cwd: raiz, stdio: 'inherit' }).on('exit', c => ok(c === 0)));
 // Sem placa de video (GitHub), as partidas ocupam o processador inteiro: as paginas esperam a vez.
-const partidas = rodar(['ferramentas/testar-brasa.mjs']);
+const brasa = rodar(['ferramentas/testar-brasa.mjs']);
+const poeira = (process.env.SEM_GPU ? brasa : Promise.resolve()).then(() => rodar(['ferramentas/testar-poeira.mjs']));
+const partidas = Promise.all([brasa, poeira]).then(r => r.every(Boolean));
 const paginas = (process.env.SEM_GPU ? partidas : Promise.resolve()).then(() => rodar(['ferramentas/testar-site.mjs']));
 const r = await Promise.all([
-  Promise.all(['site', 'servidor'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
+  Promise.all(['site', 'servidor', 'jogos/poeira'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
   rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-api.mjs']),
   rodar(['ferramentas/testar-fluxo.mjs']),
   partidas,

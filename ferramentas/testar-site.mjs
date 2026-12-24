@@ -42,7 +42,7 @@ async function pagina(caminho, nome, viewport) {
   const p = await nav.newPage({ viewport, hasTouch: celular, isMobile: celular }), erros = [], links = new Set();
   p.on('pageerror', e => erros.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) erros.push(m.text()); });
-  if (nome === 'inicio') await p.addInitScript(() => localStorage.setItem('brasa.recorde', '7'));
+  if (nome === 'inicio') await p.addInitScript(() => { localStorage.setItem('brasa.recorde', '7'); localStorage.setItem('poeira.recorde', '12345'); });
   p.on('response', r => { if (r.status() >= 400 && !(nome === 'erro' && r.url().endsWith(caminho))) erros.push(`${r.status()} ${r.url()}`); });
   const resp = await p.goto(base + caminho), onde = `${caminho} em ${viewport.width}px`;
   exigir(resp.status() === (nome === 'erro' ? 404 : 200), `${onde}: resposta ${resp.status()}`);
@@ -51,8 +51,10 @@ async function pagina(caminho, nome, viewport) {
   if (nome === 'inicio') {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
-    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle (em teste)', `${onde}: selos errados`);
+    await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 5000 });
+    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === Array(2).fill('Celular,Computador,Controle (em teste)').join(), `${onde}: selos errados`);
     exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
+    exigir(await p.locator('.figurinha a[href="/jogar/poeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Poeira nao abre o jogo`);
   }
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
@@ -101,7 +103,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   for (let i = 0; i < telas.length; i += 2)
@@ -119,6 +121,11 @@ try {
   await p.locator('#jogar').click({ timeout: 40000 });
   await p.locator('#tela').waitFor({ state: 'hidden' });
   exigir(!erros.length, `jogo publicado: ${erros.join(' | ')}`);
+  // O Poeira publicado abre com as regras de seguranca do site, comeca direto e traz o som.
+  await p.goto(base + '/jogar/poeira/#direto=1'); await p.locator('#hud').waitFor({ timeout: 40000 }); await p.locator('body').press('ArrowUp');
+  await p.locator('body[data-som=pronto]').waitFor({ timeout: 15000 });
+  exigir(!(await p.evaluate(() => '__poeira' in window)), 'poeira publicado com atalhos de teste');
+  exigir(!erros.length, `poeira publicado: ${erros.join(' | ')}`);
   await p.goto('about:blank'); // a partida aberta ocuparia o computador durante os outros testes
   // Ranking, do fim da partida ate apagar. Usa a montagem de teste para a partida correr depressa.
   const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000), dev = readFileSync(join(raiz, 'jogos/brasa/dev.html'), 'utf8');

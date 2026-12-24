@@ -14,8 +14,9 @@ export interface JogoPronto extends Base {
   /** O que se faz no jogo, sem termo de quem já joga. */
   resumo: string;
   onde: Compatibilidade;
-  /** Chave do localStorage em que o jogo guarda a melhor onda. */
+  /** Chave do localStorage em que o jogo guarda o melhor resultado, e como ele se le. */
   chaveRecorde: string;
+  lerRecorde: (n: number) => string;
 }
 export interface JogoFuturo extends Base {
   situacao: 'em-breve';
@@ -33,10 +34,25 @@ export const brasa: JogoPronto = {
   resumo: 'Construa torres e não deixe os monstros apagarem o fogo. Aqui o mapa muda a cada partida.',
   onde: { celular: 'sim', computador: 'sim', controle: 'em-teste' },
   chaveRecorde: 'brasa.recorde',
+  lerRecorde: n => `onda\u00a0${n}`,
+};
+
+export const poeira: JogoPronto = {
+  situacao: 'pronto',
+  id: 'poeira',
+  nome: 'Poeira',
+  imagem: '/img/poeira-figurinha.webp',
+  endereco: '/jogar/poeira/',
+  detalhes: '/jogos/poeira/',
+  resumo: 'Dê uma volta na serra, em estrada de terra. Quanto mais o carro derrapa, mais pontos você faz.',
+  onde: { celular: 'sim', computador: 'sim', controle: 'em-teste' },
+  chaveRecorde: 'poeira.recorde',
+  lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
 
 export const jogos: Jogo[] = [
   brasa,
+  poeira,
   { situacao: 'em-breve', id: 'barco', nome: 'Barco na tempestade', genero: 'Aventura no mar', imagem: '/img/vaga-barco.svg' },
   { situacao: 'em-breve', id: 'surfe', nome: 'Surfe', genero: 'Manobras na onda', imagem: '/img/vaga-surfe.svg' },
   { situacao: 'em-breve', id: 'ladeira', nome: 'Ladeira', genero: 'Descida de skate', imagem: '/img/vaga-ladeira.svg' },
