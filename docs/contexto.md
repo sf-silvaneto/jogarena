@@ -1,0 +1,60 @@
+# Contexto atual da Jogarena
+
+Resumo para começar rápido, para pessoas e para IAs. O porquê de cada escolha está em `decisoes.md`; os detalhes de código, em `tecnica.md`. Atualize ao mudar jogo, recurso, serviço ou pasta.
+
+Última atualização: 24/12/2026
+
+## O que é
+
+Portal de jogos grátis de navegador, em português, sem cadastro, anúncio ou compra. O diferencial é **competir com amigos**: desafio do dia e convite pelo WhatsApp. O público é qualquer pessoa, o que inclui crianças. Responde pelo site uma pessoa física, sem receita.
+
+No ar em https://jogarena.pages.dev.
+
+## Jogos
+
+| Jogo | O que é | Onde funciona | Código |
+| --- | --- | --- | --- |
+| Brasa | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
+| Poeira | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
+| Cerejeira Drift | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
+
+O controle só foi testado imitado no navegador.
+
+## Recursos do site
+
+| Recurso | Situação | Onde está |
+| --- | --- | --- |
+| Desafio do dia, cartas e conquistas | No ar | `jogos/album.ts`, `/cartas/` |
+| Continue jogando, favoritos, busca e categorias | No ar | `site/src/Album.tsx` |
+| Tempo de jogo e limite por dia | No ar | `/tempo/` |
+| Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
+| Mais jogados | Pronto; aparece com o banco ligado | `servidor/jogadas.ts` |
+| Ranking do desafio, só no Brasa | Pronto; fechado até a revisão jurídica | `servidor/ranking.ts` |
+
+## Como as peças se ligam
+
+```
+site/ (React)  ──monta──►  public/  ──Cloudflare Pages──►  site no ar
+jogos/*        ──monta──►  public/jogar/*
+servidor/      ◄──usa──    functions/api/  ──►  banco D1
+```
+
+- As páginas saem prontas em HTML e o React assume no navegador.
+- Cada jogo é uma página própria. Jogo e portal conversam pelo que fica guardado no aparelho.
+- O servidor só conta partidas e guarda o ranking. Sem ele, tudo o mais funciona.
+- Tudo cabe no plano gratuito da Cloudflare.
+
+## O que fica guardado no aparelho
+
+| Chave | Conteúdo |
+| --- | --- |
+| `<jogo>.recorde`, `<jogo>.desafio`, `<jogo>.tutorial` | Melhor resultado, resultado do dia, tutorial já visto |
+| `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
+| `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
+| `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
+
+Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade.
+
+## O que falta
+
+A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: classificação indicativa dos jogos, revisão jurídica e teste em aparelhos de verdade.

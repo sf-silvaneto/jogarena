@@ -2,6 +2,8 @@
 
 **Ideia:** um álbum de figurinhas. Cada jogo é uma figurinha colada na página, com a legenda ao lado; o que ainda não existe é um espaço tracejado, com desenho de uma cor só e "Em breve". O desafio do dia não é figurinha: é um convite com canhoto, acima do álbum, e é o destaque da página inicial.
 
+As cartas de bichos são o prêmio do desafio do dia e das conquistas, na página Minhas cartas. Figurinha é jogo; carta é o que a pessoa ganha.
+
 Não use pacotes surpresa, figurinhas sorteadas nem raridade: lembram caixa de recompensa, que o ECA Digital proíbe em jogos para menores.
 
 ## Mascote e logo

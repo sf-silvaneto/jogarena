@@ -1,0 +1,51 @@
+# Testes em aparelhos de verdade
+
+O `npm run testar` usa o Chrome no computador e imita celular e controle. O que está aqui só um aparelho de verdade mostra. Leva uns 15 minutos por aparelho.
+
+Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o que você fez, o que aconteceu e uma foto da tela.
+
+## Prioridade
+
+1. Android simples, de uns quatro anos, no Chrome
+2. iPhone, no Safari
+3. Computador sem placa de vídeo dedicada
+4. Controle de Xbox, PlayStation ou genérico
+5. Tablet
+
+## No site
+
+- [ ] A página inicial abre rápido, e nada fica cortado em pé ou deitado
+- [ ] Busca, filtros e o coração de favorito respondem ao toque
+- [ ] O tema troca e continua depois de fechar e abrir
+- [ ] "Desafiar no WhatsApp" abre o aplicativo com a mensagem pronta
+- [ ] O link recebido abre o mesmo mapa ou a mesma largada
+- [ ] Com a letra do aparelho no maior tamanho, dá para ler e tocar em tudo
+
+## Em cada jogo
+
+- [ ] Abre em tempo aceitável no 4G
+- [ ] O tutorial aparece na primeira vez, e só nela
+- [ ] O som liga no primeiro toque e para ao sair da aba
+- [ ] Roda liso por 10 minutos, sem esquentar demais
+- [ ] Botões fáceis de acertar e longe das bordas e do entalhe da tela
+- [ ] Trocar de aplicativo pausa, e voltar funciona
+- [ ] O resultado, o recorde e a carta aparecem na página inicial depois
+
+| Jogo | Confira também |
+| --- | --- |
+| Brasa | Escolher a base certa com o dedo, dar zoom com dois dedos e ler o mapa de neve |
+| Poeira | Virar e derrapar ao mesmo tempo, em pé e deitado |
+| Cerejeira Drift | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
+
+## Controle
+
+- [ ] O jogo reconhece ao apertar qualquer botão
+- [ ] Começar, pausar, continuar e jogar de novo sem usar o mouse
+- [ ] Os botões fazem o que o tutorial diz
+
+Passou? Troque `em-teste` por `sim` em `site/src/jogos.ts`.
+
+## Registro
+
+| Data | Aparelho e navegador | Versão ou PR | Resultado |
+| --- | --- | --- | --- |
