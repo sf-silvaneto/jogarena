@@ -2,9 +2,11 @@
 const CAM = { yaw: PI / 4, elev: 38 * PI / 180, dist: 90, x: 0, y: 0, z: 0, zoom: 1, fx: 0, fz: 0, sx: 0, sz: 0, man: false, mx: 0, mz: 0, mzoom: 1, base: 27, aspect: 1.6, za: null };
 const _cr = new THREE.Vector3(), _cu = new THREE.Vector3(), _cd = new THREE.Vector3(), _ct = new THREE.Vector3();
 function applyCamera() {
+  // Com a tela em pe, o mapa gira e e visto mais de cima: cabe inteiro e as bases ficam maiores.
+  const larga = smooth(.62, 1.15, R.dw / R.dh); CAM.yaw = lerp(PI / 15, PI / 4, larga); CAM.elev = lerp(54, 38, larga) * PI / 180;
   const cam = R.cam, e = CAM.elev, sy = Math.sin(CAM.yaw), cy = Math.cos(CAM.yaw);
   _cd.set(Math.cos(e) * sy, Math.sin(e), Math.cos(e) * cy); _cr.set(cy, 0, -sy); _cu.set(-Math.sin(e) * sy, Math.cos(e), -Math.sin(e) * cy);
-  const aspect = R.dw / R.dh, base = Math.max(R.viewH, lerp(R.fitTall, R.fitW, smooth(.62, 1.15, aspect)) / aspect), vh = base / CAM.zoom;
+  const aspect = R.dw / R.dh, base = Math.max(R.viewH, lerp(R.fitTall, R.fitW, larga) / aspect), vh = base / CAM.zoom;
   CAM.base = base; CAM.aspect = aspect;
   R.px = vh / R.ih; R.viewW = vh * aspect; R.dofScale = base / R.viewH / CAM.zoom;
   _ct.set(CAM.x, CAM.y, CAM.z).addScaledVector(_cr, FX.shakeX).addScaledVector(_cu, FX.shakeY - R.shiftY + (R.hudTop || 0) / R.dh * vh * .5);
@@ -28,7 +30,7 @@ function updateCamera(dt) {
     }
     for (const t of G.towers) if (t.recent > 5) { const w = Math.min(4, t.recent / 20); wx += t.x * w; wz += t.z * w; ws += w; }
   }
-  let tx = wx / ws, tz = wz / ws; const l = Math.hypot(tx, tz), lim = lerp(10.5, 6.5, smooth(.62, 1.15, CAM.aspect)); if (l > lim) { tx *= lim / l; tz *= lim / l; }
+  let tx = wx / ws, tz = wz / ws; const l = Math.hypot(tx, tz), larga = smooth(.62, 1.15, CAM.aspect), lim = lerp(1.5, 6.5, larga); if (l > lim) { tx *= lim / l; tz *= lim / l; }
   const away = G.phase === 'clear' || G.phase === 'crumble' || G.phase === 'rise';
   if (away) { tx = 0; tz = 0; }
   CAM.fx = damp(CAM.fx, tx, .9, dt); CAM.fz = damp(CAM.fz, tz, .9, dt);
@@ -38,7 +40,7 @@ function updateCamera(dt) {
   if (CAM.man) { CAM.x = CAM.sx = CAM.mx; CAM.z = CAM.sz = CAM.mz; CAM.zoom = CAM.mzoom; }
   else {
     CAM.x = CAM.sx; CAM.z = CAM.sz;
-    const zt = away ? .62 : (G.phase === 'defeat' ? .92 : (boss ? 1.14 : 1));
+    const zt = away ? .62 : (G.phase === 'defeat' ? .92 : (boss ? lerp(1, 1.14, larga) : 1));
     CAM.zoom = damp(CAM.zoom, zt, zt < CAM.zoom ? 1.1 : .7, dt);
   }
   CAM.y = damp(CAM.y, away ? -2.2 : .4, 1, dt);
@@ -122,7 +124,7 @@ function step(rdt) {
   if (AU.ready) { let lit = 0; for (const t of G.towers) if (t.alive && t.em.on > .5 && t.kind !== 'spire') lit++; AU.setAmbience(sat((.3 + lit * .06) * LT.beaconOn + .05), sat((G.phase === 'play' ? .5 : .85) * B.bio.wind), G.bossAlive && G.phase === 'play' ? 1 : 0); AU.update(rdt); }
 }
 
-let _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12;
+let _abrindo = true, _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12;
 // Tudo do quadro, menos o desenho. raw e o tempo real; rdt, o tempo do jogo.
 function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
@@ -135,6 +137,8 @@ function frame(now) {
   avancar(raw, rdt);
   R.fade = Math.min(1, R.fade + rdt * 1.6);
   applyCamera(); renderFrame(); UI.draw();
+  // O aviso de carga so sai depois que o mapa aparece.
+  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.className = 'saiu'; setTimeout(() => ld.remove(), 400); }
   if (document.hidden || raw > .25) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
@@ -180,13 +184,13 @@ function boot() {
   if (HASH.ff) { const n = Math.round(+HASH.ff * 30); for (let i = 0; i < n; i++) step(1 / 30); CAM.sx = CAM.fx; CAM.sz = CAM.fz; R.fade = 1; }
   if (HASH.phase) setPhase(HASH.phase);
   if (HASH.cam) { const c = HASH.cam.split(',').map(Number); window.__cw.lock = c; }
-  const ld = document.getElementById('load'); if (ld) ld.remove(); TELA.init();
-  if (HASH.manual) return;
+  TELA.init();
+  if (HASH.manual) { document.getElementById('load').remove(); return; }
   _last = performance.now();
   requestAnimationFrame(frame);
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.className = 'falhou', ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));

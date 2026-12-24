@@ -48,6 +48,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Desafio do dia nos três jogos, cartas de bichos, conquistas e dias seguidos (`/cartas/`)
 - [x] Continue jogando, favoritos, busca e categorias na página inicial
 - [x] Documentação base: contexto, decisões, novo jogo, segurança e testes em aparelhos
+- [x] Celular: topo das páginas dos jogos, mapa inteiro do Brasa em pé, encerrar com confirmação e aviso de carregamento
 - [ ] Medir visitas, partidas e retorno
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
 - [ ] Divulgar

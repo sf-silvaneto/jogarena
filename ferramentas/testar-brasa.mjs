@@ -39,6 +39,8 @@ async function jogar(nome, viewport, celular) {
   await passos(330);
   let e = await estado();
   exigir(e.fase === 'play' && !e.demo, 'a partida nao comecou');
+  const fora = await p.evaluate(() => { const R = __cw.R, B = __cw.G.B; return [...B.pads, B.beacon].filter(b => { const s = __cw.UI.proj(b.x, b.y, b.z); return s.x < 0 || s.y < 0 || s.x > R.dw || s.y > R.dh; }).length; });
+  exigir(!fora, `${fora} bases ou a fogueira ficaram fora da tela`);
   const [x, y] = await p.evaluate(() => { const b = __cw.G.B.pads[2], s = __cw.UI.proj(b.x, b.y, b.z); return [s.x / __cw.R.dpr, s.y / __cw.R.dpr]; });
   await tocar(x, y); await passos(8); await foto('2-construir');
   exigir(await p.evaluate(() => !!__cw.UI.menu), 'tocar na base nao abriu o menu');
@@ -99,6 +101,13 @@ async function controle() {
   await andar(1); await apertar(12); await apertar(0); e = await G();
   exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');
   await apertar(9); await andar(1); await apertar(1); exigir(!(await G()).pausado, 'controle: B nao voltou da pausa');
+  // Encerrar pergunta antes, com o foco em continuar; e quem escolhe parar nao ve uma derrota.
+  await apertar(9); await andar(1); await apertar(12); await apertar(12); await apertar(0); exigir(await p.isVisible('#certeza') && (await G()).foco === 'continuar' && (await G()).fase === 'play', `encerrar nao perguntou antes: ${(await G()).foco}`);
+  await p.screenshot({ path: join(fotos, 'controle-certeza.png') });
+  await apertar(0); exigir(!(await G()).pausado && (await G()).torres === 1, 'encerrar: desistir nao voltou para a partida');
+  await apertar(9); exigir(await p.isHidden('#certeza'), 'encerrar: a pergunta ficou na pausa seguinte'); await p.click('#encerrar'); await p.click('#encerrar'); await andar(1);
+  const parou = await p.textContent('#tela-texto'); exigir(await p.isVisible('#tela') && parou.startsWith('Partida encerrada.') && !parou.includes('recorde') && await p.isHidden('#desafiar'), 'encerrar mostrou derrota: ' + parou);
+  await p.screenshot({ path: join(fotos, 'controle-encerrou.png') }); await apertar(0); await andar(10); await apertar(0); await apertar(0);
   // Quem segura ou repete o A na hora da derrota ainda ve o resultado.
   await p.evaluate(() => { __cw.setPhase('defeat'); let n = 0; while (document.getElementById('tela').hidden && n++ < 900) { __gp.buttons[0].pressed = n % 4 < 2; __cw.avancar(1 / 30, 1 / 30); } __gp.buttons[0].pressed = false; __cw.avancar(1 / 30, 1 / 30); });
   await apertar(0); exigir(await p.isVisible('#tela'), 'controle: o resultado foi pulado');

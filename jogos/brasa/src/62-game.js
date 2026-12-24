@@ -42,7 +42,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = true; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -150,7 +150,7 @@ function aiThink(dt) {
 function setPhase(p) {
   G.phase = p; G.phaseT = 0;
   if (p === 'clear') { G.advance = true; UI.banner('Passagem defendida!', 3.2, false); UI.closeMenu(); }
-  if (p === 'defeat') { UI.banner('O fogo apagou', 4.2, true); UI.closeMenu(); sfx('beaconOut', G.B.beacon.x, G.B.beacon.z, 1.2); fxEmbers(G.B.beacon.x, G.B.beacon.y, G.B.beacon.z, 60, .8); for (let i = 0; i < 14; i++) fxSmoke(G.B.beacon.x + rr(-.4, .4), G.B.beacon.y + rr(0, 1), G.B.beacon.z + rr(-.4, .4), rr(-.3, .3), rr(.8, 2), rr(-.3, .3), rr(2, 4), 1, 2, .2, .2, .22, .6, { drag: .5, rise: .2 }); }
+  if (p === 'defeat' && !G.encerrou) { UI.banner('O fogo apagou', 4.2, true); UI.closeMenu(); sfx('beaconOut', G.B.beacon.x, G.B.beacon.z, 1.2); fxEmbers(G.B.beacon.x, G.B.beacon.y, G.B.beacon.z, 60, .8); for (let i = 0; i < 14; i++) fxSmoke(G.B.beacon.x + rr(-.4, .4), G.B.beacon.y + rr(0, 1), G.B.beacon.z + rr(-.4, .4), rr(-.3, .3), rr(.8, 2), rr(-.3, .3), rr(2, 4), 1, 2, .2, .2, .22, .6, { drag: .5, rise: .2 }); }
   if (p === 'defeat' && !G.demo) encerrarPartida();
   if (p === 'crumble') startCrumble();
   if (p === 'rise') startRise();
@@ -206,7 +206,7 @@ function updatePhase(dt) {
   if (G.phase === 'clear') { if (t > 2.6) setPhase('crumble'); }
   else if (G.phase === 'defeat') {
     for (const tw of G.towers) { tw.em.on = damp(tw.em.on, 0, 1.5 + tw.idx * .15, dt); if (tw.flame) tw.flame.on = tw.em.on; if (tw.flame2) tw.flame2.on = tw.em.on; }
-    if (t > 4.4) { G.level = 0; G.press = Math.max(.8, G.press * .85); G.run++; G.advance = false; if (!G.demo) mostrarResultado(); setPhase('crumble'); }
+    if (t > (G.encerrou ? 0 : 4.4)) { G.level = 0; G.press = Math.max(.8, G.press * .85); G.run++; G.advance = false; if (!G.demo) mostrarResultado(); setPhase('crumble'); }
   } else if (G.phase === 'crumble') {
     let done = true;
     for (const p of B.pieces) {

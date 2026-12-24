@@ -12,7 +12,7 @@ const lugares = [
 export function Cerejeira() {
   return (
     <>
-      <div className="capa">
+      <div className="capa de-cerejeira">
         <picture>
           <source media="(max-width:640px)" srcSet="/img/cerejeira-capa-celular.webp" />
           <img src="/img/cerejeira-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />

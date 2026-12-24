@@ -15,7 +15,7 @@ export function Brasa() {
   const semente = useSementeDoDia();
   return (
     <>
-      <div className="capa">
+      <div className="capa de-brasa">
         <picture>
           <source media="(max-width:640px)" srcSet="/img/capa-celular.webp" />
           <img src="/img/capa.webp" alt="" width={1600} height={900} fetchPriority="high" />

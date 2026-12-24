@@ -11,6 +11,18 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: mapa do Brasa girado com o celular em pé (#27)
+- **Decisão:** em pé, a câmera gira e olha mais de cima, para o mapa caber inteiro. Deitado e no computador, nada muda.
+- **Motivo:** na diagonal, a fogueira ficava cortada e as bases, pequenas para o dedo.
+
+## 2026-12-24: encerrar não é perder (#27)
+- **Decisão:** o Brasa pergunta antes de encerrar e usa um texto neutro no resultado. A onda alcançada continua valendo para recorde e desafio.
+
+## 2026-12-24: Cloudflare continua, sem Azure nem AWS (#27)
+- **Decisão:** site, servidor e banco ficam no plano gratuito da Cloudflare.
+- **Motivo:** `jogarena.pages.dev` só funciona lá, os arquivos do site não têm limite de tráfego e os créditos das outras nuvens acabam.
+- **Consequência:** rever só se houver partidas ao vivo ou uso perto de 100 mil pedidos por dia ao servidor.
+
 ## 2026-12-24: Mais jogados separado do ranking (#23)
 - **Decisão:** o banco sozinho liga o Mais jogados; o ranking do desafio pede também `RANKING=ligado`.
 - **Motivo:** o Mais jogados não guarda nada sobre quem joga e pode entrar antes da revisão jurídica.

@@ -192,6 +192,10 @@ details p{max-width:42em;padding-bottom:20px}
 .capa picture{z-index:-2}
 .capa picture img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
 .capa::before{content:"";background:linear-gradient(#1c0b28d9,#1c0b2800 26%,#1c0b2822 42%,#1c0b28e6 84%,#1c0b28)}
+/* cores da foto, para o topo não ficar vazio enquanto ela chega */
+.de-brasa{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
+.de-poeira{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
+.de-cerejeira{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
 .chamada h1{color:#ffc933;font-size:clamp(110px,19vw,230px);line-height:.8}
 .chamada h1.longo{font-size:clamp(66px,14vw,170px);line-height:.86}
@@ -278,9 +282,17 @@ details p{max-width:42em;padding-bottom:20px}
   .chamada .acoes,.chamada .botao,.final .botao{width:100%}
   .texto{margin-inline:12px}
 }
+/* em pé: nome e botão mais perto do topo, e o começo do tutorial já aparece */
+@media(orientation:portrait){
+  .capa{min-height:0}
+  .chamada{padding-block:clamp(120px,32svh,420px) 32px}
+}
 /* celular deitado: o botão do desafio cabe na primeira tela */
 @media(max-height:480px) and (min-width:641px){
   .topo{padding-block:4px}
+  .chamada{padding-block:12px 20px}
+  .chamada h1,.chamada h1.longo{font-size:76px}
+  .chamada p,.chamada .acoes{margin-top:12px}
   .vitrine{padding-top:0}
   .abertura h1{font-size:38px}
   .abertura .intro{margin:6px 0 12px;font-size:16px;line-height:1.35}
