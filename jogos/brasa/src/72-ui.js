@@ -2,7 +2,7 @@
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
-    btns: [], hotBtn: null, press: null, gp: { sel: -1, t: 0, prev: [] , active: false, uso: -1, perdido: -1 }, goldBump: 0, deny: 0, hintT: 0, titleT: 0, rangeMesh: null, padMesh: null, soundRect: null, cmdRect: null, manual: false, moved: 99, focus: 0, slainBump: 0, lastSlain: 0,
+    btns: [], hotBtn: null, press: null, gp: { sel: -1, t: 0, prev: [] , active: false, uso: -1, perdido: -1, perto: false }, goldBump: 0, deny: 0, hintT: 0, titleT: 0, rangeMesh: null, padMesh: null, soundRect: null, cmdRect: null, manual: false, moved: 99, focus: 0, slainBump: 0, lastSlain: 0,
     touch: false, ptrs: new Map(), gest: null, lastTap: { t: -9, x: 0, y: 0 }, waveRect: null, followRect: null, menuRect: null, wake: null, panning: false,
     hud: [], tips: [], tip: null, keys: new Set(), sndArmed: false, vvT: 0, vvN: 0,
   };
@@ -179,7 +179,7 @@ const UI = (() => {
     P.needsUpdate = true; mesh.visible = true;
   }
   // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/controle-caiu.ts. Mude nos dois.
-  for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { U.gp.uso = -1; }, true);
+  for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { U.gp.uso = -1; U.gp.perto = false; }, true);
   function vigiarQueda(pads) {
     const st = U.gp, ligado = i => !!(pads[i] && pads[i].connected);
     for (let i = 0; i < pads.length; i++) { const p = pads[i]; if (p && p.connected && (p.buttons.some(b => b.pressed) || Math.abs(p.axes[0]) > .5 || Math.abs(p.axes[1]) > .5)) st.uso = i; }
@@ -214,8 +214,13 @@ const UI = (() => {
     if (!ax && !ay) st.t = 0;
     if (hit(0)) { touchInput(); audioGesture(); st.active = true; if (st.sel < 0) st.sel = 0; if (U.menu) { const bt = U.btns[U.menu.focus]; if (bt) bt.fn(); } else { const pad = G.B.pads[st.sel]; U.menu = { pad, tower: pad.tower, t: 0, focus: 0, sel: null, sellArm: false }; sfx('uiHover', pad.x, pad.z, .9); } }
     if (hit(1)) { U.closeMenu(); touchInput(); }
-    if (hit(2)) { const pad = st.sel >= 0 ? G.B.pads[st.sel] : null; if (pad && pad.tower) { touchInput(); doUpgrade(pad.tower); } }
-    if (hit(3)) callWave();
+    // LB aproxima da base escolhida e afasta de novo; de perto, o mapa acompanha a escolha.
+    if (hit(4)) { touchInput(); audioGesture(); st.active = true; if (st.sel < 0) st.sel = 0; if (camZoomNow() > 1.3) { st.perto = false; camReset(); } else { st.perto = true; camGrab(); camZoomTo(1.9); } sfx('uiClick', CAM.x, CAM.z, .6); }
+    if (st.perto && !CAM.man) st.perto = false;
+    if (st.perto && st.sel >= 0) { const p = G.B.pads[st.sel]; CAM.mx = damp(CAM.mx, p.x, 7, dt); CAM.mz = damp(CAM.mz, p.z, 7, dt); }
+    if (hit(5)) { touchInput(); audioGesture(); cycleSpeed(); }
+    if (hit(2) && !U.menu) { const pad = st.sel >= 0 ? G.B.pads[st.sel] : null; if (pad && pad.tower) { touchInput(); doUpgrade(pad.tower); } }
+    if (hit(3) && !U.menu) callWave();
     guardar();
   }
 
