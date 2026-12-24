@@ -28,13 +28,14 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
-#tela[hidden],#recorde[hidden]{display:none}
+#tela[hidden],#recorde[hidden],#desafiar[hidden]{display:none}
 #tela>div{max-width:27em}
 #tela h1{margin:0;font-size:clamp(64px,17vmin,132px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
 #tela h1.fim{font-size:clamp(52px,13vmin,104px)}
 #tela p{margin:16px 0 0;text-wrap:balance}
 #recorde{color:#e8b04a;font-weight:650}
 #jogar{margin-top:22px;min-width:200px;min-height:56px;padding:0 32px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font-family:inherit;font-size:21px;font-weight:750;line-height:1;cursor:pointer;touch-action:manipulation}
+#desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}#desafiar:hover{background:#ffd9a822}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
@@ -51,6 +52,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <p id="tela-texto">Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
 <p id="recorde" hidden></p>
 <button id="jogar" type="button">Jogar</button>
+<a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
 <a id="voltar" href="/">Voltar à Jogarena</a>
 </div>
 </main>
@@ -134,8 +136,11 @@ const HASH = (() => {
     for (const kv of location.hash.replace(/^#/, '').split('&')) { if (!kv) continue; const [k, v] = kv.split('='); o[k] = v === undefined ? '1' : decodeURIComponent(v); }
   } catch (e) {}
   // Na versao publicada so passam opcoes que nao mudam a partida.
-  if (!DEV) for (const k in o) if (!['semente', 'nodof', 'noscale', 'fps'].includes(k)) delete o[k];
-  if (o.semente) o.seed = String(Math.max(1, Math.floor(+o.semente) || 1) % 1000000 || 1);
+  if (!DEV) for (const k in o) if (!['semente', 'meta', 'nodof', 'noscale', 'fps'].includes(k)) delete o[k];
+  // Semente invalida e ignorada, e "meta" so faz sentido no mapa do convite.
+  if (o.semente && !(+o.semente >= 1)) delete o.semente;
+  if (!o.semente) delete o.meta;
+  if (o.semente) o.seed = String(Math.floor(+o.semente) % 1000000 || 1);
   return o;
 })();
 
@@ -3999,7 +4004,7 @@ function updatePhase(dt) {
 }
 
 // Partida da Jogarena: abertura com demonstracao, inicio, fim e aviso para o portal.
-Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, ultima: null });
+Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null });
 
 function avisarPortal(msg) {
   if (window.parent === window) return;
@@ -4007,17 +4012,30 @@ function avisarPortal(msg) {
 }
 function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.random() * 999999); }
 
+// Desafio do dia: muda a meia-noite de Brasilia. A mesma conta existe em site/src/desafio.ts.
+function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 86400000); }
+const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
+function guardarDesafio(r) {
+  if (!G.doDia) return;
+  try { const [dia, onda] = (localStorage.getItem('brasa.desafio') || '').split(':').map(Number); if (dia !== r.semente || !(onda >= r.onda)) localStorage.setItem('brasa.desafio', r.semente + ':' + r.onda); } catch (e) {}
+}
+function linkDoConvite(r) {
+  const texto = 'Cheguei à onda ' + r.onda + ' no Brasa. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
+  return 'https://wa.me/?text=' + encodeURIComponent(texto);
+}
+
 function iniciarPartida() {
   if (G.phase !== 'crumble' && G.phase !== 'rise') startCrumble();
   G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null;
   G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
-  G.inicioMs = Date.now();
+  G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
 function encerrarPartida() {
   G.ultima = { onda: Math.max(1, waveNumber()), abates: G.slain, semente: G.semente, segundos: Math.round((Date.now() - G.inicioMs) / 1000), recorde: G.novoRecorde };
+  guardarDesafio(G.ultima);
   avisarPortal(Object.assign({ tipo: 'fim' }, G.ultima));
 }
 function mostrarResultado() { G.demo = true; UI.novaPartida(); TELA.resultado(G.ultima); }
@@ -4031,12 +4049,16 @@ const TELA = (() => {
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) el.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
+    if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.';
+    else if (HASH.semente && G.semente === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: todo mundo joga neste mesmo mapa. Até que onda você segura?';
     el.hidden = false; $('jogar').focus({ preventScroll: true });
   };
   T.resultado = r => {
     $('tela-titulo').textContent = 'Onda ' + r.onda; $('tela-titulo').classList.add('fim');
     $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
+    if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false;
+    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false;
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $('jogar').focus({ preventScroll: true });
   };
   return T;

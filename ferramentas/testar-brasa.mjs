@@ -48,6 +48,8 @@ async function jogar(nome, viewport, celular) {
   exigir(fim && fim.onda >= 1, 'a partida nao terminou');
   await passos(160); await foto('4-fim');
   exigir(await p.isVisible('#tela') && (await p.textContent('#tela-titulo')) === `Onda ${fim.onda}`, 'a tela de resultado nao apareceu');
+  const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
+  exigir(await p.isVisible('#desafiar') && convite.startsWith('https://wa.me/?text=') && convite.includes(`#semente=${fim.semente}&meta=${fim.onda}`), 'o convite do WhatsApp esta errado: ' + convite);
   await (celular ? p.tap('#jogar') : p.click('#jogar')); await passos(330);
   e = await estado();
   exigir(e.fase === 'play' && e.vidas === 20 && e.torres === 0, 'jogar de novo nao zerou a partida');
@@ -56,11 +58,24 @@ async function jogar(nome, viewport, celular) {
   await ctx.close();
 }
 
+// Partida com a semente do dia, sem torres: o resultado precisa ficar guardado para o portal.
+async function desafio() {
+  const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), dia = Math.floor((Date.now() - 3 * 3600000) / 86400000);
+  await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + `#semente=${dia}&manual=1&noscale=1`);
+  await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
+  await p.click('#jogar');
+  await p.evaluate(() => { let n = 0; while (!__cw.G.ultima && n++ < 40000) __cw.step(1 / 30); });
+  const [fim, salvo] = await p.evaluate(() => [__cw.G.ultima, localStorage.getItem('brasa.desafio')]);
+  exigir(fim && salvo === `${dia}:${fim.onda}`, `desafio do dia nao foi guardado: ${salvo}`);
+  console.log(`ok  desafio do dia: onda ${fim.onda} guardada`);
+}
+
 try {
-  // As duas partidas nao dependem uma da outra: rodam juntas.
+  // As partidas nao dependem uma da outra: rodam juntas.
   const r = await Promise.allSettled([
     partida('pc', { width: 1280, height: 720 }, false),
     partida('celular', { width: 390, height: 844 }, true),
+    desafio(),
   ]);
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));

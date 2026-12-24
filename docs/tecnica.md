@@ -29,6 +29,8 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 | `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
 | `paginas/` | O conteúdo de cada página |
 | `Moldura.tsx`, `site.css` | Topo, rodapé e estilo |
+| `tema.ts` e `public/tema.js` | Tema claro e escuro. O segundo roda antes de a página aparecer, para não piscar |
+| `desafio.ts`, `terras.ts` | Desafio do dia e o que fica guardado no aparelho |
 | `cliente.tsx`, `gerar.tsx` | Entrada no navegador e geração do HTML |
 
 - O HTML gerado e `public/assets/` ficam fora do Git: a Cloudflare monta tudo a cada envio.
@@ -47,7 +49,12 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 
 ## Semente
 
-`#semente=N` no endereço fixa a terra, o mapa e o sorteio dos monstros de cada onda. É a base do desafio do dia. Duas ressalvas:
+`#semente=N` no endereço fixa a terra, o mapa e o sorteio dos monstros de cada onda. É a base do desafio do dia e do convite.
+
+- **Desafio do dia:** a semente é o número de dias desde 1970, no horário de Brasília. A conta existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. O melhor resultado do dia fica em `brasa.desafio`, como `semente:onda`.
+- **Convite:** `#semente=N&meta=M` abre o mesmo mapa e mostra a onda a passar. Qualquer pessoa pode mudar `meta` no endereço; é brincadeira entre amigos e não vale para ranking.
+
+Duas ressalvas:
 
 - A quantidade de monstros também depende de como a pessoa joga (`G.press`), então as ondas são parecidas, não idênticas.
 - Efeitos e combate usam outro sorteio (`rnd`), que varia entre aparelhos. Refazer a partida no servidor a partir da semente ainda não é possível.

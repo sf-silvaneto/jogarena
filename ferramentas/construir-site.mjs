@@ -7,15 +7,17 @@ import { build } from 'vite';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const publico = join(raiz, 'public'), temp = join(raiz, 'node_modules', '.jogarena');
 const comum = { root: join(raiz, 'site'), configFile: false, publicDir: false, logLevel: 'warn' };
+const target = 'safari14'; // iPhone mais antigo que o portal atende
 
 rmSync(join(publico, 'assets'), { recursive: true, force: true }); // so arquivos gerados aqui
-const cliente = await build({ ...comum, build: { outDir: publico, emptyOutDir: false, rollupOptions: { input: join(raiz, 'site', 'src', 'cliente.tsx') } } });
+const cliente = await build({ ...comum, build: { outDir: publico, emptyOutDir: false, target, rollupOptions: { input: join(raiz, 'site', 'src', 'cliente.tsx') } } });
 await build({ ...comum, build: { ssr: join(raiz, 'site', 'src', 'gerar.tsx'), outDir: temp, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'gerar.mjs' } } } });
 
 const js = cliente.output.find(a => a.type === 'chunk' && a.isEntry).fileName;
 const css = cliente.output.filter(a => a.fileName.endsWith('.css')).map(a => a.fileName);
+const fontes = cliente.output.filter(a => a.fileName.endsWith('.woff2')).map(a => a.fileName);
 const { gerar } = await import(pathToFileURL(join(temp, 'gerar.mjs')).href);
-const arquivos = gerar(js, css);
+const arquivos = gerar(js, css, fontes);
 for (const { arquivo, conteudo } of arquivos) {
   const destino = join(publico, arquivo);
   mkdirSync(dirname(destino), { recursive: true });

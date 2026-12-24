@@ -1,66 +1,104 @@
-import { useSyncExternalStore } from 'react';
+import { terraDaSemente, useGuardado, useSementeDoDia } from '../desafio';
 import { jogos, type Aparelho, type Jogo } from '../jogos';
 import { Moldura } from '../Moldura';
 
 const nomeAparelho: Record<Aparelho, string> = { celular: 'celular', computador: 'computador', controle: 'controle' };
-
-function assinar(avisar: () => void) {
-  // pageshow cobre a volta do jogo pelo botão "voltar" do navegador.
-  window.addEventListener('pageshow', avisar);
-  window.addEventListener('storage', avisar);
-  return () => {
-    window.removeEventListener('pageshow', avisar);
-    window.removeEventListener('storage', avisar);
-  };
-}
-function lerRecorde(chave: string): number {
-  try {
-    return Number(localStorage.getItem(chave)) || 0;
-  } catch {
-    return 0;
-  }
-}
+/** "celular, computador e controle". Intl.ListFormat falta em iPhone antigo e quebraria a página toda. */
+const juntar = (nomes: string[]) => nomes.join(', ').replace(/, ([^,]*)$/, ' e $1');
 
 function Recorde({ chave }: { chave: string }) {
-  const onda = useSyncExternalStore(assinar, () => lerRecorde(chave), () => 0);
-  return onda > 0 ? <span className="selo recorde">Seu recorde: onda {onda}</span> : null;
+  const onda = Number(useGuardado(chave)) || 0;
+  return onda > 0 ? <p className="selo">Seu recorde: onda {onda}</p> : null;
 }
 
-function Cartao({ jogo, primeiro }: { jogo: Jogo; primeiro: boolean }) {
-  const pronto = jogo.situacao === 'pronto';
-  const conteudo = (
-    <>
-      <img src={jogo.imagem} alt="" width={700} height={700} fetchPriority={primeiro ? 'high' : undefined} />
-      <div className="legenda">
+function Figurinha({ jogo, numero }: { jogo: Jogo; numero: number }) {
+  const legenda = (
+    <div className="legenda">
+      <span className="numero" aria-hidden="true">{numero}</span>
+      <div>
         <h2 translate="no">{jogo.nome}</h2>
-        <p>{jogo.genero}</p>
-        {pronto && <p className="aparelhos">Para {new Intl.ListFormat('pt-BR').format(jogo.aparelhos.map(a => nomeAparelho[a]))}</p>}
+        <p>{jogo.genero}{jogo.situacao === 'pronto' && `, para ${juntar(jogo.aparelhos.map(a => nomeAparelho[a]))}`}</p>
       </div>
-      {pronto ? <Recorde chave={jogo.chaveRecorde} /> : <span className="selo">Em breve</span>}
-    </>
+    </div>
   );
+  if (jogo.situacao === 'em-breve') {
+    return (
+      <li className="vaga">
+        <div className="arte"><img src={jogo.imagem} alt="" width={400} height={400} loading="lazy" /></div>
+        {legenda}
+        <p className="selo">Em breve</p>
+      </li>
+    );
+  }
   return (
-    <li className={pronto ? 'cartao' : 'cartao em-breve'}>
-      {pronto ? <a href={jogo.endereco}>{conteudo}</a> : <div>{conteudo}</div>}
+    <li className="figurinha destaque">
+      <a href={jogo.endereco}>
+        <div className="arte"><img src={jogo.imagem} alt="" width={700} height={900} fetchPriority="high" /></div>
+        {legenda}
+        <Recorde chave={jogo.chaveRecorde} />
+      </a>
     </li>
   );
 }
 
+function DesafioDoDia() {
+  const semente = useSementeDoDia();
+  const [dia, onda] = useGuardado('brasa.desafio').split(':');
+  const terra = semente === null ? null : terraDaSemente(semente);
+  const jaJogou = semente !== null && Number(dia) === semente;
+  return (
+    <li className="figurinha desafio">
+      <a href={semente === null ? '/jogar/brasa/' : `/jogar/brasa/#semente=${semente}`}>
+        <div className="arte">{terra && <img src={`/img/${terra.arquivo}.webp`} alt="" width={960} height={640} />}</div>
+        <div className="chamado">
+          <h2>Desafio do dia</h2>
+          <p>{terra ? <>Hoje é em <strong>{terra.nome}</strong>. </> : null}Todo mundo joga Brasa no mesmo mapa, e ele muda à meia-noite.</p>
+          <span className="botao">{jaJogou ? 'Tentar de novo' : 'Aceitar o desafio'}</span>
+          {jaJogou && <p className="marca-do-dia">Hoje você chegou à onda {onda}</p>}
+        </div>
+      </a>
+    </li>
+  );
+}
+
+const perguntas = [
+  { p: 'É grátis mesmo?', r: 'É. Não há cadastro, compra nem propaganda.' },
+  { p: 'Preciso baixar alguma coisa?', r: 'Não. O jogo abre no navegador do celular ou do computador.' },
+  { p: 'Como desafio um amigo?', r: 'Termine uma partida de Brasa e toque em “Desafiar no WhatsApp”. Quem receber joga no mesmo mapa e vê a onda que precisa passar.' },
+  { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, então vale jogar uma partida antes e decidir.' },
+];
+
 export function Inicio() {
+  const [pronto, ...outros] = jogos;
   return (
     <Moldura>
-      <main className="faixa vitrine" id="conteudo" tabIndex={-1}>
-        <h1>Escolha um jogo e comece</h1>
-        <p className="intro">Grátis, em português, direto no navegador. Sem baixar nada e sem cadastro.</p>
-        {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
-        <ul className="grade" role="list">
-          {jogos.map((j, i) => <Cartao key={j.id} jogo={j} primeiro={i === 0} />)}
-        </ul>
-        {jogos.map(j => j.situacao === 'pronto' && (
-          <p className="ajuda" key={j.id}>
-            <a href={j.detalhes}>Como jogar {j.nome}</a>
-          </p>
-        ))}
+      <main id="conteudo" tabIndex={-1}>
+        <section className="faixa vitrine">
+          <div className="abertura">
+            <div>
+              <h1>Escolha a figurinha e jogue</h1>
+              <p className="intro">Jogos grátis em português, direto no navegador.</p>
+            </div>
+            <img className="caramelo" src="/img/caramelo.svg" alt="" width={200} height={196} />
+          </div>
+          {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
+          <ul className="album" role="list">
+            {pronto && <Figurinha jogo={pronto} numero={1} />}
+            <DesafioDoDia />
+            {outros.map((j, i) => <Figurinha key={j.id} jogo={j} numero={i + 2} />)}
+          </ul>
+        </section>
+        <section className="faixa duvidas">
+          <h2>Antes de jogar</h2>
+          <div>
+            {perguntas.map(({ p, r }) => (
+              <details key={p}>
+                <summary>{p}</summary>
+                <p>{r}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
     </Moldura>
   );

@@ -1,7 +1,7 @@
 // Abre as paginas do site em tamanho de celular e de computador e falha se algo quebrar.
 //   npm run testar:site     (precisa do Chrome)
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +17,24 @@ const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const servidor = spawn(process.execPath, [join(raiz, 'ferramentas', 'servidor.mjs')], { env: { ...process.env, PORT: String(porta) }, stdio: ['ignore', 'pipe', 'inherit'] });
 let nav;
 
+// Contraste de cada texto sobre cor lisa, nos dois temas (4,5 no texto comum e 3 no grande). Sobre foto, vale a cor de base do cartao.
+const contrasteRuim = () => {
+  const cor = s => { const m = s.match(/[\d.]+/g).map(Number); return { rgb: m.slice(0, 3), a: m[3] ?? 1 }; };
+  const luz = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const ruins = [];
+  for (const d of document.querySelectorAll('details')) d.open = true;
+  for (const el of document.querySelectorAll('body *')) {
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || !el.checkVisibility()) continue;
+    let pai = el, fundo = null;
+    while (pai && !fundo) { const c = cor(getComputedStyle(pai).backgroundColor); if (c.a === 1) fundo = c.rgb; pai = pai.parentElement; }
+    if (!fundo) continue;
+    const e = getComputedStyle(el), a = luz(cor(e.color).rgb), b = luz(fundo), razao = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const t = parseFloat(e.fontSize), grande = t >= 24 || (t >= 18.66 && +e.fontWeight >= 700);
+    if (razao < (grande ? 3 : 4.5)) ruins.push(`${el.textContent.trim().slice(0, 30)} (${razao.toFixed(2)})`);
+  }
+  return ruins;
+};
+
 async function pagina(caminho, nome, viewport) {
   const celular = viewport.width < 600;
   const p = await nav.newPage({ viewport, hasTouch: celular, isMobile: celular }), erros = [], links = new Set();
@@ -31,20 +49,28 @@ async function pagina(caminho, nome, viewport) {
   if (nome === 'inicio') {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
-    exigir(await p.locator('.cartao a[href="/jogar/brasa/"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
+    exigir(await p.locator('.figurinha a[href="/jogar/brasa/"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
   }
-  const d = await p.evaluate(() => ({
-    sobra: document.documentElement.scrollWidth - innerWidth,
+  const d = await p.evaluate(largura => ({
+    sobra: document.documentElement.scrollWidth - largura,
     h1: document.querySelectorAll('h1').length,
-    baixos: [...document.querySelectorAll('header a:not(.pular), footer a, .botao')].filter(a => a.getBoundingClientRect().height < 44).map(a => a.textContent),
+    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao')].filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
+    cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga, .figurinha > a')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga, .figurinha > a') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
     links: [...document.querySelectorAll('a:not(.pular)')].map(a => a.href),
-  }));
+  }), viewport.width);
   exigir(d.sobra <= 0, `${onde}: passa ${d.sobra}px da largura da tela`);
+  exigir(!d.cortados.length, `${onde}: texto cortado em ${d.cortados.join(', ')}`);
   exigir(d.h1 === 1, `${onde}: deveria ter um titulo principal`);
   exigir(!d.baixos.length, `${onde}: toque menor que 44px em ${d.baixos.join(', ')}`);
   exigir(!erros.length, `${onde}: ${erros.join(' | ')}`);
   for (const l of d.links) if (l.startsWith(base)) links.add(l);
-  await p.screenshot({ path: join(fotos, `site-${nome}-${viewport.width}.png`), fullPage: true });
+  for (const tema of ['claro', 'escuro']) {
+    await p.emulateMedia({ colorScheme: tema === 'escuro' ? 'dark' : 'light', reducedMotion: 'reduce' });
+    await p.waitForFunction(t => document.documentElement.dataset.tema === t, tema, { timeout: 3000 }); // segue o aparelho
+    const ruins = await p.evaluate(contrasteRuim);
+    exigir(!ruins.length, `${onde}, tema ${tema}: pouco contraste em ${ruins.join(', ')}`);
+    await p.screenshot({ path: join(fotos, `site-${nome}-${viewport.width}-${tema}.png`), fullPage: true });
+  }
   await p.close();
   return links;
 }
@@ -56,12 +82,12 @@ try {
   ]);
   nav = await chromium.launch({ channel: 'chrome' });
   const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/endereco-errado', 'erro']], links = new Set();
-  for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 720 }])
+  for (const viewport of [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 720 }])
     for (const l of (await Promise.all(paginas.map(([c, n]) => pagina(c, n, viewport)))).flatMap(s => [...s])) links.add(l);
   for (const l of links) {
     const r = await fetch(l), corpo = await r.text(), ancora = new URL(l).hash.slice(1);
     exigir(r.ok, `link quebrado: ${l}`);
-    exigir(!ancora || corpo.includes(`id="${ancora}"`), `ancora nao encontrada: ${l}`);
+    exigir(!ancora || ancora.includes('=') || corpo.includes(`id="${ancora}"`), `ancora nao encontrada: ${l}`);
   }
   // O jogo publicado precisa abrir com a politica de seguranca ligada.
   const p = await nav.newPage(), erros = [];
@@ -76,6 +102,33 @@ try {
   exigir(await p.locator('.pular').evaluate(a => a === document.activeElement && a.getBoundingClientRect().height >= 44), 'o atalho para o conteudo nao apareceu');
   await p.keyboard.press('Enter');
   exigir(await p.evaluate(() => document.activeElement?.id) === 'conteudo', 'o atalho nao levou ao conteudo');
+  // A escolha do tema vale mais que a do aparelho e continua depois de recarregar.
+  await p.emulateMedia({ colorScheme: 'light' }); await p.reload();
+  await p.getByRole('button', { name: 'Tema escuro', pressed: false }).click();
+  await p.reload();
+  await p.getByRole('button', { name: 'Tema escuro', pressed: true }).waitFor({ timeout: 5000 });
+  exigir(await p.evaluate(() => document.documentElement.dataset.tema) === 'escuro', 'o tema escolhido nao ficou salvo');
+  // O portal e o jogo calculam o mesmo desafio do dia.
+  await p.locator('.desafio a').click(); await p.waitForURL('**/jogar/brasa/#semente=*');
+  await p.getByText('Desafio do dia: todo mundo joga').waitFor({ timeout: 40000 });
+  // Portal e jogo fazem a mesma conta em volta da meia-noite de Brasilia, e as terras seguem a ordem do jogo.
+  const fonte = readFileSync(join(raiz, 'jogos/brasa/src/63-partida.js'), 'utf8').match(/function sementeDoDia\(\) \{(.*)\}/)[1];
+  const nomes = [...readFileSync(join(raiz, 'jogos/brasa/src/29-biome.js'), 'utf8').matchAll(/key: '\w+', name: '([^']+)'/g)].map(m => m[1]);
+  for (const hora of ['2027-01-10T02:59:00Z', '2027-01-10T03:01:00Z']) {
+    const q = await nav.newPage(), noJogo = new Function('Date', fonte)({ now: () => Date.parse(hora) });
+    await q.clock.setFixedTime(new Date(hora));
+    await q.addInitScript(d => localStorage.setItem('brasa.desafio', `${d}:9`), noJogo);
+    await q.goto(base + '/');
+    await q.getByText('Hoje você chegou à onda 9').waitFor({ timeout: 5000 });
+    exigir((await q.locator('.desafio strong').textContent()) === nomes[noJogo % nomes.length], `a terra do desafio em ${hora} nao e a do jogo`);
+    await q.close();
+  }
+  // Convite: mostra a onda a bater. Valor estranho no endereco e ignorado.
+  for (const [resto, texto] of [['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
+    await p.goto('about:blank'); await p.goto(`${base}/jogar/brasa/#${resto}`);
+    await p.locator('#tela-texto', { hasText: texto }).waitFor({ timeout: 40000 });
+  }
+  exigir(!erros.length, `erros: ${erros.join(' | ')}`);
   console.log(`ok  site: ${paginas.length} paginas e ${links.size} links`);
 } catch (e) { console.error('FALHOU:', e.message); process.exitCode = 1; }
 finally { await nav?.close(); servidor.kill(); }

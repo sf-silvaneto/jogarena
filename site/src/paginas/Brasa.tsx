@@ -1,17 +1,12 @@
+import { useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
+import { terras } from '../terras';
 
 const torres = [
   { nome: 'Arqueiros', custo: 70, texto: 'Flechas de fogo rápidas, que também acertam quem voa.' },
   { nome: 'Canhão', custo: 120, texto: 'Tiro lento que explode e pega o grupo todo. Só acerta no chão.' },
   { nome: 'Raio', custo: 110, texto: 'Salta de um monstro para outro e atrasa todos eles.' },
   { nome: 'Guardas', custo: 80, texto: 'Soldados que fecham a estrada enquanto as torres atiram.' },
-];
-const terras = [
-  { nome: 'Vale Gelado', arquivo: 'vale-gelado', alt: 'Mapa coberto de neve, com pinheiros e uma ponte' },
-  { nome: 'Rio de Lava', arquivo: 'rio-de-lava', alt: 'Mapa escuro cortado por um rio de lava' },
-  { nome: 'Brejo Sombrio', arquivo: 'brejo-sombrio', alt: 'Mapa de brejo, com árvores e luzes verdes' },
-  { nome: 'Dunas do Poente', arquivo: 'dunas-do-poente', alt: 'Mapa de deserto, com palmeiras' },
-  { nome: 'Passo das Cinzas', arquivo: 'passo-das-cinzas', alt: 'Mapa de pedra e árvores secas' },
 ];
 const comandos: { modo: string; nota?: string; lista: [string, string][] }[] = [
   { modo: 'Celular', lista: [['Toque na base', 'Abre as torres'], ['Arraste', 'Move o mapa'], ['Dois dedos', 'Aproxima e afasta']] },
@@ -27,6 +22,7 @@ const comandos: { modo: string; nota?: string; lista: [string, string][] }[] = [
 ];
 
 export function Brasa() {
+  const semente = useSementeDoDia();
   return (
     <>
       <div className="capa">
@@ -38,7 +34,10 @@ export function Brasa() {
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
           <h1 translate="no">Brasa</h1>
           <p>Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
-          <a className="botao" href="/jogar/brasa/">Jogar</a>
+          <div className="acoes">
+            <a className="botao" href="/jogar/brasa/">Jogar</a>
+            <a className="botao claro" href={semente === null ? '/jogar/brasa/' : `/jogar/brasa/#semente=${semente}`}>Desafio do dia</a>
+          </div>
         </main>
       </div>
 

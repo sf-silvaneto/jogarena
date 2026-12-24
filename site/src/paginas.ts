@@ -12,21 +12,26 @@ export interface Pagina {
   endereco?: string;
   titulo: string;
   descricao: string;
+  /** Imagem do link compartilhado, em 1200x630. */
+  capa?: string;
+  capaTexto?: string;
 }
+
+const capaDoSite = { capa: 'img/capa-jogarena.jpg', capaTexto: 'Jogarena: um cachorro caramelo atrás de um álbum de figurinhas de jogos' };
 
 export const paginas: Record<string, Pagina> = {
   inicio: {
-    Componente: Inicio, arquivo: 'index.html', endereco: '/',
+    Componente: Inicio, arquivo: 'index.html', endereco: '/', ...capaDoSite,
     titulo: 'Jogarena: jogos grátis no navegador',
     descricao: 'Jogos grátis em português, direto no navegador, sem baixar nada. Comece por Brasa, defesa de torre em 3D.',
   },
   brasa: {
-    Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/',
+    Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link.jpg', capaTexto: 'Cena do jogo Brasa: torres acesas ao longo de uma estrada de pedra, à noite',
     titulo: 'Brasa: como jogar | Jogarena',
     descricao: 'Comandos, torres e terras de Brasa, jogo grátis de defesa de torre em 3D no navegador.',
   },
   sobre: {
-    Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/',
+    Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,
     titulo: 'Sobre, contato e privacidade | Jogarena',
     descricao: 'O que é a Jogarena, como falar com a gente, o que fica guardado no seu aparelho e quem criou os jogos.',
   },

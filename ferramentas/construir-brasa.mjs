@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const jogo = join(raiz, 'jogos', 'brasa');
@@ -31,7 +32,11 @@ function codigo() {
 
 const a = three(), b = codigo();
 exigir(!a.includes('</script') && !b.includes('</script'), 'o codigo nao pode conter </script');
-const html = ler(join(jogo, 'src', 'shell.html')).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
+// Confere a sintaxe: sem isto, um erro de digitacao iria ao ar sem aviso.
+new Script(a, { filename: 'three' }); new Script(b, { filename: 'brasa' });
+const pagina = ler(join(jogo, 'src', 'shell.html'));
+for (const m of ['/*__THREE__*/', '/*__GAME__*/']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
+const html = pagina.replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
 const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'brasa', 'index.html');
 mkdirSync(dirname(saida), { recursive: true });
 writeFileSync(saida, html);

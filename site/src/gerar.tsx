@@ -1,12 +1,13 @@
 // Roda na montagem: transforma cada página em HTML pronto.
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
+import { LimiteDeErro } from './LimiteDeErro';
 import { paginas } from './paginas';
 
 const SITE = 'https://jogarena.pages.dev';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-export function gerar(js: string, css: string[]): { arquivo: string; conteudo: string }[] {
+export function gerar(js: string, css: string[], fontes: string[]): { arquivo: string; conteudo: string }[] {
   const saida = Object.entries(paginas).map(([id, p]) => ({
     arquivo: p.arquivo,
     conteudo: `<!doctype html>
@@ -16,7 +17,8 @@ export function gerar(js: string, css: string[]): { arquivo: string; conteudo: s
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.titulo)}</title>
 <meta name="description" content="${esc(p.descricao)}">
-<meta name="theme-color" content="#17121d">
+<meta name="theme-color" content="#ffc933">
+<script src="/tema.js"></script>
 ${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
 <meta property="og:site_name" content="Jogarena">
 <meta property="og:title" content="${esc(p.titulo)}">
@@ -24,17 +26,20 @@ ${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${p.endereco}">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="${SITE}/capa-brasa.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Cena do jogo Brasa: torres acesas ao longo de uma estrada de pedra, à noite">
+<meta property="og:image" content="${SITE}/${p.capa}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(p.capaTexto ?? '')}">
 <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icone-180.png">
+<link rel="manifest" href="/app.webmanifest">
+${fontes.map(f => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 ${css.map(c => `<link rel="stylesheet" href="/${c}">`).join('\n')}
 <script type="module" src="/${js}"></script>
 </head>
 <body>
-<div id="raiz" data-pagina="${id}">${renderToString(<StrictMode><p.Componente /></StrictMode>)}</div>
+<div id="raiz" data-pagina="${id}">${renderToString(<StrictMode><LimiteDeErro><p.Componente /></LimiteDeErro></StrictMode>)}</div>
 </body>
 </html>
 `,

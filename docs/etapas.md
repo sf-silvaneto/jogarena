@@ -15,6 +15,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 ## Etapa 2: portal e ranking
 
 - [x] Portal em React e TypeScript, com os jogos em quadradinhos
+- [x] Logo, mascote, identidade e tema claro e escuro (`marca.md`)
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
 - [ ] Tela do ranking
 - [ ] Começar a partida pelo botão do controle (hoje precisa clicar em Jogar)
@@ -27,8 +28,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Etapa 3: motivo para voltar e lançamento
 
-- [ ] Desafio do dia (o jogo já aceita `#semente=N`)
-- [ ] Link de desafio pelo WhatsApp
+- [x] Desafio do dia, guardado no aparelho (o ranking dele depende do servidor)
+- [x] Link de desafio pelo WhatsApp, com o mesmo mapa e a onda a passar
 - [ ] Medir visitas, partidas e retorno
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
 - [ ] Divulgar

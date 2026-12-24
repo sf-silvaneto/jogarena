@@ -11,7 +11,7 @@ Enviar para a branch `main` publica o site sozinho. Veja `docs/publicar.md`.
 Precisa do [Node.js](https://nodejs.org) 22 ou mais novo. 
 
 ```bash
-npm install
+npm ci
 npm run abrir
 ```
 

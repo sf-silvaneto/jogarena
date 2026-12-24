@@ -69,7 +69,10 @@ const HASH = (() => {
     for (const kv of location.hash.replace(/^#/, '').split('&')) { if (!kv) continue; const [k, v] = kv.split('='); o[k] = v === undefined ? '1' : decodeURIComponent(v); }
   } catch (e) {}
   // Na versao publicada so passam opcoes que nao mudam a partida.
-  if (!DEV) for (const k in o) if (!['semente', 'nodof', 'noscale', 'fps'].includes(k)) delete o[k];
-  if (o.semente) o.seed = String(Math.max(1, Math.floor(+o.semente) || 1) % 1000000 || 1);
+  if (!DEV) for (const k in o) if (!['semente', 'meta', 'nodof', 'noscale', 'fps'].includes(k)) delete o[k];
+  // Semente invalida e ignorada, e "meta" so faz sentido no mapa do convite.
+  if (o.semente && !(+o.semente >= 1)) delete o.semente;
+  if (!o.semente) delete o.meta;
+  if (o.semente) o.seed = String(Math.floor(+o.semente) % 1000000 || 1);
   return o;
 })();
