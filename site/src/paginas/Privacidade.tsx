@@ -23,6 +23,9 @@ export function Privacidade() {
         </ul>
         <p>Para apagar, limpe os dados deste site nas configurações do navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
 
+        <h2>Contagem de partidas</h2>
+        <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
+
         <h2 id="ranking">Quando o ranking está aberto</h2>
         <p>Ao começar o desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
         <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
@@ -32,7 +35,7 @@ export function Privacidade() {
           <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
         </ul>
         <p>Apagamos tudo isso cerca de sete dias depois. Não pedimos nome de verdade, idade, foto, telefone nem lugar.</p>
-        <p>Para barrar abusos, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no dia seguinte.</p>
+        <p>Para barrar abusos no ranking e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no dia seguinte.</p>
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
 
         <h2>Por que podemos usar esses dados</h2>

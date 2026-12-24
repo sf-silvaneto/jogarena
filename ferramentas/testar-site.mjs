@@ -57,6 +57,12 @@ async function pagina(caminho, nome, viewport) {
     exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
     exigir(await p.locator('.figurinha a[href="/jogar/poeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Poeira nao abre o jogo`);
   }
+  if (nome === 'inicio') { // mais jogados: comeca na semana, troca de periodo e avisa quando nao ha partidas
+    const m = p.locator('.mais-jogados'); await m.waitFor({ timeout: 5000 });
+    exigir((await m.locator('li').allTextContents()).join() === '1ºPoeira3 partidas,2ºBrasa1 partida', `${onde}: mais jogados errado: ${await m.locator('li').allTextContents()}`);
+    for (const f of ['Hoje', 'Mês', 'Ano', 'Desde o começo']) { await m.getByRole('button', { name: f, exact: true }).click(); exigir(await m.locator('li').count() === 2 && await m.locator('[aria-pressed=true]').textContent() === f, `${onde}: periodo ${f}`); }
+    await m.screenshot({ path: join(fotos, `mais-jogados-${viewport.width}.png`) });
+  }
   if (nome === 'inicio') { // o filtro esconde o que nao funciona no aparelho
     exigir(await p.locator('.figurinha a[href="/jogar/cerejeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Cerejeira Drift nao abre o jogo`);
     await p.getByRole('button', { name: 'Celular', exact: true }).click();
@@ -113,6 +119,8 @@ try {
   const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
+  const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.hoje.map(l => [l.jogo, l.vezes]));
+  for (const jogo of ['poeira', 'poeira', 'poeira', 'brasa']) await fetch(base + '/api/jogadas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jogo }) });
   for (let i = 0; i < telas.length; i += 2)
     for (const l of (await Promise.all(telas.slice(i, i + 2).flatMap(t => paginas.map(([c, n]) => pagina(c, n, t))))).flatMap(s => [...s])) links.add(l);
   for (const l of links) {
@@ -128,9 +136,11 @@ try {
   await p.locator('#jogar').click({ timeout: 40000 });
   await p.locator('#tela').waitFor({ state: 'hidden' });
   exigir(!erros.length, `jogo publicado: ${erros.join(' | ')}`);
+  exigir((await jogadas()).brasa === 2, 'a partida do Brasa nao foi contada');
   // O Poeira publicado abre com as regras de seguranca do site, comeca direto e traz o som.
   await p.goto(base + '/jogar/poeira/#direto=1'); await p.locator('#hud').waitFor({ timeout: 40000 }); await p.locator('body').press('ArrowUp');
   await p.locator('body[data-som=pronto]').waitFor({ timeout: 15000 });
+  exigir((await jogadas()).poeira === 4, 'a partida do Poeira nao foi contada');
   exigir(!(await p.evaluate(() => '__poeira' in window)), 'poeira publicado com atalhos de teste');
   exigir(!erros.length, `poeira publicado: ${erros.join(' | ')}`);
   // O Cerejeira Drift publicado: todos os arquivos existem e, com placa de video, a pista abre com as regras do site.
@@ -138,6 +148,7 @@ try {
   if (!process.env.SEM_GPU) {
     await p.goto(base + '/jogar/cerejeira/#direto=1'); await p.locator('body.driving').waitFor({ timeout: 90000 }); await p.locator('#loading').waitFor({ state: 'hidden', timeout: 60000 });
     await p.locator('body').press('ArrowUp'); await p.locator('body[data-som=pronto]').waitFor({ timeout: 15000 });
+    exigir((await jogadas()).cerejeira === 1, 'a partida do Cerejeira Drift nao foi contada');
     exigir(!(await p.evaluate(() => '__cerejeira' in window)), 'cerejeira publicado com atalhos de teste'); exigir(!erros.length, `cerejeira publicado: ${erros.join(' | ')}`);
   }
   await p.goto('about:blank'); // a partida aberta ocuparia o computador durante os outros testes

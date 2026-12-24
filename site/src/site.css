@@ -116,6 +116,8 @@ a.botao.escuro:hover{background:var(--suave)}
 /* ranking */
 .ranking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;margin-top:clamp(28px,4vw,44px)}
 .ranking h2{font-size:clamp(30px,3.6vw,44px)}
+.mais-jogados .filtros{margin:0 0 14px}
+.mais-jogados a.nome{display:flex;align-items:center;min-height:44px;color:inherit}
 .ranking .ajuda{grid-column:2;justify-self:start}
 .placar{margin:0;padding:0;list-style:none}
 .placar li{display:flex;align-items:baseline;gap:6px 14px;padding:11px 10px;border-bottom:2px solid var(--risco);font-size:18px;line-height:1.3}

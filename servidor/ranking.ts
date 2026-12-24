@@ -14,7 +14,7 @@ const DIAS_GUARDADOS = 7;
 const TAMANHO_DA_LISTA = 50;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60 };
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600 };
 
 /** A mesma conta existe em site/src/desafio.ts e em jogos/brasa/src/63-partida.js. */
 export const diaDeHoje = (agora: number) => Math.floor((agora - 3 * 3_600_000) / 86_400_000);
@@ -25,7 +25,7 @@ export const diaDeHoje = (agora: number) => Math.floor((agora - 3 * 3_600_000) /
 export const tempoMinimo = (onda: number) => (onda <= 3 ? 0 : 1.6 * onda + 0.28 * onda * onda);
 const ONDA_INCOMUM = 60;
 
-class Falha extends Error {
+export class Falha extends Error {
   status: number;
   codigo: string;
   constructor(status: number, codigo: string, mensagem: string) {
@@ -34,7 +34,7 @@ class Falha extends Error {
     this.codigo = codigo;
   }
 }
-const responder = (corpo: unknown, status = 200) =>
+export const responder = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
 /** Trata o que é igual em todos: banco desligado, erro previsto e erro inesperado. */
@@ -60,7 +60,7 @@ async function resumo(texto: string): Promise<string> {
 const codigoNovo = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 const codigoValido = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v);
 
-async function lerCorpo(request: Request): Promise<Record<string, unknown>> {
+export async function lerCorpo(request: Request): Promise<Record<string, unknown>> {
   // Só o próprio site envia: outro site não consegue mandar JSON sem permissão do navegador.
   const origem = request.headers.get('origin');
   if (origem && origem !== new URL(request.url).origin) throw new Falha(403, 'origem', 'Envio recusado.');
@@ -78,7 +78,7 @@ async function lerCorpo(request: Request): Promise<Record<string, unknown>> {
 }
 
 /** Conta os envios da conexão sem guardar o IP: só um resumo que perde o sentido quando o sal do dia some. */
-async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number): Promise<void> {
+export async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number): Promise<void> {
   const dia = diaDeHoje(agora);
   let sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   if (!sal) {

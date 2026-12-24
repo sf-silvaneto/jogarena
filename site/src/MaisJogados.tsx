@@ -1,0 +1,55 @@
+import { useEffect, useState } from 'react';
+import type { Periodo, RespostaJogadas } from '../../servidor/jogadas';
+import { jogos, type JogoPronto } from './jogos';
+
+const periodos: [Periodo, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano'], ['tudo', 'Desde o começo']];
+const prontos = new Map(jogos.filter((j): j is JogoPronto => j.situacao === 'pronto').map(j => [j.id, j]));
+
+/** Some por inteiro com o banco desligado, sem internet ou antes da primeira partida. */
+export function MaisJogados() {
+  const [dados, setDados] = useState<RespostaJogadas | null>(null);
+  const [periodo, setPeriodo] = useState<Periodo>('semana');
+  useEffect(() => {
+    let vale = true;
+    const buscar = () => {
+      fetch('/api/jogadas')
+        .then(async r => (r.ok ? ((await r.json()) as RespostaJogadas) : null))
+        .then(d => vale && d && setDados(d), () => {});
+    };
+    const voltou = (e: PageTransitionEvent) => { if (e.persisted) buscar(); };
+    buscar();
+    window.addEventListener('pageshow', voltou);
+    return () => {
+      vale = false;
+      window.removeEventListener('pageshow', voltou);
+    };
+  }, []);
+  if (!dados?.ligado || !dados.periodos.tudo.length) return null;
+  const lista = dados.periodos[periodo].flatMap(({ jogo, vezes }) => {
+    const j = prontos.get(jogo);
+    return j ? [{ j, vezes }] : [];
+  });
+  return (
+    <section className="ranking mais-jogados" aria-labelledby="mais-jogados">
+      <h2 id="mais-jogados">Mais jogados</h2>
+      <div>
+        <div className="filtros" role="group" aria-label="Período">
+          {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => setPeriodo(p)}>{nome}</button>)}
+        </div>
+        <div aria-live="polite">
+          {lista.length ? (
+            <ol className="placar" role="list">
+              {lista.map(({ j, vezes }, i) => (
+                <li key={j.id}>
+                  <span className="lugar">{i + 1}º</span>
+                  <a className="nome" href={j.detalhes} translate="no">{j.nome}</a>
+                  <span className="onda">{vezes.toLocaleString('pt-BR')} {vezes === 1 ? 'partida' : 'partidas'}</span>
+                </li>
+              ))}
+            </ol>
+          ) : <p className="vazio">Ninguém jogou neste período ainda. Comece você.</p>}
+        </div>
+      </div>
+    </section>
+  );
+}

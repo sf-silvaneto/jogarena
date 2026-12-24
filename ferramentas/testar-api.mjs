@@ -1,6 +1,8 @@
 // Testa o servidor do ranking sem navegador: regras, trapaca, limites e apagar.
 import { abrirBanco } from './banco-local.mjs';
 import { apelidoValido, sortearApelidos } from '../servidor/apelidos.ts';
+import { chaves, contarJogada, JOGOS, verJogadas } from '../servidor/jogadas.ts';
+import { jogos } from '../site/src/jogos.ts';
 import { apagarJogador, comecarPartida, diaDeHoje, enviarPontos, tempoMinimo, verRanking } from '../servidor/ranking.ts';
 
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
@@ -17,7 +19,7 @@ async function jogar(quem, apelido, onda, dura = 600) { const { partida } = awai
 
 try {
   // Sem banco: tudo responde "desligado", sem erro.
-  for (const [f, m] of [[verRanking, 'GET'], [comecarPartida, 'POST'], [enviarPontos, 'POST'], [apagarJogador, 'DELETE']]) { const r = await pedir(f, {}, { method: m, env: {} }); exigir(r.status === 200 && r.ligado === false, 'sem banco deveria estar desligado'); }
+  for (const [f, m] of [[verRanking, 'GET'], [comecarPartida, 'POST'], [enviarPontos, 'POST'], [apagarJogador, 'DELETE'], [verJogadas, 'GET'], [contarJogada, 'POST']]) { const r = await pedir(f, {}, { method: m, env: {} }); exigir(r.status === 200 && r.ligado === false, 'sem banco deveria estar desligado'); }
   exigir(sortearApelidos(3000).every(apelidoValido), 'apelido sorteado foi recusado');
   for (const a of ['Fulano', 'Tatu Veloz 24', 'Tatu Veloz 5', 'Tatu Veloz 420', 'tatu Veloz 42', 'Tatu Veloz 42 x', '<b>', '', null, 7, ['Tatu']]) exigir(!apelidoValido(a), `aceitou o apelido ${a}`);
   const tempos = { 5: 24, 10: 86, 15: 155, 20: 240 }; for (const [o, t] of Object.entries(tempos)) exigir(tempoMinimo(+o) < t * .75, `tempo minimo apertado na onda ${o}`);
@@ -63,5 +65,18 @@ try {
   // Limite por conexao, sem guardar o IP.
   let st; for (let i = 0; i < 601; i++) st = (await comecar()).status; exigir(st === 429, 'o limite nao segurou'); exigir((await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip: '2.2.2.2' })).status === 201, 'o limite pegou outra conexao');
   exigir(!JSON.stringify((await banco.prepare('SELECT * FROM limites').all()).results).includes('1.1.1.1'), 'o IP foi guardado');
+  // Mais jogados: soma por periodo no horario de Brasilia, com a semana comecando na segunda.
+  exigir(JSON.stringify(jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()) === JSON.stringify([...JOGOS].sort()), 'JOGOS do servidor difere de site/src/jogos.ts');
+  const as = t => { agora = Date.parse(t); }, contar1 = (jogo, op) => pedir(contarJogada, { jogo }, op), total = async p => Object.fromEntries((await pedir(verJogadas, null, { method: 'GET' })).periodos[p].map(l => [l.jogo, l.vezes]));
+  as('2026-12-28T02:59:00Z'); const domingo = chaves(diaDeHoje(agora)); as('2026-12-28T03:01:00Z'); const segunda = chaves(diaDeHoje(agora));
+  exigir(domingo.semana !== segunda.semana && segunda.semana === `s${diaDeHoje(agora)}` && segunda.mes === 'm2026-12' && segunda.ano === 'a2026', 'a semana nao comecou na segunda');
+  as('2026-12-31T20:00:00Z'); await contar1('brasa'); await contar1('brasa'); exigir((await contar1('poeira')).status === 201, 'nao contou'); exigir((await total('hoje')).brasa === 2, 'contagem de hoje errada');
+  as('2027-01-01T02:30:00Z'); exigir((await total('hoje')).brasa === 2, 'o ano virou no horario errado');
+  as('2027-01-01T15:00:00Z'); exigir(!(await total('hoje')).brasa && !(await total('mes')).brasa && !(await total('ano')).brasa && (await total('semana')).brasa === 2 && (await total('tudo')).brasa === 2, 'os periodos nao viraram');
+  await contar1('poeira'); await contar1('poeira'); const lista = (await pedir(verJogadas, null, { method: 'GET' })).periodos.tudo; exigir(lista[0].jogo === 'poeira' && lista[0].vezes === 3 && lista[1].vezes === 2, 'ordem errada');
+  exigir((await banco.prepare("SELECT COUNT(*) n FROM jogadas WHERE periodo LIKE 'd%'").first()).n === 1, 'os dias passados nao foram apagados');
+  for (const j of ['fuji', '', null, 3, ['brasa']]) exigir((await contar1(j)).status === 400, `contou o jogo ${j}`);
+  exigir((await contar1('brasa', { cab: { origin: 'https://outro.com' } })).status === 403, 'contou de outro site');
+  let c1; for (let i = 0; i < 601; i++) c1 = (await contar1('brasa', { ip: '3.3.3.3' })).status; exigir(c1 === 429, 'o limite da contagem nao segurou');
   console.log('ok  servidor do ranking');
 } catch (e) { console.error('FALHOU: servidor do ranking:', e.message); process.exitCode = 1; } finally { Date.now = relogio; }

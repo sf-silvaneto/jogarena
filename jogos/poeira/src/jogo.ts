@@ -11,6 +11,7 @@ import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type 
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
 import { criarSom } from './som.ts';
+import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
@@ -101,7 +102,7 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar();
+    zerar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira');
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }

@@ -13,6 +13,12 @@ const RANK = (() => {
   }
   const enviar = (rota, corpo) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, corpo: await r.json() }));
   const T = {};
+  let ultima = -Infinity;
+  /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/contar.ts. */
+  T.contar = () => {
+    if (!location.protocol.startsWith('http') || performance.now() - ultima < 60000) return;
+    ultima = performance.now(); enviar('jogadas', { jogo: 'brasa' }).catch(() => {});
+  };
   T.comecar = () => {
     const esta = ++vez; partida = null;
     if (!G.doDia || !location.protocol.startsWith('http')) return;
