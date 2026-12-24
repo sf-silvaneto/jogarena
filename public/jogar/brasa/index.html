@@ -42,7 +42,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}#desafiar:hover{background:#ffd9a822}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
-#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden]{display:none}#pausa p{margin:0;font-size:14px;color:#c9bda6}
+#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#encerrar{min-width:200px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#mais-tempo:hover,#encerrar:hover{background:#ffd9a822}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa p{margin:0;font-size:14px;color:#c9bda6}
 #continuar{min-width:200px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
@@ -71,12 +71,17 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <button id="jogar" type="button">Jogar</button>
 <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
 <a id="voltar" href="/">Voltar à Jogarena</a>
+<p id="tela-tempo" hidden></p>
 </div>
 </main>
 <section id="pausa" aria-label="Jogo pausado" hidden>
+<p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
 <button id="continuar" type="button">Continuar</button>
+<button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+<button id="encerrar" type="button">Encerrar partida</button>
 <a href="/">Sair para a Jogarena</a>
 <p>Se você sair, esta partida termina.</p>
+<p id="pausa-tempo"></p>
 </section>
 <script>var THREE=(function(){/**
  * @license
@@ -4069,28 +4074,29 @@ const TELA = (() => {
   const $ = id => document.getElementById(id);
   const T = { aberta: true };
   T.init = () => {
-    const el = $('tela'), jogar = () => { if (!T.aberta) return; T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
-    RANK.init();
+    RANK.init(); TEMPO.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
     if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.';
     else if (HASH.semente && G.semente === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: todo mundo joga neste mesmo mapa. Até que onda você segura?';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
-    if (HASH.direto) { T.aberta = false; iniciarPartida(); return; }
-    el.hidden = false; $('jogar').focus({ preventScroll: true });
+    const semTempo = TEMPO.naTela();
+    if (HASH.direto && !semTempo) { T.aberta = false; iniciarPartida(); return; }
+    el.hidden = false; $(semTempo ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
-  T.pausa = () => { const v = G.paused && !G.demo, el = $('pausa'); if (el.hidden === v) { el.hidden = !v; if (v) $('continuar').focus({ preventScroll: true }); } };
+  T.pausa = () => { const v = G.paused && !G.demo, el = $('pausa'); if (el.hidden === v) { el.hidden = !v; if (v) TEMPO.abrirPausa(); } };
   T.resultado = r => {
     $('tela-titulo').textContent = 'Onda ' + r.onda; $('tela-titulo').classList.add('fim');
     $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
-    $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false;
+    $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
     $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false; RANK.oferecer(r);
-    $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $('jogar').focus({ preventScroll: true });
+    $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
   return T;
 })();
@@ -4144,6 +4150,46 @@ const RANK = (() => {
         aviso(corpo.erro.mensagem);
       }).catch(() => { if (esta === vez) aviso('Não deu para enviar. Confira a internet e tente de novo.'); }).finally(() => { b.disabled = false; });
     });
+  };
+  return T;
+})();
+
+// Tempo jogado no dia e limite opcional, escolhido em /tempo/. Fica so no aparelho.
+// As chaves e a conta do dia tambem existem em site/src/tempo.ts. Mude nos dois.
+const TEMPO = (() => {
+  const $ = id => document.getElementById(id), EXTRA = 5;
+  let soma = 0, aviso = false, memoria = '';
+  const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const T = {};
+  // jogarena.tempo = dia:segundos:minutos a mais que a pessoa pediu hoje
+  const hoje = () => { const [d, s, x] = (ler('jogarena.tempo') || memoria).split(':').map(Number); return d === sementeDoDia() ? { s: s > 0 ? s : 0, x: x > 0 ? x : 0 } : { s: 0, x: 0 }; };
+  function gravar(s, x) { memoria = sementeDoDia() + ':' + Math.round(s) + ':' + x; try { localStorage.setItem('jogarena.tempo', memoria); } catch (e) {} }
+  const limite = () => { const m = Math.floor(+ler('jogarena.limite')); return m > 0 && m <= 1440 ? m : 0; };
+  function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
+  const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
+  const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
+  function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0; }
+  // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
+  T.contar = seg => {
+    if (G.demo) return;
+    if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); }
+    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; guardar(); mostrar(); }
+    if (aviso) G.paused = G.phase !== 'defeat'; // a tecla P e o botao de pausa nao furam o limite
+  };
+  T.abrirPausa = () => { guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
+  /** Na tela de inicio e na de resultado: mostra o tempo e esconde o Jogar se o limite acabou. */
+  T.naTela = () => {
+    guardar(); const fim = acabou(), h = hoje();
+    $('jogar').hidden = fim; $('tela-tempo').hidden = !fim && h.s < 60;
+    $('tela-tempo').textContent = frase() + (fim ? ' O limite de hoje acabou. Até amanhã!' : '');
+    return fim;
+  };
+  T.acabou = acabou;
+  T.init = () => {
+    $('mais-tempo').addEventListener('click', () => { guardar(); const h = hoje(); gravar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); aviso = false; mostrar(); G.paused = false; });
+    // Termina como uma derrota comum: guarda o resultado e oferece o ranking.
+    $('encerrar').addEventListener('click', () => { aviso = false; mostrar(); G.paused = false; if (G.phase !== 'defeat') setPhase('defeat'); });
+    document.addEventListener('visibilitychange', guardar); window.addEventListener('pagehide', guardar);
   };
   return T;
 })();
@@ -5758,7 +5804,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (now - _last < 10.5) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
-  TELA.pausa();
+  TEMPO.contar(raw); TELA.pausa();
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
   R.fade = Math.min(1, R.fade + rdt * 1.6);
   applyCamera(); renderFrame(); UI.draw();

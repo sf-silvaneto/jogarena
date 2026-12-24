@@ -1,0 +1,33 @@
+// Tempo jogado no dia e limite, guardados só neste aparelho.
+// As chaves e a conta também existem em jogos/brasa/src/65-tempo.js. Mude nos dois.
+import { useGuardado, useSementeDoDia } from './desafio';
+
+const TEMPO = 'jogarena.tempo', LIMITE = 'jogarena.limite';
+export const opcoes = [15, 30, 45, 60, 90, 120] as const;
+
+export function porExtenso(minutos: number): string {
+  if (minutos < 60) return minutos === 1 ? '1 minuto' : `${minutos} minutos`;
+  const h = Math.floor(minutos / 60), m = minutos % 60;
+  return `${h === 1 ? '1 hora' : `${h} horas`}${m ? ` e ${porExtenso(m)}` : ''}`;
+}
+/** Minutos completos jogados hoje. Nulo na página gerada. */
+export function useMinutosDeHoje(): number | null {
+  const [dia, segundos] = useGuardado(TEMPO).split(':').map(Number), hoje = useSementeDoDia();
+  if (hoje === null) return null;
+  return dia === hoje && segundos !== undefined && segundos > 0 ? Math.floor(segundos / 60) : 0;
+}
+export function useLimite(): number {
+  const m = Math.floor(Number(useGuardado(LIMITE)));
+  return m > 0 && m <= 1440 ? m : 0;
+}
+/** Zero tira o limite. Devolve falso se o navegador não deixou guardar. */
+export function escolherLimite(minutos: number): boolean {
+  try {
+    if (minutos) localStorage.setItem(LIMITE, String(minutos));
+    else localStorage.removeItem(LIMITE);
+  } catch {
+    return false;
+  }
+  window.dispatchEvent(new Event('jogarena:guardado'));
+  return true;
+}

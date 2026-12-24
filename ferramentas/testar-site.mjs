@@ -100,7 +100,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   for (let i = 0; i < telas.length; i += 2)
@@ -148,6 +148,28 @@ try {
   exigir(await k.locator('.ranking').count() === 0, 'sem banco, a pagina inicial mostrou o ranking');
   await perder(k); exigir(await k.locator('#ranking').isHidden(), 'sem banco, o jogo ofereceu o ranking');
   exigir(!errosRanking.length, `ranking: ${errosRanking.join(' | ')}`); await k.close();
+  // Limite de tempo: escolhido no site, para a partida; cinco minutos a mais so uma vez.
+  const t = await nav.newPage({ viewport: { width: 390, height: 640 }, isMobile: true, hasTouch: true }), errosTempo = [];
+  t.on('pageerror', e => errosTempo.push(e.message));
+  const tempo = s => t.evaluate(v => localStorage.setItem('jogarena.tempo', v), `${dia}:${s}`);
+  await t.goto(base + '/tempo/'); await t.getByLabel('Limite por dia').selectOption('15'); await t.getByText('limite de 15 minutos').waitFor({ timeout: 5000 });
+  await tempo(898); await t.reload(); await t.getByText('Hoje: 14 minutos').waitFor({ timeout: 5000 });
+  exigir(await t.getByLabel('Limite por dia').inputValue() === '15', 'o limite nao ficou salvo');
+  await t.goto(base + '/jogar/brasa/#direto=1'); await t.locator('#esgotou').waitFor({ timeout: 40000 });
+  await t.screenshot({ path: join(fotos, 'site-jogo-limite.png') });
+  await t.keyboard.press('p'); await t.waitForTimeout(300); exigir(await t.locator('#esgotou').isVisible() && await t.locator('#continuar').isHidden(), 'a tecla P furou o limite');
+  await t.locator('#mais-tempo').tap(); await t.locator('#pausa').waitFor({ state: 'hidden', timeout: 5000 });
+  await t.waitForTimeout(500); exigir(await t.locator('#pausa').isHidden(), 'os cinco minutos a mais nao valeram');
+  exigir(/^\d+:\d+:5$/.test(await t.evaluate(() => localStorage.getItem('jogarena.tempo'))), 'os cinco minutos nao foram guardados');
+  await t.goto('about:blank'); await t.goto(base + '/tempo/'); await tempo('1198:5');
+  await t.goto(base + '/jogar/brasa/#direto=1'); await t.locator('#esgotou').waitFor({ timeout: 40000 });
+  exigir(await t.locator('#mais-tempo').isHidden(), 'ofereceu mais tempo pela segunda vez');
+  await t.locator('#encerrar').tap(); await t.locator('#tela-tempo', { hasText: 'O limite de hoje acabou' }).waitFor({ timeout: 40000 });
+  exigir(await t.locator('#jogar').isHidden() && (await t.locator('#tela-titulo').textContent()).startsWith('Onda'), 'o fim por limite nao mostrou o resultado, ou deixou jogar de novo');
+  await t.screenshot({ path: join(fotos, 'site-jogo-limite-fim.png') });
+  await t.goto('about:blank'); await t.goto(base + '/jogar/brasa/#direto=1'); await t.locator('#tela-tempo').waitFor({ timeout: 40000 });
+  exigir(await t.locator('#jogar').isHidden(), 'abriu partida nova depois do limite');
+  exigir(!errosTempo.length, `tempo: ${errosTempo.join(' | ')}`); await t.close();
   // Teclado: o primeiro Tab mostra o atalho e ele leva ao conteudo.
   await p.goto(base + '/'); await p.keyboard.press('Tab');
   exigir(await p.locator('.pular').evaluate(a => a === document.activeElement && a.getBoundingClientRect().height >= 44), 'o atalho para o conteudo nao apareceu');

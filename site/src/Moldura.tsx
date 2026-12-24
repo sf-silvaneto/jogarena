@@ -50,6 +50,7 @@ export function Rodape() {
       </div>
       <nav aria-label="Rodapé">
         <a href="/jogos/brasa/">Como jogar Brasa</a>
+        <a href="/tempo/">Tempo de jogo</a>
         <a href="/privacidade/">Privacidade</a>
         <a href="/sobre/#denuncias">Denúncias</a>
         <a href="/sobre/#contato">Contato</a>

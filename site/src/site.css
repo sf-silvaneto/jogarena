@@ -227,3 +227,9 @@ details p{max-width:42em;padding-bottom:20px}
 }
 @media(max-width:359px){.desafio .arte{height:104px}.desafio::before,.desafio::after{top:102px}.caramelo{width:80px}.topo{padding-inline:12px}.marca{font-size:23px}.marca img{width:34px;height:34px}.topo nav a{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){.figurinha .arte{transition:none}.figurinha:hover .arte{transform:rotate(-1.2deg)}}
+
+/* Tempo de jogo */
+.tempo-hoje{font-size:24px;font-weight:750}
+.limite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;font-weight:650}
+.limite select{min-height:48px;max-width:100%;padding:0 14px;border:2px solid var(--tinta);border-radius:10px;background:var(--fundo);color:var(--tinta);font:inherit;cursor:pointer}
+.limite select:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
