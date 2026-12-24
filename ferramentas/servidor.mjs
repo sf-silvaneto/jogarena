@@ -4,6 +4,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, normalize, extname, dirname, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { abrirBanco } from './banco-local.mjs';
+import { apagarJogador, comecarPartida, enviarPontos, verRanking } from '../servidor/ranking.ts';
 
 const pasta = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const porta = Number(process.env.PORT) || 5173;
@@ -29,7 +31,19 @@ function cabecalhos(caminho) {
   return h;
 }
 
+// Os mesmos enderecos de functions/api/. O ranking local some ao fechar; RANKING=desligado imita o site sem banco.
+const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco() };
+const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'DELETE /api/jogador': apagarJogador };
+async function responderApi(fazer, req, res) {
+  const partes = []; for await (const p of req) partes.push(p);
+  const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: partes.length ? Buffer.concat(partes) : undefined });
+  const r = await fazer({ request, env });
+  res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
+}
+
 createServer(async (req, res) => {
+  const fazer = api[`${req.method} ${req.url.split('?')[0]}`];
+  if (fazer) return responderApi(fazer, req, res).catch(e => { console.error(e); res.writeHead(500).end(); });
   for (const [n, v] of Object.entries(cabecalhos(req.url.split('?')[0]))) res.setHeader(n, v);
   try {
     let p = normalize(join(pasta, decodeURIComponent(new URL(req.url, 'http://x').pathname)));

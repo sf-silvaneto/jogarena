@@ -28,9 +28,12 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
 #load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-#tela{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
-#tela[hidden],#recorde[hidden],#desafiar[hidden]{display:none}
-#tela>div{max-width:27em}
+#tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
+#tela [hidden],#tela[hidden]{display:none!important}
+#tela>div{width:100%;max-width:27em;margin:auto auto 0}
+#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>p{flex:1 1 100%}#tela #rk-nome{font-size:20px;font-weight:750;color:#ffd9a8}
+#rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}#rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffd9a8;color:#1a0d05;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}#rk-entrar:hover{background:#fff0dc}#rk-entrar:disabled{opacity:.6;cursor:default}
+#tela #rk-privado{margin-top:8px;font-size:14px;color:#c9bda6}#rk-aviso{font-weight:650}#rk-aviso:not(:empty){padding-top:8px}#ranking a{color:#ffd9a8;text-underline-offset:3px}#rk-ver{display:inline-flex;align-items:center;min-height:44px}#ranking :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #tela h1{margin:0;font-size:clamp(64px,17vmin,132px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
 #tela h1.fim{font-size:clamp(52px,13vmin,104px)}
 #tela p{margin:16px 0 0;text-wrap:balance}
@@ -54,6 +57,17 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <h1 id="tela-titulo">Brasa</h1>
 <p id="tela-texto">Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
 <p id="recorde" hidden></p>
+<section id="ranking" aria-label="Ranking de hoje" hidden>
+<div id="rk-escolha">
+<p>Entre no ranking de hoje como</p>
+<strong id="rk-nome" aria-live="polite" translate="no"></strong>
+<button id="rk-trocar" type="button">Outro nome</button>
+<button id="rk-entrar" type="button">Entrar no ranking</button>
+<p id="rk-privado">Só aparecem este nome e a sua onda. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p>
+</div>
+<p id="rk-aviso" role="status"></p>
+<a id="rk-ver" href="/ranking/" hidden>Ver o ranking</a>
+</section>
 <button id="jogar" type="button">Jogar</button>
 <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
 <a id="voltar" href="/">Voltar à Jogarena</a>
@@ -4040,6 +4054,7 @@ function iniciarPartida() {
   G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
+  RANK.comecar();
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
@@ -4058,6 +4073,7 @@ const TELA = (() => {
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
+    RANK.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
@@ -4073,8 +4089,61 @@ const TELA = (() => {
     $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false;
-    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false;
+    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false; RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $('jogar').focus({ preventScroll: true });
+  };
+  return T;
+})();
+
+// Ranking do desafio do dia. So conversa com o servidor nas partidas do desafio, e so mostra a pontuacao de quem tocar em entrar.
+const RANK = (() => {
+  const $ = id => document.getElementById(id);
+  let vez = 0, partida = null, nomes = [], i = 0, onda = 0;
+  const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  // O codigo prova que os pontos sao deste aparelho. So nasce quando a pessoa entra no ranking.
+  let codigo = '';
+  function meuCodigo() {
+    codigo = ler('jogarena.jogador') || codigo;
+    if (!/^[0-9a-f]{32}$/.test(codigo)) { codigo = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); gravar('jogarena.jogador', codigo); }
+    return codigo;
+  }
+  const enviar = (rota, corpo) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, corpo: await r.json() }));
+  const T = {};
+  T.comecar = () => {
+    const esta = ++vez; partida = null;
+    if (!G.doDia || !location.protocol.startsWith('http')) return;
+    // Sem internet ou com o ranking desligado, o jogo segue igual e nada aparece.
+    enviar('partidas', { semente: G.semente }).then(r => {
+      if (esta !== vez || !r.ok || !r.corpo.ligado) return;
+      partida = r.corpo.partida; const antigo = ler('jogarena.apelido').split(':')[1];
+      nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0;
+    }).catch(() => {});
+  };
+  const aviso = t => { $('rk-aviso').textContent = t; };
+  T.oferecer = r => {
+    onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
+    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; $('rk-nome').textContent = nomes[i]; aviso('');
+  };
+  const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').textContent = nomes[i]; };
+  T.init = () => {
+    $('rk-trocar').addEventListener('click', () => { trocar(); aviso(''); });
+    $('rk-entrar').addEventListener('click', () => {
+      const b = $('rk-entrar'), esta = vez, nome = nomes[i]; if (b.disabled || !partida) return;
+      b.disabled = true; aviso('Enviando...');
+      enviar('pontos', { partida, jogador: meuCodigo(), apelido: nome, onda }).then(({ ok, corpo }) => {
+        if (esta !== vez) return;
+        if (ok) {
+          partida = null; $('rk-escolha').hidden = true; $('rk-ver').hidden = false;
+          gravar('jogarena.apelido', corpo.dia + ':' + (corpo.apelido || nome));
+          aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.onda + '.' + (corpo.total > 1 ? ' O ranking tem ' + corpo.total + ' jogadores.' : ''));
+          $('rk-ver').focus({ preventScroll: true }); return;
+        }
+        if (corpo.erro.codigo === 'apelido-ocupado') trocar();
+        if (corpo.erro.codigo === 'partida') $('rk-escolha').hidden = true;
+        aviso(corpo.erro.mensagem);
+      }).catch(() => { if (esta === vez) aviso('Não deu para enviar. Confira a internet e tente de novo.'); }).finally(() => { b.disabled = false; });
+    });
   };
   return T;
 })();

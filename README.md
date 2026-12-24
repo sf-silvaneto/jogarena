@@ -8,7 +8,7 @@ Enviar para a branch `main` publica o site sozinho. Veja `docs/publicar.md`.
 
 ## Rodar no computador
 
-Precisa do [Node.js](https://nodejs.org) 22 ou mais novo. 
+Precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo. 
 
 ```bash
 npm ci
@@ -34,6 +34,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `site/` | Portal em React e TypeScript |
 | `public/` | O site como vai ao ar |
 | `jogos/brasa/src/` | Código do jogo Brasa |
+| `servidor/`, `functions/` | Servidor do ranking, na Cloudflare |
 | `ferramentas/` | Scripts de montagem e servidor de teste |
 | `docs/` | Escopo, etapas, detalhes técnicos, análise de mercado e como publicar |
 

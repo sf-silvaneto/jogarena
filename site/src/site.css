@@ -101,6 +101,25 @@ a.botao.escuro:hover{background:var(--suave)}
 .vaga .legenda{padding-top:12px}
 .album .em-breve{color:var(--suave);font-weight:700}
 
+/* ranking */
+.ranking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;margin-top:clamp(28px,4vw,44px)}
+.ranking h2{font-size:clamp(30px,3.6vw,44px)}
+.ranking .ajuda{grid-column:2;justify-self:start}
+.placar{margin:0;padding:0;list-style:none}
+.placar li{display:flex;align-items:baseline;gap:6px 14px;padding:11px 10px;border-bottom:2px solid var(--risco);font-size:18px;line-height:1.3}
+.placar .lugar{flex:none;min-width:2.2em;font-weight:750;font-variant-numeric:tabular-nums}
+.placar .nome{flex:1;overflow-wrap:anywhere}
+.placar .onda{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.placar .eu{border-radius:8px;border-color:transparent;background:var(--tinta);color:var(--fundo);font-weight:700}
+.texto .placar{margin-top:24px}
+.vazio{padding:11px 0}
+.sair{margin-top:20px}
+button.botao{border:0;font-family:inherit;cursor:pointer}
+button.botao:disabled{opacity:.6;cursor:default}
+.sair .botao,.texto [role=alert] .botao{min-height:48px;font-size:17px}
+.sair .botao{box-shadow:inset 0 0 0 2px #2b0f3a}
+.texto [role=alert] .botao{margin-top:14px}
+
 /* dúvidas */
 .duvidas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding-top:0}
 details{border-top:2px solid var(--risco)}
@@ -157,6 +176,8 @@ details p{max-width:42em;padding-bottom:20px}
   .duvidas{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
+  .ranking{grid-template-columns:minmax(0,1fr)}
+  .ranking .ajuda{grid-column:1}
   .topo{gap:4px;padding-block:8px}
   .marca{gap:8px;font-size:27px}
   .topo nav a{padding:0 7px}

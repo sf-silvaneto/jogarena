@@ -14,7 +14,9 @@ const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots');
 mkdirSync(fotos, { recursive: true });
 const porta = 5199, base = `http://localhost:${porta}`;
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const servidor = spawn(process.execPath, [join(raiz, 'ferramentas', 'servidor.mjs')], { env: { ...process.env, PORT: String(porta) }, stdio: ['ignore', 'pipe', 'inherit'] });
+const abrir = (p, extra) => spawn(process.execPath, ['--disable-warning=ExperimentalWarning', join(raiz, 'ferramentas', 'servidor.mjs')], { env: { ...process.env, PORT: String(p), ...extra }, stdio: ['ignore', 'pipe', 'inherit'] });
+// O segundo imita o site sem banco: o ranking precisa sumir sem erro.
+const servidor = abrir(porta), semBanco = abrir(porta + 1, { RANKING: 'desligado' });
 let nav;
 
 // Contraste de cada texto sobre cor lisa, nos dois temas (4,5 no texto comum e 3 no grande). Sobre foto, vale a cor de base do cartao.
@@ -94,13 +96,15 @@ async function pagina(caminho, nome, viewport) {
 
 try {
   await Promise.race([
-    new Promise(ok => servidor.stdout.once('data', ok)),
+    Promise.all([servidor, semBanco].map(s => new Promise(ok => s.stdout.once('data', ok)))),
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = await chromium.launch({ channel: 'chrome' });
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/endereco-errado', 'erro']], links = new Set();
-  for (const viewport of [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }])
-    for (const l of (await Promise.all(paginas.map(([c, n]) => pagina(c, n, viewport)))).flatMap(s => [...s])) links.add(l);
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/endereco-errado', 'erro']], links = new Set();
+  const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
+  // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
+  for (let i = 0; i < telas.length; i += 2)
+    for (const l of (await Promise.all(telas.slice(i, i + 2).flatMap(t => paginas.map(([c, n]) => pagina(c, n, t))))).flatMap(s => [...s])) links.add(l);
   for (const l of links) {
     const r = await fetch(l), corpo = await r.text(), ancora = new URL(l).hash.slice(1);
     exigir(r.ok, `link quebrado: ${l}`);
@@ -114,6 +118,36 @@ try {
   await p.locator('#jogar').click({ timeout: 40000 });
   await p.locator('#tela').waitFor({ state: 'hidden' });
   exigir(!erros.length, `jogo publicado: ${erros.join(' | ')}`);
+  // Ranking, do fim da partida ate apagar. Usa a montagem de teste para a partida correr depressa.
+  const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000), dev = readFileSync(join(raiz, 'jogos/brasa/dev.html'), 'utf8');
+  const perder = async pg => {
+    await pg.route('**/jogar/brasa/', r => r.fulfill({ contentType: 'text/html', body: dev }));
+    const comecou = pg.waitForResponse(r => r.url().endsWith('/api/partidas'));
+    await pg.goto(pg.casa + `/jogar/brasa/#semente=${dia}&direto=1&manual=1&noscale=1`);
+    await comecou; await pg.waitForFunction(() => window.__cw, null, { timeout: 60000 });
+    await pg.evaluate(() => { let n = 0; while (!__cw.G.ultima && n++ < 40000) __cw.step(1 / 30); for (let i = 0; i < 160; i++) __cw.step(1 / 30); });
+    await pg.locator('#jogar').waitFor({ timeout: 5000 });
+    return pg.evaluate(() => __cw.G.ultima.onda);
+  };
+  const k = await nav.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true }), errosRanking = []; k.casa = base;
+  k.on('pageerror', e => errosRanking.push(e.message)); k.on('console', m => { if (m.type() === 'error') errosRanking.push(m.text()); });
+  const onda = await perder(k), nome1 = await k.locator('#rk-nome').textContent();
+  exigir(await k.evaluate(() => localStorage.getItem('jogarena.jogador')) === null, 'o codigo nasceu antes de a pessoa entrar no ranking');
+  await k.locator('#rk-trocar').tap(); const nome = await k.locator('#rk-nome').textContent(); exigir(nome !== nome1, 'o nome nao trocou');
+  await k.screenshot({ path: join(fotos, 'site-jogo-ranking.png') });
+  await k.locator('#rk-entrar').tap(); await k.getByText('Você está em 1º lugar').waitFor({ timeout: 5000 });
+  await k.locator('#jogar').scrollIntoViewIfNeeded(); await k.screenshot({ path: join(fotos, 'site-jogo-ranking-2.png') });
+  await k.goto(base + '/'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 });
+  exigir((await k.locator('.ranking .eu').textContent()).includes(`onda ${onda}`), 'a onda do ranking esta errada');
+  await k.screenshot({ path: join(fotos, 'site-inicio-ranking.png'), fullPage: true });
+  await k.goto(base + '/ranking/'); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
+  await k.getByRole('button', { name: 'Apagar meu nome' }).tap(); await k.getByText('saíram do ranking').waitFor({ timeout: 5000 });
+  await k.getByText('Ninguém entrou no ranking hoje ainda').waitFor({ timeout: 5000 });
+  exigir(await k.evaluate(() => !localStorage.getItem('jogarena.jogador') && !localStorage.getItem('jogarena.apelido')), 'o codigo ficou no aparelho');
+  k.casa = `http://localhost:${porta + 1}`; await k.goto(k.casa + '/'); await k.waitForLoadState('networkidle');
+  exigir(await k.locator('.ranking').count() === 0, 'sem banco, a pagina inicial mostrou o ranking');
+  await perder(k); exigir(await k.locator('#ranking').isHidden(), 'sem banco, o jogo ofereceu o ranking');
+  exigir(!errosRanking.length, `ranking: ${errosRanking.join(' | ')}`); await k.close();
   // Teclado: o primeiro Tab mostra o atalho e ele leva ao conteudo.
   await p.goto(base + '/'); await p.keyboard.press('Tab');
   exigir(await p.locator('.pular').evaluate(a => a === document.activeElement && a.getBoundingClientRect().height >= 44), 'o atalho para o conteudo nao apareceu');
@@ -161,4 +195,4 @@ try {
   exigir(!erros.length, `erros: ${erros.join(' | ')}`);
   console.log(`ok  site: ${paginas.length} paginas e ${links.size} links`);
 } catch (e) { console.error('FALHOU:', e.message); process.exitCode = 1; }
-finally { await nav?.close(); servidor.kill(); }
+finally { await nav?.close(); servidor.kill(); semBanco.kill(); }

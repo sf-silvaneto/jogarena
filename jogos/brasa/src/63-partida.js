@@ -27,6 +27,7 @@ function iniciarPartida() {
   G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
+  RANK.comecar();
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
@@ -45,6 +46,7 @@ const TELA = (() => {
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
+    RANK.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
@@ -60,7 +62,7 @@ const TELA = (() => {
     $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false;
-    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false;
+    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false; RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $('jogar').focus({ preventScroll: true });
   };
   return T;

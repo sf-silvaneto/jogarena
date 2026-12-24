@@ -14,6 +14,7 @@
 | `60-towers.js`, `61-monsters.js` | Torres e monstros: nomes, custos, vida, dano |
 | `62-game.js` | Ondas, dificuldade, fases da partida |
 | `63-partida.js` | Abertura, início, fim, recorde e aviso ao portal |
+| `64-ranking.js` | Ranking do desafio do dia |
 | `70-pixelfont.js` | Letras (com acentos) e ícones |
 | `72-ui.js` | Painéis, menus, toque, teclado e controle |
 | `80-audio.js` | Sons sintetizados |
@@ -70,16 +71,13 @@ Quando o jogo roda dentro de um `iframe` da mesma origem, envia por `postMessage
 { origem: 'jogarena', jogo: 'brasa', tipo: 'fim', onda, abates, semente, segundos, recorde }
 ```
 
-Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então **nada recebe esses avisos ainda**. A etapa 2 precisa criar a página do portal que abriga o jogo e escuta as mensagens, conferindo `event.origin`.
+Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada recebe esses avisos. O ranking não depende deles: o jogo fala com o servidor por conta própria.
 
 `segundos` é tempo de relógio, com pausas incluídas, e o jogador pode acelerar até 3x. O servidor deve medir o próprio tempo e considerar a aceleração ao julgar se a pontuação é possível.
 
-## Ranking (a fazer)
+## Ranking
 
-- Pages Functions em `functions/api/` e banco D1, tudo no plano gratuito.
-- Limites do Pages gratuito: 20 mil arquivos e 25 MB por arquivo.
-- O esquema de jogadores e partidas está em `escopo.md`.
-- O [RallyBench](https://github.com/matthewthedude/rallybench) (código MIT) tem um ranking pronto com Pages Functions e D1, útil como referência em `functions/api/scores.ts`, `schema.sql` e `src/net/rude.ts` (nomes ofensivos). Se copiar trechos, inclua o aviso de licença.
+Pronto e desligado até o banco ser criado. Regras, tabelas e como ligar estão em `ranking.md`. No jogo, a conversa com o servidor fica em `64-ranking.js`.
 
 ## Verificado e pendente
 

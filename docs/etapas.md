@@ -18,14 +18,18 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Logo, mascote, identidade e tema claro e escuro (`marca.md`)
 - [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
-- [ ] Tela do ranking
+- [x] Tela do ranking (`ranking.md`)
 - [ ] Começar a partida pelo botão do controle (hoje precisa clicar em Jogar)
-- [ ] Banco e servidor, em TypeScript (Pages Functions e D1)
-- [ ] Ligar o aviso de início e fim da partida (o jogo já envia)
-- [ ] Apelido com filtro de nomes ofensivos
-- [ ] Regras contra trapaça
-- [ ] ECA Digital, antes de abrir o ranking: avaliar as obrigações para jogos, apelido oculto ou aleatório por padrão, canal de denúncia de apelido e prazo para apagar os dados
-- [ ] Completar a página de privacidade (responsável, direitos, prazos) e pedir revisão jurídica
+- [x] Banco e servidor, em TypeScript (Pages Functions e D1)
+- [ ] Criar o banco no painel da Cloudflare e ligar em `BANCO`, primeiro só na prévia (`ranking.md`)
+- [x] Ligar o início e o fim da partida ao servidor
+- [x] Nomes sorteados de uma lista, no lugar do apelido digitado
+- [x] Regras contra trapaça
+- [x] ECA Digital: avaliação técnica, canal de denúncia e prazos para apagar
+- [ ] ECA Digital: pedir a classificação indicativa do Brasa no Classind (vale mesmo sem o ranking) e parecer jurídico
+- [x] Página de privacidade completa
+- [x] Nome do responsável, local do banco e prazos na página de privacidade
+- [ ] Revisão jurídica da privacidade, recomendada antes de abrir o ranking
 
 ## Etapa 3: motivo para voltar e lançamento
 

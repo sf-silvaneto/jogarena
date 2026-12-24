@@ -1,0 +1,52 @@
+// Ranking do desafio do dia. So conversa com o servidor nas partidas do desafio, e so mostra a pontuacao de quem tocar em entrar.
+const RANK = (() => {
+  const $ = id => document.getElementById(id);
+  let vez = 0, partida = null, nomes = [], i = 0, onda = 0;
+  const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  // O codigo prova que os pontos sao deste aparelho. So nasce quando a pessoa entra no ranking.
+  let codigo = '';
+  function meuCodigo() {
+    codigo = ler('jogarena.jogador') || codigo;
+    if (!/^[0-9a-f]{32}$/.test(codigo)) { codigo = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); gravar('jogarena.jogador', codigo); }
+    return codigo;
+  }
+  const enviar = (rota, corpo) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, corpo: await r.json() }));
+  const T = {};
+  T.comecar = () => {
+    const esta = ++vez; partida = null;
+    if (!G.doDia || !location.protocol.startsWith('http')) return;
+    // Sem internet ou com o ranking desligado, o jogo segue igual e nada aparece.
+    enviar('partidas', { semente: G.semente }).then(r => {
+      if (esta !== vez || !r.ok || !r.corpo.ligado) return;
+      partida = r.corpo.partida; const antigo = ler('jogarena.apelido').split(':')[1];
+      nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0;
+    }).catch(() => {});
+  };
+  const aviso = t => { $('rk-aviso').textContent = t; };
+  T.oferecer = r => {
+    onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
+    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; $('rk-nome').textContent = nomes[i]; aviso('');
+  };
+  const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').textContent = nomes[i]; };
+  T.init = () => {
+    $('rk-trocar').addEventListener('click', () => { trocar(); aviso(''); });
+    $('rk-entrar').addEventListener('click', () => {
+      const b = $('rk-entrar'), esta = vez, nome = nomes[i]; if (b.disabled || !partida) return;
+      b.disabled = true; aviso('Enviando...');
+      enviar('pontos', { partida, jogador: meuCodigo(), apelido: nome, onda }).then(({ ok, corpo }) => {
+        if (esta !== vez) return;
+        if (ok) {
+          partida = null; $('rk-escolha').hidden = true; $('rk-ver').hidden = false;
+          gravar('jogarena.apelido', corpo.dia + ':' + (corpo.apelido || nome));
+          aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.onda + '.' + (corpo.total > 1 ? ' O ranking tem ' + corpo.total + ' jogadores.' : ''));
+          $('rk-ver').focus({ preventScroll: true }); return;
+        }
+        if (corpo.erro.codigo === 'apelido-ocupado') trocar();
+        if (corpo.erro.codigo === 'partida') $('rk-escolha').hidden = true;
+        aviso(corpo.erro.mensagem);
+      }).catch(() => { if (esta === vez) aviso('Não deu para enviar. Confira a internet e tente de novo.'); }).finally(() => { b.disabled = false; });
+    });
+  };
+  return T;
+})();

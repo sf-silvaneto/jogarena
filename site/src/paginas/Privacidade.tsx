@@ -1,0 +1,61 @@
+import { Moldura } from '../Moldura';
+
+/** Quem responde pelo site (LGPD, art. 9º, III). */
+const RESPONSAVEL = 'Silvestre Fernandes da Silva Neto';
+
+export function Privacidade() {
+  return (
+    <Moldura>
+      <main className="texto" id="conteudo" tabIndex={-1}>
+        <h1>Privacidade</h1>
+        <p>Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
+        <p>Atualizada em 24 de dezembro de 2026.</p>
+
+        <h2>Se você só joga</h2>
+        <p>Estas coisas ficam guardadas só no seu aparelho, e a Jogarena não as recebe:</p>
+        <ul>
+          <li>seu recorde e até onde você chegou no desafio do dia;</li>
+          <li>se você escolheu o tema claro ou o escuro;</li>
+          <li>se você deixou o som ligado ou desligado.</li>
+        </ul>
+        <p>Para apagar, limpe os dados deste site nas configurações do navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
+
+        <h2 id="ranking">Quando o ranking está aberto</h2>
+        <p>Ao começar o desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
+        <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
+        <ul>
+          <li>o nome sorteado que você escolheu, como “Capivara Veloz 42”, e a sua onda, que ficam visíveis para todos no dia;</li>
+          <li>a hora e a duração da partida, que só nós vemos;</li>
+          <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
+        </ul>
+        <p>Apagamos tudo isso cerca de sete dias depois. Não pedimos nome de verdade, idade, foto, telefone nem lugar.</p>
+        <p>Para barrar abusos, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no dia seguinte.</p>
+        <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
+
+        <h2>Por que podemos usar esses dados</h2>
+        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso os nomes são sorteados e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
+
+        <h2>Quem mais participa</h2>
+        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. O banco do ranking fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
+        <p>O botão “Desafiar no WhatsApp” abre o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
+        <p>Se você nos escrever, a mensagem fica no Gmail, do Google, que também pode guardá-la fora do Brasil. Usamos só para responder e apagamos até seis meses depois de resolver o assunto, a não ser que a lei ou uma autoridade mande guardar por mais tempo.</p>
+
+        <h2 id="menores">Crianças e adolescentes</h2>
+        <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
+        <ul>
+          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil, comentário nem mensagem entre jogadores.</li>
+          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer, e os nomes são sorteados. Não dá para escrever nome, telefone ou ofensa.</li>
+          <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
+          <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e não há prêmio por jogar todos os dias. Dá para pausar e sair quando quiser.</li>
+          <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia.</li>
+        </ul>
+        <p>Para pais e responsáveis: joguem uma partida antes e combinem o tempo de jogo. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
+
+        <h2 id="direitos">Seus direitos</h2>
+        <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
+        <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <a href="mailto:silvaneto.cc@gmail.com?subject=Privacidade%20na%20Jogarena">silvaneto.cc@gmail.com</a>. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
+        <p>Se esta página mudar, trocamos a data do começo.</p>
+      </main>
+    </Moldura>
+  );
+}
