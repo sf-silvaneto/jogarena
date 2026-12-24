@@ -44,6 +44,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#encerrar{min-width:200px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#mais-tempo:hover,#encerrar:hover{background:#ffd9a822}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa p{margin:0;font-size:14px;color:#c9bda6}
 #continuar{min-width:200px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
+body[data-controle] :is(#tela,#pausa) :focus{outline:3px solid #ffe2a0;outline-offset:3px}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -4194,6 +4195,32 @@ const TEMPO = (() => {
   return T;
 })();
 
+// Controle nas telas de inicio, pausa e resultado. A leitura dos botoes fica em pollGamepad, em 72-ui.js.
+const MENU = (() => {
+  const $ = id => document.getElementById(id), ESPERA = .5;
+  let aberta = null, desde = 0;
+  const T = {};
+  /** A tela que esta na frente do jogo, ou null. */
+  T.tela = () => ['tela', 'pausa'].map($).find(e => !e.hidden) || null;
+  // Links que abrem outra aba ficam de fora: sem toque ou clique, o navegador bloqueia.
+  const opcoes = el => [...el.querySelectorAll('button, a[href]')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
+  const principal = lista => ['jogar', 'continuar', 'mais-tempo', 'encerrar', 'voltar'].map($).find(e => lista.includes(e)) || lista[0];
+  /** passo: -1, 0 ou 1. Quem aperta botoes sem parar no fim da partida nao pula o resultado: a tela espera meio segundo. */
+  T.usar = (el, dt, { passo, confirma, fecha }) => {
+    if (el !== aberta) { aberta = el; desde = 0; }
+    desde += dt; if (!passo && !confirma && !fecha) return;
+    document.body.dataset.controle = '';
+    if (desde < ESPERA) return;
+    const lista = opcoes(el), i = lista.indexOf(document.activeElement);
+    if (passo) { (i < 0 ? principal(lista) : lista[(i + passo + lista.length) % lista.length]).focus(); sfx('uiHover', CAM.x, CAM.z, .6); }
+    else if (confirma) { const b = i < 0 ? principal(lista) : lista[i]; if (!b.disabled) b.click(); }
+    else if (el.id === 'pausa' && lista.includes($('continuar'))) $('continuar').click();
+  };
+  T.fechou = () => { aberta = null; };
+  window.addEventListener('pointerdown', () => { delete document.body.dataset.controle; }, true);
+  return T;
+})();
+
 const PX = (() => {
   const LINE = 9, CAP = 7, GAP = 1, CACHE_MAX = 500, TOP = 3, ROWS = LINE + TOP; // TOP: linhas acima da letra, para os acentos
 
@@ -4844,10 +4871,19 @@ const UI = (() => {
   }
   function pollGamepad(dt) {
     const pads = navigator.getGamepads ? navigator.getGamepads() : []; let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
-    if (!gp || !G.B || G.demo || G.phase !== 'play') return;
+    if (!gp) return;
     const st = U.gp, b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), was = i => !!st.prev[i], hit = i => b(i) && !was(i);
     let ax = (Math.abs(gp.axes[0]) > .5 ? Math.sign(gp.axes[0]) : 0) + (b(15) ? 1 : 0) - (b(14) ? 1 : 0), ay = (Math.abs(gp.axes[1]) > .5 ? Math.sign(gp.axes[1]) : 0) + (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
     st.t -= dt;
+    const guardar = () => { for (let i = 0; i < 16; i++) st.prev[i] = b(i); }, tela = MENU.tela();
+    if (tela) {
+      const anda = (ax || ay) && st.t <= 0; if (anda) st.t = .22; if (!ax && !ay) st.t = 0;
+      MENU.usar(tela, dt, { passo: anda ? Math.sign(ay || ax) : 0, confirma: hit(0), fecha: hit(1) || hit(9) });
+      guardar(); return;
+    }
+    MENU.fechou();
+    if (hit(9) && !G.demo) { togglePause(); guardar(); return; }
+    if (!G.B || G.demo || G.paused || G.phase !== 'play') { guardar(); return; }
     if ((ax || ay) && st.t <= 0) {
       st.t = .22; st.active = true; touchInput(); audioGesture();
       if (U.menu) { const n = U.btns.length || 1; U.menu.focus = ((U.menu.focus + (ax || ay)) % n + n) % n; sfx('uiHover', CAM.x, CAM.z, .6); }
@@ -4861,8 +4897,8 @@ const UI = (() => {
     if (hit(0)) { touchInput(); audioGesture(); st.active = true; if (st.sel < 0) st.sel = 0; if (U.menu) { const bt = U.btns[U.menu.focus]; if (bt) bt.fn(); } else { const pad = G.B.pads[st.sel]; U.menu = { pad, tower: pad.tower, t: 0, focus: 0, sel: null, sellArm: false }; sfx('uiHover', pad.x, pad.z, .9); } }
     if (hit(1)) { U.closeMenu(); touchInput(); }
     if (hit(2)) { const pad = st.sel >= 0 ? G.B.pads[st.sel] : null; if (pad && pad.tower) { touchInput(); doUpgrade(pad.tower); } }
-    if (hit(3) || hit(9)) callWave();
-    for (let i = 0; i < 16; i++) st.prev[i] = b(i);
+    if (hit(3)) callWave();
+    guardar();
   }
 
   function update(dt) {

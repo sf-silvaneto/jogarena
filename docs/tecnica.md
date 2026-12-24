@@ -16,6 +16,7 @@
 | `63-partida.js` | Abertura, início, fim, recorde e aviso ao portal |
 | `64-ranking.js` | Ranking do desafio do dia |
 | `70-pixelfont.js` | Letras (com acentos) e ícones |
+| `66-controle.js` | Controle nas telas de início, pausa e resultado |
 | `72-ui.js` | Painéis, menus, toque, teclado e controle |
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
