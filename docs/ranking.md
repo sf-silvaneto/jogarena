@@ -4,7 +4,7 @@ O código está pronto, mas o ranking só aparece quando o banco for ligado. Sem
 
 ## Ligar (uma vez, no painel da Cloudflare)
 
-1. Em **Storage & Databases > D1**, crie dois bancos: `jogarena` e `jogarena-previa`. Os dois cabem no plano gratuito.
+1. Em **Storage & Databases > D1**, crie dois bancos: `jogarena` e `jogarena-previa`. Os dois cabem no plano gratuito. **Em "Data location", marque "Specify jurisdiction" e escolha European Union (`eu`) nos dois.** Isso não pode ser mudado depois, e a página de privacidade diz que o banco fica lá. Se já criou sem essa opção, apague o banco vazio e crie outro.
 2. Em **Workers & Pages > jogarena > Settings > Bindings**, adicione um **D1 database** com o nome de variável `BANCO`:
    - em **Production**, escolha `jogarena`;
    - em **Preview**, escolha `jogarena-previa`.
@@ -45,7 +45,9 @@ UPDATE pontos SET situacao = 'removida' WHERE dia = 20811 AND apelido = 'Tatu Ve
 
 ## Antes de abrir para o público
 
-- [ ] Nome completo de quem responde pelo site, em `RESPONSAVEL` (`site/src/paginas/Privacidade.tsx`)
-- [ ] Revisão de um advogado na página de privacidade e na avaliação do ECA Digital
+- [x] Nome completo de quem responde pelo site, em `RESPONSAVEL` (`site/src/paginas/Privacidade.tsx`)
+- [ ] Os dois bancos criados com a localização União Europeia
+- [ ] Pedido de classificação indicativa do Brasa no Ministério da Justiça (gratuito)
+- [ ] Revisão de um advogado, recomendada, na página de privacidade e na avaliação do ECA Digital
 - [ ] Teste em celular de verdade
 - [ ] `endereco: '/ranking/'` em `site/src/paginas.ts`, para o Google encontrar a página

@@ -26,9 +26,10 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Nomes sorteados de uma lista, no lugar do apelido digitado
 - [x] Regras contra trapaça
 - [x] ECA Digital: avaliação técnica, canal de denúncia e prazos para apagar
-- [ ] ECA Digital: classificação indicativa do Brasa e parecer jurídico
+- [ ] ECA Digital: pedir a classificação indicativa do Brasa no Classind (vale mesmo sem o ranking) e parecer jurídico
 - [x] Página de privacidade completa
-- [ ] Nome do responsável e revisão jurídica da privacidade, antes de abrir o ranking
+- [x] Nome do responsável, local do banco e prazos na página de privacidade
+- [ ] Revisão jurídica da privacidade, recomendada antes de abrir o ranking
 
 ## Etapa 3: motivo para voltar e lançamento
 

@@ -1,7 +1,7 @@
 import { Moldura } from '../Moldura';
 
-/** Nome completo de quem responde pelo site (LGPD, art. 9º, III). Vazio: a página mostra só o contato. */
-const RESPONSAVEL: string = '';
+/** Quem responde pelo site (LGPD, art. 9º, III). */
+const RESPONSAVEL = 'Silvestre Fernandes da Silva Neto';
 
 export function Privacidade() {
   return (
@@ -33,11 +33,12 @@ export function Privacidade() {
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
 
         <h2>Por que podemos usar esses dados</h2>
-        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
+        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso os nomes são sorteados e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
 
         <h2>Quem mais participa</h2>
-        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Os servidores podem ficar fora do Brasil. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
+        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. O banco do ranking fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
         <p>O botão “Desafiar no WhatsApp” abre o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
+        <p>Se você nos escrever, a mensagem fica no Gmail, do Google, que também pode guardá-la fora do Brasil. Usamos só para responder e apagamos até seis meses depois de resolver o assunto, a não ser que a lei ou uma autoridade mande guardar por mais tempo.</p>
 
         <h2 id="menores">Crianças e adolescentes</h2>
         <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
@@ -52,7 +53,7 @@ export function Privacidade() {
 
         <h2 id="direitos">Seus direitos</h2>
         <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
-        <p>{RESPONSAVEL ? `Quem responde pela Jogarena é ${RESPONSAVEL}. Escreva para ` : 'Para falar com quem responde pela Jogarena, escreva para '}<a href="mailto:silvaneto.cc@gmail.com?subject=Privacidade%20na%20Jogarena">silvaneto.cc@gmail.com</a>. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
+        <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <a href="mailto:silvaneto.cc@gmail.com?subject=Privacidade%20na%20Jogarena">silvaneto.cc@gmail.com</a>. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
         <p>Se esta página mudar, trocamos a data do começo.</p>
       </main>
     </Moldura>

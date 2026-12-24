@@ -18,7 +18,8 @@ export function Sobre() {
           <li>o dia e, se for do ranking, o nome que aparece na lista;</li>
           <li>seu nome e um contato, para recebermos a denúncia e respondermos.</li>
         </ul>
-        <p>Uma pessoa lê cada denúncia. Se houver violação, o conteúdo sai do ar sem precisar de ordem da Justiça. Se uma pontuação sua foi retirada e você não concorda, escreva para o mesmo e-mail: explicamos o motivo e olhamos de novo.</p>
+        <p>Uma pessoa lê cada denúncia. Se houver violação, o conteúdo sai do ar sem precisar de ordem da Justiça. Se uma pontuação sua foi retirada e você não concorda, escreva para o mesmo e-mail em até 30 dias: explicamos o motivo, uma pessoa olha de novo e a resposta sai em até 15 dias.</p>
+        <p>Se uma criança ou um adolescente estiver em perigo agora, ligue 190. Para denunciar violência ou abuso, ligue 100, de graça e a qualquer hora.</p>
 
         <h2 id="privacidade">Privacidade</h2>
         <p>Para jogar, não é preciso se identificar. Veja na página de <a href="/privacidade/">privacidade</a> o que fica guardado, por quanto tempo e como apagar.</p>
