@@ -64,6 +64,16 @@
 
 Os textos dos três jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira e o Cerejeira Drift (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho) e depois pelo botão "Como jogar", no início e na pausa.
 
+## Desafios do dia e cartas
+
+As regras ficam em `jogos/album.ts`, usado pelo site, pelo Poeira, pelo Cerejeira Drift e pelo Brasa (a montagem tira os tipos e põe o código em `61-album.js`).
+
+- **Desafio:** cada jogo tem uma meta por dia. No Brasa, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). Link de outro dia abre a mesma largada, mas não vale carta.
+- **Cartas:** vencer um desafio dá o bicho do dia. São oito, sempre na mesma ordem, e a página diz quando cada um volta. As conquistas dão as outras 14.
+- **Sem pressão:** nada é sorteado, vendido ou perdido por faltar, e não há aviso cobrando a volta. Mantenha assim: menores jogam, e o ECA Digital proíbe caixa de recompensa e trata de uso compulsivo.
+- **Onde fica:** só no aparelho, em `jogarena.album`, `<jogo>.desafio`, `jogarena.favoritos` e `jogarena.ultimo`. Quem entende de programação consegue mudar as próprias cartas; elas não valem nada fora dali.
+- **Mudar o conjunto:** não troque um `id` existente, porque ele está guardado nos aparelhos. O desenho de um bicho fica em `public/img/cartas/<id>.svg`.
+
 ## Portal
 
 React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.mjs` gera cada página já em HTML dentro de `public/` (bom para o Google e para abrir rápido) e o React assume no navegador.

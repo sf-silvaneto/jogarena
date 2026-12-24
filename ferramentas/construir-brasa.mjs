@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
+import { stripTypeScriptTypes } from 'node:module';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const jogo = join(raiz, 'jogos', 'brasa');
@@ -28,6 +29,9 @@ function codigo() {
   exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
   exigir(js.split('/*__TUTORIAL__*/null').length === 2, 'marca __TUTORIAL__ nao encontrada');
   js = js.replace('/*__TUTORIAL__*/null', () => JSON.stringify(JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa));
+  exigir(js.split('/*__ALBUM__*/null').length === 2, 'marca __ALBUM__ nao encontrada');
+  const album = stripTypeScriptTypes(ler(join(raiz, 'jogos', 'album.ts'))), nomes = [...album.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
+  js = js.replace('/*__ALBUM__*/null', () => `(() => {\n${album.replace(/^export /gm, '')}\nreturn { ${nomes.join(', ')} };\n})()`);
   if (dev) js = js.replace('/*__DEV__*/false', 'true');
   return `(function(){\n'use strict';\n${js}\n})();`;
 }

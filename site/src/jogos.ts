@@ -7,7 +7,10 @@ interface Base {
 export type Entrada = 'celular' | 'computador' | 'controle';
 /** Quem falta não funciona. Use 'em-teste' enquanto ninguém jogou assim em um aparelho de verdade. */
 export type Compatibilidade = Partial<Record<Entrada, 'sim' | 'em-teste'>>;
+export const categorias = ['Estratégia', 'Corrida'] as const;
+export type Categoria = (typeof categorias)[number];
 export interface JogoPronto extends Base {
+  categoria: Categoria;
   situacao: 'pronto';
   endereco: string;
   detalhes: string;
@@ -27,6 +30,7 @@ export type Jogo = JogoPronto | JogoFuturo;
 export const brasa: JogoPronto = {
   situacao: 'pronto',
   id: 'brasa',
+  categoria: 'Estratégia',
   nome: 'Brasa',
   imagem: '/img/brasa-figurinha.webp',
   endereco: '/jogar/brasa/',
@@ -40,6 +44,7 @@ export const brasa: JogoPronto = {
 export const poeira: JogoPronto = {
   situacao: 'pronto',
   id: 'poeira',
+  categoria: 'Corrida',
   nome: 'Poeira',
   imagem: '/img/poeira-figurinha.webp',
   endereco: '/jogar/poeira/',
@@ -53,6 +58,7 @@ export const poeira: JogoPronto = {
 export const cerejeira: JogoPronto = {
   situacao: 'pronto',
   id: 'cerejeira',
+  categoria: 'Corrida',
   nome: 'Cerejeira Drift',
   imagem: '/img/cerejeira-figurinha.webp',
   endereco: '/jogar/cerejeira/',

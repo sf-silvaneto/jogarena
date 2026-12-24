@@ -604,3 +604,6 @@ canvas:focus-visible { outline: none; }
 #tutorial>div>.tt-fim{background:#10272f}
 #tutorial .forte{margin:0}
 button.sair{display:inline-flex;background:none;font:inherit;font-size:16px;text-decoration:underline}
+#ganhou { color: #ffe9b8; }
+#ganhou a { display: block; width: max-content; margin: auto; padding: 11px 4px; color: inherit; }
+#meta { margin: 4px 0; font-size: 15px; font-weight: 700; }

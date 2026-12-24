@@ -75,6 +75,19 @@ async function telas() { // aparelhos pequenos, em pe e deitados
   }
   console.log('ok  poeira em telas pequenas');
 }
+async function dia() { // desafio do dia: cada largada fecha a volta, vencer da a carta e link velho nao vale
+  const hoje = Math.floor((Date.now() - 3 * 3600000) / 86400000), { p, fim } = await abrir({ width: 390, height: 844 }, true, `&dia=${hoje}`);
+  exigir((await p.textContent('#texto')).includes('Desafio do dia'), 'a abertura nao fala do desafio do dia');
+  await tocar(p, '#jogar'); await passar(p, 3.2); await conferirTela(p, 'desafio do dia', PAINEL + ', #meta'); exigir((await p.textContent('#meta')).startsWith('Meta: '), 'a meta nao aparece');
+  await p.evaluate(() => __poeira.robo(480, true)); await passar(p, .2); const e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta do desafio nao fechou: ' + JSON.stringify(e));
+  exigir((await p.textContent('#ganhou')).includes('desafio de hoje') && await p.evaluate(d => localStorage.getItem('poeira.desafio').startsWith(d + ':') && localStorage.getItem('jogarena.ultimo') === 'poeira', hoje), 'o resultado do dia nao foi guardado');
+  exigir((await p.getAttribute('#desafiar', 'href')).endsWith(encodeURIComponent(`&dia=${hoje}`)), 'o convite nao leva o dia'); await p.screenshot({ path: join(fotos, 'poeira-desafio.png') }); await fim();
+  for (let i = 1; i < 7; i++) { // dias passados: as outras seis largadas
+    const o = await abrir({ width: 640, height: 360 }, true, `&dia=${hoje - i}`); await tocar(o.p, '#jogar'); await passar(o.p, 3.2); await conferirTela(o.p, 'desafio deitado', PAINEL + ', #meta'); await o.p.evaluate(() => __poeira.robo(480, true)); await passar(o.p, .2);
+    const f = await estado(o.p); exigir(f.fase === 'fim' && f.progresso > 3500, `a largada do dia ${hoje - i} nao fecha a volta`); exigir(await o.p.evaluate(() => !localStorage.getItem('poeira.desafio')), 'o link de outro dia valeu para hoje'); await o.fim();
+  }
+  console.log('ok  poeira: desafio do dia e as sete largadas');
+}
 async function limite() { // desafio recebido, limite do dia, mais 5 minutos e encerrar
   const { p, fim } = await abrir({ width: 390, height: 844 }, true, '&meta=5000', () => {
     if (localStorage.getItem('jogarena.limite')) return;
@@ -101,6 +114,6 @@ async function controle() {
   await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa'); await fim(); console.log('ok  poeira: controle');
 }
 try {
-  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle];
+  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia];
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
 } catch (e) { console.error('FALHOU: poeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }
