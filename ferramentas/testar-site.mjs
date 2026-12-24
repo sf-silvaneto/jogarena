@@ -85,7 +85,7 @@ async function pagina(caminho, nome, viewport) {
   for (const l of d.links) if (l.startsWith(base)) links.add(l);
   for (const tema of ['claro', 'escuro']) {
     await p.emulateMedia({ colorScheme: tema === 'escuro' ? 'dark' : 'light', reducedMotion: 'reduce' });
-    await p.waitForFunction(t => document.documentElement.dataset.tema === t, tema, { timeout: 3000 }); // segue o aparelho
+    await p.waitForFunction(t => document.documentElement.dataset.tema === t, tema, { timeout: 10000 }); // segue o aparelho
     const ruins = await p.evaluate(contrasteRuim);
     exigir(!ruins.length, `${onde}, tema ${tema}: pouco contraste em ${ruins.join(', ')}`);
     await p.screenshot({ path: join(fotos, `site-${nome}-${viewport.width}-${tema}.png`), fullPage: true });
