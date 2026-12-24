@@ -1,6 +1,6 @@
 # Contexto atual da Jogarena
 
-Resumo para começar rápido, para pessoas e para IAs. O porquê de cada escolha está em `decisoes.md`; os detalhes de código, em `tecnica.md`. Atualize ao mudar jogo, recurso, serviço ou pasta.
+Resumo para começar rápido, para pessoas e para IAs. O porquê de cada escolha está em `decisoes.md`; os detalhes de código, em `tecnica.md` e na ficha de cada jogo, em `jogos/`. O andamento está em `progresso.md`. Atualize ao mudar jogo, recurso, serviço ou pasta.
 
 Última atualização: 24/12/2026
 

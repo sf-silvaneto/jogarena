@@ -51,6 +51,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Celular: topo das páginas dos jogos, mapa inteiro do Brasa em pé, encerrar com confirmação e aviso de carregamento
 - [x] Pausa automática quando o controle em uso desconecta, nos três jogos
 - [x] Brasa: velocidade e zoom pelo controle
+- [x] Índice, progresso, ficha por jogo e caminho de um jogo em oito fases (`README.md` desta pasta)
 - [ ] Medir visitas, partidas e retorno
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
 - [ ] Divulgar

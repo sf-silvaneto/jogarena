@@ -1,0 +1,50 @@
+# Progresso
+
+Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](etapas.md); o porquê das escolhas, em [decisoes.md](decisoes.md).
+
+Última atualização: 2026-12-24
+
+## Onde estamos
+
+| Frente | Situação | Falta |
+| --- | --- | --- |
+| Portal | No ar | Testar em celular de verdade (#7) |
+| Jogos | Três no ar: [situação de cada um](jogos/README.md) | Classificação indicativa (#5) e aparelhos de verdade (#7) |
+| Desafio do dia e cartas | No ar nos três jogos | Ajustar as metas depois de gente jogar |
+| Mais jogados | Pronto, escondido | Ligar o banco no site principal (#4) |
+| Ranking do desafio | Pronto, fechado | Banco (#4) e revisão jurídica (#6) |
+| Divulgação | Não começou | Depende dos itens acima |
+
+## O que vem agora
+
+1. Testar em Android, iPhone e controle de verdade.
+2. Pedir a classificação indicativa dos três jogos.
+3. Ligar o banco e mostrar o Mais jogados.
+4. Escolher o quarto jogo e abrir a ficha dele, pela [fase 0](novo-jogo.md).
+
+## Entregas
+
+A mais nova fica no topo. O número é o da tarefa no GitHub.
+
+| Data | Tarefa | O que mudou para quem joga ou desenvolve |
+| --- | --- | --- |
+| 2026-12-24 | #32 | Índice da documentação, este progresso, uma ficha por jogo e o caminho de um jogo em oito fases |
+| 2026-12-24 | #31 | Brasa: velocidade e zoom pelo controle; X e Y não agem com o menu aberto |
+| 2026-12-24 | #29 | A partida pausa quando o controle em uso desconecta |
+| 2026-12-24 | #27 | Celular: topo das páginas, mapa inteiro do Brasa em pé, encerrar com confirmação e aviso de carregamento |
+| 2026-12-24 | #24 | Contexto, decisões, passo a passo de jogo novo, segurança e testes em aparelhos |
+| 2026-12-24 | #23 | Mais jogados separado do ranking do desafio |
+| 2026-12-24 | #21 | Desafio do dia nos três jogos, 22 cartas, favoritos, busca e "Continue jogando" |
+| 2026-12-24 | #19 | Lista de mais jogados, com filtro de período |
+| 2026-12-24 | #17 | **Terceiro jogo: Cerejeira Drift.** Resumo e tutorial em todos os jogos |
+| 2026-12-24 | #15 | **Segundo jogo: Poeira** |
+| 2026-12-24 | #13 | Selos de celular, computador e controle |
+| 2026-12-24 | #11 | Começar, pausar e jogar de novo pelo controle |
+| 2026-12-24 | #3 | Tempo de jogo do dia e limite opcional |
+| 2026-12-24 | #2 | Tarefas numeradas, testes no GitHub e `main` protegida |
+| 2026-12-24 | antes da numeração | Ranking do desafio, privacidade completa, identidade, tema claro e escuro e portal em React |
+| 2026-12-24 | antes da numeração | **Primeiro jogo: Brasa**, em português, no ar |
+
+## Como atualizar
+
+Ao terminar uma tarefa: uma linha no topo de "Entregas", com o efeito para quem usa, e um ajuste em "Onde estamos" se a situação mudou.

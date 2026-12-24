@@ -15,4 +15,5 @@ Closes #
 - [ ] `npm run testar` passou
 - [ ] Prévia conferida em tamanho de celular
 - [ ] Sem senhas, tokens ou dados pessoais de jogadores
-- [ ] `docs/etapas.md` atualizado
+- [ ] `docs/progresso.md` e `docs/etapas.md` atualizados
+- [ ] Mexeu em um jogo? Ficha em `docs/jogos/` atualizada

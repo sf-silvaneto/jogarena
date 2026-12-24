@@ -1,0 +1,93 @@
+# Cerejeira Drift
+
+## Em resumo
+
+| | |
+| --- | --- |
+| O que é | Uma volta de carro entre o lago e a mata, com visual de foto |
+| Categoria | Corrida |
+| Onde funciona | Computador e controle (em teste). No celular, mostra um aviso e leva ao Poeira |
+| Pontuação | Pontos de derrapagem em uma volta |
+| Endereço | `/jogar/cerejeira/` |
+| Tarefa | #17 |
+| Situação | No ar, na fase 6 |
+
+## Origem e licença
+
+- **Original:** [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, commit `aca04c3`
+- **Licença:** MIT. O aviso está em `public/licencas.txt` e não pode sair. O three.js também é MIT.
+- **Caminho escolhido:** manter o original e limitar o aparelho. O dono quis o visual dele, que não cabe em celular.
+
+## Análise do jogo bruto
+
+| Olhei | O que encontrei | O que foi feito |
+| --- | --- | --- |
+| Licença | MIT no código e nas imagens | Aviso publicado |
+| Marcas | Carro da Nissan, com logotipo, placa e nome | Tirados; o formato ainda lembra o modelo |
+| Conteúdo | Corrida sem trânsito nem pessoas | Mantido; precisa de classificação |
+| Dados | Ranking automático e cookie | Tirados |
+| Peso | Cerca de 170 MB | Imagens comprimidas: cerca de 90 MB na primeira visita |
+| Aparelhos | Só computador | Mantido, com aviso no celular |
+| Pontuação | Pontos por derrapagem, em volta fechada | Mantida, com medalhas |
+| Código | TypeScript organizado | Telas novas; mundo e física do original |
+
+## O que mudou
+
+**Saiu**
+- Emblemas, placa, nomes de marca, ranking, cookie, link externo, reprises e pontos de vista
+
+**Entrou**
+- Nome próprio, porque "Fuji" confundiria com o original
+- Telas em português, pausa, medalhas, recorde e convite pelo WhatsApp
+- Desafio do dia, cartas, tutorial e limite de tempo
+
+## Cara da Jogarena
+
+Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os do original, por escolha do dono.
+
+## Fases
+
+- [x] 0. Escolha
+- [x] 1. Análise do bruto
+- [x] 2. Base rodando
+- [x] 3. Melhorias
+- [ ] 4. Cara da Jogarena: em parte, por escolha do dono
+- [x] 5. Portal
+- [ ] 6. Testes: faltam outros computadores e controle de verdade
+- [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
+
+## Pendências
+
+- Testar em computador sem placa de vídeo dedicada e com controle de verdade (#7)
+- Classificação indicativa
+- Decidir se muda lanternas, aerofólio e cor, para o carro se afastar do modelo real
+- Saber se as metas do desafio (2,5 a 4,5 mil pontos) estão fáceis ou difíceis
+
+## Como funciona por dentro
+
+É o Fuji Drift (MIT, commit `aca04c3`) com telas novas. `ferramentas/construir-cerejeira.mjs` monta `jogos/cerejeira/` em `public/jogar/cerejeira/`, fora do Git. Com `--dev`, sai em `jogos/cerejeira/teste/`, com os atalhos `__cerejeira`.
+
+| Arquivo em `jogos/cerejeira/` | Cuida de |
+| --- | --- |
+| `src/inicio.ts` | Aviso no celular, mapa, download da pista e erros |
+| `src/jogo.ts` | Corrida, pausa, resultado, câmera e ajuste de resolução |
+| `src/controle.ts`, `src/telas.ts`, `src/tempo.ts` | Controle nas telas, peças comuns e tempo de jogo do dia |
+| `src/` (o resto) | Mundo, física e efeitos do original |
+| `assets/` | Modelos e texturas do original, comprimidos de 161 para 73 MB |
+
+- **Saíram do original:** emblemas, placa e nomes de marca do carro, ranking automático, cookie, link externo, reprises e pontos de vista.
+- O formato do carro ainda lembra um modelo real.
+- São cerca de 90 MB na primeira visita. O navegador guarda em `jogarena-cerejeira-v1` e apaga sozinho o que ficou velho.
+- Modelos e texturas passam por endereços `blob:`, liberados em `public/_headers` só para `/jogar/cerejeira/`.
+- `#direto=1` pula o mapa, `#meta=N` mostra os pontos a passar e o recorde fica em `cerejeira.recorde`.
+- **Testes:** a corrida em 3D só roda em computador com placa de vídeo. No GitHub, o teste confere o aviso, o mapa, os arquivos e a ausência de marcas. Rode `npm run testar` no computador antes de publicar mudança no Cerejeira Drift.
+- As fotos do portal saem de `ferramentas/fotos-cerejeira.mjs`.
+- Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.
+
+## Histórico
+
+| Data | Tarefa | Mudança |
+| --- | --- | --- |
+| 2026-12-24 | #29 | Pausa quando o controle desconecta |
+| 2026-12-24 | #21 | Desafio do dia, com sete largadas, e cartas |
+| 2026-12-24 | #17 | Entrada no site, com resumo e tutorial |

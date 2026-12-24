@@ -1,0 +1,94 @@
+# Poeira
+
+## Em resumo
+
+| | |
+| --- | --- |
+| O que é | Uma volta de carro na serra, em estrada de terra: quanto mais derrapa, mais pontos |
+| Categoria | Corrida |
+| Onde funciona | Celular, computador e controle (em teste) |
+| Pontuação | Pontos de derrapagem em uma volta de 2 a 3 minutos |
+| Endereço | `/jogar/poeira/` |
+| Tarefa | #15 |
+| Situação | No ar, na fase 6 |
+
+## Origem e licença
+
+- **Original:** [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, commit `aca04c3`
+- **Licença:** MIT. O aviso está em `public/licencas.txt` e não pode sair. O three.js também é MIT.
+- **Caminho escolhido:** aproveitar partes. A direção, a pista, a pontuação e o som do motor são ótimos; o resto era pesado demais para celular e tinha marca.
+
+## Análise do jogo bruto
+
+| Olhei | O que encontrei | O que foi feito |
+| --- | --- | --- |
+| Licença | MIT no código e nas imagens | Aviso publicado |
+| Marcas | Carro da Nissan, com logotipo | Carro próprio, sem marca |
+| Conteúdo | Corrida sem trânsito nem pessoas | Mantido; precisa de classificação |
+| Dados | Ranking automático e cookie | Tirados |
+| Peso | Cerca de 170 MB e até 1,1 GB de memória | Cenário refeito em código: menos de 1 MB |
+| Aparelhos | O original avisa que não funciona em celular | Toque criado, com o carro acelerando sozinho |
+| Pontuação | Pontos por derrapagem, em volta fechada | Mantida, com medalhas |
+| Código | TypeScript, com a física separada do desenho | Só a parte da física veio |
+
+## O que mudou
+
+**Saiu**
+- Cenário, carro, telas, ranking e cookie do original
+
+**Entrou**
+- Serra de terra vermelha, ipês, araucárias e vila com igreja
+- Ajuda na direção, que pode ser desligada
+- Botões de celular, medalhas, recorde e convite pelo WhatsApp
+- Desafio do dia com sete largadas, cartas, tutorial e limite de tempo
+
+## Cara da Jogarena
+
+É o mais nosso dos três: cenário brasileiro, nome curto e o vira-lata caramelo de copiloto na janela.
+
+## Fases
+
+- [x] 0. Escolha
+- [x] 1. Análise do bruto
+- [x] 2. Base rodando
+- [x] 3. Melhorias
+- [x] 4. Cara da Jogarena
+- [x] 5. Portal
+- [ ] 6. Testes: faltam celular e controle de verdade
+- [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
+
+## Pendências
+
+- Testar em Android, iPhone e controle de verdade (#7)
+- Classificação indicativa
+- Saber se as metas do desafio (3 a 6 mil pontos) estão fáceis ou difíceis
+
+## Como funciona por dentro
+
+`ferramentas/construir-poeira.mjs` monta `jogos/poeira/` (TypeScript e three.js do npm) com o Vite, em `public/jogar/poeira/`, fora do Git. Com `--dev`, sai em `jogos/poeira/teste/`, com os atalhos `__poeira` usados nos testes.
+
+| Arquivo em `jogos/poeira/src/` | Cuida de |
+| --- | --- |
+| `nucleo/` | Vem do Fuji Drift (MIT): física a 120 passos por segundo, traçado, suspensão, câmbio, pontuação, piloto simulado e som do motor |
+| `mundo.ts`, `formas.ts` | Terreno, estrada, pontes, árvores, casas e céu, gerados em código |
+| `carro.ts`, `efeitos.ts` | Carro sem marca, caramelo de copiloto, poeira e marcas no chão |
+| `comandos.ts`, `ajuda.ts` | Teclado, toque e controle; ajuda que freia antes da curva e não deixa rodar |
+| `jogo.ts` | Largada, volta, resultado, pausa, câmera e ajuste de qualidade |
+| `som.ts`, `tempo.ts` | Som e tempo de jogo do dia |
+
+- Do original só vieram as partes de `nucleo/`. O cenário completo está no Cerejeira Drift.
+- A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
+- `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos e não vale para ranking.
+- No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores.
+- As fotos do portal saem de `ferramentas/fotos-poeira.mjs`.
+- Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.
+
+## Histórico
+
+| Data | Tarefa | Mudança |
+| --- | --- | --- |
+| 2026-12-24 | #29 | Pausa quando o controle desconecta |
+| 2026-12-24 | #27 | Aviso de carregamento e topo da página no celular |
+| 2026-12-24 | #21 | Desafio do dia, com sete largadas, e cartas |
+| 2026-12-24 | #17 | Resumo e tutorial |
+| 2026-12-24 | #15 | Entrada no site |
