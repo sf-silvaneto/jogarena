@@ -27,7 +27,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#2c1209,#020308 65%);color:#ffd9a8;font:800 30px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;transition:opacity .35s}
 #load small{max-width:22em;color:#d8c9b4;font-weight:500;font-size:16px}#load.saiu{opacity:0}#load.falhou{z-index:5}
 #load i{position:relative;width:200px;height:8px;margin:18px 0;border-radius:4px;background:#3a2413;overflow:hidden}#load i::before{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#ff8a3c;animation:carga 1.1s ease-in-out infinite alternate}@keyframes carga{to{transform:translateX(122%)}}@media(prefers-reduced-motion:reduce){#load i::before{animation-duration:4s}}
-#pausa #certeza{max-width:16em;margin-bottom:6px;font-size:18px;font-weight:650;color:#ffd9a8}
+#pausa #certeza,#pausa #sem-controle{max-width:16em;margin-bottom:6px;font-size:18px;font-weight:650;color:#ffd9a8}
 #load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
@@ -98,6 +98,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </main>
 <section id="pausa" aria-label="Jogo pausado" hidden>
 <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+<p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
 <p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
 <button id="continuar" type="button">Continuar</button>
 <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
@@ -4889,7 +4890,7 @@ const PX = (() => {
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
-    btns: [], hotBtn: null, press: null, gp: { sel: -1, t: 0, prev: [] , active: false }, goldBump: 0, deny: 0, hintT: 0, titleT: 0, rangeMesh: null, padMesh: null, soundRect: null, cmdRect: null, manual: false, moved: 99, focus: 0, slainBump: 0, lastSlain: 0,
+    btns: [], hotBtn: null, press: null, gp: { sel: -1, t: 0, prev: [] , active: false, uso: -1, perdido: -1 }, goldBump: 0, deny: 0, hintT: 0, titleT: 0, rangeMesh: null, padMesh: null, soundRect: null, cmdRect: null, manual: false, moved: 99, focus: 0, slainBump: 0, lastSlain: 0,
     touch: false, ptrs: new Map(), gest: null, lastTap: { t: -9, x: 0, y: 0 }, waveRect: null, followRect: null, menuRect: null, wake: null, panning: false,
     hud: [], tips: [], tip: null, keys: new Set(), sndArmed: false, vvT: 0, vvN: 0,
   };
@@ -5065,8 +5066,17 @@ const UI = (() => {
     for (let i = 0; i <= n; i++) { const t = i / n * TAU, c = Math.cos(t), s = Math.sin(t); for (let k = 0; k < 2; k++) { const r = radius + (k ? width : 0), x = cx + c * r, z = cz + s * r, o = (i * 2 + k) * 3; a[o] = x; a[o + 1] = H(x, z) + .1; a[o + 2] = z; } }
     P.needsUpdate = true; mesh.visible = true;
   }
+  // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/controle-caiu.ts. Mude nos dois.
+  for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { U.gp.uso = -1; }, true);
+  function vigiarQueda(pads) {
+    const st = U.gp, ligado = i => !!(pads[i] && pads[i].connected);
+    for (let i = 0; i < pads.length; i++) { const p = pads[i]; if (p && p.connected && (p.buttons.some(b => b.pressed) || Math.abs(p.axes[0]) > .5 || Math.abs(p.axes[1]) > .5)) st.uso = i; }
+    if (st.uso >= 0 && !ligado(st.uso)) { st.perdido = st.uso; st.uso = -1; st.prev = []; if (!G.demo && G.phase !== 'defeat') G.paused = true; }
+    else if (st.perdido >= 0 && (ligado(st.perdido) || st.uso >= 0 || !G.paused)) st.perdido = -1;
+    const el = document.getElementById('sem-controle'), some = st.perdido < 0; if (el.hidden !== some) el.hidden = some;
+  }
   function pollGamepad(dt) {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : []; let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
+    const pads = navigator.getGamepads ? navigator.getGamepads() : []; vigiarQueda(pads); let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
     if (!gp) return;
     const st = U.gp, b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), was = i => !!st.prev[i], hit = i => b(i) && !was(i);
     let ax = (Math.abs(gp.axes[0]) > .5 ? Math.sign(gp.axes[0]) : 0) + (b(15) ? 1 : 0) - (b(14) ? 1 : 0), ay = (Math.abs(gp.axes[1]) > .5 ? Math.sign(gp.axes[1]) : 0) + (b(13) ? 1 : 0) - (b(12) ? 1 : 0);

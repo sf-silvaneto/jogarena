@@ -58,6 +58,9 @@ async function corrida() { // teclado e controle, uma volta inteira
   await apertar(0); e = await estado(p); exigir(!e.pausado && !e.ticks, 'A nao recomecou a volta');
   await p.evaluate(() => { __b[7] = { pressed: true, value: 1 }; }); await espera(() => __cerejeira.estado().v > 5, 'o gatilho nao acelera'); await p.evaluate(() => { __b[7] = { pressed: false, value: 0 }; });
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await p.waitForTimeout(600); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
+  await p.evaluate(() => { __pad = false; }); await p.locator('#sem-controle').waitFor({ timeout: 3000 }).catch(() => { throw new Error('desconectar o controle nao pausou'); }); exigir((await estado(p)).pausado, 'avisou sem pausar'); await p.screenshot({ path: join(fotos, 'cerejeira-controle-caiu.png') });
+  await p.evaluate(() => { __pad = true; }); await p.waitForTimeout(600); exigir(await p.isHidden('#sem-controle'), 'o aviso ficou depois de ligar de novo'); await apertar(0); exigir(!(await estado(p)).pausado, 'nao continuou depois de ligar de novo');
+  await p.keyboard.press('Shift'); await p.evaluate(() => { __pad = false; }); await p.waitForTimeout(200); exigir(!(await estado(p)).pausado, 'parou quem estava no teclado');
   // Uma derrapada vale pontos; depois, a volta gravada vai ate o fim.
   await p.evaluate(() => { __cerejeira.ir(2105); __cerejeira.correr(9, true); }); e = await estado(p); exigir(e.pontos > 50, 'a derrapada nao pontuou: ' + JSON.stringify(e)); const pontos = e.pontos;
   await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-corrida.png') });

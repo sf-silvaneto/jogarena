@@ -1,4 +1,5 @@
 // Controle nas telas: direcional escolhe, A confirma, B volta e Start pausa.
+import { vigiarQueda } from '../../controle-caiu.ts'
 import { $ } from './telas.ts'
 
 export const naCorrida = { pausar() {}, continuar() {}, pista() {}, fecharTutorial() {} }
@@ -12,6 +13,7 @@ function telaAberta(): HTMLElement | null {
 
 export function vigiarControle() {
   let antes: boolean[] = [], tela: HTMLElement | null = null, desde = 0, repete = 0
+  const queda = vigiarQueda()
   function olhar(agora: number) {
     requestAnimationFrame(olhar)
     const p = lerControle(), b = p ? p.buttons.map(q => q.pressed) : [], novo = (i: number) => !!b[i] && !antes[i]
@@ -21,6 +23,9 @@ export function vigiarControle() {
     if (Math.abs(y) < .5) repete = 0
     else if (agora > repete) { passo = Math.sign(y); repete = agora + 280 }
     antes = b
+    const q = queda(!$('pausa').hidden)
+    if (q.caiu) naCorrida.pausar()
+    $('sem-controle').hidden = !q.avisa
     const atual = telaAberta()
     if (atual !== tela) { tela = atual; desde = agora }
     if (!p) return

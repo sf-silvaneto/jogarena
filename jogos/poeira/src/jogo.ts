@@ -14,6 +14,7 @@ import { criarSom } from './som.ts';
 import { cartaDoDia, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
+import { vigiarQueda } from '../../controle-caiu.ts';
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -164,8 +165,9 @@ function comecar() {
   addEventListener('pagehide', guardarTempo);
 
   // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
-  let telaAberta: HTMLElement | null = null, desde = 0;
+  let telaAberta: HTMLElement | null = null, desde = 0; const queda = vigiarQueda();
   function menus(dt: number) {
+    const q = queda(pausado); if (q.caiu && !pausado) pausar(true); $('sem-controle').hidden = !(q.avisa && pausado);
     const b = cmd.botoes(dt), el = tutorial.aberto ? $('tutorial') : !$('pausa').hidden ? $('pausa') : !$('tela').hidden ? $('tela') : null;
     if (el !== telaAberta) { telaAberta = el; desde = 0; } desde += dt;
     if (!el) { if (b.pausa) pausar(true); if (b.pista && fase === 'corrida') voltarParaPista(); return; }

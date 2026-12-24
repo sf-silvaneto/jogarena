@@ -105,13 +105,17 @@ async function limite() { // desafio recebido, limite do dia, mais 5 minutos e e
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => {
     window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0];
-    navigator.getGamepads = () => [{ connected: true, buttons: window.__b, axes: window.__eixos }];
+    window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }];
   });
   const apertar = async (i, seg = .1) => { await p.evaluate(i => { __b[i] = { pressed: true, value: 1 }; }, i); await passar(p, seg); await p.evaluate(i => { __b[i] = { pressed: false, value: 0 }; }, i); await passar(p, .1); };
   await passar(p, .7); await apertar(0); await passar(p, 3.2); exigir((await estado(p)).fase === 'corrida', 'A nao comeca');
   await apertar(7, 1.5); exigir((await estado(p)).v > 5, 'o gatilho nao acelera');
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(13); exigir(await p.evaluate(() => document.activeElement.id) === 'recomecar', 'o direcional nao anda na pausa');
-  await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa'); await fim(); console.log('ok  poeira: controle');
+  await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
+  await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await p.screenshot({ path: join(fotos, 'poeira-controle-caiu.png') });
+  await p.evaluate(() => { __pad = true; }); await passar(p, .6); exigir(await p.isHidden('#sem-controle'), 'o aviso ficou depois de ligar de novo'); await apertar(0); exigir(!(await estado(p)).pausado, 'nao continuou depois de ligar de novo');
+  await p.keyboard.press('Shift'); await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir(!(await estado(p)).pausado, 'parou quem estava no teclado');
+  await fim(); console.log('ok  poeira: controle');
 }
 try {
   const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia];

@@ -2,7 +2,7 @@
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
-    btns: [], hotBtn: null, press: null, gp: { sel: -1, t: 0, prev: [] , active: false }, goldBump: 0, deny: 0, hintT: 0, titleT: 0, rangeMesh: null, padMesh: null, soundRect: null, cmdRect: null, manual: false, moved: 99, focus: 0, slainBump: 0, lastSlain: 0,
+    btns: [], hotBtn: null, press: null, gp: { sel: -1, t: 0, prev: [] , active: false, uso: -1, perdido: -1 }, goldBump: 0, deny: 0, hintT: 0, titleT: 0, rangeMesh: null, padMesh: null, soundRect: null, cmdRect: null, manual: false, moved: 99, focus: 0, slainBump: 0, lastSlain: 0,
     touch: false, ptrs: new Map(), gest: null, lastTap: { t: -9, x: 0, y: 0 }, waveRect: null, followRect: null, menuRect: null, wake: null, panning: false,
     hud: [], tips: [], tip: null, keys: new Set(), sndArmed: false, vvT: 0, vvN: 0,
   };
@@ -178,8 +178,17 @@ const UI = (() => {
     for (let i = 0; i <= n; i++) { const t = i / n * TAU, c = Math.cos(t), s = Math.sin(t); for (let k = 0; k < 2; k++) { const r = radius + (k ? width : 0), x = cx + c * r, z = cz + s * r, o = (i * 2 + k) * 3; a[o] = x; a[o + 1] = H(x, z) + .1; a[o + 2] = z; } }
     P.needsUpdate = true; mesh.visible = true;
   }
+  // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/controle-caiu.ts. Mude nos dois.
+  for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { U.gp.uso = -1; }, true);
+  function vigiarQueda(pads) {
+    const st = U.gp, ligado = i => !!(pads[i] && pads[i].connected);
+    for (let i = 0; i < pads.length; i++) { const p = pads[i]; if (p && p.connected && (p.buttons.some(b => b.pressed) || Math.abs(p.axes[0]) > .5 || Math.abs(p.axes[1]) > .5)) st.uso = i; }
+    if (st.uso >= 0 && !ligado(st.uso)) { st.perdido = st.uso; st.uso = -1; st.prev = []; if (!G.demo && G.phase !== 'defeat') G.paused = true; }
+    else if (st.perdido >= 0 && (ligado(st.perdido) || st.uso >= 0 || !G.paused)) st.perdido = -1;
+    const el = document.getElementById('sem-controle'), some = st.perdido < 0; if (el.hidden !== some) el.hidden = some;
+  }
   function pollGamepad(dt) {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : []; let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
+    const pads = navigator.getGamepads ? navigator.getGamepads() : []; vigiarQueda(pads); let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
     if (!gp) return;
     const st = U.gp, b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), was = i => !!st.prev[i], hit = i => b(i) && !was(i);
     let ax = (Math.abs(gp.axes[0]) > .5 ? Math.sign(gp.axes[0]) : 0) + (b(15) ? 1 : 0) - (b(14) ? 1 : 0), ay = (Math.abs(gp.axes[1]) > .5 ? Math.sign(gp.axes[1]) : 0) + (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
