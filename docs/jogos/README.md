@@ -12,11 +12,11 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 
 ## Na fila
 
-Nenhum tem ficha ainda. Quem for escolhido começa pela fase 0.
+Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 | Ideia | De onde parte | Cuidado |
 | --- | --- | --- |
-| Barco na tempestade | Storm Passage, licença MIT | Falta criar o objetivo da partida |
+| [Barco na tempestade](barco.md), na fase 1 | Storm Passage, licença MIT | Falta criar o objetivo da partida e medir em celular |
 | Surfe | Do zero | A referência não tem licença |
 | Ladeira | Do zero | A referência não tem licença |
 

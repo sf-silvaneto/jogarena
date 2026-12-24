@@ -20,7 +20,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 1. Testar em Android, iPhone e controle de verdade.
 2. Pedir a classificação indicativa dos três jogos.
 3. Ligar o banco e mostrar o Mais jogados.
-4. Escolher o quarto jogo e abrir a ficha dele, pela [fase 0](novo-jogo.md).
+4. [Barco na tempestade](jogos/barco.md): escolher o objetivo e o nome, e seguir para a fase 2.
 
 ## Entregas
 
@@ -28,6 +28,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-24 | #35 | Quarto jogo analisado, sem código ainda: Barco na tempestade |
 | 2026-12-24 | #32 | Índice da documentação, este progresso, uma ficha por jogo e o caminho de um jogo em oito fases |
 | 2026-12-24 | #31 | Brasa: velocidade e zoom pelo controle; X e Y não agem com o menu aberto |
 | 2026-12-24 | #29 | A partida pausa quando o controle em uso desconecta |
