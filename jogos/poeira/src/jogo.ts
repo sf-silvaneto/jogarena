@@ -137,7 +137,8 @@ function comecar() {
   function voltarParaPista() { Object.assign(car, spawn(car.s)); car.recovered = true; volta.advance(car, true); anterior = { ...car }; recado('De volta à pista'); }
 
   $('jogar').addEventListener('click', iniciar);
-  $('pausar').addEventListener('click', () => pausar(true));
+  // Pausa ja no toque: logo depois de soltar o volante, o navegador as vezes nao gera o clique.
+  for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
   $('continuar').addEventListener('click', () => { som.ligar(); pausar(false); });
   $('recomecar').addEventListener('click', () => { pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });

@@ -21,7 +21,7 @@ function DesafioDoDia() {
       </div>
       <div className="chamado">
         <h2 id="desafio">Desafio do dia</h2>
-        <p>Em Brasa, construa torres e segure os monstros no mesmo mapa que todo mundo. Vale até a meia-noite de Brasília, e você pode tentar quantas vezes quiser.</p>
+        <p>Em Brasa, segure os monstros no mesmo mapa que todo mundo. Vale até a meia-noite de Brasília, e você pode tentar quantas vezes quiser.</p>
         {onda > 0 && <p className="marca-do-dia">Hoje você chegou à onda{'\u00a0'}{onda}</p>}
         <div className="acoes">
           <a className="botao" href={linkDoDesafio(semente)}>{onda > 0 ? 'Tentar de novo' : 'Aceitar o desafio'}</a>
