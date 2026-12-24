@@ -9,7 +9,7 @@ const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const relogio = Date.now; let agora = Date.parse('2027-01-10T15:00:00Z'); Date.now = () => agora;
 const seg = n => { agora += n * 1000; };
 let banco = abrirBanco();
-async function pedir(fazer, corpo, { method = 'POST', ip = '1.1.1.1', cab = {}, env = { BANCO: banco } } = {}) {
+async function pedir(fazer, corpo, { method = 'POST', ip = '1.1.1.1', cab = {}, env = { BANCO: banco, RANKING: 'ligado' } } = {}) {
   const request = new Request('https://jogarena.pages.dev/api/x', { method, headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip, ...cab }, body: method === 'GET' ? undefined : typeof corpo === 'string' ? corpo : JSON.stringify(corpo) });
   const r = await fazer({ request, env }); return { status: r.status, ...(await r.json()) };
 }
@@ -65,6 +65,10 @@ try {
   // Limite por conexao, sem guardar o IP.
   let st; for (let i = 0; i < 601; i++) st = (await comecar()).status; exigir(st === 429, 'o limite nao segurou'); exigir((await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip: '2.2.2.2' })).status === 201, 'o limite pegou outra conexao');
   exigir(!JSON.stringify((await banco.prepare('SELECT * FROM limites').all()).results).includes('1.1.1.1'), 'o IP foi guardado');
+  // So o banco, sem RANKING: conta os jogos e apaga pontos, mas o ranking continua fechado.
+  const soBanco = { env: { BANCO: abrirBanco() } };
+  for (const [f, m, c] of [[verRanking, 'GET'], [comecarPartida, 'POST', { semente: diaDeHoje(agora) }], [enviarPontos, 'POST', ok]]) { const x = await pedir(f, c, { method: m, ...soBanco }); exigir(x.status === 200 && x.ligado === false, 'o ranking abriu sem RANKING=ligado'); }
+  exigir((await pedir(contarJogada, { jogo: 'brasa' }, soBanco)).ligado && (await pedir(verJogadas, null, { method: 'GET', ...soBanco })).periodos.hoje[0].vezes === 1 && (await pedir(apagarJogador, { jogador: cod('a') }, { method: 'DELETE', ...soBanco })).ligado, 'so com o banco, os mais jogados ou o apagar nao funcionam');
   // Mais jogados: soma por periodo no horario de Brasilia, com a semana comecando na segunda.
   exigir(JSON.stringify(jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()) === JSON.stringify([...JOGOS].sort()), 'JOGOS do servidor difere de site/src/jogos.ts');
   const as = t => { agora = Date.parse(t); }, contar1 = (jogo, op) => pedir(contarJogada, { jogo }, op), total = async p => Object.fromEntries((await pedir(verJogadas, null, { method: 'GET' })).periodos[p].map(l => [l.jogo, l.vezes]));

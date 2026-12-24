@@ -1,6 +1,11 @@
 # Ranking do desafio do dia
 
-O código está pronto, mas o ranking só aparece quando o banco for ligado. Sem banco, o servidor responde "desligado", e o site e o jogo escondem tudo.
+São duas chaves no painel da Cloudflare. Sem elas, o servidor responde "desligado", e o site e os jogos escondem tudo.
+
+| Chave | Liga |
+| --- | --- |
+| `BANCO` (D1 database) | Mais jogados, que não guarda nada sobre quem joga |
+| `BANCO` e a variável de texto `RANKING` com o valor `ligado` | Também o ranking do desafio do dia |
 
 ## Ligar (uma vez, no painel da Cloudflare)
 
@@ -8,9 +13,10 @@ O código está pronto, mas o ranking só aparece quando o banco for ligado. Sem
 2. Em **Workers & Pages > jogarena > Settings > Bindings**, adicione um **D1 database** com o nome de variável `BANCO`:
    - em **Production**, escolha `jogarena`;
    - em **Preview**, escolha `jogarena-previa`.
-3. Publique de novo (aba **Deployments**, "Retry deployment"). As tabelas são criadas sozinhas no primeiro uso.
+3. Para abrir o ranking do desafio, em **Settings > Variables and Secrets**, adicione a variável de texto `RANKING` com o valor `ligado`, em **Preview** ou em **Production**.
+4. Publique de novo (aba **Deployments**, "Retry deployment"). As tabelas são criadas sozinhas no primeiro uso.
 
-Ligue primeiro só em **Preview**, teste, e deixe **Production** para depois da revisão jurídica. Para desligar, remova `BANCO` e publique de novo.
+O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver na União Europeia. O ranking do desafio (`RANKING`) fica só em **Preview** até a revisão jurídica. Para fechar só o ranking, remova `RANKING`; para desligar tudo, remova `BANCO`. Depois, publique de novo.
 
 ## Como funciona
 

@@ -4,8 +4,11 @@ import { preparar, type Banco } from './banco.ts';
 
 export interface Contexto {
   request: Request;
-  /** BANCO é a ligação com o D1, criada no painel da Cloudflare. Sem ela, o ranking fica desligado. */
-  env: { BANCO?: Banco };
+  /**
+   * Criados no painel da Cloudflare. BANCO é a ligação com o D1 e basta para contar os mais jogados.
+   * O ranking do desafio só abre se, além dele, RANKING for "ligado".
+   */
+  env: { BANCO?: Banco; RANKING?: string };
 }
 export interface Linha { posicao: number; apelido: string; onda: number }
 export interface RespostaRanking { ligado: boolean; dia: number; total: number; lista: Linha[] }
@@ -38,10 +41,10 @@ export const responder = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
 /** Trata o que é igual em todos: banco desligado, erro previsto e erro inesperado. */
-export function atender(desligado: unknown, fazer: (c: Contexto, banco: Banco) => Promise<Response>) {
+export function atender(desligado: unknown, fazer: (c: Contexto, banco: Banco) => Promise<Response>, { doRanking = false } = {}) {
   return async (c: Contexto): Promise<Response> => {
     const banco = c.env.BANCO;
-    if (!banco) return responder(desligado);
+    if (!banco || (doRanking && c.env.RANKING !== 'ligado')) return responder(desligado);
     try {
       await preparar(banco);
       return await fazer(c, banco);
@@ -106,7 +109,7 @@ export const comecarPartida = atender({ ligado: false }, async ({ request }, ban
   const id = codigoNovo();
   await banco.prepare('INSERT INTO partidas (id, dia, inicio) VALUES (?, ?, ?)').bind(id, dia, agora).run();
   return responder({ ligado: true, partida: id, apelidos: sortearApelidos(8) }, 201);
-});
+}, { doRanking: true });
 
 export const enviarPontos = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), corpo = await lerCorpo(request);
@@ -144,7 +147,7 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   if (!meu || meu.situacao !== 'valida') return responder({ ligado: true, conferindo: true, dia: p.dia }, 201);
   const n = await banco.prepare(`SELECT COUNT(*) AS total, SUM(onda > ?1 OR (onda = ?1 AND quando < ?2)) AS antes FROM pontos WHERE dia = ?3 AND situacao = 'valida'`).bind(meu.onda, meu.quando, p.dia).first<{ total: number; antes: number }>();
   return responder({ ligado: true, conferindo: false, dia: p.dia, apelido: meu.apelido, onda: meu.onda, posicao: (n?.antes ?? 0) + 1, total: n?.total ?? 1 }, 201);
-});
+}, { doRanking: true });
 
 export const verRanking = atender({ ligado: false, dia: 0, total: 0, lista: [] } satisfies RespostaRanking, async (_, banco) => {
   const dia = diaDeHoje(Date.now());
@@ -154,9 +157,9 @@ export const verRanking = atender({ ligado: false, dia: 0, total: 0, lista: [] }
   ]);
   const lista = (linhas?.results ?? []).map((l, i) => ({ posicao: i + 1, apelido: l.apelido, onda: l.onda }));
   return responder({ ligado: true, dia, total: total?.results[0]?.total ?? 0, lista } satisfies RespostaRanking);
-});
+}, { doRanking: true });
 
-/** Só quem tem o código, que está no aparelho, apaga os próprios pontos. */
+/** Só quem tem o código, que está no aparelho, apaga os próprios pontos. Funciona também com o ranking fechado. */
 export const apagarJogador = atender({ ligado: false }, async ({ request }, banco) => {
   const corpo = await lerCorpo(request);
   if (!codigoValido(corpo.jogador)) throw new Falha(400, 'dados', 'Código em formato errado.');
