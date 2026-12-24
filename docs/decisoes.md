@@ -11,6 +11,10 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: todo jogo passa pelas mesmas oito fases (#32)
+- **Decisão:** cada jogo tem uma ficha em `jogos/` e segue `novo-jogo.md`, com uma pergunta no fim de cada fase. O teste recusa jogo pronto sem ficha.
+- **Motivo:** pedido do dono, no modelo do Prontuhub, para os próximos jogos partirem do que já aprendemos.
+
 ## 2026-12-24: mapa do Brasa girado com o celular em pé (#27)
 - **Decisão:** em pé, a câmera gira e olha mais de cima, para o mapa caber inteiro. Deitado e no computador, nada muda.
 - **Motivo:** na diagonal, a fogueira ficava cortada e as bases, pequenas para o dedo.

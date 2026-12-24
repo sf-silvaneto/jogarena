@@ -4,13 +4,13 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 
 ## Antes de começar
 
-Comece por `docs/contexto.md`, o resumo do projeto. Depois, conforme a tarefa:
+Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/README.md`. Depois, conforme a tarefa:
 
-1. `docs/etapas.md`: o que está feito e o próximo passo.
-2. `docs/tecnica.md`: como o jogo funciona, semente, aviso ao portal e limitações.
+1. `docs/progresso.md`: onde o projeto está e o que cada entrega trouxe. `docs/etapas.md`: o plano e o que falta.
+2. `docs/jogos/<id>.md`: a ficha de cada jogo, com origem, mudanças, pendências e código. `docs/tecnica.md`: o portal e as peças comuns.
 3. `docs/escopo.md`: o que entra e o que não entra em cada etapa.
 4. `docs/marca.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
-5. `docs/decisoes.md`: o que foi decidido e por quê. `docs/novo-jogo.md`: passo a passo para adicionar um jogo.
+5. `docs/decisoes.md`: o que foi decidido e por quê. `docs/novo-jogo.md`: as oito fases de um jogo, do bruto ao ar; siga na ordem e não pule a pergunta do fim de cada uma.
 
 `docs/analise-de-mercado.md` traz concorrentes, licenças de outros jogos e regras no Brasil. Leia só quando o assunto for esse.
 
@@ -37,4 +37,4 @@ Comece por `docs/contexto.md`, o resumo do projeto. Depois, conforme a tarefa:
 - Os jogos de surfe e ladeira usados como referência não têm licença: só a ideia pode ser aproveitada.
 - Sem chat, sem caixa de recompensa, sem prêmio em dinheiro e com o mínimo de dados pessoais, porque menores de idade vão jogar.
 - Nunca versione senhas ou tokens.
-- Ao concluir uma tarefa, atualize `docs/etapas.md`; se mudou recurso ou serviço, também `docs/contexto.md`; se houve uma escolha, registre em `docs/decisoes.md`.
+- Ao concluir uma tarefa, atualize `docs/progresso.md` e `docs/etapas.md`; se mexeu em um jogo, a ficha em `docs/jogos/`; se mudou recurso ou serviço, também `docs/contexto.md`; se houve uma escolha, registre em `docs/decisoes.md`.

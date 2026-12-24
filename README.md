@@ -44,14 +44,18 @@ Não edite `public/jogar/brasa/index.html` à mão: ele é gerado a partir de `j
 
 ## Documentação
 
+O índice completo está em [docs/README.md](docs/README.md).
+
 | Documento | Para quê |
 | --- | --- |
 | [Contexto](docs/contexto.md) | Entender o projeto em poucos minutos |
+| [Progresso](docs/progresso.md) | Onde estamos e o que cada entrega trouxe |
+| [Jogos](docs/jogos/README.md) | A ficha de cada jogo |
 | [Etapas](docs/etapas.md) e [escopo](docs/escopo.md) | O que está feito, o que falta e o que não entra |
 | [Decisões](docs/decisoes.md) | O que foi decidido e por quê |
 | [Técnica](docs/tecnica.md) e [ranking](docs/ranking.md) | Como os jogos, o portal e o servidor funcionam |
 | [Marca](docs/marca.md) | Cores, mascote e modo de falar |
-| [Novo jogo](docs/novo-jogo.md) | Passo a passo, da licença à publicação |
+| [Novo jogo](docs/novo-jogo.md) | As oito fases de um jogo, do bruto ao ar |
 | [Fluxo no Git](docs/fluxo-git.md) e [publicar](docs/publicar.md) | Tarefas, branches, PRs e publicação |
 | [Testes em aparelhos](docs/testes-em-aparelhos.md) | O que conferir em celular, computador e controle |
 | [Análise de mercado](docs/analise-de-mercado.md) | Concorrentes, licenças e regras no Brasil |
