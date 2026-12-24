@@ -16,7 +16,8 @@ export function Privacidade() {
         <ul>
           <li>seu recorde e até onde você chegou no desafio do dia;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
-          <li>se você deixou o som ligado ou desligado.</li>
+          <li>se você deixou o som ligado ou desligado;</li>
+          <li>quanto tempo você jogou no último dia e o limite, se você escolheu um.</li>
         </ul>
         <p>Para apagar, limpe os dados deste site nas configurações do navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
 
@@ -46,10 +47,10 @@ export function Privacidade() {
           <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil, comentário nem mensagem entre jogadores.</li>
           <li><strong>Exposição:</strong> ninguém entra no ranking sem querer, e os nomes são sorteados. Não dá para escrever nome, telefone ou ofensa.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
-          <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e não há prêmio por jogar todos os dias. Dá para pausar e sair quando quiser.</li>
+          <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e não há prêmio por jogar todos os dias. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
           <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia.</li>
         </ul>
-        <p>Para pais e responsáveis: joguem uma partida antes e combinem o tempo de jogo. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
+        <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
 
         <h2 id="direitos">Seus direitos</h2>
         <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>

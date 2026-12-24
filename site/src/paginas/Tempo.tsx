@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import { Moldura } from '../Moldura';
+import { escolherLimite, opcoes, porExtenso, useLimite, useMinutosDeHoje } from '../tempo';
+
+export function Tempo() {
+  const minutos = useMinutosDeHoje(), limite = useLimite();
+  const [aviso, setAviso] = useState('');
+  function mudar(valor: number) {
+    if (!escolherLimite(valor)) setAviso('Este navegador não deixou guardar o limite. Saia do modo anônimo e tente de novo.');
+    else setAviso(valor ? `Pronto: limite de ${porExtenso(valor)} por dia neste aparelho.` : 'Pronto: sem limite neste aparelho.');
+  }
+  return (
+    <Moldura>
+      <main className="texto" id="conteudo" tabIndex={-1}>
+        <h1>Tempo de jogo</h1>
+        <p>Veja quanto você jogou hoje e, se quiser, combine um limite. Vale para os jogos da Jogarena neste navegador.</p>
+        <p className="tempo-hoje">{minutos === null ? 'Hoje' : minutos < 1 ? 'Hoje: menos de 1 minuto' : `Hoje: ${porExtenso(minutos)}`}</p>
+        <div className="limite">
+          <label htmlFor="limite">Limite por dia</label>
+          <select id="limite" value={limite} onChange={e => mudar(Number(e.target.value))}>
+            <option value={0}>Sem limite</option>
+            {limite > 0 && !opcoes.some(o => o === limite) && <option value={limite}>{porExtenso(limite)}</option>}
+            {opcoes.map(o => <option key={o} value={o}>{porExtenso(o)}</option>)}
+          </select>
+        </div>
+        <p role="status">{aviso}</p>
+
+        <h2>Quando o limite acaba</h2>
+        <ul>
+          <li>O jogo para e avisa. Dá para pedir mais cinco minutos, uma vez por dia, ou encerrar a partida.</li>
+          <li>O resultado da partida não se perde.</li>
+          <li>Você volta a jogar no dia seguinte. A conta recomeça à meia-noite de Brasília.</li>
+          <li>O tempo em pausa não conta.</li>
+        </ul>
+
+        <h2 id="responsaveis">Para pais e responsáveis</h2>
+        <p>Escolham o limite junto com a criança, no aparelho que ela usa. É um combinado, não um cadeado: quem mexer nesta página ou limpar os dados do navegador consegue mudar.</p>
+        <p>Para um bloqueio com senha, usem as ferramentas do próprio aparelho: o Family Link no Android e o Tempo de Uso no iPhone e no iPad.</p>
+        <p>O tempo e o limite ficam só neste aparelho. A Jogarena não recebe esses dados. Veja também como cuidamos de <a href="/privacidade/#menores">crianças e adolescentes</a>.</p>
+      </main>
+    </Moldura>
+  );
+}
