@@ -1,0 +1,5 @@
+{
+  "extends": "../site/tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": [], "erasableSyntaxOnly": true },
+  "include": [".", "../functions"]
+}

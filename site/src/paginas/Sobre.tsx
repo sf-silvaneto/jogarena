@@ -11,16 +11,17 @@ export function Sobre() {
         <h2 id="contato">Contato</h2>
         <p>Achou um problema ou tem uma sugestão? Escreva para <a href="mailto:silvaneto.cc@gmail.com">silvaneto.cc@gmail.com</a>. Seu e-mail será usado só para responder. Se você tem menos de 18 anos, peça a um responsável para escrever.</p>
 
-        <h2 id="privacidade">Privacidade</h2>
-        <p>Para jogar, a Jogarena não pede nome, e-mail, telefone nem idade. O site guarda só estas coisas, e elas ficam no seu aparelho:</p>
+        <h2 id="denuncias">Denúncias</h2>
+        <p>Viu algo errado, como uma pontuação falsa, um conteúdo que ofende ou um risco para crianças e adolescentes? Escreva para <a href="mailto:silvaneto.cc@gmail.com?subject=Den%C3%BAncia%20na%20Jogarena">silvaneto.cc@gmail.com</a> com o assunto “Denúncia” e conte:</p>
         <ul>
-          <li>seu recorde em Brasa e até onde você chegou no desafio do dia;</li>
-          <li>se você escolheu o tema claro ou o escuro;</li>
-          <li>se você deixou o som ligado ou desligado.</li>
+          <li>em que página ou jogo aconteceu e o que você viu;</li>
+          <li>o dia e, se for do ranking, o nome que aparece na lista;</li>
+          <li>seu nome e um contato, para recebermos a denúncia e respondermos.</li>
         </ul>
-        <p>Para apagar, limpe os dados deste site nas configurações do navegador.</p>
-        <p>O botão “Desafiar no WhatsApp” abre o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
-        <p>O site fica hospedado na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
+        <p>Uma pessoa lê cada denúncia. Se houver violação, o conteúdo sai do ar sem precisar de ordem da Justiça. Se uma pontuação sua foi retirada e você não concorda, escreva para o mesmo e-mail: explicamos o motivo e olhamos de novo.</p>
+
+        <h2 id="privacidade">Privacidade</h2>
+        <p>Para jogar, não é preciso se identificar. Veja na página de <a href="/privacidade/">privacidade</a> o que fica guardado, por quanto tempo e como apagar.</p>
 
         <h2 id="creditos">Créditos</h2>
         <p>Brasa é uma versão modificada de <a href="https://github.com/kevintngo/cinderwatch">Cinderwatch</a>, de kevintngo, e usa a biblioteca <a href="https://threejs.org">three.js</a>. O site usa <a href="https://react.dev">React</a>. Todos têm licença MIT. A letra dos títulos é a Londrina Solid, de Marcelo Magalhães, com licença OFL. Leia os <a href="/licencas.txt">textos completos das licenças</a>.</p>

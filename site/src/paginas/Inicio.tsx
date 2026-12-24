@@ -1,6 +1,7 @@
 import { linkDoConvite, linkDoDesafio, terraDaSemente, useGuardado, useSementeDoDia } from '../desafio';
 import { jogos, type JogoFuturo, type JogoPronto } from '../jogos';
 import { Moldura } from '../Moldura';
+import { RankingDeHoje } from '../Ranking';
 
 function DesafioDoDia() {
   const semente = useSementeDoDia();
@@ -88,6 +89,7 @@ export function Inicio() {
             <img className="caramelo" src="/img/caramelo.svg" alt="" width={220} height={226} />
           </div>
           <DesafioDoDia />
+          <RankingDeHoje />
           <section className="album" aria-labelledby="album">
             <h2 id="album">Álbum de jogos</h2>
             {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}

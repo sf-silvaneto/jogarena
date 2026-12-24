@@ -2,6 +2,8 @@ import type { ComponentType } from 'react';
 import { Brasa } from './paginas/Brasa';
 import { Inicio } from './paginas/Inicio';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
+import { Privacidade } from './paginas/Privacidade';
+import { Ranking } from './paginas/Ranking';
 import { Sobre } from './paginas/Sobre';
 
 export interface Pagina {
@@ -32,8 +34,19 @@ export const paginas: Record<string, Pagina> = {
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,
-    titulo: 'Sobre, contato e privacidade | Jogarena',
-    descricao: 'O que é a Jogarena, como falar com a gente, o que fica guardado no seu aparelho e quem criou os jogos.',
+    titulo: 'Sobre, contato e denúncias | Jogarena',
+    descricao: 'O que é a Jogarena, como falar com a gente, como fazer uma denúncia e quem criou os jogos.',
+  },
+  privacidade: {
+    Componente: Privacidade, arquivo: 'privacidade/index.html', endereco: '/privacidade/', ...capaDoSite,
+    titulo: 'Privacidade | Jogarena',
+    descricao: 'O que a Jogarena guarda, por quanto tempo, como apagar e como cuidamos de crianças e adolescentes.',
+  },
+  // Sem endereço oficial até o ranking abrir: fica fora dos buscadores.
+  ranking: {
+    Componente: Ranking, arquivo: 'ranking/index.html',
+    titulo: 'Ranking de hoje | Jogarena',
+    descricao: 'Quem foi mais longe no desafio do dia da Jogarena.',
   },
   erro: {
     Componente: NaoEncontrada, arquivo: '404.html',

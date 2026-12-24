@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rodar = args => new Promise(ok => spawn(process.execPath, args, { cwd: raiz, stdio: 'inherit' }).on('exit', c => ok(c === 0)));
 const r = await Promise.all([
-  rodar(['node_modules/typescript/bin/tsc', '-p', 'site']).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
+  Promise.all(['site', 'servidor'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
+  rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-api.mjs']),
   rodar(['ferramentas/testar-brasa.mjs']),
   rodar(['ferramentas/testar-site.mjs']),
 ]);

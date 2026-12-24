@@ -22,11 +22,13 @@ function assinar(avisar: () => void) {
   // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.
   window.addEventListener('pageshow', avisar);
   window.addEventListener('storage', avisar);
+  window.addEventListener('jogarena:guardado', avisar);
   document.addEventListener('visibilitychange', avisar);
   const relogio = setInterval(avisar, 60_000); // a meia-noite pode chegar com a página à vista
   return () => {
     window.removeEventListener('pageshow', avisar);
     window.removeEventListener('storage', avisar);
+    window.removeEventListener('jogarena:guardado', avisar);
     document.removeEventListener('visibilitychange', avisar);
     clearInterval(relogio);
   };
@@ -41,6 +43,15 @@ function ler(chave: string): string {
 /** Texto guardado neste aparelho; vazio na página gerada e quando não há nada salvo. */
 export function useGuardado(chave: string): string {
   return useSyncExternalStore(assinar, () => ler(chave), () => '');
+}
+/** Apaga deste aparelho e avisa a página, porque o evento storage só chega às outras abas. */
+export function esquecer(...chaves: string[]): void {
+  try {
+    for (const c of chaves) localStorage.removeItem(c);
+  } catch {
+    // sem acesso ao que está guardado, não há o que apagar
+  }
+  window.dispatchEvent(new Event('jogarena:guardado'));
 }
 /** Nulo na página gerada, porque o dia só é conhecido no navegador. */
 export function useSementeDoDia(): number | null {
