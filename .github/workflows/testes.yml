@@ -1,0 +1,32 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Um envio novo no mesmo PR cancela a execução anterior.
+concurrency:
+  group: testes-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Testes
+        env:
+          SEM_GPU: 1
+        run: npm run testar
+      - name: Jogo gerado atualizado
+        run: git diff --exit-code --stat -- public/jogar || { echo "Rode npm run construir e inclua public/jogar no commit."; exit 1; }

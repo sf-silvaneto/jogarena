@@ -8,6 +8,7 @@ const rodar = args => new Promise(ok => spawn(process.execPath, args, { cwd: rai
 const r = await Promise.all([
   Promise.all(['site', 'servidor'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
   rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-api.mjs']),
+  rodar(['ferramentas/testar-fluxo.mjs']),
   rodar(['ferramentas/testar-brasa.mjs']),
   rodar(['ferramentas/testar-site.mjs']),
 ]);

@@ -19,7 +19,8 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 
 ## Regras
 
-- **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Mudança grande ou arriscada vai em outra branch, que ganha um endereço de prévia.
+- **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Toda mudança vai em uma branch, que ganha um endereço de prévia, e entra na `main` por PR.
+- Versionamento em `docs/fluxo-git.md`: tarefa numerada no GitHub, branch `área/número-assunto`, commit com `(#número)` e PR com `Closes #número`.
 - Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Jogo novo entra em `site/src/jogos.ts`.
 - Jogo: edite `jogos/brasa/src/`. Nunca edite `public/jogar/brasa/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
 - Os arquivos de `src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
