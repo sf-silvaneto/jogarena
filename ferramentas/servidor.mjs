@@ -33,7 +33,7 @@ function cabecalhos(caminho) {
 }
 
 // Os mesmos enderecos de functions/api/. O ranking local some ao fechar; RANKING=desligado imita o site sem banco.
-const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco() };
+const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco(), RANKING: 'ligado' };
 const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador };
 async function responderApi(fazer, req, res) {
   const partes = []; for await (const p of req) partes.push(p);
