@@ -16,6 +16,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 - [x] Portal em React e TypeScript, com os jogos em quadradinhos
 - [x] Logo, mascote, identidade e tema claro e escuro (`marca.md`)
+- [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
 - [ ] Tela do ranking
 - [ ] Começar a partida pelo botão do controle (hoje precisa clicar em Jogar)

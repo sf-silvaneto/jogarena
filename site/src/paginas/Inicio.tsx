@@ -1,95 +1,103 @@
-import { terraDaSemente, useGuardado, useSementeDoDia } from '../desafio';
-import { jogos, type Aparelho, type Jogo } from '../jogos';
+import { linkDoConvite, linkDoDesafio, terraDaSemente, useGuardado, useSementeDoDia } from '../desafio';
+import { jogos, type JogoFuturo, type JogoPronto } from '../jogos';
 import { Moldura } from '../Moldura';
 
-const nomeAparelho: Record<Aparelho, string> = { celular: 'celular', computador: 'computador', controle: 'controle' };
-/** "celular, computador e controle". Intl.ListFormat falta em iPhone antigo e quebraria a página toda. */
-const juntar = (nomes: string[]) => nomes.join(', ').replace(/, ([^,]*)$/, ' e $1');
-
-function Recorde({ chave }: { chave: string }) {
-  const onda = Number(useGuardado(chave)) || 0;
-  return onda > 0 ? <p className="selo">Seu recorde: onda {onda}</p> : null;
+function DesafioDoDia() {
+  const semente = useSementeDoDia();
+  const [dia, guardada] = useGuardado('brasa.desafio').split(':');
+  const terra = semente === null ? null : terraDaSemente(semente);
+  const onda = semente !== null && Number(dia) === semente ? Number(guardada) || 0 : 0;
+  return (
+    <section className="desafio" aria-labelledby="desafio">
+      <div className="arte">
+        {terra && (
+          <>
+            <img src={`/img/${terra.arquivo}.webp`} alt="" width={960} height={640} />
+            <p className="selo">Hoje é {terra.em} <strong>{terra.nome}</strong></p>
+          </>
+        )}
+      </div>
+      <div className="chamado">
+        <h2 id="desafio">Desafio do dia</h2>
+        <p>Construa torres e segure os monstros no mesmo mapa que todo mundo. Vale até a meia-noite de Brasília, e você pode tentar quantas vezes quiser.</p>
+        {onda > 0 && <p className="marca-do-dia">Hoje você chegou à onda{'\u00a0'}{onda}</p>}
+        <div className="acoes">
+          <a className="botao" href={linkDoDesafio(semente)}>{onda > 0 ? 'Tentar de novo' : 'Aceitar o desafio'}</a>
+          {semente !== null && onda > 0 && <a className="botao claro" href={linkDoConvite(semente, onda)} target="_blank" rel="noopener">Desafiar no WhatsApp</a>}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-function Figurinha({ jogo, numero }: { jogo: Jogo; numero: number }) {
-  const legenda = (
-    <div className="legenda">
-      <span className="numero" aria-hidden="true">{numero}</span>
-      <div>
-        <h2 translate="no">{jogo.nome}</h2>
-        <p>{jogo.genero}{jogo.situacao === 'pronto' && `, para ${juntar(jogo.aparelhos.map(a => nomeAparelho[a]))}`}</p>
-      </div>
-    </div>
-  );
-  if (jogo.situacao === 'em-breve') {
-    return (
-      <li className="vaga">
-        <div className="arte"><img src={jogo.imagem} alt="" width={400} height={400} loading="lazy" /></div>
-        {legenda}
-        <p className="selo">Em breve</p>
-      </li>
-    );
-  }
+function Figurinha({ jogo, numero }: { jogo: JogoPronto; numero: number }) {
+  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   return (
-    <li className="figurinha destaque">
-      <a href={jogo.endereco}>
-        <div className="arte"><img src={jogo.imagem} alt="" width={700} height={900} fetchPriority="high" /></div>
-        {legenda}
-        <Recorde chave={jogo.chaveRecorde} />
-      </a>
+    <li className="figurinha">
+      <div className="arte">
+        <img src={jogo.imagem} alt="" width={1000} height={750} fetchPriority="high" />
+        <span className="numero" aria-hidden="true">{numero}</span>
+      </div>
+      <div className="legenda">
+        <h3 translate="no">{jogo.nome}</h3>
+        <p>{jogo.resumo}</p>
+        {recorde > 0 && <p className="recorde">Seu recorde: onda{'\u00a0'}{recorde}</p>}
+        <div className="acoes">
+          {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}
+          <a className="botao escuro cobre" href={`${jogo.endereco}#direto=1`}>Jogar<span className="so-leitor"> {jogo.nome}</span></a>
+          <a className="ajuda" href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
+        </div>
+      </div>
     </li>
   );
 }
 
-function DesafioDoDia() {
-  const semente = useSementeDoDia();
-  const [dia, onda] = useGuardado('brasa.desafio').split(':');
-  const terra = semente === null ? null : terraDaSemente(semente);
-  const jaJogou = semente !== null && Number(dia) === semente;
+function Vaga({ jogo, numero }: { jogo: JogoFuturo; numero: number }) {
   return (
-    <li className="figurinha desafio">
-      <a href={semente === null ? '/jogar/brasa/' : `/jogar/brasa/#semente=${semente}`}>
-        <div className="arte">{terra && <img src={`/img/${terra.arquivo}.webp`} alt="" width={960} height={640} />}</div>
-        <div className="chamado">
-          <h2>Desafio do dia</h2>
-          <p>{terra ? <>Hoje é em <strong>{terra.nome}</strong>. </> : null}Todo mundo joga Brasa no mesmo mapa, e ele muda à meia-noite.</p>
-          <span className="botao">{jaJogou ? 'Tentar de novo' : 'Aceitar o desafio'}</span>
-          {jaJogou && <p className="marca-do-dia">Hoje você chegou à onda {onda}</p>}
-        </div>
-      </a>
+    <li className="vaga">
+      <div className="arte">
+        <img src={jogo.imagem} alt="" width={120} height={90} loading="lazy" />
+        <span className="numero" aria-hidden="true">{numero}</span>
+      </div>
+      <div className="legenda">
+        <h3 translate="no">{jogo.nome}</h3>
+        <p>{jogo.genero}</p>
+        <p className="em-breve">Em breve</p>
+      </div>
     </li>
   );
 }
 
 const perguntas = [
   { p: 'É grátis mesmo?', r: 'É. Não há cadastro, compra nem propaganda.' },
-  { p: 'Preciso baixar alguma coisa?', r: 'Não. O jogo abre no navegador do celular ou do computador.' },
-  { p: 'Como desafio um amigo?', r: 'Termine uma partida de Brasa e toque em “Desafiar no WhatsApp”. Quem receber joga no mesmo mapa e vê a onda que precisa passar.' },
   { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, então vale jogar uma partida antes e decidir.' },
+  { p: 'Preciso baixar alguma coisa?', r: 'Não. O jogo abre no navegador do celular ou do computador.' },
+  { p: 'Como desafio um amigo?', r: 'Jogue uma partida de Brasa e toque em “Desafiar no WhatsApp”. Quem receber joga no mesmo mapa e vê a onda que precisa passar.' },
+  { p: 'Meu recorde fica salvo?', r: 'Fica, mas só neste aparelho e neste navegador. Se você trocar de celular ou limpar os dados do site, ele some.' },
 ];
 
 export function Inicio() {
-  const [pronto, ...outros] = jogos;
+  const semente = useSementeDoDia();
   return (
-    <Moldura>
+    <Moldura atual="jogos">
       <main id="conteudo" tabIndex={-1}>
-        <section className="faixa vitrine">
+        <div className="faixa vitrine">
           <div className="abertura">
-            <div>
-              <h1>Escolha a figurinha e jogue</h1>
-              <p className="intro">Jogos grátis em português, direto no navegador.</p>
-            </div>
-            <img className="caramelo" src="/img/caramelo.svg" alt="" width={200} height={196} />
+            <h1>Jogue e desafie seus amigos</h1>
+            <p className="intro">Veja até onde você chega e mande o desafio no WhatsApp. Grátis, sem cadastro e sem baixar nada.</p>
+            <img className="caramelo" src="/img/caramelo.svg" alt="" width={220} height={226} />
           </div>
-          {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
-          <ul className="album" role="list">
-            {pronto && <Figurinha jogo={pronto} numero={1} />}
-            <DesafioDoDia />
-            {outros.map((j, i) => <Figurinha key={j.id} jogo={j} numero={i + 2} />)}
-          </ul>
-        </section>
-        <section className="faixa duvidas">
-          <h2>Antes de jogar</h2>
+          <DesafioDoDia />
+          <section className="album" aria-labelledby="album">
+            <h2 id="album">Álbum de jogos</h2>
+            {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
+            <ul role="list">
+              {jogos.map((j, i) => (j.situacao === 'pronto' ? <Figurinha key={j.id} jogo={j} numero={i + 1} /> : <Vaga key={j.id} jogo={j} numero={i + 1} />))}
+            </ul>
+          </section>
+        </div>
+        <section className="faixa duvidas" aria-labelledby="duvidas">
+          <h2 id="duvidas">Dúvidas</h2>
           <div>
             {perguntas.map(({ p, r }) => (
               <details key={p}>
@@ -98,6 +106,10 @@ export function Inicio() {
               </details>
             ))}
           </div>
+        </section>
+        <section className="faixa final">
+          <h2>Até que onda você chega?</h2>
+          <a className="botao" href={linkDoDesafio(semente)}>Jogar o desafio de hoje</a>
         </section>
       </main>
     </Moldura>

@@ -26,6 +26,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #hud{pointer-events:none}
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e8b04a;font:600 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;pointer-events:none}
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
+#load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
 #tela[hidden],#recorde[hidden],#desafiar[hidden]{display:none}
@@ -38,6 +39,8 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}#desafiar:hover{background:#ffd9a822}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
+#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden]{display:none}#pausa p{margin:0;font-size:14px;color:#c9bda6}
+#continuar{min-width:200px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -56,6 +59,11 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <a id="voltar" href="/">Voltar à Jogarena</a>
 </div>
 </main>
+<section id="pausa" aria-label="Jogo pausado" hidden>
+<button id="continuar" type="button">Continuar</button>
+<a href="/">Sair para a Jogarena</a>
+<p>Se você sair, esta partida termina.</p>
+</section>
 <script>/*__THREE__*/</script>
 <script>/*__GAME__*/</script>
 </body>

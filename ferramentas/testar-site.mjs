@@ -49,20 +49,37 @@ async function pagina(caminho, nome, viewport) {
   if (nome === 'inicio') {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
-    exigir(await p.locator('.figurinha a[href="/jogar/brasa/"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
+    exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
   }
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
     h1: document.querySelectorAll('h1').length,
     baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao')].filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
-    cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga, .figurinha > a')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga, .figurinha > a') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
+    cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
     links: [...document.querySelectorAll('a:not(.pular)')].map(a => a.href),
   }), viewport.width);
   exigir(d.sobra <= 0, `${onde}: passa ${d.sobra}px da largura da tela`);
   exigir(!d.cortados.length, `${onde}: texto cortado em ${d.cortados.join(', ')}`);
+  const fora = await p.evaluate(() => [...document.querySelectorAll('.desafio, .figurinha')].flatMap(c => { const k = c.getBoundingClientRect(); return [...c.querySelectorAll('h2, h3, p, a')].filter(e => { const r = e.getBoundingClientRect(); return r.left < k.left - 1 || r.right > k.right + 1 || r.top < k.top - 1 || r.bottom > k.bottom + 1; }).map(e => e.textContent); }));
+  exigir(!fora.length, `${onde}: texto fora do cartao em ${fora.join(', ')}`);
   exigir(d.h1 === 1, `${onde}: deveria ter um titulo principal`);
   exigir(!d.baixos.length, `${onde}: toque menor que 44px em ${d.baixos.join(', ')}`);
   exigir(!erros.length, `${onde}: ${erros.join(' | ')}`);
+  if (nome === 'inicio') {
+    exigir(await p.evaluate(() => { scrollTo(0, 0); return document.querySelector('.desafio .botao').getBoundingClientRect().bottom <= innerHeight; }), `${onde}: o botao do desafio nao cabe na primeira tela`);
+    // Letra em dobro, como em aparelho com texto ampliado: nada pode sumir nem ficar por cima do vizinho.
+    const g = await p.evaluate(largura => {
+      const antes = [...document.querySelectorAll('body *')].map(e => [e, e.style.fontSize, parseFloat(getComputedStyle(e).fontSize)]);
+      for (const [e, , t] of antes) e.style.fontSize = t * 2 + 'px';
+      const caixas = [...document.querySelectorAll('.marca, .topo nav a, .tema')].map(e => e.getBoundingClientRect());
+      const sobrepostos = caixas.some((a, i) => caixas.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
+      const cortados = [...document.querySelectorAll('h1, h2, h3, main p, .botao')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent);
+      const sobra = document.documentElement.scrollWidth - largura;
+      for (const [e, t] of antes) e.style.fontSize = t;
+      return { sobrepostos, cortados, sobra };
+    }, viewport.width);
+    exigir(!g.sobrepostos && !g.cortados.length && g.sobra <= 0, `${onde}, letra em dobro: topo sobreposto ${g.sobrepostos}, cortados ${g.cortados.join(', ')}, sobra ${g.sobra}px`);
+  }
   for (const l of d.links) if (l.startsWith(base)) links.add(l);
   for (const tema of ['claro', 'escuro']) {
     await p.emulateMedia({ colorScheme: tema === 'escuro' ? 'dark' : 'light', reducedMotion: 'reduce' });
@@ -82,7 +99,7 @@ try {
   ]);
   nav = await chromium.launch({ channel: 'chrome' });
   const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/endereco-errado', 'erro']], links = new Set();
-  for (const viewport of [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 720 }])
+  for (const viewport of [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }])
     for (const l of (await Promise.all(paginas.map(([c, n]) => pagina(c, n, viewport)))).flatMap(s => [...s])) links.add(l);
   for (const l of links) {
     const r = await fetch(l), corpo = await r.text(), ancora = new URL(l).hash.slice(1);
@@ -110,7 +127,13 @@ try {
   exigir(await p.evaluate(() => document.documentElement.dataset.tema) === 'escuro', 'o tema escolhido nao ficou salvo');
   // O portal e o jogo calculam o mesmo desafio do dia.
   await p.locator('.desafio a').click(); await p.waitForURL('**/jogar/brasa/#semente=*');
-  await p.getByText('Desafio do dia: todo mundo joga').waitFor({ timeout: 40000 });
+  // Do portal, a partida comeca sem pedir outro "Jogar"; a pausa oferece a saida.
+  await p.locator('#load').waitFor({ state: 'detached', timeout: 40000 });
+  exigir(await p.locator('#tela').isHidden(), 'o jogo pediu para tocar em Jogar de novo');
+  await p.keyboard.press('p'); await p.locator('#pausa').waitFor({ timeout: 5000 });
+  exigir(await p.locator('#pausa a').getAttribute('href') === '/', 'a pausa nao leva de volta ao site');
+  await p.screenshot({ path: join(fotos, 'site-jogo-pausa.png') });
+  await p.locator('#continuar').click(); await p.locator('#pausa').waitFor({ state: 'hidden', timeout: 5000 });
   // No celular, o toque no desafio (fora da tela, precisa rolar) tambem abre o jogo.
   const c = await nav.newPage({ viewport: { width: 390, height: 640 }, isMobile: true, hasTouch: true });
   await c.goto(base + '/'); await c.locator('.desafio a').tap({ timeout: 5000 });
@@ -124,6 +147,9 @@ try {
     await q.addInitScript(d => localStorage.setItem('brasa.desafio', `${d}:9`), noJogo);
     await q.goto(base + '/');
     await q.getByText('Hoje você chegou à onda 9').waitFor({ timeout: 5000 });
+    const convite = decodeURIComponent(await q.getByRole('link', { name: 'Desafiar no WhatsApp' }).getAttribute('href'));
+    const texto = new Function('r', readFileSync(join(raiz, 'jogos/brasa/src/63-partida.js'), 'utf8').match(/function linkDoConvite\(r\) \{([\s\S]*?)\n\}/)[1])({ onda: 9, semente: noJogo });
+    exigir(convite === decodeURIComponent(texto), 'o convite do site e diferente do convite do jogo');
     exigir((await q.locator('.desafio strong').textContent()) === nomes[noJogo % nomes.length], `a terra do desafio em ${hora} nao e a do jogo`);
     await q.close();
   }

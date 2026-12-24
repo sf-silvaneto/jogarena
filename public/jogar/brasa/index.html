@@ -26,6 +26,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #hud{pointer-events:none}
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e8b04a;font:600 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;pointer-events:none}
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
+#load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
 #tela[hidden],#recorde[hidden],#desafiar[hidden]{display:none}
@@ -38,6 +39,8 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}#desafiar:hover{background:#ffd9a822}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
+#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden]{display:none}#pausa p{margin:0;font-size:14px;color:#c9bda6}
+#continuar{min-width:200px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -56,6 +59,11 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 <a id="voltar" href="/">Voltar à Jogarena</a>
 </div>
 </main>
+<section id="pausa" aria-label="Jogo pausado" hidden>
+<button id="continuar" type="button">Continuar</button>
+<a href="/">Sair para a Jogarena</a>
+<p>Se você sair, esta partida termina.</p>
+</section>
 <script>var THREE=(function(){/**
  * @license
  * Copyright 2010-2024 Three.js Authors
@@ -136,7 +144,7 @@ const HASH = (() => {
     for (const kv of location.hash.replace(/^#/, '').split('&')) { if (!kv) continue; const [k, v] = kv.split('='); o[k] = v === undefined ? '1' : decodeURIComponent(v); }
   } catch (e) {}
   // Na versao publicada so passam opcoes que nao mudam a partida.
-  if (!DEV) for (const k in o) if (!['semente', 'meta', 'nodof', 'noscale', 'fps'].includes(k)) delete o[k];
+  if (!DEV) for (const k in o) if (!['semente', 'meta', 'direto', 'nodof', 'noscale', 'fps'].includes(k)) delete o[k];
   // Semente invalida e ignorada, e "meta" so faz sentido no mapa do convite.
   if (o.semente && !(+o.semente >= 1)) delete o.semente;
   if (!o.semente) delete o.meta;
@@ -3811,7 +3819,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = true; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = true; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -4015,10 +4023,12 @@ function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.
 // Desafio do dia: muda a meia-noite de Brasilia. A mesma conta existe em site/src/desafio.ts.
 function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 86400000); }
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
+// Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
   if (!G.doDia) return;
   try { const [dia, onda] = (localStorage.getItem('brasa.desafio') || '').split(':').map(Number); if (dia !== r.semente || !(onda >= r.onda)) localStorage.setItem('brasa.desafio', r.semente + ':' + r.onda); } catch (e) {}
 }
+// O mesmo texto existe em site/src/desafio.ts.
 function linkDoConvite(r) {
   const texto = 'Cheguei à onda ' + r.onda + ' no Brasa. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
   return 'https://wa.me/?text=' + encodeURIComponent(texto);
@@ -4046,13 +4056,18 @@ const TELA = (() => {
   T.init = () => {
     const el = $('tela'), jogar = () => { if (!T.aberta) return; T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
-    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) el.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
+    $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
     if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.';
     else if (HASH.semente && G.semente === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: todo mundo joga neste mesmo mapa. Até que onda você segura?';
+    // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
+    if (HASH.direto) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $('jogar').focus({ preventScroll: true });
   };
+  T.pausa = () => { const v = G.paused && !G.demo, el = $('pausa'); if (el.hidden === v) { el.hidden = !v; if (v) $('continuar').focus({ preventScroll: true }); } };
   T.resultado = r => {
     $('tela-titulo').textContent = 'Onda ' + r.onda; $('tela-titulo').classList.add('fim');
     $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
@@ -5674,6 +5689,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (now - _last < 10.5) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
+  TELA.pausa();
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
   R.fade = Math.min(1, R.fade + rdt * 1.6);
   applyCamera(); renderFrame(); UI.draw();
@@ -5729,7 +5745,7 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'O jogo não abriu.<br><small>Ele precisa de um navegador atualizado, com WebGL 2 ligado.</small>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
 

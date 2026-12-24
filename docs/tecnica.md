@@ -51,8 +51,10 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 
 `#semente=N` no endereço fixa a terra, o mapa e o sorteio dos monstros de cada onda. É a base do desafio do dia e do convite.
 
-- **Desafio do dia:** a semente é o número de dias desde 1970, no horário de Brasília. A conta existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. O melhor resultado do dia fica em `brasa.desafio`, como `semente:onda`.
-- **Convite:** `#semente=N&meta=M` abre o mesmo mapa e mostra a onda a passar. Qualquer pessoa pode mudar `meta` no endereço; é brincadeira entre amigos e não vale para ranking.
+- **Desafio do dia:** a semente é o número de dias desde 1970, no horário de Brasília. A conta existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. O melhor resultado do dia fica em `brasa.desafio`, como `semente:onda`, e é salvo no começo de cada onda.
+- **Convite:** `#semente=N&meta=M` abre o mesmo mapa e mostra a onda a passar. O texto da mensagem existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. Qualquer pessoa pode mudar `meta` no endereço; é brincadeira entre amigos e não vale para ranking.
+
+- **Começo direto:** `direto=1` pula a abertura. Os links do portal usam; o convite do WhatsApp não, porque a abertura mostra a onda a passar.
 
 Duas ressalvas:
 

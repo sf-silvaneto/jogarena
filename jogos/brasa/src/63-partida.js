@@ -10,10 +10,12 @@ function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.
 // Desafio do dia: muda a meia-noite de Brasilia. A mesma conta existe em site/src/desafio.ts.
 function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 86400000); }
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
+// Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
   if (!G.doDia) return;
   try { const [dia, onda] = (localStorage.getItem('brasa.desafio') || '').split(':').map(Number); if (dia !== r.semente || !(onda >= r.onda)) localStorage.setItem('brasa.desafio', r.semente + ':' + r.onda); } catch (e) {}
 }
+// O mesmo texto existe em site/src/desafio.ts.
 function linkDoConvite(r) {
   const texto = 'Cheguei à onda ' + r.onda + ' no Brasa. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
   return 'https://wa.me/?text=' + encodeURIComponent(texto);
@@ -41,13 +43,18 @@ const TELA = (() => {
   T.init = () => {
     const el = $('tela'), jogar = () => { if (!T.aberta) return; T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
-    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) el.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P') e.stopPropagation(); });
+    $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
     if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.';
     else if (HASH.semente && G.semente === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: todo mundo joga neste mesmo mapa. Até que onda você segura?';
+    // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
+    if (HASH.direto) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $('jogar').focus({ preventScroll: true });
   };
+  T.pausa = () => { const v = G.paused && !G.demo, el = $('pausa'); if (el.hidden === v) { el.hidden = !v; if (v) $('continuar').focus({ preventScroll: true }); } };
   T.resultado = r => {
     $('tela-titulo').textContent = 'Onda ' + r.onda; $('tela-titulo').classList.add('fim');
     $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');

@@ -12,7 +12,9 @@ function BotaoTema() {
   );
 }
 
-export function Topo() {
+type Atual = 'jogos' | 'sobre';
+
+export function Topo({ atual }: { atual?: Atual }) {
   return (
     <header className="topo">
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -21,18 +23,18 @@ export function Topo() {
         jogarena
       </a>
       <nav aria-label="Principal">
-        <a href="/">Jogos</a>
-        <a href="/sobre/">Sobre</a>
+        <a href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
+        <a href="/sobre/" aria-current={atual === 'sobre' ? 'page' : undefined}>Sobre</a>
       </nav>
       <BotaoTema />
     </header>
   );
 }
 
-export function Moldura({ children }: { children: ReactNode }) {
+export function Moldura({ atual, children }: { atual?: Atual; children: ReactNode }) {
   return (
     <>
-      <Topo />
+      <Topo atual={atual} />
       {children}
       <Rodape />
     </>

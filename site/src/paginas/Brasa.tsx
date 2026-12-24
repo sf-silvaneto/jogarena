@@ -1,4 +1,4 @@
-import { useSementeDoDia } from '../desafio';
+import { linkDoDesafio, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { terras } from '../terras';
 
@@ -35,8 +35,8 @@ export function Brasa() {
           <h1 translate="no">Brasa</h1>
           <p>Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
           <div className="acoes">
-            <a className="botao" href="/jogar/brasa/">Jogar</a>
-            <a className="botao claro" href={semente === null ? '/jogar/brasa/' : `/jogar/brasa/#semente=${semente}`}>Desafio do dia</a>
+            <a className="botao" href="/jogar/brasa/#direto=1">Jogar</a>
+            <a className="botao claro" href={linkDoDesafio(semente)}>Desafio do dia</a>
           </div>
         </main>
       </div>
@@ -86,7 +86,7 @@ export function Brasa() {
 
       <section className="faixa final">
         <h2>Até que onda você segura?</h2>
-        <a className="botao" href="/jogar/brasa/">Jogar Brasa</a>
+        <a className="botao" href="/jogar/brasa/#direto=1">Jogar Brasa</a>
       </section>
       <Rodape />
     </>

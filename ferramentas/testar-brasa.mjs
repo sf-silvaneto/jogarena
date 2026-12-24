@@ -64,6 +64,9 @@ async function desafio() {
   await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + `#semente=${dia}&manual=1&noscale=1`);
   await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
   await p.click('#jogar');
+  // Quem sai antes do fim nao perde o dia: a onda ja fica guardada quando comeca.
+  const cedo = await p.evaluate(() => { let n = 0; while (__cw.G.k < 1 && n++ < 9000) __cw.step(1 / 30); return [!__cw.G.ultima, localStorage.getItem('brasa.desafio')]; });
+  exigir(cedo[0] && cedo[1] === `${dia}:1`, `a primeira onda do desafio nao foi guardada: ${cedo}`);
   await p.evaluate(() => { let n = 0; while (!__cw.G.ultima && n++ < 40000) __cw.step(1 / 30); });
   const [fim, salvo] = await p.evaluate(() => [__cw.G.ultima, localStorage.getItem('brasa.desafio')]);
   exigir(fim && salvo === `${dia}:${fim.onda}`, `desafio do dia nao foi guardado: ${salvo}`);

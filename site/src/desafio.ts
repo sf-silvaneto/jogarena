@@ -10,6 +10,14 @@ export function terraDaSemente(semente: number) {
   return terras[semente % terras.length] ?? terras[0];
 }
 
+/** direto=1 pula a abertura do jogo: a pessoa já escolheu jogar. */
+export const linkDoDesafio = (semente: number | null) => (semente === null ? '/jogar/brasa/#direto=1' : `/jogar/brasa/#semente=${semente}&direto=1`);
+/** O mesmo texto existe em linkDoConvite, em jogos/brasa/src/63-partida.js. Mude nos dois. */
+export function linkDoConvite(semente: number, onda: number): string {
+  const texto = `Cheguei à onda ${onda} no Brasa. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=${semente}&meta=${onda}`;
+  return `https://wa.me/?text=${encodeURIComponent(texto)}`;
+}
+
 function assinar(avisar: () => void) {
   // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.
   window.addEventListener('pageshow', avisar);

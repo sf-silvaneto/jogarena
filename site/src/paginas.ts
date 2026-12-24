@@ -17,13 +17,13 @@ export interface Pagina {
   capaTexto?: string;
 }
 
-const capaDoSite = { capa: 'img/capa-jogarena.jpg', capaTexto: 'Jogarena: um cachorro caramelo atrás de um álbum de figurinhas de jogos' };
+const capaDoSite = { capa: 'img/capa-jogarena.jpg', capaTexto: 'Jogarena: um vira-lata caramelo ao lado de uma cena do jogo Brasa' };
 
 export const paginas: Record<string, Pagina> = {
   inicio: {
     Componente: Inicio, arquivo: 'index.html', endereco: '/', ...capaDoSite,
     titulo: 'Jogarena: jogos grátis no navegador',
-    descricao: 'Jogos grátis em português, direto no navegador, sem baixar nada. Comece por Brasa, defesa de torre em 3D.',
+    descricao: 'Jogue grátis no navegador e desafie seus amigos no mesmo mapa. Em português, sem cadastro e sem baixar nada.',
   },
   brasa: {
     Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link.jpg', capaTexto: 'Cena do jogo Brasa: torres acesas ao longo de uma estrada de pedra, à noite',
