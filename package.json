@@ -10,7 +10,8 @@
     "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
     "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
     "testar:api": "node ferramentas/testar-api.mjs",
-    "abrir": "npm run construir && node ferramentas/servidor.mjs"
+    "abrir": "npm run construir && node ferramentas/servidor.mjs",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "engines": {
     "node": ">=22.18.0"

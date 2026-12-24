@@ -1,0 +1,21 @@
+name: Fluxo
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  fluxo:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Branch e tarefa
+        env:
+          BRANCH: ${{ github.head_ref }}
+          DESCRICAO: ${{ github.event.pull_request.body }}
+        run: node ferramentas/conferir-fluxo.mjs pr

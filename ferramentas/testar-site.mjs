@@ -85,7 +85,7 @@ async function pagina(caminho, nome, viewport) {
   for (const l of d.links) if (l.startsWith(base)) links.add(l);
   for (const tema of ['claro', 'escuro']) {
     await p.emulateMedia({ colorScheme: tema === 'escuro' ? 'dark' : 'light', reducedMotion: 'reduce' });
-    await p.waitForFunction(t => document.documentElement.dataset.tema === t, tema, { timeout: 3000 }); // segue o aparelho
+    await p.waitForFunction(t => document.documentElement.dataset.tema === t, tema, { timeout: 10000 }); // segue o aparelho
     const ruins = await p.evaluate(contrasteRuim);
     exigir(!ruins.length, `${onde}, tema ${tema}: pouco contraste em ${ruins.join(', ')}`);
     await p.screenshot({ path: join(fotos, `site-${nome}-${viewport.width}-${tema}.png`), fullPage: true });
@@ -99,7 +99,7 @@ try {
     Promise.all([servidor, semBanco].map(s => new Promise(ok => s.stdout.once('data', ok)))),
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
-  nav = await chromium.launch({ channel: 'chrome' });
+  nav = await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
   const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/sobre/', 'sobre'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
