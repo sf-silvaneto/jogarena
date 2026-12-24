@@ -24,8 +24,10 @@ html,body{position:fixed;left:0;top:0;right:0;bottom:0;margin:0;width:100%;heigh
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #hud{pointer-events:none}
-#load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e8b04a;font:600 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;pointer-events:none}
-#load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
+#load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#2c1209,#020308 65%);color:#ffd9a8;font:800 30px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;transition:opacity .35s}
+#load small{max-width:22em;color:#d8c9b4;font-weight:500;font-size:16px}#load.saiu{opacity:0}#load.falhou{z-index:5}
+#load i{position:relative;width:200px;height:8px;margin:18px 0;border-radius:4px;background:#3a2413;overflow:hidden}#load i::before{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#ff8a3c;animation:carga 1.1s ease-in-out infinite alternate}@keyframes carga{to{transform:translateX(122%)}}@media(prefers-reduced-motion:reduce){#load i::before{animation-duration:4s}}
+#pausa #certeza{max-width:16em;margin-bottom:6px;font-size:18px;font-weight:650;color:#ffd9a8}
 #load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
@@ -69,7 +71,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
 <div id="safe"></div>
-<div id="load">Brasa<br><small>Acendendo o fogo</small></div>
+<div id="load" role="status">Carregando Brasa…<i></i><small>Construa as torres perto da estrada, onde os monstros passam.</small></div>
 <main id="tela" hidden>
 <div>
 <h1 id="tela-titulo">Brasa</h1>
@@ -96,12 +98,13 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </main>
 <section id="pausa" aria-label="Jogo pausado" hidden>
 <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+<p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
 <button id="continuar" type="button">Continuar</button>
 <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
 <button id="como-pausa" type="button">Como jogar</button>
 <button id="encerrar" type="button">Encerrar partida</button>
-<a href="/">Sair para a Jogarena</a>
-<p>Se você sair, esta partida termina.</p>
+<a id="sair" href="/">Sair para a Jogarena</a>
+<p id="sair-aviso">Se você sair, esta partida termina.</p>
 <p id="pausa-tempo"></p>
 </section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
@@ -577,7 +580,7 @@ const COL = {
 const R = {
   renderer: null, scene: null, cam: null, canvas: null,
   dw: 2, dh: 2, iw: 2, ih: 2, maxIH: 620, maxPix: 690000, quality: 1, cssW: 2, cssH: 2, safe: [0, 0, 0, 0], lite: 0, opt: !HASH.noopt,
-  viewH: 27, fitW: 45, fitTall: 33, shiftY: 0, px: 0.04,
+  viewH: 27, fitW: 45, fitTall: 40, shiftY: 0, px: 0.04,
   sub: new THREE.Vector2(), ditherOfs: new THREE.Vector2(),
   focusZ: 60, fade: 0, exposure: 1.0,
   rt: {}, mats: {}, fsScene: null, fsCam: null, fsMesh: null,
@@ -3986,7 +3989,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = true; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -4094,7 +4097,7 @@ function aiThink(dt) {
 function setPhase(p) {
   G.phase = p; G.phaseT = 0;
   if (p === 'clear') { G.advance = true; UI.banner('Passagem defendida!', 3.2, false); UI.closeMenu(); }
-  if (p === 'defeat') { UI.banner('O fogo apagou', 4.2, true); UI.closeMenu(); sfx('beaconOut', G.B.beacon.x, G.B.beacon.z, 1.2); fxEmbers(G.B.beacon.x, G.B.beacon.y, G.B.beacon.z, 60, .8); for (let i = 0; i < 14; i++) fxSmoke(G.B.beacon.x + rr(-.4, .4), G.B.beacon.y + rr(0, 1), G.B.beacon.z + rr(-.4, .4), rr(-.3, .3), rr(.8, 2), rr(-.3, .3), rr(2, 4), 1, 2, .2, .2, .22, .6, { drag: .5, rise: .2 }); }
+  if (p === 'defeat' && !G.encerrou) { UI.banner('O fogo apagou', 4.2, true); UI.closeMenu(); sfx('beaconOut', G.B.beacon.x, G.B.beacon.z, 1.2); fxEmbers(G.B.beacon.x, G.B.beacon.y, G.B.beacon.z, 60, .8); for (let i = 0; i < 14; i++) fxSmoke(G.B.beacon.x + rr(-.4, .4), G.B.beacon.y + rr(0, 1), G.B.beacon.z + rr(-.4, .4), rr(-.3, .3), rr(.8, 2), rr(-.3, .3), rr(2, 4), 1, 2, .2, .2, .22, .6, { drag: .5, rise: .2 }); }
   if (p === 'defeat' && !G.demo) encerrarPartida();
   if (p === 'crumble') startCrumble();
   if (p === 'rise') startRise();
@@ -4150,7 +4153,7 @@ function updatePhase(dt) {
   if (G.phase === 'clear') { if (t > 2.6) setPhase('crumble'); }
   else if (G.phase === 'defeat') {
     for (const tw of G.towers) { tw.em.on = damp(tw.em.on, 0, 1.5 + tw.idx * .15, dt); if (tw.flame) tw.flame.on = tw.em.on; if (tw.flame2) tw.flame2.on = tw.em.on; }
-    if (t > 4.4) { G.level = 0; G.press = Math.max(.8, G.press * .85); G.run++; G.advance = false; if (!G.demo) mostrarResultado(); setPhase('crumble'); }
+    if (t > (G.encerrou ? 0 : 4.4)) { G.level = 0; G.press = Math.max(.8, G.press * .85); G.run++; G.advance = false; if (!G.demo) mostrarResultado(); setPhase('crumble'); }
   } else if (G.phase === 'crumble') {
     let done = true;
     for (const p of B.pieces) {
@@ -4179,7 +4182,7 @@ function updatePhase(dt) {
 }
 
 // Partida da Jogarena: abertura com demonstracao, inicio, fim e aviso para o portal.
-Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null });
+Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null, encerrou: false });
 
 function avisarPortal(msg) {
   if (window.parent === window) return;
@@ -4203,7 +4206,7 @@ function linkDoConvite(r) {
 
 function iniciarPartida() {
   if (G.phase !== 'crumble' && G.phase !== 'rise') startCrumble();
-  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null;
+  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false;
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
@@ -4241,11 +4244,13 @@ const TELA = (() => {
   T.pausa = () => { const v = G.paused && !G.demo, el = $('pausa'); if (el.hidden === v) { el.hidden = !v; if (v) TEMPO.abrirPausa(); } };
   T.resultado = r => {
     $('tela-titulo').textContent = 'Onda ' + r.onda; $('tela-titulo').classList.add('fim');
-    $('tela-texto').textContent = r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
-    if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
+    // Quem escolheu parar nao perdeu: o texto fica neutro.
+    const abates = r.abates < 1 ? 'Nenhum monstro caiu desta vez.' : 'Você derrubou ' + r.abates + (r.abates === 1 ? ' monstro.' : ' monstros.');
+    $('tela-texto').textContent = G.encerrou ? 'Partida encerrada. ' + abates + (r.recorde ? ' É o seu novo recorde!' : '') : r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. ' + abates;
+    if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : G.encerrou ? 'Você parou na onda ' + r.onda + '. Para vencer o desafio, passe da onda ' + META + '.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
     const frase = ALBUM.fraseDoResultado('brasa', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
-    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = false; RANK.oferecer(r);
+    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
   return T;
@@ -4314,7 +4319,7 @@ const RANK = (() => {
 // As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/poeira/src/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
-  let soma = 0, aviso = false, memoria = '';
+  let soma = 0, aviso = false, certeza = false, memoria = '';
   const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const T = {};
   // jogarena.tempo = dia:segundos:minutos a mais que a pessoa pediu hoje
@@ -4324,15 +4329,18 @@ const TEMPO = (() => {
   function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
   const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
-  function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0; }
+  function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
+    $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
+    $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida';
+  }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
   T.contar = seg => {
     if (G.demo) return;
     if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); }
-    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; guardar(); mostrar(); }
+    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = false; guardar(); mostrar(); }
     if (aviso) G.paused = G.phase !== 'defeat'; // a tecla P e o botao de pausa nao furam o limite
   };
-  T.abrirPausa = () => { guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
+  T.abrirPausa = () => { certeza = false; guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
   /** Na tela de inicio e na de resultado: mostra o tempo e esconde o Jogar se o limite acabou. */
   T.naTela = () => {
     guardar(); const fim = acabou(), h = hoje();
@@ -4343,8 +4351,11 @@ const TEMPO = (() => {
   T.acabou = acabou;
   T.init = () => {
     $('mais-tempo').addEventListener('click', () => { guardar(); const h = hoje(); gravar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); aviso = false; mostrar(); G.paused = false; });
-    // Termina como uma derrota comum: guarda o resultado e oferece o ranking.
-    $('encerrar').addEventListener('click', () => { aviso = false; mostrar(); G.paused = false; if (G.phase !== 'defeat') setPhase('defeat'); });
+    // Guarda o resultado e oferece o ranking, como em uma derrota, mas pergunta antes. Com o limite do dia esgotado, vai direto.
+    $('encerrar').addEventListener('click', () => {
+      if (!aviso && !certeza) { certeza = true; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
+      aviso = certeza = false; mostrar(); G.paused = false; if (G.phase !== 'defeat') { G.encerrou = true; setPhase('defeat'); }
+    });
     document.addEventListener('visibilitychange', guardar); window.addEventListener('pagehide', guardar);
   };
   return T;
@@ -5900,9 +5911,11 @@ const AU = (function () {
 const CAM = { yaw: PI / 4, elev: 38 * PI / 180, dist: 90, x: 0, y: 0, z: 0, zoom: 1, fx: 0, fz: 0, sx: 0, sz: 0, man: false, mx: 0, mz: 0, mzoom: 1, base: 27, aspect: 1.6, za: null };
 const _cr = new THREE.Vector3(), _cu = new THREE.Vector3(), _cd = new THREE.Vector3(), _ct = new THREE.Vector3();
 function applyCamera() {
+  // Com a tela em pe, o mapa gira e e visto mais de cima: cabe inteiro e as bases ficam maiores.
+  const larga = smooth(.62, 1.15, R.dw / R.dh); CAM.yaw = lerp(PI / 15, PI / 4, larga); CAM.elev = lerp(54, 38, larga) * PI / 180;
   const cam = R.cam, e = CAM.elev, sy = Math.sin(CAM.yaw), cy = Math.cos(CAM.yaw);
   _cd.set(Math.cos(e) * sy, Math.sin(e), Math.cos(e) * cy); _cr.set(cy, 0, -sy); _cu.set(-Math.sin(e) * sy, Math.cos(e), -Math.sin(e) * cy);
-  const aspect = R.dw / R.dh, base = Math.max(R.viewH, lerp(R.fitTall, R.fitW, smooth(.62, 1.15, aspect)) / aspect), vh = base / CAM.zoom;
+  const aspect = R.dw / R.dh, base = Math.max(R.viewH, lerp(R.fitTall, R.fitW, larga) / aspect), vh = base / CAM.zoom;
   CAM.base = base; CAM.aspect = aspect;
   R.px = vh / R.ih; R.viewW = vh * aspect; R.dofScale = base / R.viewH / CAM.zoom;
   _ct.set(CAM.x, CAM.y, CAM.z).addScaledVector(_cr, FX.shakeX).addScaledVector(_cu, FX.shakeY - R.shiftY + (R.hudTop || 0) / R.dh * vh * .5);
@@ -5926,7 +5939,7 @@ function updateCamera(dt) {
     }
     for (const t of G.towers) if (t.recent > 5) { const w = Math.min(4, t.recent / 20); wx += t.x * w; wz += t.z * w; ws += w; }
   }
-  let tx = wx / ws, tz = wz / ws; const l = Math.hypot(tx, tz), lim = lerp(10.5, 6.5, smooth(.62, 1.15, CAM.aspect)); if (l > lim) { tx *= lim / l; tz *= lim / l; }
+  let tx = wx / ws, tz = wz / ws; const l = Math.hypot(tx, tz), larga = smooth(.62, 1.15, CAM.aspect), lim = lerp(1.5, 6.5, larga); if (l > lim) { tx *= lim / l; tz *= lim / l; }
   const away = G.phase === 'clear' || G.phase === 'crumble' || G.phase === 'rise';
   if (away) { tx = 0; tz = 0; }
   CAM.fx = damp(CAM.fx, tx, .9, dt); CAM.fz = damp(CAM.fz, tz, .9, dt);
@@ -5936,7 +5949,7 @@ function updateCamera(dt) {
   if (CAM.man) { CAM.x = CAM.sx = CAM.mx; CAM.z = CAM.sz = CAM.mz; CAM.zoom = CAM.mzoom; }
   else {
     CAM.x = CAM.sx; CAM.z = CAM.sz;
-    const zt = away ? .62 : (G.phase === 'defeat' ? .92 : (boss ? 1.14 : 1));
+    const zt = away ? .62 : (G.phase === 'defeat' ? .92 : (boss ? lerp(1, 1.14, larga) : 1));
     CAM.zoom = damp(CAM.zoom, zt, zt < CAM.zoom ? 1.1 : .7, dt);
   }
   CAM.y = damp(CAM.y, away ? -2.2 : .4, 1, dt);
@@ -6020,7 +6033,7 @@ function step(rdt) {
   if (AU.ready) { let lit = 0; for (const t of G.towers) if (t.alive && t.em.on > .5 && t.kind !== 'spire') lit++; AU.setAmbience(sat((.3 + lit * .06) * LT.beaconOn + .05), sat((G.phase === 'play' ? .5 : .85) * B.bio.wind), G.bossAlive && G.phase === 'play' ? 1 : 0); AU.update(rdt); }
 }
 
-let _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12;
+let _abrindo = true, _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12;
 // Tudo do quadro, menos o desenho. raw e o tempo real; rdt, o tempo do jogo.
 function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
@@ -6033,6 +6046,8 @@ function frame(now) {
   avancar(raw, rdt);
   R.fade = Math.min(1, R.fade + rdt * 1.6);
   applyCamera(); renderFrame(); UI.draw();
+  // O aviso de carga so sai depois que o mapa aparece.
+  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.className = 'saiu'; setTimeout(() => ld.remove(), 400); }
   if (document.hidden || raw > .25) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
@@ -6078,14 +6093,14 @@ function boot() {
   if (HASH.ff) { const n = Math.round(+HASH.ff * 30); for (let i = 0; i < n; i++) step(1 / 30); CAM.sx = CAM.fx; CAM.sz = CAM.fz; R.fade = 1; }
   if (HASH.phase) setPhase(HASH.phase);
   if (HASH.cam) { const c = HASH.cam.split(',').map(Number); window.__cw.lock = c; }
-  const ld = document.getElementById('load'); if (ld) ld.remove(); TELA.init();
-  if (HASH.manual) return;
+  TELA.init();
+  if (HASH.manual) { document.getElementById('load').remove(); return; }
   _last = performance.now();
   requestAnimationFrame(frame);
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.className = 'falhou', ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
 

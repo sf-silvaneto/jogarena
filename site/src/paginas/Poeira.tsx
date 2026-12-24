@@ -12,7 +12,7 @@ const lugares = [
 export function Poeira() {
   return (
     <>
-      <div className="capa">
+      <div className="capa de-poeira">
         <picture>
           <source media="(max-width:640px)" srcSet="/img/poeira-capa-celular.webp" />
           <img src="/img/poeira-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />

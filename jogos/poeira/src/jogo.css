@@ -6,6 +6,9 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 [hidden]{display:none!important}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #carga{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;background:var(--roxo);color:var(--ipe);font:900 34px/1.2 Londrina,Impact,sans-serif;text-align:center}
+#carga:not(:has(a))::after{content:"";position:absolute;left:calc(50% - 100px);top:calc(50% + 40px);width:200px;height:8px;border-radius:4px;background:linear-gradient(var(--ipe) 0 0) 0/45% 100% no-repeat #ffffff2e;animation:carga 1.1s ease-in-out infinite alternate}
+@keyframes carga{to{background-position:100%}}
+@media(prefers-reduced-motion:reduce){#carga::after{animation-duration:4s}}
 #carga a{color:#fff;font:600 18px/1.4 system-ui,sans-serif}
 h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Arial Narrow Bold",sans-serif;font-weight:900}
 
