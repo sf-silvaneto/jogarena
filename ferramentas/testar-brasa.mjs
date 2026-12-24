@@ -73,12 +73,43 @@ async function desafio() {
   console.log(`ok  desafio do dia: onda ${fim.onda} guardada`);
 }
 
+// Partida so com o controle, imitado: comecar, construir, pausar, continuar, perder e jogar de novo.
+async function controle() {
+  const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), erros = [];
+  p.on('pageerror', e => erros.push(e.message));
+  await p.addInitScript(() => { window.__gp = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; navigator.getGamepads = () => [window.__gp]; });
+  await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1');
+  await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
+  const andar = s => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __cw.avancar(1 / 30, 1 / 30); }, s);
+  const apertar = b => p.evaluate(b => { const q = n => { for (let i = 0; i < n; i++) { __cw.avancar(1 / 30, 1 / 30); __cw.UI.draw(); } }; __gp.buttons[b].pressed = true; q(3); __gp.buttons[b].pressed = false; q(3); }, b);
+  const G = () => p.evaluate(() => ({ demo: __cw.G.demo, fase: __cw.G.phase, pausado: __cw.G.paused, torres: __cw.G.towers.length, menu: !!__cw.UI.menu, k: __cw.G.k, foco: document.activeElement.id }));
+  await andar(1); exigir((await G()).demo, 'controle: comecou sozinho');
+  await apertar(0); await andar(10); let e = await G();
+  exigir(!e.demo && e.fase === 'play' && !e.menu, `controle: A nao comecou a partida ${JSON.stringify(e)}`);
+  await apertar(0); exigir((await G()).menu, 'controle: A nao abriu as torres');
+  await apertar(0); exigir((await G()).torres === 1, 'controle: A nao construiu');
+  await apertar(9); exigir((await G()).pausado && await p.isVisible('#pausa'), 'controle: Start nao pausou');
+  await andar(1); await apertar(13); exigir((await G()).foco === 'encerrar', `controle: o direcional parou em ${(await G()).foco}`);
+  await p.screenshot({ path: join(fotos, 'controle-pausa.png') });
+  await apertar(12); await apertar(0); e = await G();
+  exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');
+  await apertar(9); await andar(1); await apertar(1); exigir(!(await G()).pausado, 'controle: B nao voltou da pausa');
+  // Quem segura ou repete o A na hora da derrota ainda ve o resultado.
+  await p.evaluate(() => { __cw.setPhase('defeat'); let n = 0; while (document.getElementById('tela').hidden && n++ < 900) { __gp.buttons[0].pressed = n % 4 < 2; __cw.avancar(1 / 30, 1 / 30); } __gp.buttons[0].pressed = false; __cw.avancar(1 / 30, 1 / 30); });
+  await apertar(0); exigir(await p.isVisible('#tela'), 'controle: o resultado foi pulado');
+  await andar(1); await apertar(0); await andar(10); e = await G();
+  exigir(!e.demo && e.fase === 'play' && e.torres === 0, 'controle: A nao comecou outra partida');
+  exigir(!erros.length, 'controle: ' + erros.join(' | '));
+  console.log('ok  controle: partida inteira sem mouse'); await p.close();
+}
+
 try {
   // As partidas nao dependem uma da outra: rodam juntas.
   const r = await Promise.allSettled([
     partida('pc', { width: 1280, height: 720 }, false),
     partida('celular', { width: 390, height: 844 }, true),
     desafio(),
+    controle(),
   ]);
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));

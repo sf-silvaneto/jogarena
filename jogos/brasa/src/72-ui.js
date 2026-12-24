@@ -180,10 +180,19 @@ const UI = (() => {
   }
   function pollGamepad(dt) {
     const pads = navigator.getGamepads ? navigator.getGamepads() : []; let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
-    if (!gp || !G.B || G.demo || G.phase !== 'play') return;
+    if (!gp) return;
     const st = U.gp, b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), was = i => !!st.prev[i], hit = i => b(i) && !was(i);
     let ax = (Math.abs(gp.axes[0]) > .5 ? Math.sign(gp.axes[0]) : 0) + (b(15) ? 1 : 0) - (b(14) ? 1 : 0), ay = (Math.abs(gp.axes[1]) > .5 ? Math.sign(gp.axes[1]) : 0) + (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
     st.t -= dt;
+    const guardar = () => { for (let i = 0; i < 16; i++) st.prev[i] = b(i); }, tela = MENU.tela();
+    if (tela) {
+      const anda = (ax || ay) && st.t <= 0; if (anda) st.t = .22; if (!ax && !ay) st.t = 0;
+      MENU.usar(tela, dt, { passo: anda ? Math.sign(ay || ax) : 0, confirma: hit(0), fecha: hit(1) || hit(9) });
+      guardar(); return;
+    }
+    MENU.fechou();
+    if (hit(9) && !G.demo) { togglePause(); guardar(); return; }
+    if (!G.B || G.demo || G.paused || G.phase !== 'play') { guardar(); return; }
     if ((ax || ay) && st.t <= 0) {
       st.t = .22; st.active = true; touchInput(); audioGesture();
       if (U.menu) { const n = U.btns.length || 1; U.menu.focus = ((U.menu.focus + (ax || ay)) % n + n) % n; sfx('uiHover', CAM.x, CAM.z, .6); }
@@ -197,8 +206,8 @@ const UI = (() => {
     if (hit(0)) { touchInput(); audioGesture(); st.active = true; if (st.sel < 0) st.sel = 0; if (U.menu) { const bt = U.btns[U.menu.focus]; if (bt) bt.fn(); } else { const pad = G.B.pads[st.sel]; U.menu = { pad, tower: pad.tower, t: 0, focus: 0, sel: null, sellArm: false }; sfx('uiHover', pad.x, pad.z, .9); } }
     if (hit(1)) { U.closeMenu(); touchInput(); }
     if (hit(2)) { const pad = st.sel >= 0 ? G.B.pads[st.sel] : null; if (pad && pad.tower) { touchInput(); doUpgrade(pad.tower); } }
-    if (hit(3) || hit(9)) callWave();
-    for (let i = 0; i < 16; i++) st.prev[i] = b(i);
+    if (hit(3)) callWave();
+    guardar();
   }
 
   function update(dt) {

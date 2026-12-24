@@ -16,8 +16,8 @@ const comandos: { modo: string; nota?: string; lista: [string, string][] }[] = [
   },
   {
     modo: 'Controle',
-    nota: 'Em teste. Para começar a partida, clique em Jogar.',
-    lista: [['Direcional', 'Escolhe a base'], ['A ou ✕', 'Abre e confirma'], ['B ou ○', 'Fecha'], ['X ou □', 'Melhora a torre'], ['Y ou △', 'Chama a próxima onda']],
+    nota: 'Em teste. Se o jogo não responder, aperte qualquer botão do controle para o navegador reconhecê-lo.',
+    lista: [['A ou ✕', 'Começa, abre e confirma'], ['Direcional', 'Escolhe a base ou o botão'], ['B ou ○', 'Fecha'], ['X ou □', 'Melhora a torre'], ['Y ou △', 'Chama a próxima onda'], ['Start ou Options', 'Pausa']],
   },
 ];
 

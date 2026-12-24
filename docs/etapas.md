@@ -19,7 +19,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
 - [x] Tela do ranking (`ranking.md`)
-- [ ] Começar a partida pelo botão do controle (hoje precisa clicar em Jogar)
+- [x] Começar, pausar e jogar de novo pelo controle (falta testar com um controle de verdade)
 - [x] Banco e servidor, em TypeScript (Pages Functions e D1)
 - [ ] Criar o banco no painel da Cloudflare e ligar em `BANCO`, primeiro só na prévia (`ranking.md`)
 - [x] Ligar o início e o fim da partida ao servidor
