@@ -2,6 +2,10 @@
 
 Jogos de navegador em português, com ranking e desafio do dia. O primeiro jogo é **Brasa**, uma defesa de torre em 3D.
 
+**No ar:** https://jogarena.pages.dev
+
+Enviar para a branch `main` publica o site sozinho. Veja `docs/publicar.md`.
+
 ## Rodar no computador
 
 Precisa do [Node.js](https://nodejs.org) 22 ou mais novo. Não há dependências para instalar.
@@ -19,7 +23,6 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `npm run abrir` | Monta o jogo e abre o servidor de teste |
 | `npm run construir` | Monta a versão publicada em `public/jogar/brasa/` |
 | `npm run construir:teste` | Monta `jogos/brasa/dev.html`, com atalhos de teste |
-| `npm run publicar` | Publica a pasta `public/` na Cloudflare |
 
 ## Pastas
 

@@ -25,7 +25,8 @@ Escopo completo: https://claude.ai/artifact/CYj9B9NYq3zRFE9spHY1F7
 - [ ] Desafio do dia (o jogo já aceita `#semente=N`)
 - [ ] Link de desafio pelo WhatsApp
 - [ ] Medir visitas, partidas e retorno
-- [ ] Publicar e divulgar
+- [x] Publicar a primeira versão em https://jogarena.pages.dev
+- [ ] Divulgar
 
 ## Depois
 

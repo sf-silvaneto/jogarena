@@ -7,8 +7,7 @@
   "scripts": {
     "construir": "node ferramentas/construir-brasa.mjs",
     "construir:teste": "node ferramentas/construir-brasa.mjs --dev",
-    "abrir": "npm run construir && node ferramentas/servidor.mjs",
-    "publicar": "npm run construir && npx wrangler@4 pages deploy public --project-name jogarena --branch main"
+    "abrir": "npm run construir && node ferramentas/servidor.mjs"
   },
   "engines": { "node": ">=22" }
 }

@@ -1,8 +1,15 @@
-# Publicar na Cloudflare (grátis)
+# Publicar
 
-1. Crie a conta em https://dash.cloudflare.com/sign-up. Não precisa de domínio nem cartão.
-2. No terminal, dentro da pasta do projeto, rode uma vez `npx wrangler@4 login` e autorize no navegador.
-3. Rode `npx wrangler@4 pages project create jogarena --production-branch main` para reservar o nome.
-4. Rode `npm run publicar`.
+O site fica em https://jogarena.pages.dev, no plano gratuito da Cloudflare Pages.
 
-O site fica em `https://jogarena.pages.dev`, se o nome ainda estiver livre. Das próximas vezes, basta o passo 4.
+Cada envio para a branch `main` no GitHub publica o site sozinho. A Cloudflare roda `npm run construir` e coloca no ar a pasta `public/`.
+
+```bash
+git add -A
+git commit -m "O que mudou"
+git push
+```
+
+- Acompanhar ou voltar uma versão: painel da Cloudflare, em Workers & Pages, projeto `jogarena`, aba Deployments.
+- Outras branches ganham um endereço de prévia próprio, sem mexer no site principal.
+- A Cloudflare só tem acesso a este repositório. Para rever, no GitHub: Settings, Applications.
