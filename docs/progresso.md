@@ -9,8 +9,8 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | Testar em celular de verdade (#7) |
-| Jogos | Três no ar: [situação de cada um](jogos/README.md) | Classificação indicativa (#5) e aparelhos de verdade (#7) |
-| Desafio do dia e cartas | No ar nos três jogos | Ajustar as metas depois de gente jogar |
+| Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Classificação indicativa (#5) e aparelhos de verdade (#7) |
+| Desafio do dia e cartas | No ar em Brasa, Poeira e Cerejeira Drift | Incluir o Mar Bravo e ajustar as metas depois de gente jogar |
 | Mais jogados | Pronto, escondido | Ligar o banco no site principal (#4) |
 | Ranking do desafio | Pronto, fechado | Banco (#4) e revisão jurídica (#6) |
 | Divulgação | Não começou | Depende dos itens acima |
@@ -18,9 +18,9 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 ## O que vem agora
 
 1. Testar em Android, iPhone e controle de verdade.
-2. Pedir a classificação indicativa dos três jogos.
+2. Pedir a classificação indicativa dos quatro jogos.
 3. Ligar o banco e mostrar o Mais jogados.
-4. [Mar Bravo](jogos/mar-bravo.md): testar a primeira versão em celular de verdade e seguir com a fase 3.
+4. [Mar Bravo](jogos/mar-bravo.md): testar em celular de verdade, ajustar a dificuldade e incluir no desafio do dia.
 
 ## Entregas
 
@@ -28,6 +28,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-24 | #41 | **Quarto jogo: Mar Bravo**, na página inicial, com a categoria Aventura |
 | 2026-12-24 | #37 | Primeira versão jogável do Mar Bravo, só na prévia |
 | 2026-12-24 | #35 | Quarto jogo analisado, sem código ainda: Barco na tempestade |
 | 2026-12-24 | #32 | Índice da documentação, este progresso, uma ficha por jogo e o caminho de um jogo em oito fases |

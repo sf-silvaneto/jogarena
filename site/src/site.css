@@ -196,6 +196,7 @@ details p{max-width:42em;padding-bottom:20px}
 .de-brasa{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
 .de-poeira{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
 .de-cerejeira{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
+.de-mar-bravo{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
 .chamada h1{color:#ffc933;font-size:clamp(110px,19vw,230px);line-height:.8}
 .chamada h1.longo{font-size:clamp(66px,14vw,170px);line-height:.86}

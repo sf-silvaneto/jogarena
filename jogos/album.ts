@@ -103,7 +103,7 @@ export function conferirRecordes(): boolean {
   return novas.length > 0
 }
 /** Para o "Continue jogando" da pagina inicial. */
-export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
+export const comecou = (jogo: Jogo | 'mar-bravo'): void => gravar('jogarena.ultimo', jogo)
 
 /** O que dizer no resultado; vazio quando nao ha novidade. */
 export function fraseDoResultado(jogo: Jogo, r: Resultado): string {

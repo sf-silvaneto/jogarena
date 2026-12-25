@@ -5,12 +5,12 @@
 | | |
 | --- | --- |
 | O que é | Resgate pescadores em um temporal e leve todos ao farol, em 2 minutos e meio |
-| Categoria | A criar: Aventura |
-| Onde funciona | A meta é celular, computador e controle |
+| Categoria | Aventura |
+| Onde funciona | Computador; celular e controle em teste |
 | Pontuação | Pescadores entregues no farol |
-| Endereço | `/jogar/mar-bravo/`, só na prévia e sem link no site |
-| Tarefa | #37 |
-| Situação | Fase 3: primeira versão jogável, esperando o teste em celular |
+| Endereço | `/jogar/mar-bravo/` e página em `/jogos/mar-bravo/` |
+| Tarefa | #37 e #41 |
+| Situação | No ar por decisão do dono, com partes das fases 3 a 6 por fazer |
 
 ## Origem e licença
 
@@ -70,9 +70,9 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 - [x] 2. Base rodando
 - [ ] 3. Melhorias: feitas em parte; esperam o teste em celular
 - [ ] 4. Cara da Jogarena
-- [ ] 5. Portal
-- [ ] 6. Testes
-- [ ] 7. Publicação e depois
+- [ ] 5. Portal: página, capa, textos e contagem prontos; faltam desafio do dia e cartas
+- [ ] 6. Testes: automáticos prontos; faltam aparelhos de verdade
+- [ ] 7. Publicação e depois: no ar; falta a classificação indicativa
 
 ## Medições
 
@@ -86,11 +86,12 @@ No Chrome do computador do dono, em 2026-12-24, com o processador freado de prop
 
 ## Pendências
 
-- Testar em um Android simples e em um iPhone **antes** de seguir. Se ficar lento, simplificar o mar
+- Testar em um Android simples e em um iPhone. Se ficar lento, simplificar o mar
 - Ajustar duração, distância dos botes e velocidade depois que o dono jogar
 - Conferir o nome no INPI
-- Classificação indicativa, antes de publicar
-- Fase 5: página, capa, desafio do dia, cartas e contagem em Mais jogados
+- Classificação indicativa (#5): o jogo já está no ar sem ela
+- Desafio do dia e cartas, depois de ajustar a dificuldade
+- Fotos do portal: `npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs` refaz todas
 
 ## Como funciona por dentro
 
@@ -115,3 +116,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | --- | --- | --- |
 | 2026-12-24 | #35 | Fases 0 e 1: escolha e análise |
 | 2026-12-24 | #37 | Primeira versão jogável, na prévia |
+| 2026-12-24 | #41 | Página inicial, página do jogo e contagem de partidas |

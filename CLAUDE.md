@@ -1,6 +1,6 @@
 # Jogarena
 
-Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com três jogos: **Brasa**, defesa de torre em 3D (JavaScript com three.js em `jogos/brasa/`), **Poeira**, corrida de derrapagem (TypeScript com three.js em `jogos/poeira/`), e **Cerejeira Drift**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/cerejeira/`). O portal é React com TypeScript em `site/`.
+Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com quatro jogos: **Brasa**, defesa de torre em 3D (JavaScript com three.js em `jogos/brasa/`), **Poeira**, corrida de derrapagem (TypeScript com three.js em `jogos/poeira/`), e **Cerejeira Drift**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/cerejeira/`), e **Mar Bravo**, resgate no mar (TypeScript com three.js em `jogos/mar-bravo/`). O portal é React com TypeScript em `site/`.
 
 ## Antes de começar
 

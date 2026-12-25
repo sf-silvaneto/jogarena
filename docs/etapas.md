@@ -58,6 +58,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Depois
 
-- [ ] Mar Bravo, o antigo Barco na tempestade: primeira versão na prévia, falta testar em celular
+- [x] Mar Bravo, o antigo Barco na tempestade, na página inicial
+- [ ] Mar Bravo: testar em celular, ajustar a dificuldade e incluir no desafio do dia
 - [ ] Surfe original
 - [ ] Ladeira original
