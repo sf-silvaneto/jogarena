@@ -77,7 +77,7 @@ async function pagina(caminho, nome, viewport) {
     await botao('Favoritos').click(); await p.getByText('ainda não tem favoritos').waitFor(); await botao('Todas').click();
     await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Poeira,Brasa,Cerejeira Drift,Mar Bravo' && new URL(p.url()).pathname === '/', `${onde}: o favorito nao foi para a frente`);
     await p.reload(); await p.waitForFunction(() => document.querySelector('.figurinha h3').textContent === 'Poeira', null, { timeout: 5000 }); await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Brasa,Poeira,Cerejeira Drift,Mar Bravo', `${onde}: o favorito nao saiu`);
-    exigir(await p.locator('.provas li:visible').count() === (celular ? 2 : 3), `${onde}: desafios errados para o aparelho`);
+    exigir(await p.locator('.provas li:visible').count() === (celular ? 3 : 4), `${onde}: desafios errados para o aparelho`);
   }
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
@@ -284,8 +284,8 @@ try {
   await v.goto(base + '/'); await v.getByText('Vencido: 8.123 pontos').waitFor({ timeout: 5000 }); await v.getByText('2 dias seguidos').waitFor();
   exigir(await v.locator('.continuar').getAttribute('href') === '/jogar/poeira/#direto=1' && await v.locator('.provas .botao').nth(1).getAttribute('href') === `/jogar/poeira/#dia=${dia}&direto=1`, 'continuar ou o desafio do Poeira abre o endereco errado');
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a pagina de quem ja jogou passa da largura');
-  await v.getByRole('link', { name: 'Minhas cartas (4 de 22)' }).tap(); await v.locator('.carta.ganha', { hasText: 'Guarda da brasa' }).waitFor({ timeout: 5000 });
-  exigir(await v.locator('.carta').count() === 22 && await v.locator('.carta.ganha').count() === 4, 'cartas erradas'); await v.close();
+  await v.getByRole('link', { name: 'Minhas cartas (4 de 25)' }).tap(); await v.locator('.carta.ganha', { hasText: 'Guarda da brasa' }).waitFor({ timeout: 5000 });
+  exigir(await v.locator('.carta').count() === 25 && await v.locator('.carta.ganha').count() === 4, 'cartas erradas'); await v.close();
   // Convite: mostra a onda a bater. Valor estranho no endereco e ignorado.
   for (const [resto, texto] of [['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
     await p.goto('about:blank'); await p.goto(`${base}/jogar/brasa/#${resto}`);

@@ -16,7 +16,7 @@ try {
   for (let d = D; d < D + 60; d++) {
     exigir(A.cartaDoDia(d) === A.BICHOS[A.BICHOS.findIndex((_, i) => A.voltaEm(i, d) === 0)], 'a carta de hoje nao e a que volta hoje');
     exigir(A.voltaEm(3, d) >= 0 && A.cartaDoDia(d + A.voltaEm(3, d)) === A.BICHOS[3], 'o aviso de quando a carta volta esta errado');
-    for (const j of ['brasa', 'poeira', 'cerejeira']) { const x = A.desafioDe(j, d); exigir(x.meta > 0 && x.largada >= 0 && x.largada < 1, `desafio de ${j} sem meta`); }
+    for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) { const x = A.desafioDe(j, d); exigir(x.meta > 0 && x.largada >= 0 && x.largada < 1, `desafio de ${j} sem meta`); }
   }
   exigir(new Set([...Array(7)].map((_, i) => A.desafioDe('poeira', D + i).largada)).size === 7, 'as largadas da semana se repetem');
 
@@ -41,5 +41,6 @@ try {
   quebrado = true; exigir(A.registrar('brasa', 9, D + 1).venceu, 'quebrou sem acesso ao aparelho'); quebrado = false;
   exigir(A.fraseDoResultado('brasa', { novas: [], meta: 0, venceu: false }) === '' && A.fraseDoResultado('poeira', { novas: [], meta: 4000, venceu: false }).includes('faça 4.000 pontos'), 'frase do resultado errada');
   exigir(decodeURIComponent(A.conviteDaCorrida('poeira', 5000, D)).endsWith(`/jogar/poeira/#meta=5000&dia=${D}`), 'convite sem o dia');
+  exigir(A.fraseDoResultado('mar-bravo', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('mar-bravo', 1) === '1 pescador' && decodeURIComponent(A.conviteDoMar(5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Mar Bravo errados');
   console.log('ok  desafios e cartas');
 } catch (e) { console.error('FALHOU: desafios e cartas:', e.message); process.exitCode = 1; }

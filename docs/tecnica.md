@@ -6,8 +6,8 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 
 | Arquivo em `jogos/` | Cuida de | Quem usa |
 | --- | --- | --- |
-| `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os três jogos e o site |
-| `album.ts` | Desafio do dia, cartas e conquistas | Os três jogos e o site |
+| `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os jogos e o site |
+| `album.ts` | Desafio do dia, cartas e conquistas | Os jogos e o site |
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
 | `contar.ts` | Avisar o servidor que uma partida começou | Poeira e Cerejeira Drift |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira e Cerejeira Drift |

@@ -70,7 +70,7 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 - [x] 2. Base rodando
 - [ ] 3. Melhorias: feitas em parte; esperam o teste em celular
 - [ ] 4. Cara da Jogarena
-- [ ] 5. Portal: página, capa, textos e contagem prontos; faltam desafio do dia e cartas
+- [x] 5. Portal: página, desafio do dia, cartas e contagem
 - [ ] 6. Testes: automáticos prontos; faltam aparelhos de verdade
 - [ ] 7. Publicação e depois: no ar; falta a classificação indicativa
 
@@ -90,7 +90,7 @@ No Chrome do computador do dono, em 2026-12-24, com o processador freado de prop
 - Ajustar duração, distância dos botes e velocidade depois que o dono jogar
 - Conferir o nome no INPI
 - Classificação indicativa (#5): o jogo já está no ar sem ela
-- Desafio do dia e cartas, depois de ajustar a dificuldade
+- Ajustar as metas do dia (4 a 7 pescadores) e das cartas (5, 10 e 16), que são estimativas. O piloto automático faz de 13 a 17
 - Fotos do portal: `npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs` refaz todas
 
 ## Como funciona por dentro
@@ -118,3 +118,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-24 | #37 | Primeira versão jogável, na prévia |
 | 2026-12-24 | #41 | Página inicial, página do jogo e contagem de partidas |
 | 2026-12-24 | #44 | Recado comprido não passa mais por cima do placar com o celular pequeno deitado |
+| 2026-12-24 | #47 | Desafio do dia, com os mesmos botes para todos, e três cartas |

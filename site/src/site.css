@@ -99,7 +99,7 @@ a.botao.escuro:hover{background:var(--suave)}
 /* desafio do dia: um convite com canhoto */
 .desafio{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);overflow:hidden;border-radius:22px;background:var(--convite);color:#fff}
 .desafio .arte{order:1;min-height:300px;border-radius:0;border-left:4px dashed var(--fundo);background:none}
-.desafio .arte img{inset:0 0 44px;height:calc(100% - 44px);padding:clamp(8px,2vw,26px);object-fit:contain}
+.desafio .arte img{position:absolute;inset:0 0 44px;width:100%;height:calc(100% - 44px);padding:clamp(8px,2vw,26px);object-fit:contain}
 .desafio::before,.desafio::after{content:"";position:absolute;z-index:1;left:60%;width:32px;height:32px;margin:-16px -14px;border-radius:50%;background:var(--fundo)}
 .desafio::before{top:0}
 .desafio::after{top:100%}
@@ -114,6 +114,7 @@ a.botao.escuro:hover{background:var(--suave)}
 .provas li>div{flex:1}
 .provas h3{font-size:19px}
 .provas p{font-size:16px;line-height:1.35}
+.provas p{hyphens:auto;overflow-wrap:anywhere}
 .provas .botao{flex:none;min-height:48px;min-width:104px;padding:0 18px;font-size:18px}
 .resumo-cartas a{display:inline-block;padding:9px 0;font-weight:650}
 @media(hover:none) and (pointer:coarse){.so-computador,.continuar.so-computador{display:none!important}}
@@ -145,7 +146,7 @@ a.botao.escuro:hover{background:var(--suave)}
 
 /* álbum: figurinha colada na página, espaço vazio tracejado */
 .arte{position:relative;overflow:hidden;border-radius:9px;background:#2b0f3a}
-.desafio .arte img,.figurinha .arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.figurinha .arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .album{margin-top:clamp(20px,3vw,32px);padding:clamp(18px,3vw,36px);border-radius:22px;background:var(--folha);box-shadow:0 14px 34px -12px var(--sombra)}
 .album>h2{font-size:clamp(30px,3.6vw,44px)}
 .album ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,36px) clamp(16px,2.4vw,28px);margin-top:20px;padding:0;list-style:none}

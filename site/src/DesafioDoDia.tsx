@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { BICHOS, cartaDoDia, conferirRecordes, conviteDaCorrida, CONQUISTAS, desafioDe, diasSeguidos, lerValor, type Jogo } from '../../jogos/album';
+import { BICHOS, cartaDoDia, conferirRecordes, conviteDaCorrida, conviteDoMar, CONQUISTAS, desafioDe, diasSeguidos, lerValor, type Jogo } from '../../jogos/album';
 import { useAlbum } from './guardados';
 import { linkDoConvite, linkDoDesafio, terraDaSemente, useGuardado, useSementeDoDia } from './desafio';
-import { brasa, cerejeira, poeira, type JogoPronto } from './jogos';
+import { brasa, cerejeira, marBravo, poeira, type JogoPronto } from './jogos';
 
 function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; destaque: boolean }) {
   const id = jogo.id as Jogo, [guardado, valor] = useGuardado(`${id}.desafio`).split(':').map(Number);
@@ -11,11 +11,11 @@ function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; 
     <li className={jogo.onde.celular ? undefined : 'so-computador'}>
       <div>
         <h3 translate="no">{jogo.nome}</h3>
-        <p>{dia === null ? '\u00a0' : id === 'brasa' ? <>Chegue à {lerValor(id, meta)} {terraDaSemente(dia).em} <strong>{terraDaSemente(dia).nome}</strong></> : `Faça ${lerValor(id, meta)} em uma volta`}</p>
+        <p>{dia === null ? '\u00a0' : id === 'brasa' ? <>Chegue à {lerValor(id, meta)} {terraDaSemente(dia).em} <strong>{terraDaSemente(dia).nome}</strong></> : id === 'mar-bravo' ? `Resgate ${lerValor(id, meta)}` : `Faça ${lerValor(id, meta)} em uma volta`}</p>
         {feito > 0 && dia !== null && (
           <p className="marca-do-dia">
-            {venceu ? 'Vencido: ' : id === 'brasa' ? 'Hoje você chegou à ' : 'Hoje você fez '}{lerValor(id, feito)}.{' '}
-            <a href={id === 'brasa' ? linkDoConvite(dia, feito) : conviteDaCorrida(id, feito, dia)} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>
+            {venceu ? 'Vencido: ' : id === 'brasa' ? 'Hoje você chegou à ' : id === 'mar-bravo' ? 'Hoje você resgatou ' : 'Hoje você fez '}{lerValor(id, feito)}.{' '}
+            <a href={id === 'brasa' ? linkDoConvite(dia, feito) : id === 'mar-bravo' ? conviteDoMar(feito, dia) : conviteDaCorrida(id, feito, dia)} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>
           </p>
         )}
       </div>
@@ -28,7 +28,7 @@ export function DesafioDoDia() {
   const dia = useSementeDoDia(), album = useAlbum(), venceuHoje = album.hoje.dia === dia ? album.hoje.jogos : [];
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
   const carta = dia === null ? null : cartaDoDia(dia), ganhas = Object.keys(album.cartas).length, seguidos = dia === null ? 0 : diasSeguidos(album.dias, dia);
-  const provas = [brasa, poeira, cerejeira], primeira = provas.find(j => !venceuHoje.includes(j.id));
+  const provas = [brasa, poeira, cerejeira, marBravo], primeira = provas.find(j => !venceuHoje.includes(j.id));
   return (
     <section className="desafio" aria-labelledby="desafio">
       <div className="arte">
