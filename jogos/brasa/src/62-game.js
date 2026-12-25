@@ -42,7 +42,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.bossDown = false; G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -70,8 +70,9 @@ function updateWaves(dt) {
       } else { G.spawning = false; endWave(); G.nextIn = G.bossWave ? -1 : 6.5; G.clearT = 0; }
     }
   } else if (G.bossWave) {
+    // O chefe ja caiu ou passou. Falta limpar a estrada; o prazo so existe para a partida nunca ficar presa.
     G.clearT += dt;
-    if (!G.mons.some(m => !m.dead) || G.clearT > 40) { setPhase('clear'); }
+    if (!G.mons.some(m => !m.dead) || G.clearT > (G.demo ? 40 : 180)) { setPhase('clear'); }
   } else {
     G.nextIn -= dt;
     if (G.nextIn <= 0) startWave();

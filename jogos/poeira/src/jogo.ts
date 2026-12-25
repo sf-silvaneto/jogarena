@@ -68,7 +68,7 @@ function comecar() {
     cam.aspect = prop; vfov = clamp(2 * Math.atan(Math.tan(37 * Math.PI / 180) / prop) * 180 / Math.PI, 44, 74); cam.fov = vfov; cam.updateProjectionMatrix();
     fx.altura(a * limite * escala, vfov);
   }
-  addEventListener('resize', medir); medir();
+  addEventListener('resize', () => { medir(); if (pausado) desenhar(0); }); medir();
   function cuidarDoQuadro(ms: number) {
     media += (Math.min(ms, 100) - media) * .03; folga -= ms;
     if (folga > 0) return;
@@ -170,7 +170,7 @@ function comecar() {
     else if (e.code === 'KeyR' && fase === 'corrida' && !pausado) voltarParaPista();
   });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (correndo()) som.ligar(); }, { passive: true });
-  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { som.atualizar(car, false); if (correndo()) pausar(true); } });
+  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { som.atualizar(car, false); if (correndo()) pausar(true); } else if (pausado) desenhar(0); });
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
 
   // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
@@ -251,7 +251,8 @@ function comecar() {
   }
 
   let ultimo = 0;
-  const quadro = (agora: number) => { const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); desenhar(ms / 1000); if (ms && !pausado) cuidarDoQuadro(ms); };
+  // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela e a placa de video descansa.
+  const quadro = (agora: number) => { const menu = fase === 'abertura' || fase === 'fim'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); if (pausado) return; desenhar(ms / 1000); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms); };
   if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`;
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }
@@ -266,7 +267,7 @@ function comecar() {
     avancar, desenhar, ir(s: number) { zerar(s); car.forward = 18; },
     /** Corre sozinho, com ou sem derrapar, pelo mesmo caminho de quem joga. */
     robo(seg: number, derrapar = false) { cmd.entrada = () => robo(derrapar); for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); },
-    estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, media, escala, toque: cmd.toque, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
+    estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, media, escala, toque: cmd.toque, quadros: pintor.info.render.frame, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
     foto(giro: number, dist: number, alt: number, mira: number, lado: number) { desenhar(1 / 60); const v = car, a = v.yaw + giro, y = carro.raiz.position.y; cam.position.set(v.x + Math.sin(a) * dist, y + alt, v.z - Math.cos(a) * dist); cam.up.set(0, 1, 0); cam.lookAt(v.x - Math.cos(a) * lado, y + mira, v.z - Math.sin(a) * lado); cam.updateProjectionMatrix(); mundo.atualizar(cam.position, 0, 900); pintor.render(cena, cam); },
     ligarGuia(derrapar: boolean) { cmd.entrada = () => robo(derrapar); },
   } });

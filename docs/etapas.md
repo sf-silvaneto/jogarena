@@ -65,6 +65,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Mar Bravo no desafio do dia, com três cartas
 - [x] Mar Bravo com litoral brasileiro: vila, barcos e morros
 - [x] Primeira rodada de correções graves: pontos perdidos, download sem pedir e aviso quando o jogo não abre
+- [x] Pausa e abertura que gastam menos bateria, regras do Brasa explicadas e chefe que não some
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
 - [ ] Mar Bravo: testar em celular e ajustar a dificuldade
 - [ ] Surfe original

@@ -3997,7 +3997,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.bossDown = false; G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -4025,8 +4025,9 @@ function updateWaves(dt) {
       } else { G.spawning = false; endWave(); G.nextIn = G.bossWave ? -1 : 6.5; G.clearT = 0; }
     }
   } else if (G.bossWave) {
+    // O chefe ja caiu ou passou. Falta limpar a estrada; o prazo so existe para a partida nunca ficar presa.
     G.clearT += dt;
-    if (!G.mons.some(m => !m.dead) || G.clearT > 40) { setPhase('clear'); }
+    if (!G.mons.some(m => !m.dead) || G.clearT > (G.demo ? 40 : 180)) { setPhase('clear'); }
   } else {
     G.nextIn -= dt;
     if (G.nextIn <= 0) startWave();
@@ -4406,7 +4407,7 @@ const MENU = (() => {
 
 // Resumo e tutorial. Abre sozinho so na primeira vez. Os textos vem de jogos/tutoriais.json, postos aqui na montagem.
 const TUTORIAL = (() => {
-  const dados = {"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. A partida acaba quando o fogo apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro para construir mais."],["Melhore","Escolha uma torre pronta para subir o nível dela. São três níveis."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["1 a 4","Escolhe a torre"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["P","Pausa"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
+  const dados = {"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["1 a 4","Escolhe a torre"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P","Pausa"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
   let depois = null, visto = false;
   const criar = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
   const modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
@@ -5186,7 +5187,7 @@ const UI = (() => {
     const wn = 'Onda ' + Math.max(1, waveNumber()), callable = G.phase === 'play' && !G.spawning && !G.bossWave && G.nextIn > .4;
     let sub, frac = -1;
     if (G.phase === 'play') { if (!G.spawning && !G.bossWave && G.nextIn > 0) { sub = callable && (tch || over(U.waveRect ? U.waveRect.x : -1, U.waveRect ? U.waveRect.y : -1, U.waveRect ? U.waveRect.w : 0, U.waveRect ? U.waveRect.h : 0)) ? (tch ? 'Toque e chame · +' : 'Chamar já · +') + Math.round(G.nextIn * 3) : 'Próxima em ' + Math.ceil(G.nextIn); frac = 1 - G.nextIn / 6.5; } else { const n = G.mons.length + G.queue.length; sub = n + ' na estrada'; } }
-    else sub = G.phase === 'defeat' ? 'O fogo apagou' : G.phase === 'clear' ? 'Chefe derrotado' : 'Nova passagem';
+    else sub = G.phase === 'defeat' ? 'O fogo apagou' : G.phase === 'clear' ? (G.bossDown ? 'Chefe derrotado' : 'O chefe passou') : 'Nova passagem';
     const bw = PX.iconSize('banner')[0] * s, wW = Math.max(bw + 3 * s + tw(wn), tw(sub), tw('Próxima em 0'), tw('Toque e chame · +00')) + pad * 2 + 4 * s, hW = LH * 2 + pad * 2 + s;
     const ct = 'Recorde', cs = 'onda ' + Math.max(1, G.best);
     const ic = 'star', icw = PX.iconSize(ic)[0] * s, cW = Math.max(icw + 3 * s + tw(ct), tw(cs)) + pad * 2 + 2 * s, xc = Wr - cW - 5 * s, g3 = 3 * s;
@@ -6070,16 +6071,22 @@ function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
 }
+// Na pausa, a imagem quase nao muda: desenha 4 vezes por segundo, e no ritmo normal por 1 segundo depois de um toque, para mover o mapa.
+// Na abertura, metade dos quadros basta. Poupa bateria e calor.
+let _toque = 0, _desenho = 0;
+for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize']) window.addEventListener(ev, () => { _toque = performance.now(); }, { capture: true, passive: true });
 function frame(now) {
   requestAnimationFrame(frame);
-  if (now - _last < 10.5) return;
+  if (now - _last < (G.demo ? 30 : 10.5)) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
   avancar(raw, rdt);
   R.fade = Math.min(1, R.fade + rdt * 1.6);
+  if (G.paused && !G.demo && now - _toque > 1000 && now - _desenho < 250) { _acc = 0; _frames = 0; return; }
+  _desenho = now;
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
   if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.className = 'saiu'; setTimeout(() => ld.remove(), 400); }
-  if (document.hidden || raw > .25) { _acc = 0; _frames = 0; return; }
+  if (document.hidden || raw > .25 || G.paused || (G.demo && raw < .04)) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
     const ms = _acc / _frames * 1000;

@@ -283,7 +283,7 @@ const UI = (() => {
     const wn = 'Onda ' + Math.max(1, waveNumber()), callable = G.phase === 'play' && !G.spawning && !G.bossWave && G.nextIn > .4;
     let sub, frac = -1;
     if (G.phase === 'play') { if (!G.spawning && !G.bossWave && G.nextIn > 0) { sub = callable && (tch || over(U.waveRect ? U.waveRect.x : -1, U.waveRect ? U.waveRect.y : -1, U.waveRect ? U.waveRect.w : 0, U.waveRect ? U.waveRect.h : 0)) ? (tch ? 'Toque e chame · +' : 'Chamar já · +') + Math.round(G.nextIn * 3) : 'Próxima em ' + Math.ceil(G.nextIn); frac = 1 - G.nextIn / 6.5; } else { const n = G.mons.length + G.queue.length; sub = n + ' na estrada'; } }
-    else sub = G.phase === 'defeat' ? 'O fogo apagou' : G.phase === 'clear' ? 'Chefe derrotado' : 'Nova passagem';
+    else sub = G.phase === 'defeat' ? 'O fogo apagou' : G.phase === 'clear' ? (G.bossDown ? 'Chefe derrotado' : 'O chefe passou') : 'Nova passagem';
     const bw = PX.iconSize('banner')[0] * s, wW = Math.max(bw + 3 * s + tw(wn), tw(sub), tw('Próxima em 0'), tw('Toque e chame · +00')) + pad * 2 + 4 * s, hW = LH * 2 + pad * 2 + s;
     const ct = 'Recorde', cs = 'onda ' + Math.max(1, G.best);
     const ic = 'star', icw = PX.iconSize(ic)[0] * s, cW = Math.max(icw + 3 * s + tw(ct), tw(cs)) + pad * 2 + 2 * s, xc = Wr - cW - 5 * s, g3 = 3 * s;
