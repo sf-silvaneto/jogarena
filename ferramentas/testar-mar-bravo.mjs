@@ -72,6 +72,16 @@ async function telas() {
   }
   console.log('ok  mar-bravo em telas pequenas');
 }
+async function dia() { // mesmos botes para todos, vencer da a carta, e o link de outro dia nao vale
+  const hoje = Math.floor((Date.now() - 3 * 3600000) / 86400000), inicio = async (d, extra = '') => { const o = await abrir({ width: 390, height: 844 }, true, `&dia=${d}${extra}`); const texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); const b = await o.p.evaluate(() => __mar.botes().map(b => [b.x, b.z, b.gente])); await passar(o.p, .2); return { ...o, texto, b: JSON.stringify(b) }; };
+  const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=3'), inicio(hoje - 1)]);
+  exigir(a.b === b.b && a.b !== c.b, 'o desafio nao traz os mesmos botes, ou nao muda com o dia'); exigir(/^Desafio do dia: resgate [4-7] pescadores e ganhe a carta/.test(a.texto) && b.texto.includes('mais de 3'), 'a abertura nao explica o desafio: ' + a.texto);
+  await conferirTela(a.p, 'desafio', PAINEL); exigir(/^de [4-7]$/.test(await a.p.textContent('#rotulo')) && await b.p.textContent('#rotulo') === 'de 4', 'a meta nao aparece no placar'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-1.png') });
+  for (const o of [a, c]) { await o.p.evaluate(() => __mar.robo(200)); await passar(o.p, .6); exigir((await estado(o.p)).fase === 'fim', 'o desafio nao terminou'); }
+  const n = (await estado(a.p)).salvos; exigir((await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(v => localStorage.getItem('mar-bravo.desafio') === v, `${hoje}:${n}`), 'a vitoria do dia nao foi guardada');
+  await conferirTela(a.p, 'desafio fim', '#tela button, #tela a'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-2.png') }); exigir(decodeURIComponent(await a.p.getAttribute('#desafiar', 'href')).endsWith(`#meta=${n}&dia=${hoje}`), 'o convite nao leva o dia');
+  exigir(await c.p.evaluate(() => !localStorage.getItem('mar-bravo.desafio')), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log('ok  mar-bravo: desafio do dia');
+}
 async function pedras() { // bater no farol so segura o barco
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.keyboard.down('ArrowUp');
   let perto = 999; for (let i = 0; i < 24; i++) { await p.evaluate(() => { const e = __mar.estado(), q = Math.atan2(-e.x, e.z), d = Math.atan2(Math.sin(q - e.rumo), Math.cos(q - e.rumo)); for (const [t, on] of [['ArrowRight', d > .1], ['ArrowLeft', d < -.1]]) dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: t })); }); await passar(p, .5); const e = await estado(p); perto = Math.min(perto, Math.hypot(e.x, e.z)); exigir(e.fase === 'jogo', 'bater acabou com a partida'); }
@@ -93,6 +103,6 @@ async function controle() {
 }
 try {
   regras();
-  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, pedras, limite, controle];
+  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle];
   if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 3).map(f => f())); await Promise.all(provas.slice(3).map(f => f())); }
 } catch (e) { console.error('FALHOU: mar-bravo: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

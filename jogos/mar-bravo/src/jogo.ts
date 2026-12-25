@@ -18,7 +18,7 @@ import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarTutorial } from '../../tutorial.ts';
-import { comecou } from '../../album.ts';
+import { cartaDoDia, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
@@ -27,7 +27,11 @@ const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
 const HASH = new URLSearchParams(location.hash.slice(1));
 const META = Math.min(999, Math.max(0, Math.floor(Number(HASH.get('meta'))) || 0));
-const pescadores = (n: number) => `${n} ${n === 1 ? 'pescador' : 'pescadores'}`;
+/** Dia do desafio que veio no endereco, ou zero. O link de ontem ainda traz os mesmos botes, mas nao vale carta. */
+const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0));
+/** Quantos e preciso resgatar: passar o amigo ou chegar a meta do dia. */
+const ALVO = META ? META + 1 : DIA ? desafioDe('mar-bravo', DIA).meta : 0;
+const pescadores = (n: number) => lerValor('mar-bravo', n);
 const relogio = (s: number) => { const t = Math.ceil(s); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
 function semJogo(motivo: string) {
@@ -46,7 +50,7 @@ function comecar() {
   cena.add(makeSky(mundo), oceano.mesh, lugar.grupo, barco.group, respingos.group, raio.mesh, chuva);
 
   type Fase = 'abertura' | 'jogo' | 'fim';
-  let fase: Fase = 'abertura', pausado = false, esgotou = false, t = 0, relogioGeral = 0, robo = false;
+  let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, t = 0, relogioGeral = 0, robo = false;
   let navio = new Vessel(), olho = new Chase(), partida: Resgate | null = null;
   let suave = ler('mar-bravo.suave') ? ler('mar-bravo.suave') === 'sim' : calmo, recorde = Math.max(0, Math.floor(Number(ler('mar-bravo.recorde'))) || 0);
   const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
@@ -112,14 +116,14 @@ function comecar() {
   }
   function iniciar() {
     if (naTela()) return;
-    partida = new Resgate(crypto.getRandomValues(new Uint32Array(1))[0]); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo');
-    recado('Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
+    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo');
+    recado(ALVO ? `Resgate ${pescadores(ALVO)}!` : 'Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
   function avisar(a: Aviso) {
     if (a.tipo === 'subiu') { recado(partida!.aBordo === LUGARES ? 'Barco cheio! Leve ao farol' : a.n > 1 ? `${a.n} a bordo!` : 'Mais um a bordo!'); som.tone(620, .16); som.tone(830, .22, .12); }
     else if (a.tipo === 'cheio') recado('Barco cheio! Leve ao farol');
-    else if (a.tipo === 'entregou') { recado(a.extra ? `${pescadores(a.n)} no farol! +${a.extra} segundos` : `${pescadores(a.n)} no farol!`, 2.4); [523, 659, 784, 1047].slice(0, a.n + 1).forEach((n, i) => som.tone(n, .3, i * .11)); }
+    else if (a.tipo === 'entregou') { const s = partida!.salvos; recado(ALVO && s >= ALVO && s - a.n < ALVO ? 'Desafio vencido! Continue!' : a.extra ? `${pescadores(a.n)} no farol! +${a.extra} segundos` : `${pescadores(a.n)} no farol!`, 2.4); [523, 659, 784, 1047].slice(0, a.n + 1).forEach((n, i) => som.tone(n, .3, i * .11)); }
     if (a.tipo !== 'cheio') barco.crew(partida!.aBordo);
   }
   function terminar() {
@@ -127,8 +131,9 @@ function comecar() {
     $('titulo').textContent = n ? pescadores(n) : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou os ${pescadores(META)}.` : `Faltou resgatar mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
       : novo ? 'Novo recorde! Todo mundo seco e em terra firme.' : r.aBordo ? `Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo. Volte ao farol um pouco antes!` : 'Outro barco buscou quem faltava. Todo mundo está bem.';
-    $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo; $('jogar').textContent = 'Jogar de novo';
-    $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = `https://wa.me/?text=${encodeURIComponent(`Resgatei ${pescadores(n)} no Mar Bravo. Duvido você passar! ${location.origin}/jogar/mar-bravo/#meta=${n}`)}`;
+    $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo;
+    const frase = fraseDoResultado('mar-bravo', registrar('mar-bravo', n, vale ? DIA : null)); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
+    $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDoMar(n, DIA || null);
     mostrarTelas(); som.tone(784, .5); som.tone(1047, .7, .18);
   }
   function naTela() {
@@ -215,6 +220,8 @@ function comecar() {
   let ultimo = 0;
   const quadro = (agora: number) => { const ms = Math.min(250, agora - (ultimo || agora)), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt); if (pausado) return; desenhar(dt); if (ms) cuidarDoQuadro(ms); };
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.`;
+  else if (DIA) $('texto').textContent = `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.`;
+  if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = false; }
   porNaAgua(20, 105, 1.4); avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();

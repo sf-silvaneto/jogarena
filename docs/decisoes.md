@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: metas do Mar Bravo começam baixas (#47)
+- **Decisão:** a meta do dia vai de 4 a 7 pescadores, e as cartas saem com 5, 10 e 16. O dia escolhe os botes, iguais para todos no começo da partida.
+- **Motivo:** o piloto automático resgata de 13 a 17, e uma pessoa no celular erra bem mais. Começar fácil é melhor do que travar quem chega.
+- **Consequência:** são estimativas, a rever quando houver gente jogando. Cartas já ganhas não são tiradas se a meta subir.
+
 ## 2026-12-24: login opcional, só com Google e sem dados pessoais (#45)
 - **Decisão:** a conta serve só para guardar o progresso. Pedimos ao Google apenas `openid`, que devolve um número, e não nome, e-mail ou foto. Apple fica para depois.
 - **Motivo:** pedido do dono. Menores jogam, então guardamos o mínimo. A Apple cobra 99 dólares por ano.

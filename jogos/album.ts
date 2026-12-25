@@ -1,7 +1,7 @@
-// Desafios do dia, cartas e conquistas. O site, os tres jogos e os testes usam este mesmo arquivo; por isso ele nao importa nada
+// Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele nao importa nada
 // (o Brasa recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Nada e sorteado: a carta do dia aparece antes de jogar e volta a cada oito dias, para ninguem perder por faltar.
-export type Jogo = 'brasa' | 'poeira' | 'cerejeira'
+export type Jogo = 'brasa' | 'poeira' | 'cerejeira' | 'mar-bravo'
 export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[] } }
 export interface Resultado { novas: string[]; meta: number; venceu: boolean }
 
@@ -22,6 +22,9 @@ export const CONQUISTAS: { id: string; nome: string; como: string; jogo?: Jogo; 
   { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 4000 },
   { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 10000 },
   { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 18000 },
+  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Resgate 5 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 5 },
+  { id: 'mar-prata', nome: 'Porto seguro', como: 'Resgate 10 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 10 },
+  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Resgate 16 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 16 },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
   { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
@@ -33,18 +36,22 @@ export const cartaDoDia = (dia: number) => BICHOS[dia % BICHOS.length]!
 /** Quantos dias faltam para a carta voltar; zero e hoje. */
 export const voltaEm = (indice: number, dia: number): number => (indice - (dia % BICHOS.length) + BICHOS.length) % BICHOS.length
 
-const METAS: Record<Jogo, number[]> = { brasa: [5, 6, 7, 6], poeira: [3000, 4000, 5000, 6000], cerejeira: [2500, 3000, 3500, 4500] }
+const METAS: Record<Jogo, number[]> = { brasa: [5, 6, 7, 6], poeira: [3000, 4000, 5000, 6000], cerejeira: [2500, 3000, 3500, 4500], 'mar-bravo': [4, 5, 6, 7] }
 /** A meta do dia e, nas corridas, de que parte da volta o carro larga (0 a 1). */
 export function desafioDe(jogo: Jogo, dia: number): { meta: number; largada: number } {
-  const passo = { brasa: 0, poeira: 1, cerejeira: 3 }[jogo]
-  return { meta: METAS[jogo][(dia + passo) % 4]!, largada: jogo === 'brasa' ? 0 : ((dia * 5 + passo) % 7) / 7 }
+  const passo = { brasa: 0, poeira: 1, cerejeira: 3, 'mar-bravo': 2 }[jogo]
+  return { meta: METAS[jogo][(dia + passo) % 4]!, largada: jogo === 'brasa' || jogo === 'mar-bravo' ? 0 : ((dia * 5 + passo) % 7) / 7 }
 }
-export const lerValor = (jogo: Jogo, n: number): string => jogo === 'brasa' ? `onda ${n}` : `${n.toLocaleString('pt-BR')} pontos`
+export const lerValor = (jogo: Jogo, n: number): string => jogo === 'brasa' ? `onda ${n}` : jogo === 'mar-bravo' ? `${n} ${n === 1 ? 'pescador' : 'pescadores'}` : `${n.toLocaleString('pt-BR')} pontos`
 /** Convite das corridas. O do Brasa fica em 63-partida.js e site/src/desafio.ts. */
 export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, dia: number | null): string {
   const nome = jogo === 'poeira' ? 'no Poeira' : 'no Cerejeira Drift', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
   return `https://wa.me/?text=${encodeURIComponent(`Fiz ${pontos.toLocaleString('pt-BR')} pontos derrapando ${nome}. Duvido você passar! ${onde}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)}`
 }
+
+/** Convite do Mar Bravo. Com o dia, quem recebe encontra os mesmos botes no comeco. */
+export const conviteDoMar = (salvos: number, dia: number | null): string =>
+  `https://wa.me/?text=${encodeURIComponent(`Resgatei ${lerValor('mar-bravo', salvos)} no Mar Bravo. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)}`
 
 let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
 const ler = (chave: string): string => { try { return localStorage.getItem(chave) ?? '' } catch { return '' } }
@@ -98,17 +105,17 @@ export function registrar(jogo: Jogo, valor: number, dia: number | null): Result
 }
 /** Para quem ja tinha recorde antes das cartas. Devolve verdadeiro se algo mudou. */
 export function conferirRecordes(): boolean {
-  const g = carregar(), novas = conquistar(g, diaDeHoje(), { brasa: Number(ler('brasa.recorde')), poeira: Number(ler('poeira.recorde')), cerejeira: Number(ler('cerejeira.recorde')) })
+  const g = carregar(), novas = conquistar(g, diaDeHoje(), { brasa: Number(ler('brasa.recorde')), poeira: Number(ler('poeira.recorde')), cerejeira: Number(ler('cerejeira.recorde')), 'mar-bravo': Number(ler('mar-bravo.recorde')) })
   if (novas.length) salvar(g)
   return novas.length > 0
 }
 /** Para o "Continue jogando" da pagina inicial. */
-export const comecou = (jogo: Jogo | 'mar-bravo'): void => gravar('jogarena.ultimo', jogo)
+export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
 
 /** O que dizer no resultado; vazio quando nao ha novidade. */
 export function fraseDoResultado(jogo: Jogo, r: Resultado): string {
   const partes: string[] = []
-  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'brasa' ? `chegue à onda ${r.meta}` : `faça ${lerValor(jogo, r.meta)}`}.`)
+  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'brasa' ? `chegue à onda ${r.meta}` : jogo === 'mar-bravo' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
   if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.join(', ')}.`)
   return partes.join(' ')
 }

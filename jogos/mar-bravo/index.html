@@ -24,7 +24,7 @@
 
 <div id="hud" hidden>
   <div id="placas" aria-hidden="true"></div>
-  <div class="placar"><strong id="salvos">0</strong><span>resgatados</span><div id="lugares" role="img" aria-label="A bordo: 0 de 4"><i></i><i></i><i></i><i></i></div></div>
+  <div class="placar"><strong id="salvos">0</strong><span id="rotulo">resgatados</span><div id="lugares" role="img" aria-label="A bordo: 0 de 4"><i></i><i></i><i></i><i></i></div></div>
   <strong id="resta">2:30</strong>
   <p id="recado" role="status"></p>
   <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
@@ -38,6 +38,7 @@
   <h1 id="titulo">Mar Bravo</h1>
   <p id="texto">Ache os pescadores pelo sinalizador e leve todos ao farol antes do tempo acabar.</p>
   <p id="recorde" hidden></p>
+  <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
   <button id="jogar" class="forte" type="button">Jogar</button>
   <a id="desafiar" class="fraco" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
   <button id="como-jogar" class="link" type="button">Como jogar</button>
