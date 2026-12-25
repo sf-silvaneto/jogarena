@@ -221,6 +221,10 @@ button.botao:disabled{opacity:.6;cursor:default}
 .texto [role=alert] .botao{margin-top:14px}
 
 /* dúvidas */
+.combinado{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding:clamp(22px,4vw,36px);border-radius:22px;background:var(--folha)}
+.combinado>div{flex:1 1 280px}
+.combinado h2{font-size:clamp(28px,3.4vw,40px)}
+.combinado p{margin-top:8px;max-width:36em}
 .duvidas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding-top:0}
 details{border-top:2px solid var(--risco)}
 details:last-child{border-bottom:2px solid var(--risco)}
@@ -282,6 +286,12 @@ details p{max-width:42em;padding-bottom:20px}
 .perdido{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;min-height:62vh}
 .perdido h1{font-size:clamp(44px,7vw,76px)}
 .perdido p{max-width:32em}
+@media(max-width:640px){.perdido>img{width:110px;height:auto}}
+.atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:820px;padding:0;list-style:none}
+.atalhos li{flex:1 1 124px;max-width:190px}
+.atalhos a{display:block;padding:8px 8px 10px;border-radius:14px;background:var(--folha);font-weight:700;line-height:1.25;text-decoration:none}
+.atalhos a:hover{text-decoration:underline}
+.atalhos img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:8px}
 
 @media(max-width:900px){
   .lista,.modos{grid-template-columns:repeat(2,minmax(0,1fr))}

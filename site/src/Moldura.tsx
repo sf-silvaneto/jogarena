@@ -13,7 +13,7 @@ function BotaoTema() {
   );
 }
 
-type Atual = 'jogos' | 'cartas' | 'progresso' | 'sobre';
+type Atual = 'jogos' | 'cartas' | 'progresso' | 'tempo' | 'sobre';
 
 export function Topo({ atual }: { atual?: Atual }) {
   const tem = useTemConta();
@@ -28,6 +28,7 @@ export function Topo({ atual }: { atual?: Atual }) {
       <nav aria-label="Principal">
         <a className="so-largo" href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
         <a href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
+        <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
       </nav>
       <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.3" /><path d="M3.800 20.500c.700-4.300 4-6.300 8.200-6.300s7.500 2 8.200 6.300" /></svg>

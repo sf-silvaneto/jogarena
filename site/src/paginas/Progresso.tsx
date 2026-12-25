@@ -28,7 +28,7 @@ function Resumo({ p }: { p: Dados | null }) {
         <div><dt>Desafios vencidos</dt><dd>{p?.vencidos ?? 0}</dd></div>
         <div><dt>Dias seguidos</dt><dd>{seguidos}</dd></div>
       </dl>
-      <p className="acoes"><a href="/cartas/">Ver minhas cartas</a></p>
+      <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a></p>
       <h2>Recordes</h2>
       <ul className="recordes" role="list">
         {prontos.map(j => (

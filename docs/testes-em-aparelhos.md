@@ -51,3 +51,4 @@ Passou? Troque `em-teste` por `sim` em `site/src/jogos.ts`.
 | Data | Aparelho e navegador | Versão ou PR | Resultado |
 | --- | --- | --- | --- |
 | 2026-12-24 | Controle no computador, modelo não informado | Site no ar | Brasa e Cerejeira Drift funcionaram, segundo o dono. Poeira não foi testado; usa a mesma leitura do controle |
+| 2026-12-25 | Controle, modelo e aparelho não informados | Site no ar | Mar Bravo funcionou, segundo o dono |

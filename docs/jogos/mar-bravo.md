@@ -6,7 +6,7 @@
 | --- | --- |
 | O que é | Resgate pescadores em um temporal e leve todos ao farol, em 2 minutos e meio |
 | Categoria | Aventura |
-| Onde funciona | Celular e computador; controle em teste |
+| Onde funciona | Celular, computador e controle |
 | Pontuação | Pescadores entregues no farol |
 | Endereço | `/jogar/mar-bravo/` e página em `/jogos/mar-bravo/` |
 | Tarefa | #37 e #41 |
@@ -71,7 +71,7 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 - [x] 3. Melhorias: rodou liso no celular do dono
 - [x] 4. Cara da Jogarena: nome, barco, caramelo, vila e litoral
 - [x] 5. Portal: página, desafio do dia, cartas e contagem
-- [ ] 6. Testes: automáticos prontos e celular do dono; falta controle de verdade
+- [ ] 6. Testes: automáticos prontos, celular e controle do dono
 - [x] 7. Publicação e depois: no ar
 
 ## Medições
@@ -132,3 +132,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #67 | Girar o celular no meio do resgate pausa |
 | 2026-12-25 | #69 | Volume na abertura e na pausa, tecla M; com controle no celular, o barco não anda sozinho; botão do desafio na página |
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
+| 2026-12-25 | #73 | Funcionou no controle do dono: sai do "em teste" |

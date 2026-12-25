@@ -31,6 +31,15 @@ export function Inicio() {
           <Album />
           <MaisJogados />
         </div>
+        <section className="faixa" aria-labelledby="combinado">
+          <div className="combinado">
+            <div>
+              <h2 id="combinado">Pais: combinem o tempo de jogo</h2>
+              <p>Escolham um limite por dia, a partir de 5 minutos. O jogo avisa antes de acabar e depois para.</p>
+            </div>
+            <a className="botao escuro" href="/tempo/">Escolher o limite</a>
+          </div>
+        </section>
         <section className="faixa duvidas" aria-labelledby="duvidas">
           <h2 id="duvidas">Dúvidas</h2>
           <div>

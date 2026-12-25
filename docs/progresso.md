@@ -19,7 +19,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 ## O que vem agora
 
 1. Testar em Android e iPhone de verdade.
-2. [Mar Bravo](jogos/mar-bravo.md): ajustar a dificuldade depois de mais gente jogar e testar com controle.
+2. [Mar Bravo](jogos/mar-bravo.md): ajustar a dificuldade depois de mais gente jogar.
 
 ## Entregas
 
@@ -27,6 +27,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #73 | Tempo de jogo na página inicial, no menu e em Meu progresso; página de erro já oferece os jogos; Mar Bravo sai do "em teste" no controle |
 | 2026-12-25 | #71 | Convite do dia mostra também a meta que dá a carta, Mais jogados abre direto o jogo e o site avisa quando um arquivo não carrega |
 | 2026-12-25 | #69 | Volume (alto, médio, baixo e desligado) que vale para os quatro jogos, tecla M em todos, desafio do dia nas páginas dos jogos e controle no celular sem acelerar sozinho |
 | 2026-12-25 | #67 | Girar o celular pausa a partida, botões do Poeira não se encostam em tela estreita e as corridas explicam quando a sequência acaba |
