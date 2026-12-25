@@ -3,6 +3,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
+import { erroNoMeio } from './erro-de-teste.mjs';
 import { LUGARES, Resgate } from '../jogos/mar-bravo/src/resgate.ts';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
@@ -101,6 +102,14 @@ async function noMeio() { // recomecar guarda quem ja chegou ao farol
   const recado = await p.evaluate(() => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:845:0`); __mar.avancar(1 / 30); return document.getElementById('aviso-tempo')?.textContent; }); exigir(recado === 'Falta 1 minuto para o limite de hoje', 'nao avisou o limite: ' + recado);
   await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som desligado em outro jogo nao valeu'); await fim(); console.log('ok  mar-bravo: recomecar guarda o resultado, aviso e som');
 }
+async function erro() { // erro no meio guarda os pescadores; e bote buscado por outro barco e explicado
+  const { p, fim } = await abrir({ width: 390, height: 844 }, false); await p.click('#jogar'); let viu = false;
+  for (let i = 0; i < 85 && !viu; i++) { await p.evaluate(() => { for (let k = 0; k < 10; k++) __mar.avancar(.1); }); viu = await p.textContent('#recado') === 'Outro barco já buscou esse pessoal'; }
+  exigir(viu, 'o bote sumiu sem explicacao'); await passar(p, .1); await conferirTela(p, 'recado do bote', '.placar, #recado, #resta, #pausar'); await p.screenshot({ path: join(fotos, 'mar-outro-barco.png') }); await fim();
+  const c = await nav.newContext({ viewport: { width: 320, height: 568 } }), q = await c.newPage(); await q.goto(base); await q.waitForFunction(() => window.__mar, null, { timeout: 90000 }); await q.click('#jogar'); await q.waitForFunction(() => __mar.estado().fase === 'jogo', null, { timeout: 60000 });
+  const n = await q.evaluate(() => { for (let i = 0; i < 140 && !__mar.estado().salvos; i++) __mar.robo(1); return __mar.estado().salvos; }); exigir(n > 0, 'o piloto nao salvou ninguem');
+  await erroNoMeio(q, join(fotos, 'erro-mar.png')); exigir(await q.evaluate(() => Number(localStorage.getItem('mar-bravo.recorde'))) >= n, 'o erro perdeu os pescadores'); await c.close(); console.log('ok  mar-bravo: erro avisa e outro barco e explicado');
+}
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; });
   const botao = (i, on) => p.evaluate(([i, on]) => { __b[i] = { pressed: on, value: Number(on) }; }, [i, on]), apertar = async (i, seg = .1) => { await botao(i, true); await passar(p, seg); await botao(i, false); await passar(p, .1); };
@@ -112,6 +121,6 @@ try {
   const parte = process.argv[2]; exigir(!parte || parte === '1' || parte === '2', 'parte desconhecida: ' + parte);
   if (parte !== '2') regras();
   const longas = [dia, pedras]; // no GitHub, a parte 2; todo o resto e a parte 1
-  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio].filter(f => !parte || longas.includes(f) === (parte === '2'));
+  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio, erro].filter(f => !parte || longas.includes(f) === (parte === '2'));
   if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 3).map(f => f())); await Promise.all(provas.slice(3).map(f => f())); }
 } catch (e) { console.error('FALHOU: mar-bravo: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

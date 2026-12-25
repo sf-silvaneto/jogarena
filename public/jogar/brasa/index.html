@@ -6073,10 +6073,49 @@ function avancar(raw, rdt) {
 }
 // Na pausa, a imagem quase nao muda: desenha 4 vezes por segundo, e no ritmo normal por 1 segundo depois de um toque, para mover o mapa.
 // Na abertura, metade dos quadros basta. Poupa bateria e calor.
-let _toque = 0, _desenho = 0;
+const ERRO = (() => {
+// Rede de seguranca: um erro que se repete a cada quadro congelaria o jogo sem explicar nada.
+// O Brasa recebe este arquivo pela montagem (construir-brasa.mjs); por isso, sem import aqui.
+
+/** Um erro solto passa, e o jogo segue. Dez, com menos de 2 segundos entre um e outro, param a partida. */
+function protegerQuadro(quadro                         , falhar            )                          {
+  let erros = 0, ultimo = 0, parou = false;
+  return agora => {
+    if (parou) return;
+    if (erros && agora - ultimo > 2000) erros = 0;
+    try { quadro(agora); } catch (e) {
+      if (!erros) console.error(e);
+      ultimo = agora;
+      if (++erros >= 10) { parou = true; falhar(); }
+    }
+  };
+}
+
+/** Guarda o que der e mostra as duas saidas. Nada aqui pode depender do jogo, que ja quebrou. */
+function pararComAviso(motivo                  , guardar            )       {
+  if (document.getElementById('deu-erro')) return;
+  let guardou = true;
+  try { guardar(); } catch (e) { guardou = false; console.error(e); }
+  const caixa = document.createElement('section'); caixa.id = 'deu-erro'; caixa.setAttribute('role', 'alert');
+  caixa.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;background:#1c1226;color:#fff;font:400 18px/1.45 system-ui,sans-serif;touch-action:manipulation';
+  caixa.innerHTML = '<h2 style="margin:0;font-size:26px;line-height:1.2"></h2><p style="margin:12px 0 20px;max-width:24em"></p><button type="button" style="min-height:48px;padding:0 26px;border:0;border-radius:12px;background:#ffc933;color:#241433;font:700 18px system-ui,sans-serif;cursor:pointer">Abrir de novo</button><a href="/" style="display:inline-flex;align-items:center;min-height:48px;margin-top:8px;color:#fff">Voltar à Jogarena</a>';
+  caixa.querySelector('h2') .textContent = motivo === 'video' ? 'O aparelho parou de mostrar o jogo' : 'Algo deu errado nesta partida';
+  caixa.querySelector('p') .textContent = (guardou ? 'Seus recordes e cartas estão guardados. ' : '') + (motivo === 'video' ? 'Feche outros aplicativos ou abas e abra o jogo de novo.' : 'Abra o jogo de novo para começar outra.');
+  // Os jogos escutam a janela inteira; sem isto, eles pegariam o toque e as teclas destes botoes.
+  for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'keydown', 'keyup', 'wheel']) caixa.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+  const botao = caixa.querySelector('button') ; botao.addEventListener('click', () => location.reload());
+  document.body.append(caixa); botao.focus();
+}
+
+return { protegerQuadro, pararComAviso };
+})();
+let _toque = 0, _desenho = 0, _parou = false;
+// Recorde, desafio e cartas ja ficam guardados a cada onda.
+function pararJogo(motivo) { _parou = true; ERRO.pararComAviso(motivo, () => AU.setPaused(true)); }
 for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize']) window.addEventListener(ev, () => { _toque = performance.now(); }, { capture: true, passive: true });
-function frame(now) {
-  requestAnimationFrame(frame);
+const frame = ERRO.protegerQuadro(quadro, () => pararJogo('erro'));
+function laco(now) { if (_parou) return; requestAnimationFrame(laco); frame(now); }
+function quadro(now) {
   if (now - _last < (G.demo ? 30 : 10.5)) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
   avancar(raw, rdt);
@@ -6121,9 +6160,8 @@ function boot() {
   window.addEventListener('resize', resizeRenderer);
   window.addEventListener('orientationchange', () => setTimeout(resizeRenderer, 120));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeRenderer);
-  R.canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-  R.canvas.addEventListener('webglcontextrestored', () => location.reload());
-  document.addEventListener('visibilitychange', () => { AU.setPaused(document.hidden); UI.dropTouches(); if (!document.hidden) { _last = performance.now(); UI.keepAwake(); } });
+  R.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); pararJogo('video'); });
+  document.addEventListener('visibilitychange', () => { AU.setPaused(document.hidden); UI.dropTouches(); if (document.hidden && !G.demo && G.phase !== 'defeat') G.paused = true; if (!document.hidden) { _last = performance.now(); UI.keepAwake(); } });
   window.addEventListener('blur', () => UI.dropTouches());
   for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => setTimeout(resizeRenderer, 60));
   if (DEV) window.__cw = { avancar, G, R, CAM, UI, LT, FX, AI, PX, MON, step, setPhase, spawnMonster, hitMonster, MAT, tick(dt, render) { R.frameDt = dt; step(dt); R.fade = 1; applyCamera(); if (render) renderFrame(); UI.draw(); }, bench(n = 40) { const gl = R.renderer.getContext(), px = new Uint8Array(4); applyCamera(); renderFrame(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t0 = performance.now(); for (let i = 0; i < n; i++) { applyCamera(); renderFrame(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return +((performance.now() - t0) / n).toFixed(2); }, build(i, kind, lvl) { const pad = G.B.pads[i]; if (pad.tower) return; G.gold += 999; const t = buildTower(pad, kind, false); for (let k = 0; k < 90; k++) step(1 / 30); for (let l = 0; l < (lvl || 0); l++) { G.gold += 999; upgradeTower(t); for (let k = 0; k < 90; k++) step(1 / 30); } return t.kind + t.lvl; } };
@@ -6134,7 +6172,7 @@ function boot() {
   TELA.init();
   if (HASH.manual) { document.getElementById('load').remove(); return; }
   _last = performance.now();
-  requestAnimationFrame(frame);
+  requestAnimationFrame(laco);
 }
 function start() {
   try { boot(); }

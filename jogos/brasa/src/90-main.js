@@ -132,10 +132,14 @@ function avancar(raw, rdt) {
 }
 // Na pausa, a imagem quase nao muda: desenha 4 vezes por segundo, e no ritmo normal por 1 segundo depois de um toque, para mover o mapa.
 // Na abertura, metade dos quadros basta. Poupa bateria e calor.
-let _toque = 0, _desenho = 0;
+const ERRO = /*__ERRO__*/null;
+let _toque = 0, _desenho = 0, _parou = false;
+// Recorde, desafio e cartas ja ficam guardados a cada onda.
+function pararJogo(motivo) { _parou = true; ERRO.pararComAviso(motivo, () => AU.setPaused(true)); }
 for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize']) window.addEventListener(ev, () => { _toque = performance.now(); }, { capture: true, passive: true });
-function frame(now) {
-  requestAnimationFrame(frame);
+const frame = ERRO.protegerQuadro(quadro, () => pararJogo('erro'));
+function laco(now) { if (_parou) return; requestAnimationFrame(laco); frame(now); }
+function quadro(now) {
   if (now - _last < (G.demo ? 30 : 10.5)) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
   avancar(raw, rdt);
@@ -180,9 +184,8 @@ function boot() {
   window.addEventListener('resize', resizeRenderer);
   window.addEventListener('orientationchange', () => setTimeout(resizeRenderer, 120));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeRenderer);
-  R.canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-  R.canvas.addEventListener('webglcontextrestored', () => location.reload());
-  document.addEventListener('visibilitychange', () => { AU.setPaused(document.hidden); UI.dropTouches(); if (!document.hidden) { _last = performance.now(); UI.keepAwake(); } });
+  R.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); pararJogo('video'); });
+  document.addEventListener('visibilitychange', () => { AU.setPaused(document.hidden); UI.dropTouches(); if (document.hidden && !G.demo && G.phase !== 'defeat') G.paused = true; if (!document.hidden) { _last = performance.now(); UI.keepAwake(); } });
   window.addEventListener('blur', () => UI.dropTouches());
   for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => setTimeout(resizeRenderer, 60));
   if (DEV) window.__cw = { avancar, G, R, CAM, UI, LT, FX, AI, PX, MON, step, setPhase, spawnMonster, hitMonster, MAT, tick(dt, render) { R.frameDt = dt; step(dt); R.fade = 1; applyCamera(); if (render) renderFrame(); UI.draw(); }, bench(n = 40) { const gl = R.renderer.getContext(), px = new Uint8Array(4); applyCamera(); renderFrame(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t0 = performance.now(); for (let i = 0; i < n; i++) { applyCamera(); renderFrame(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return +((performance.now() - t0) / n).toFixed(2); }, build(i, kind, lvl) { const pad = G.B.pads[i]; if (pad.tower) return; G.gold += 999; const t = buildTower(pad, kind, false); for (let k = 0; k < 90; k++) step(1 / 30); for (let l = 0; l < (lvl || 0); l++) { G.gold += 999; upgradeTower(t); for (let k = 0; k < 90; k++) step(1 / 30); } return t.kind + t.lvl; } };
@@ -193,7 +196,7 @@ function boot() {
   TELA.init();
   if (HASH.manual) { document.getElementById('load').remove(); return; }
   _last = performance.now();
-  requestAnimationFrame(frame);
+  requestAnimationFrame(laco);
 }
 function start() {
   try { boot(); }

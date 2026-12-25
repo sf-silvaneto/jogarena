@@ -16,6 +16,7 @@ import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -40,7 +41,9 @@ function comecar() {
   const tela = $<HTMLCanvasElement>('gl');
   const pintor = new T.WebGLRenderer({ canvas: tela, antialias: !celular, powerPreference: 'high-performance' });
   pintor.toneMapping = T.ACESFilmicToneMapping; pintor.toneMappingExposure = 1.12;
-  tela.addEventListener('webglcontextlost', e => { e.preventDefault(); fase = 'fim'; pintor.setAnimationLoop(null); semJogo('O celular ficou sem memória. Recarregue a página para jogar de novo.'); });
+  /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
+  const pararJogo = (motivo: 'erro' | 'video') => { pintor.setAnimationLoop(null); pararComAviso(motivo, () => { guardarNoMeio(); fase = 'fim'; }); };
+  tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pararJogo('video'); });
   const mundo = criarMundo(), cena = mundo.cena, carro = criarCarro(), fx = criarEfeitos(cena, celular), som = criarSom();
   cena.add(carro.raiz);
   let sombras = !celular;
@@ -271,7 +274,7 @@ function comecar() {
     foto(giro: number, dist: number, alt: number, mira: number, lado: number) { desenhar(1 / 60); const v = car, a = v.yaw + giro, y = carro.raiz.position.y; cam.position.set(v.x + Math.sin(a) * dist, y + alt, v.z - Math.cos(a) * dist); cam.up.set(0, 1, 0); cam.lookAt(v.x - Math.cos(a) * lado, y + mira, v.z - Math.sin(a) * lado); cam.updateProjectionMatrix(); mundo.atualizar(cam.position, 0, 900); pintor.render(cena, cam); },
     ligarGuia(derrapar: boolean) { cmd.entrada = () => robo(derrapar); },
   } });
-  if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(quadro);
+  if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')));
 }
 
 // Um respiro antes do trabalho pesado, para o aviso de carga aparecer; e a letra, para o portal de largada.

@@ -22,6 +22,7 @@ import { cartaDoDia, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResulta
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { comecaMudo, guardarMudo } from '../../som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
 
@@ -126,6 +127,11 @@ function comecar() {
     if (a.tipo === 'subiu') { recado(partida!.aBordo === LUGARES ? 'Barco cheio! Leve ao farol' : a.n > 1 ? `${a.n} a bordo!` : 'Mais um a bordo!'); som.tone(620, .16); som.tone(830, .22, .12); }
     else if (a.tipo === 'cheio') recado('Barco cheio! Leve ao farol');
     else if (a.tipo === 'entregou') { const s = partida!.salvos; recado(ALVO && s >= ALVO && s - a.n < ALVO ? 'Desafio vencido! Continue!' : a.extra ? `${pescadores(a.n)} no farol! +${a.extra} segundos` : `${pescadores(a.n)} no farol!`, 2.4); [523, 659, 784, 1047].slice(0, a.n + 1).forEach((n, i) => som.tone(n, .3, i * .11)); }
+    // So avisa se a pessoa ia para la: o bote mais perto ou o que estava na frente. Nao passa por cima de outro recado.
+    else if (partida!.aBordo < LUGARES && relogioGeral >= recadoAte) {
+      const dx = a.x - navio.position.x, dz = a.z - navio.position.z, d = Math.hypot(dx, dz), q = Math.atan2(dx, -dz) - navio.heading;
+      if (Math.abs(Math.atan2(Math.sin(q), Math.cos(q))) < .4 || partida!.botes.every(b => Math.hypot(b.x - navio.position.x, b.z - navio.position.z) > d)) recado('Outro barco já buscou esse pessoal', 2.4);
+    }
     if (a.tipo !== 'cheio') barco.crew(partida!.aBordo);
   }
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
@@ -177,7 +183,9 @@ function comecar() {
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { if (jogando()) pausar(true); else som.pause(true); } else if (pausado) desenhar(0); else som.pause(false); });
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
-  tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pintor.setAnimationLoop(null); som.pause(true); semJogo('O aparelho ficou sem memória. Recarregue a página para jogar de novo.'); });
+  /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
+  const pararJogo = (motivo: 'erro' | 'video') => { pintor.setAnimationLoop(null); pararComAviso(motivo, () => { guardarNoMeio(); fase = 'fim'; som.pause(true); }); };
+  tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pararJogo('video'); });
 
   // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
   let telaAberta: HTMLElement | null = null, desde = 0; const queda = vigiarQueda();
@@ -246,7 +254,7 @@ function comecar() {
     foto(giro: number, dist: number, alt: number, x = navio.position.x, z = navio.position.z, mira = 3, naOnda = false) { desenhar(1 / 60); const c = olho.camera, h = naOnda ? mar.height(x, z) : 0; c.position.set(x + Math.sin(giro) * dist, alt + h, z + Math.cos(giro) * dist); c.lookAt(x, mira + h, z); c.updateMatrixWorld(); lente.render(cena, c, 1 / 60); },
     botes: () => partida?.botes.map(b => ({ ...b })) ?? [],
   } });
-  if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(quadro);
+  if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')));
 }
 
 document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs

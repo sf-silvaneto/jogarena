@@ -6,7 +6,7 @@ export const LUGARES = 4, DURACAO = 150, ALCANCE = 15, CHEGADA = 62, ILHA = 40;
 export const BORDA = 440;
 const BOTES = 4, TETO_EXTRA = 30;
 export interface Bote { id: number; x: number; z: number; gente: number; resta: number; idade: number }
-export type Aviso = { tipo: 'subiu'; n: number } | { tipo: 'cheio' } | { tipo: 'entregou'; n: number; extra: number } | { tipo: 'foi' };
+export type Aviso = { tipo: 'subiu'; n: number } | { tipo: 'cheio' } | { tipo: 'entregou'; n: number; extra: number } | { tipo: 'foi'; x: number; z: number };
 
 export class Resgate {
   readonly botes: Bote[] = [];
@@ -38,7 +38,7 @@ export class Resgate {
       }
       // Ninguem se machuca: quem espera demais e buscado por outro barco e so nao conta.
       if (b.gente < 1) this.botes.splice(i, 1);
-      else if (b.resta <= 0) { this.botes.splice(i, 1); avisos.push({ tipo: 'foi' }); }
+      else if (b.resta <= 0) { this.botes.splice(i, 1); avisos.push({ tipo: 'foi', x: b.x, z: b.z }); }
     }
     if (this.aBordo && Math.hypot(x, z) < CHEGADA) {
       const n = this.aBordo, extra = Math.min((n - 1) * 4, TETO_EXTRA - this.extra);

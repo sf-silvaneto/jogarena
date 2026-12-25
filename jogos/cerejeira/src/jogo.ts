@@ -20,8 +20,9 @@ import { renderScale } from './resolution.ts'
 import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
-import { $, avisar, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
+import { $, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
 import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
+import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts'
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
 import { installTerrainOcclusion } from './visibility.ts'
 import { buildWorld, worldRenderer } from './world.ts'
@@ -32,11 +33,13 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   const canvas = document.querySelector('canvas')!
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = worldRenderer(canvas)
-  canvas.addEventListener('webglcontextlost', () => {
+  /** So existe o que guardar depois que a pista termina de montar. */
+  let aoFalhar = () => {}
+  const pararJogo = (motivo: 'erro' | 'video') => {
     renderer.setAnimationLoop(null)
-    som.update(undefined, 0, 1, [])
-    avisar('A placa de vídeo parou de responder', 'Feche outras abas pesadas e abra o jogo de novo.', 'Abrir de novo', location.href)
-  })
+    pararComAviso(motivo, () => { som.update(undefined, 0, 1, []); aoFalhar() })
+  }
+  canvas.addEventListener('webglcontextlost', () => pararJogo('video'))
   const { scene, sun, skyLight, sky, probe, props, time, roadMesh, flutter, showMeadow, vehicle, floatBoats, reflectMountains } = await buildWorld(renderer, progresso)
   const warmSun = sun.color.clone(), clearSun = new T.Color(1, .801, .568)
   const reflectBoats = harbourMirror(renderer, scene)
@@ -218,6 +221,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   })
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) pausar(true) })
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio() })
+  aoFalhar = () => { guardarNoMeio(); fase = 'fim' }
 
   // --- imagem
   const forward = new V(), lastEye = new V()
@@ -339,6 +343,6 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   }
   if (tempoAcabou()) { esgotou = true; terminar() } else iniciar()
   last = performance.now()
-  renderer.setAnimationLoop(quadro)
+  renderer.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')))
   await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)))
 }

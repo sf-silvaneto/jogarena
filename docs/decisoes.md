@@ -5,6 +5,11 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: erro passageiro não para a partida
+- **Decisão:** um erro solto em um quadro é ignorado. Dez, com menos de 2 segundos entre um e outro, guardam o resultado, param o jogo e mostram "Abrir de novo" e "Voltar à Jogarena". O mesmo aviso aparece quando a placa de vídeo para. Vale para os quatro jogos (`jogos/erro-no-meio.ts`).
+- **Motivo:** antes, a imagem congelava sem explicação e a pessoa podia perder o recorde.
+- **Consequência:** o Brasa não recarrega mais sozinho quando a placa de vídeo volta; a pessoa escolhe.
+
 ## 2026-12-25: menos desenho fora da partida
 - **Decisão:** na pausa, Poeira e Mar Bravo param de desenhar o 3D, e o Brasa desenha 4 vezes por segundo, voltando ao normal quando a pessoa mexe no mapa. Na abertura, os três usam metade dos quadros.
 - **Motivo:** poupar bateria e calor no celular. O Brasa não para de vez porque o painel dele é desenhado junto e dá para olhar o mapa pausado.
