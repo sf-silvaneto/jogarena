@@ -35,7 +35,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
 - **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
-- **Onde aparece:** a geral, na página inicial, depois do álbum, e em `/ranking/`; enquanto ninguém entrou hoje, a inicial mostra só um aviso com link; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
+- **Onde aparece:** a geral, na página inicial, depois do álbum, e em `/ranking/`, com link no menu do computador, no rodapé e no desafio do dia. Na inicial, dia vazio mostra a semana; sem ninguém na semana, ou se o servidor falhar, fica um aviso com link; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
 - **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
 - **Chamar amigos:** depois de entrar, `conviteDoRanking` (`jogos/album.ts`) monta a mensagem com o lugar e o mesmo desafio, sem o apelido. Quando a pontuação fica para conferir, o botão não aparece.
 - **Lista vazia:** convida a ser a primeira pessoa (`Convite`). Na página do jogo, o botão abre o desafio dele; no geral, leva à escolha do jogo.

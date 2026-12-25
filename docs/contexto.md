@@ -26,11 +26,12 @@ O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no 
 | Recurso | Situação | Onde está |
 | --- | --- | --- |
 | Desafio do dia, cartas e conquistas | No ar | `jogos/album.ts`, `/cartas/` |
-| Continue jogando e favoritos | No ar | `site/src/Album.tsx` |
+| "Jogar" abre o desafio de hoje até a pessoa vencer; depois, partida livre | No ar | `site/src/hoje.ts`, `public/tema.js` |
+| Jogar de novo o último jogo e favoritos | No ar | `site/src/Album.tsx` |
 | Busca, categorias e aparelho no álbum | Escondidos até haver 10 jogos prontos (`JOGOS_PARA_FILTRAR`) | `site/src/Album.tsx`, `site/src/jogos.ts` |
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
-| Mais jogados | No ar desde 2026-12-25 | `servidor/jogadas.ts` |
+| Mais jogados | Conta desde 2026-12-25; a lista fica escondida até haver 10 jogos prontos | `servidor/jogadas.ts` |
 | Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/ranking.ts` |
 | Progresso em outro aparelho, por código, e avatar | No ar | `/progresso/` |
 | Login com Google | Pronto, fechado; pausado pelo dono | `servidor/conta.ts` |

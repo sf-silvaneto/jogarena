@@ -11,7 +11,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
 | Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar nos quatro jogos | Ajustar as metas depois de gente jogar |
-| Mais jogados | No ar desde 2026-12-25 | Acompanhar a contagem |
+| Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](ranking.md) |
 | Login com Google | Pausado pelo dono | [Chaves do Google](conta.md) e revisão jurídica (#6), quando voltar |
 | Divulgação | Não começou | Depende dos itens acima |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #91 | "Jogar" abre o desafio de hoje até a pessoa vencer, então toda partida vale a carta; ranking no menu, no rodapé e no desafio; todas as cartas ganhas no dia à vista; letras que seguem o tamanho escolhido no navegador |
 | 2026-12-25 | #89 | Página inicial mostra os jogos na primeira tela, com o ranking depois do álbum; no celular, não pede mais o Cerejeira Drift; quem vence desafia o amigo com um toque |
 | 2026-12-25 | #87 | Documentação alinhada com o que está no ar |
 | 2026-12-25 | #85 | Quem entra no ranking ganha um botão para chamar amigos no WhatsApp, com o lugar e o mesmo desafio |

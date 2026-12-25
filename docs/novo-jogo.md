@@ -116,7 +116,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Recorde em `<id>.recorde`
 - [ ] Ao começar: `contarJogada('<id>')` e `comecou('<id>')`. Ao terminar: `registrar(...)` e a frase de carta nova
 - [ ] `JOGOS` em `servidor/jogadas.ts`, e `JOGOS_DO_RANKING` e `suspeita` em `servidor/ranking.ts`
-- [ ] Resumo em `site/src/jogos.ts`, usado no quadradinho e na página: duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que faz pontuar ou dá graça. Só sobre o jogo: aparelho e peso ficam nos selos
+- [ ] Resumo em `site/src/jogos.ts`, usado no quadradinho e na página: duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que faz pontuar ou dá graça. Só sobre o jogo: aparelho e peso aparecem sozinhos, e na página inicial só quando fogem do comum
 - [ ] `peso` em `site/src/jogos.ts`: quantos MB baixa na primeira visita. Até 5 é leve, até 30 é médio e acima disso é pesado. O teste compara com os arquivos montados
 - [ ] Cadastro em `site/src/jogos.ts`: categoria e onde funciona. O que ninguém testou de verdade fica `em-teste`
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts` e no rodapé (`site/src/Moldura.tsx`)
