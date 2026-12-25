@@ -6,10 +6,10 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 
 | Jogo | 0 a 2: base | 3: melhorias | 4: nossa cara | 5: portal | 6: testes | 7: publicação |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Brasa](brasa.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
-| [Poeira](poeira.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
-| [Cerejeira Drift](cerejeira.md) | Pronto | Pronto | Em parte: cenário e carro são do original | Pronto | Faltam outros computadores | No ar, sem classificação |
-| [Mar Bravo](mar-bravo.md) | Pronto | Espera o teste em celular | Pronto | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
+| [Brasa](brasa.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Poeira](poeira.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Cerejeira Drift](cerejeira.md) | Pronto | Pronto | Em parte: cenário e carro são do original | Pronto | Faltam outros computadores | No ar |
+| [Mar Bravo](mar-bravo.md) | Pronto | Pronto | Pronto | Pronto | Falta controle de verdade | No ar |
 
 ## Na fila
 

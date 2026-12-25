@@ -17,7 +17,7 @@ No ar em https://jogarena.pages.dev.
 | Brasa | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
 | Poeira | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
 | Cerejeira Drift | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
-| Mar Bravo | Resgate no mar, menos de 1 MB | Computador; celular e controle em teste | TypeScript, `jogos/mar-bravo/` |
+| Mar Bravo | Resgate no mar, menos de 1 MB | Celular, computador; controle em teste | TypeScript, `jogos/mar-bravo/` |
 
 O controle só foi testado imitado no navegador.
 
@@ -61,4 +61,4 @@ Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova 
 
 ## O que falta
 
-A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: classificação indicativa dos jogos, revisão jurídica e teste em aparelhos de verdade.
+A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: teste em mais aparelhos de verdade e revisão jurídica antes de abrir o login.

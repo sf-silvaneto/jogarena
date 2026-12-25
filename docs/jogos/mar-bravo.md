@@ -6,7 +6,7 @@
 | --- | --- |
 | O que é | Resgate pescadores em um temporal e leve todos ao farol, em 2 minutos e meio |
 | Categoria | Aventura |
-| Onde funciona | Computador; celular e controle em teste |
+| Onde funciona | Celular e computador; controle em teste |
 | Pontuação | Pescadores entregues no farol |
 | Endereço | `/jogar/mar-bravo/` e página em `/jogos/mar-bravo/` |
 | Tarefa | #37 e #41 |
@@ -68,11 +68,11 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 - [x] 0. Escolha: abre uma categoria nova e tem um visual que chama atenção
 - [x] 1. Análise do bruto: resgate, com o nome Mar Bravo
 - [x] 2. Base rodando
-- [ ] 3. Melhorias: feitas em parte; esperam o teste em celular
+- [x] 3. Melhorias: rodou liso no celular do dono
 - [x] 4. Cara da Jogarena: nome, barco, caramelo, vila e litoral
 - [x] 5. Portal: página, desafio do dia, cartas e contagem
-- [ ] 6. Testes: automáticos prontos; faltam aparelhos de verdade
-- [ ] 7. Publicação e depois: no ar; falta a classificação indicativa
+- [ ] 6. Testes: automáticos prontos e celular do dono; falta controle de verdade
+- [x] 7. Publicação e depois: no ar
 
 ## Medições
 
@@ -93,7 +93,6 @@ O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até
 - Testar em um Android simples e em um iPhone. Se ficar lento, simplificar o mar
 - Ajustar duração, distância dos botes e velocidade depois que o dono jogar
 - Conferir o nome no INPI
-- Classificação indicativa (#5): o jogo já está no ar sem ela
 - Ajustar as metas do dia (4 a 7 pescadores) e das cartas (5, 10 e 16), que são estimativas. O piloto automático faz de 13 a 17
 - Fotos do portal: `npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs` refaz todas
 
@@ -129,3 +128,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #53 | Avisa a 5 minutos e a 1 minuto do limite do dia; o som desligado vale para todos os jogos |
 | 2026-12-25 | #55 | Usa metade dos quadros na abertura e no resultado |
 | 2026-12-25 | #59 | Avisa quando outro barco busca o bote para onde a pessoa ia; erro no meio guarda os pescadores e mostra o que fazer |
+| 2026-12-25 | #65 | Rodou liso no celular do dono (modelo não informado): sai do "em teste" |

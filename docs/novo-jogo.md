@@ -140,7 +140,6 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 
 ## Fase 7: publicação e depois
 
-- [ ] Pedido de classificação indicativa
 - [ ] Ficha completa e [painel dos jogos](jogos/README.md) atualizado
 - [ ] [contexto.md](contexto.md), [progresso.md](progresso.md) e [etapas.md](etapas.md) atualizados
 - [ ] Merge do PR, com o ok do dono: publica na hora
