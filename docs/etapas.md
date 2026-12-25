@@ -63,6 +63,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica
 - [x] Mar Bravo, o antigo Barco na tempestade, na página inicial
 - [x] Mar Bravo no desafio do dia, com três cartas
+- [x] Mar Bravo com litoral brasileiro: vila, barcos e morros
 - [ ] Mar Bravo: testar em celular e ajustar a dificuldade
 - [ ] Surfe original
 - [ ] Ladeira original

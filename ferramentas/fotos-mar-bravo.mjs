@@ -9,7 +9,7 @@ const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, cena, giro, distancia, altura da camera, mira, segundos de jogo
 const fotos = [
   ['mar-bravo-figurinha.webp', 1000, 750, 'barco', .12, 19, 5.5, 4.4, 1.2], ['mar-bravo-capa.webp', 1600, 900, 'barco', .1, 21, 5, 5, 1.2], ['mar-bravo-capa-celular.webp', 800, 1200, 'barco', .3, 24, 6, 1, 1.2],
-  ['mar-bravo-farol.webp', 960, 640, 'farol', .5, 88, 14, 16, 1], ['mar-bravo-bote.webp', 960, 640, 'bote', .6, 8.5, 3.6, 1.2, 1], ['mar-bravo-popa.webp', 960, 640, 'popa', 0, 15, 6.4, 1.9, 4], ['capa-mar-bravo-link.jpg', 1200, 630, 'barco', .1, 21, 5, 4.4, 1.2],
+  ['mar-bravo-farol.webp', 960, 640, 'farol', .45, 84, 13, 13, 1], ['mar-bravo-bote.webp', 960, 640, 'bote', .6, 8.5, 3.6, 1.2, 1], ['mar-bravo-popa.webp', 960, 640, 'popa', 0, 15, 6.4, 1.9, 4], ['capa-mar-bravo-link.jpg', 1200, 630, 'barco', .1, 21, 5, 4.4, 1.2],
 ];
 try {
   await Promise.all(fotos.map(async ([nome, width, height, cena, giro, dist, alt, mira, seg]) => {

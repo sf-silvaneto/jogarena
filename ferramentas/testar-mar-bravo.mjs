@@ -82,10 +82,10 @@ async function dia() { // mesmos botes para todos, vencer da a carta, e o link d
   await conferirTela(a.p, 'desafio fim', '#tela button, #tela a'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-2.png') }); exigir(decodeURIComponent(await a.p.getAttribute('#desafiar', 'href')).endsWith(`#meta=${n}&dia=${hoje}`), 'o convite nao leva o dia');
   exigir(await c.p.evaluate(() => !localStorage.getItem('mar-bravo.desafio')), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log('ok  mar-bravo: desafio do dia');
 }
-async function pedras() { // bater no farol so segura o barco
+async function pedras() { // bater no farol ou no costao so segura o barco
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.keyboard.down('ArrowUp');
-  let perto = 999; for (let i = 0; i < 24; i++) { await p.evaluate(() => { const e = __mar.estado(), q = Math.atan2(-e.x, e.z), d = Math.atan2(Math.sin(q - e.rumo), Math.cos(q - e.rumo)); for (const [t, on] of [['ArrowRight', d > .1], ['ArrowLeft', d < -.1]]) dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: t })); }); await passar(p, .5); const e = await estado(p); perto = Math.min(perto, Math.hypot(e.x, e.z)); exigir(e.fase === 'jogo', 'bater acabou com a partida'); }
-  exigir(perto > 34 && perto < 40, 'o barco atravessou as pedras ou nao chegou: ' + perto); await fim(); console.log('ok  mar-bravo: pedras do farol');
+  let perto = 999, longe = 0; for (let i = 0; i < 90; i++) { await p.evaluate(s => { const e = __mar.estado(), q = Math.atan2(s * e.x, -s * e.z), d = Math.atan2(Math.sin(q - e.rumo), Math.cos(q - e.rumo)); for (const [t, on] of [['ArrowRight', d > .1], ['ArrowLeft', d < -.1]]) dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: t })); }, i < 24 ? -1 : 1); await passar(p, i < 24 ? .5 : 1); const e = await estado(p), d = Math.hypot(e.x, e.z); perto = Math.min(perto, d); longe = Math.max(longe, d); exigir(e.fase === 'jogo', 'bater acabou com a partida'); }
+  exigir(perto > 44 && perto < 50, 'o barco atravessou as pedras ou nao chegou: ' + perto); exigir(longe > 430 && longe < 445, 'o barco atravessou o costao ou nao chegou: ' + longe); await fim(); console.log('ok  mar-bravo: pedras do farol e costao');
 }
 async function limite() {
   const { p, fim } = await abrir({ width: 390, height: 844 }, true, '', () => { if (localStorage.getItem('jogarena.limite')) return; localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:896:0`); });

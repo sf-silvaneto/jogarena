@@ -1,7 +1,9 @@
 // As regras do Mar Bravo, sem desenho: onde estao os botes, quem entrou no barco e o tempo da partida.
 import { randomStream } from './nucleo/simulation/math.ts';
 
-export const LUGARES = 4, DURACAO = 150, ALCANCE = 15, CHEGADA = 62, ILHA = 30;
+export const LUGARES = 4, DURACAO = 150, ALCANCE = 15, CHEGADA = 62, ILHA = 40;
+/** Dali para fora comecam os morros: o barco nao passa. Os botes aparecem ate 350 m. */
+export const BORDA = 440;
 const BOTES = 4, TETO_EXTRA = 30;
 export interface Bote { id: number; x: number; z: number; gente: number; resta: number; idade: number }
 export type Aviso = { tipo: 'subiu'; n: number } | { tipo: 'cheio' } | { tipo: 'entregou'; n: number; extra: number } | { tipo: 'foi' };

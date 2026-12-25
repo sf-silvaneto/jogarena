@@ -6,7 +6,7 @@ import { Tutorial } from '../Tutorial';
 const lugares = [
   { arquivo: 'mar-bravo-bote', nome: 'Bote com sinalizador', alt: 'Pescador de colete laranja em um bote amarelo, com uma luz vermelha acesa no meio das ondas' },
   { arquivo: 'mar-bravo-popa', nome: 'Resgatados a bordo', alt: 'Barco azul e vermelho visto de trás, com pescadores e um vira-lata caramelo na popa' },
-  { arquivo: 'mar-bravo-farol', nome: 'Farol', alt: 'Farol listrado de vermelho e branco sobre as pedras, no meio do temporal' },
+  { arquivo: 'mar-bravo-farol', nome: 'Vila do farol', alt: 'Casinhas coloridas sobre estacas, coqueiros e barcos de pesca em volta do farol listrado de vermelho e branco' },
 ];
 
 export function MarBravo() {

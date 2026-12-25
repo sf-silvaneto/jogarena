@@ -3,7 +3,7 @@ import { Scene, Vector3, WebGLRenderer } from 'three';
 import './jogo.css';
 import { criarComandos } from './comandos.ts';
 import { criarMundo } from './mundo.ts';
-import { DURACAO, ILHA, LUGARES, Resgate, type Aviso } from './resgate.ts';
+import { BORDA, DURACAO, ILHA, LUGARES, Resgate, type Aviso } from './resgate.ts';
 import { criarTexturas } from './texturas.ts';
 import { StormAudio } from './nucleo/atmosphere/audio.ts';
 import { Lightning } from './nucleo/atmosphere/lightning.ts';
@@ -195,10 +195,10 @@ function comecar() {
     const e = Math.atan2(Math.sin(quer - navio.heading), Math.cos(quer - navio.heading)), perto = Math.hypot(x - p.x, z - p.z) < 70;
     return { turn: clamp(e * 2.2, -1, 1), thrust: r ? (perto && Math.abs(e) > .5 ? .35 : 1) : .5 };
   }
-  /** As pedras do farol seguram o barco sem machucar ninguem. */
+  /** As pedras do farol e o costao seguram o barco sem machucar ninguem. */
   function pedras() {
-    const p = navio.position, d = Math.hypot(p.x, p.z), min = ILHA + 5; if (d >= min) return;
-    const k = min / Math.max(.01, d); p.x *= k; p.z *= k; if (navio.speed > 5) { navio.speed *= .45; navio.impact = 1; if (fase === 'jogo') recado('Cuidado com as pedras!'); }
+    const p = navio.position, d = Math.hypot(p.x, p.z), longe = d > BORDA, fim = longe ? BORDA : ILHA + 5; if (!longe && d >= fim) return;
+    const k = fim / Math.max(.01, d); p.x *= k; p.z *= k; if (navio.speed > 5) { navio.speed *= .45; navio.impact = 1; if (fase === 'jogo') recado(longe ? 'Costão à vista! Dê meia-volta' : 'Cuidado com as pedras!'); }
   }
   function mover(dt: number) {
     t += dt; mundo.uTime.value = t; mar.update(t, dt); navio.step(dt, mar, robo || fase !== 'jogo' ? piloto() : cmd.leme()); pedras();
