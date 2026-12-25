@@ -3,6 +3,7 @@
 // As imagens ficam em jogos/brasa/tools/shots/.
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
@@ -71,6 +72,10 @@ async function corrida() { // teclado e controle, uma volta inteira
   await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-fim.png') });
   await fim(); console.log(`ok  cerejeira: volta inteira em ${(e.ticks / 120).toFixed(0)} s, teclado e controle`);
 }
+async function erro() { // erro no meio da volta guarda os pontos e explica
+  const c = await nav.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); await p.goto(base + '#direto=1'); await p.waitForFunction(() => window.__cerejeira && document.getElementById('loading').hidden, null, { timeout: 90000 });
+  await p.evaluate(() => { __cerejeira.ir(2105); __cerejeira.correr(9, true); }); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos'); await erroNoMeio(p, join(fotos, 'erro-cerejeira.png')); exigir(await p.evaluate(() => Number(localStorage.getItem('cerejeira.recorde'))) >= a - 1, 'o erro perdeu os pontos'); await c.close(); console.log('ok  cerejeira: erro no meio da volta avisa');
+}
 async function limite() {
   const { p, pronto, fim } = await abrir(`#direto=1&dia=${dia}`, d => { localStorage.setItem('jogarena.mudo', '1'); if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
   await pronto(); await p.keyboard.down('ArrowUp'); await p.locator('#esgotou').waitFor({ timeout: 15000 }).catch(() => { throw new Error('o limite nao parou a corrida'); }); await p.keyboard.up('ArrowUp');
@@ -84,5 +89,5 @@ async function limite() {
 }
 try {
   await Promise.all([celular(), mapa()]);
-  if (process.env.SEM_GPU) console.log('--  cerejeira: corrida em 3D nao testada aqui (sem placa de video)'); else await Promise.all([corrida(), limite()]);
+  if (process.env.SEM_GPU) console.log('--  cerejeira: corrida em 3D nao testada aqui (sem placa de video)'); else await Promise.all([corrida(), limite(), erro()]);
 } catch (e) { console.error('FALHOU: cerejeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

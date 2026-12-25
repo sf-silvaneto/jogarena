@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { comTutorialVisto } from './tutorial-visto.mjs';
+import { erroNoMeio } from './erro-de-teste.mjs';
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
@@ -105,6 +106,16 @@ async function descanso() {
   if (jogando > 40) exigir(mexendo > parado * 2, `mexer no mapa pausado desenhou so ${mexendo}`);
   await p.close(); console.log(`ok  pausa: a placa de video descansa (${jogando}, ${parado} e ${mexendo} ao mexer)`);
 }
+// Sair para outro aplicativo pausa; erro que se repete e placa de video que para explicam o que fazer.
+async function erro() {
+  const p = await nav.newPage({ viewport: { width: 320, height: 568 } }), abrirJogo = async () => { await p.goto('about:blank'); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); };
+  const sumir = v => p.evaluate(v => { Object.defineProperty(document, 'hidden', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+  await abrirJogo(); await sumir(true); await sumir(false); exigir(!(await p.evaluate(() => __cw.G.paused)), 'trocar de aplicativo pausou a abertura');
+  await p.click('#jogar'); await p.waitForTimeout(500); await sumir(true); await sumir(false); await p.locator('#pausa').waitFor({ timeout: 8000 }).catch(() => { throw new Error('voltar de outro aplicativo nao mostra a pausa'); });
+  await p.click('#continuar'); await erroNoMeio(p, join(fotos, 'erro-brasa.png')); await p.keyboard.press('Enter'); await p.waitForFunction(() => window.__cw && !document.getElementById('deu-erro'), null, { timeout: 90000 });
+  await abrirJogo(); await p.click('#jogar'); await p.evaluate(() => __cw.R.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()); await p.getByText('O aparelho parou de mostrar o jogo').waitFor({ timeout: 8000 });
+  await p.close(); console.log('ok  brasa: sair pausa, e erro no meio da partida avisa');
+}
 // Partida so com o controle, imitado: comecar, construir, pausar, continuar, perder e jogar de novo.
 async function controle() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), erros = [];
@@ -169,6 +180,7 @@ try {
     controle(),
     chefe(),
     descanso(),
+    erro(),
   ]);
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));

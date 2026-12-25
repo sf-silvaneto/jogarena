@@ -95,3 +95,4 @@
 | 2026-12-24 | #51 | Recomeçar ou sair guarda os pontos; tempo do dia certo em aparelho lento; aviso quando o jogo não baixa |
 | 2026-12-25 | #53 | Avisa a 5 minutos e a 1 minuto do limite do dia; o som desligado vale para todos os jogos |
 | 2026-12-25 | #55 | Não desenha na pausa e usa metade dos quadros na abertura e no resultado |
+| 2026-12-25 | #59 | Erro no meio da volta ou placa de vídeo que para guarda os pontos e mostra o que fazer |

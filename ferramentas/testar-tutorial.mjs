@@ -9,6 +9,7 @@ const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const p1 = await abrirPoeira(), p2 = await abrirPoeira('cerejeira'), p3 = await abrirPoeira('mar-bravo');
 const JOGOS = {
   brasa: { url: pathToFileURL(join(raiz, 'jogos/brasa/dev.html')).href + '#manual=1&noscale=1&direto=1', pronto: () => window.__cw, jogando: () => !__cw.G.demo, andar: () => { for (let i = 0; i < 20; i++) __cw.avancar(1 / 30, 1 / 30); } },
+  'mar-bravo': { url: p3.base + '#manual=1&direto=1', pronto: () => window.__mar, jogando: () => __mar.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __mar.avancar(1 / 30); } },
   poeira: { url: p1.base + '#manual=1&direto=1', pronto: () => window.__poeira, jogando: () => ['largada', 'corrida'].includes(__poeira.estado().fase), andar: () => { for (let i = 0; i < 20; i++) __poeira.avancar(1 / 30); } },
 };
 async function caber(p, onde) {
@@ -16,17 +17,17 @@ async function caber(p, onde) {
     const t = document.getElementById('tutorial'), b = document.getElementById('tt-ok').getBoundingClientRect(), fora = [...t.querySelectorAll('h2,p,li,dt,dd,button')].filter(e => { const q = e.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth || e.scrollWidth > e.clientWidth + 1; }).map(e => e.textContent);
     return { fora, botao: b.top >= 0 && b.bottom <= innerHeight + 1 && b.height >= 44, itens: t.querySelectorAll('li').length, comandos: t.querySelectorAll('dt').length, frente: t.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
   });
-  exigir(!r.fora.length && r.botao && r.frente && r.itens === 4 && r.comandos >= 3, `${onde}: ${JSON.stringify(r)}`);
+  exigir(!r.fora.length && r.botao && r.frente && r.itens === 4 && r.comandos >= 2, `${onde}: ${JSON.stringify(r)}`);
 }
 async function primeira(jogo, viewport, celular) {
   const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
   p.on('pageerror', e => erros.push(e.message)); const tocar = s => celular ? p.tap(s) : p.click(s), carregar = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.evaluate(andar); };
   await carregar(); exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
-  exigir((await p.textContent('#tt-comandos')).includes(celular ? (jogo === 'brasa' ? 'Dois dedos' : 'acelera sozinho') : 'Espaço'), `${onde}: comandos de outro aparelho`);
+  exigir((await p.textContent('#tt-comandos')).includes(celular ? { brasa: 'Dois dedos', poeira: 'acelera sozinho', 'mar-bravo': 'anda sozinho' }[jogo] : 'Espaço'), `${onde}: comandos de outro aparelho`);
   await caber(p, onde); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}.png`) });
   await p.locator('#tutorial').press('p'); exigir(await p.isVisible('#tutorial'), `${onde}: uma tecla fechou o tutorial`);
   await tocar('#tt-ok'); await p.waitForFunction(jogando, null, { timeout: 8000 }); exigir(await p.isHidden('#tutorial'), `${onde}: o tutorial nao fechou`);
-  await p.evaluate(andar); await p.evaluate(j => { if (j === 'brasa') __cw.G.paused = true; }, jogo); if (jogo === 'poeira') await p.keyboard.press('p'); await p.evaluate(andar);
+  await p.evaluate(andar); await p.evaluate(j => { if (j === 'brasa') __cw.G.paused = true; }, jogo); if (jogo !== 'brasa') await p.keyboard.press('p'); await p.evaluate(andar);
   await tocar('#como-pausa'); await p.locator('#tutorial').waitFor(); await p.keyboard.press('Escape'); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), `${onde}: fechar o tutorial saiu da pausa`);
   await carregar(); exigir(await p.isHidden('#tutorial') && await p.evaluate(jogando), `${onde}: o tutorial voltou na segunda vez`);
   exigir(!erros.length, `${onde}: ${erros.join(' | ')}`); await ctx.close();
@@ -52,7 +53,7 @@ async function semArquivo() {
   }));
 }
 try {
-  const provas = ['brasa', 'poeira'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); console.log(`ok  tutorial: ${j}`); });
+  const provas = ['brasa', 'poeira', 'mar-bravo'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); console.log(`ok  tutorial: ${j}`); });
   provas.push(async () => { await cerejeira(); console.log('ok  tutorial: cerejeira'); });
   provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));

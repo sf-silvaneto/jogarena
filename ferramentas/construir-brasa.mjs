@@ -29,9 +29,12 @@ function codigo() {
   exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
   exigir(js.split('/*__TUTORIAL__*/null').length === 2, 'marca __TUTORIAL__ nao encontrada');
   js = js.replace('/*__TUTORIAL__*/null', () => JSON.stringify(JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa));
-  exigir(js.split('/*__ALBUM__*/null').length === 2, 'marca __ALBUM__ nao encontrada');
-  const album = stripTypeScriptTypes(ler(join(raiz, 'jogos', 'album.ts'))), nomes = [...album.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
-  js = js.replace('/*__ALBUM__*/null', () => `(() => {\n${album.replace(/^export /gm, '')}\nreturn { ${nomes.join(', ')} };\n})()`);
+  // Pecas comuns a todos os jogos, que aqui entram no mesmo arquivo.
+  for (const [marca, arquivo] of [['ALBUM', 'album.ts'], ['ERRO', 'erro-no-meio.ts']]) {
+    exigir(js.split(`/*__${marca}__*/null`).length === 2, `marca __${marca}__ nao encontrada`);
+    const peca = stripTypeScriptTypes(ler(join(raiz, 'jogos', arquivo))), nomes = [...peca.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
+    js = js.replace(`/*__${marca}__*/null`, () => `(() => {\n${peca.replace(/^export /gm, '')}\nreturn { ${nomes.join(', ')} };\n})()`);
+  }
   if (dev) js = js.replace('/*__DEV__*/false', 'true');
   return `(function(){\n'use strict';\n${js}\n})();`;
 }
