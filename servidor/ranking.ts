@@ -1,5 +1,5 @@
 // Regras do ranking do desafio do dia. Os endereços ficam em functions/api/.
-import { apelidoValido, sortearApelidos } from './apelidos.ts';
+import { conferirNome, sortearApelidos } from './apelidos.ts';
 import { preparar, type Banco } from './banco.ts';
 
 export interface Contexto {
@@ -19,7 +19,9 @@ const DIAS_DE_CONTA = 365;
 const TAMANHO_DA_LISTA = 50;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600, entrar: 300, salvar: 1200 };
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600, entrar: 300, salvar: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 100 };
+/** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma escola, mas não uma lista inventada. */
+const POR_DIA = new Set<keyof typeof LIMITES>(['nomes']);
 
 /** A mesma conta existe em site/src/desafio.ts e em jogos/brasa/src/63-partida.js. */
 export const diaDeHoje = (agora: number) => Math.floor((agora - 3 * 3_600_000) / 86_400_000);
@@ -82,6 +84,14 @@ export async function lerCorpo(request: Request, tamanho = 1000): Promise<Record
   throw new Falha(400, 'formato', 'Envio em formato errado.');
 }
 
+/** Em IPv6, uma casa recebe milhões de endereços; os quatro primeiros grupos dizem de que conexão se trata. */
+export function rede(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const [antes = '', depois] = ip.toLowerCase().split('::'), a = antes.split(':').filter(Boolean), d = depois?.split(':').filter(Boolean) ?? [];
+  const grupos = depois === undefined ? a : [...a, ...Array<string>(Math.max(0, 8 - a.length - d.length)).fill('0'), ...d];
+  return grupos.slice(0, 4).map(g => g.replace(/^0+(?=.)/, '')).join(':');
+}
+
 /** Conta os envios da conexão sem guardar o IP: só um resumo que perde o sentido quando o sal do dia some. */
 export async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number): Promise<void> {
   const dia = diaDeHoje(agora);
@@ -96,13 +106,14 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
       banco.prepare('DELETE FROM pontos WHERE dia < ?').bind(dia - DIAS_GUARDADOS),
       banco.prepare('DELETE FROM contas WHERE vista < ?').bind(dia - DIAS_DE_CONTA),
       banco.prepare('DELETE FROM sessoes WHERE validade < ?').bind(agora),
+      banco.prepare('DELETE FROM codigos WHERE ate < ?').bind(agora),
     ]);
     sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   }
-  const hora = Math.floor(agora / 3_600_000), ip = request.headers.get('cf-connecting-ip') ?? 'local';
+  const hora = POR_DIA.has(tipo) ? 0 : Math.floor(agora / 3_600_000), ip = rede(request.headers.get('cf-connecting-ip') ?? 'local');
   const chave = (await resumo(`${sal?.sal}|${ip}|${tipo}|${hora}`)).slice(0, 32);
   const r = await banco.prepare('INSERT INTO limites (dia, chave, vezes) VALUES (?, ?, 1) ON CONFLICT (dia, chave) DO UPDATE SET vezes = vezes + 1 RETURNING vezes').bind(dia, chave).first<{ vezes: number }>();
-  if ((r?.vezes ?? 0) > LIMITES[tipo]) throw new Falha(429, 'limite', 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
+  if ((r?.vezes ?? 0) > LIMITES[tipo]) throw new Falha(429, 'limite', POR_DIA.has(tipo) ? 'Muita gente já entrou hoje no ranking por esta conexão. Tente amanhã ou por outra internet.' : 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
 }
 
 /** Começo da partida: o servidor marca a hora, para conferir a duração no fim. */
@@ -117,17 +128,19 @@ export const comecarPartida = atender({ ligado: false }, async ({ request }, ban
 
 export const enviarPontos = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), corpo = await lerCorpo(request);
-  const { partida, jogador, apelido, onda } = corpo;
+  const { partida, jogador, onda } = corpo, conferido = conferirNome(corpo.apelido);
   if (!codigoValido(partida) || !codigoValido(jogador) || typeof onda !== 'number' || !Number.isInteger(onda) || onda < 1 || onda > 999) throw new Falha(400, 'dados', 'Pontuação em formato errado.');
-  if (!apelidoValido(apelido)) throw new Falha(422, 'apelido', 'Escolha um dos nomes oferecidos.');
+  if ('motivo' in conferido) throw new Falha(422, 'apelido', conferido.motivo);
+  const apelido = conferido.nome;
   await limitar(banco, request, 'pontos', agora);
 
   const p = await banco.prepare('SELECT dia, inicio, usada FROM partidas WHERE id = ?').bind(partida).first<{ dia: number; inicio: number; usada: number }>();
   if (!p || p.usada || agora - p.inicio > PARTIDA_MAIS_LONGA) throw new Falha(409, 'partida', 'Esta partida não vale mais para o ranking. Jogue de novo.');
   const quem = await resumo(`jogarena|${jogador}`), segundos = Math.round((agora - p.inicio) / 1000);
-  const dono = await banco.prepare('SELECT jogador FROM pontos WHERE dia = ? AND apelido = ?').bind(p.dia, apelido).first<{ jogador: string }>();
+  const dono = await banco.prepare('SELECT jogador FROM pontos WHERE dia = ? AND apelido = ? COLLATE NOCASE AND jogador <> ?').bind(p.dia, apelido, quem).first<{ jogador: string }>();
   const nomeOcupado = () => new Falha(409, 'apelido-ocupado', 'Alguém já entrou hoje com esse nome. Escolha outro.');
-  if (dono && dono.jogador !== quem) throw nomeOcupado();
+  if (dono) throw nomeOcupado();
+  if (!(await banco.prepare('SELECT 1 AS ja FROM pontos WHERE dia = ? AND jogador = ?').bind(p.dia, quem).first())) await limitar(banco, request, 'nomes', agora);
 
   const situacao = segundos < tempoMinimo(onda) || onda > ONDA_INCOMUM ? 'suspeita' : 'valida';
   let marcada: { results: unknown[] } | undefined;

@@ -54,7 +54,7 @@ export function RankingDeHoje() {
   if (estado.fase !== 'pronto' || !estado.dados.ligado) return null;
   return (
     <section className="ranking" aria-labelledby="ranking">
-      <h2 id="ranking">Ranking de hoje</h2>
+      <h2 id="ranking">Ranking de hoje do Brasa</h2>
       <Lista dados={estado.dados} limite={5} />
       <a className="ajuda" href="/ranking/">Ver o ranking completo</a>
     </section>

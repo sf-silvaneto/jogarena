@@ -33,6 +33,10 @@ As regras ficam em `jogos/album.ts`, usado pelo site, pelo Poeira, pelo Cerejeir
 - **Onde fica:** só no aparelho, em `jogarena.album`, `<jogo>.desafio`, `jogarena.favoritos` e `jogarena.ultimo`. Quem entende de programação consegue mudar as próprias cartas; elas não valem nada fora dali.
 - **Mudar o conjunto:** não troque um `id` existente, porque ele está guardado nos aparelhos. O desenho de um bicho fica em `public/img/cartas/<id>.svg`.
 
+## Código do progresso
+
+`servidor/codigos.ts` guarda a cópia por 24 horas; as letras que se confundem (0, O, 1, I, 5, S) ficam de fora. Cada conexão abre até 60 códigos por hora, para ninguém ficar chutando. O texto comprido de `paraCodigo` continua valendo como reserva que não vence e nos links antigos.
+
 ## Portal
 
 React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.mjs` gera cada página já em HTML dentro de `public/` (bom para o Google e para abrir rápido) e o React assume no navegador.

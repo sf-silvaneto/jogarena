@@ -9,7 +9,7 @@ export function Privacidade() {
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Privacidade</h1>
         <p>Você joga sem cadastro e sem dizer quem é. Entrar com Google é uma escolha. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
-        <p>Atualizada em 24 de dezembro de 2026.</p>
+        <p>Atualizada em 25 de dezembro de 2026.</p>
 
         <h2>Se você só joga</h2>
         <p>Estas coisas ficam guardadas só no seu aparelho, e a Jogarena só recebe alguma se você <a href="#conta">entrar com Google</a>:</p>
@@ -35,6 +35,9 @@ export function Privacidade() {
         <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e não há perfil público.</p>
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
 
+        <h2 id="codigo">Código para outro aparelho</h2>
+        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu e favoritos, para o outro aparelho buscar. Não vai nome nem nada que diga quem é você. Quem tiver o código consegue ver essa cópia. Ele deixa de valer em 24 horas, e a cópia é apagada quando alguém volta a usar o serviço depois disso.</p>
+
         <h2>Contagem de partidas</h2>
         <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo. Se a contagem estiver ligada, nós somamos um; se não, nada é guardado. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
 
@@ -42,16 +45,16 @@ export function Privacidade() {
         <p>Ao começar o desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
         <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
         <ul>
-          <li>o nome sorteado que você escolheu, como “Capivara Veloz 42”, e a sua onda, que ficam visíveis para todos no dia;</li>
+          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, e a sua onda, que ficam visíveis para todos no dia;</li>
           <li>a hora e a duração da partida, que só nós vemos;</li>
           <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
         </ul>
-        <p>Apagamos tudo isso cerca de sete dias depois. Não pedimos nome de verdade, idade, foto, telefone nem lugar.</p>
-        <p>Para barrar abusos no ranking e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no dia seguinte.</p>
+        <p>Apagamos tudo isso cerca de sete dias depois. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
+        <p>Para barrar abusos no ranking e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
 
         <h2>Por que podemos usar esses dados</h2>
-        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso os nomes são sorteados e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
+        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
 
         <h2>Quem mais participa</h2>
         <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. O banco de dados fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
@@ -62,10 +65,10 @@ export function Privacidade() {
         <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
         <ul>
           <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil público, comentário nem mensagem entre jogadores.</li>
-          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer, e os nomes são sorteados. Não dá para escrever nome, telefone ou ofensa.</li>
+          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas nenhum filtro é perfeito: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/sobre/#denuncias">avisem</a> se virem algo errado.</li>
           <li><strong>Conta:</strong> não é preciso ter. Quem entra com Google não nos passa nome, e-mail nem idade; com menos de 16 anos, entre junto com um responsável.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
-          <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e não há prêmio por jogar todos os dias. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
+          <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e nenhum prêmio exige jogar dias seguidos: os dias em que você vence somam no seu ritmo. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
           <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia. Poeira e Cerejeira Drift são corridas de carro, sem outras pessoas na pista. Mar Bravo é um resgate em um temporal, e ninguém se fere.</li>
         </ul>
         <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>

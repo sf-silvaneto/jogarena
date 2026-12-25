@@ -27,11 +27,14 @@ O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver 
 | `GET /api/ranking` | Lista de hoje, até 50 nomes |
 | `POST /api/jogadas` | Soma uma partida do jogo, sem dizer de quem |
 | `GET /api/jogadas` | Mais jogados hoje, na semana, no mês, no ano e desde o começo |
+| `POST /api/codigo` | Guarda uma cópia do progresso por 24 horas e devolve um código de 6 letras. Só precisa do `BANCO` |
+| `POST /api/codigo/abrir` | Entrega a cópia a quem tem o código |
 | `DELETE /api/jogador` | Apaga os pontos de quem tem o código do aparelho |
 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
 - **Mais jogados:** as regras ficam em `servidor/jogadas.ts`. Cada jogo avisa ao começar a partida (`jogos/contar.ts` e `64-*.js` do Brasa), no máximo uma vez por minuto. Jogo novo entra em `JOGOS`; o teste cobra. Começou a contar quando o banco foi ligado.
-- **Nomes:** são sorteados de uma lista fechada. O escopo previa apelido digitado com filtro; a lista evita ofensa, nome real e telefone, e dispensa moderar texto.
+- **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, telefone, ano e nome que finge ser do site. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
+- **Limite por conexão:** até 100 pessoas novas por dia, com folga para uma escola. Quem já entrou continua melhorando a marca. Em IPv6, vale a casa inteira (/64).
 - **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Onda alcançada mais rápido do que seria possível, ou acima de 60, fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
 - **Dados:** pontos saem depois de 7 dias; partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BICHOS, conferirRecordes, CONQUISTAS, diasSeguidos } from '../../../jogos/album';
-import { apagarDoAparelho, deCodigo, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
+import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
+import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
 import { useSementeDoDia } from '../desafio';
 import { jogos, type JogoPronto } from '../jogos';
@@ -132,9 +133,57 @@ function Conta() {
   );
 }
 
+const curto = (texto: string) => /^[2-9A-Z]{6}$/.exec((/codigo=([\w-]+)/.exec(texto)?.[1] ?? texto).toUpperCase().replace(/[\s-]/g, ''))?.[0] ?? '';
+const SEM_REDE = 'Não deu para falar com o servidor. Confira a internet e tente de novo.';
+async function pedirCodigo(endereco: string, corpo: unknown): Promise<RespostaCodigo> {
+  const r = await chamar('POST', endereco, corpo), d = (await r.json()) as RespostaCodigo & { erro?: { mensagem: string } };
+  if (d.erro) throw new Error(d.erro.mensagem);
+  if (!d.ligado) throw new Error('O código curto está fora do ar. Use a cópia de reserva.');
+  return d;
+}
+const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) ? e.message : SEM_REDE);
+
+function LevarDaqui({ p }: { p: Dados }) {
+  const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [ocupado, setOcupado] = useState(false);
+  // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
+  const reserva = paraCodigo(p), vale = feito && feito.de === reserva ? feito : null;
+  async function criar() {
+    setOcupado(true); setRecado('');
+    try { const d = await pedirCodigo('/api/codigo', { progresso: p }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: reserva }); } catch (e) { setRecado(motivo(e)); }
+    setOcupado(false);
+  }
+  async function copiar(texto: string, ok: string) {
+    try { await navigator.clipboard.writeText(texto); setRecado(ok); } catch { setRecado('O navegador não deixou copiar.'); }
+  }
+  return (
+    <>
+      <p>Crie um código de 6 letras e digite no outro aparelho. Ele vale por um dia.</p>
+      <div role="status">
+        {vale && (
+          <>
+            <p className="codigo-curto" translate="no" aria-label={[...vale.codigo].join(' ')}>{vale.codigo.slice(0, 3)} {vale.codigo.slice(3)}</p>
+            <p>Vale até {new Date(vale.ate).toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}. Só passe para quem pode ver o seu progresso.</p>
+          </>
+        )}
+      </div>
+      <p className="acoes">
+        {vale ? (
+          <>
+            <a className="botao" href={`https://wa.me/?text=${encodeURIComponent(`Meu código da Jogarena: ${vale.codigo}. Abra no outro aparelho: ${location.origin}/progresso/#codigo=${vale.codigo}`)}`} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
+            <button type="button" className="simples" onClick={() => void copiar(vale.codigo, 'Código copiado.')}>Copiar</button>
+          </>
+        ) : <button type="button" className="botao" disabled={ocupado} onClick={() => void criar()}>{ocupado ? 'Criando…' : 'Criar código'}</button>}
+      </p>
+      <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu.')}>Copiar reserva que não vence</button></p>
+      <p className="recado" role="status">{recado}</p>
+    </>
+  );
+}
+
 function Codigo({ p }: { p: Dados | null }) {
-  const [texto, setTexto] = useState(''), [aviso, setAviso] = useState(''), [copiado, setCopiado] = useState('');
-  const titulo = useRef<HTMLHeadingElement>(null), meu = p && !vazio(p) ? paraCodigo(p) : '', chegou = texto.trim() ? deCodigo(texto) : null;
+  const [texto, setTexto] = useState(''), [aviso, setAviso] = useState(''), [achado, setAchado] = useState<{ codigo: string; p?: Dados; erro?: string } | null>(null);
+  const titulo = useRef<HTMLHeadingElement>(null), pequeno = curto(texto), busca = achado?.codigo === pequeno ? achado : null;
+  const chegou = pequeno ? busca?.p ?? null : texto.trim() ? deCodigo(texto) : null;
   useEffect(() => {
     const abrir = () => {
       if (!location.hash.startsWith('#codigo=')) return;
@@ -146,35 +195,29 @@ function Codigo({ p }: { p: Dados | null }) {
     window.addEventListener('hashchange', abrir);
     return () => window.removeEventListener('hashchange', abrir);
   }, []);
-  async function copiar() {
-    try { await navigator.clipboard.writeText(meu); setCopiado('Código copiado. Cole no outro aparelho.'); }
-    catch { setCopiado('O navegador não deixou copiar. Use o botão do WhatsApp.'); }
-  }
-  const zap = meu && `https://wa.me/?text=${encodeURIComponent(`Meu progresso na Jogarena. Abra no outro aparelho: ${location.origin}/progresso/#codigo=${meu}`)}`;
+  useEffect(() => {
+    if (!pequeno) return;
+    let vale = true;
+    pedirCodigo('/api/codigo/abrir', { codigo: pequeno }).then(d => { if (vale) setAchado({ codigo: pequeno, p: limpar(d.progresso) }); }, e => { if (vale) setAchado({ codigo: pequeno, erro: motivo(e) }); });
+    return () => { vale = false; };
+  }, [pequeno]);
   return (
     <section className="cartao" aria-labelledby="codigo">
       <h2 id="codigo">Leve por código, sem conta</h2>
       <div className="lados">
         <div>
           <h3>Deste aparelho para outro</h3>
-          {meu ? (
-            <>
-              <p>Mande o link para você mesmo e abra no outro aparelho. Serve também de cópia, caso você limpe o navegador.</p>
-              <p className="acoes">
-                <a className="botao" href={zap} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
-                <button type="button" className="simples" onClick={() => void copiar()}>Copiar código</button>
-              </p>
-              <p className="recado" role="status">{copiado}</p>
-            </>
-          ) : <p>Ainda não há o que levar. Jogue uma partida, e o código aparece aqui.</p>}
+          {p && !vazio(p) ? <LevarDaqui p={p} /> : <p>Ainda não há o que levar. Jogue uma partida, e o código aparece aqui.</p>}
         </div>
         <div>
           <h3 ref={titulo} tabIndex={-1}>De outro aparelho para este</h3>
-          <label htmlFor="colar">Cole o código ou o link</label>
-          <textarea id="colar" rows={3} spellCheck={false} autoComplete="off" autoCapitalize="off" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
+          <label htmlFor="colar">Digite o código</label>
+          <input id="colar" type="text" placeholder="K7M 4P9" spellCheck={false} autoComplete="off" autoCapitalize="characters" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
           <div role="status">
+            {pequeno && !busca && <p>Procurando…</p>}
+            {busca?.erro && <p>{busca.erro}</p>}
             {chegou && !vazio(chegou) && <p>Este código traz: {descrever(chegou)}. Dos dois, fica o melhor resultado.</p>}
-            {texto.trim() && (!chegou || vazio(chegou)) && <p>Este código está incompleto ou vazio. Copie tudo de novo no outro aparelho.</p>}
+            {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números. A cópia de reserva precisa estar inteira.</p>}
             {aviso && <p className="recado">{aviso}</p>}
           </div>
           {chegou && !vazio(chegou) && <p className="acoes"><button type="button" className="botao" onClick={() => { const ok = receber(chegou); if (ok) setTexto(''); setAviso(ok ? 'Pronto! O progresso já está neste aparelho.' : SEM_GUARDAR); }}>Juntar com o meu</button></p>}
@@ -210,7 +253,7 @@ function Apagar() {
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
           <div className="pergunta" role="group" aria-label="Apagar deste navegador">
-            <p>Apagar tudo? Isso não tem volta. Se quiser guardar uma cópia, copie antes o código logo acima.</p>
+            <p>Apagar tudo? Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
             <div className="acoes">
               <button type="button" className="botao" disabled={ocupado} onClick={() => void apagar()}>Sim, apagar tudo</button>
               <button type="button" className="simples" disabled={ocupado} autoFocus onClick={() => setPerguntar(false)}>Cancelar</button>

@@ -1,9 +1,10 @@
 // Testa o servidor do ranking sem navegador: regras, trapaca, limites e apagar.
 import { abrirBanco } from './banco-local.mjs';
-import { apelidoValido, sortearApelidos } from '../servidor/apelidos.ts';
+import { conferirNome, sortearApelidos } from '../servidor/apelidos.ts';
+import { abrirCodigo, criarCodigo } from '../servidor/codigos.ts';
 import { chaves, contarJogada, JOGOS, verJogadas } from '../servidor/jogadas.ts';
 import { jogos } from '../site/src/jogos.ts';
-import { apagarJogador, comecarPartida, diaDeHoje, enviarPontos, tempoMinimo, verRanking } from '../servidor/ranking.ts';
+import { apagarJogador, comecarPartida, diaDeHoje, enviarPontos, rede, tempoMinimo, verRanking } from '../servidor/ranking.ts';
 
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const relogio = Date.now; let agora = Date.parse('2027-01-10T15:00:00Z'); Date.now = () => agora;
@@ -20,8 +21,9 @@ async function jogar(quem, apelido, onda, dura = 600) { const { partida } = awai
 try {
   // Sem banco: tudo responde "desligado", sem erro.
   for (const [f, m] of [[verRanking, 'GET'], [comecarPartida, 'POST'], [enviarPontos, 'POST'], [apagarJogador, 'DELETE'], [verJogadas, 'GET'], [contarJogada, 'POST']]) { const r = await pedir(f, {}, { method: m, env: {} }); exigir(r.status === 200 && r.ligado === false, 'sem banco deveria estar desligado'); }
-  exigir(sortearApelidos(3000).every(apelidoValido), 'apelido sorteado foi recusado');
-  for (const a of ['Fulano', 'Tatu Veloz 24', 'Tatu Veloz 5', 'Tatu Veloz 420', 'tatu Veloz 42', 'Tatu Veloz 42 x', '<b>', '', null, 7, ['Tatu']]) exigir(!apelidoValido(a), `aceitou o apelido ${a}`);
+  exigir(sortearApelidos(3000).every(a => conferirNome(a).nome === a), 'apelido sorteado foi recusado');
+  for (const [a, n] of [['  Rei   do Drift ', 'Rei do Drift'], ['João 7', 'João 7'], ['Aviador', 'Aviador'], ['Temporada 7', 'Temporada 7'], ['Culinária', 'Culinária'], ['Computador', 'Computador'], ['Tatu Veloz 24', 'Tatu Veloz 24']]) exigir(conferirNome(a).nome === n, `recusou o nome ${a}`);
+  for (const a of ['Zé', 'x'.repeat(21), 'p0rra', 'caraaalho', 'C-u', 'm e r d a', 'v1ado', 'Admin 1', 'Jogarena', '<b>oi', 'oi@x.com', 'Ana 2010', 'A 11987654321', '12 34', 'Rei 88', 'Р\u0430ulo', 'a\u202eb c', '', null, 7, ['Tatu']]) exigir(conferirNome(a).motivo, `aceitou o nome ${a}`);
   const tempos = { 5: 24, 10: 86, 15: 155, 20: 240 }; for (const [o, t] of Object.entries(tempos)) exigir(tempoMinimo(+o) < t * .75, `tempo minimo apertado na onda ${o}`);
 
   // Ordem: onda maior primeiro; no empate, quem chegou antes. Vale a melhor do dia.
@@ -69,6 +71,19 @@ try {
   const soBanco = { env: { BANCO: abrirBanco() } };
   for (const [f, m, c] of [[verRanking, 'GET'], [comecarPartida, 'POST', { semente: diaDeHoje(agora) }], [enviarPontos, 'POST', ok]]) { const x = await pedir(f, c, { method: m, ...soBanco }); exigir(x.status === 200 && x.ligado === false, 'o ranking abriu sem RANKING=ligado'); }
   exigir((await pedir(contarJogada, { jogo: 'brasa' }, soBanco)).ligado && (await pedir(verJogadas, null, { method: 'GET', ...soBanco })).periodos.hoje[0].vezes === 1 && (await pedir(apagarJogador, { jogador: cod('a') }, { method: 'DELETE', ...soBanco })).ligado, 'so com o banco, os mais jogados ou o apagar nao funcionam');
+  // Codigo curto: vai e volta, aceita minuscula e espaco, vence em um dia, some do banco e nao da para ficar chutando.
+  { const eu = { recordes: { brasa: 12 }, cartas: { onca: diaDeHoje(agora) } }, c = await pedir(criarCodigo, { progresso: eu }, soBanco);
+    exigir(c.status === 201 && /^[2-9A-Z]{6}$/.test(c.codigo), 'codigo errado: ' + JSON.stringify(c));
+    const x = await pedir(abrirCodigo, { codigo: c.codigo.slice(0, 3).toLowerCase() + ' ' + c.codigo.slice(3) }, soBanco); exigir(x.progresso.recordes.brasa === 12 && x.progresso.cartas.onca, 'o codigo nao trouxe o progresso');
+    exigir((await pedir(criarCodigo, { progresso: {} }, soBanco)).status === 400 && (await pedir(criarCodigo, {}, { env: {} })).ligado === false && (await pedir(abrirCodigo, {}, { env: {} })).ligado === false, 'codigo vazio ou sem banco');
+    for (const t of ['ZZZZZZ', '', null, "' OR 1=1", 'x'.repeat(50)]) exigir((await pedir(abrirCodigo, { codigo: t }, soBanco)).status === 404, 'abriu um codigo inventado');
+    let u; for (let i = 0; i < 61; i++) u = await pedir(abrirCodigo, { codigo: 'ZZZZZZ' }, { ...soBanco, ip: '9.9.9.9' }); exigir(u.status === 429, 'deu para chutar codigos sem limite');
+    seg(86401); exigir((await pedir(abrirCodigo, { codigo: c.codigo }, soBanco)).status === 404, 'o codigo nao venceu'); exigir((await soBanco.env.BANCO.prepare('SELECT COUNT(*) n FROM codigos').first()).n === 0, 'o codigo vencido continuou no banco'); }
+  // Uma conexao nao enche o ranking: cem pessoas novas por dia. Quem ja entrou continua melhorando. Em IPv6, vale a casa inteira.
+  { const antes = banco; banco = abrirBanco(); let ultimo; const env = { BANCO: banco, RANKING: 'ligado' }, um = async (i, ip) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip, env }); seg(30); return pedir(enviarPontos, { partida, jogador: i.toString(16).padStart(32, '0'), apelido: `Turma ${String.fromCharCode(65 + i % 26)}Z${String.fromCharCode(65 + Math.floor(i / 26))}`, onda: 3 }, { ip, env }); };
+    for (let i = 0; i < 101; i++) ultimo = await um(i, `2001:db8:1:2::${(i + 1).toString(16)}`); const total = (await pedir(verRanking, null, { method: 'GET', env })).total; exigir(ultimo.status === 429 && total === 100, `uma conexao pos ${total} nomes: ${JSON.stringify(ultimo)}`);
+    exigir((await um(5, '2001:db8:1:2::9')).status === 201 && (await um(200, '2001:db8:1:3::9')).status === 201, 'barrou quem ja estava ou outra casa'); banco = antes; }
+  exigir(rede('1.2.3.4') === '1.2.3.4' && rede('2001:db8::1') === '2001:db8:0:0' && rede('2001:0db8:1:2:3:4:5:6') === '2001:db8:1:2', 'rede errada');
   // Mais jogados: soma por periodo no horario de Brasilia, com a semana comecando na segunda.
   exigir(JSON.stringify(jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()) === JSON.stringify([...JOGOS].sort()), 'JOGOS do servidor difere de site/src/jogos.ts');
   const as = t => { agora = Date.parse(t); }, contar1 = (jogo, op) => pedir(contarJogada, { jogo }, op), total = async p => Object.fromEntries((await pedir(verJogadas, null, { method: 'GET' })).periodos[p].map(l => [l.jogo, l.vezes]));

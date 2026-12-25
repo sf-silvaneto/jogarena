@@ -32,6 +32,7 @@ const UI = (() => {
 
   function initUI() {
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
+    mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
     const mk = (seg, col) => {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((seg + 1) * 6), 3)); const idx = [];
@@ -145,6 +146,9 @@ const UI = (() => {
   }
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
   let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
+  /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
+  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.textContent = FX.suave ? 'Clarões suaves' : 'Clarões normais'; b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.textContent = vibra ? 'Vibração ligada' : 'Vibração desligada'; b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
   function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }

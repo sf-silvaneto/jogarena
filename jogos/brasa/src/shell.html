@@ -10,7 +10,14 @@
 <meta property="og:title" content="Brasa: defenda o fogo">
 <meta property="og:description" content="Construa torres e segure as ondas de monstros. Grátis, no celular ou no computador.">
 <meta property="og:url" content="https://jogarena.pages.dev/jogar/brasa/">
-<meta property="og:image" content="https://jogarena.pages.dev/capa-brasa.jpg">
+<meta property="og:image" content="https://jogarena.pages.dev/img/capa-brasa-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monstro de ossos atacando a torre do fogo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jogarena">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jogarena.pages.dev/jogar/brasa/">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,7 +40,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
 #tela [hidden],#tela[hidden]{display:none!important}
 #tela>div{width:100%;max-width:27em;margin:auto auto 0}
-#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>p{flex:1 1 100%}#tela #rk-nome{font-size:20px;font-weight:750;color:#ffd9a8}
+#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>:is(p,label){flex:1 1 100%}#tela #rk-nome{box-sizing:border-box;flex:1 1 210px;min-width:0;min-height:48px;padding:0 12px;border:2px solid #ffd9a880;border-radius:6px;background:#05060c;color:#ffd9a8;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
 #rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}#rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffd9a8;color:#1a0d05;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}#rk-entrar:hover{background:#fff0dc}#rk-entrar:disabled{opacity:.6;cursor:default}
 #tela #rk-privado{margin-top:8px;font-size:14px;color:#c9bda6}#rk-aviso{font-weight:650}#rk-aviso:not(:empty){padding-top:8px}#ranking a{color:#ffd9a8;text-underline-offset:3px}#rk-ver{display:inline-flex;align-items:center;min-height:44px}#ranking :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #tela h1{margin:0;font-size:clamp(64px,17vmin,132px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
@@ -63,7 +70,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-passos strong{display:block;color:#ffd9a8;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#0a0c14}
-#tutorial .forte,#como-jogar,#como-pausa,#vibra,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
+#tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
@@ -81,11 +88,11 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
 <section id="ranking" aria-label="Ranking de hoje" hidden>
 <div id="rk-escolha">
-<p>Entre no ranking de hoje como</p>
-<strong id="rk-nome" aria-live="polite" translate="no"></strong>
-<button id="rk-trocar" type="button">Outro nome</button>
+<label for="rk-nome">Seu nome no ranking de hoje</label>
+<input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
+<button id="rk-trocar" type="button">Sugerir outro</button>
 <button id="rk-entrar" type="button">Entrar no ranking</button>
-<p id="rk-privado">Só aparecem este nome e a sua onda. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p>
+<p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p>
 </div>
 <p id="rk-aviso" role="status"></p>
 <a id="rk-ver" href="/ranking/" hidden>Ver o ranking</a>
@@ -105,6 +112,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
 <button id="como-pausa" type="button">Como jogar</button>
 <button id="vibra" type="button" aria-pressed="true" hidden>Vibração ligada</button>
+<button id="claroes" type="button" aria-pressed="false">Clarões normais</button>
 <button id="encerrar" type="button">Encerrar partida</button>
 <button id="som" type="button">Som</button>
 <a id="sair" href="/">Sair para a Jogarena</a>

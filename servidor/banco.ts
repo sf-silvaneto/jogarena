@@ -36,6 +36,9 @@ const tabelas = [
   `CREATE INDEX IF NOT EXISTS contas_vista ON contas (vista)`,
   `CREATE TABLE IF NOT EXISTS sessoes (chave TEXT PRIMARY KEY, conta TEXT NOT NULL, validade INTEGER NOT NULL) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS sessoes_conta ON sessoes (conta)`,
+  // Progresso à espera do outro aparelho. "ate" é a hora em que o código deixa de valer.
+  `CREATE TABLE IF NOT EXISTS codigos (codigo TEXT PRIMARY KEY, progresso TEXT NOT NULL, ate INTEGER NOT NULL) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS codigos_ate ON codigos (ate)`,
   // Contagem por conexão. A chave é embaralhada com o sal do dia, que é apagado no dia seguinte.
   `CREATE TABLE IF NOT EXISTS sais (dia INTEGER PRIMARY KEY, sal TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS limites (
