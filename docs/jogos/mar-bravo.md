@@ -1,0 +1,117 @@
+# Mar Bravo
+
+## Em resumo
+
+| | |
+| --- | --- |
+| O que é | Resgate pescadores em um temporal e leve todos ao farol, em 2 minutos e meio |
+| Categoria | A criar: Aventura |
+| Onde funciona | A meta é celular, computador e controle |
+| Pontuação | Pescadores entregues no farol |
+| Endereço | `/jogar/mar-bravo/`, só na prévia e sem link no site |
+| Tarefa | #37 |
+| Situação | Fase 3: primeira versão jogável, esperando o teste em celular |
+
+## Origem e licença
+
+- **Original:** [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye, commit `d19e7d5`
+- **Licença:** MIT, conferida no repositório em 2026-12-24. O three.js, que vai junto, também é MIT.
+- **Imagens:** são quatro (espuma, respingo, metal e céu). A licença cobre o repositório inteiro, mas o autor não diz de onde elas vieram. Por segurança, refaça as quatro ou pergunte a ele antes de publicar.
+- **Atenção:** o site do autor é mais novo que o repositório, com anúncios e medição de visitas. Só o que está no repositório tem a licença confirmada.
+- **Caminho sugerido:** adaptar inteiro e criar as regras do jogo. O mar, o barco e o som estão prontos e são o que há de mais difícil.
+
+## Análise do jogo bruto
+
+| Olhei | O que encontrei | O que fazer |
+| --- | --- | --- |
+| Licença | MIT; origem das quatro imagens não informada | Publicar o aviso e refazer as imagens |
+| Marcas | Nenhuma encontrada | Trocar o nome |
+| Conteúdo | Sem violência, compra ou conversa. Tem relâmpagos, mar escuro e uma onda de mais de 100 m | Relâmpago fraco por padrão, por causa de quem tem epilepsia fotossensível; opção de menos balanço |
+| Dados | O código do repositório não envia nada; guarda uma preferência no aparelho | Manter assim |
+| Peso | 1,8 MB em imagens, mais o código. O site do autor, em outra versão, baixou cerca de 3,4 MB | Cabe no celular; dá para reduzir |
+| Aparelhos | Teclado, mouse e toque. Não tem controle | Criar o controle; simplificar o toque |
+| Desempenho | No computador do dono, com placa dedicada, sobra. Em tamanho de celular, com o processador quatro vezes mais lento, manteve 60 quadros | A placa de vídeo do celular não foi medida: é o maior risco |
+| Qualidade | Escolhe a resolução uma vez e não ajusta depois | Baixar sozinho em aparelho fraco |
+| Pontuação | Não há objetivo, fim nem pontos | Criar tudo |
+| Código | TypeScript organizado, com física separada do desenho e 20 testes | Aproveitar os testes; a mesma semente dá o mesmo mar, o que serve ao desafio do dia |
+
+## O que mudou
+
+**Saiu**
+
+- Onda de mais de 100 m, baleia, águas-vivas e ruínas
+- As quatro imagens do original: agora a placa de vídeo desenha as nossas ao abrir, sem baixar nada
+- Navegação automática, câmera livre, joystick, textos em inglês e encontros raros
+
+**Entrou**
+
+- **Partida de resgate:** quatro botes no mar, quatro lugares no barco e um farol. Cada pessoa além da primeira na mesma viagem dá 4 segundos, até 30 por partida.
+- **Ninguém se fere:** quem espera demais é buscado por outro barco e só não conta. Bater nas pedras só freia.
+- **Placas** que apontam os três botes mais próximos e o farol, mesmo fora da tela
+- **Toque:** o barco anda sozinho; a pessoa vira e freia. Teclado e controle também funcionam.
+- **Conforto:** um clarão lento e fraco por relâmpago, que dá para desligar, e a opção "Mar mais calmo". As duas começam no modo tranquilo em quem pede menos movimento no aparelho.
+- **Qualidade automática:** em aparelho lento, a imagem perde pontos, as ondas miúdas são calculadas em menos quadros e a chuva some
+- Pausa, tutorial, recorde, limite diário e convite pelo WhatsApp
+
+### Por que resgate
+
+As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-se na hora e dá vontade de contar para alguém.
+
+## Cara da Jogarena
+
+- **Nome:** Mar Bravo, escolhido pelo dono. Uma busca simples não achou jogo com ele; falta conferir no INPI.
+- **Barco:** azul, vermelho e amarelo, com o vira-lata caramelo na popa, onde a câmera alcança, e não na proa
+- **Lugar:** farol listrado de vermelho e branco. Faltam outras ilhas e um litoral reconhecível.
+
+## Fases
+
+- [x] 0. Escolha: abre uma categoria nova e tem um visual que chama atenção
+- [x] 1. Análise do bruto: resgate, com o nome Mar Bravo
+- [x] 2. Base rodando
+- [ ] 3. Melhorias: feitas em parte; esperam o teste em celular
+- [ ] 4. Cara da Jogarena
+- [ ] 5. Portal
+- [ ] 6. Testes
+- [ ] 7. Publicação e depois
+
+## Medições
+
+No Chrome do computador do dono, em 2026-12-24, com o processador freado de propósito. A placa de vídeo continua sendo a do computador, então isto não substitui um celular de verdade.
+
+| Situação | Tempo por quadro |
+| --- | --- |
+| Computador | 4 a 8 ms |
+| Tamanho de celular, processador 4 vezes mais lento | 21 ms |
+| Tamanho de celular, processador 8 vezes mais lento | 46 ms |
+
+## Pendências
+
+- Testar em um Android simples e em um iPhone **antes** de seguir. Se ficar lento, simplificar o mar
+- Ajustar duração, distância dos botes e velocidade depois que o dono jogar
+- Conferir o nome no INPI
+- Classificação indicativa, antes de publicar
+- Fase 5: página, capa, desafio do dia, cartas e contagem em Mais jogados
+
+## Como funciona por dentro
+
+Em `jogos/mar-bravo/src/`:
+
+| Arquivo | Cuida de |
+| --- | --- |
+| `jogo.ts` | Partida, telas, câmera, placas e qualidade |
+| `resgate.ts` | As regras, sem desenho; a mesma semente dá os mesmos botes |
+| `comandos.ts` | Toque, teclado e controle |
+| `mundo.ts` | Farol, botes, pescadores, caramelo e luzes |
+| `texturas.ts` | As quatro imagens, desenhadas ao abrir |
+| `nucleo/` | O que veio do Storm Passage: mar, física do barco, chuva, respingos, som e efeitos |
+
+As ondas são calculadas no processador e usadas tanto pelo barco quanto pelo desenho. O tempo de jogo do dia vem de `jogos/poeira/src/tempo.ts`.
+
+O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(segundos)` joga sozinho.
+
+## Histórico
+
+| Data | Tarefa | Mudança |
+| --- | --- | --- |
+| 2026-12-24 | #35 | Fases 0 e 1: escolha e análise |
+| 2026-12-24 | #37 | Primeira versão jogável, na prévia |

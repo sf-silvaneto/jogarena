@@ -58,6 +58,6 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Depois
 
-- [ ] Barco na tempestade
+- [ ] Mar Bravo, o antigo Barco na tempestade: primeira versão na prévia, falta testar em celular
 - [ ] Surfe original
 - [ ] Ladeira original
