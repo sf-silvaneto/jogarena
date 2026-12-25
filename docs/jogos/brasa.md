@@ -150,3 +150,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-24 | antes da numeração | Entrada no site, desafio do dia e ranking |
 | 2026-12-24 | #51 | Bases visíveis na neve, Rio de Lava mais claro, velocidade não tira da pausa, atalhos do navegador ignorados e meta do dia na abertura |
 | 2026-12-25 | #53 | Avisa a 5 minutos e a 1 minuto do limite do dia; o som desligado vale para todos os jogos |
+| 2026-12-25 | #55 | Pausa e abertura gastam menos, regras do fogo e do ouro explicadas e passagem que só acaba com o chefe fora |

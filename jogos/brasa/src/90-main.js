@@ -130,16 +130,22 @@ function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
 }
+// Na pausa, a imagem quase nao muda: desenha 4 vezes por segundo, e no ritmo normal por 1 segundo depois de um toque, para mover o mapa.
+// Na abertura, metade dos quadros basta. Poupa bateria e calor.
+let _toque = 0, _desenho = 0;
+for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize']) window.addEventListener(ev, () => { _toque = performance.now(); }, { capture: true, passive: true });
 function frame(now) {
   requestAnimationFrame(frame);
-  if (now - _last < 10.5) return;
+  if (now - _last < (G.demo ? 30 : 10.5)) return;
   const raw = (now - _last) / 1000, rdt = Math.min(.05, Math.max(.001, raw)); _last = now; R.frameDt = rdt;
   avancar(raw, rdt);
   R.fade = Math.min(1, R.fade + rdt * 1.6);
+  if (G.paused && !G.demo && now - _toque > 1000 && now - _desenho < 250) { _acc = 0; _frames = 0; return; }
+  _desenho = now;
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
   if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.className = 'saiu'; setTimeout(() => ld.remove(), 400); }
-  if (document.hidden || raw > .25) { _acc = 0; _frames = 0; return; }
+  if (document.hidden || raw > .25 || G.paused || (G.demo && raw < .04)) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
     const ms = _acc / _frames * 1000;

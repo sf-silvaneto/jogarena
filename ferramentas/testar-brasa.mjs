@@ -83,6 +83,23 @@ async function desafio() {
   console.log(`ok  desafio do dia: onda ${fim.onda} guardada`);
 }
 
+// Chefe vivo nunca da a passagem como vencida, e chefe que chega ao fogo nao aparece como derrotado.
+async function chefe() {
+  const p = await nav.newPage({ viewport: { width: 640, height: 480 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); await p.click('#jogar');
+  const r = await p.evaluate(() => {
+    const G = __cw.G, passar = (s, f) => { for (let i = 0; i < s * 30 && G.phase === 'play'; i++) { G.lives = 20; f(i); __cw.step(1 / 30); } }; for (let i = 0; i < 900 && G.phase !== 'play'; i++) __cw.step(1 / 30);
+    for (const m of G.mons) m.dead = true; __cw.step(1 / 30); Object.assign(G, { queue: [], spawning: true, bossWave: true, trickleN: 9, waveT: 0 }); const b = __cw.spawnMonster('giant', { s: 2 }); if (!G.mons.includes(b)) G.mons.push(b);
+    passar(60, () => { b.s = 3; b.hp = b.maxHp; }); const vivo = G.phase; passar(20, i => { if (!i) b.s = 9999; }); return [vivo, G.phase, G.bossDown];
+  });
+  exigir(r[0] === 'play' && r[1] === 'clear' && !r[2], `chefe: ${r}`); await p.close(); console.log('ok  chefe: vivo nao vence, e passar nao e derrota dele');
+}
+// Na pausa, a placa de video descansa; ao mexer no mapa, volta ao ritmo normal.
+async function descanso() {
+  const p = await nav.newPage({ viewport: { width: 800, height: 600 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForTimeout(1500);
+  const ritmo = () => p.evaluate(async () => { const q = () => __cw.R.renderer.info.render.frame, a = q(); await new Promise(ok => setTimeout(ok, 1500)); return q() - a; });
+  const jogando = await ritmo(); await p.evaluate(() => { __cw.G.paused = true; }); await p.waitForTimeout(1300); const parado = await ritmo(); exigir(parado > 0 && parado < jogando * .4, `pausa desenha ${parado} de ${jogando}`);
+  await p.close(); console.log('ok  pausa: a placa de video descansa');
+}
 // Partida so com o controle, imitado: comecar, construir, pausar, continuar, perder e jogar de novo.
 async function controle() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), erros = [];
@@ -145,6 +162,8 @@ try {
     partida('celular', { width: 390, height: 844 }, true),
     desafio(),
     controle(),
+    chefe(),
+    descanso(),
   ]);
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));

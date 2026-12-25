@@ -1,15 +1,15 @@
 {
   "brasa": {
-    "resumo": "Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. A partida acaba quando o fogo apaga.",
+    "resumo": "Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.",
     "passos": [
       ["Construa", "Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],
-      ["Junte ouro", "Cada monstro derrubado vale ouro para construir mais."],
-      ["Melhore", "Escolha uma torre pronta para subir o nível dela. São três níveis."],
+      ["Junte ouro", "Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],
+      ["Melhore", "Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],
       ["Misture as torres", "O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]
     ],
     "comandos": {
       "toque": [["Toque na base", "Abre as torres"], ["Arraste", "Move o mapa"], ["Dois dedos", "Aproxima e afasta"]],
-      "teclado": [["Clique", "Abre as torres da base"], ["1 a 4", "Escolhe a torre"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["P", "Pausa"], ["Tab", "Muda a velocidade"]],
+      "teclado": [["Clique", "Abre as torres da base"], ["1 a 4", "Escolhe a torre"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["X duas vezes", "Vende a torre"], ["P", "Pausa"], ["Tab", "Muda a velocidade"]],
       "controle": [["Direcional", "Escolhe a base ou o botão"], ["A ou ✕", "Começa, abre e confirma"], ["B ou ○", "Fecha"], ["X ou □", "Melhora a torre"], ["Y ou △", "Chama a próxima onda"], ["LB ou L1", "Aproxima e afasta"], ["RB ou R1", "Muda a velocidade"], ["Start ou Options", "Pausa"]]
     }
   },

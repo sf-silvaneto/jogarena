@@ -175,7 +175,7 @@ function comecar() {
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
-  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { if (jogando()) pausar(true); else som.pause(true); } else if (!pausado) som.pause(false); });
+  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { if (jogando()) pausar(true); else som.pause(true); } else if (pausado) desenhar(0); else som.pause(false); });
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
   tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pintor.setAnimationLoop(null); som.pause(true); semJogo('O aparelho ficou sem memória. Recarregue a página para jogar de novo.'); });
 
@@ -229,7 +229,8 @@ function comecar() {
   }
 
   let ultimo = 0;
-  const quadro = (agora: number) => { const real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms) cuidarDoQuadro(ms); };
+  // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela.
+  const quadro = (agora: number) => { const menu = fase !== 'jogo'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms); };
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.`;
   else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;

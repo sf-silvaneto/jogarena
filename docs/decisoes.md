@@ -5,6 +5,11 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: menos desenho fora da partida
+- **Decisão:** na pausa, Poeira e Mar Bravo param de desenhar o 3D, e o Brasa desenha 4 vezes por segundo, voltando ao normal quando a pessoa mexe no mapa. Na abertura, os três usam metade dos quadros.
+- **Motivo:** poupar bateria e calor no celular. O Brasa não para de vez porque o painel dele é desenhado junto e dá para olhar o mapa pausado.
+- **Consequência:** esse ritmo menor não pode contar como aparelho lento; senão a qualidade da imagem cairia à toa.
+
 ## AAAA-MM-DD: título curto (#tarefa)
 - **Decisão:**
 - **Motivo:**

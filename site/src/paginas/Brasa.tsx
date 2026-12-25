@@ -11,6 +11,13 @@ const torres = [
   { nome: 'Raio', custo: 110, texto: 'Salta de um monstro para outro e atrasa todos eles.' },
   { nome: 'Guardas', custo: 80, texto: 'Soldados que fecham a estrada enquanto as torres atiram.' },
 ];
+// Os números saem de 60-towers.js, 61-monsters.js e 62-game.js, em jogos/brasa/src/. Mudou lá, mude aqui.
+const regras = [
+  { nome: 'Vida do fogo', texto: 'Começa em 20. Quase todo monstro que chega tira 1; os mais pesados e o Barrileiro tiram 2, e um chefe tira 5.' },
+  { nome: 'Chamar antes', texto: 'Cada segundo de espera que você pula vale 3 de ouro. Bom quando as torres estão dando conta.' },
+  { nome: 'Vender', texto: 'Devolve 60% de tudo o que você gastou na torre, contando as melhorias.' },
+  { nome: 'Terra nova', texto: 'As torres ficam para trás e o ouro não passa adiante. O fogo volta a 20, e cada terra começa com 80 de ouro a mais.' },
+];
 export function Brasa() {
   const semente = useSementeDoDia();
   return (
@@ -44,6 +51,18 @@ export function Brasa() {
               <h3>{t.nome}</h3>
               <p className="custo">{t.custo} de ouro</p>
               <p>{t.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="faixa torres" id="regras">
+        <h2>Regras que ajudam a ir mais longe</h2>
+        <div className="lista">
+          {regras.map(r => (
+            <div key={r.nome}>
+              <h3>{r.nome}</h3>
+              <p>{r.texto}</p>
             </div>
           ))}
         </div>

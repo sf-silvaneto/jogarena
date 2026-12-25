@@ -116,6 +116,10 @@ async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do d
   await p.keyboard.press('p'); await p.click('#som'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao ficou guardado'); await p.reload(); await p.waitForFunction(() => window.__poeira); await p.click('#jogar'); await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som voltou sozinho');
   await fim(); console.log('ok  poeira: recomecar, sair, tempo de verdade, avisos e som');
 }
+async function descanso() { // na pausa, o 3D para de ser desenhado e a imagem continua na tela
+  const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.goto('about:blank'); await p.goto(base); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForTimeout(800); await p.keyboard.press('p'); await p.waitForTimeout(200);
+  const q = async () => (await estado(p)).quadros, a = await q(); await p.waitForTimeout(700); exigir(await q() === a, 'desenhou na pausa'); await p.setViewportSize({ width: 700, height: 400 }); await p.waitForTimeout(300); exigir(await q() > a, 'girar a tela na pausa apagou a imagem'); await p.keyboard.press('p'); await p.waitForTimeout(300); const b = await q(); await p.waitForTimeout(500); exigir(await q() > b, 'nao voltou a desenhar'); await fim(); console.log('ok  poeira: pausa descansa');
+}
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => {
     window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0];
@@ -132,6 +136,6 @@ async function controle() {
   await fim(); console.log('ok  poeira: controle');
 }
 try {
-  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia, noMeio];
+  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia, noMeio, descanso];
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
 } catch (e) { console.error('FALHOU: poeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }
