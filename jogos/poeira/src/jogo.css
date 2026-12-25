@@ -74,6 +74,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 .opcoes button::after{content:": não"}
 .opcoes [aria-pressed=true]{background:#ffe9b8;color:var(--roxo)}
 .opcoes [aria-pressed=true]::after{content:": sim"}
+.opcoes #som::after{content:none}
 .link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 12px;color:#ffe9b8;text-underline-offset:3px;touch-action:manipulation}
 :focus{outline:none}
 :focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}

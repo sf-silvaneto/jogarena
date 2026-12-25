@@ -63,8 +63,8 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-passos strong{display:block;color:#ffd9a8;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#0a0c14}
-#tutorial .forte,#como-jogar,#como-pausa,#vibra{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}#como-jogar{display:block;margin:8px auto 0}#como-jogar:focus-visible{outline:3px solid #ffe2a0}
-@media (max-height:400px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
+#tutorial .forte,#como-jogar,#como-pausa,#vibra,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
+@media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -92,7 +92,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </section>
 <button id="jogar" type="button">Jogar</button>
 <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
-<button id="como-jogar" type="button">Como jogar</button>
+<div class="par"><button id="como-jogar" type="button">Como jogar</button><button id="som-inicio" type="button">Som</button></div>
 <a id="voltar" href="/">Voltar à Jogarena</a>
 <p id="tela-tempo" hidden></p>
 </div>
@@ -106,6 +106,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <button id="como-pausa" type="button">Como jogar</button>
 <button id="vibra" type="button" aria-pressed="true" hidden>Vibração ligada</button>
 <button id="encerrar" type="button">Encerrar partida</button>
+<button id="som" type="button">Som</button>
 <a id="sair" href="/">Sair para a Jogarena</a>
 <p id="sair-aviso">Se você sair, esta partida termina.</p>
 <p id="pausa-tempo"></p>
@@ -4350,7 +4351,7 @@ const TEMPO = (() => {
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
     $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
-    $('vibra').hidden = certeza || !UI.podeVibrar();
+    $('som').hidden = certeza; $('vibra').hidden = certeza || !UI.podeVibrar();
     $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida';
   }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
@@ -4410,7 +4411,7 @@ const MENU = (() => {
 
 // Resumo e tutorial. Abre sozinho so na primeira vez. Os textos vem de jogos/tutoriais.json, postos aqui na montagem.
 const TUTORIAL = (() => {
-  const dados = {"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
+  const dados = {"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
   let depois = null, visto = false;
   const criar = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
   const modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
@@ -4991,6 +4992,7 @@ const UI = (() => {
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
     try { const v = k => localStorage.getItem(k), geral = v('jogarena.mudo'); if (geral ? geral === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => v(j + '.mudo') === '1')) AU.muted = true; // a mesma regra de jogos/som-geral.ts
       G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
+    AU.setVolume(NIVEIS[nivel][1]); mostrarSom(); for (const id of ['som', 'som-inicio']) document.getElementById(id).addEventListener('click', trocarSom);
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -5032,7 +5034,17 @@ const UI = (() => {
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
   }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} }
+  // Os mesmos niveis de jogos/som-geral.ts.
+  const NIVEIS = [['alto', 1], ['médio', .45], ['baixo', .15]]; let nivel = 0;
+  try { nivel = Math.max(0, NIVEIS.findIndex(n => n[0] === localStorage.getItem('jogarena.volume'))); } catch (e) {}
+  function mostrarSom() { for (const id of ['som', 'som-inicio']) { const b = document.getElementById(id); b.textContent = 'Som: ' + (AU.muted ? 'desligado' : NIVEIS[nivel][0]); b.setAttribute('aria-pressed', !AU.muted); } }
+  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} mostrarSom(); }
+  function trocarSom() {
+    if (!AU.ready) AU.unlock();
+    let mudo = AU.muted; if (mudo) { nivel = 0; mudo = false; } else if (nivel < NIVEIS.length - 1) nivel++; else mudo = true;
+    try { localStorage.setItem('jogarena.volume', NIVEIS[nivel][0]); } catch (e) {}
+    AU.setVolume(NIVEIS[nivel][1]); setMute(mudo); if (!mudo) sfx('uiClick', CAM.x, CAM.z, 1);
+  }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
   function toggleFull() {
@@ -5344,7 +5356,7 @@ const UI = (() => {
 })();
 
 const AU = (function () {
-  const api = { ready: false, muted: false, unlock: unlock, setMuted: setMuted, setPaused: setPaused, play: play, setAmbience: setAmbience, update: update };
+  const api = { ready: false, muted: false, volume: 1, setVolume: v => { api.volume = v; setMuted(api.muted); }, unlock: unlock, setMuted: setMuted, setPaused: setPaused, play: play, setAmbience: setAmbience, update: update };
 
   let ctx = null, sr = 44100;
   let nMaster = null, nMute = null, nSfx = null, nAmb = null, nMusic = null, nRevIn = null;
@@ -5898,7 +5910,7 @@ const AU = (function () {
     lim.connect(ctx.destination);
     const sh = (dest, type, f, g, q) => { const b = flt(dest, type, f, q); b.gain.value = g; return b; };
     nMaster = gn(sh(sh(sh(flt(flt(lim, 'highpass', 32, 0.7), 'highpass', 32, 0.7), 'highshelf', 3000, 6), 'peaking', 1200, 3, 0.7), 'lowshelf', 180, -10), 0); nMaster.gain.setValueAtTime(0.0001, ctx.currentTime); nMaster.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 0.6);
-    nMute = gn(nMaster, api.muted ? 0 : 1);
+    nMute = gn(nMaster, api.muted ? 0 : api.volume);
     nSfx = gn(nMute, 1); nAmb = gn(nMute, 0.9); nMusic = gn(nMute, 0.5);
     makeBuffers();
     const conv = ctx.createConvolver(); conv.buffer = makeImpulse();
@@ -5926,7 +5938,7 @@ const AU = (function () {
   }
   function setMuted(b) {
     api.muted = !!b;
-    if (ctx && nMute) nMute.gain.setTargetAtTime(api.muted ? 0 : 1, ctx.currentTime, 0.06);
+    if (ctx && nMute) nMute.gain.setTargetAtTime(api.muted ? 0 : api.volume, ctx.currentTime, 0.06);
   }
   function setP(key, param, v, now) { if (Math.abs(v - app[key]) > 0.004) { app[key] = v; param.setTargetAtTime(v, now, 0.12); } }
   function update(dt) {

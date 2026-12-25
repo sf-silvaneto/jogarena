@@ -1,5 +1,5 @@
 const AU = (function () {
-  const api = { ready: false, muted: false, unlock: unlock, setMuted: setMuted, setPaused: setPaused, play: play, setAmbience: setAmbience, update: update };
+  const api = { ready: false, muted: false, volume: 1, setVolume: v => { api.volume = v; setMuted(api.muted); }, unlock: unlock, setMuted: setMuted, setPaused: setPaused, play: play, setAmbience: setAmbience, update: update };
 
   let ctx = null, sr = 44100;
   let nMaster = null, nMute = null, nSfx = null, nAmb = null, nMusic = null, nRevIn = null;
@@ -553,7 +553,7 @@ const AU = (function () {
     lim.connect(ctx.destination);
     const sh = (dest, type, f, g, q) => { const b = flt(dest, type, f, q); b.gain.value = g; return b; };
     nMaster = gn(sh(sh(sh(flt(flt(lim, 'highpass', 32, 0.7), 'highpass', 32, 0.7), 'highshelf', 3000, 6), 'peaking', 1200, 3, 0.7), 'lowshelf', 180, -10), 0); nMaster.gain.setValueAtTime(0.0001, ctx.currentTime); nMaster.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 0.6);
-    nMute = gn(nMaster, api.muted ? 0 : 1);
+    nMute = gn(nMaster, api.muted ? 0 : api.volume);
     nSfx = gn(nMute, 1); nAmb = gn(nMute, 0.9); nMusic = gn(nMute, 0.5);
     makeBuffers();
     const conv = ctx.createConvolver(); conv.buffer = makeImpulse();
@@ -581,7 +581,7 @@ const AU = (function () {
   }
   function setMuted(b) {
     api.muted = !!b;
-    if (ctx && nMute) nMute.gain.setTargetAtTime(api.muted ? 0 : 1, ctx.currentTime, 0.06);
+    if (ctx && nMute) nMute.gain.setTargetAtTime(api.muted ? 0 : api.volume, ctx.currentTime, 0.06);
   }
   function setP(key, param, v, now) { if (Math.abs(v - app[key]) > 0.004) { app[key] = v; param.setTargetAtTime(v, now, 0.12); } }
   function update(dt) {

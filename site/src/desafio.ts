@@ -11,6 +11,9 @@ export function terraDaSemente(semente: number) {
 }
 
 /** direto=1 pula a abertura do jogo: a pessoa já escolheu jogar. */
+/** Nas corridas e no Mar Bravo, o dia vai no endereço; no Brasa, é o mapa. */
+export const linkDaProva = (jogo: { id: string; endereco: string }, dia: number | null) =>
+  jogo.id === 'brasa' ? linkDoDesafio(dia) : `${jogo.endereco}#${dia === null ? '' : `dia=${dia}&`}direto=1`;
 export const linkDoDesafio = (semente: number | null) => (semente === null ? '/jogar/brasa/#direto=1' : `/jogar/brasa/#semente=${semente}&direto=1`);
 /** O mesmo texto existe em linkDoConvite, em jogos/brasa/src/63-partida.js. Mude nos dois. */
 export function linkDoConvite(semente: number, onda: number): string {

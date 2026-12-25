@@ -10,6 +10,7 @@ import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
+import { ligarBotoesDeSom } from '../../som-geral.ts';
 import { criarSom } from './som.ts';
 import { cartaDoDia, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
@@ -147,7 +148,7 @@ function comecar() {
     $('dica').textContent = cmd.temControle ? 'Gatilho direito acelera, A ou ✕ derrapa, RB ou R1 solta o nitro.' : cmd.toque ? (innerHeight > innerWidth ? 'Vire o celular para ver melhor a estrada. O carro acelera sozinho.' : 'O carro acelera sozinho.') : 'Setas ou WASD dirigem, Espaço derrapa e Shift solta o nitro.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou;
-      $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('som').setAttribute('aria-pressed', String(!som.mudo)); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.';
+      $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.';
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -163,7 +164,7 @@ function comecar() {
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; terminar(); });
   $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('poeira.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
-  $('som').addEventListener('click', () => { som.alternar(); $('som').setAttribute('aria-pressed', String(!som.mudo)); });
+  ligarBotoesDeSom(som);
   addEventListener('keydown', e => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'KeyP' || e.code === 'Escape') { if (fase === 'corrida' || fase === 'largada') { e.preventDefault(); pausar(!pausado); } }

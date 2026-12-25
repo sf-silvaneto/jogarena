@@ -6,6 +6,7 @@ import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
+import { ligarBotoesDeSom } from '../../som-geral.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
 import { $, avisar, DESAFIO, DIA, HASH, META, numero } from './telas.ts'
 
@@ -89,6 +90,7 @@ function comecar() {
     void jogar()
   })
   for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })))
+  ligarBotoesDeSom(som)
   naCorrida.fecharTutorial = tutorial.fechar
   vigiarControle()
   if (HASH.has('direto') && !fim) void jogar()

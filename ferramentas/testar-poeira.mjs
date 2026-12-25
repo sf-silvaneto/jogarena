@@ -117,7 +117,8 @@ async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do d
   const faltando = (s, limite = 15) => p.evaluate(([s, limite]) => { localStorage.setItem('jogarena.limite', limite); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:${limite * 60 - s}:0`); __poeira.avancar(1 / 30); const e = document.getElementById('aviso-tempo'); return e && !e.hidden ? e.textContent : ''; }, [s, limite]);
   exigir(await faltando(600) === '', 'avisou cedo demais'); exigir(await faltando(299, 5) === '', 'limite de 5 avisou logo no comeco'); exigir(await faltando(299) === 'Faltam 5 minutos para o limite de hoje', 'nao avisou a 5 minutos'); await p.screenshot({ path: join(fotos, 'aviso-tempo.png') }); exigir(await faltando(55) === 'Falta 1 minuto para o limite de hoje', 'nao avisou a 1 minuto');
   // O som desligado aqui vale para os outros jogos.
-  await p.keyboard.press('p'); await p.click('#som'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao ficou guardado'); await p.reload(); await p.waitForFunction(() => window.__poeira); await p.click('#jogar'); await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som voltou sozinho');
+  await p.keyboard.press('p'); for (const t of ['médio', 'baixo', 'desligado']) { await p.click('#som'); exigir(await p.textContent('#som') === 'Som: ' + t, `volume: esperava ${t}, veio ${await p.textContent('#som')}`); } exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao ficou guardado');
+  await p.keyboard.press('m'); exigir(await p.textContent('#som') === 'Som: baixo', 'a tecla M nao voltou ao volume de antes'); await p.keyboard.press('Control+m'); await p.keyboard.press('m'); exigir(await p.textContent('#som') === 'Som: desligado', 'a tecla M nao desligou'); await p.reload(); await p.waitForFunction(() => window.__poeira); await p.click('#jogar'); await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som voltou sozinho');
   await fim(); console.log('ok  poeira: recomecar, sair, tempo de verdade, avisos e som');
 }
 async function erro() { // erro no meio da volta guarda os pontos e explica
@@ -148,7 +149,12 @@ async function controle() {
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await p.screenshot({ path: join(fotos, 'poeira-controle-caiu.png') });
   await p.evaluate(() => { __pad = true; }); await passar(p, .6); exigir(await p.isHidden('#sem-controle'), 'o aviso ficou depois de ligar de novo'); await apertar(0); exigir(!(await estado(p)).pausado, 'nao continuou depois de ligar de novo');
   await p.keyboard.press('Shift'); await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir(!(await estado(p)).pausado, 'parou quem estava no teclado');
-  await fim(); console.log('ok  poeira: controle');
+  await fim();
+  // Controle no celular: quem comeca por ele larga parado; tocar na tela volta a acelerar sozinho.
+  const c = await abrir({ width: 844, height: 390 }, true, '', () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); navigator.getGamepads = () => [{ connected: true, buttons: window.__b, axes: [0, 0, 0, 0] }]; });
+  await passar(c.p, .7); await c.p.evaluate(() => { __b[0] = { pressed: true, value: 1 }; }); await passar(c.p, .1); await c.p.evaluate(() => { __b[0] = { pressed: false, value: 0 }; }); await passar(c.p, 5); const parado = await estado(c.p);
+  exigir(parado.fase === 'corrida' && Math.abs(parado.v) < .5 && await c.p.isHidden('#toque'), `controle no celular acelerou sozinho: ${parado.v}`); await c.p.touchscreen.tap(420, 120); await passar(c.p, 1.5); exigir((await estado(c.p)).v > 3, 'tocar na tela nao voltou ao modo de toque'); await c.fim();
+  console.log('ok  poeira: controle');
 }
 try {
   const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia, noMeio, descanso, erro, teto];

@@ -73,7 +73,7 @@ async function desafio() {
   await p.keyboard.press('Control+p'); exigir(!(await p.evaluate(() => __cw.G.paused)), 'Ctrl+P pausou a partida');
   await p.keyboard.press('p'); await p.evaluate(() => { document.activeElement.blur(); }); await p.keyboard.press('Tab'); exigir(await p.evaluate(() => __cw.G.paused && __cw.G.speed === 2), 'mudar a velocidade tirou da pausa'); await p.evaluate(() => { __cw.G.paused = false; __cw.G.speed = 1; });
   const recado = await p.evaluate(d => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:610:0`); __cw.avancar(1 / 30, 1 / 30); const e = document.getElementById('aviso-tempo'), t = e.hidden ? '' : e.textContent; localStorage.removeItem('jogarena.limite'); return t; }, dia); exigir(recado === 'Faltam 5 minutos para o limite de hoje', 'nao avisou o limite: ' + recado);
-  await p.keyboard.press('m'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao vale para todos');
+  await p.keyboard.press('m'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao vale para todos'); await p.keyboard.press('m'); await p.evaluate(() => { for (let i = 0; i < 2; i++) document.getElementById('som').click(); }); exigir(await p.textContent('#som') === 'Som: baixo' && await p.textContent('#som-inicio') === 'Som: baixo' && await p.evaluate(() => localStorage.getItem('jogarena.volume')) === 'baixo', 'o volume nao mudou');
   // Quem sai antes do fim nao perde o dia: a onda ja fica guardada quando comeca.
   const cedo = await p.evaluate(() => { let n = 0; while (__cw.G.k < 1 && n++ < 9000) __cw.step(1 / 30); return [!__cw.G.ultima, localStorage.getItem('brasa.desafio')]; });
   exigir(cedo[0] && cedo[1] === `${dia}:1`, `a primeira onda do desafio nao foi guardada: ${cedo}`);
@@ -189,7 +189,7 @@ async function controle() {
   await p.keyboard.press('Shift'); await p.evaluate(() => { __gp.connected = false; }); await andar(.2); exigir(!(await G()).pausado, 'controle: parou quem estava no teclado');
   await p.evaluate(() => { __gp.connected = true; }); await andar(.2);
   // Encerrar pergunta antes, com o foco em continuar; e quem escolhe parar nao ve uma derrota.
-  await apertar(9); await andar(1); await apertar(12); await apertar(12); await apertar(0); exigir(await p.isVisible('#certeza') && (await G()).foco === 'continuar' && (await G()).fase === 'play', `encerrar nao perguntou antes: ${(await G()).foco}`);
+  await apertar(9); await andar(1); await apertar(12); await apertar(12); exigir((await G()).foco === 'som', 'controle: o direcional nao chega ao som'); await apertar(12); await apertar(0); exigir(await p.isVisible('#certeza') && (await G()).foco === 'continuar' && (await G()).fase === 'play', `encerrar nao perguntou antes: ${(await G()).foco}`);
   await p.screenshot({ path: join(fotos, 'controle-certeza.png') });
   await apertar(0); exigir(!(await G()).pausado && (await G()).torres === 1, 'encerrar: desistir nao voltou para a partida');
   await apertar(9); exigir(await p.isHidden('#certeza'), 'encerrar: a pergunta ficou na pausa seguinte'); await p.click('#encerrar'); await p.click('#encerrar'); await andar(1);

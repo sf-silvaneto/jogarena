@@ -1,4 +1,4 @@
-import { comecaMudo, guardarMudo } from '../../som-geral.ts'
+import { comecaMudo, guardarMudo, proximoSom, volumeGeral } from '../../som-geral.ts'
 import { type Car, slip } from './driving.ts'
 import { afterfire } from './powertrain.ts'
 import type { WetContact } from './ruts.ts'
@@ -46,6 +46,7 @@ export function sound() {
   let context: AudioContext | undefined
   let voiceState: ReturnType<typeof voice> | undefined
   let node: AudioWorkletNode | undefined
+  let volume: GainNode | undefined
   let muted = comecaMudo(),
     audible = false
   const supported = typeof AudioContext !== 'undefined' && typeof AudioWorkletNode !== 'undefined'
@@ -61,7 +62,9 @@ export function sound() {
           .addModule(new URL('./motor.js', import.meta.url))
           .then(() => {
             node = new AudioWorkletNode(ctx, 'straight-six', { numberOfInputs: 0, outputChannelCount: [2] })
-            node.connect(ctx.destination)
+            volume = ctx.createGain()
+            volume.gain.value = volumeGeral()
+            node.connect(volume).connect(ctx.destination)
             document.body.dataset.som = 'pronto'
           })
           .catch((error) => {
@@ -78,6 +81,11 @@ export function sound() {
   return {
     unlock,
     get mudo() { return muted },
+    trocar() {
+      muted = proximoSom(muted)
+      if (volume && context) volume.gain.setTargetAtTime(volumeGeral(), context.currentTime, .03)
+      if (!muted) unlock()
+    },
     alternar() {
       muted = !muted
       guardarMudo(muted)

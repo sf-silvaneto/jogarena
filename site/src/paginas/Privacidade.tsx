@@ -19,7 +19,7 @@ export function Privacidade() {
           <li>seus jogos favoritos e o último que você abriu;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
-          <li>se você deixou o som ligado ou desligado e as opções de conforto do Mar Bravo;</li>
+          <li>o volume do som, se ele está desligado e as opções de conforto do Mar Bravo;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos do jogo Cerejeira Drift, para ele abrir mais rápido na próxima vez.</li>
         </ul>

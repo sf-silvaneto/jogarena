@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { BICHOS, cartaDoDia, conferirRecordes, conviteDaCorrida, conviteDoMar, CONQUISTAS, desafioDe, diasSeguidos, lerValor, type Jogo } from '../../jogos/album';
 import { useAlbum } from './guardados';
-import { linkDoConvite, linkDoDesafio, terraDaSemente, useGuardado, useSementeDoDia } from './desafio';
+import { linkDaProva, linkDoConvite, terraDaSemente, useGuardado, useSementeDoDia } from './desafio';
 import { brasa, cerejeira, marBravo, poeira, type JogoPronto } from './jogos';
 
 function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; destaque: boolean }) {
@@ -20,7 +20,7 @@ function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; 
           </p>
         )}
       </div>
-      <a className={destaque ? 'botao' : 'botao claro'} href={id === 'brasa' ? linkDoDesafio(dia) : `${jogo.endereco}#${dia === null ? '' : `dia=${dia}&`}direto=1`}>{feito > 0 ? 'De novo' : 'Jogar'}<span className="so-leitor"> o desafio de {jogo.nome}</span></a>
+      <a className={destaque ? 'botao' : 'botao claro'} href={linkDaProva(jogo, dia)}>{feito > 0 ? 'De novo' : 'Jogar'}<span className="so-leitor"> o desafio de {jogo.nome}</span></a>
     </li>
   );
 }

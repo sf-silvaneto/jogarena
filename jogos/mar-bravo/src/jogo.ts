@@ -23,7 +23,7 @@ import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
-import { comecaMudo, guardarMudo } from '../../som-geral.ts';
+import { comecaMudo, guardarMudo, ligarBotoesDeSom, proximoSom, volumeGeral } from '../../som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -58,7 +58,7 @@ function comecar() {
   let suave = ler('mar-bravo.suave') ? ler('mar-bravo.suave') === 'sim' : calmo, recorde = Math.max(0, Math.floor(Number(ler('mar-bravo.recorde'))) || 0);
   const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
   const tutorial = criarTutorial('mar-bravo', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
-  if (comecaMudo()) som.toggle();
+  som.set(comecaMudo(), volumeGeral());
 
   // --- tamanho e qualidade: em aparelho lento, a imagem perde pontos ate o jogo andar liso
   const cheio = celular ? 1.0e6 : 2.3e6, limite = Math.min(devicePixelRatio || 1, 2);
@@ -166,7 +166,7 @@ function comecar() {
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { for (const [id, on] of [['som', !som.silent], ['raios', raio.enabled], ['suave', suave]] as const) $(id).setAttribute('aria-pressed', String(on)); }
+  function opcoes() { for (const [id, on] of [['raios', raio.enabled], ['suave', suave]] as const) $(id).setAttribute('aria-pressed', String(on)); }
   function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); som.pause(x); mostrarTelas(); }
 
   $('jogar').addEventListener('click', jogar);
@@ -176,7 +176,7 @@ function comecar() {
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
-  $('som').addEventListener('click', () => { guardarMudo(!som.toggle()); opcoes(); });
+  ligarBotoesDeSom({ get mudo() { return som.silent; }, trocar() { som.set(proximoSom(som.silent), volumeGeral()); if (jogando()) som.unlock(); }, alternar() { som.set(!som.silent, volumeGeral()); guardarMudo(som.silent); if (jogando()) som.unlock(); } });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });

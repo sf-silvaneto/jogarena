@@ -1,3 +1,4 @@
+import { linkDaProva, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { poeira } from '../jogos';
 import { Peso, Selos } from '../Selos';
@@ -10,6 +11,7 @@ const lugares = [
 ];
 
 export function Poeira() {
+  const dia = useSementeDoDia();
   return (
     <>
       <div className="capa de-poeira">
@@ -23,7 +25,10 @@ export function Poeira() {
           <p>{poeira.resumo}</p>
           <Selos onde={poeira.onde} />
           <Peso mb={poeira.peso} />
-          <div className="acoes"><a className="botao" href="/jogar/poeira/#direto=1">Jogar</a></div>
+          <div className="acoes">
+            <a className="botao" href="/jogar/poeira/#direto=1">Jogar</a>
+            <a className="botao claro" href={linkDaProva(poeira, dia)}>Desafio do dia</a>
+          </div>
         </main>
       </div>
 
