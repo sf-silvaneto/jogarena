@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { alternarFavorito, useFavoritos } from './guardados';
+import { useMontado } from './aparelho';
+import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { useGuardado } from './desafio';
-import { categorias, jogos, type Categoria, type Entrada, type JogoFuturo, type JogoPronto } from './jogos';
+import { categorias, jogos, JOGOS_PARA_FILTRAR, montarAlbum, semProcura, type Categoria, type Entrada, type JogoFuturo, type JogoPronto, type Procura } from './jogos';
 import { Peso, Selos } from './Selos';
 
 function Figurinha({ jogo, numero, favoritos }: { jogo: JogoPronto; numero: number; favoritos: string[] }) {
@@ -9,7 +10,7 @@ function Figurinha({ jogo, numero, favoritos }: { jogo: JogoPronto; numero: numb
   return (
     <li className="figurinha">
       <div className="arte">
-        <img src={jogo.imagem} alt="" width={1000} height={750} fetchPriority="high" />
+        <img src={jogo.imagem} alt="" width={1000} height={750} loading="lazy" />
         <span className="numero" aria-hidden="true">{numero}</span>
       </div>
       <button type="button" className="favorito" aria-pressed={favoritos.includes(jogo.id)} aria-label={`${jogo.nome} nos favoritos`} title="Favorito" onClick={() => alternarFavorito(favoritos, jogo.id)}>
@@ -23,7 +24,8 @@ function Figurinha({ jogo, numero, favoritos }: { jogo: JogoPronto; numero: numb
         {recorde > 0 && <p className="recorde">Seu recorde: {jogo.lerRecorde(recorde)}</p>}
         <div className="acoes">
           {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}
-          <a className="botao escuro cobre" href={`${jogo.endereco}#direto=1`}>Jogar<span className="so-leitor"> {jogo.nome}</span></a>
+          {!jogo.onde.celular && <p className="so-toque">Só no computador</p>}
+          <a className={jogo.onde.celular ? 'botao escuro cobre' : 'botao escuro cobre so-computador'} href={`${jogo.endereco}#direto=1`}>Jogar<span className="so-leitor"> {jogo.nome}</span></a>
           <a className="ajuda" href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
         </div>
       </div>
@@ -48,38 +50,38 @@ function Vaga({ jogo, numero }: { jogo: JogoFuturo; numero: number }) {
 }
 
 const aparelhos: [Entrada | null, string][] = [[null, 'Todos'], ['celular', 'Celular'], ['computador', 'Computador'], ['controle', 'Controle']];
-const tipos: [Categoria | 'favoritos' | null, string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['favoritos', 'Favoritos']];
-const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const tipos: [Procura['tipo'], string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['favoritos', 'Favoritos']];
+const daParaFiltrar = jogos.filter(j => j.situacao === 'pronto').length >= JOGOS_PARA_FILTRAR;
 
-export function Album() {
-  const [aparelho, setAparelho] = useState<Entrada | null>(null), [tipo, setTipo] = useState<(typeof tipos)[number][0]>(null), [busca, setBusca] = useState('');
-  const favoritos = useFavoritos(), procura = simples(busca), filtrando = !!(aparelho || tipo || procura);
-  const achou = (j: { nome: string }, extra: string) => simples(`${j.nome} ${extra}`).includes(procura);
-  const numerados = jogos.map((jogo, i) => ({ jogo, numero: i + 1 }));
-  const prontos = numerados
-    .flatMap(({ jogo, numero }) => (jogo.situacao === 'pronto' ? [{ jogo, numero }] : []))
-    .filter(({ jogo: j }) => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : j.categoria === tipo)) && achou(j, `${j.categoria} ${j.resumo}`))
-    .sort((a, b) => Number(favoritos.includes(b.jogo.id)) - Number(favoritos.includes(a.jogo.id)));
-  const vagas = numerados.flatMap(({ jogo, numero }) => (jogo.situacao === 'em-breve' && !aparelho && !tipo && achou(jogo, jogo.genero) ? [{ jogo, numero }] : []));
-  const total = prontos.length + vagas.length;
-  const limpar = () => { setAparelho(null); setTipo(null); setBusca(''); };
+function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Procura) => void; total: number }) {
+  const { aparelho, tipo, busca } = procura, filtrando = !!(aparelho || tipo || busca.trim());
   return (
-    <section className="album" aria-labelledby="album">
-      <h2 id="album">Álbum de jogos</h2>
+    <>
       <div className="procurar">
-        <input type="search" aria-label="Buscar jogo" placeholder="Buscar jogo" autoComplete="off" value={busca} onChange={e => setBusca(e.target.value)} />
+        <input type="search" aria-label="Buscar jogo" placeholder="Buscar jogo" autoComplete="off" value={busca} onChange={e => mudar({ ...procura, busca: e.target.value })} />
         <div className="filtros" role="group" aria-label="Categoria">
-          {tipos.map(([t, nome]) => <button key={nome} type="button" aria-pressed={tipo === t} onClick={() => setTipo(t)}>{nome}</button>)}
+          {tipos.map(([t, nome]) => <button key={nome} type="button" aria-pressed={tipo === t} onClick={() => mudar({ ...procura, tipo: t })}>{nome}</button>)}
         </div>
         <div className="filtros" role="group" aria-label="Mostrar jogos para">
-          {aparelhos.map(([a, nome]) => <button key={nome} type="button" aria-pressed={aparelho === a} onClick={() => setAparelho(a)}>{nome}</button>)}
+          {aparelhos.map(([a, nome]) => <button key={nome} type="button" aria-pressed={aparelho === a} onClick={() => mudar({ ...procura, aparelho: a })}>{nome}</button>)}
         </div>
       </div>
       <p className="so-leitor" role="status">{filtrando && `${total} ${total === 1 ? 'jogo' : 'jogos'}`}</p>
+    </>
+  );
+}
+
+export function Album() {
+  const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), naFrente = useFavoritosDaChegada();
+  const { prontos, vagas } = montarAlbum(jogos, favoritos, naFrente, procura), total = prontos.length + vagas.length;
+  return (
+    <section className="album" aria-labelledby="album">
+      <h2 id="album">Álbum de jogos</h2>
+      {daParaFiltrar && <Procurar procura={procura} mudar={setProcura} total={total} />}
       {total === 0 && (
         <div className="nada">
-          <p>{tipo === 'favoritos' && !favoritos.length ? 'Você ainda não tem favoritos. Toque no coração de um jogo para guardar aqui.' : 'Nenhum jogo combina com essa busca.'}</p>
-          <button type="button" className="botao escuro" onClick={limpar}>Ver todos os jogos</button>
+          <p>{procura.tipo === 'favoritos' && !favoritos.length ? 'Você ainda não tem favoritos. Toque no coração de um jogo para guardar aqui.' : 'Nenhum jogo combina com essa busca.'}</p>
+          <button type="button" className="botao escuro" onClick={() => setProcura(semProcura)}>Ver todos os jogos</button>
         </div>
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
@@ -93,9 +95,11 @@ export function Album() {
 
 /** O último jogo aberto neste aparelho. */
 export function Continuar() {
-  const ultimo = useGuardado('jogarena.ultimo');
+  const ultimo = useGuardado('jogarena.ultimo'), montado = useMontado();
   const jogo = jogos.find((j): j is JogoPronto => j.situacao === 'pronto' && j.id === ultimo);
   const recorde = Number(useGuardado(jogo?.chaveRecorde ?? '')) || 0;
+  // Até o React assumir, guarda o lugar para quem já jogou (public/tema.js marca a página), e o convite não pula.
+  if (!montado) return <div className="espera-continuar" />;
   if (!jogo) return null;
   return (
     <a className={jogo.onde.celular ? 'continuar' : 'continuar so-computador'} href={`${jogo.endereco}#direto=1`}>

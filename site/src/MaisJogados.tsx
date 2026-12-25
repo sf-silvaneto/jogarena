@@ -42,7 +42,8 @@ export function MaisJogados() {
               {lista.map(({ j, vezes }, i) => (
                 <li key={j.id}>
                   <span className="lugar">{i + 1}º</span>
-                  <a className="nome" href={`${j.endereco}#direto=1`} translate="no"><span className="so-leitor">Jogar </span>{j.nome}</a>
+                  <a className={j.onde.celular ? 'nome' : 'nome so-computador'} href={`${j.endereco}#direto=1`} translate="no"><span className="so-leitor">Jogar </span>{j.nome}</a>
+                  {!j.onde.celular && <span className="nome so-toque"><span translate="no">{j.nome}</span><small>Só no computador</small></span>}
                   <span className="onda">{vezes.toLocaleString('pt-BR')} {vezes === 1 ? 'partida' : 'partidas'}</span>
                 </li>
               ))}

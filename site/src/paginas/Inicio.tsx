@@ -1,5 +1,5 @@
 import { Album, Continuar } from '../Album';
-import { DesafioDoDia } from '../DesafioDoDia';
+import { ChamadaFinal, DesafioDoDia } from '../DesafioDoDia';
 import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
 import { RankingGeral } from '../Ranking';
@@ -21,12 +21,12 @@ export function Inicio() {
           <div className="abertura">
             <h1>Jogue e desafie seus amigos</h1>
             <p className="intro">Veja até onde você chega e mande o desafio no WhatsApp. Grátis, sem cadastro e sem instalar nada.</p>
+            <Continuar />
             <img className="caramelo" src="/img/caramelo.svg" alt="" width={220} height={226} />
           </div>
-          <Continuar />
           <DesafioDoDia />
-          <RankingGeral />
           <Album />
+          <RankingGeral />
           <MaisJogados />
         </div>
         <section className="faixa" aria-labelledby="combinado">
@@ -49,10 +49,7 @@ export function Inicio() {
             ))}
           </div>
         </section>
-        <section className="faixa final">
-          <h2>Qual desafio você vence hoje?</h2>
-          <a className="botao" href="#desafio">Escolher um desafio</a>
-        </section>
+        <ChamadaFinal />
       </main>
     </Moldura>
   );

@@ -109,10 +109,11 @@ function useAberto(estado: Estado) {
   return ligado || abriu;
 }
 
-/** Na página inicial: só a lista geral. */
+/** Na página inicial: só a lista geral. Enquanto ninguém entrou hoje, cabe em uma linha; o convite completo fica em /ranking/. */
 export function RankingGeral() {
   const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 5);
   if (!useAberto(estado)) return null;
+  if (periodo === 'hoje' && semNinguem(estado)) return <p className="ranking-vago">O 1º lugar de hoje no ranking está vago. <a href="/ranking/">Ver o ranking</a></p>;
   return (
     <section className="ranking" aria-labelledby="ranking">
       <h2 id="ranking">Ranking geral</h2>
