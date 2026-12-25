@@ -6,18 +6,20 @@ export interface Contexto {
   request: Request;
   /**
    * Criados no painel da Cloudflare. BANCO é a ligação com o D1 e basta para contar os mais jogados.
-   * O ranking do desafio só abre se, além dele, RANKING for "ligado".
+   * O ranking do desafio só abre se, além dele, RANKING for "ligado"; o login, se CONTAS for "ligado" e houver as chaves do Google.
    */
-  env: { BANCO?: Banco; RANKING?: string };
+  env: { BANCO?: Banco; RANKING?: string; CONTAS?: string; GOOGLE_ID?: string; GOOGLE_SEGREDO?: string };
 }
 export interface Linha { posicao: number; apelido: string; onda: number }
 export interface RespostaRanking { ligado: boolean; dia: number; total: number; lista: Linha[] }
 
 const DIAS_GUARDADOS = 7;
+/** Conta sem uso por um ano é apagada. */
+const DIAS_DE_CONTA = 365;
 const TAMANHO_DA_LISTA = 50;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600 };
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600, entrar: 300, salvar: 1200 };
 
 /** A mesma conta existe em site/src/desafio.ts e em jogos/brasa/src/63-partida.js. */
 export const diaDeHoje = (agora: number) => Math.floor((agora - 3 * 3_600_000) / 86_400_000);
@@ -41,36 +43,36 @@ export const responder = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
 /** Trata o que é igual em todos: banco desligado, erro previsto e erro inesperado. */
-export function atender(desligado: unknown, fazer: (c: Contexto, banco: Banco) => Promise<Response>, { doRanking = false } = {}) {
+export function atender(desligado: unknown, fazer: (c: Contexto, banco: Banco) => Promise<Response>, { chave }: { chave?: 'RANKING' | 'CONTAS' } = {}) {
   return async (c: Contexto): Promise<Response> => {
     const banco = c.env.BANCO;
-    if (!banco || (doRanking && c.env.RANKING !== 'ligado')) return responder(desligado);
+    if (!banco || (chave && c.env[chave] !== 'ligado') || (chave === 'CONTAS' && !(c.env.GOOGLE_ID && c.env.GOOGLE_SEGREDO))) return responder(desligado);
     try {
       await preparar(banco);
       return await fazer(c, banco);
     } catch (e) {
       if (e instanceof Falha) return responder({ erro: { codigo: e.codigo, mensagem: e.message } }, e.status);
-      console.error('ranking:', e instanceof Error ? e.message : e); // sem dados da pessoa
-      return responder({ erro: { codigo: 'interno', mensagem: 'O ranking falhou agora. Tente de novo daqui a pouco.' } }, 500);
+      console.error('servidor:', e instanceof Error ? e.message : e); // sem dados da pessoa
+      return responder({ erro: { codigo: 'interno', mensagem: 'Algo falhou aqui. Tente de novo daqui a pouco.' } }, 500);
     }
   };
 }
 
-async function resumo(texto: string): Promise<string> {
+export async function resumo(texto: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
   return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-const codigoNovo = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+export const codigoNovo = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 const codigoValido = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v);
 
-export async function lerCorpo(request: Request): Promise<Record<string, unknown>> {
+export async function lerCorpo(request: Request, tamanho = 1000): Promise<Record<string, unknown>> {
   // Só o próprio site envia: outro site não consegue mandar JSON sem permissão do navegador.
   const origem = request.headers.get('origin');
   if (origem && origem !== new URL(request.url).origin) throw new Falha(403, 'origem', 'Envio recusado.');
   if (!request.headers.get('content-type')?.startsWith('application/json')) throw new Falha(415, 'formato', 'Envio em formato errado.');
-  if (Number(request.headers.get('content-length')) > 1000) throw new Falha(413, 'tamanho', 'Envio grande demais.');
+  if (Number(request.headers.get('content-length')) > tamanho) throw new Falha(413, 'tamanho', 'Envio grande demais.');
   const texto = await request.text();
-  if (texto.length > 1000) throw new Falha(413, 'tamanho', 'Envio grande demais.');
+  if (texto.length > tamanho) throw new Falha(413, 'tamanho', 'Envio grande demais.');
   try {
     const corpo: unknown = JSON.parse(texto);
     if (corpo && typeof corpo === 'object' && !Array.isArray(corpo)) return corpo as Record<string, unknown>;
@@ -92,6 +94,8 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
       banco.prepare('DELETE FROM limites WHERE dia < ?').bind(dia),
       banco.prepare('DELETE FROM partidas WHERE dia < ?').bind(dia - 1),
       banco.prepare('DELETE FROM pontos WHERE dia < ?').bind(dia - DIAS_GUARDADOS),
+      banco.prepare('DELETE FROM contas WHERE vista < ?').bind(dia - DIAS_DE_CONTA),
+      banco.prepare('DELETE FROM sessoes WHERE validade < ?').bind(agora),
     ]);
     sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   }
@@ -109,7 +113,7 @@ export const comecarPartida = atender({ ligado: false }, async ({ request }, ban
   const id = codigoNovo();
   await banco.prepare('INSERT INTO partidas (id, dia, inicio) VALUES (?, ?, ?)').bind(id, dia, agora).run();
   return responder({ ligado: true, partida: id, apelidos: sortearApelidos(8) }, 201);
-}, { doRanking: true });
+}, { chave: 'RANKING' });
 
 export const enviarPontos = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), corpo = await lerCorpo(request);
@@ -147,7 +151,7 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   if (!meu || meu.situacao !== 'valida') return responder({ ligado: true, conferindo: true, dia: p.dia }, 201);
   const n = await banco.prepare(`SELECT COUNT(*) AS total, SUM(onda > ?1 OR (onda = ?1 AND quando < ?2)) AS antes FROM pontos WHERE dia = ?3 AND situacao = 'valida'`).bind(meu.onda, meu.quando, p.dia).first<{ total: number; antes: number }>();
   return responder({ ligado: true, conferindo: false, dia: p.dia, apelido: meu.apelido, onda: meu.onda, posicao: (n?.antes ?? 0) + 1, total: n?.total ?? 1 }, 201);
-}, { doRanking: true });
+}, { chave: 'RANKING' });
 
 export const verRanking = atender({ ligado: false, dia: 0, total: 0, lista: [] } satisfies RespostaRanking, async (_, banco) => {
   const dia = diaDeHoje(Date.now());
@@ -157,7 +161,7 @@ export const verRanking = atender({ ligado: false, dia: 0, total: 0, lista: [] }
   ]);
   const lista = (linhas?.results ?? []).map((l, i) => ({ posicao: i + 1, apelido: l.apelido, onda: l.onda }));
   return responder({ ligado: true, dia, total: total?.results[0]?.total ?? 0, lista } satisfies RespostaRanking);
-}, { doRanking: true });
+}, { chave: 'RANKING' });
 
 /** Só quem tem o código, que está no aparelho, apaga os próprios pontos. Funciona também com o ranking fechado. */
 export const apagarJogador = atender({ ligado: false }, async ({ request }, banco) => {

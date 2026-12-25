@@ -42,7 +42,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 
 - As páginas saem prontas em HTML e o React assume no navegador.
 - Cada jogo é uma página própria. Jogo e portal conversam pelo que fica guardado no aparelho.
-- O servidor só conta partidas e guarda o ranking. Sem ele, tudo o mais funciona.
+- O servidor só conta partidas, guarda o ranking e, para quem entrar com Google, o progresso ([conta.md](conta.md)). Sem ele, tudo o mais funciona.
 - Tudo cabe no plano gratuito da Cloudflare.
 
 ## O que fica guardado no aparelho

@@ -7,6 +7,7 @@ import { MarBravo } from './paginas/MarBravo';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { Poeira } from './paginas/Poeira';
 import { Privacidade } from './paginas/Privacidade';
+import { Progresso } from './paginas/Progresso';
 import { Ranking } from './paginas/Ranking';
 import { Sobre } from './paginas/Sobre';
 import { Tempo } from './paginas/Tempo';
@@ -56,6 +57,11 @@ export const paginas: Record<string, Pagina> = {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',
     descricao: 'Vença desafios do dia nos jogos da Jogarena e junte cartas de bichos do Brasil. Grátis e sem sorteio.',
+  },
+  progresso: {
+    Componente: Progresso, arquivo: 'progresso/index.html', endereco: '/progresso/', ...capaDoSite,
+    titulo: 'Meu progresso | Jogarena',
+    descricao: 'Seus recordes e cartas na Jogarena, e como levar tudo para outro aparelho.',
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,

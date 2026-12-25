@@ -18,7 +18,7 @@ export function linkDoConvite(semente: number, onda: number): string {
   return `https://wa.me/?text=${encodeURIComponent(texto)}`;
 }
 
-function assinar(avisar: () => void) {
+export function assinar(avisar: () => void) {
   // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.
   window.addEventListener('pageshow', avisar);
   window.addEventListener('storage', avisar);

@@ -50,6 +50,44 @@ a.botao.escuro:hover{background:var(--suave)}
 .rodape a:focus-visible{outline-color:#ffe9b8}
 .rodape nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .assina{color:#ffc933;font-size:40px;line-height:1.1}
+.eu{position:relative;display:grid!important;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}
+.eu:hover{box-shadow:inset 0 0 0 2px var(--tinta)}
+.eu svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.eu.entrou svg,.eu[aria-current] svg{fill:currentColor}
+.eu.entrou::after{content:"";position:absolute;right:7px;bottom:8px;width:11px;height:11px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 2px var(--fundo)}
+
+/* meu progresso */
+.progresso h1{font-size:clamp(44px,7vw,76px)}
+.progresso>h2{margin-top:44px;font-size:clamp(30px,3.6vw,44px)}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;padding:22px 24px;border-radius:18px;background:var(--convite);color:#ffe9b8}
+.numeros div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.numeros dt{font-weight:650;line-height:1.25}
+.numeros dd{color:#ffc933;font:900 clamp(44px,8vw,84px)/1 Londrina,sans-serif}
+.numeros small{font-size:.42em}
+.progresso .acoes{align-items:center;margin-top:16px}
+.progresso .acoes>a:not([class]){display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.recordes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:18px;padding:0;list-style:none}
+.recordes li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--folha)}
+.recordes img{width:96px;height:72px;border:3px solid #fff;border-radius:9px;object-fit:cover}
+.recordes p{margin-top:2px}
+.recordes a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.recordes a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.cartao{margin-top:28px;padding:clamp(22px,4vw,40px);border-radius:22px;background:var(--folha)}
+.cartao h2{font-size:clamp(32px,4vw,46px)}
+.cartao p,.cartao label{max-width:38em;margin-top:12px}
+.cartao h3{outline-offset:6px}
+.lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px);margin-top:22px}
+.cartao label{display:block;font-weight:650}
+.cartao textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--linha);border-radius:12px;background:transparent;color:var(--tinta);font:16px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
+.cartao textarea:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.google{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font-size:18px;font-weight:650;text-decoration:none}
+.google:hover{background:#f3f3f3}
+.google svg{width:24px;height:24px}
+.simples{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.miudo{color:var(--suave);font-size:16px}
+.recado:empty,.situacao:empty{display:none}
+.recado,.situacao{font-weight:700}
+.pergunta{margin-top:16px;padding-top:4px;border-top:2px solid var(--linha)}
 
 /* abertura: o caramelo apoia as patas no convite */
 .vitrine{padding-block:clamp(8px,2vw,24px) clamp(48px,6vw,80px)}
@@ -249,6 +287,10 @@ details p{max-width:42em;padding-bottom:20px}
   .duvidas{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
+  .so-largo{display:none!important} /* a marca já leva aos jogos */
+  .lados{grid-template-columns:minmax(0,1fr)}
+  .numeros{gap:10px;padding:18px 16px}
+  .numeros dt{font-size:15px}
   .ranking{grid-template-columns:minmax(0,1fr)}
   .ranking .ajuda{grid-column:1}
   .topo{gap:4px;padding-block:8px}

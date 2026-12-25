@@ -31,6 +31,11 @@ const tabelas = [
   `CREATE TABLE IF NOT EXISTS jogadas (
     periodo TEXT NOT NULL, jogo TEXT NOT NULL, vezes INTEGER NOT NULL, PRIMARY KEY (periodo, jogo)
   ) WITHOUT ROWID`,
+  // Só quem entrou com Google. "id" é o resumo (SHA-256) do número que o Google dá; "vista" é o último dia de uso.
+  `CREATE TABLE IF NOT EXISTS contas (id TEXT PRIMARY KEY, progresso TEXT NOT NULL, vista INTEGER NOT NULL) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS contas_vista ON contas (vista)`,
+  `CREATE TABLE IF NOT EXISTS sessoes (chave TEXT PRIMARY KEY, conta TEXT NOT NULL, validade INTEGER NOT NULL) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS sessoes_conta ON sessoes (conta)`,
   // Contagem por conexão. A chave é embaralhada com o sal do dia, que é apagado no dia seguinte.
   `CREATE TABLE IF NOT EXISTS sais (dia INTEGER PRIMARY KEY, sal TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS limites (

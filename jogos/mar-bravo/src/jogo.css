@@ -108,3 +108,5 @@ button.link{border:0;background:none;font:inherit;text-decoration:underline;curs
 @media(orientation:portrait){#recado{top:calc(var(--c) + 92px)}#resta{left:auto;right:calc(var(--d) + 62px);transform:none}}
 @media(max-height:480px){#recado{top:calc(var(--c) + 38px)}#tela h1{font-size:60px}}
 #recado{left:50%;right:auto;width:max-content;max-width:calc(100% - 24px);padding:0;transform:translateX(-50%);text-wrap:balance;pointer-events:none}
+/* deitado, sobra o meio entre o placar e a pausa */
+@media(max-height:480px) and (orientation:landscape){#recado{max-width:calc(100% - 320px)}}

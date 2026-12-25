@@ -117,3 +117,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-24 | #35 | Fases 0 e 1: escolha e análise |
 | 2026-12-24 | #37 | Primeira versão jogável, na prévia |
 | 2026-12-24 | #41 | Página inicial, página do jogo e contagem de partidas |
+| 2026-12-24 | #44 | Recado comprido não passa mais por cima do placar com o celular pequeno deitado |

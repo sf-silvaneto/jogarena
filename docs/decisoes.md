@@ -11,6 +11,16 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: login opcional, só com Google e sem dados pessoais (#45)
+- **Decisão:** a conta serve só para guardar o progresso. Pedimos ao Google apenas `openid`, que devolve um número, e não nome, e-mail ou foto. Apple fica para depois.
+- **Motivo:** pedido do dono. Menores jogam, então guardamos o mínimo. A Apple cobra 99 dólares por ano.
+- **Consequência:** sem e-mail, não há como avisar ninguém nem recuperar conta de quem perdeu o Google. Abre no site principal só depois da revisão jurídica (#6), que precisa rever o art. 24 do ECA Digital, sobre conta de menor de 16 anos.
+
+## 2026-12-24: o código leva o próprio progresso (#44)
+- **Decisão:** o código contém os dados, em vez de apontar para o banco. Vai depois do `#` do link, parte que o navegador não envia ao servidor.
+- **Motivo:** funciona sem banco e sem a Jogarena receber nada.
+- **Consequência:** é longo demais para digitar; precisa ser copiado ou enviado. O limite de tempo não vai junto, para ninguém trocar o combinado de outro aparelho.
+
 ## 2026-12-24: o peso de cada jogo aparece antes de jogar (#42)
 - **Decisão:** o álbum e a página do jogo mostram quanto ele baixa na primeira visita, com três barras e uma palavra: leve, médio ou pesado. O resumo não fala de peso.
 - **Motivo:** pedido do dono. Quem usa internet de celular precisa saber antes de abrir.

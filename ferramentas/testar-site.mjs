@@ -126,7 +126,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }));
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.hoje.map(l => [l.jogo, l.vezes]));
@@ -221,6 +221,24 @@ try {
   await t.screenshot({ path: join(fotos, 'site-jogo-limite-fim.png') });
   await jogar(); exigir(await t.locator('#tela').isVisible() && await t.locator('#jogar').isHidden(), 'abriu partida nova depois do limite');
   exigir(!errosTempo.length, `tempo: ${errosTempo.join(' | ')}`); await t.close();
+  // Progresso: o codigo leva tudo a outro aparelho, e o login (com um Google de mentira) mantem dois iguais.
+  const errosProgresso = [], aparelho = async (inicio, tamanho = { width: 390, height: 844 }) => { const x = await nav.newContext({ viewport: tamanho }), g = await x.newPage(); g.on('pageerror', e => errosProgresso.push(e.message)); g.on('console', m => { if (m.type() === 'error') errosProgresso.push(m.text()); }); await g.goto(base + '/progresso/'); await g.evaluate(v => Object.entries(v).forEach(([c, n]) => localStorage.setItem(c, n)), inicio); await g.reload(); return g; };
+  const a1 = await aparelho({ 'brasa.recorde': '12', 'jogarena.favoritos': 'poeira' }), a2 = await aparelho({ 'brasa.recorde': '7', 'poeira.recorde': '5000' }, { width: 1280, height: 720 });
+  await a1.getByText('onda 12').waitFor({ timeout: 5000 }); const zap = await a1.getByRole('link', { name: 'Enviar pelo WhatsApp' }).getAttribute('href'), linkCodigo = decodeURIComponent(zap).split('aparelho: ')[1];
+  await a2.goto('about:blank'); await a2.goto(linkCodigo); await a2.getByText('Este código traz: Brasa, onda 12').waitFor({ timeout: 5000 }); exigir(!a2.url().includes('codigo='), 'o codigo ficou no endereco');
+  await a2.screenshot({ path: join(fotos, 'site-progresso-codigo.png'), fullPage: true });
+  await a2.getByRole('button', { name: 'Juntar com o meu' }).click(); await a2.getByText('Pronto! O progresso').waitFor(); exigir(await a2.evaluate(() => localStorage.getItem('brasa.recorde') === '12' && localStorage.getItem('poeira.recorde') === '5000'), 'o codigo nao juntou o melhor');
+  await a2.getByLabel('Cole o código').fill('abc'); await a2.getByText('incompleto ou vazio').waitFor();
+  for (const g of [a1, a2]) { await g.getByRole('link', { name: 'Continuar com Google' }).click(); await g.getByText('Tudo salvo na sua conta').waitFor({ timeout: 8000 }); }
+  await a1.reload(); await a1.getByText('5.000 pontos').waitFor({ timeout: 8000 }); await a1.screenshot({ path: join(fotos, 'site-progresso-conta.png'), fullPage: true });
+  // Um favorito mudado na pagina inicial chega ao outro aparelho.
+  const salvou = a1.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('/api/conta') && (r.request().postData() ?? '').includes('cerejeira"]'), { timeout: 8000 });
+  await a1.goto(base + '/'); exigir(await a1.locator('.eu.entrou').count() === 1, 'o topo nao mostra que a pessoa entrou'); await a1.getByRole('button', { name: 'Cerejeira Drift nos favoritos' }).click(); await salvou;
+  await a2.reload(); await a2.waitForFunction(() => localStorage.getItem('jogarena.favoritos') === 'poeira,cerejeira', null, { timeout: 8000 });
+  await a2.getByRole('button', { name: 'Sair' }).click(); await a2.getByRole('button', { name: 'É de outro' }).click(); await a2.getByText('este aparelho ficou limpo').waitFor({ timeout: 8000 }); exigir(await a2.evaluate(() => !localStorage.getItem('brasa.recorde') && !localStorage.getItem('jogarena.conta')), 'o aparelho nao ficou limpo');
+  await a1.goto(base + '/progresso/'); await a1.getByRole('button', { name: 'Apagar minha conta' }).click(); await a1.getByRole('button', { name: 'Apagar minha conta' }).click(); await a1.getByText('Conta apagada').waitFor({ timeout: 8000 }); exigir(await a1.evaluate(() => localStorage.getItem('brasa.recorde')) === '12', 'apagar a conta tirou o progresso do aparelho');
+  await a1.goto(`http://localhost:${porta + 1}/progresso/`); await a1.waitForLoadState('networkidle'); exigir(await a1.locator('.google').count() === 0, 'com o login fechado, o botao apareceu');
+  exigir(!errosProgresso.length, `progresso: ${errosProgresso.join(' | ')}`); await a1.context().close(); await a2.context().close();
   // Teclado: o primeiro Tab mostra o atalho e ele leva ao conteudo.
   await p.goto(base + '/'); await p.keyboard.press('Tab');
   exigir(await p.locator('.pular').evaluate(a => a === document.activeElement && a.getBoundingClientRect().height >= 44), 'o atalho para o conteudo nao apareceu');

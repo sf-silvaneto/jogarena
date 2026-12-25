@@ -14,6 +14,7 @@ export function useFavoritos(): string[] {
 export function alternarFavorito(atuais: string[], id: string): void {
   try {
     localStorage.setItem(FAVORITOS, (atuais.includes(id) ? atuais.filter(f => f !== id) : [...atuais, id]).join(','));
+    localStorage.setItem('jogarena.favoritos-em', String(Math.floor(Date.now() / 1000)));
   } catch {
     // aba anônima: não há onde guardar
   }

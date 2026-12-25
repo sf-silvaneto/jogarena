@@ -58,6 +58,9 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Depois
 
+- [x] Meu progresso, com código para levar a outro aparelho (`/progresso/`)
+- [x] Login com Google, fechado até ligar no painel ([conta.md](conta.md))
+- [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica
 - [x] Mar Bravo, o antigo Barco na tempestade, na página inicial
 - [ ] Mar Bravo: testar em celular, ajustar a dificuldade e incluir no desafio do dia
 - [ ] Surfe original
