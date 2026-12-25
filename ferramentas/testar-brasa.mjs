@@ -202,18 +202,14 @@ async function controle() {
 }
 
 try {
-  // As partidas nao dependem uma da outra: rodam juntas.
-  const r = await Promise.allSettled([
-    partida('pc', { width: 1280, height: 720 }, false),
-    partida('celular', { width: 390, height: 844 }, true),
-    desafio(),
-    controle(),
-    chefe(),
-    descanso(),
-    erro(),
-    teclado(),
-    aparelho(),
-  ]);
+  // As partidas nao dependem uma da outra: rodam juntas. Sem placa de video (GitHub), uma por vez: juntas, sobram 2 quadros por segundo e as esperas estouram.
+  const provas = [
+    () => partida('pc', { width: 1280, height: 720 }, false),
+    () => partida('celular', { width: 390, height: 844 }, true),
+    desafio, controle, chefe, descanso, erro, teclado, aparelho,
+  ];
+  const r = [];
+  if (process.env.SEM_GPU) for (const f of provas) r.push(...await Promise.allSettled([f()])); else r.push(...await Promise.allSettled(provas.map(f => f())));
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));
 } catch (e) { console.error('FALHOU:', e.message); process.exitCode = 1; }

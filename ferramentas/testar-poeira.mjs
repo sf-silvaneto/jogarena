@@ -130,7 +130,7 @@ async function teto() { // o painel mostra a parte da volta, avisa antes do temp
 }
 async function descanso() { // na pausa, o 3D para de ser desenhado e a imagem continua na tela
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.goto('about:blank'); await p.goto(base); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForTimeout(800); await p.keyboard.press('p'); await p.waitForTimeout(200);
-  const q = async () => (await estado(p)).quadros, a = await q(); await p.waitForTimeout(700); exigir(await q() === a, 'desenhou na pausa'); await p.setViewportSize({ width: 700, height: 400 }); await p.waitForTimeout(300); exigir(await q() > a, 'girar a tela na pausa apagou a imagem'); await p.keyboard.press('p'); await p.waitForTimeout(300); const b = await q(); await p.waitForTimeout(500); exigir(await q() > b, 'nao voltou a desenhar'); await fim(); console.log('ok  poeira: pausa descansa');
+  const q = async () => (await estado(p)).quadros, a = await q(); await p.waitForTimeout(700); exigir(await q() === a, 'desenhou na pausa'); const desenhou = async n => { for (let i = 0; i < 50 && await q() <= n; i++) await p.waitForTimeout(100); return await q() > n; }; await p.setViewportSize({ width: 700, height: 400 }); exigir(await desenhou(a), 'girar a tela na pausa apagou a imagem'); await p.keyboard.press('p'); await p.waitForTimeout(300); exigir(await desenhou(await q()), 'nao voltou a desenhar'); await fim(); console.log('ok  poeira: pausa descansa');
 }
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => {
