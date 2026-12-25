@@ -10,7 +10,7 @@ export function Tempo() {
     else setAviso(valor ? `Pronto: limite de ${porExtenso(valor)} por dia neste navegador.` : 'Pronto: sem limite neste navegador.');
   }
   return (
-    <Moldura>
+    <Moldura atual="tempo">
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Tempo de jogo</h1>
         <p>Veja quanto você jogou hoje e, se quiser, combine um limite. Vale para os jogos da Jogarena neste navegador.</p>

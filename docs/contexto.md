@@ -17,9 +17,9 @@ No ar em https://jogarena.pages.dev.
 | Brasa | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
 | Poeira | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
 | Cerejeira Drift | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
-| Mar Bravo | Resgate no mar, menos de 1 MB | Celular, computador; controle em teste | TypeScript, `jogos/mar-bravo/` |
+| Mar Bravo | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
 
-O controle só foi testado imitado no navegador.
+O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no Poeira, o controle só foi testado imitado.
 
 ## Recursos do site
 

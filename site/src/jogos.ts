@@ -83,7 +83,7 @@ export const marBravo: JogoPronto = {
   endereco: '/jogar/mar-bravo/',
   detalhes: '/jogos/mar-bravo/',
   resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
-  onde: { celular: 'sim', computador: 'sim', controle: 'em-teste' },
+  onde: { celular: 'sim', computador: 'sim', controle: 'sim' },
   peso: 0.2,
   chaveRecorde: 'mar-bravo.recorde',
   lerRecorde: n => `${n} ${n === 1 ? 'pescador' : 'pescadores'}`,

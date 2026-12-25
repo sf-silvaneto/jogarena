@@ -74,6 +74,6 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Pausa e abertura que gastam menos bateria, regras do Brasa explicadas e chefe que não some
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
 - [x] Mar Bravo: testar em celular
-- [ ] Mar Bravo: ajustar a dificuldade e testar com controle
+- [ ] Mar Bravo: ajustar a dificuldade
 - [ ] Surfe original
 - [ ] Ladeira original
