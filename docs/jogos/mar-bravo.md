@@ -126,3 +126,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-24 | #47 | Desafio do dia, com os mesmos botes para todos, e três cartas |
 | 2026-12-24 | #49 | Litoral brasileiro: vila de pescadores, barcos ancorados e morros no horizonte |
 | 2026-12-24 | #51 | Recomeçar ou sair guarda os pescadores entregues; tempo do dia certo em aparelho lento; aviso quando o jogo não baixa |
+| 2026-12-25 | #53 | Avisa a 5 minutos e a 1 minuto do limite do dia; o som desligado vale para todos os jogos |

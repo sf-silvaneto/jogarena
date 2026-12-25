@@ -108,7 +108,13 @@ async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do d
   await p.keyboard.press('Control+p'); exigir(!(await estado(p)).pausado, 'Ctrl+P mexeu na corrida'); await p.keyboard.press('p'); await p.click('#recomecar'); exigir(Math.abs(await guardado() - a) <= 1 && (await estado(p)).pontos === 0, `recomecar perdeu os pontos: ${await guardado()} de ${a}`);
   await passar(p, 3.2); await p.evaluate(() => { localStorage.setItem('poeira.recorde', '0'); __poeira.robo(60, true); }); await p.reload(); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); exigir(await guardado() >= a, 'sair no meio perdeu os pontos');
   const jogado = () => p.evaluate(() => { dispatchEvent(new Event('pagehide')); return Number((localStorage.getItem('jogarena.tempo') || '').split(':')[1]) || 0; });
-  await p.click('#jogar'); const t = await jogado(); await p.evaluate(() => { for (let i = 0; i < 40; i++) __poeira.avancar(.1, .5); }); const d = await jogado() - t; exigir(d >= 19 && d <= 21, `aparelho lento contou ${d} de 20 segundos`); await fim(); console.log('ok  poeira: recomecar, sair e tempo de verdade');
+  await p.click('#jogar'); const t = await jogado(); await p.evaluate(() => { for (let i = 0; i < 40; i++) __poeira.avancar(.1, .5); }); const d = await jogado() - t; exigir(d >= 19 && d <= 21, `aparelho lento contou ${d} de 20 segundos`); 
+  // Avisa a 5 minutos e a 1 minuto do limite, uma vez cada.
+  const faltando = s => p.evaluate(s => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:${900 - s}:0`); __poeira.avancar(1 / 30); const e = document.getElementById('aviso-tempo'); return e && !e.hidden ? e.textContent : ''; }, s);
+  exigir(await faltando(600) === '', 'avisou cedo demais'); exigir(await faltando(299) === 'Faltam 5 minutos para o limite de hoje', 'nao avisou a 5 minutos'); await p.screenshot({ path: join(fotos, 'aviso-tempo.png') }); exigir(await faltando(55) === 'Falta 1 minuto para o limite de hoje', 'nao avisou a 1 minuto');
+  // O som desligado aqui vale para os outros jogos.
+  await p.keyboard.press('p'); await p.click('#som'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao ficou guardado'); await p.reload(); await p.waitForFunction(() => window.__poeira); await p.click('#jogar'); await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som voltou sozinho');
+  await fim(); console.log('ok  poeira: recomecar, sair, tempo de verdade, avisos e som');
 }
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => {

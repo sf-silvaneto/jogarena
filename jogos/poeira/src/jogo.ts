@@ -15,7 +15,8 @@ import { cartaDoDia, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoRes
 import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
-import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
+import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
@@ -227,6 +228,7 @@ function comecar() {
     if (fase === 'corrida' || fase === 'largada') {
       contarTempo(real);
       if (tempoAcabou()) { esgotou = true; pausar(true); return; }
+      mostrarAvisoDoTempo(avisoDoTempo());
     }
     if (fase === 'largada') {
       contagem -= dt; const n = Math.ceil(contagem);

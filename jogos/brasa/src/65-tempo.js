@@ -2,7 +2,7 @@
 // As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/poeira/src/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
-  let soma = 0, aviso = false, certeza = false, memoria = '';
+  let marca = 9, soma = 0, aviso = false, certeza = false, memoria = '';
   const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const T = {};
   // jogarena.tempo = dia:segundos:minutos a mais que a pessoa pediu hoje
@@ -11,6 +11,14 @@ const TEMPO = (() => {
   const limite = () => { const m = Math.floor(+ler('jogarena.limite')); return m > 0 && m <= 1440 ? m : 0; };
   function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
   const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
+  // Uma vez a 5 minutos e outra a 1 minuto do fim. A mesma conta e o mesmo recado de poeira/src/tempo.ts e jogos/aviso-de-tempo.ts.
+  function avisarPerto() {
+    const m = limite(); if (!m) return;
+    const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 ? 5 : 9, novo = agora < marca; marca = agora;
+    if (!novo || !agora) return;
+    const e = $('aviso-tempo'); e.textContent = agora === 1 ? 'Falta 1 minuto para o limite de hoje' : 'Faltam ' + Math.ceil(resta / 60) + ' minutos para o limite de hoje';
+    e.hidden = false; clearTimeout(e.relogio); e.relogio = setTimeout(() => { e.hidden = true; }, 6000);
+  }
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
     $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
@@ -19,7 +27,7 @@ const TEMPO = (() => {
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
   T.contar = seg => {
     if (G.demo) return;
-    if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); }
+    if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); avisarPerto(); }
     if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = false; guardar(); mostrar(); }
     if (aviso) G.paused = G.phase !== 'defeat'; // a tecla P e o botao de pausa nao furam o limite
   };

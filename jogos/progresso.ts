@@ -70,6 +70,15 @@ export function apagarDoAparelho(): void {
   try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.ultimo', ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
 }
 
+/** Apaga tudo o que a Jogarena guarda, menos o limite e o tempo de hoje, que são um combinado. `poupar` mantém outras chaves. */
+export function limparAparelho(poupar: string[] = []): boolean {
+  try {
+    const nossas = Object.keys(localStorage).filter(c => ['jogarena', ...JOGOS].includes(c.split('.')[0]!) && !['jogarena.limite', 'jogarena.tempo', ...poupar].includes(c))
+    for (const c of nossas) localStorage.removeItem(c)
+    return true
+  } catch { return false }
+}
+
 // O código é o próprio progresso, curto e sem símbolo que o WhatsApp corte. As quatro últimas letras acusam cópia incompleta.
 const n36 = (n: number) => n.toString(36), de36 = (s: string | undefined) => parseInt(s || '0', 36) || 0
 function prova(s: string): string { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36).padStart(7, '0').slice(-4) }

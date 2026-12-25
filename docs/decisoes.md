@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: "Apagar tudo" não apaga o limite de tempo (#53)
+- **Decisão:** o botão de Meu progresso tira tudo o que a Jogarena guarda no navegador e os pontos do ranking, mas mantém o limite e o tempo de hoje.
+- **Motivo:** o limite é um combinado com o responsável, e apagar recordes não pode virar um jeito de escapar dele. Os pontos saem do servidor primeiro, porque depois não haveria mais o código que permite tirar.
+- **Consequência:** quem está com a conta do Google aberta precisa sair antes, senão tudo voltaria. O limite só muda em `/tempo/`.
+
 ## 2026-12-24: sair no meio guarda os pontos, e o Cerejeira Drift só baixa ao tocar em Jogar (#51)
 - **Decisão:** em Poeira, Cerejeira Drift e Mar Bravo, recomeçar, sair ou voltar pelo navegador guarda recorde, desafio e cartas, sem perguntar. O Cerejeira Drift não baixa mais a pista enquanto a pessoa olha o mapa.
 - **Motivo:** guardar evita perder a partida em um toque errado e não prende ninguém com uma pergunta. Baixar 90 MB sem pedido gasta a internet de quem só abriu o link.

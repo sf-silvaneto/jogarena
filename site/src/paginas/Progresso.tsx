@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BICHOS, conferirRecordes, CONQUISTAS, diasSeguidos } from '../../../jogos/album';
-import { apagarDoAparelho, deCodigo, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
-import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, type Situacao } from '../conta';
+import { apagarDoAparelho, deCodigo, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
+import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
 import { useSementeDoDia } from '../desafio';
 import { jogos, type JogoPronto } from '../jogos';
 import { Moldura } from '../Moldura';
@@ -184,6 +184,44 @@ function Codigo({ p }: { p: Dados | null }) {
   );
 }
 
+function Apagar() {
+  const temConta = useTemConta(), [perguntar, setPerguntar] = useState(false), [ocupado, setOcupado] = useState(false), [recado, setRecado] = useState('');
+  async function apagar() {
+    setOcupado(true);
+    // Quem entrou no ranking: tira os pontos do servidor antes de perder o código que permite tirar.
+    let jogador = '', saiuDoRanking = true;
+    try { jogador = localStorage.getItem('jogarena.jogador') ?? ''; } catch { /* nada guardado */ }
+    if (jogador) {
+      try {
+        const r = await chamar('DELETE', '/api/jogador', { jogador });
+        saiuDoRanking = r.ok && ((await r.json()) as { ligado: boolean }).ligado;
+      } catch { saiuDoRanking = false; }
+    }
+    const ok = limparAparelho(saiuDoRanking ? [] : ['jogarena.jogador', 'jogarena.apelido']);
+    try { for (const c of await caches.keys()) await caches.delete(c); } catch { /* navegador sem essa memória */ }
+    window.dispatchEvent(new Event('jogarena:guardado'));
+    setOcupado(false); setPerguntar(false);
+    setRecado(!ok ? 'Este navegador não deixou apagar. Tente pelas configurações dele.' : saiuDoRanking ? 'Pronto. Este navegador ficou limpo.' : 'Este navegador ficou limpo, mas seus pontos do ranking não saíram agora. Guardamos só o código deles, para você tentar de novo mais tarde.');
+  }
+  return (
+    <section className="cartao" aria-labelledby="apagar">
+      <h2 id="apagar">Apagar deste navegador</h2>
+      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som e de tema e os arquivos do Cerejeira Drift. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
+        : perguntar ? (
+          <div className="pergunta" role="group" aria-label="Apagar deste navegador">
+            <p>Apagar tudo? Isso não tem volta. Se quiser guardar uma cópia, copie antes o código logo acima.</p>
+            <div className="acoes">
+              <button type="button" className="botao" disabled={ocupado} onClick={() => void apagar()}>Sim, apagar tudo</button>
+              <button type="button" className="simples" disabled={ocupado} autoFocus onClick={() => setPerguntar(false)}>Cancelar</button>
+            </div>
+          </div>
+        ) : <p className="acoes"><button type="button" className="botao escuro" onClick={() => { setRecado(''); setPerguntar(true); }}>Apagar tudo</button></p>}
+      <p className="recado" role="status">{recado}</p>
+    </section>
+  );
+}
+
 export function Progresso() {
   const p = useProgresso();
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
@@ -194,6 +232,7 @@ export function Progresso() {
         <Resumo p={p} />
         <Conta />
         <Codigo p={p} />
+        <Apagar />
       </main>
     </Moldura>
   );

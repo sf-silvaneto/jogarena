@@ -4327,7 +4327,7 @@ const RANK = (() => {
 // As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/poeira/src/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
-  let soma = 0, aviso = false, certeza = false, memoria = '';
+  let marca = 9, soma = 0, aviso = false, certeza = false, memoria = '';
   const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const T = {};
   // jogarena.tempo = dia:segundos:minutos a mais que a pessoa pediu hoje
@@ -4336,6 +4336,14 @@ const TEMPO = (() => {
   const limite = () => { const m = Math.floor(+ler('jogarena.limite')); return m > 0 && m <= 1440 ? m : 0; };
   function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
   const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
+  // Uma vez a 5 minutos e outra a 1 minuto do fim. A mesma conta e o mesmo recado de poeira/src/tempo.ts e jogos/aviso-de-tempo.ts.
+  function avisarPerto() {
+    const m = limite(); if (!m) return;
+    const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 ? 5 : 9, novo = agora < marca; marca = agora;
+    if (!novo || !agora) return;
+    const e = $('aviso-tempo'); e.textContent = agora === 1 ? 'Falta 1 minuto para o limite de hoje' : 'Faltam ' + Math.ceil(resta / 60) + ' minutos para o limite de hoje';
+    e.hidden = false; clearTimeout(e.relogio); e.relogio = setTimeout(() => { e.hidden = true; }, 6000);
+  }
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
     $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
@@ -4344,7 +4352,7 @@ const TEMPO = (() => {
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
   T.contar = seg => {
     if (G.demo) return;
-    if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); }
+    if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); avisarPerto(); }
     if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = false; guardar(); mostrar(); }
     if (aviso) G.paused = G.phase !== 'defeat'; // a tecla P e o botao de pausa nao furam o limite
   };
@@ -4976,7 +4984,8 @@ const UI = (() => {
     }, { passive: false });
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
-    try { if (localStorage.getItem('brasa.mudo') === '1') AU.muted = true; G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
+    try { const v = k => localStorage.getItem(k), geral = v('jogarena.mudo'); if (geral ? geral === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => v(j + '.mudo') === '1')) AU.muted = true; // a mesma regra de jogos/som-geral.ts
+      G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -5012,7 +5021,7 @@ const UI = (() => {
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
   }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('brasa.mudo', b ? '1' : '0'); } catch (e) {} }
+  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
   function toggleFull() {
@@ -6127,5 +6136,6 @@ function start() {
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
 
 })();</script>
+<p id="aviso-tempo" role="status" hidden style="position:fixed;left:50%;top:27%;z-index:8;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 16px;border-radius:12px;background:#1c1226e6;color:#fff;font:600 17px/1.3 system-ui,sans-serif;text-align:center;transform:translateX(-50%);pointer-events:none"></p>
 </body>
 </html>

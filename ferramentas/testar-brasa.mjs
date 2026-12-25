@@ -71,6 +71,8 @@ async function desafio() {
   // Atalho do navegador nao pausa, e mudar a velocidade nao tira da pausa.
   await p.keyboard.press('Control+p'); exigir(!(await p.evaluate(() => __cw.G.paused)), 'Ctrl+P pausou a partida');
   await p.keyboard.press('p'); await p.evaluate(() => { document.activeElement.blur(); }); await p.keyboard.press('Tab'); exigir(await p.evaluate(() => __cw.G.paused && __cw.G.speed === 2), 'mudar a velocidade tirou da pausa'); await p.evaluate(() => { __cw.G.paused = false; __cw.G.speed = 1; });
+  const recado = await p.evaluate(d => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:610:0`); __cw.avancar(1 / 30, 1 / 30); const e = document.getElementById('aviso-tempo'), t = e.hidden ? '' : e.textContent; localStorage.removeItem('jogarena.limite'); return t; }, dia); exigir(recado === 'Faltam 5 minutos para o limite de hoje', 'nao avisou o limite: ' + recado);
+  await p.keyboard.press('m'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao vale para todos');
   // Quem sai antes do fim nao perde o dia: a onda ja fica guardada quando comeca.
   const cedo = await p.evaluate(() => { let n = 0; while (__cw.G.k < 1 && n++ < 9000) __cw.step(1 / 30); return [!__cw.G.ultima, localStorage.getItem('brasa.desafio')]; });
   exigir(cedo[0] && cedo[1] === `${dia}:1`, `a primeira onda do desafio nao foi guardada: ${cedo}`);

@@ -2,7 +2,7 @@
 import { type Car, slip } from './nucleo/driving.ts';
 import { clamp, moisture, smooth, surface } from './nucleo/map.ts';
 import { afterfire } from './nucleo/powertrain.ts';
-import { gravar, ler } from './tempo.ts';
+import { comecaMudo, guardarMudo } from '../../som-geral.ts';
 
 function voz(car: Car) {
   const veloz = Math.hypot(car.forward, car.sideways), rola = smooth(veloz, .8, 11), terra = surface(car.s) === 'Gravel';
@@ -19,7 +19,7 @@ function voz(car: Car) {
 
 export function criarSom() {
   let ctx: AudioContext | null = null, no: AudioWorkletNode | null = null, ganho: GainNode | null = null, tocando = false, falhou = false;
-  let mudo = ler('poeira.mudo') === '1';
+  let mudo = comecaMudo();
   /** Chame dentro de um toque, clique ou tecla: antes disso o navegador nao deixa tocar. */
   function ligar() {
     if (mudo || falhou) return;
@@ -42,7 +42,7 @@ export function criarSom() {
   return {
     ligar, apito,
     get mudo() { return mudo; },
-    alternar() { mudo = !mudo; gravar('poeira.mudo', mudo ? '1' : ''); if (!mudo) ligar(); },
+    alternar() { mudo = !mudo; guardarMudo(mudo); if (!mudo) ligar(); },
     atualizar(car: Car, ouvir: boolean) {
       if (!no) return;
       const agora = ouvir && !mudo && !document.hidden;

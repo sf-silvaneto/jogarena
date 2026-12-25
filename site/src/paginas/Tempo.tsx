@@ -27,7 +27,7 @@ export function Tempo() {
 
         <h2>Quando o limite acaba</h2>
         <ul>
-          <li>O jogo para e avisa. Dá para pedir mais cinco minutos, uma vez por dia, ou encerrar a partida.</li>
+          <li>O jogo avisa quando faltam cinco minutos e quando falta um. Depois, ele para. Dá para pedir mais cinco minutos, uma vez por dia, ou encerrar a partida.</li>
           <li>O resultado da partida não se perde.</li>
           <li>Você volta a jogar no dia seguinte. A conta recomeça à meia-noite de Brasília.</li>
           <li>O tempo em pausa não conta.</li>

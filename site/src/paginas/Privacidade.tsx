@@ -23,7 +23,7 @@ export function Privacidade() {
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos do jogo Cerejeira Drift, para ele abrir mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, limpe os dados deste site nas configurações do navegador. Se você levar o progresso por código, ele vai dentro do próprio link: nós não o recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. Se você levar o progresso por código, ele vai dentro do próprio link: nós não o recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
 
         <h2 id="conta">Se você entrar com Google</h2>
         <p>O login é opcional, e só aparece em <a href="/progresso/">Meu progresso</a> quando está aberto. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>

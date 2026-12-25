@@ -96,7 +96,10 @@ async function limite() {
 }
 async function noMeio() { // recomecar guarda quem ja chegou ao farol
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.evaluate(() => { for (let i = 0; i < 140 && !__mar.estado().salvos; i++) __mar.robo(1); }); const n = (await estado(p)).salvos; exigir(n > 0, 'o piloto nao salvou ninguem');
-  await p.evaluate(() => __mar.solo()); await p.keyboard.press('p'); await p.click('#recomecar'); const e = await estado(p); exigir(e.salvos === 0 && await p.evaluate(() => Number(localStorage.getItem('mar-bravo.recorde'))) === n, 'recomecar perdeu os pescadores'); await fim(); console.log('ok  mar-bravo: recomecar guarda o resultado');
+  await p.evaluate(() => __mar.solo()); await p.keyboard.press('p'); await p.click('#recomecar'); const e = await estado(p); exigir(e.salvos === 0 && await p.evaluate(() => Number(localStorage.getItem('mar-bravo.recorde'))) === n, 'recomecar perdeu os pescadores'); 
+  await p.evaluate(() => { localStorage.setItem('jogarena.mudo', ''); localStorage.setItem('brasa.mudo', '1'); }); await p.reload(); await p.waitForFunction(() => window.__mar, null, { timeout: 90000 }); await p.click('#jogar');
+  const recado = await p.evaluate(() => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:845:0`); __mar.avancar(1 / 30); return document.getElementById('aviso-tempo')?.textContent; }); exigir(recado === 'Falta 1 minuto para o limite de hoje', 'nao avisou o limite: ' + recado);
+  await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som desligado em outro jogo nao valeu'); await fim(); console.log('ok  mar-bravo: recomecar guarda o resultado, aviso e som');
 }
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; });
