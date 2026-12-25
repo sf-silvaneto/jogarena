@@ -1,5 +1,5 @@
 // Tempo jogado no dia e limite escolhido em /tempo/. Fica so no aparelho.
-// As chaves e a conta tambem existem em site/src/tempo.ts e jogos/brasa/src/65-tempo.js e nos outros jogos. Mude em todos.
+// As chaves e a conta tambem existem em site/src/tempo.ts e jogos/brasa/src/65-tempo.js. Mude nos tres. Cerejeira Drift e Mar Bravo usam este arquivo.
 const EXTRA = 5;
 let soma = 0, memoria = '';
 export const ler = (k: string): string => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } };
@@ -16,6 +16,13 @@ const limite = () => { const m = Math.floor(Number(ler('jogarena.limite'))); ret
 export function guardarTempo() { if (soma < 1) return; const h = hoje(); salvar(h.s + soma, h.x); soma = 0; }
 export function contarTempo(segundos: number) { soma += Math.min(1, segundos); if (soma >= 5) guardarTempo(); }
 export function tempoAcabou() { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; }
+let marca = 9;
+/** O recado de que o limite esta perto, uma vez a 5 minutos e outra a 1 minuto do fim. Vazio no resto do tempo. */
+export function avisoDoTempo(): string {
+  const m = limite(); if (!m) return '';
+  const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 ? 5 : 9, novo = agora < marca; marca = agora;
+  return !novo || !agora ? '' : agora === 1 ? 'Falta 1 minuto para o limite de hoje' : `Faltam ${Math.ceil(resta / 60)} minutos para o limite de hoje`;
+}
 export const podePedirMais = () => hoje().x === 0;
 export function maisTempo() { guardarTempo(); const h = hoje(); salvar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); }
 export const jogouHoje = () => hoje().s + soma;

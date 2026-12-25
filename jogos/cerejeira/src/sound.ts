@@ -1,3 +1,4 @@
+import { comecaMudo, guardarMudo } from '../../som-geral.ts'
 import { type Car, slip } from './driving.ts'
 import { afterfire } from './powertrain.ts'
 import type { WetContact } from './ruts.ts'
@@ -45,7 +46,7 @@ export function sound() {
   let context: AudioContext | undefined
   let voiceState: ReturnType<typeof voice> | undefined
   let node: AudioWorkletNode | undefined
-  let muted = false,
+  let muted = comecaMudo(),
     audible = false
   const supported = typeof AudioContext !== 'undefined' && typeof AudioWorkletNode !== 'undefined'
 
@@ -79,6 +80,7 @@ export function sound() {
     get mudo() { return muted },
     alternar() {
       muted = !muted
+      guardarMudo(muted)
       if (!muted) unlock()
     },
     update(car: Car | undefined, shade: number, rate: number, patches: WetContact[]) {

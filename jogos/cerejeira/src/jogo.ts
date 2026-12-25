@@ -21,7 +21,8 @@ import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
 import { $, avisar, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
-import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
+import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
+import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
 import { installTerrainOcclusion } from './visibility.ts'
 import { buildWorld, worldRenderer } from './world.ts'
 
@@ -197,6 +198,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   }
   Object.assign(naCorrida, { pausar: () => pausar(true), continuar: () => pausar(false), pista: voltarParaPista })
 
+  $('som').setAttribute('aria-pressed', String(!som.mudo))
   $('continuar').addEventListener('click', () => pausar(false))
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); iniciar() })
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false) })
@@ -278,6 +280,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     if (fase === 'corrida') {
       if (lap.ticks) contarTempo(interval) // o tempo de verdade: em computador lento ele passa do dt
       if (tempoAcabou()) { esgotou = true; pausar(true); return }
+      mostrarAvisoDoTempo(avisoDoTempo())
       simulate(dt)
     } else if (!calmo) giro += dt * .12
     windTime.value = time.value = now / 1000

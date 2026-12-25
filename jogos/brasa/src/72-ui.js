@@ -81,7 +81,8 @@ const UI = (() => {
     }, { passive: false });
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
-    try { if (localStorage.getItem('brasa.mudo') === '1') AU.muted = true; G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
+    try { const v = k => localStorage.getItem(k), geral = v('jogarena.mudo'); if (geral ? geral === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => v(j + '.mudo') === '1')) AU.muted = true; // a mesma regra de jogos/som-geral.ts
+      G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -117,7 +118,7 @@ const UI = (() => {
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
   }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('brasa.mudo', b ? '1' : '0'); } catch (e) {} }
+  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
   function toggleFull() {

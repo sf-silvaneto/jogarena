@@ -21,7 +21,9 @@ import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
-import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
+import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { comecaMudo, guardarMudo } from '../../som-geral.ts';
+import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
@@ -55,7 +57,7 @@ function comecar() {
   let suave = ler('mar-bravo.suave') ? ler('mar-bravo.suave') === 'sim' : calmo, recorde = Math.max(0, Math.floor(Number(ler('mar-bravo.recorde'))) || 0);
   const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
   const tutorial = criarTutorial('mar-bravo', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
-  if (ler('mar-bravo.mudo') === '1') som.toggle();
+  if (comecaMudo()) som.toggle();
 
   // --- tamanho e qualidade: em aparelho lento, a imagem perde pontos ate o jogo andar liso
   const cheio = celular ? 1.0e6 : 2.3e6, limite = Math.min(devicePixelRatio || 1, 2);
@@ -168,7 +170,7 @@ function comecar() {
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
-  $('som').addEventListener('click', () => { gravar('mar-bravo.mudo', som.toggle() ? '' : '1'); opcoes(); });
+  $('som').addEventListener('click', () => { guardarMudo(!som.toggle()); opcoes(); });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
@@ -216,7 +218,7 @@ function comecar() {
   /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
   function avancar(dt: number, real = dt) {
     relogioGeral += dt; menus(dt); if (pausado || tutorial.aberto) return;
-    if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; pausar(true); return; } }
+    if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; pausar(true); return; } mostrarAvisoDoTempo(avisoDoTempo()); }
     mover(dt); olho.update(navio, mar, dt); trovao = raio.update(t, olho.camera.position, navio.position);
     respingos.update(navio, mar, olho.camera.position, t, dt); som.update(t, navio, mar.surge, trovao, olho.camera, raio.mesh.position);
     if (recadoAte && relogioGeral > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; }

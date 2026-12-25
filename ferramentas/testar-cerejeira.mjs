@@ -72,9 +72,9 @@ async function corrida() { // teclado e controle, uma volta inteira
   await fim(); console.log(`ok  cerejeira: volta inteira em ${(e.ticks / 120).toFixed(0)} s, teclado e controle`);
 }
 async function limite() {
-  const { p, pronto, fim } = await abrir(`#direto=1&dia=${dia}`, d => { if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
+  const { p, pronto, fim } = await abrir(`#direto=1&dia=${dia}`, d => { localStorage.setItem('jogarena.mudo', '1'); if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
   await pronto(); await p.keyboard.down('ArrowUp'); await p.locator('#esgotou').waitFor({ timeout: 15000 }).catch(() => { throw new Error('o limite nao parou a corrida'); }); await p.keyboard.up('ArrowUp');
-  await p.keyboard.press('p'); exigir((await estado(p)).pausado && !(await p.isVisible('#continuar')), 'a tecla P fura o limite');
+  await p.keyboard.press('p'); exigir((await estado(p)).pausado && !(await p.isVisible('#continuar')), 'a tecla P fura o limite'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som desligado nao ficou');
   await p.click('#mais-tempo'); await p.waitForTimeout(500); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
   await p.evaluate(d => localStorage.setItem('jogarena.tempo', `${d}:1300:5`), dia); await p.locator('#encerrar').waitFor({ timeout: 8000 });
   exigir(!(await p.isVisible('#mais-tempo')), 'pediu mais tempo duas vezes'); await p.click('#encerrar');

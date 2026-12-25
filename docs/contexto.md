@@ -52,9 +52,11 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `<jogo>.recorde`, `<jogo>.desafio`, `<jogo>.tutorial` | Melhor resultado, resultado do dia, tutorial já visto |
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
+| `jogarena.mudo`, `jogarena.tema` | Som desligado, para todos os jogos, e tema |
+| `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 
-Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade.
+Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade e começa com `jogarena.` ou o id do jogo, para o botão "Apagar tudo" de `/progresso/` alcançar.
 
 ## O que falta
 
