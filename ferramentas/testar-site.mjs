@@ -131,7 +131,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }));
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   // Pelo total: o de hoje zera se o teste passar pela meia-noite de Brasilia.
@@ -196,7 +196,7 @@ try {
   await k.goto(base + '/'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 });
   exigir((await k.locator('.ranking .eu').textContent()).includes(`onda ${onda}`), 'a onda do ranking esta errada');
   await k.screenshot({ path: join(fotos, 'site-inicio-ranking.png'), fullPage: true });
-  await k.goto(base + '/ranking/'); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
+  await k.goto(base + '/ranking/'); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); exigir(await k.locator('.placar .eu').evaluate(e => e.clientWidth > 200 && e.clientHeight < 110 && !!e.querySelector('.avatar')), 'a linha de quem joga saiu espremida no ranking'); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
   await k.getByRole('button', { name: 'Apagar meu nome' }).tap(); await k.getByText('saíram do ranking').waitFor({ timeout: 5000 });
   await k.getByText('Ninguém entrou no ranking hoje ainda').waitFor({ timeout: 5000 });
   exigir(await k.evaluate(() => !localStorage.getItem('jogarena.jogador') && !localStorage.getItem('jogarena.apelido')), 'o codigo ficou no aparelho');
@@ -302,12 +302,18 @@ try {
   }
   // Quem ja jogou: continua do ultimo jogo, ve o desafio vencido, os dias seguidos e as cartas, inclusive as de recordes antigos.
   const v = await nav.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
-  await v.addInitScript(d => { const l = localStorage; l['jogarena.ultimo'] = 'poeira'; l['brasa.recorde'] = '11'; l['poeira.desafio'] = `${d}:8123`; l['jogarena.album'] ??= JSON.stringify({ cartas: { onca: d - 2 }, dias: [d - 1, d], vencidos: 2, hoje: { dia: d, jogos: ['poeira'] } }); }, dia);
-  await v.goto(base + '/'); await v.getByText('Vencido: 8.123 pontos').waitFor({ timeout: 5000 }); await v.getByText('2 dias seguidos').waitFor();
+  await v.addInitScript(d => { const l = localStorage; l['jogarena.ultimo'] = 'poeira'; l['brasa.recorde'] = '11'; l['poeira.desafio'] = `${d}:8123`; l['jogarena.album'] ??= JSON.stringify({ cartas: { onca: d }, dias: [d - 1, d], vencidos: 2, hoje: { dia: d, jogos: ['poeira'] }, meses: { [new Date(d * 86400000).toISOString().slice(0, 7).replace('-', '')]: 1 << new Date(d * 86400000).getUTCDate() - 1 } }); }, dia);
+  await v.goto(base + '/'); await v.getByText('Vencido: 8.123 pontos').waitFor({ timeout: 5000 }); await v.getByText('Vença outro desafio e recupere').waitFor();
   exigir(await v.locator('.continuar').getAttribute('href') === '/jogar/poeira/#direto=1' && await v.locator('.provas .botao').nth(1).getAttribute('href') === `/jogar/poeira/#dia=${dia}&direto=1`, 'continuar ou o desafio do Poeira abre o endereco errado');
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a pagina de quem ja jogou passa da largura');
-  await v.getByRole('link', { name: 'Minhas cartas (4 de 25)' }).tap(); await v.locator('.carta.ganha', { hasText: 'Guarda da brasa' }).waitFor({ timeout: 5000 });
-  exigir(await v.locator('.carta').count() === 25 && await v.locator('.carta.ganha').count() === 4, 'cartas erradas'); await v.close();
+  const doMes = new Date(dia * 86400000).getUTCDate() === 2 ? 1 : 2, tamanho = new Date(Date.UTC(new Date(dia * 86400000).getUTCFullYear(), new Date(dia * 86400000).getUTCMonth() + 1, 0)).getUTCDate();
+  await v.getByRole('link', { name: `Minhas cartas (${doMes} de ${tamanho} neste mês)` }).tap(); await v.locator('.carta.ganha', { hasText: 'Guarda da brasa' }).waitFor({ timeout: 5000 });
+  exigir(await v.locator('.mes .carta').count() === tamanho && await v.locator('.mes .carta.ganha').count() === doMes && await v.locator('.conquistas .carta.ganha').count() === 3 && await v.locator('.mes .hoje.ganha').count() === 1, 'cartas erradas');
+  exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'o album do mes passa da largura'); await v.screenshot({ path: join(fotos, 'site-album-do-mes.png') });
+  // Avatar: peca liberada entra, peca presa explica como ganhar, e o topo mostra o resultado.
+  await v.goto(base + '/progresso/'); await v.locator('.pecas button', { hasText: 'Onça-pintada' }).tap(); await v.locator('.partes button', { hasText: 'Enfeite' }).tap(); await v.locator('.pecas button', { hasText: 'Coroa' }).tap({ force: true }); await v.getByText('Para liberar Coroa, junte 20 bichos').waitFor({ timeout: 5000 });
+  await v.locator('.pecas button', { hasText: 'Chama' }).tap(); await v.getByLabel('Seu apelido').fill('Tatu Bom'); exigir(await v.evaluate(() => localStorage['jogarena.avatar'] === 'onca.uva.chama.papel' && localStorage['jogarena.nome'] === 'Tatu Bom') && await v.locator('.eu .avatar').count() === 1, 'o avatar nao ficou guardado');
+  exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.partes button,.pecas button')].every(b => b.getBoundingClientRect().height >= 44)), 'o editor do avatar passa da largura ou tem botao pequeno'); await v.locator('.perfil').screenshot({ path: join(fotos, 'site-avatar.png') }); await v.close();
   // Arquivo do site que nao chega: a faixa avisa e tenta de novo. Com tudo certo, ela nao aparece.
   for (const tipo of ['script', 'stylesheet']) {
     const f = await nav.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });

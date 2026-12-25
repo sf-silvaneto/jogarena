@@ -28,7 +28,9 @@ Os textos dos três jogos ficam em `jogos/tutoriais.json`. A página de cada jog
 As regras ficam em `jogos/album.ts`, usado pelo site, pelo Poeira, pelo Cerejeira Drift e pelo Brasa (a montagem tira os tipos e põe o código em `61-album.js`).
 
 - **Desafio:** cada jogo tem uma meta por dia. No Brasa, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). Link de outro dia abre a mesma largada, mas não vale carta.
-- **Cartas:** vencer um desafio dá o bicho do dia. São oito, sempre na mesma ordem, e a página diz quando cada um volta. As conquistas dão as outras 14.
+- **Álbum do mês:** são 31 bichos, um para cada dia do mês (`cartaDoDia`). A primeira vitória do dia dá o bicho do dia; cada outra, em outro jogo, recupera o último que ficou para trás (`proximaCarta`). Quatro desafios por dia fecham o mês em oito dias.
+- **Brilho:** o bicho ganho em 2 meses vira prata, em 3 ouro e em 6 lendária. Os meses ficam em `meses`, com um bit por bicho.
+- **Conquistas e avatar:** cada conquista libera uma peça (`jogos/avatar.ts`), e cada bicho ganho pode virar o avatar. Conquista nova precisa liberar algo; o teste cobra. O desenho das peças fica em `site/src/Avatar.tsx`, com o lugar da cabeça e dos olhos de cada bicho em `CABECAS`.
 - **Sem pressão:** nada é sorteado, vendido ou perdido por faltar, e não há aviso cobrando a volta. Mantenha assim: menores jogam, e o ECA Digital proíbe caixa de recompensa e trata de uso compulsivo.
 - **Onde fica:** só no aparelho, em `jogarena.album`, `<jogo>.desafio`, `jogarena.favoritos` e `jogarena.ultimo`. Quem entende de programação consegue mudar as próprias cartas; elas não valem nada fora dali.
 - **Mudar o conjunto:** não troque um `id` existente, porque ele está guardado nos aparelhos. O desenho de um bicho fica em `public/img/cartas/<id>.svg`.
@@ -61,4 +63,4 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 
 ## Ranking
 
-Pronto e desligado até o banco ser criado. Regras, tabelas e como ligar estão em `ranking.md`. No jogo, a conversa com o servidor fica em `64-ranking.js`.
+No ar. Regras, tabelas e como ligar estão em `ranking.md`. No jogo, a conversa com o servidor fica em `64-ranking.js`.

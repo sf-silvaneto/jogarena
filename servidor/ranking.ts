@@ -1,6 +1,7 @@
 // Regras do ranking do desafio do dia. Os endereços ficam em functions/api/.
 import { conferirNome, sortearApelidos } from './apelidos.ts';
 import { preparar, type Banco } from './banco.ts';
+import { limparAvatar } from '../jogos/avatar.ts';
 
 export interface Contexto {
   request: Request;
@@ -10,7 +11,7 @@ export interface Contexto {
    */
   env: { BANCO?: Banco; RANKING?: string; CONTAS?: string; GOOGLE_ID?: string; GOOGLE_SEGREDO?: string };
 }
-export interface Linha { posicao: number; apelido: string; onda: number }
+export interface Linha { posicao: number; apelido: string; onda: number; avatar: string }
 export interface RespostaRanking { ligado: boolean; dia: number; total: number; lista: Linha[] }
 
 const DIAS_GUARDADOS = 7;
@@ -104,6 +105,7 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
       banco.prepare('DELETE FROM limites WHERE dia < ?').bind(dia),
       banco.prepare('DELETE FROM partidas WHERE dia < ?').bind(dia - 1),
       banco.prepare('DELETE FROM pontos WHERE dia < ?').bind(dia - DIAS_GUARDADOS),
+      banco.prepare('DELETE FROM aparencias WHERE dia < ?').bind(dia - DIAS_GUARDADOS),
       banco.prepare('DELETE FROM contas WHERE vista < ?').bind(dia - DIAS_DE_CONTA),
       banco.prepare('DELETE FROM sessoes WHERE validade < ?').bind(agora),
       banco.prepare('DELETE FROM codigos WHERE ate < ?').bind(agora),
@@ -153,6 +155,9 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
         WHERE (excluded.situacao = 'valida' AND pontos.situacao = 'suspeita') OR (excluded.situacao = pontos.situacao AND excluded.onda > pontos.onda)`)
         .bind(quem, apelido, onda, segundos, agora, situacao, partida),
       banco.prepare('UPDATE partidas SET usada = 1 WHERE id = ? AND usada = 0 RETURNING id').bind(partida),
+      // Nome e avatar trocam mesmo sem melhorar a onda; o que a moderação removeu fica como está.
+      banco.prepare(`UPDATE pontos SET apelido = ? WHERE dia = ? AND jogador = ? AND situacao <> 'removida'`).bind(apelido, p.dia, quem),
+      banco.prepare('INSERT INTO aparencias (dia, jogador, avatar) VALUES (?, ?, ?) ON CONFLICT (dia, jogador) DO UPDATE SET avatar = excluded.avatar').bind(p.dia, quem, limparAvatar(corpo.avatar)),
     ]);
   } catch (e) {
     if (e instanceof Error && /UNIQUE/i.test(e.message)) throw nomeOcupado();
@@ -168,11 +173,11 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
 
 export const verRanking = atender({ ligado: false, dia: 0, total: 0, lista: [] } satisfies RespostaRanking, async (_, banco) => {
   const dia = diaDeHoje(Date.now());
-  const [linhas, total] = await banco.batch<{ apelido: string; onda: number; total: number }>([
-    banco.prepare(`SELECT apelido, onda FROM pontos WHERE dia = ? AND situacao = 'valida' ORDER BY onda DESC, quando LIMIT ${TAMANHO_DA_LISTA}`).bind(dia),
+  const [linhas, total] = await banco.batch<{ apelido: string; onda: number; avatar: string | null; total: number }>([
+    banco.prepare(`SELECT apelido, onda, avatar FROM pontos LEFT JOIN aparencias USING (dia, jogador) WHERE dia = ? AND situacao = 'valida' ORDER BY onda DESC, quando LIMIT ${TAMANHO_DA_LISTA}`).bind(dia),
     banco.prepare(`SELECT COUNT(*) AS total FROM pontos WHERE dia = ? AND situacao = 'valida'`).bind(dia),
   ]);
-  const lista = (linhas?.results ?? []).map((l, i) => ({ posicao: i + 1, apelido: l.apelido, onda: l.onda }));
+  const lista = (linhas?.results ?? []).map((l, i) => ({ posicao: i + 1, apelido: l.apelido, onda: l.onda, avatar: limparAvatar(l.avatar) }));
   return responder({ ligado: true, dia, total: total?.results[0]?.total ?? 0, lista } satisfies RespostaRanking);
 }, { chave: 'RANKING' });
 
@@ -181,6 +186,7 @@ export const apagarJogador = atender({ ligado: false }, async ({ request }, banc
   const corpo = await lerCorpo(request);
   if (!codigoValido(corpo.jogador)) throw new Falha(400, 'dados', 'Código em formato errado.');
   await limitar(banco, request, 'apagar', Date.now());
-  await banco.prepare('DELETE FROM pontos WHERE jogador = ?').bind(await resumo(`jogarena|${corpo.jogador}`)).run();
+  const quem = await resumo(`jogarena|${corpo.jogador}`);
+  await banco.batch([banco.prepare('DELETE FROM pontos WHERE jogador = ?').bind(quem), banco.prepare('DELETE FROM aparencias WHERE jogador = ?').bind(quem)]);
   return responder({ ligado: true });
 });

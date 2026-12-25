@@ -27,6 +27,9 @@ const tabelas = [
   `CREATE UNIQUE INDEX IF NOT EXISTS pontos_apelido ON pontos (dia, apelido)`,
   `CREATE INDEX IF NOT EXISTS pontos_ordem ON pontos (dia, situacao, onda DESC, quando)`,
   `CREATE INDEX IF NOT EXISTS pontos_jogador ON pontos (jogador)`,
+  // O avatar de quem está no ranking, com o mesmo prazo dos pontos.
+  `CREATE TABLE IF NOT EXISTS aparencias (dia INTEGER NOT NULL, jogador TEXT NOT NULL, avatar TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS aparencias_jogador ON aparencias (jogador)`,
   // Partidas começadas de cada jogo, somadas por dia, semana, mês, ano e desde o começo.
   `CREATE TABLE IF NOT EXISTS jogadas (
     periodo TEXT NOT NULL, jogo TEXT NOT NULL, vezes INTEGER NOT NULL, PRIMARY KEY (periodo, jogo)

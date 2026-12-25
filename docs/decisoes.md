@@ -5,6 +5,11 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: álbum do mês e avatar
+- **Decisão:** o dono pediu uma carta por dia do mês, ganha uma vez por mês, e enfeites conforme a pessoa joga. São 31 bichos brasileiros desenhados para o site e um avatar com fundo, enfeite e moldura. Substitui os oito bichos em rodízio.
+- **Motivo:** dar o que descobrir o mês todo sem castigar quem falta. Por isso existe a recuperação, e nada é sorteado, vendido ou retirado.
+- **Consequência:** ordem e `id` dos bichos não mudam mais: a posição é o dia do mês e está guardada nos aparelhos. As cartas antigas entraram no mês em que foram ganhas.
+
 ## 2026-12-25: nome escrito pela pessoa no ranking
 - **Decisão:** o dono pediu nome livre. O site sugere um apelido, e quem quiser escreve outro. Substitui os nomes só sorteados.
 - **Motivo:** competir com amigos pede um nome que eles reconheçam.

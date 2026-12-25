@@ -11,6 +11,7 @@ import { Progresso } from './paginas/Progresso';
 import { Ranking } from './paginas/Ranking';
 import { Sobre } from './paginas/Sobre';
 import { Tempo } from './paginas/Tempo';
+import { Termos } from './paginas/Termos';
 
 export interface Pagina {
   Componente: ComponentType;
@@ -73,15 +74,19 @@ export const paginas: Record<string, Pagina> = {
     titulo: 'Privacidade | Jogarena',
     descricao: 'O que a Jogarena guarda, por quanto tempo, como apagar e como cuidamos de crianças e adolescentes.',
   },
+  termos: {
+    Componente: Termos, arquivo: 'termos/index.html', endereco: '/termos/', ...capaDoSite,
+    titulo: 'Termos de uso | Jogarena',
+    descricao: 'As regras para jogar, entrar no ranking e usar apelido e avatar na Jogarena.',
+  },
   tempo: {
     Componente: Tempo, arquivo: 'tempo/index.html', endereco: '/tempo/', ...capaDoSite,
     titulo: 'Tempo de jogo | Jogarena',
     descricao: 'Veja quanto você jogou hoje e combine um limite por dia. Fica só no seu aparelho.',
   },
-  // Sem endereço oficial até o ranking abrir: fica fora dos buscadores.
   ranking: {
-    Componente: Ranking, arquivo: 'ranking/index.html',
-    titulo: 'Ranking de hoje | Jogarena',
+    Componente: Ranking, arquivo: 'ranking/index.html', endereco: '/ranking/', ...capaDoSite,
+    titulo: 'Ranking de hoje do Brasa | Jogarena',
     descricao: 'Quem foi mais longe no desafio do dia da Jogarena.',
   },
   erro: {

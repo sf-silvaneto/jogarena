@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Avatar, useMeuAvatar } from './Avatar';
 import { useSincronia, useTemConta } from './conta';
 import { escolherTema, useTema } from './tema';
 
@@ -16,7 +17,7 @@ function BotaoTema() {
 type Atual = 'jogos' | 'cartas' | 'progresso' | 'tempo' | 'sobre';
 
 export function Topo({ atual }: { atual?: Atual }) {
-  const tem = useTemConta();
+  const tem = useTemConta(), avatar = useMeuAvatar();
   useSincronia();
   return (
     <header className="topo">
@@ -31,7 +32,7 @@ export function Topo({ atual }: { atual?: Atual }) {
         <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
       </nav>
       <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.3" /><path d="M3.800 20.500c.700-4.300 4-6.300 8.200-6.300s7.500 2 8.200 6.300" /></svg>
+        {avatar ? <Avatar valor={avatar} tamanho={40} /> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.3" /><path d="M3.800 20.500c.700-4.300 4-6.300 8.200-6.300s7.500 2 8.200 6.300" /></svg>}
       </a>
       <BotaoTema />
     </header>
@@ -64,6 +65,7 @@ export function Rodape() {
         <a href="/sobre/">Sobre</a>
         <a href="/tempo/">Tempo de jogo</a>
         <a href="/privacidade/">Privacidade</a>
+        <a href="/termos/">Termos de uso</a>
         <a href="/sobre/#denuncias">Denúncias</a>
         <a href="/sobre/#contato">Contato</a>
         <a href="/licencas.txt">Licenças</a>

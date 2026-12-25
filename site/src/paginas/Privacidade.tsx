@@ -1,60 +1,67 @@
 import { Moldura } from '../Moldura';
-
-/** Quem responde pelo site (LGPD, art. 9º, III). */
-const RESPONSAVEL = 'Silvestre Fernandes da Silva Neto';
+import { RESPONSAVEL } from '../responsavel';
 
 export function Privacidade() {
   return (
     <Moldura>
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Privacidade</h1>
-        <p>Você joga sem cadastro e sem dizer quem é. Entrar com Google é uma escolha. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
+        <p>Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
         <p>Atualizada em 25 de dezembro de 2026.</p>
 
+        <h2>Em resumo</h2>
+        <ul>
+          <li><strong>Só jogar:</strong> recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.</li>
+          <li><strong>Entrar no ranking:</strong> apelido, avatar e resultado aparecem para todos no dia e são apagados cerca de sete dias depois.</li>
+          <li><strong>Criar um código:</strong> uma cópia do progresso fica conosco e deixa de valer em 24 horas.</li>
+          <li><strong>Escrever para nós:</strong> a mensagem é apagada até seis meses depois de resolver o assunto.</li>
+        </ul>
+
         <h2>Se você só joga</h2>
-        <p>Estas coisas ficam guardadas só no seu aparelho, e a Jogarena só recebe alguma se você <a href="#conta">entrar com Google</a>:</p>
+        <p>Estas coisas ficam guardadas só no seu aparelho. A Jogarena só recebe alguma se você <a href="#ranking">entrar no ranking</a>, <a href="#codigo">criar um código</a> ou <a href="#conta">entrar com Google</a>:</p>
         <ul>
           <li>seu recorde e até onde você chegou nos desafios do dia;</li>
           <li>suas cartas e os dias em que você venceu desafios;</li>
           <li>seus jogos favoritos e o último que você abriu;</li>
+          <li>o avatar que você montou e o apelido que escolheu;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
-          <li>o volume do som, se ele está desligado e as opções de conforto do Mar Bravo;</li>
+          <li>o volume do som, se ele está desligado e as opções de conforto do Brasa e do Mar Bravo;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos do jogo Cerejeira Drift, para ele abrir mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. Se você levar o progresso por código, ele vai dentro do próprio link: nós não o recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
 
         <h2 id="conta">Se você entrar com Google</h2>
-        <p>O login é opcional, e só aparece em <a href="/progresso/">Meu progresso</a> quando está aberto. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
+        <p>O login está fechado por enquanto. Quando abrir, será opcional e aparecerá em <a href="/progresso/">Meu progresso</a>. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
         <ul>
           <li>esse número, embaralhado, para reconhecer você na próxima vez;</li>
-          <li>recordes, resultados do desafio do dia, cartas, dias em que venceu e favoritos;</li>
+          <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos e avatar;</li>
           <li>o último dia em que a conta foi usada.</li>
         </ul>
         <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e não há perfil público.</p>
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
 
         <h2 id="codigo">Código para outro aparelho</h2>
-        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu e favoritos, para o outro aparelho buscar. Não vai nome nem nada que diga quem é você. Quem tiver o código consegue ver essa cópia. Ele deixa de valer em 24 horas, e a cópia é apagada quando alguém volta a usar o serviço depois disso.</p>
+        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos e avatar, para o outro aparelho buscar. Não vai nome nem nada que diga quem é você. Quem tiver o código consegue ver essa cópia. Ele deixa de valer em 24 horas, e a cópia é apagada quando alguém volta a usar o serviço depois disso.</p>
 
         <h2>Contagem de partidas</h2>
-        <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo. Se a contagem estiver ligada, nós somamos um; se não, nada é guardado. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
+        <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
 
-        <h2 id="ranking">Quando o ranking está aberto</h2>
-        <p>Ao começar o desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
+        <h2 id="ranking">Se você entrar no ranking</h2>
+        <p>Ao começar o desafio do dia do Brasa, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
         <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
         <ul>
-          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, e a sua onda, que ficam visíveis para todos no dia;</li>
+          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, o seu avatar e a sua onda, que ficam visíveis para todos no dia;</li>
           <li>a hora e a duração da partida, que só nós vemos;</li>
           <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
         </ul>
         <p>Apagamos tudo isso cerca de sete dias depois. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
-        <p>Para barrar abusos no ranking e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
+        <p>Para barrar abusos no ranking, nos códigos e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
 
         <h2>Por que podemos usar esses dados</h2>
-        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
+        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar para guardar a cópia que você pediu e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
 
         <h2>Quem mais participa</h2>
         <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. O banco de dados fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
@@ -76,7 +83,7 @@ export function Privacidade() {
         <h2 id="direitos">Seus direitos</h2>
         <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
         <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <a href="mailto:silvaneto.cc@gmail.com?subject=Privacidade%20na%20Jogarena">silvaneto.cc@gmail.com</a>. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
-        <p>Se esta página mudar, trocamos a data do começo.</p>
+        <p>As regras para usar o site estão nos <a href="/termos/">termos de uso</a>. Se esta página mudar, trocamos a data do começo.</p>
       </main>
     </Moldura>
   );
