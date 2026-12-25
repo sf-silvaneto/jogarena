@@ -34,7 +34,8 @@ try {
   A.registrar('poeira', 7000, D + 1); r = A.registrar('poeira', 7000, D + 2); exigir(r.novas.includes('Três dias'), 'tres dias nao contaram');
   // Recuperar: a primeira vitoria do dia da a carta do dia; cada outra, o ultimo bicho que ficou para tras.
   { const antes = Object.keys(album().cartas).length, faltou = A.BICHOS[8].nome; r = A.registrar('poeira', 7000, D + 9); exigir(r.novas.includes(A.BICHOS[9].nome) && Object.keys(album().cartas).length > antes && A.proximaCarta(album(), D + 9).nome === faltou, 'faltar tirou cartas ou escondeu a proxima');
-    r = A.registrar('mar-bravo', 9, D + 9); exigir(r.novas.includes(faltou), 'a segunda vitoria do dia nao recuperou'); r = A.registrar('mar-bravo', 9, D + 9); exigir(!r.novas.length, 'a mesma vitoria recuperou duas vezes'); }
+    r = A.registrar('mar-bravo', 9, D + 9); exigir(r.novas.includes(faltou), 'a segunda vitoria do dia nao recuperou'); exigir(A.cartasDeHoje(album(), D + 9).map(c => c.nome).join() === [faltou, A.BICHOS[9].nome].join() && !A.cartasDeHoje(album(), D + 10).length, 'as cartas de hoje estao erradas');
+    exigir(A.cartasDeHoje({ meses: album().meses, hoje: { dia: D + 9, jogos: [], cartas: 'x' } }, D + 9).length === 1, 'sem a lista, falta a carta do dia'); r = A.registrar('mar-bravo', 9, D + 9); exigir(!r.novas.length, 'a mesma vitoria recuperou duas vezes'); }
   for (const i of [12, 20, 31]) r = A.registrar('poeira', 7000, D + i); exigir(r.novas.includes('Semana cheia'), 'sete dias com falta no meio nao contaram'); for (const i of [32, 33, 34]) A.registrar('poeira', 7000, D + i); exigir(album().cartas['desafio-10'], 'dez desafios nao contaram');
 
   // Um mes inteiro: so os dias que ja chegaram contam, e quatro desafios por dia fecham o mes sem jogar todo dia.

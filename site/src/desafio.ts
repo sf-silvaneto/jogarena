@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { terras } from './terras';
 
-/** A mesma conta existe em jogos/brasa/src/63-partida.js. Mude nos dois. */
+/** A mesma conta existe em jogos/brasa/src/63-partida.js e em public/tema.js. Mude nos três. */
 export function sementeDoDia(agora: number): number {
   return Math.floor((agora - 3 * 3_600_000) / 86_400_000);
 }

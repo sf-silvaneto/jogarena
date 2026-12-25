@@ -16,7 +16,7 @@ export interface JogoPronto extends Base {
   situacao: 'pronto';
   endereco: string;
   detalhes: string;
-  /** Duas frases: o que se faz e o que faz pontuar ou dá graça. Só sobre o jogo; aparelho fica nos selos, e peso, na página dele. */
+  /** Duas frases: o que se faz e o que faz pontuar ou dá graça. Só sobre o jogo; aparelho e peso ficam na página dele. */
   resumo: string;
   onde: Compatibilidade;
   /** Quanto baixa na primeira visita, em MB. O teste compara com os arquivos montados. */
@@ -103,8 +103,9 @@ export const jogos: Jogo[] = [
   { situacao: 'em-breve', id: 'ladeira', nome: 'Ladeira', genero: 'Descida de skate', imagem: '/img/vaga-ladeira.svg' },
 ];
 
-/** A busca e os filtros só aparecem com esta quantidade de jogos prontos. Com menos, é mais rápido olhar o álbum. */
+/** A busca, os filtros e os mais jogados só aparecem com esta quantidade de jogos prontos. Com menos, é mais rápido olhar o álbum. */
 export const JOGOS_PARA_FILTRAR = 10;
+export const muitosJogos = jogos.filter(j => j.situacao === 'pronto').length >= JOGOS_PARA_FILTRAR;
 export interface Procura {
   aparelho: Entrada | null;
   tipo: Categoria | 'favoritos' | null;

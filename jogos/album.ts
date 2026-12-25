@@ -3,7 +3,7 @@
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
 // a carta aparece antes de jogar, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
 export type Jogo = 'brasa' | 'poeira' | 'cerejeira' | 'mar-bravo'
-export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[] }; /** Por mes ("202612"), um bit para cada bicho ganho. */ meses: Record<string, number> }
+export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[]; /** Os bichos ganhos hoje, para mostrar todos. */ cartas?: string[] }; /** Por mes ("202612"), um bit para cada bicho ganho. */ meses: Record<string, number> }
 export interface Resultado { novas: string[]; meta: number; venceu: boolean }
 
 /** Dia no horario de Brasilia. A mesma conta existe em servidor/ranking.ts e no Brasa. */
@@ -59,6 +59,12 @@ export const brilho = (n: number): '' | 'prata' | 'ouro' | 'lendária' => n >= 6
 export function proximaCarta(g: Pick<Guardado, 'meses'>, dia: number): { id: string; nome: string; indice: number } | null {
   for (let i = dataDe(dia).diaDoMes - 1; i >= 0; i--) if (!temNoMes(g, dia, i)) return { ...BICHOS[i]!, indice: i }
   return null
+}
+
+/** Os bichos ganhos hoje, na ordem do mes. Quem ganhou antes de a lista existir, ou trouxe o progresso de outro aparelho, ve so o do dia. */
+export function cartasDeHoje(g: Pick<Guardado, 'meses' | 'hoje'>, dia: number): { id: string; nome: string }[] {
+  const ids: unknown = g.hoje.dia === dia ? g.hoje.cartas : null, ganhas = Array.isArray(ids) ? BICHOS.filter(b => ids.includes(b.id)) : []
+  return ganhas.length ? ganhas : temNoMes(g, dia, dataDe(dia).diaDoMes - 1) ? [cartaDoDia(dia)] : []
 }
 
 const METAS: Record<Jogo, number[]> = { brasa: [5, 6, 7, 6], poeira: [3000, 4000, 5000, 6000], cerejeira: [2500, 3000, 3500, 4500], 'mar-bravo': [4, 5, 6, 7] }
@@ -135,6 +141,7 @@ export function registrar(jogo: Jogo, valor: number, dia: number | null): Result
         g.hoje.jogos.push(jogo); g.vencidos++
         const carta = proximaCarta(g, dia)
         if (carta) {
+          g.hoje.cartas = [...cartasDeHoje(g, dia).map(c => c.id), carta.id]
           const { chave } = dataDe(dia); g.meses[chave] = (g.meses[chave] ?? 0) | 1 << carta.indice; g.cartas[carta.id] ??= dia
           const b = brilho(vezes(g, carta.indice)); novas.push(b ? `${carta.nome} (${b})` : carta.nome)
         }
