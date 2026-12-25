@@ -56,7 +56,6 @@ UPDATE pontos SET situacao = 'removida' WHERE dia = 20811 AND apelido = 'Tatu Ve
 
 - [x] Nome completo de quem responde pelo site, em `RESPONSAVEL` (`site/src/paginas/Privacidade.tsx`)
 - [ ] Os dois bancos criados com a localização União Europeia
-- [ ] Pedido de classificação indicativa do Brasa no Ministério da Justiça (gratuito)
 - [ ] Revisão de um advogado, recomendada, na página de privacidade e na avaliação do ECA Digital
 - [ ] Teste em celular de verdade
 - [ ] `endereco: '/ranking/'` em `site/src/paginas.ts`, para o Google encontrar a página

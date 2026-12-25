@@ -26,7 +26,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Nomes sorteados de uma lista, no lugar do apelido digitado
 - [x] Regras contra trapaça
 - [x] ECA Digital: avaliação técnica, canal de denúncia e prazos para apagar
-- [ ] ECA Digital: pedir a classificação indicativa do Brasa no Classind (vale mesmo sem o ranking) e parecer jurídico
+- [ ] ECA Digital: parecer jurídico
 - [x] Página de privacidade completa
 - [x] Nome do responsável, local do banco e prazos na página de privacidade
 - [ ] Revisão jurídica da privacidade, recomendada antes de abrir o ranking
@@ -37,8 +37,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Segundo jogo: Poeira, corrida de derrapagem com partes do Fuji Drift (MIT), carro e cenário próprios
 - [x] Terceiro jogo: Cerejeira Drift, o Fuji Drift com o cenário original, sem marcas e só para computador
 - [x] Resumo e tutorial em cada jogo, dentro dele e na página
-- [ ] Cerejeira Drift: testar em outros computadores e com controle de verdade e pedir a classificação indicativa
-- [ ] Poeira: testar em celular e controle de verdade e pedir a classificação indicativa
+- [ ] Cerejeira Drift: testar em outros computadores e com controle de verdade
+- [ ] Poeira: testar em celular e controle de verdade
 
 ## Etapa 3: motivo para voltar e lançamento
 
@@ -71,6 +71,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Testes do GitHub em partes, ao mesmo tempo
 - [x] Pausa e abertura que gastam menos bateria, regras do Brasa explicadas e chefe que não some
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
-- [ ] Mar Bravo: testar em celular e ajustar a dificuldade
+- [x] Mar Bravo: testar em celular
+- [ ] Mar Bravo: ajustar a dificuldade e testar com controle
 - [ ] Surfe original
 - [ ] Ladeira original

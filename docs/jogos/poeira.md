@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Licença | MIT no código e nas imagens | Aviso publicado |
 | Marcas | Carro da Nissan, com logotipo | Carro próprio, sem marca |
-| Conteúdo | Corrida sem trânsito nem pessoas | Mantido; precisa de classificação |
+| Conteúdo | Corrida sem trânsito nem pessoas | Mantido |
 | Dados | Ranking automático e cookie | Tirados |
 | Peso | Cerca de 170 MB e até 1,1 GB de memória | Cenário refeito em código: menos de 1 MB |
 | Aparelhos | O original avisa que não funciona em celular | Toque criado, com o carro acelerando sozinho |
@@ -55,12 +55,11 @@
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
 - [ ] 6. Testes: falta celular de verdade
-- [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
+- [x] 7. Publicação e depois: no ar
 
 ## Pendências
 
 - Testar em Android e iPhone de verdade, e confirmar o controle: o dono só testou nos outros dois jogos (#7)
-- Classificação indicativa
 - Saber se as metas do desafio (3 a 6 mil pontos) estão fáceis ou difíceis
 
 ## Como funciona por dentro

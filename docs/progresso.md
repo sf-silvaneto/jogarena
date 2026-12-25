@@ -9,19 +9,17 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | Testar em celular de verdade (#7) |
-| Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Classificação indicativa (#5) e aparelhos de verdade (#7) |
+| Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar nos quatro jogos | Ajustar as metas depois de gente jogar |
-| Mais jogados | Pronto, escondido | Ligar o banco no site principal (#4) |
-| Ranking do desafio | Pronto, fechado | Banco (#4) e revisão jurídica (#6) |
-| Login com Google | Pronto, fechado | [Chaves do Google](conta.md), banco (#4) e revisão jurídica (#6) |
+| Mais jogados | No ar desde 2026-12-25 | Acompanhar a contagem |
+| Ranking do desafio | Pronto, fechado | Criar `RANKING` em Production, conforme [ranking.md](ranking.md) |
+| Login com Google | Pausado pelo dono | [Chaves do Google](conta.md) e revisão jurídica (#6), quando voltar |
 | Divulgação | Não começou | Depende dos itens acima |
 
 ## O que vem agora
 
 1. Testar em Android e iPhone de verdade.
-2. Pedir a classificação indicativa dos quatro jogos.
-3. Ligar o banco e mostrar o Mais jogados.
-4. [Mar Bravo](jogos/mar-bravo.md): testar em celular de verdade e ajustar a dificuldade.
+2. [Mar Bravo](jogos/mar-bravo.md): ajustar a dificuldade depois de mais gente jogar e testar com controle.
 
 ## Entregas
 
@@ -29,6 +27,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #65 | Mar Bravo sai do "em teste" no celular; Mais jogados no ar |
 | 2026-12-25 | #63 | Tempo de jogo mostra quanto falta e aceita 5 e 10 minutos; Brasa deixa desligar a vibração e a tela apagar na pausa |
 | 2026-12-25 | #61 | Brasa só pelo teclado; Poeira e Cerejeira Drift mostram a porcentagem da volta, avisam antes do tempo máximo e dizem quanto falta para a próxima medalha |
 | 2026-12-25 | #59 | Erro no meio da partida guarda o resultado e explica o que fazer, Brasa volta pausado de outro aplicativo e Mar Bravo avisa quando outro barco busca o bote |

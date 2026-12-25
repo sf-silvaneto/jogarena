@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Licença | MIT no código e nas imagens | Aviso publicado |
 | Marcas | Carro da Nissan, com logotipo, placa e nome | Tirados; o formato ainda lembra o modelo |
-| Conteúdo | Corrida sem trânsito nem pessoas | Mantido; precisa de classificação |
+| Conteúdo | Corrida sem trânsito nem pessoas | Mantido |
 | Dados | Ranking automático e cookie | Tirados |
 | Peso | Cerca de 170 MB | Imagens comprimidas: cerca de 90 MB na primeira visita |
 | Aparelhos | Só computador | Mantido, com aviso no celular |
@@ -54,12 +54,11 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 - [ ] 4. Cara da Jogarena: em parte, por escolha do dono
 - [x] 5. Portal
 - [ ] 6. Testes: faltam outros computadores
-- [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
+- [x] 7. Publicação e depois: no ar
 
 ## Pendências
 
 - Testar em computador sem placa de vídeo dedicada (#7)
-- Classificação indicativa
 - Decidir se muda lanternas, aerofólio e cor, para o carro se afastar do modelo real
 - Saber se as metas do desafio (2,5 a 4,5 mil pontos) estão fáceis ou difíceis
 

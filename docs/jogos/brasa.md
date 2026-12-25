@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Licença | MIT | Aviso publicado |
 | Marcas | Nenhuma conhecida; nome do original | Nome próprio |
-| Conteúdo | Combate de fantasia, sem sangue | Mantido; precisa de classificação |
+| Conteúdo | Combate de fantasia, sem sangue | Mantido |
 | Dados | Só o recorde no aparelho | Mantido |
 | Peso | Cerca de 1 MB, em um arquivo | Mantido |
 | Aparelhos | Toque, teclado e controle na partida | Controle também nos menus |
@@ -57,12 +57,11 @@ Nome curto e textos no nosso modo de falar. O cenário ainda é o do original, c
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
 - [ ] 6. Testes: falta celular de verdade
-- [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
+- [x] 7. Publicação e depois: no ar
 
 ## Pendências
 
 - Testar em Android e iPhone de verdade (#7)
-- Classificação indicativa (#5)
 - Conferir se o mapa de neve está escuro demais no celular
 - Saber se as metas do desafio (ondas 5 a 7) estão fáceis ou difíceis
 
