@@ -58,6 +58,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 #tela p,#pausa p{margin:12px 0 0;text-wrap:balance}
 #pausa p:first-child,#pausa #sem-controle{margin:0 0 12px;font-weight:700}
 #recorde{color:var(--ipe);font-weight:700}
+#proxima{margin-top:8px}
 .miudo,#dica,#tela-tempo{color:#e9d6ee;font-size:15px}
 #numeros{display:flex;justify-content:center;gap:28px;margin:14px 0 0}
 #numeros dt{color:#e9d6ee;font-size:14px}

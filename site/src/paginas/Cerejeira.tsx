@@ -40,7 +40,7 @@ export function Cerejeira() {
 
       <section className="faixa">
         <h2>Em volta do lago</h2>
-        <p className="intro">Uma volta leva de 2 a 3 minutos. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.</p>
+        <p className="intro">Uma volta leva de 2 a 3 minutos, e o tempo máximo é de 10. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.</p>
         <div className="terras tres">
           {lugares.map(l => (
             <figure key={l.arquivo}>

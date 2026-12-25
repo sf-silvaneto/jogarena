@@ -152,3 +152,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #53 | Avisa a 5 minutos e a 1 minuto do limite do dia; o som desligado vale para todos os jogos |
 | 2026-12-25 | #55 | Pausa e abertura gastam menos, regras do fogo e do ouro explicadas e passagem que só acaba com o chefe fora |
 | 2026-12-25 | #59 | Volta pausado de outro aplicativo; erro no meio da partida ou placa de vídeo que para mostra o que fazer |
+| 2026-12-25 | #61 | Partida inteira só pelo teclado: setas e Enter escolhem, WASD move o mapa, Esc pausa |

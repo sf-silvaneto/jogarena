@@ -90,11 +90,14 @@ const UI = (() => {
       if (G.demo || e.ctrlKey || e.metaKey || e.altKey) return; // atalho do navegador nao mexe na partida
       if (PAN[e.code]) { U.keys.add(e.code); e.preventDefault(); }
       if (e.repeat) return; audioGesture(); U.keepAwake(); U.touch = false;
-      const k = e.key;
+      const k = e.key, jogando = !G.paused && G.phase === 'play' && G.B, marcada = U.gp.active && U.gp.sel >= 0 && G.B ? G.B.pads[U.gp.sel].tower : null;
       if (k >= '1' && k <= '4') { pickKind(TOWER_KINDS[+k - 1]); e.preventDefault(); }
-      else if (k === ' ' || k === 'Enter') { callWave(); e.preventDefault(); }
-      else if (k === 'Escape') { U.closeMenu(); }
-      else if (k === 'u' || k === 'U') { const t = (U.menu && U.menu.tower) || (U.hover && U.hover.tower); if (t) { touchInput(); doUpgrade(t); } }
+      else if (SETAS[e.code]) { e.preventDefault(); if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
+      // Com o menu aberto pelo mouse, o primeiro Enter so mostra qual torre esta marcada.
+      else if (k === 'Enter') { e.preventDefault(); if (jogando) { if (U.menu && !U.gp.active) { U.gp.active = true; U.inside = false; } else confirmar(); } }
+      else if (k === ' ') { callWave(); e.preventDefault(); }
+      else if (k === 'Escape') { if (U.menu || U.armed) U.closeMenu(); else togglePause(); }
+      else if (k === 'u' || k === 'U') { const t = (U.menu && U.menu.tower) || (U.hover && U.hover.tower) || marcada; if (t) { touchInput(); doUpgrade(t); } }
       else if (k === 'x' || k === 'X' || k === 'Delete' || k === 'Backspace') { const t = U.menu && U.menu.tower; if (t) { touchInput(); if (U.menu.sellArm) doSell(t); else { U.menu.sellArm = true; sfx('uiHover', t.x, t.z, .8); } } }
       else if (k === 'p' || k === 'P') { togglePause(); }
       else if (k === 'Tab') { cycleSpeed(); e.preventDefault(); }
@@ -105,7 +108,7 @@ const UI = (() => {
       else if (k === 'f' || k === 'F' || k === 'Home') { camReset(); }
     });
   }
-  const PAN = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1], KeyA: [1, 0], KeyD: [-1, 0], KeyW: [0, 1], KeyS: [0, -1] };
+  const PAN = { KeyA: [1, 0], KeyD: [-1, 0], KeyW: [0, 1], KeyS: [0, -1] };
   function togglePause() { G.paused = !G.paused; sfx('uiClick', CAM.x, CAM.z, .6); }
   function cycleSpeed() { G.speed = G.speed % 3 + 1; sfx('uiClick', CAM.x, CAM.z, .6); }
   function soundTap() { if (AU.ready && U.sndArmed) setMute(!AU.muted); }
@@ -188,6 +191,25 @@ const UI = (() => {
     else if (st.perdido >= 0 && (ligado(st.perdido) || st.uso >= 0 || !G.paused)) st.perdido = -1;
     const el = document.getElementById('sem-controle'), some = st.perdido < 0; if (el.hidden !== some) el.hidden = some;
   }
+  // Escolha da base sem mouse: a mesma para o controle e para as setas do teclado.
+  function escolher(ax, ay) {
+    const st = U.gp; st.active = true; U.inside = false; U.hover = null; touchInput(); audioGesture();
+    if (U.menu) { const n = U.btns.length || 1; U.menu.focus = ((U.menu.focus + (ax || ay)) % n + n) % n; sfx('uiHover', CAM.x, CAM.z, .6); return; }
+    const P = G.B.pads; if (st.sel < 0) st.sel = 0; const cur = proj(P[st.sel].x, P[st.sel].y, P[st.sel].z); let best = -1, bs = 1e9;
+    P.forEach((p, i) => { if (i === st.sel) return; const q = proj(p.x, p.y, p.z), dx = q.x - cur.x, dy = q.y - cur.y, along = dx * ax + dy * ay; if (along <= 4) return; const off = Math.abs(-dx * ay + dy * ax), sc = along + off * 2.2; if (sc < bs) { bs = sc; best = i; } });
+    if (best >= 0) { st.sel = best; sfx('uiHover', CAM.x, CAM.z, .6); }
+  }
+  function confirmar() {
+    const st = U.gp; touchInput(); audioGesture(); st.active = true; U.inside = false; U.hover = null; if (st.sel < 0) st.sel = 0;
+    if (U.menu) { const bt = U.btns[U.menu.focus]; if (bt) bt.fn(); return; }
+    const pad = G.B.pads[st.sel]; U.menu = { pad, tower: pad.tower, t: 0, focus: 0, sel: null, sellArm: false }; sfx('uiHover', pad.x, pad.z, .9);
+  }
+  // De perto, o mapa acompanha a base escolhida.
+  function acompanhar(dt) {
+    const st = U.gp; if (st.perto && !CAM.man) st.perto = false;
+    if (st.perto && st.sel >= 0 && G.B && G.phase === 'play' && !G.paused) { const p = G.B.pads[st.sel]; CAM.mx = damp(CAM.mx, p.x, 7, dt); CAM.mz = damp(CAM.mz, p.z, 7, dt); }
+  }
+  const SETAS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   function pollGamepad(dt) {
     const pads = navigator.getGamepads ? navigator.getGamepads() : []; vigiarQueda(pads); let gp = null; for (const p of pads) if (p && p.connected) { gp = p; break; }
     if (!gp) return;
@@ -203,22 +225,12 @@ const UI = (() => {
     MENU.fechou();
     if (hit(9) && !G.demo) { togglePause(); guardar(); return; }
     if (!G.B || G.demo || G.paused || G.phase !== 'play') { guardar(); return; }
-    if ((ax || ay) && st.t <= 0) {
-      st.t = .22; st.active = true; touchInput(); audioGesture();
-      if (U.menu) { const n = U.btns.length || 1; U.menu.focus = ((U.menu.focus + (ax || ay)) % n + n) % n; sfx('uiHover', CAM.x, CAM.z, .6); }
-      else {
-        const P = G.B.pads; if (st.sel < 0) st.sel = 0; const cur = proj(P[st.sel].x, P[st.sel].y, P[st.sel].z); let best = -1, bs = 1e9;
-        P.forEach((p, i) => { if (i === st.sel) return; const q = proj(p.x, p.y, p.z), dx = q.x - cur.x, dy = q.y - cur.y, along = dx * ax + dy * ay; if (along <= 4) return; const off = Math.abs(-dx * ay + dy * ax), sc = along + off * 2.2; if (sc < bs) { bs = sc; best = i; } });
-        if (best >= 0) { st.sel = best; sfx('uiHover', CAM.x, CAM.z, .6); }
-      }
-    }
+    if ((ax || ay) && st.t <= 0) { st.t = .22; escolher(ax, ay); }
     if (!ax && !ay) st.t = 0;
-    if (hit(0)) { touchInput(); audioGesture(); st.active = true; if (st.sel < 0) st.sel = 0; if (U.menu) { const bt = U.btns[U.menu.focus]; if (bt) bt.fn(); } else { const pad = G.B.pads[st.sel]; U.menu = { pad, tower: pad.tower, t: 0, focus: 0, sel: null, sellArm: false }; sfx('uiHover', pad.x, pad.z, .9); } }
+    if (hit(0)) confirmar();
     if (hit(1)) { U.closeMenu(); touchInput(); }
     // LB aproxima da base escolhida e afasta de novo; de perto, o mapa acompanha a escolha.
     if (hit(4)) { touchInput(); audioGesture(); st.active = true; if (st.sel < 0) st.sel = 0; if (camZoomNow() > 1.3) { st.perto = false; camReset(); } else { st.perto = true; camGrab(); camZoomTo(1.9); } sfx('uiClick', CAM.x, CAM.z, .6); }
-    if (st.perto && !CAM.man) st.perto = false;
-    if (st.perto && st.sel >= 0) { const p = G.B.pads[st.sel]; CAM.mx = damp(CAM.mx, p.x, 7, dt); CAM.mz = damp(CAM.mz, p.z, 7, dt); }
     if (hit(5)) { touchInput(); audioGesture(); cycleSpeed(); }
     if (hit(2) && !U.menu) { const pad = st.sel >= 0 ? G.B.pads[st.sel] : null; if (pad && pad.tower) { touchInput(); doUpgrade(pad.tower); } }
     if (hit(3) && !U.menu) callWave();
@@ -238,7 +250,7 @@ const UI = (() => {
     if (U.keys.size) { let kx = 0, ky = 0; for (const k of U.keys) { kx += PAN[k][0]; ky += PAN[k][1]; } if (kx || ky) { CAM.za = null; camPan(kx * R.dh * .9 * dt, ky * R.dh * .9 * dt); } }
     if (U.tip) { U.tip.t += dt; if (U.tip.t > 5.2) U.tip = null; } else if (U.tips.length && U.titleT > 7.5) U.tip = { type: U.tips.shift(), t: 0 };
     if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > .02) fixPageZoom();
-    pollGamepad(dt);
+    pollGamepad(dt); acompanhar(dt);
     if (U.menu) { U.menu.t += dt; if ((U.menu.tower && !U.menu.tower.alive) || G.phase !== 'play') U.menu = null; else if (U.menu.pad.tower !== U.menu.tower) U.menu.tower = U.menu.pad.tower; }
     if (G.phase !== 'play') { U.armed = null; U.hover = null; }
     else U.hover = (U.inside && !U.touch && !U.hotBtn && !U.panning) ? pickPad(U.mx, U.my) : null;

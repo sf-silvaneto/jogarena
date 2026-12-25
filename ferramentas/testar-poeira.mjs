@@ -121,6 +121,13 @@ async function erro() { // erro no meio da volta guarda os pontos e explica
   const c = await nav.newContext({ viewport: { width: 320, height: 568 } }), p = await c.newPage(); await p.goto(base); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForFunction(() => __poeira.estado().fase === 'corrida', null, { timeout: 60000 });
   await p.evaluate(() => __poeira.robo(40, true)); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos'); await erroNoMeio(p, join(fotos, 'erro-poeira.png')); exigir(await p.evaluate(() => Number(localStorage.getItem('poeira.recorde'))) >= a - 1, 'o erro perdeu os pontos'); await c.close(); console.log('ok  poeira: erro no meio da volta avisa');
 }
+async function teto() { // o painel mostra a parte da volta, avisa antes do tempo maximo e o resultado diz quanto faltou
+  const { p, fim } = await abrir({ width: 844, height: 390 }, false); await p.click('#jogar'); await passar(p, 3.2); await p.evaluate(() => __poeira.robo(40, true)); await passar(p, .1);
+  exigir(/^\d+:\d\d · [1-9]\d*%$/.test(await p.textContent('#relogio')), 'o painel nao mostra a parte da volta: ' + await p.textContent('#relogio')); await p.screenshot({ path: join(fotos, 'poeira-parte.png') });
+  await p.evaluate(() => __poeira.solto()); const correr = s => p.evaluate(s => { for (let i = 0; i < s * 10; i++) __poeira.avancar(.1); }, s); await correr(370); exigir(!(await p.locator('#aviso-tempo').count()), 'avisou do tempo maximo cedo demais');
+  await correr(15); exigir(await p.textContent('#aviso-tempo') === 'Falta 1 minuto para esta volta acabar', 'nao avisou do tempo maximo'); await correr(62); exigir((await estado(p)).fase === 'fim' && /Você fez \d+% da volta, e os pontos valem\.$/.test(await p.textContent('#texto')) && /^Faltam? .+ para a medalha de /.test(await p.textContent('#proxima')), 'o resultado nao diz quanto faltou: ' + await p.textContent('#texto'));
+  exigir(await p.evaluate(() => { const r = document.getElementById('voltar').getBoundingClientRect(); return document.querySelector('#tela').scrollHeight >= r.bottom || r.bottom <= innerHeight; }), 'o resultado nao cabe'); await p.screenshot({ path: join(fotos, 'poeira-incompleta.png') }); await fim(); console.log('ok  poeira: parte da volta e tempo maximo');
+}
 async function descanso() { // na pausa, o 3D para de ser desenhado e a imagem continua na tela
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.goto('about:blank'); await p.goto(base); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForTimeout(800); await p.keyboard.press('p'); await p.waitForTimeout(200);
   const q = async () => (await estado(p)).quadros, a = await q(); await p.waitForTimeout(700); exigir(await q() === a, 'desenhou na pausa'); await p.setViewportSize({ width: 700, height: 400 }); await p.waitForTimeout(300); exigir(await q() > a, 'girar a tela na pausa apagou a imagem'); await p.keyboard.press('p'); await p.waitForTimeout(300); const b = await q(); await p.waitForTimeout(500); exigir(await q() > b, 'nao voltou a desenhar'); await fim(); console.log('ok  poeira: pausa descansa');
@@ -141,6 +148,6 @@ async function controle() {
   await fim(); console.log('ok  poeira: controle');
 }
 try {
-  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia, noMeio, descanso, erro];
+  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia, noMeio, descanso, erro, teto];
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
 } catch (e) { console.error('FALHOU: poeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }
