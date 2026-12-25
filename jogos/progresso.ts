@@ -1,11 +1,12 @@
 // O progresso de uma pessoa: ler do aparelho, juntar dois sem perder nada e virar código. O site e o servidor usam este arquivo.
 // O limite de tempo e o tempo jogado ficam de fora de propósito: são um combinado do aparelho.
 import { abrirGuardado, BICHOS, CONQUISTAS, diaDeHoje } from './album.ts'
+import { limparAvatar } from './avatar.ts'
 
 export interface Progresso {
   recordes: Record<string, number>; cartas: Record<string, number>; dias: number[]; vencidos: number
   hoje: { dia: number; jogos: string[] }; desafios: Record<string, { dia: number; valor: number }>
-  favoritos: string[]; favoritosEm: number
+  favoritos: string[]; favoritosEm: number; meses: Record<string, number>; /** Vazio enquanto a pessoa não montar um. */ avatar: string; avatarEm: number
 }
 /** Os mesmos ids de site/src/jogos.ts, e até quanto um recorde faz sentido. O teste confere a lista. */
 export const TETOS: Record<string, number> = { brasa: 999, poeira: 999999, cerejeira: 999999, 'mar-bravo': 999 }
@@ -18,13 +19,14 @@ const lista = (v: unknown, aceitos: string[]): string[] => Array.isArray(v) ? ac
 /** Só deixa passar o que existe e faz sentido. Vale para código colado, resposta do servidor e envio recebido. */
 export function limpar(v: unknown, hoje = diaDeHoje()): Progresso {
   const o = objeto(v), r = objeto(o.recordes), c = objeto(o.cartas), d = objeto(o.desafios), h = objeto(o.hoje), dia = (x: unknown) => inteiro(x, PRIMEIRO_DIA, hoje + 1)
-  const p: Progresso = { recordes: {}, cartas: {}, dias: [], vencidos: inteiro(o.vencidos, 0, 99999), hoje: { dia: dia(h.dia), jogos: lista(h.jogos, JOGOS) }, desafios: {}, favoritos: [], favoritosEm: inteiro(o.favoritosEm, 0, (hoje + 2) * 86400) }
+  const p: Progresso = { recordes: {}, cartas: {}, dias: [], vencidos: inteiro(o.vencidos, 0, 99999), hoje: { dia: dia(h.dia), jogos: lista(h.jogos, JOGOS) }, desafios: {}, favoritos: [], favoritosEm: inteiro(o.favoritosEm, 0, (hoje + 2) * 86400), meses: {}, avatar: o.avatar && typeof o.avatar === 'string' ? limparAvatar(o.avatar) : '', avatarEm: inteiro(o.avatarEm, 0, (hoje + 2) * 86400) }
   for (const j of JOGOS) {
     const n = inteiro(r[j], 1, TETOS[j]!), x = objeto(d[j]), quando = dia(x.dia), valor = inteiro(x.valor, 1, TETOS[j]!)
     if (n) p.recordes[j] = n
     if (quando && valor) p.desafios[j] = { dia: quando, valor }
   }
   for (const id of CARTAS) { const quando = dia(c[id]); if (quando) p.cartas[id] = quando }
+  p.meses = Object.fromEntries(Object.entries(abrirGuardado(JSON.stringify({ meses: objeto(o.meses), cartas: p.cartas })).meses).sort(([a], [b]) => Number(a) - Number(b)).slice(-120))
   p.dias = [...new Set(Array.isArray(o.dias) ? o.dias.map(dia).filter(Boolean) : [])].sort((a, b) => a - b).slice(-60)
   if (Array.isArray(o.favoritos)) p.favoritos = [...new Set(o.favoritos.filter((f): f is string => JOGOS.includes(f as string)))]
   if (!p.hoje.dia) p.hoje.jogos = []
@@ -33,10 +35,12 @@ export function limpar(v: unknown, hoje = diaDeHoje()): Progresso {
 
 /** Fica com o melhor de cada lado. Juntar de novo o mesmo progresso não muda nada. */
 export function juntar(a: Progresso, b: Progresso): Progresso {
-  const p: Progresso = { ...a, recordes: { ...a.recordes }, cartas: { ...a.cartas }, desafios: { ...a.desafios } }
+  const p: Progresso = { ...a, recordes: { ...a.recordes }, cartas: { ...a.cartas }, desafios: { ...a.desafios }, meses: { ...a.meses } }
   for (const [j, n] of Object.entries(b.recordes)) p.recordes[j] = Math.max(p.recordes[j] ?? 0, n)
   for (const [c, dia] of Object.entries(b.cartas)) p.cartas[c] = Math.min(p.cartas[c] ?? dia, dia)
   for (const [j, d] of Object.entries(b.desafios)) { const x = p.desafios[j]; if (!x || d.dia > x.dia || (d.dia === x.dia && d.valor > x.valor)) p.desafios[j] = d }
+  for (const [m, n] of Object.entries(b.meses)) p.meses[m] = (p.meses[m] ?? 0) | n
+  if (b.avatarEm > a.avatarEm || !a.avatar) [p.avatar, p.avatarEm] = b.avatar ? [b.avatar, b.avatarEm] : [a.avatar, a.avatarEm]
   p.dias = [...new Set([...a.dias, ...b.dias])].sort((x, y) => x - y).slice(-60)
   p.hoje = a.hoje.dia === b.hoje.dia ? { dia: a.hoje.dia, jogos: JOGOS.filter(j => a.hoje.jogos.includes(j) || b.hoje.jogos.includes(j)) } : a.hoje.dia > b.hoje.dia ? a.hoje : b.hoje
   p.vencidos = Math.max(a.vencidos, b.vencidos)
@@ -52,7 +56,7 @@ export function lerDoAparelho(): Progresso {
   const g = abrirGuardado(ler('jogarena.album')), par = (j: string) => { const [dia, valor] = ler(`${j}.desafio`).split(':').map(Number); return { dia, valor } }
   return limpar({
     ...g, recordes: Object.fromEntries(JOGOS.map(j => [j, Math.floor(Number(ler(`${j}.recorde`)))])), desafios: Object.fromEntries(JOGOS.map(j => [j, par(j)])),
-    favoritos: ler('jogarena.favoritos').split(','), favoritosEm: Number(ler('jogarena.favoritos-em')),
+    favoritos: ler('jogarena.favoritos').split(','), favoritosEm: Number(ler('jogarena.favoritos-em')), avatar: ler('jogarena.avatar'), avatarEm: Number(ler('jogarena.avatar-em')),
   })
 }
 /** Devolve falso se o navegador não deixou guardar. */
@@ -60,14 +64,15 @@ export function gravarNoAparelho(p: Progresso): boolean {
   try {
     for (const [j, n] of Object.entries(p.recordes)) localStorage.setItem(`${j}.recorde`, String(n))
     for (const [j, d] of Object.entries(p.desafios)) localStorage.setItem(`${j}.desafio`, `${d.dia}:${d.valor}`)
-    localStorage.setItem('jogarena.album', JSON.stringify({ cartas: p.cartas, dias: p.dias, vencidos: p.vencidos, hoje: p.hoje }))
+    localStorage.setItem('jogarena.album', JSON.stringify({ cartas: p.cartas, dias: p.dias, vencidos: p.vencidos, hoje: p.hoje, meses: p.meses }))
+    if (p.avatar) { localStorage.setItem('jogarena.avatar', p.avatar); localStorage.setItem('jogarena.avatar-em', String(p.avatarEm)) }
     localStorage.setItem('jogarena.favoritos', p.favoritos.join(','))
     if (p.favoritosEm) localStorage.setItem('jogarena.favoritos-em', String(p.favoritosEm))
     return true
   } catch { return false }
 }
 export function apagarDoAparelho(): void {
-  try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.ultimo', ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
+  try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.avatar', 'jogarena.avatar-em', 'jogarena.ultimo', ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
 }
 
 /** Apaga tudo o que a Jogarena guarda, menos o limite e o tempo de hoje, que são um combinado. `poupar` mantém outras chaves. */
@@ -86,6 +91,7 @@ export function paraCodigo(p: Progresso): string {
   const t = [
     1, Object.entries(p.recordes).map(([j, n]) => `${j}.${n36(n)}`), Object.entries(p.cartas).map(([c, d]) => `${c}.${n36(d)}`), p.dias.map(n36), n36(p.vencidos),
     [n36(p.hoje.dia), ...p.hoje.jogos], Object.entries(p.desafios).map(([j, d]) => `${j}.${n36(d.dia)}.${n36(d.valor)}`), p.favoritos, n36(p.favoritosEm),
+    Object.entries(p.meses).map(([m, n]) => `${m}.${n36(n)}`), p.avatar, n36(p.avatarEm),
   ].map(x => Array.isArray(x) ? x.join(',') : x).join('|')
   const c = btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
   return c + prova(c)
@@ -101,6 +107,8 @@ export function deCodigo(texto: string): Progresso | null {
     return limpar({
       recordes: Object.fromEntries(pares(1).map(([j, n]) => [j, de36(n)])), cartas: Object.fromEntries(pares(2).map(([k, d]) => [k, de36(d)])), dias: partes(3).map(de36), vencidos: de36(t[4]),
       hoje: { dia: de36(dia), jogos }, desafios: Object.fromEntries(pares(6).map(([j, d, v]) => [j, { dia: de36(d), valor: de36(v) }])), favoritos: partes(7), favoritosEm: de36(t[8]),
+      // Código de antes do álbum do mês não tem estes três; os meses saem das cartas.
+      meses: Object.fromEntries(pares(9).map(([m, n]) => [m, de36(n)])), avatar: t[10] ?? '', avatarEm: de36(t[11]),
     })
   } catch { return null }
 }

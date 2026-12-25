@@ -8,14 +8,15 @@ globalThis.localStorage = { getItem: k => { if (quebrado) throw new Error('bloqu
 const A = await import('../jogos/album.ts');
 const { diaDeHoje: doServidor } = await import('../servidor/ranking.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const album = () => A.abrirGuardado(guardado.get('jogarena.album') ?? ''), D = 20816; // um dia da capivara
+const album = () => A.abrirGuardado(guardado.get('jogarena.album') ?? ''), D = 20819; // 1 de janeiro de 2027, dia da capivara
 try {
   for (const h of ['2027-01-10T02:59:00Z', '2027-01-10T03:01:00Z']) exigir(A.diaDeHoje(Date.parse(h)) === doServidor(Date.parse(h)), 'o dia difere do servidor');
   for (const b of A.BICHOS) exigir(existsSync(join(raiz, 'public/img/cartas', b.id + '.svg')), `falta o desenho de ${b.id}`);
   exigir(new Set([...A.BICHOS, ...A.CONQUISTAS].map(c => c.id)).size === A.BICHOS.length + A.CONQUISTAS.length, 'ha cartas com o mesmo id');
+  exigir(A.BICHOS.length === 31, 'o album do mes precisa de 31 bichos');
+  for (const [d, x] of [[D, '202701 1 31'], [D + 30, '202701 31 31'], [D + 31, '202702 1 28'], [D - 1, '202612 31 31']]) { const t = A.dataDe(d); exigir(`${t.chave} ${t.diaDoMes} ${t.tamanho}` === x, `data errada: ${JSON.stringify(t)}`); }
   for (let d = D; d < D + 60; d++) {
-    exigir(A.cartaDoDia(d) === A.BICHOS[A.BICHOS.findIndex((_, i) => A.voltaEm(i, d) === 0)], 'a carta de hoje nao e a que volta hoje');
-    exigir(A.voltaEm(3, d) >= 0 && A.cartaDoDia(d + A.voltaEm(3, d)) === A.BICHOS[3], 'o aviso de quando a carta volta esta errado');
+    exigir(A.cartaDoDia(d) === A.BICHOS[new Date(d * 86400000).getUTCDate() - 1], 'a carta nao e a do dia do mes');
     for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) { const x = A.desafioDe(j, d); exigir(x.meta > 0 && x.largada >= 0 && x.largada < 1, `desafio de ${j} sem meta`); }
   }
   exigir(new Set([...Array(7)].map((_, i) => A.desafioDe('poeira', D + i).largada)).size === 7, 'as largadas da semana se repetem');
@@ -25,15 +26,27 @@ try {
   exigir(!r.venceu && !album().cartas.capivara && guardado.get('brasa.desafio') === `${D}:${meta - 1}`, 'perder deu carta');
   A.registrar('brasa', 1, D); exigir(guardado.get('brasa.desafio') === `${D}:${meta - 1}`, 'um resultado pior apagou o melhor');
   r = A.registrar('brasa', 4, null); exigir(!r.meta && !r.novas.length && !album().vencidos, 'a partida livre contou como desafio');
-  r = A.registrar('brasa', meta, D); exigir(r.venceu && r.novas.join() === 'Capivara,Fogo aceso,Topei', `cartas da primeira vitoria: ${r.novas}`);
+  r = A.registrar('brasa', meta, D); exigir(r.venceu && r.novas.join() === 'Capivara,Topei' && album().cartas['brasa-5'], `cartas da primeira vitoria: ${r.novas}`);
   r = A.registrar('brasa', meta + 1, D); exigir(r.venceu && !r.novas.length && album().vencidos === 1, 'a mesma vitoria contou duas vezes');
   r = A.registrar('poeira', 7000, D); exigir(r.novas.join() === 'Bronze na serra,Dose dupla' && album().vencidos === 2, `segunda vitoria do dia: ${r.novas}`);
 
   // Dias seguidos: faltar recomeca a conta, mas nenhuma carta some.
   A.registrar('poeira', 7000, D + 1); r = A.registrar('poeira', 7000, D + 2); exigir(r.novas.includes('Três dias'), 'tres dias nao contaram');
-  exigir(A.diasSeguidos(album().dias, D + 3) === 3 && A.diasSeguidos(album().dias, D + 4) === 0, 'conta de dias seguidos errada');
-  const antes = Object.keys(album().cartas).length; A.registrar('poeira', 7000, D + 9); exigir(A.diasSeguidos(album().dias, D + 9) === 1 && Object.keys(album().cartas).length >= antes, 'faltar tirou cartas');
+  // Recuperar: a primeira vitoria do dia da a carta do dia; cada outra, o ultimo bicho que ficou para tras.
+  { const antes = Object.keys(album().cartas).length, faltou = A.BICHOS[8].nome; r = A.registrar('poeira', 7000, D + 9); exigir(r.novas.includes(A.BICHOS[9].nome) && Object.keys(album().cartas).length > antes && A.proximaCarta(album(), D + 9).nome === faltou, 'faltar tirou cartas ou escondeu a proxima');
+    r = A.registrar('mar-bravo', 9, D + 9); exigir(r.novas.includes(faltou), 'a segunda vitoria do dia nao recuperou'); r = A.registrar('mar-bravo', 9, D + 9); exigir(!r.novas.length, 'a mesma vitoria recuperou duas vezes'); }
   for (const i of [12, 20, 31]) r = A.registrar('poeira', 7000, D + i); exigir(r.novas.includes('Semana cheia'), 'sete dias com falta no meio nao contaram'); for (const i of [32, 33, 34]) A.registrar('poeira', 7000, D + i); exigir(album().cartas['desafio-10'], 'dez desafios nao contaram');
+
+  // Um mes inteiro: so os dias que ja chegaram contam, e quatro desafios por dia fecham o mes sem jogar todo dia.
+  { guardado.set('jogarena.album', JSON.stringify({ cartas: { onca: D - 5 }, dias: [], vencidos: 0 })); exigir(A.temNoMes(album(), D - 5, 1) && !A.temNoMes(album(), D, 1), 'a carta antiga nao entrou no mes dela');
+    const jogos = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'], ganhas = []; for (let d = D + 23; d < D + 31; d++) for (const j of jogos) ganhas.push(...A.registrar(j, 9999, d).novas);
+    const t = album(); exigir(A.contarMes(t.meses['202701']) === 31 && ['mes-10', 'mes-20', 'mes-cheio', 'tripla'].every(c => t.cartas[c]) && A.proximaCarta(t, D + 30) === null, `o mes nao fechou: ${JSON.stringify(t)}`);
+    exigir(ganhas.includes('Onça-pintada (prata)') && A.brilho(3) === 'ouro' && A.brilho(6) === 'lendária' && A.brilho(1) === '', 'o brilho da segunda vez nao apareceu'); }
+  // Avatar: cada peca aponta para uma carta que existe, toda conquista libera algo ou e de jogo, e lixo volta ao comeco.
+  { const V = await import('../jogos/avatar.ts'), ids = new Set([...A.BICHOS, ...A.CONQUISTAS].map(c => c.id));
+    for (const p of Object.values(V.PARTES)) { exigir(!p[0].carta && new Set(p.map(x => x.id)).size === p.length, 'peca inicial presa ou repetida'); for (const x of p) exigir(!x.carta || ids.has(x.carta), `peca sem carta: ${x.id}`); }
+    for (const c of A.CONQUISTAS) exigir(V.premioDe(c.id), `a conquista ${c.id} nao libera nada`);
+    for (const x of ['', null, 7, 'x.y.z', '<b>', 'a'.repeat(500)]) exigir(V.limparAvatar(x) === 'caramelo.uva.nada.papel', `avatar estranho: ${x}`); exigir(V.limparAvatar('onca.mar.coroa.ouro') === 'onca.mar.coroa.ouro', 'avatar bom mudou'); }
 
   // Recorde antigo vira carta; texto guardado estragado nao quebra; sem acesso ao aparelho, segue na memoria.
   guardado.set('cerejeira.recorde', '12000'); exigir(A.conferirRecordes() && album().cartas['cerejeira-prata'] && !album().cartas['cerejeira-ouro'] && !A.conferirRecordes(), 'o recorde antigo nao virou carta');

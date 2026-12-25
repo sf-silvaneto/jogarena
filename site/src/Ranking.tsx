@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { RespostaRanking } from '../../servidor/ranking';
+import { Avatar } from './Avatar';
 import { esquecer, useGuardado } from './desafio';
 
 type Estado = { fase: 'carregando' } | { fase: 'falhou' } | { fase: 'pronto'; dados: RespostaRanking };
@@ -39,6 +40,7 @@ function Lista({ dados, limite }: { dados: RespostaRanking; limite?: number }) {
         return (
           <li key={l.apelido} className={eu ? 'eu' : undefined}>
             <span className="lugar">{l.posicao}º</span>
+            <Avatar valor={l.avatar} tamanho={40} />
             <span className="nome"><span translate="no">{l.apelido}</span>{eu && ' (você)'}</span>
             <span className="onda">onda {l.onda}</span>
           </li>
@@ -69,7 +71,7 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
     fetch('/api/jogador', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jogador: codigo }) })
       .then(r => {
         if (!r.ok) throw new Error(String(r.status));
-        esquecer('jogarena.jogador', 'jogarena.apelido');
+        esquecer('jogarena.jogador', 'jogarena.apelido', 'jogarena.nome');
         mudar('saiu');
         aoSair();
       })

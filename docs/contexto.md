@@ -30,7 +30,7 @@ O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no 
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
 | Mais jogados | Pronto; aparece com o banco ligado | `servidor/jogadas.ts` |
-| Ranking do desafio, só no Brasa | Pronto; fechado até a revisão jurídica | `servidor/ranking.ts` |
+| Ranking do desafio, só no Brasa | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts` |
 
 ## Como as peças se ligam
 
@@ -55,6 +55,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado e volume, para todos os jogos, e tema |
 | `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves no Brasa |
 | `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
+| `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 
 Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade e começa com `jogarena.` ou o id do jogo, para o botão "Apagar tudo" de `/progresso/` alcançar.

@@ -12,7 +12,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar nos quatro jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | No ar desde 2026-12-25 | Acompanhar a contagem |
-| Ranking do desafio | Pronto, fechado | Criar `RANKING` em Production, conforme [ranking.md](ranking.md) |
+| Ranking do desafio | No ar desde 2026-12-25 | Olhar denúncias e pontuações escondidas, conforme [ranking.md](ranking.md) |
 | Login com Google | Pausado pelo dono | [Chaves do Google](conta.md) e revisão jurídica (#6), quando voltar |
 | Divulgação | Não começou | Depende dos itens acima |
 
@@ -27,6 +27,8 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #76 | Termos de uso, privacidade atualizada e ranking do Brasa aberto |
+| 2026-12-25 | #76 | Álbum do mês com 31 bichos brasileiros, cartas que brilham quando voltam, três conquistas de mês, avatar para montar e linha "você" do ranking que saía espremida |
 | 2026-12-25 | #75 | Nome escolhido no ranking, código de 6 letras para levar o progresso, clarões suaves no Brasa, cartas que contam dias sem precisar ser seguidos e limite de nomes por conexão |
 | 2026-12-25 | #73 | Tempo de jogo na página inicial, no menu e em Meu progresso; página de erro já oferece os jogos; Mar Bravo sai do "em teste" no controle |
 | 2026-12-25 | #71 | Convite do dia mostra também a meta que dá a carta, Mais jogados abre direto o jogo e o site avisa quando um arquivo não carrega |

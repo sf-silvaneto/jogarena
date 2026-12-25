@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { BICHOS, conferirRecordes, CONQUISTAS, diasSeguidos } from '../../../jogos/album';
+import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/album';
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
 import { useSementeDoDia } from '../desafio';
+import { EditorAvatar } from '../EditorAvatar';
 import { jogos, type JogoPronto } from '../jogos';
 import { Moldura } from '../Moldura';
 
@@ -21,13 +22,13 @@ function descrever(p: Dados): string {
 }
 
 function Resumo({ p }: { p: Dados | null }) {
-  const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).length : 0, seguidos = p && dia !== null ? diasSeguidos(p.dias, dia) : 0;
+  const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).length : 0, data = dia === null ? null : dataDe(dia), doMes = p && data ? contarMes(p.meses[data.chave] ?? 0, data.tamanho) : 0;
   return (
     <>
       <dl className="numeros">
         <div><dt>Cartas</dt><dd>{cartas}<small> de {TOTAL}</small></dd></div>
         <div><dt>Desafios vencidos</dt><dd>{p?.vencidos ?? 0}</dd></div>
-        <div><dt>Dias seguidos</dt><dd>{seguidos}</dd></div>
+        <div><dt>Bichos no mês</dt><dd>{doMes}<small> de {data?.tamanho ?? 31}</small></dd></div>
       </dl>
       <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a></p>
       <h2>Recordes</h2>
@@ -240,7 +241,7 @@ function Apagar() {
         saiuDoRanking = r.ok && ((await r.json()) as { ligado: boolean }).ligado;
       } catch { saiuDoRanking = false; }
     }
-    const ok = limparAparelho(saiuDoRanking ? [] : ['jogarena.jogador', 'jogarena.apelido']);
+    const ok = limparAparelho(saiuDoRanking ? [] : ['jogarena.jogador', 'jogarena.apelido', 'jogarena.nome']);
     try { for (const c of await caches.keys()) await caches.delete(c); } catch { /* navegador sem essa memória */ }
     window.dispatchEvent(new Event('jogarena:guardado'));
     setOcupado(false); setPerguntar(false);
@@ -273,6 +274,7 @@ export function Progresso() {
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
         <h1>Meu progresso</h1>
         <Resumo p={p} />
+        <EditorAvatar />
         <Conta />
         <Codigo p={p} />
         <Apagar />

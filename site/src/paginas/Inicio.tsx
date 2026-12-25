@@ -9,7 +9,7 @@ const perguntas = [
   { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, e Poeira e Cerejeira Drift são corridas de carro sem ninguém na pista. Mar Bravo tem um temporal com relâmpagos fracos, que dá para desligar, e ninguém se fere. Vale jogar uma partida antes e decidir.' },
   { p: 'Preciso instalar alguma coisa?', r: 'Não precisa instalar nada: os jogos abrem no navegador. Cerejeira Drift é só para computador; os outros também funcionam no celular. O peso ao lado de cada jogo é o que ele usa de internet na primeira vez.' },
   { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Brasa, quem receber joga no mesmo mapa e vê a onda a passar. Em Poeira e Cerejeira Drift, vê os pontos a passar na mesma pista. Em Mar Bravo, vê quantos pescadores precisa resgatar.' },
-  { p: 'Como ganho cartas?', r: 'Vença um desafio do dia para ganhar o bicho daquele dia. Conquistas, como chegar à onda 10 em Brasa, também dão carta. Nada é sorteado nem vendido, e o bicho que você perder volta em oito dias.' },
+  { p: 'Como ganho cartas?', r: 'Cada dia do mês tem um bicho brasileiro. Vença um desafio do dia para ganhar o de hoje; cada outro desafio vencido no mesmo dia recupera um que ficou para trás. Conquistas também dão carta e liberam peças para o seu avatar. Nada é sorteado nem vendido.' },
   { p: 'Meu recorde e minhas cartas ficam salvos?', r: 'Ficam neste navegador. Se você limpar os dados do site, eles somem, então guarde uma cópia: em “Meu progresso”, o boneco no topo, você leva tudo para outro aparelho.' },
 ];
 

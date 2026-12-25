@@ -2,14 +2,14 @@
 import { abrirBanco } from './banco-local.mjs';
 const guardado = new Map();
 globalThis.localStorage = { getItem: k => guardado.get(k) ?? null, setItem: (k, v) => guardado.set(k, String(v)), removeItem: k => guardado.delete(k) };
-const P = await import('../jogos/progresso.ts'), { registrar, diaDeHoje } = await import('../jogos/album.ts'), { jogos } = await import('../site/src/jogos.ts');
+const P = await import('../jogos/progresso.ts'), { registrar, diaDeHoje, dataDe } = await import('../jogos/album.ts'), { jogos } = await import('../site/src/jogos.ts');
 const C = await import('../servidor/conta.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const H = diaDeHoje();
 try {
   exigir(igual(Object.keys(P.TETOS).sort(), jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()), 'TETOS difere de site/src/jogos.ts');
   // Um aparelho com de tudo vira codigo e volta igual.
-  for (const [k, v] of [['brasa.recorde', 12], ['poeira.recorde', 18450], ['mar-bravo.recorde', 9], ['jogarena.favoritos', 'poeira,brasa'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30]]) localStorage.setItem(k, v);
+  for (const [k, v] of [['brasa.recorde', 12], ['poeira.recorde', 18450], ['mar-bravo.recorde', 9], ['jogarena.favoritos', 'poeira,brasa'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30], ['jogarena.avatar', 'onca.mar.coroa.ouro'], ['jogarena.avatar-em', H * 86400]]) localStorage.setItem(k, v);
   for (const d of [H - 2, H - 1, H]) { registrar('brasa', 12, d); registrar('poeira', 18450, d); }
   const a = P.lerDoAparelho(), cod = P.paraCodigo(a);
   exigir(a.vencidos === 6 && a.dias.length === 3 && a.cartas['dias-3'] && a.favoritos.join() === 'poeira,brasa', `leitura do aparelho: ${JSON.stringify(a)}`);
@@ -17,14 +17,17 @@ try {
   exigir(igual(P.deCodigo(`Meu progresso: https://jogarena.pages.dev/progresso/#codigo=${cod} `), a) && igual(P.deCodigo(cod.slice(0, 40) + '\n ' + cod.slice(40)), a), 'nao leu o link ou o codigo quebrado em linhas');
   // Copia incompleta, trocada ou inventada nao passa, nem derruba a pagina.
   for (const t of ['', 'oi', cod.slice(0, -1), cod.slice(1), cod.replace(/[a-z]/, 'Z'), 'x'.repeat(9000), '<script>', `${cod}a`]) exigir(P.deCodigo(t) === null, `aceitou ${t.slice(0, 30)}`);
-  const lixo = P.limpar({ recordes: { brasa: 1e9, poeira: '7', fuji: 3, 'mar-bravo': -2 }, cartas: { capivara: H + 50, dragao: H, onca: H }, dias: [1, H, H, 'x', H + 9], vencidos: 1.5, hoje: { dia: H, jogos: ['brasa', 'x'] }, desafios: { brasa: { dia: H, valor: 1e7 }, __proto__: 1 }, favoritos: ['x', 'brasa', 'brasa'], favoritosEm: 1e15 });
-  exigir(igual(lixo, { recordes: {}, cartas: { onca: H }, dias: [H], vencidos: 0, hoje: { dia: H, jogos: ['brasa'] }, desafios: {}, favoritos: ['brasa'], favoritosEm: 0 }), `lixo passou: ${JSON.stringify(lixo)}`);
+  const lixo = P.limpar({ recordes: { brasa: 1e9, poeira: '7', fuji: 3, 'mar-bravo': -2 }, cartas: { capivara: H + 50, dragao: H, onca: H }, dias: [1, H, H, 'x', H + 9], vencidos: 1.5, hoje: { dia: H, jogos: ['brasa', 'x'] }, desafios: { brasa: { dia: H, valor: 1e7 }, __proto__: 1 }, favoritos: ['x', 'brasa', 'brasa'], favoritosEm: 1e15, meses: { 209913: 3, 202601: -1, 202602: 5, x: 1 }, avatar: '<b>' });
+  exigir(igual(lixo, { recordes: {}, cartas: { onca: H }, dias: [H], vencidos: 0, hoje: { dia: H, jogos: ['brasa'] }, desafios: {}, favoritos: ['brasa'], favoritosEm: 0, meses: { 202602: 5, [dataDe(H).chave]: (dataDe(H).chave === '202602' ? 5 : 0) | 2 }, avatar: 'caramelo.uva.nada.papel', avatarEm: 0 }), `lixo passou: ${JSON.stringify(lixo)}`);
   for (const v of [null, 7, [], 'x', { recordes: [], cartas: 3, dias: {}, hoje: null }]) exigir(P.vazio(P.limpar(v)), 'dado estranho virou progresso');
   // Juntar fica com o melhor, em qualquer ordem, e repetir nao muda nada.
   const b = P.limpar({ recordes: { brasa: 7, cerejeira: 5000 }, cartas: { coruja: H - 5, 'brasa-5': H - 9 }, dias: [H - 5, H], vencidos: 2, hoje: { dia: H, jogos: ['cerejeira'] }, desafios: { brasa: { dia: H, valor: 14 }, poeira: { dia: H - 3, valor: 99999 } } });
-  const ab = P.juntar(a, b), ba = P.juntar(b, a), solto = p => ({ ...p, cartas: Object.entries(p.cartas).sort(), recordes: Object.entries(p.recordes).sort(), desafios: Object.entries(p.desafios).sort(), favoritos: [...p.favoritos].sort() });
+  const ab = P.juntar(a, b), ba = P.juntar(b, a), solto = p => ({ ...p, cartas: Object.entries(p.cartas).sort(), recordes: Object.entries(p.recordes).sort(), desafios: Object.entries(p.desafios).sort(), favoritos: [...p.favoritos].sort(), meses: Object.entries(p.meses).sort() });
   exigir(igual(solto(ab), solto(ba)) && igual(solto(P.juntar(ab, b)), solto(ab)), 'a ordem ou a repeticao mudou o resultado');
   exigir(ab.recordes.brasa === 12 && ab.recordes.cerejeira === 5000 && ab.cartas.coruja && ab.cartas['brasa-5'] === H - 9 && ab.vencidos === 6 && ab.hoje.jogos.length === 3 && ab.desafios.brasa.valor === 14 && ab.desafios.poeira.dia === H, `juntou errado: ${JSON.stringify(ab)}`);
+  exigir(ab.avatar === 'onca.mar.coroa.ouro' && ab.meses[dataDe(H - 5).chave] >> 7 & 1 && P.juntar(a, { ...b, avatar: 'boto.uva.nada.papel', avatarEm: a.avatarEm + 1 }).avatar.startsWith('boto'), 'avatar ou meses juntados errado');
+  // Codigo de antes do album do mes, com nove campos, ainda abre.
+  { const t = atob(cod.slice(0, -4).replace(/-/g, '+').replace(/_/g, '/')).split('|').slice(0, 9).join('|'), c = btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); let h = 2166136261; for (const x of c) h = Math.imul(h ^ x.charCodeAt(0), 16777619); const v = P.deCodigo(c + (h >>> 0).toString(36).padStart(7, '0').slice(-4)); exigir(v?.recordes.brasa === 12 && Object.keys(v.meses).length && v.avatar === '', 'o codigo antigo parou de abrir'); }
   exigir(P.juntar(a, { ...b, favoritos: ['cerejeira'], favoritosEm: a.favoritosEm + 1 }).favoritos.join() === 'cerejeira' && P.juntar({ ...a, favoritosEm: 0 }, { ...b, favoritos: ['cerejeira'] }).favoritos.length === 3, 'favoritos juntados errado');
   exigir(P.gravarNoAparelho(ab) && igual(solto(P.lerDoAparelho()), solto(ab)) && localStorage.getItem('jogarena.limite') === '30', 'gravar e ler nao bate, ou mexeu no limite de tempo');
   P.apagarDoAparelho(); exigir(P.vazio(P.lerDoAparelho()) && localStorage.getItem('jogarena.limite') === '30', 'apagar deixou sobras ou tirou o limite de tempo');

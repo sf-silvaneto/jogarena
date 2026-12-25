@@ -65,6 +65,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Mar Bravo no desafio do dia, com três cartas
 - [x] Mar Bravo com litoral brasileiro: vila, barcos e morros
 - [x] Primeira rodada de correções graves: pontos perdidos, download sem pedir e aviso quando o jogo não abre
+- [x] Álbum do mês com 31 bichos e avatar liberado por conquistas
 - [x] Nome escolhido no ranking, código curto do progresso e clarões suaves no Brasa
 - [x] Volume para todos os jogos, tecla M e desafio do dia nas páginas dos jogos
 - [x] Girar o celular pausa, botões do Poeira em tela estreita e pontos explicados

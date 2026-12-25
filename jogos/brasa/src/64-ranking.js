@@ -25,7 +25,7 @@ const RANK = (() => {
     // Sem internet ou com o ranking desligado, o jogo segue igual e nada aparece.
     enviar('partidas', { semente: G.semente }).then(r => {
       if (esta !== vez || !r.ok || !r.corpo.ligado) return;
-      partida = r.corpo.partida; const antigo = ler('jogarena.apelido').split(':')[1];
+      partida = r.corpo.partida; const antigo = ler('jogarena.nome') || ler('jogarena.apelido').split(':')[1];
       nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0; $('rk-nome').value = nomes[0];
     }).catch(() => {});
   };
@@ -42,11 +42,11 @@ const RANK = (() => {
     $('rk-entrar').addEventListener('click', () => {
       const b = $('rk-entrar'), esta = vez, nome = $('rk-nome').value.trim(); if (b.disabled || !partida) return;
       b.disabled = true; aviso('Enviando...');
-      enviar('pontos', { partida, jogador: meuCodigo(), apelido: nome, onda }).then(({ ok, corpo }) => {
+      enviar('pontos', { partida, jogador: meuCodigo(), apelido: nome, onda, avatar: ler('jogarena.avatar') }).then(({ ok, corpo }) => {
         if (esta !== vez) return;
         if (ok) {
           partida = null; $('rk-escolha').hidden = true; $('rk-ver').hidden = false;
-          gravar('jogarena.apelido', corpo.dia + ':' + (corpo.apelido || nome));
+          gravar('jogarena.apelido', corpo.dia + ':' + (corpo.apelido || nome)); gravar('jogarena.nome', corpo.apelido || nome);
           aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.onda + '.' + (corpo.total > 1 ? ' O ranking tem ' + corpo.total + ' jogadores.' : ''));
           $('rk-ver').focus({ preventScroll: true }); return;
         }

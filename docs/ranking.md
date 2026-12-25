@@ -16,7 +16,7 @@ São duas chaves no painel da Cloudflare. Sem elas, o servidor responde "desliga
 3. Para abrir o ranking do desafio, em **Settings > Variables and Secrets**, adicione a variável de texto `RANKING` com o valor `ligado`, em **Preview** ou em **Production**.
 4. Publique de novo (aba **Deployments**, "Retry deployment"). As tabelas são criadas sozinhas no primeiro uso.
 
-O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver na União Europeia. O ranking do desafio (`RANKING`) fica só em **Preview** até a revisão jurídica. Para fechar só o ranking, remova `RANKING`; para desligar tudo, remova `BANCO`. Depois, publique de novo.
+O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver na União Europeia. O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fechar só o ranking, remova `RANKING`; para desligar tudo, remova `BANCO`. Depois, publique de novo.
 
 ## Como funciona
 
@@ -34,6 +34,7 @@ O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
 - **Mais jogados:** as regras ficam em `servidor/jogadas.ts`. Cada jogo avisa ao começar a partida (`jogos/contar.ts` e `64-*.js` do Brasa), no máximo uma vez por minuto. Jogo novo entra em `JOGOS`; o teste cobra. Começou a contar quando o banco foi ligado.
 - **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, telefone, ano e nome que finge ser do site. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
+- **Avatar:** vai junto com a pontuação, fica na tabela `aparencias` e some com ela. O servidor só aceita peças que existem em `jogos/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
 - **Limite por conexão:** até 100 pessoas novas por dia, com folga para uma escola. Quem já entrou continua melhorando a marca. Em IPv6, vale a casa inteira (/64).
 - **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Onda alcançada mais rápido do que seria possível, ou acima de 60, fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
 - **Dados:** pontos saem depois de 7 dias; partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
@@ -57,8 +58,8 @@ UPDATE pontos SET situacao = 'removida' WHERE dia = 20811 AND apelido = 'Tatu Ve
 
 ## Antes de abrir para o público
 
-- [x] Nome completo de quem responde pelo site, em `RESPONSAVEL` (`site/src/paginas/Privacidade.tsx`)
+- [x] Nome completo de quem responde pelo site, em `site/src/responsavel.ts`, e os termos de uso em `/termos/`
 - [ ] Os dois bancos criados com a localização União Europeia
 - [ ] Revisão de um advogado, recomendada, na página de privacidade e na avaliação do ECA Digital
 - [ ] Teste em celular de verdade
-- [ ] `endereco: '/ranking/'` em `site/src/paginas.ts`, para o Google encontrar a página
+- [x] `endereco: '/ranking/'` em `site/src/paginas.ts`, para o Google encontrar a página

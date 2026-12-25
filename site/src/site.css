@@ -50,11 +50,11 @@ a.botao.escuro:hover{background:var(--suave)}
 .rodape a:focus-visible{outline-color:#ffe9b8}
 .rodape nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .assina{color:#ffc933;font-size:40px;line-height:1.1}
-.eu{position:relative;display:grid!important;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}
-.eu:hover{box-shadow:inset 0 0 0 2px var(--tinta)}
-.eu svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.eu.entrou svg,.eu[aria-current] svg{fill:currentColor}
-.eu.entrou::after{content:"";position:absolute;right:7px;bottom:8px;width:11px;height:11px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 2px var(--fundo)}
+.topo .eu{position:relative;display:grid!important;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}
+.topo .eu:hover{box-shadow:inset 0 0 0 2px var(--tinta)}
+.topo .eu svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.topo .eu.entrou svg,.topo .eu[aria-current] svg{fill:currentColor}
+.topo .eu.entrou::after{content:"";position:absolute;right:7px;bottom:8px;width:11px;height:11px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 2px var(--fundo)}
 
 /* meu progresso */
 .progresso h1{font-size:clamp(44px,7vw,76px)}
@@ -134,7 +134,7 @@ a.botao.escuro:hover{background:var(--suave)}
 .cartas h1{font-size:clamp(46px,7vw,84px)}
 .cartas h2{margin-top:52px;font-size:clamp(32px,4vw,46px)}
 .cartas .acoes{margin-top:28px}
-.cartas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px;margin-top:22px;padding:0;list-style:none}
+.cartas :is(ol,.conquistas){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,164px),1fr));gap:16px;margin-top:22px;padding:0;list-style:none}
 .carta{padding:12px 12px 16px;border:2px dashed var(--linha);border-radius:16px;background:var(--vaga);text-align:center}
 .carta img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;filter:grayscale(1);opacity:.4}
 .carta.bicho img{padding:10px;object-fit:contain}
@@ -143,6 +143,38 @@ a.botao.escuro:hover{background:var(--suave)}
 .carta.ganha{border:2px solid transparent;background:var(--folha);box-shadow:0 10px 22px -10px var(--sombra)}
 .carta.ganha img{filter:none;opacity:1}
 .carta.ganha.bicho img{background:#4a2566}
+.mes{margin-top:28px}
+.conta-do-mes{margin-top:10px;font-size:20px}
+.mes progress{display:block;width:min(100%,520px);height:18px;margin-top:10px;border:0;border-radius:9px;overflow:hidden;background:var(--vaga);appearance:none}
+.mes progress::-webkit-progress-bar{background:var(--vaga)}
+.mes progress::-webkit-progress-value{border-radius:9px;background:var(--acao)}
+.mes progress::-moz-progress-bar{border-radius:9px;background:var(--acao)}
+.mes .carta{position:relative}
+.mes .carta img{aspect-ratio:1;padding:6px}
+.numero-do-dia{position:absolute;top:6px;left:6px;z-index:1;display:grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#2b0f3a;color:#ffe9b8;font-size:15px;font-weight:750}
+.mes .hoje{border:3px solid var(--acao)}
+.mes .hoje:not(.ganha) img{filter:none;opacity:1}
+.mes .prata img{background:linear-gradient(135deg,#8793a6,#eef2f7 45%,#9aa6b8)!important}
+.mes .ouro img{background:linear-gradient(135deg,#d08a10,#ffe88f 45%,#e09a1c)!important}
+.mes .lendaria img{background:linear-gradient(135deg,#d41f4c,#ffc933 35%,#3f9a5c 65%,#2f7fd0)!important}
+.meses{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
+.meses li{padding:8px 14px;border-radius:10px;background:var(--folha)}
+.premio{font-weight:700}
+.avatar{display:block;flex:none;max-width:100%}
+.redondo{border-radius:50%}
+.topo .eu .avatar{width:40px;height:40px;fill:initial;stroke:none}
+.perfil input{max-width:360px}
+.perfil input[type=text]{font-family:inherit;letter-spacing:0}
+.retrato{display:grid;grid-template-columns:184px minmax(0,1fr);align-items:center;gap:12px 32px;margin-top:20px}
+.partes{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.partes button{min-height:44px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.partes [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
+.pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-height:440px;margin-top:14px;padding:4px;overflow-y:auto;list-style:none}
+.pecas button{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;width:100%;height:100%;padding:10px 4px;border:3px solid transparent;border-radius:14px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.pecas [aria-pressed=true]{border-color:var(--acao)}
+.pecas [aria-disabled=true] .avatar{filter:grayscale(1);opacity:.45}
+.tranca{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2b0f3a}
+.tranca svg{width:16px;height:16px;fill:none;stroke:#ffe9b8;stroke-width:2.6}
 .carta img[src$="caramelo.svg"]{padding:8px;object-fit:contain}
 .desafio a:focus-visible{outline-color:#ffe9b8}
 
@@ -208,7 +240,7 @@ a.botao.escuro:hover{background:var(--suave)}
 .mais-jogados a.nome{display:flex;align-items:center;min-height:44px;color:inherit}
 .ranking .ajuda{grid-column:2;justify-self:start}
 .placar{margin:0;padding:0;list-style:none}
-.placar li{display:flex;align-items:baseline;gap:6px 14px;padding:11px 10px;border-bottom:2px solid var(--risco);font-size:18px;line-height:1.3}
+.placar li{display:flex;align-items:center;gap:6px 14px;padding:11px 10px;border-bottom:2px solid var(--risco);font-size:18px;line-height:1.3}
 .placar .lugar{flex:none;min-width:2.2em;font-weight:750;font-variant-numeric:tabular-nums}
 .placar .nome{flex:1;overflow-wrap:anywhere}
 .placar .onda{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
@@ -323,7 +355,13 @@ details p{max-width:42em;padding-bottom:20px}
   .chamado{gap:10px;padding:18px 20px 22px}
   .chamado p{line-height:1.45}
   .provas .botao{min-width:92px;padding:0 14px}
-  .cartas ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cartas .conquistas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cartas .mes ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .mes .carta{padding:6px 4px 10px;border-radius:12px}
+  .mes .carta h3{margin-top:6px;font-size:15px;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+  .mes .carta p{font-size:14px;line-height:1.2}
+  .retrato{grid-template-columns:1fr;justify-items:center}
+  .pecas{grid-template-columns:repeat(3,minmax(0,1fr))}
   .figurinha .acoes{align-self:stretch}
   .botao{padding-inline:16px}
   .figurinha .botao{flex:1 1 100%}
