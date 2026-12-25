@@ -61,7 +61,7 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 
 - **Nome:** Mar Bravo, escolhido pelo dono. Uma busca simples não achou jogo com ele; falta conferir no INPI.
 - **Barco:** azul, vermelho e amarelo, com o vira-lata caramelo na popa, onde a câmera alcança, e não na proa
-- **Lugar:** farol listrado de vermelho e branco. Faltam outras ilhas e um litoral reconhecível.
+- **Lugar:** farol listrado de vermelho e branco, com uma vila de pescadores em volta: casinhas coloridas sobre estacas, coqueiros, cais e barcos ancorados. No horizonte, morros de mata com luzes e um de pedra lisa. É um litoral inventado, sem copiar um lugar real.
 
 ## Fases
 
@@ -69,7 +69,7 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 - [x] 1. Análise do bruto: resgate, com o nome Mar Bravo
 - [x] 2. Base rodando
 - [ ] 3. Melhorias: feitas em parte; esperam o teste em celular
-- [ ] 4. Cara da Jogarena
+- [x] 4. Cara da Jogarena: nome, barco, caramelo, vila e litoral
 - [x] 5. Portal: página, desafio do dia, cartas e contagem
 - [ ] 6. Testes: automáticos prontos; faltam aparelhos de verdade
 - [ ] 7. Publicação e depois: no ar; falta a classificação indicativa
@@ -83,6 +83,10 @@ No Chrome do computador do dono, em 2026-12-24, com o processador freado de prop
 | Computador | 4 a 8 ms |
 | Tamanho de celular, processador 4 vezes mais lento | 21 ms |
 | Tamanho de celular, processador 8 vezes mais lento | 46 ms |
+
+O litoral (#49) somou cerca de 0,2 ms por quadro no tamanho de celular com o processador 4 vezes mais lento.
+
+O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até 350 m.
 
 ## Pendências
 
@@ -103,6 +107,7 @@ Em `jogos/mar-bravo/src/`:
 | `resgate.ts` | As regras, sem desenho; a mesma semente dá os mesmos botes |
 | `comandos.ts` | Toque, teclado e controle |
 | `mundo.ts` | Farol, botes, pescadores, caramelo e luzes |
+| `litoral.ts` | Vila, coqueiros, cais, barcos ancorados e morros, tudo gerado em código |
 | `texturas.ts` | As quatro imagens, desenhadas ao abrir |
 | `nucleo/` | O que veio do Storm Passage: mar, física do barco, chuva, respingos, som e efeitos |
 
@@ -119,3 +124,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-24 | #41 | Página inicial, página do jogo e contagem de partidas |
 | 2026-12-24 | #44 | Recado comprido não passa mais por cima do placar com o celular pequeno deitado |
 | 2026-12-24 | #47 | Desafio do dia, com os mesmos botes para todos, e três cartas |
+| 2026-12-24 | #49 | Litoral brasileiro: vila de pescadores, barcos ancorados e morros no horizonte |

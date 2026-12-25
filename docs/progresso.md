@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-24 | #49 | Mar Bravo com litoral brasileiro: vila de pescadores, barcos ancorados e morros |
 | 2026-12-24 | #47 | Mar Bravo no desafio do dia, com três cartas novas (25 no total) |
 | 2026-12-24 | #45 | Entrar com Google para salvar o progresso, fechado até ligar no painel |
 | 2026-12-24 | #44 | Página Meu progresso, com código para levar tudo a outro aparelho |

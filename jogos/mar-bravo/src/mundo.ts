@@ -6,6 +6,7 @@ import { randomStream } from './nucleo/simulation/math.ts';
 import type { World } from './nucleo/render/world.ts';
 import type { Sea } from './nucleo/ocean/spectrum.ts';
 import type { Resgate } from './resgate.ts';
+import { criarLitoral } from './litoral.ts';
 
 const pele: Finish[] = [[0x8a5230, .8, 0], [0xc98d5f, .8, 0], [0x5c3420, .8, 0], [0xdba57a, .8, 0]];
 const colete: Finish = [0xff7a1a, .7, 0, .22], branco: Finish = [0xf2ecdc, .6, .05], vermelho: Finish = [0xd4303a, .55, .05], cal: Finish = [0x3d5a6b, .8, 0], pedra: Finish = [0x4b463f, .9, 0], areia: Finish = [0x8d8068, .9, 0], amarelo: Finish = [0xffc933, .5, .05];
@@ -27,7 +28,8 @@ export function caramelo(y: Yard, [px, py, pz]: Pt) {
   y.wire([q(0, .2, .38), q(.05, .4, .6), q(.1, .72, .62)], .055, c);
 }
 
-function materia(mundo: World) {
+/** nevoa: quanto da distancia conta para sumir no ar. */
+function materia(mundo: World, nevoa = '.8') {
   return new ShaderMaterial({
     uniforms: mundo,
     vertexShader: `attribute vec3 albedo, surface; varying vec3 vCor, vN, vP; varying float vLuz;
@@ -39,14 +41,14 @@ function materia(mundo: World) {
         c += vec3(.10,.14,.19)*pow(1.-sat(dot(n,v)),4.);
         c += vCor*searchColor*3.2*searchlight(vP)*sat(dot(n,normalize(uSearch-vP))*.7+.3);
         c += incandescent*vCor*1.6*sat(dot(n,normalize(uCabin-vP)))/(1.+.05*dot(uCabin-vP,uCabin-vP));
-        gl_FragColor = vec4(air(c+vCor*max(0.,vLuz),-v,d*.8),1.);
+        gl_FragColor = vec4(air(c+vCor*max(0.,vLuz),-v,d*${nevoa}),1.);
       }`,
   });
 }
 
 const VAGAS = 6;
 export function criarMundo(mundo: World) {
-  const grupo = new Group(), mat = materia(mundo);
+  const grupo = new Group(), mat = materia(mundo), litoral = criarLitoral(mat, materia(mundo, '.4')), FIXAS = litoral.luzes.length; grupo.add(litoral.grupo);
 
   // --- farol sobre as pedras, listrado de vermelho e branco
   const f = new Yard(), sorte = randomStream(41);
@@ -83,17 +85,18 @@ export function criarMundo(mundo: World) {
   const botes = Array.from({ length: VAGAS }, () => { const m = new Mesh(formas[0], mat); m.visible = false; m.rotation.order = 'YXZ'; grupo.add(m); return m; });
 
   // --- luzes vistas de longe, atraves da nevoa
-  const pos = new Float32Array((VAGAS + 1) * 3), cor = new Float32Array((VAGAS + 1) * 4), g = new BufferGeometry();
+  const pos = new Float32Array((VAGAS + 1 + FIXAS) * 3), cor = new Float32Array((VAGAS + 1 + FIXAS) * 4), g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(pos, 3).setUsage(DynamicDrawUsage)); g.setAttribute('cor', new BufferAttribute(cor, 4).setUsage(DynamicDrawUsage));
   const brilho = new Points(g, new ShaderMaterial({ uniforms: mundo, transparent: true, depthWrite: false, blending: AdditiveBlending,
     vertexShader: 'uniform vec2 uSize; attribute vec4 cor; varying vec3 vCor; void main(){ vec4 p = viewMatrix*vec4(position,1.); vCor = cor.rgb*mix(1.,.45,smoothstep(60.,500.,-p.z)); gl_Position = projectionMatrix*p; gl_PointSize = cor.a*uSize.y*(.022+2.4/max(16.,-p.z)); }',
     fragmentShader: 'varying vec3 vCor; void main(){ float d = length(gl_PointCoord-.5)*2.; gl_FragColor = vec4(vCor*(exp(-22.*d*d)*2.4+exp(-4.5*d)*.32)*(1.-smoothstep(.7,1.,d)),1.); }' }));
+  litoral.luzes.forEach(([p, forca], i) => { pos.set(p, (VAGAS + 1 + i) * 3); cor.set([2.4 * forca, 1.5 * forca, .6 * forca, .34], (VAGAS + 1 + i) * 4); });
   brilho.frustumCulled = false; brilho.renderOrder = 6; grupo.add(brilho);
 
   return {
     grupo,
     atualizar(r: Resgate | null, mar: Sea, t: number) {
-      facho.rotation.y = t * .449; cor.fill(0);
+      facho.rotation.y = t * .449; cor.fill(0, 0, (VAGAS + 1) * 4); litoral.atualizar(mar, t);
       pos.set([0, 33.5, 0], 0); cor.set([1.5, 1.1, .55, 2.6], 0);
       botes.forEach((m, i) => {
         const b = r?.botes[i]; m.visible = !!b; if (!b) return;

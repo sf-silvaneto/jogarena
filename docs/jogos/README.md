@@ -9,7 +9,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Brasa](brasa.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
 | [Poeira](poeira.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
 | [Cerejeira Drift](cerejeira.md) | Pronto | Pronto | Em parte: cenário e carro são do original | Pronto | Faltam outros computadores | No ar, sem classificação |
-| [Mar Bravo](mar-bravo.md) | Pronto | Espera o teste em celular | Em parte: falta o litoral | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
+| [Mar Bravo](mar-bravo.md) | Pronto | Espera o teste em celular | Pronto | Pronto | Faltam aparelhos de verdade | No ar, sem classificação |
 
 ## Na fila
 
