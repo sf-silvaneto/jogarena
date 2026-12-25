@@ -1,3 +1,4 @@
+import { linkDaProva, useSementeDoDia } from '../desafio';
 import { cerejeira } from '../jogos';
 import { Rodape, Topo } from '../Moldura';
 import { Peso, Selos } from '../Selos';
@@ -10,6 +11,7 @@ const lugares = [
 ];
 
 export function Cerejeira() {
+  const dia = useSementeDoDia();
   return (
     <>
       <div className="capa de-cerejeira">
@@ -23,7 +25,10 @@ export function Cerejeira() {
           <p>{cerejeira.resumo}</p>
           <Selos onde={cerejeira.onde} />
           <Peso mb={cerejeira.peso} />
-          <div className="acoes"><a className="botao" href="/jogar/cerejeira/#direto=1">Jogar</a></div>
+          <div className="acoes">
+            <a className="botao" href="/jogar/cerejeira/#direto=1">Jogar</a>
+            <a className="botao claro so-computador" href={linkDaProva(cerejeira, dia)}>Desafio do dia</a>
+          </div>
         </main>
       </div>
 

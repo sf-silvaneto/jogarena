@@ -2,7 +2,7 @@
 import { type Car, slip } from './nucleo/driving.ts';
 import { clamp, moisture, smooth, surface } from './nucleo/map.ts';
 import { afterfire } from './nucleo/powertrain.ts';
-import { comecaMudo, guardarMudo } from '../../som-geral.ts';
+import { comecaMudo, guardarMudo, proximoSom, volumeGeral } from '../../som-geral.ts';
 
 function voz(car: Car) {
   const veloz = Math.hypot(car.forward, car.sideways), rola = smooth(veloz, .8, 11), terra = surface(car.s) === 'Gravel';
@@ -26,7 +26,7 @@ export function criarSom() {
     if (typeof AudioContext === 'undefined' || typeof AudioWorkletNode === 'undefined') { falhou = true; return; }
     if (!ctx) {
       const c = ctx = new AudioContext({ latencyHint: 'interactive' });
-      ganho = c.createGain(); ganho.gain.value = .75; ganho.connect(c.destination);
+      ganho = c.createGain(); ganho.gain.value = .75 * volumeGeral(); ganho.connect(c.destination);
       c.audioWorklet.addModule(new URL('./nucleo/motor.js', import.meta.url))
         .then(() => { no = new AudioWorkletNode(c, 'straight-six', { numberOfInputs: 0, outputChannelCount: [2] }); no.connect(ganho!); document.body.dataset.som = 'pronto'; })
         .catch((e: unknown) => { falhou = true; console.warn('O som do motor nao abriu', e); });
@@ -42,6 +42,8 @@ export function criarSom() {
   return {
     ligar, apito,
     get mudo() { return mudo; },
+    /** Alto, medio, baixo e desligado, em roda. */
+    trocar() { mudo = proximoSom(mudo); if (ganho && ctx) ganho.gain.setTargetAtTime(.75 * volumeGeral(), ctx.currentTime, .03); if (!mudo) ligar(); },
     alternar() { mudo = !mudo; guardarMudo(mudo); if (!mudo) ligar(); },
     atualizar(car: Car, ouvir: boolean) {
       if (!no) return;

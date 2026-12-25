@@ -53,6 +53,8 @@ export function criarComandos(correndo: () => boolean) {
       const y = (p?.axes[1] ?? 0) + (b[13] ? 1 : 0) - (b[12] ? 1 : 0); let passo: -1 | 0 | 1 = 0;
       repete -= dt; if (Math.abs(y) < .5) repete = 0; else if (repete <= 0) { passo = y > 0 ? 1 : -1; repete = .28; }
       const r = { passo, confirma: novo(0), fecha: novo(1), pausa: novo(9), pista: novo(3) };
+      // Quem aperta o controle no celular dirige pelo controle: o carro nao acelera sozinho.
+      if (p && (b.some(Boolean) || p.axes.some(a => Math.abs(a) > .3))) tocou = false;
       antes = b; return r;
     },
   };

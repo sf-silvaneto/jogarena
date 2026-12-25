@@ -52,7 +52,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `<jogo>.recorde`, `<jogo>.desafio`, `<jogo>.tutorial` | Melhor resultado, resultado do dia, tutorial já visto |
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
-| `jogarena.mudo`, `jogarena.tema` | Som desligado, para todos os jogos, e tema |
+| `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado e volume, para todos os jogos, e tema |
 | `brasa.vibra` | Vibração do Brasa desligada |
 | `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |

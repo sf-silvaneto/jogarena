@@ -203,13 +203,11 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   }
   Object.assign(naCorrida, { pausar: () => pausar(true), continuar: () => pausar(false), pista: voltarParaPista })
 
-  $('som').setAttribute('aria-pressed', String(!som.mudo))
   $('continuar').addEventListener('click', () => pausar(false))
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); iniciar() })
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false) })
   $('encerrar').addEventListener('click', () => { esgotou = pausado = false; terminar() })
   $('de-novo').addEventListener('click', iniciar)
-  $('som').addEventListener('click', () => { som.alternar(); $('som').setAttribute('aria-pressed', String(!som.mudo)) })
   addEventListener('blur', () => keys.clear())
   addEventListener('keyup', e => keys.delete(e.code))
   addEventListener('keydown', e => {

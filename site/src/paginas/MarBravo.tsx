@@ -1,3 +1,4 @@
+import { linkDaProva, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { marBravo } from '../jogos';
 import { Peso, Selos } from '../Selos';
@@ -10,6 +11,7 @@ const lugares = [
 ];
 
 export function MarBravo() {
+  const dia = useSementeDoDia();
   return (
     <>
       <div className="capa de-mar-bravo">
@@ -23,7 +25,10 @@ export function MarBravo() {
           <p>{marBravo.resumo}</p>
           <Selos onde={marBravo.onde} />
           <Peso mb={marBravo.peso} />
-          <div className="acoes"><a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar</a></div>
+          <div className="acoes">
+            <a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar</a>
+            <a className="botao claro" href={linkDaProva(marBravo, dia)}>Desafio do dia</a>
+          </div>
         </main>
       </div>
 

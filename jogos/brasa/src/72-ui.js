@@ -84,6 +84,7 @@ const UI = (() => {
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
     try { const v = k => localStorage.getItem(k), geral = v('jogarena.mudo'); if (geral ? geral === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => v(j + '.mudo') === '1')) AU.muted = true; // a mesma regra de jogos/som-geral.ts
       G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
+    AU.setVolume(NIVEIS[nivel][1]); mostrarSom(); for (const id of ['som', 'som-inicio']) document.getElementById(id).addEventListener('click', trocarSom);
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -125,7 +126,17 @@ const UI = (() => {
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
   }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} }
+  // Os mesmos niveis de jogos/som-geral.ts.
+  const NIVEIS = [['alto', 1], ['médio', .45], ['baixo', .15]]; let nivel = 0;
+  try { nivel = Math.max(0, NIVEIS.findIndex(n => n[0] === localStorage.getItem('jogarena.volume'))); } catch (e) {}
+  function mostrarSom() { for (const id of ['som', 'som-inicio']) { const b = document.getElementById(id); b.textContent = 'Som: ' + (AU.muted ? 'desligado' : NIVEIS[nivel][0]); b.setAttribute('aria-pressed', !AU.muted); } }
+  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} mostrarSom(); }
+  function trocarSom() {
+    if (!AU.ready) AU.unlock();
+    let mudo = AU.muted; if (mudo) { nivel = 0; mudo = false; } else if (nivel < NIVEIS.length - 1) nivel++; else mudo = true;
+    try { localStorage.setItem('jogarena.volume', NIVEIS[nivel][0]); } catch (e) {}
+    AU.setVolume(NIVEIS[nivel][1]); setMute(mudo); if (!mudo) sfx('uiClick', CAM.x, CAM.z, 1);
+  }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
   function toggleFull() {

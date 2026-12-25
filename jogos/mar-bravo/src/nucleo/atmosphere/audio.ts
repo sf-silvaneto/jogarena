@@ -219,9 +219,9 @@ class Mixer {
     osc.stop(at + length + 0.05)
   }
 
-  fade(active: boolean) {
+  fade(active: boolean, volume: number) {
     const now = this.context.currentTime
-    this.master.gain.setTargetAtTime(active ? 0.56 : 0, now, active ? 0.175 : 0.055)
+    this.master.gain.setTargetAtTime(active ? 0.56 * volume : 0, now, active ? 0.175 : 0.055)
   }
 }
 
@@ -230,6 +230,7 @@ export class StormAudio {
   private started = false
   private running = false
   private muted = false
+  private volume = 1
   private paused = false
   private nextThunder = Infinity
 
@@ -269,6 +270,12 @@ export class StormAudio {
     this.sync()
     return !this.muted
   }
+  set(muted: boolean, volume: number) {
+    this.muted = muted
+    this.volume = volume
+    this.sync()
+    if (this.running) this.mix?.fade(true, volume)
+  }
   pause(value: boolean) {
     this.paused = value
     this.sync()
@@ -277,7 +284,7 @@ export class StormAudio {
     if (!this.mix || !this.started) return
     const active = !this.paused && !this.muted
     if (active !== this.running) {
-      this.mix.fade(active)
+      this.mix.fade(active, this.volume)
       this.running = active
     }
     if (this.paused && this.mix.context.state === 'running') void this.mix.context.suspend()

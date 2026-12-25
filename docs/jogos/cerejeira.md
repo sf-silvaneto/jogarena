@@ -95,3 +95,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-25 | #59 | Erro no meio da volta ou placa de vídeo que para guarda os pontos e mostra o que fazer |
 | 2026-12-25 | #61 | Porcentagem da volta, aviso 1 minuto antes do tempo máximo e quanto falta para a próxima medalha |
 | 2026-12-25 | #67 | Tutorial explica quando a sequência acaba e que curva repetida não pontua |
+| 2026-12-25 | #69 | Volume na abertura e na pausa, tecla M e botão do desafio na página |

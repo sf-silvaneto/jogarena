@@ -9,7 +9,7 @@
     ],
     "comandos": {
       "toque": [["Toque na base", "Abre as torres"], ["Arraste", "Move o mapa"], ["Dois dedos", "Aproxima e afasta"]],
-      "teclado": [["Clique", "Abre as torres da base"], ["Setas e Enter", "Escolhem sem o mouse"], ["1 a 4", "Constrói direto"], ["WASD", "Move o mapa"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["X duas vezes", "Vende a torre"], ["P ou Esc", "Pausa"], ["Tab", "Muda a velocidade"]],
+      "teclado": [["Clique", "Abre as torres da base"], ["Setas e Enter", "Escolhem sem o mouse"], ["1 a 4", "Constrói direto"], ["WASD", "Move o mapa"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["X duas vezes", "Vende a torre"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"], ["Tab", "Muda a velocidade"]],
       "controle": [["Direcional", "Escolhe a base ou o botão"], ["A ou ✕", "Começa, abre e confirma"], ["B ou ○", "Fecha"], ["X ou □", "Melhora a torre"], ["Y ou △", "Chama a próxima onda"], ["LB ou L1", "Aproxima e afasta"], ["RB ou R1", "Muda a velocidade"], ["Start ou Options", "Pausa"]]
     }
   },
@@ -23,7 +23,7 @@
     ],
     "comandos": {
       "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e dá ré"], ["Nitro", "Dá um impulso curto"]],
-      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P", "Pausa"]],
+      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },
@@ -36,7 +36,7 @@
       ["Emende as curvas", "Trocar de lado vale até o triplo. Bater, ou ficar 2 segundos sem derrapar, zera a sequência. Repetir a mesma curva não dá ponto de novo."]
     ],
     "comandos": {
-      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["H", "Esconde o painel"]],
+      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"], ["H", "Esconde o painel"]],
       "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },
@@ -50,7 +50,7 @@
     ],
     "comandos": {
       "toque": [["Setas", "Viram o barco, que anda sozinho"], ["Freio", "Freia e dá ré"]],
-      "teclado": [["Setas ou WASD", "Levam o barco"], ["S ou Espaço", "Freia e dá ré"], ["P ou Esc", "Pausa"]],
+      "teclado": [["Setas ou WASD", "Levam o barco"], ["S ou Espaço", "Freia e dá ré"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico", "Vira o barco"], ["Gatilho direito ou A", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["Start ou Options", "Pausa"]]
     }
   }

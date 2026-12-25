@@ -97,3 +97,4 @@
 | 2026-12-25 | #59 | Erro no meio da volta ou placa de vídeo que para guarda os pontos e mostra o que fazer |
 | 2026-12-25 | #61 | Porcentagem da volta, aviso 1 minuto antes do tempo máximo e quanto falta para a próxima medalha |
 | 2026-12-25 | #67 | Girar o celular pausa; botões de virar não encostam nos pedais em tela estreita; tutorial explica a sequência e a curva repetida |
+| 2026-12-25 | #69 | Volume na abertura e na pausa, tecla M; com controle no celular, o carro não acelera sozinho; botão do desafio na página |
