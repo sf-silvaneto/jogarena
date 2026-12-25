@@ -7,7 +7,7 @@ import { jogos, type JogoPronto } from './jogos';
 
 type Qual = 'geral' | Jogo;
 type Estado = { fase: 'carregando' } | { fase: 'falhou' } | { fase: 'pronto'; dados: RespostaRanking };
-const periodos: [PeriodoDoRanking, string, string][] = [['hoje', 'Hoje', 'hoje'], ['semana', 'Semana', 'nesta semana'], ['mes', 'Mês', 'neste mês'], ['tudo', 'Desde o começo', '']];
+const periodos: [PeriodoDoRanking, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['tudo', 'Desde o começo']];
 const prontos = jogos.filter((j): j is JogoPronto => j.situacao === 'pronto');
 
 /** Busca um período por vez e guarda o que já veio, para trocar sem esperar. */
@@ -55,11 +55,24 @@ function quantoFalta(qual: Qual, n: number): string {
   return n === 1 ? `Falta 1 ${um}` : `Faltam ${n.toLocaleString('pt-BR')} ${varios}`;
 }
 
+const vagas: Record<PeriodoDoRanking, string> = { hoje: 'O 1º lugar de hoje está vago', semana: 'O 1º lugar desta semana está vago', mes: 'O 1º lugar deste mês está vago', tudo: 'Ninguém entrou nesta lista ainda' };
+/** Lista vazia: convida a ser a primeira pessoa. Na página do jogo, abre o desafio dele; no geral, leva à escolha do jogo. */
+function Convite({ qual, periodo }: { qual: Qual; periodo: PeriodoDoRanking }) {
+  const dia = useSementeDoDia(), jogo = prontos.find(j => j.id === qual), soComputador = jogo && !jogo.onde.celular;
+  return (
+    <div className="convite">
+      <p className="livre">{vagas[periodo]}</p>
+      <p>Jogue o desafio do dia e, no fim, toque em “Entrar no ranking”. Não precisa bater a meta.</p>
+      {soComputador && <p className="so-toque">Este jogo só funciona no computador.</p>}
+      <a className={soComputador ? 'botao escuro so-computador' : 'botao escuro'} href={jogo ? linkDaProva(jogo, dia) : '/#desafio'}>{jogo ? 'Jogar o desafio de hoje' : 'Escolher um desafio'}</a>
+    </div>
+  );
+}
+
 /** Os botões de período e a lista. */
 function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
   // Guardado como "dia:nome" quando a pessoa entra no ranking. O nome é de uma pessoa só.
   const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1);
-  const quando = periodos.find(p => p[0] === periodo)?.[2];
   return (
     <div>
       <div className="filtros" role="group" aria-label="Período do ranking">
@@ -81,11 +94,13 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
             </ol>
             {estado.dados.eu && <p className="falta">{quantoFalta(qual, estado.dados.eu.faltam)} para você passar o {estado.dados.eu.posicao - 1}º lugar.</p>}
           </>
-        ) : <p className="vazio">Ninguém entrou nesta lista {quando && `${quando} `}ainda. Jogue o desafio do dia e comece você.</p>)}
+        ) : <Convite qual={qual} periodo={periodo} />)}
       </div>
     </div>
   );
 }
+
+const semNinguem = (e: Estado) => e.fase === 'pronto' && !e.dados.lista.length;
 
 /** Some por inteiro enquanto o ranking não estiver ligado; depois de aberto, trocar de período não some com ele. */
 function useAberto(estado: Estado) {
@@ -121,7 +136,7 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
           <div className="ranking">
             <h2 id="ranking-do-jogo">Ranking de {jogo.nome}</h2>
             <Quadro qual={id} {...{ estado, periodo, mudar, atualizar }} />
-            <p className="sob-placar">Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. Veja também o <a href="/ranking/">ranking geral</a>.</p>
+            <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>
           </div>
         </section>
       )}
@@ -162,7 +177,7 @@ export function RankingCompleto() {
     <>
       <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
       {estado.fase === 'pronto' && estado.dados.mais && <p>Aparecem os {estado.dados.lista.length} primeiros.</p>}
-      <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>
+      {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
       <h2>Ranking de cada jogo</h2>
       <ul>{prontos.map(j => <li key={j.id}><a href={`/jogos/${j.id}/#ranking`} translate="no">{j.nome}</a></li>)}</ul>

@@ -24,6 +24,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [ ] Criar o banco no painel da Cloudflare e ligar em `BANCO`, primeiro só na prévia (`ranking.md`)
 - [x] Ligar o início e o fim da partida ao servidor
 - [x] Mostrar a posição de quem está fora dos primeiros (#81)
+- [x] Convite para ser a primeira pessoa no ranking vazio (#83)
 - [x] Nomes sorteados de uma lista, no lugar do apelido digitado
 - [x] Regras contra trapaça
 - [x] ECA Digital: avaliação técnica, canal de denúncia e prazos para apagar
