@@ -129,7 +129,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 
 ## Fase 6: testes
 
-- [ ] `ferramentas/testar-<id>.mjs`, incluído em `testar.mjs`, com partida até o fim no computador e no celular
+- [ ] `ferramentas/testar-<id>.mjs`, incluído em `partes.mjs` e na lista de `testar.mjs`, com partida até o fim no computador e no celular
 - [ ] O jogo em `testar-tutorial.mjs` e nas contagens de `testar-site.mjs`
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros

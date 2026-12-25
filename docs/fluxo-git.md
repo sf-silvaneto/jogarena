@@ -59,7 +59,7 @@ gh pr merge --merge --delete-branch              # 7. publica o site
 | --- | --- |
 | No computador, ao commitar | número da tarefa e tamanho da mensagem (`.githooks/commit-msg`) |
 | No PR, `fluxo` | nome da branch e tarefa citada na descrição |
-| No PR, `testes` | tipos, servidor, partidas, páginas e se o jogo gerado está atualizado |
+| No PR, `testes` | junta as quatro partes de `ferramentas/partes.mjs`, que rodam ao mesmo tempo: tipos, servidor, partidas, páginas e se o jogo gerado está atualizado |
 
 `npm install` liga a conferência do commit. As branches antigas, sem número, não precisam ser renomeadas. Os PRs do Dependabot, que atualizam pacotes, não precisam de tarefa.
 

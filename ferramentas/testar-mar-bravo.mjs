@@ -109,7 +109,9 @@ async function controle() {
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log('ok  mar-bravo: controle');
 }
 try {
-  regras();
-  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio];
+  const parte = process.argv[2]; exigir(!parte || parte === '1' || parte === '2', 'parte desconhecida: ' + parte);
+  if (parte !== '2') regras();
+  const longas = [dia, pedras]; // no GitHub, a parte 2; todo o resto e a parte 1
+  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio].filter(f => !parte || longas.includes(f) === (parte === '2'));
   if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 3).map(f => f())); await Promise.all(provas.slice(3).map(f => f())); }
 } catch (e) { console.error('FALHOU: mar-bravo: ' + e.message); process.exitCode = 1; } finally { await fechar(); }
