@@ -68,13 +68,16 @@ async function corrida(nome, viewport, celular) {
   await fim(); console.log(`ok  poeira ${nome}: ${pontos} pontos`);
 }
 async function telas() { // aparelhos pequenos, em pe e deitados
-  for (const [l, a] of [[320, 568], [360, 740], [568, 320], [844, 390]]) {
+  for (const [l, a] of [[300, 560], [320, 568], [360, 740], [568, 320], [844, 390]]) {
     const { p, fim } = await abrir({ width: l, height: a }, true, '&direto=1'); await passar(p, 3.2);
     exigir((await estado(p)).fase === 'corrida', 'direto=1 nao comecou'); await p.evaluate(() => { __poeira.robo(26, true); }); await passar(p, .2);
     await conferirTela(p, `${l}x${a}`, PAINEL); await p.screenshot({ path: join(fotos, `poeira-tela-${l}.png`) });
     await tocar(p, '#pausar'); await passar(p, .1); await p.locator('#pausa .miudo').last().scrollIntoViewIfNeeded(); await p.locator('#continuar').scrollIntoViewIfNeeded(); await fim();
   }
-  console.log('ok  poeira em telas pequenas');
+  // Girar no meio da corrida pausa, e o desenho acompanha o novo tamanho.
+  const { p, fim } = await abrir({ width: 390, height: 844 }, true, '&direto=1'); await passar(p, 3.2); await p.setViewportSize({ width: 390, height: 780 }); await p.waitForTimeout(200); exigir(!(await estado(p)).pausado, 'a barra do navegador pausou a corrida');
+  await p.setViewportSize({ width: 844, height: 390 }); await p.locator('#continuar').waitFor({ timeout: 8000 }).catch(() => { throw new Error('girar nao pausou a corrida'); }); await p.screenshot({ path: join(fotos, 'poeira-girou.png') }); await p.tap('#continuar'); await passar(p, .2); exigir(!(await estado(p)).pausado, 'nao continuou depois de girar'); await fim();
+  console.log('ok  poeira em telas pequenas, e girar pausa');
 }
 async function dia() { // desafio do dia: cada largada fecha a volta, vencer da a carta e link velho nao vale
   const hoje = Math.floor((Date.now() - 3 * 3600000) / 86400000), { p, fim } = await abrir({ width: 390, height: 844 }, true, `&dia=${hoje}`);

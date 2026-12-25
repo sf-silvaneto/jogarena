@@ -170,6 +170,8 @@ function comecar() {
     else if (e.code === 'KeyR' && fase === 'corrida' && !pausado) voltarParaPista();
   });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (correndo()) som.ligar(); }, { passive: true });
+  // Girar o celular muda os botoes de lugar no meio da partida: pausa, e a pessoa volta quando estiver pronta.
+  matchMedia('(orientation:portrait)').addEventListener?.('change', () => { if (cmd.toque && correndo()) { pausar(true); desenhar(0); } });
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { som.atualizar(car, false); if (correndo()) pausar(true); } else if (pausado) desenhar(0); });
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
 

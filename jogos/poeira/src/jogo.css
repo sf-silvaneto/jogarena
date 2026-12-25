@@ -87,7 +87,8 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
   .pedais{display:grid;grid-template-columns:repeat(2,64px);justify-items:end}
   .pedais button{width:64px;height:64px}
   .pedais [data-acao=mao]{grid-column:1/-1}
-  #volante b{width:min(23vw,88px)}
+  /* o que sobra depois dos pedais (138 px), com folga entre os dois */
+  #volante b{width:clamp(44px,calc((100vw - var(--e) - var(--d) - 162px)/2),88px)}
 }
 @media(max-height:480px){
   #recado{top:15%}#recado.grande{top:12%;font-size:90px}

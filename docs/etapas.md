@@ -65,6 +65,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Mar Bravo no desafio do dia, com três cartas
 - [x] Mar Bravo com litoral brasileiro: vila, barcos e morros
 - [x] Primeira rodada de correções graves: pontos perdidos, download sem pedir e aviso quando o jogo não abre
+- [x] Girar o celular pausa, botões do Poeira em tela estreita e pontos explicados
 - [x] Tempo de jogo mais claro, e vibração e tela acesa do Brasa sob controle
 - [x] Brasa só pelo teclado, e corridas que mostram quanto falta
 - [x] Erro no meio da partida explicado, Brasa pausado ao sair e bote do Mar Bravo que some com aviso
