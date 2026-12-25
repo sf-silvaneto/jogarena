@@ -65,7 +65,7 @@ export function Privacidade() {
 
         <h2>Quem mais participa</h2>
         <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. As páginas são entregues pelo servidor da Cloudflare mais perto de você, e os dados podem ser guardados ou tratados fora do Brasil. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
-        <p>O botão “Desafiar no WhatsApp” abre o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
+        <p>Os botões “Desafiar no WhatsApp” e “Chamar amigos no WhatsApp” abrem o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
         <p>Se você nos escrever, a mensagem fica no Gmail, do Google, que também pode guardá-la fora do Brasil. Usamos só para responder e apagamos até seis meses depois de resolver o assunto, a não ser que a lei ou uma autoridade mande guardar por mais tempo.</p>
 
         <h2 id="menores">Crianças e adolescentes</h2>

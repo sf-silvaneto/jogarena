@@ -20,7 +20,7 @@ export async function abrirPoeira(jogo = 'poeira') {
     if (q.url === '/api/partidas' || q.url === '/api/pontos') {
       let t = ''; q.on('data', d => { t += d; }); q.on('end', () => {
         const corpo = JSON.parse(t), rota = q.url.slice(5); envios.push({ rota, corpo }); r.writeHead(201, { 'content-type': 'application/json' });
-        r.end(JSON.stringify(rota === 'partidas' ? { ligado: true, partida: 'f'.repeat(32), apelidos: ['Tatu Veloz 42', 'Boto Feliz 33'] } : { ligado: true, conferindo: false, dia: 1, apelido: corpo.apelido, pontos: corpo.pontos, posicao: 2, total: 5, geral: { posicao: 3, pontos: 100, total: 9 } }));
+        r.end(JSON.stringify(rota === 'partidas' ? { ligado: true, partida: 'f'.repeat(32), apelidos: ['Tatu Veloz 42', 'Boto Feliz 33'] } : { ligado: true, conferindo: false, dia: envios.findLast(e => e.rota === 'partidas')?.corpo.semente, apelido: corpo.apelido, pontos: corpo.pontos, posicao: 2, total: 5, geral: { posicao: 3, pontos: 100, total: 9 } }));
       }); return;
     }
     // O resto, como o site sem banco.
