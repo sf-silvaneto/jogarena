@@ -9,16 +9,16 @@
 | Onde funciona | Celular, computador e controle |
 | Pontuação | Pescadores entregues no farol |
 | Endereço | `/jogar/mar-bravo/` e página em `/jogos/mar-bravo/` |
-| Tarefa | #37 e #41 |
-| Situação | No ar por decisão do dono, com partes das fases 3 a 6 por fazer |
+| Tarefa | #35, #37 e #41 |
+| Situação | No ar, na fase 6 |
 
 ## Origem e licença
 
 - **Original:** [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye, commit `d19e7d5`
 - **Licença:** MIT, conferida no repositório em 2026-12-24. O three.js, que vai junto, também é MIT.
-- **Imagens:** são quatro (espuma, respingo, metal e céu). A licença cobre o repositório inteiro, mas o autor não diz de onde elas vieram. Por segurança, refaça as quatro ou pergunte a ele antes de publicar.
+- **Imagens:** as quatro do original (espuma, respingo, metal e céu) ficaram de fora, porque o autor não diz de onde vieram. As nossas são desenhadas em código (`texturas.ts`).
 - **Atenção:** o site do autor é mais novo que o repositório, com anúncios e medição de visitas. Só o que está no repositório tem a licença confirmada.
-- **Caminho sugerido:** adaptar inteiro e criar as regras do jogo. O mar, o barco e o som estão prontos e são o que há de mais difícil.
+- **Caminho escolhido:** adaptar inteiro e criar as regras do jogo. O mar, o barco e o som já vinham prontos e eram o que havia de mais difícil.
 
 ## Análise do jogo bruto
 
@@ -71,7 +71,7 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 - [x] 3. Melhorias: rodou liso no celular do dono
 - [x] 4. Cara da Jogarena: nome, barco, caramelo, vila e litoral
 - [x] 5. Portal: página, desafio do dia, cartas e contagem
-- [ ] 6. Testes: automáticos prontos, celular e controle do dono
+- [ ] 6. Testes: prontos os automáticos, o celular e o controle do dono; faltam iPhone e Android simples
 - [x] 7. Publicação e depois: no ar
 
 ## Medições
@@ -90,11 +90,10 @@ O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até
 
 ## Pendências
 
-- Testar em um Android simples e em um iPhone. Se ficar lento, simplificar o mar
-- Ajustar duração, distância dos botes e velocidade depois que o dono jogar
+- Testar em um Android simples e em um iPhone. Se ficar lento, simplificar o mar (#7)
+- Ajustar duração, distância dos botes e velocidade depois que mais gente jogar
 - Conferir o nome no INPI
 - Ajustar as metas do dia (4 a 7 pescadores) e das cartas (5, 10 e 16), que são estimativas. O piloto automático faz de 13 a 17
-- Fotos do portal: `npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs` refaz todas
 
 ## Como funciona por dentro
 
@@ -111,6 +110,8 @@ Em `jogos/mar-bravo/src/`:
 | `nucleo/` | O que veio do Storm Passage: mar, física do barco, chuva, respingos, som e efeitos |
 
 As ondas são calculadas no processador e usadas tanto pelo barco quanto pelo desenho. O tempo de jogo do dia vem de `jogos/poeira/src/tempo.ts`.
+
+Para refazer as fotos do portal: `npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs`.
 
 O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(segundos)` joga sozinho.
 
@@ -134,3 +135,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
 | 2026-12-25 | #73 | Funcionou no controle do dono: sai do "em teste" |
 | 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |
+| 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |

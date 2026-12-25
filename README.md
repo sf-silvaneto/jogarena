@@ -25,7 +25,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `npm run construir` | Monta o portal e o jogo em `public/` |
 | `npm run testar` | Joga uma partida inteira sozinho, em tamanho de computador e de celular, e confere as páginas do site |
 | `npm run testar:site` | Confere só as páginas: links, largura, tamanho dos botões e página de erro |
-| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/brasa/dev.html`, `jogos/poeira/teste/` e `jogos/cerejeira/teste/`) |
+| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/brasa/dev.html` e a pasta `teste/` dos outros três) |
 
 ## Pastas
 
@@ -37,7 +37,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `jogos/poeira/src/` | Código do jogo Poeira |
 | `jogos/cerejeira/` | Código, modelos e texturas do jogo Cerejeira Drift |
 | `jogos/mar-bravo/` | Código do jogo Mar Bravo |
-| `servidor/`, `functions/` | Servidor do ranking, na Cloudflare |
+| `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |
 | `ferramentas/` | Scripts de montagem e servidor de teste |
 | `docs/` | Documentação |
 
@@ -54,7 +54,7 @@ O índice completo está em [docs/README.md](docs/README.md).
 | [Jogos](docs/jogos/README.md) | A ficha de cada jogo |
 | [Etapas](docs/etapas.md) e [escopo](docs/escopo.md) | O que está feito, o que falta e o que não entra |
 | [Decisões](docs/decisoes.md) | O que foi decidido e por quê |
-| [Técnica](docs/tecnica.md) , [ranking](docs/ranking.md) e [login](docs/conta.md) | Como os jogos, o portal e o servidor funcionam |
+| [Técnica](docs/tecnica.md), [ranking](docs/ranking.md) e [login](docs/conta.md) | Como os jogos, o portal e o servidor funcionam |
 | [Marca](docs/marca.md) | Cores, mascote e modo de falar |
 | [Novo jogo](docs/novo-jogo.md) | As oito fases de um jogo, do bruto ao ar |
 | [Fluxo no Git](docs/fluxo-git.md) e [publicar](docs/publicar.md) | Tarefas, branches, PRs e publicação |
@@ -64,4 +64,4 @@ O índice completo está em [docs/README.md](docs/README.md).
 
 ## Licenças
 
-Brasa é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Mar Bravo é uma versão modificada do [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye. Cerejeira Drift é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Poeira usa partes dele. Os dois originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.
+Brasa é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Mar Bravo é uma versão modificada do [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye. Cerejeira Drift é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Poeira usa partes dele. Os três originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.

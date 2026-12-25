@@ -1,6 +1,6 @@
 # Jogarena
 
-Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com quatro jogos: **Brasa**, defesa de torre em 3D (JavaScript com three.js em `jogos/brasa/`), **Poeira**, corrida de derrapagem (TypeScript com three.js em `jogos/poeira/`), e **Cerejeira Drift**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/cerejeira/`), e **Mar Bravo**, resgate no mar (TypeScript com three.js em `jogos/mar-bravo/`). O portal é React com TypeScript em `site/`.
+Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com quatro jogos: **Brasa**, defesa de torre em 3D (JavaScript com three.js em `jogos/brasa/`), **Poeira**, corrida de derrapagem (TypeScript com three.js em `jogos/poeira/`), **Cerejeira Drift**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/cerejeira/`), e **Mar Bravo**, resgate no mar (TypeScript com three.js em `jogos/mar-bravo/`). O portal é React com TypeScript em `site/`.
 
 ## Antes de começar
 
@@ -27,6 +27,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 - Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Jogo novo entra em `site/src/jogos.ts`.
 - Poeira: edite `jogos/poeira/src/`; `public/jogar/poeira/` é gerado e fica fora do Git. Tudo gerado em código e leve: modelos e imagens do Fuji Drift original só entram no Cerejeira Drift.
 - Cerejeira Drift: edite `jogos/cerejeira/src/`; `public/jogar/cerejeira/` é gerado e fica fora do Git. Nenhuma marca de carro em modelo, imagem, texto ou nome de arquivo; o teste confere. Arquivo novo em `jogos/cerejeira/assets/` precisa ser comprimido e ter menos de 25 MiB.
+- Mar Bravo: edite `jogos/mar-bravo/src/`; `public/jogar/mar-bravo/` é gerado e fica fora do Git. Não traga de volta as quatro imagens do original.
 - Brasa: edite `jogos/brasa/src/`. Nunca edite `public/jogar/brasa/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
 - Os arquivos de `jogos/brasa/src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
 - Celular primeiro: teste em 390x844, alvos de toque com 44 px ou mais, e cuide do desempenho em aparelhos simples.
