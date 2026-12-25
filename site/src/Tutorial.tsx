@@ -23,7 +23,7 @@ export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; chi
             <div key={m}>
               <h3>{nome}</h3>
               <dl>{comandos[m].map(([tecla, acao]) => <div key={tecla}><dt>{tecla}</dt><dd>{acao}</dd></div>)}</dl>
-              {m === 'controle' && <p className="nota">Em teste. Se o jogo não responder, aperte qualquer botão do controle para o navegador reconhecê-lo.</p>}
+              {m === 'controle' && <p className="nota">Se o jogo não responder, aperte qualquer botão do controle para o navegador reconhecê-lo.</p>}
             </div>
           ))}
           {children}

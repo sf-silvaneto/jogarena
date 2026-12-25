@@ -1,6 +1,6 @@
 import { Rodape, Topo } from '../Moldura';
 import { poeira } from '../jogos';
-import { Selos } from '../Selos';
+import { Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -20,8 +20,9 @@ export function Poeira() {
         <Topo />
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
           <h1 translate="no">Poeira</h1>
-          <p>Uma volta na serra, em estrada de terra. Quanto mais você derrapa, mais pontos faz.</p>
+          <p>{poeira.resumo}</p>
           <Selos onde={poeira.onde} />
+          <Peso mb={poeira.peso} />
           <div className="acoes"><a className="botao" href="/jogar/poeira/#direto=1">Jogar</a></div>
         </main>
       </div>

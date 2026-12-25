@@ -53,7 +53,8 @@ async function pagina(caminho, nome, viewport) {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
     await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 5000 });
-    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle (em teste),Celular,Computador,Controle (em teste),Computador,Controle (em teste),Celular (em teste),Computador,Controle (em teste)', `${onde}: selos errados`);
+    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle,Celular,Computador,Controle,Computador,Controle,Celular (em teste),Computador,Controle (em teste)', `${onde}: selos errados`);
+    exigir((await p.locator('.figurinha .peso').allTextContents()).join() === 'Leve: baixa 0,3 MB,Leve: baixa 0,2 MB,Pesado: baixa 90 MB,Leve: baixa 0,2 MB', `${onde}: pesos errados`);
     exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
     exigir(await p.locator('.figurinha a[href="/jogar/poeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Poeira nao abre o jogo`);
   }

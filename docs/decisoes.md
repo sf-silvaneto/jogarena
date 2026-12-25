@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: o peso de cada jogo aparece antes de jogar (#42)
+- **Decisão:** o álbum e a página do jogo mostram quanto ele baixa na primeira visita, com três barras e uma palavra: leve, médio ou pesado. O resumo não fala de peso.
+- **Motivo:** pedido do dono. Quem usa internet de celular precisa saber antes de abrir.
+- **Consequência:** o número é o que passa pela internet, já compactado, e não o tamanho da pasta. O teste falha se ele ficar desatualizado.
+
 ## 2026-12-24: Mar Bravo vai ao ar antes do teste em celular (#41)
 - **Decisão:** o jogo entra na página inicial já, com celular e controle marcados "em teste". Substitui a consequência da decisão abaixo, que pedia o teste antes.
 - **Motivo:** pedido do dono. O selo avisa quem joga.

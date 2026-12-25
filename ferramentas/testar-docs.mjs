@@ -1,14 +1,21 @@
 // Confere a documentacao: todo jogo pronto tem ficha completa, e os links entre documentos funcionam.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
+let pesados = 0;
 const titulos = t => [...t.matchAll(/^## (.+?)\r?$/gm)].map(m => m[1]);
 const prontos = [...ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'/g)].map(m => m[1]);
 if (!prontos.length) erros.push('nenhum jogo pronto encontrado em site/src/jogos.ts');
 const pedidos = titulos(ler('docs/jogos/_modelo.md')), painel = ler('docs/jogos/README.md');
+// Resumos no mesmo molde: duas frases sobre o jogo, sem falar de aparelho nem de peso, que tem lugar proprio.
+for (const [, id, resumo] of ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'[^}]*?resumo: '([^']+)'/g)) {
+  const frases = resumo.split(/(?<=[.!?])\s+/).length;
+  if (frases !== 2 || resumo.length < 70 || resumo.length > 120 || /\b(MB|computador|celular|controle|baixa)\b/i.test(resumo)) erros.push(`resumo de ${id} fora do padrao de docs/novo-jogo.md (${frases} frases, ${resumo.length} letras)`);
+}
 for (const id of prontos) {
   const ficha = `docs/jogos/${id}.md`;
   if (!existsSync(join(raiz, ficha))) { erros.push(`falta a ficha ${ficha}; copie docs/jogos/_modelo.md`); continue; }
@@ -16,6 +23,14 @@ for (const id of prontos) {
   for (const t of pedidos) if (!tem.includes(t)) erros.push(`${ficha}: falta a parte "${t}"`);
   if (!painel.includes(`(${id}.md)`)) erros.push(`docs/jogos/README.md nao cita ${id}`);
 }
+// O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
+for (const [, id, peso] of ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'[^}]*?onde: \{[^}]*\},\s*peso: ([\d.]+)/g)) {
+  const pasta = join(raiz, 'public/jogar', id), dito = Number(peso);
+  if (!existsSync(join(pasta, 'index.html'))) { erros.push(`${id} nao foi montado: rode npm run construir`); continue; }
+  const real = readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
+  pesados++; if (Math.abs(dito - real) > Math.max(.15, real * .15)) erros.push(`peso de ${id}: o site diz ${dito} MB, mas sao ${real.toFixed(2)} MB`);
+}
+if (pesados !== prontos.length) erros.push(`${prontos.length - pesados} jogo(s) sem peso conferido`);
 // So o que esta no Git: rascunho local nao conta. Documento novo entra depois do git add.
 const arquivos = ['README.md', ...execFileSync('git', ['ls-files', 'docs'], { cwd: raiz, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.md'))];
 for (const f of arquivos) for (const [, alvo] of ler(f).matchAll(/\]\(([^)\s]+)\)/g)) {

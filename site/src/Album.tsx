@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { alternarFavorito, useFavoritos } from './guardados';
 import { useGuardado } from './desafio';
 import { categorias, jogos, type Categoria, type Entrada, type JogoFuturo, type JogoPronto } from './jogos';
-import { Selos } from './Selos';
+import { Peso, Selos } from './Selos';
 
 function Figurinha({ jogo, numero, favoritos }: { jogo: JogoPronto; numero: number; favoritos: string[] }) {
   const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
@@ -19,6 +19,7 @@ function Figurinha({ jogo, numero, favoritos }: { jogo: JogoPronto; numero: numb
         <h3 translate="no">{jogo.nome}</h3>
         <p>{jogo.resumo}</p>
         <Selos onde={jogo.onde} />
+        <Peso mb={jogo.peso} />
         {recorde > 0 && <p className="recorde">Seu recorde: {jogo.lerRecorde(recorde)}</p>}
         <div className="acoes">
           {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}

@@ -6,7 +6,7 @@
 | --- | --- |
 | O que é | Defesa de torre: construa torres e não deixe os monstros apagarem o fogo |
 | Categoria | Estratégia |
-| Onde funciona | Celular, computador e controle (em teste) |
+| Onde funciona | Celular, computador e controle |
 | Pontuação | Onda alcançada; a partida vai até o fogo apagar |
 | Endereço | `/jogar/brasa/` |
 | Tarefa | Anterior à numeração |
@@ -56,12 +56,12 @@ Nome curto e textos no nosso modo de falar. O cenário ainda é o do original, c
 - [x] 3. Melhorias
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
-- [ ] 6. Testes: faltam celular e controle de verdade
+- [ ] 6. Testes: falta celular de verdade
 - [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
 
 ## Pendências
 
-- Testar em Android, iPhone e controle de verdade (#7)
+- Testar em Android e iPhone de verdade (#7)
 - Classificação indicativa (#5)
 - Conferir se o mapa de neve está escuro demais no celular
 - Saber se as metas do desafio (ondas 5 a 7) estão fáceis ou difíceis

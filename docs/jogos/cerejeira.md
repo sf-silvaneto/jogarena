@@ -6,7 +6,7 @@
 | --- | --- |
 | O que é | Uma volta de carro entre o lago e a mata, com visual de foto |
 | Categoria | Corrida |
-| Onde funciona | Computador e controle (em teste). No celular, mostra um aviso e leva ao Poeira |
+| Onde funciona | Computador e controle. No celular, mostra um aviso e leva ao Poeira |
 | Pontuação | Pontos de derrapagem em uma volta |
 | Endereço | `/jogar/cerejeira/` |
 | Tarefa | #17 |
@@ -53,12 +53,12 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 - [x] 3. Melhorias
 - [ ] 4. Cara da Jogarena: em parte, por escolha do dono
 - [x] 5. Portal
-- [ ] 6. Testes: faltam outros computadores e controle de verdade
+- [ ] 6. Testes: faltam outros computadores
 - [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
 
 ## Pendências
 
-- Testar em computador sem placa de vídeo dedicada e com controle de verdade (#7)
+- Testar em computador sem placa de vídeo dedicada (#7)
 - Classificação indicativa
 - Decidir se muda lanternas, aerofólio e cor, para o carro se afastar do modelo real
 - Saber se as metas do desafio (2,5 a 4,5 mil pontos) estão fáceis ou difíceis

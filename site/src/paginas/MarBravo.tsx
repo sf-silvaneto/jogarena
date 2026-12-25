@@ -1,6 +1,6 @@
 import { Rodape, Topo } from '../Moldura';
 import { marBravo } from '../jogos';
-import { Selos } from '../Selos';
+import { Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -22,6 +22,7 @@ export function MarBravo() {
           <h1 className="longo" translate="no">Mar Bravo</h1>
           <p>{marBravo.resumo}</p>
           <Selos onde={marBravo.onde} />
+          <Peso mb={marBravo.peso} />
           <div className="acoes"><a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar</a></div>
         </main>
       </div>
