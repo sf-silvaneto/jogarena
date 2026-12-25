@@ -193,10 +193,10 @@ try {
   await k.screenshot({ path: join(fotos, 'site-jogo-ranking.png') });
   await k.locator('#rk-entrar').tap(); await k.getByText('Você está em 1º lugar').waitFor({ timeout: 5000 });
   await k.locator('#jogar').scrollIntoViewIfNeeded(); await k.screenshot({ path: join(fotos, 'site-jogo-ranking-2.png') });
-  await k.goto(base + '/'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 });
+  await k.goto(base + '/'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 }); exigir(/\d+ pontosem 1 jogo/.test(await k.locator('.ranking .eu').textContent()), 'a lista geral esta errada'); await k.getByRole('group', { name: 'Ranking de' }).getByRole('button', { name: 'Brasa' }).tap();
   exigir((await k.locator('.ranking .eu').textContent()).includes(`onda ${onda}`), 'a onda do ranking esta errada');
   await k.screenshot({ path: join(fotos, 'site-inicio-ranking.png'), fullPage: true });
-  await k.goto(base + '/ranking/'); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); exigir(await k.locator('.placar .eu').evaluate(e => e.clientWidth > 200 && e.clientHeight < 110 && !!e.querySelector('.avatar')), 'a linha de quem joga saiu espremida no ranking'); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
+  await k.goto(base + '/ranking/#poeira'); await k.getByText('Ninguém entrou hoje na lista de Poeira').waitFor({ timeout: 5000 }); await k.screenshot({ path: join(fotos, 'site-ranking-vazio.png') }); await k.getByRole('button', { name: 'Geral' }).tap(); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); exigir(await k.locator('.placar .eu').evaluate(e => e.clientWidth > 200 && e.clientHeight < 110 && !!e.querySelector('.avatar')), 'a linha de quem joga saiu espremida no ranking'); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
   await k.getByRole('button', { name: 'Apagar meu nome' }).tap(); await k.getByText('saíram do ranking').waitFor({ timeout: 5000 });
   await k.getByText('Ninguém entrou no ranking hoje ainda').waitFor({ timeout: 5000 });
   exigir(await k.evaluate(() => !localStorage.getItem('jogarena.jogador') && !localStorage.getItem('jogarena.apelido')), 'o codigo ficou no aparelho');

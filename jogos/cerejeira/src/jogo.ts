@@ -1,6 +1,7 @@
 // A corrida: monta o mundo do Fuji Drift, dirige, conta os pontos e mostra pausa e resultado.
 import { comecou, conviteDaCorrida, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts'
 import { contarJogada } from '../../contar.ts'
+import { criarRanking } from '../../ranking.ts'
 import * as T from 'three'
 import { chaseCamera, drivingPose, renderCar } from './chase.ts'
 import { circuit, driftAngle, Lap, maxTicks } from './competition.ts'
@@ -90,6 +91,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     keys.clear()
     dust.clear()
   }
+  const ranking = criarRanking('cerejeira', $('ganhou'))
   function iniciar() {
     if (tempoAcabou()) return mostrarTempoNoFim()
     zerar()
@@ -101,6 +103,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     mostrar()
     canvas.focus({ preventScroll: true })
     contarJogada('cerejeira')
+    ranking.comecar(DIA)
   }
   function voltarParaPista() {
     if (fase !== 'corrida' || pausado) return
@@ -169,6 +172,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     const frase = fraseDoResultado('cerejeira', premio)
     $('ganhou').hidden = !frase
     $('ganhou').firstChild!.textContent = frase + ' '
+    ranking.oferecer(r.points)
     mostrarTempoNoFim()
     mostrar()
   }

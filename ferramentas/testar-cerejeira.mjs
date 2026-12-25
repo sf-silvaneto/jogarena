@@ -5,10 +5,11 @@ import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
+import { entrarNoRanking } from './ranking-de-teste.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const { nav, base, fechar } = await abrirPoeira('cerejeira');
+const { nav, base, envios, fechar } = await abrirPoeira('cerejeira');
 const estado = p => p.evaluate(() => __cerejeira.estado());
 const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000);
 
@@ -81,11 +82,11 @@ async function limite() {
   await pronto(); await p.keyboard.down('ArrowUp'); await p.locator('#esgotou').waitFor({ timeout: 15000 }).catch(() => { throw new Error('o limite nao parou a corrida'); }); await p.keyboard.up('ArrowUp');
   await p.keyboard.press('p'); exigir((await estado(p)).pausado && !(await p.isVisible('#continuar')), 'a tecla P fura o limite'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som desligado nao ficou');
   await p.click('#mais-tempo'); await p.waitForTimeout(500); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
-  await p.evaluate(d => localStorage.setItem('jogarena.tempo', `${d}:1300:5`), dia); await p.locator('#encerrar').waitFor({ timeout: 8000 });
+  await p.evaluate(() => { __cerejeira.ir(2105); __cerejeira.correr(9, true); }); await p.evaluate(d => localStorage.setItem('jogarena.tempo', `${d}:1300:5`), dia); await p.locator('#encerrar').waitFor({ timeout: 8000 });
   exigir(!(await p.isVisible('#mais-tempo')), 'pediu mais tempo duas vezes'); await p.click('#encerrar');
   exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#de-novo')) && (await p.textContent('#fim-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia');
   exigir((await p.textContent('#ganhou')).includes('desafio de hoje') && (await p.getAttribute('#desafiar', 'href') ?? '').includes(encodeURIComponent(`&dia=${dia}`)) && await p.evaluate(d => localStorage.getItem('cerejeira.desafio').startsWith(d + ':') && localStorage.getItem('jogarena.ultimo') === 'cerejeira', dia), 'o desafio do dia nao foi guardado'); await p.screenshot({ path: join(fotos, 'cerejeira-desafio.png') });
-  await fim(); console.log('ok  cerejeira: limite de tempo e desafio do dia');
+  await entrarNoRanking(p, 'cerejeira', (await estado(p)).pontos, envios, fotos); await fim(); console.log('ok  cerejeira: limite de tempo, desafio do dia e ranking');
 }
 try {
   await Promise.all([celular(), mapa()]);

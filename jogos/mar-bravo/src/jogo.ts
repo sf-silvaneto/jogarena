@@ -17,6 +17,7 @@ import { placeLights, worldUniforms } from './nucleo/render/world.ts';
 import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
+import { criarRanking } from '../../ranking.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
@@ -117,9 +118,10 @@ function comecar() {
     oceano.wash.clear(); respingos.resetSurface(); mar.force = suave ? .42 : .8;
     for (let i = 0; i < 10; i++) { mar.update(t, .05); navio.step(.05, mar, { thrust: .5, turn: 0 }); olho.update(navio, mar, .05); t += .05; }
   }
+  const ranking = criarRanking('mar-bravo', $('ganhou'));
   function iniciar() {
     if (naTela()) return;
-    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo');
+    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo'); ranking.comecar(DIA);
     recado(ALVO ? `Resgate ${pescadores(ALVO)}!` : 'Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
@@ -150,7 +152,7 @@ function comecar() {
     $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo;
     const frase = fraseDoResultado('mar-bravo', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDoMar(n, DIA || null);
-    mostrarTelas(); som.tone(784, .5); som.tone(1047, .7, .18);
+    ranking.oferecer(n); mostrarTelas(); som.tone(784, .5); som.tone(1047, .7, .18);
   }
   function naTela() {
     guardarTempo(); const fim = tempoAcabou();

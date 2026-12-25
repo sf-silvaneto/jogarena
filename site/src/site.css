@@ -236,7 +236,9 @@ a.botao.escuro:hover{background:var(--suave)}
 /* ranking */
 .ranking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;margin-top:clamp(28px,4vw,44px)}
 .ranking h2{font-size:clamp(30px,3.6vw,44px)}
-.mais-jogados .filtros{margin:0 0 14px}
+.ranking .filtros{margin:0 0 14px}
+.placar .onda{text-align:right}
+.placar small{display:block;font-size:14px;font-weight:500}
 .mais-jogados a.nome{display:flex;align-items:center;min-height:44px;color:inherit}
 .ranking .ajuda{grid-column:2;justify-self:start}
 .placar{margin:0;padding:0;list-style:none}
@@ -410,3 +412,4 @@ details p{max-width:42em;padding-bottom:20px}
 .limite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;font-weight:650}
 .limite select{min-height:48px;max-width:100%;padding:0 14px;border:2px solid var(--tinta);border-radius:10px;background:var(--fundo);color:var(--tinta);font:inherit;cursor:pointer}
 .limite select:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+@media(max-width:480px){.placar li{gap:6px 9px;padding-inline:8px;font-size:16px}.placar .lugar{min-width:1.7em}}

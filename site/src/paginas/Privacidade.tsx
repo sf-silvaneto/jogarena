@@ -49,10 +49,10 @@ export function Privacidade() {
         <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
 
         <h2 id="ranking">Se você entrar no ranking</h2>
-        <p>Ao começar o desafio do dia do Brasa, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
+        <p>Ao começar um desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida, qual é o jogo e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
         <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
         <ul>
-          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, o seu avatar e a sua onda, que ficam visíveis para todos no dia;</li>
+          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, o seu avatar e o seu melhor resultado em cada jogo, que ficam visíveis para todos no dia;</li>
           <li>a hora e a duração da partida, que só nós vemos;</li>
           <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
         </ul>
@@ -61,10 +61,10 @@ export function Privacidade() {
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
 
         <h2>Por que podemos usar esses dados</h2>
-        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar para guardar a cópia que você pediu e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
+        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar, para guardar a cópia que você pediu e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
 
         <h2>Quem mais participa</h2>
-        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. O banco de dados fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
+        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. As páginas são entregues pelo servidor da Cloudflare mais perto de você, e os dados podem ser guardados ou tratados fora do Brasil. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
         <p>O botão “Desafiar no WhatsApp” abre o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
         <p>Se você nos escrever, a mensagem fica no Gmail, do Google, que também pode guardá-la fora do Brasil. Usamos só para responder e apagamos até seis meses depois de resolver o assunto, a não ser que a lei ou uma autoridade mande guardar por mais tempo.</p>
 

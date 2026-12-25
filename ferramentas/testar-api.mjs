@@ -4,7 +4,8 @@ import { conferirNome, sortearApelidos } from '../servidor/apelidos.ts';
 import { abrirCodigo, criarCodigo } from '../servidor/codigos.ts';
 import { chaves, contarJogada, JOGOS, verJogadas } from '../servidor/jogadas.ts';
 import { jogos } from '../site/src/jogos.ts';
-import { apagarJogador, comecarPartida, diaDeHoje, enviarPontos, rede, tempoMinimo, verRanking } from '../servidor/ranking.ts';
+import { desafioDe } from '../jogos/album.ts';
+import { apagarJogador, comecarPartida, diaDeHoje, enviarPontos, rede, resumo, tempoMinimo, verRanking } from '../servidor/ranking.ts';
 
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const relogio = Date.now; let agora = Date.parse('2027-01-10T15:00:00Z'); Date.now = () => agora;
@@ -14,9 +15,9 @@ async function pedir(fazer, corpo, { method = 'POST', ip = '1.1.1.1', cab = {}, 
   const request = new Request('https://jogarena.pages.dev/api/x', { method, headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip, ...cab }, body: method === 'GET' ? undefined : typeof corpo === 'string' ? corpo : JSON.stringify(corpo) });
   const r = await fazer({ request, env }); return { status: r.status, ...(await r.json()) };
 }
-const cod = c => c.repeat(32), ver = () => pedir(verRanking, null, { method: 'GET' });
-const comecar = () => pedir(comecarPartida, { semente: diaDeHoje(agora) });
-async function jogar(quem, apelido, onda, dura = 600) { const { partida } = await comecar(); seg(dura); return pedir(enviarPontos, { partida, jogador: cod(quem), apelido, onda }); }
+const cod = c => c.repeat(32), ver = async (aba = 'brasa') => { const r = await pedir(verRanking, null, { method: 'GET' }); return aba === 'geral' ? r.geral : r.jogos[aba]; };
+const comecar = jogo => pedir(comecarPartida, { jogo, semente: diaDeHoje(agora) });
+async function jogar(quem, apelido, pontos, dura = 600, jogo = 'brasa') { const { partida } = await comecar(jogo); seg(dura); return pedir(enviarPontos, { partida, jogador: cod(quem), apelido, pontos }); }
 
 try {
   // Sem banco: tudo responde "desligado", sem erro.
@@ -30,8 +31,8 @@ try {
   let r = await jogar('a', 'Tatu Veloz 42', 7); exigir(r.status === 201 && r.posicao === 1 && r.total === 1, 'primeira pontuacao: ' + JSON.stringify(r));
   r = await jogar('b', 'Boto Feliz 33', 7); exigir(r.posicao === 2, 'o empate deveria ficar com quem chegou antes');
   r = await jogar('b', 'Boto Feliz 33', 9); exigir(r.posicao === 1 && r.total === 2, 'a onda melhor nao subiu');
-  r = await jogar('b', 'Boto Feliz 33', 3); exigir(r.onda === 9 && r.posicao === 1, 'uma onda pior apagou a melhor');
-  let v = await ver(); exigir(v.total === 2 && v.lista[0].apelido === 'Boto Feliz 33' && v.lista[1].onda === 7 && !JSON.stringify(v).includes('jogador'), 'lista errada');
+  r = await jogar('b', 'Boto Feliz 33', 3); exigir(r.pontos === 9 && r.posicao === 1, 'uma onda pior apagou a melhor');
+  let v = await ver(); exigir(v.total === 2 && v.lista[0].apelido === 'Boto Feliz 33' && v.lista[1].pontos === 7 && !JSON.stringify(v).includes('jogador'), 'lista errada');
 
   // Nome ocupado nao gasta a partida.
   let p = (await comecar()).partida; seg(600);
@@ -43,14 +44,14 @@ try {
 
   // Trapaca: rapido demais ou onda absurda some do ranking e nao apaga o que valia.
   r = await jogar('d', 'Quati Audaz 77', 30, 20); exigir(r.conferindo === true, 'pontuacao impossivel entrou');
-  r = await jogar('b', 'Boto Feliz 33', 200, 3000); v = await ver(); exigir(v.lista[0].onda === 9 && v.total === 3, 'a suspeita mexeu no ranking');
-  r = await jogar('d', 'Quati Audaz 77', 4); exigir(r.conferindo === false && r.onda === 4, 'a partida honesta depois da suspeita nao valeu');
-  await banco.prepare("UPDATE pontos SET situacao = 'removida' WHERE apelido = 'Quati Audaz 77'").run();
+  r = await jogar('b', 'Boto Feliz 33', 200, 3000); v = await ver(); exigir(v.lista[0].pontos === 9 && v.total === 3, 'a suspeita mexeu no ranking');
+  r = await jogar('d', 'Quati Audaz 77', 4); exigir(r.conferindo === false && r.pontos === 4, 'a partida honesta depois da suspeita nao valeu');
+  await banco.prepare("UPDATE pessoas SET removida = 1 WHERE apelido = 'quati audaz 77'").run();
   r = await jogar('d', 'Quati Audaz 77', 12); exigir(r.conferindo === true && (await ver()).total === 3, 'pontuacao removida voltou');
 
   // Envios estranhos.
   const ok = { partida: cod('9'), jogador: cod('a'), apelido: 'Tatu Veloz 42', onda: 3 };
-  for (const [corpo, st, op] of [[ok, 409], ['{', 400], ['[]', 400], [{ ...ok, onda: 1.5 }, 400], [{ ...ok, onda: '3' }, 400], [{ ...ok, onda: 1000 }, 400], [{ ...ok, partida: "' OR 1=1" }, 400], [{ ...ok, apelido: 'Oi' }, 422], ['x'.repeat(2000), 413], [ok, 415, { cab: { 'content-type': 'text/plain' } }], [ok, 403, { cab: { origin: 'https://outro.site' } }]]) { r = await pedir(enviarPontos, corpo, op); exigir(r.status === st && r.erro?.mensagem, `esperava ${st}, veio ${r.status}`); }
+  for (const [corpo, st, op] of [[ok, 409], ['{', 400], ['[]', 400], [{ ...ok, onda: 1.5 }, 400], [{ ...ok, onda: '3' }, 400], [{ ...ok, onda: 1000000 }, 400], [{ ...ok, partida: "' OR 1=1" }, 400], [{ ...ok, apelido: 'Oi' }, 422], ['x'.repeat(2000), 413], [ok, 415, { cab: { 'content-type': 'text/plain' } }], [ok, 403, { cab: { origin: 'https://outro.site' } }]]) { r = await pedir(enviarPontos, corpo, op); exigir(r.status === st && r.erro?.mensagem, `esperava ${st}, veio ${r.status}`); }
   exigir((await pedir(comecarPartida, { semente: 77 })).status === 409, 'aceitou mapa de outro dia');
 
   // Apagar: so com o codigo certo.
@@ -63,7 +64,7 @@ try {
   exigir((await ver()).total === 0, 'o ranking nao zerou');
   const contar = async t => (await banco.prepare(`SELECT COUNT(*) n FROM ${t}`).first()).n;
   await comecar(); exigir((await contar('sais')) === 1, 'o sal de ontem continuou');
-  seg(9 * 86400); await comecar(); exigir((await contar('pontos')) === 0 && (await contar('partidas')) === 1 && (await contar('limites')) === 1, 'os dados vencidos nao foram apagados');
+  seg(9 * 86400); await comecar(); exigir((await contar('placar')) === 0 && (await contar('pessoas')) === 0 && (await contar('rodadas')) === 1 && (await contar('limites')) === 1, 'os dados vencidos nao foram apagados');
   // Limite por conexao, sem guardar o IP.
   let st; for (let i = 0; i < 601; i++) st = (await comecar()).status; exigir(st === 429, 'o limite nao segurou'); exigir((await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip: '2.2.2.2' })).status === 201, 'o limite pegou outra conexao');
   exigir(!JSON.stringify((await banco.prepare('SELECT * FROM limites').all()).results).includes('1.1.1.1'), 'o IP foi guardado');
@@ -80,13 +81,31 @@ try {
     let u; for (let i = 0; i < 61; i++) u = await pedir(abrirCodigo, { codigo: 'ZZZZZZ' }, { ...soBanco, ip: '9.9.9.9' }); exigir(u.status === 429, 'deu para chutar codigos sem limite');
     seg(86401); exigir((await pedir(abrirCodigo, { codigo: c.codigo }, soBanco)).status === 404, 'o codigo nao venceu'); exigir((await soBanco.env.BANCO.prepare('SELECT COUNT(*) n FROM codigos').first()).n === 0, 'o codigo vencido continuou no banco'); }
   // Avatar e nome: aparecem na lista, trocam sem melhorar a onda, e o que nao existe vira o inicial. Apagar tira os dois.
-  { const antes = banco; banco = abrirBanco(); const env = { BANCO: banco, RANKING: 'ligado' }, eu = 'a'.repeat(32), um = async (apelido, avatar, onda) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { env }); seg(60); return pedir(enviarPontos, { partida, jogador: eu, apelido, onda, avatar }, { env }); }, lista = async () => (await pedir(verRanking, null, { method: 'GET', env })).lista;
+  { const antes = banco; banco = abrirBanco(); const env = { BANCO: banco, RANKING: 'ligado' }, eu = 'a'.repeat(32), um = async (apelido, avatar, onda) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { env }); seg(60); return pedir(enviarPontos, { partida, jogador: eu, apelido, onda, avatar }, { env }); }, lista = async () => (await pedir(verRanking, null, { method: 'GET', env })).jogos.brasa.lista;
     await um('Tatu Bom', 'onca.mar.coroa.ouro', 6); let l = await lista(); exigir(l[0].avatar === 'onca.mar.coroa.ouro', `avatar fora da lista: ${JSON.stringify(l)}`);
-    await um('Tatu Melhor', '<script>', 3); l = await lista(); exigir(l.length === 1 && l[0].apelido === 'Tatu Melhor' && l[0].onda === 6 && l[0].avatar === 'caramelo.uva.nada.papel', `troca de nome errada: ${JSON.stringify(l)}`);
-    await pedir(apagarJogador, { jogador: eu }, { method: 'DELETE', env }); exigir((await banco.prepare('SELECT COUNT(*) n FROM aparencias').first()).n === 0 && !(await lista()).length, 'o avatar ficou depois de apagar'); banco = antes; }
+    await um('Tatu Melhor', '<script>', 3); l = await lista(); exigir(l.length === 1 && l[0].apelido === 'Tatu Melhor' && l[0].pontos === 6 && l[0].avatar === 'caramelo.uva.nada.papel', `troca de nome errada: ${JSON.stringify(l)}`);
+    await pedir(apagarJogador, { jogador: eu }, { method: 'DELETE', env }); exigir((await banco.prepare('SELECT COUNT(*) n FROM pessoas').first()).n === 0 && !(await lista()).length, 'o avatar ficou depois de apagar'); banco = antes; }
+  // Um ranking por jogo e o geral: bater a meta vale 100, o dobro vale 200 e e o maximo por jogo. Um nome para todos.
+  { const antes = banco; banco = abrirBanco(); const d = diaDeHoje(agora), m = j => desafioDe(j, d).meta;
+    let r = await jogar('a', 'Ana Drift', m('poeira'), 200, 'poeira'); exigir(r.posicao === 1 && r.pontos === m('poeira') && r.geral.pontos === 100, 'poeira: ' + JSON.stringify(r));
+    r = await jogar('b', 'Boto Mar', m('mar-bravo') * 2, 200, 'mar-bravo'); exigir(r.posicao === 1 && r.total === 1 && r.geral.posicao === 1 && r.geral.pontos === 200, 'mar bravo: ' + JSON.stringify(r));
+    r = await jogar('a', 'Ana Veloz', m('cerejeira') * 5, 200, 'cerejeira'); exigir(r.geral.pontos === 300 && r.geral.posicao === 1 && r.geral.total === 2, 'o geral nao somou ou passou do maximo: ' + JSON.stringify(r));
+    const g = await ver('geral'); exigir(g.lista[0].apelido === 'Ana Veloz' && g.lista[0].jogos === 2 && !('jogador' in g.lista[0]) && (await ver('poeira')).lista[0].apelido === 'Ana Veloz' && !(await ver()).total, 'listas trocadas: ' + JSON.stringify(g));
+    exigir((await jogar('c', 'ana veloz', 5)).erro?.codigo === 'apelido-ocupado', 'o mesmo nome entrou por outro jogo'); exigir((await comecar('xadrez')).status === 400, 'aceitou jogo sem ranking');
+    exigir((await jogar('c', 'Rapida', 59000, 60, 'poeira')).conferindo && (await jogar('c', 'Rapida', 41, 600, 'mar-bravo')).conferindo && (await jogar('c', 'Rapida', 17, 60, 'mar-bravo')).conferindo, 'resultado impossivel entrou');
+    exigir((await jogar('d', 'Craque', 24000, 150, 'cerejeira')).conferindo === false && (await jogar('d', 'Craque', 17, 170, 'mar-bravo')).conferindo === false, 'barrou resultado possivel');
+    await pedir(apagarJogador, { jogador: cod('a') }, { method: 'DELETE' }); exigir(!(await ver('poeira')).total && !(await ver('geral')).lista.some(l => l.apelido === 'Ana Veloz'), 'apagar deixou pontos em outro jogo'); banco = antes; }
+  // O banco que ja existia, so com o Brasa: os pontos e as partidas abertas passam para o formato novo, uma vez so.
+  { const antes = banco; banco = abrirBanco(); const d = diaDeHoje(agora), eu = await resumo('jogarena|' + cod('a'));
+    for (const q of [`CREATE TABLE partidas (id TEXT PRIMARY KEY, dia INTEGER NOT NULL, inicio INTEGER NOT NULL, usada INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`, `CREATE TABLE pontos (dia INTEGER NOT NULL, jogador TEXT NOT NULL, apelido TEXT NOT NULL, onda INTEGER NOT NULL CHECK (onda BETWEEN 1 AND 999), segundos INTEGER NOT NULL, quando INTEGER NOT NULL, situacao TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
+      `CREATE UNIQUE INDEX pontos_apelido ON pontos (dia, apelido)`, `CREATE TABLE aparencias (dia INTEGER NOT NULL, jogador TEXT NOT NULL, avatar TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
+      `INSERT INTO partidas VALUES ('${cod('5')}', ${d}, ${agora}, 0)`, `INSERT INTO pontos VALUES (${d}, '${eu}', 'Tatu Antigo', 9, 300, ${agora}, 'valida'), (${d}, 'x', 'Sem Avatar', 7, 300, ${agora}, 'valida'), (${d}, 'y', 'Retirado', 8, 300, ${agora}, 'removida')`, `INSERT INTO aparencias VALUES (${d}, '${eu}', 'onca.mar.coroa.ouro')`]) await banco.prepare(q).run();
+    const v = await ver(); exigir(v.total === 2 && v.lista[0].apelido === 'Tatu Antigo' && v.lista[0].pontos === 9 && v.lista[0].avatar === 'onca.mar.coroa.ouro' && v.lista[1].avatar === 'caramelo.uva.nada.papel', 'os pontos antigos se perderam: ' + JSON.stringify(v));
+    seg(600); const r = await pedir(enviarPontos, { partida: cod('5'), jogador: cod('a'), apelido: 'Tatu Antigo', onda: 12 }); exigir(r.status === 201 && r.pontos === 12 && (await ver()).total === 2, 'a partida aberta na troca se perdeu: ' + JSON.stringify(r));
+    exigir((await banco.prepare('SELECT COUNT(*) n FROM pontos').first()).n === 0, 'os pontos antigos ficaram em dobro'); banco = antes; }
   // Uma conexao nao enche o ranking: cem pessoas novas por dia. Quem ja entrou continua melhorando. Em IPv6, vale a casa inteira.
   { const antes = banco; banco = abrirBanco(); let ultimo; const env = { BANCO: banco, RANKING: 'ligado' }, um = async (i, ip) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip, env }); seg(30); return pedir(enviarPontos, { partida, jogador: i.toString(16).padStart(32, '0'), apelido: `Turma ${String.fromCharCode(65 + i % 26)}Z${String.fromCharCode(65 + Math.floor(i / 26))}`, onda: 3 }, { ip, env }); };
-    for (let i = 0; i < 101; i++) ultimo = await um(i, `2001:db8:1:2::${(i + 1).toString(16)}`); const total = (await pedir(verRanking, null, { method: 'GET', env })).total; exigir(ultimo.status === 429 && total === 100, `uma conexao pos ${total} nomes: ${JSON.stringify(ultimo)}`);
+    for (let i = 0; i < 101; i++) ultimo = await um(i, `2001:db8:1:2::${(i + 1).toString(16)}`); const total = (await pedir(verRanking, null, { method: 'GET', env })).jogos.brasa.total; exigir(ultimo.status === 429 && total === 100, `uma conexao pos ${total} nomes: ${JSON.stringify(ultimo)}`);
     exigir((await um(5, '2001:db8:1:2::9')).status === 201 && (await um(200, '2001:db8:1:3::9')).status === 201, 'barrou quem ja estava ou outra casa'); banco = antes; }
   exigir(rede('1.2.3.4') === '1.2.3.4' && rede('2001:db8::1') === '2001:db8:0:0' && rede('2001:0db8:1:2:3:4:5:6') === '2001:db8:1:2', 'rede errada');
   // Mais jogados: soma por periodo no horario de Brasilia, com a semana comecando na segunda.

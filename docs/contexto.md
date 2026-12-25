@@ -30,7 +30,7 @@ O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no 
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
 | Mais jogados | Pronto; aparece com o banco ligado | `servidor/jogadas.ts` |
-| Ranking do desafio, só no Brasa | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts` |
+| Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts` |
 
 ## Como as peças se ligam
 
