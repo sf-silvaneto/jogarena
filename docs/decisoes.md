@@ -5,6 +5,17 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## AAAA-MM-DD: título curto (#tarefa)
+- **Decisão:**
+- **Motivo:**
+- **Consequência:** (se houver)
+```
+
+## 2026-12-25: a página inicial mostra os jogos primeiro (#89)
+- **Decisão:** o dono escolheu, depois de uma crítica da página: o desafio do dia mostra a figurinha e o tipo de cada jogo, o álbum vem logo depois e o ranking desce. Enquanto ninguém entrou hoje, o ranking é um aviso com link. Busca e filtros só aparecem com 10 jogos prontos. Quem vence um desafio vê "Desafiar no WhatsApp" como botão principal.
+- **Motivo:** a primeira tela não mostrava nenhum jogo, e a lista vazia e nove filtros ficavam antes das figurinhas, com só quatro jogos.
+- **Consequência:** no celular, a página não pede nem oferece o Cerejeira Drift, que só abre no computador. O favorito vai para a frente do álbum só na próxima visita, para não sumir da tela.
+
 ## 2026-12-25: ranking aberto antes da revisão jurídica
 - **Decisão:** o dono pediu para abrir o ranking no site principal. A revisão dos termos e da privacidade (#6) segue recomendada, mas não segura mais o ranking; segura só o login, que está pausado.
 
@@ -53,12 +64,6 @@ Modelo:
 - **Decisão:** na pausa, Poeira e Mar Bravo param de desenhar o 3D, e o Brasa desenha 4 vezes por segundo, voltando ao normal quando a pessoa mexe no mapa. Na abertura, os três usam metade dos quadros.
 - **Motivo:** poupar bateria e calor no celular. O Brasa não para de vez porque o painel dele é desenhado junto e dá para olhar o mapa pausado.
 - **Consequência:** esse ritmo menor não pode contar como aparelho lento; senão a qualidade da imagem cairia à toa.
-
-## AAAA-MM-DD: título curto (#tarefa)
-- **Decisão:**
-- **Motivo:**
-- **Consequência:** (se houver)
-```
 
 ## 2026-12-25: "Apagar tudo" não apaga o limite de tempo (#53)
 - **Decisão:** o botão de Meu progresso tira tudo o que a Jogarena guarda no navegador e os pontos do ranking, mas mantém o limite e o tempo de hoje.
