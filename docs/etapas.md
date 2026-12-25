@@ -63,6 +63,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 ## Depois
 
+- [ ] Jet ski original inspirado no Blue Velocity (sem licença: não copiar nem hospedar o original), conforme `analise-2026-12-24.md`
 - [x] Meu progresso, com código para levar a outro aparelho (`/progresso/`)
 - [x] Login com Google, fechado até ligar no painel ([conta.md](conta.md))
 - [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica (pausado pelo dono)
@@ -82,6 +83,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Pausa e abertura que gastam menos bateria, regras do Brasa explicadas e chefe que não some
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
 - [x] Mar Bravo: testar em celular
+- [x] Página inicial: jogos na primeira tela, ranking depois do álbum, filtros só com 10 jogos e convite como botão de quem venceu
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade do Mar Bravo, depois que mais gente jogar
 - [ ] Mar Bravo: conferir o nome no INPI
 - [ ] Surfe original

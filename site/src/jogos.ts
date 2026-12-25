@@ -3,6 +3,8 @@ interface Base {
   id: string;
   nome: string;
   imagem: string;
+  /** Que tipo de jogo é, em duas a quatro palavras, para quem nunca ouviu o nome. */
+  genero: string;
 }
 export type Entrada = 'celular' | 'computador' | 'controle';
 /** Quem falta não funciona. Use 'em-teste' enquanto ninguém jogou assim em um aparelho de verdade. */
@@ -25,7 +27,6 @@ export interface JogoPronto extends Base {
 }
 export interface JogoFuturo extends Base {
   situacao: 'em-breve';
-  genero: string;
 }
 export type Jogo = JogoPronto | JogoFuturo;
 
@@ -34,6 +35,7 @@ export const brasa: JogoPronto = {
   id: 'brasa',
   categoria: 'Estratégia',
   nome: 'Brasa',
+  genero: 'Defesa de torre',
   imagem: '/img/brasa-figurinha.webp',
   endereco: '/jogar/brasa/',
   detalhes: '/jogos/brasa/',
@@ -49,6 +51,7 @@ export const poeira: JogoPronto = {
   id: 'poeira',
   categoria: 'Corrida',
   nome: 'Poeira',
+  genero: 'Derrapagem na terra',
   imagem: '/img/poeira-figurinha.webp',
   endereco: '/jogar/poeira/',
   detalhes: '/jogos/poeira/',
@@ -64,6 +67,7 @@ export const cerejeira: JogoPronto = {
   id: 'cerejeira',
   categoria: 'Corrida',
   nome: 'Cerejeira Drift',
+  genero: 'Derrapagem à beira do lago',
   imagem: '/img/cerejeira-figurinha.webp',
   endereco: '/jogar/cerejeira/',
   detalhes: '/jogos/cerejeira/',
@@ -79,6 +83,7 @@ export const marBravo: JogoPronto = {
   id: 'mar-bravo',
   categoria: 'Aventura',
   nome: 'Mar Bravo',
+  genero: 'Resgate no mar',
   imagem: '/img/mar-bravo-figurinha.webp',
   endereco: '/jogar/mar-bravo/',
   detalhes: '/jogos/mar-bravo/',
@@ -97,3 +102,25 @@ export const jogos: Jogo[] = [
   { situacao: 'em-breve', id: 'surfe', nome: 'Surfe', genero: 'Manobras na onda', imagem: '/img/vaga-surfe.svg' },
   { situacao: 'em-breve', id: 'ladeira', nome: 'Ladeira', genero: 'Descida de skate', imagem: '/img/vaga-ladeira.svg' },
 ];
+
+/** A busca e os filtros só aparecem com esta quantidade de jogos prontos. Com menos, é mais rápido olhar o álbum. */
+export const JOGOS_PARA_FILTRAR = 10;
+export interface Procura {
+  aparelho: Entrada | null;
+  tipo: Categoria | 'favoritos' | null;
+  busca: string;
+}
+export const semProcura: Procura = { aparelho: null, tipo: null, busca: '' };
+const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+/** O que o álbum mostra, com o número de cada figurinha. `naFrente` são os jogos que vêm primeiro; os que virão somem quando há filtro. */
+export function montarAlbum(todos: Jogo[], favoritos: string[], naFrente: string[], { aparelho, tipo, busca }: Procura) {
+  const procura = simples(busca), achou = (...textos: string[]) => simples(textos.join(' ')).includes(procura);
+  const numerados = todos.map((jogo, i) => ({ jogo, numero: i + 1 }));
+  const prontos = numerados
+    .flatMap(({ jogo, numero }) => (jogo.situacao === 'pronto' ? [{ jogo, numero }] : []))
+    .filter(({ jogo: j }) => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
+    .sort((a, b) => Number(naFrente.includes(b.jogo.id)) - Number(naFrente.includes(a.jogo.id)));
+  const vagas = numerados.flatMap(({ jogo, numero }) => (jogo.situacao === 'em-breve' && !aparelho && !tipo && achou(jogo.nome, jogo.genero) ? [{ jogo, numero }] : []));
+  return { prontos, vagas };
+}

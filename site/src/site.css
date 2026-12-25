@@ -23,6 +23,8 @@ a.botao:hover,a:hover .botao{background:#b51440}
 a.botao:active{transform:translateY(2px)}
 .botao.claro{background:#ffe9b8;color:#2b0f3a}
 a.botao.claro:hover{background:#fff}
+.botao.contorno{background:none;box-shadow:inset 0 0 0 2px currentColor;color:#ffe9b8}
+a.botao.contorno:hover{background:#ffffff1f}
 .botao.escuro{background:var(--tinta);color:var(--fundo)}
 a.botao.escuro:hover{background:var(--suave)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
@@ -47,6 +49,7 @@ a.botao.escuro:hover{background:var(--suave)}
 [data-tema=escuro] .tema .sol{display:block}
 .rodape{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;padding-block:36px;background:#2b0f3a;color:#ffe9b8;font-size:15px}
 [data-tema=escuro] .rodape{background:#12061b}
+.rodape p{max-width:65ch}
 .rodape a:focus-visible{outline-color:#ffe9b8}
 .rodape nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .assina{color:#ffc933;font-size:40px;line-height:1.1}
@@ -93,34 +96,53 @@ a.botao.escuro:hover{background:var(--suave)}
 
 /* abertura: o caramelo apoia as patas no convite */
 .vitrine{padding-block:clamp(8px,2vw,24px) clamp(48px,6vw,80px)}
+.vitrine+.faixa{padding-top:0}
 .abertura{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
 .abertura h1{align-self:end;font-size:clamp(42px,6.6vw,80px);line-height:.94}
 .abertura .intro{margin:12px 0 26px}
-.caramelo{grid-area:1/2/span 2;align-self:end;width:clamp(150px,17vw,200px);margin-right:clamp(0px,3vw,40px)}
+.abertura .continuar{grid-column:1;width:100%}
+/* mesmo tamanho do cartão: a marca vem de public/tema.js, antes de a página aparecer */
+.espera-continuar{display:none;grid-column:1;height:70px;margin-bottom:18px}
+[data-ultimo] .espera-continuar{display:block}
+@media(hover:none) and (pointer:coarse){[data-ultimo=cerejeira] .espera-continuar{display:none}}
+.caramelo{grid-area:1/2/span 3;align-self:end;width:clamp(150px,17vw,200px);margin-right:clamp(0px,3vw,40px)}
 
-/* desafio do dia: um convite com canhoto */
-.desafio{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);overflow:hidden;border-radius:22px;background:var(--convite);color:#fff}
-.desafio .arte{order:1;min-height:300px;border-radius:0;border-left:4px dashed var(--fundo);background:none}
-.desafio .arte img{position:absolute;inset:0 0 44px;width:100%;height:calc(100% - 44px);padding:clamp(8px,2vw,26px);object-fit:contain}
-.desafio::before,.desafio::after{content:"";position:absolute;z-index:1;left:60%;width:32px;height:32px;margin:-16px -14px;border-radius:50%;background:var(--fundo)}
-.desafio::before{top:0}
-.desafio::after{top:100%}
-.selo{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);padding:5px 13px;border-radius:8px;background:#ffc933;color:#2b0f3a;font-size:16px}
-.chamado{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:clamp(20px,3.4vw,44px)}
-.chamado h2{color:#ffc933;font-size:clamp(38px,5vw,64px)}
+/* desafio do dia: um convite com canhoto. Os jogos ocupam o convite; a carta, que é o prêmio, fica no canhoto. */
+.desafio{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(168px,22vw,280px);overflow:hidden;border-radius:22px;background:var(--convite);color:#fff}
+.desafio .arte{order:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px;overflow:visible;border-radius:0;border-left:4px dashed var(--fundo);background:none}
+.desafio .arte img{width:100%;max-width:210px}
+/* os furos do picote, no meio da linha tracejada */
+.desafio .arte::before,.desafio .arte::after{content:"";position:absolute;left:-18px;width:32px;height:32px;border-radius:50%;background:var(--fundo)}
+.desafio .arte::before{top:-16px}
+.desafio .arte::after{bottom:-16px}
+.selo{text-wrap:balance;padding:5px 13px;border-radius:8px;background:#ffc933;color:#2b0f3a;font-size:16px;line-height:1.35;text-align:center}
+.chamado{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:clamp(20px,2.8vw,36px)}
+.chamado h2{color:#ffc933;font-size:clamp(38px,4.6vw,56px)}
 .chamado p{max-width:34em}
+:is(.intro,.chamado>p,.legenda p,.combinado p){text-wrap:pretty}
 .marca-do-dia{color:#ffe9b8;font-weight:700}
-.marca-do-dia a{display:inline-block;padding:9px 0}
+.marca-do-dia a{display:inline-flex;align-items:center;min-height:44px}
 .provas{align-self:stretch;margin:0;padding:0;list-style:none}
-.provas li{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px 0;border-top:2px solid #ffffff2e}
-.provas li>div{flex:1}
-.provas h3{font-size:19px}
-.provas p{font-size:16px;line-height:1.35}
-.provas p{hyphens:auto;overflow-wrap:anywhere}
-.provas .botao{flex:none;min-height:48px;min-width:104px;padding:0 18px;font-size:18px}
-.resumo-cartas a{display:inline-block;padding:9px 0;font-weight:650}
+.provas li{display:grid;grid-template:"foto qual botao" "foto meta botao" "foto dia botao"/auto minmax(0,1fr) auto;align-items:center;column-gap:18px;padding:9px 0;border-top:2px solid #ffffff2e}
+.provas .foto{grid-area:foto;position:relative}
+.provas img{width:104px;height:78px;border:3px solid #fff;border-radius:9px;object-fit:cover}
+.provas .qual{grid-area:qual;align-self:end}
+.provas .qual p{color:#dabfcd}
+.provas .meta{grid-area:meta;align-self:start}
+.provas .marca-do-dia{grid-area:dia}
+/* desafio vencido: ganha um adesivo, e chamar o amigo vira o botão cheio */
+.provas .venceu{grid-template:"foto qual botao desafiar" "foto meta botao desafiar" "foto dia botao desafiar"/auto minmax(0,1fr) auto auto}
+.provas .botao.desafiar{grid-area:desafiar;gap:9px}
+.desafiar svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
+.adesivo{position:absolute;right:-9px;bottom:-7px;width:36px;height:36px;padding:5px;border:3px solid #fff;border-radius:50%;background:#ffc933;box-shadow:0 2px 5px #1c0b2880;fill:none;stroke:#2b0f3a;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-10deg);animation:colar .38s .2s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes colar{from{opacity:0;transform:rotate(16deg) scale(1.8)}}
+.provas h3{font-size:20px}
+.provas p{font-size:16px;line-height:1.35;text-wrap:balance;hyphens:auto;overflow-wrap:anywhere}
+.provas .botao{grid-area:botao;min-height:48px;min-width:110px;padding:0 18px;font-size:18px}
+.resumo-cartas a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .so-toque{display:none}
 @media(hover:none) and (pointer:coarse){.so-computador,.continuar.so-computador{display:none!important}.so-toque{display:block}}
+.figurinha .legenda .acoes .so-toque{margin:0;padding:14px 16px;border:2px dashed var(--linha);border-radius:14px;color:var(--suave);font-weight:700;line-height:24px;text-align:center}
 
 /* continue jogando */
 .continuar{display:flex;align-items:center;gap:14px;max-width:460px;margin-bottom:18px;padding:8px 14px 8px 8px;border-radius:14px;background:var(--folha);font-size:17px;line-height:1.3;text-decoration:none}
@@ -235,6 +257,8 @@ a.botao.escuro:hover{background:var(--suave)}
 .peso .cheia{fill:currentColor}
 
 /* ranking */
+.ranking-vago{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:clamp(20px,3vw,32px);font-size:18px}
+.ranking-vago a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .ranking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;margin-top:clamp(28px,4vw,44px)}
 .ranking h2{font-size:clamp(30px,3.6vw,44px)}
 .ranking .filtros{margin:0 0 14px}
@@ -271,9 +295,10 @@ button.botao:disabled{opacity:.6;cursor:default}
 .combinado h2{font-size:clamp(28px,3.4vw,40px)}
 .combinado p{margin-top:8px;max-width:36em}
 .duvidas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding-top:0}
+.duvidas h2{font-size:clamp(30px,3.6vw,44px)}
 details{border-top:2px solid var(--risco)}
 details:last-child{border-bottom:2px solid var(--risco)}
-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-size:19px;font-weight:700;cursor:pointer;list-style:none}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-block:8px;text-wrap:balance;font-size:19px;font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:none;font:900 34px/1 Londrina,sans-serif}
 details[open] summary::after{content:"−"}
@@ -338,6 +363,11 @@ details p{max-width:42em;padding-bottom:20px}
 .atalhos a:hover{text-decoration:underline}
 .atalhos img{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:8px}
 
+/* sem espaço para os dois botões lado a lado, o do amigo desce */
+@media(max-width:1000px){
+  .provas .venceu{grid-template:"foto qual botao" "foto meta botao" "foto dia dia" "desafiar desafiar desafiar"/auto minmax(0,1fr) auto}
+  .provas .desafiar{margin-top:9px}
+}
 @media(max-width:900px){
   .lista,.modos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .duvidas{grid-template-columns:minmax(0,1fr)}
@@ -356,16 +386,25 @@ details p{max-width:42em;padding-bottom:20px}
   .abertura h1{grid-column:1/-1;font-size:min(42px,11.4vw)}
   .abertura .intro{margin:8px 0 14px;font-size:16px;line-height:1.4}
   .caramelo{grid-area:2/2;width:92px;margin-right:0}
+  .abertura :is(.continuar,.espera-continuar){grid-area:3/1/auto/-1}
   .desafio,.album{margin-inline:-6px}
   .desafio{grid-template-columns:minmax(0,1fr);border-radius:18px}
-  .desafio .arte img{inset:6px auto 6px 14px;width:92px;height:calc(100% - 12px);padding:0}
-  .desafio .selo{left:118px;bottom:50%;max-width:calc(100% - 132px);transform:translateY(50%)}
-  .desafio .arte{order:0;min-height:0;height:104px;border-left:0;border-bottom:4px dashed var(--fundo)}
-  .desafio::before,.desafio::after{top:102px;left:0;width:26px;height:26px;margin:-13px}
-  .desafio::after{left:100%}
-  .chamado{gap:10px;padding:18px 20px 22px}
+  .desafio .arte{order:0;flex-direction:row;justify-content:flex-start;gap:12px;min-height:104px;padding:4px 16px;border-left:0;border-bottom:4px dashed var(--fundo)}
+  .desafio .arte img{flex:none;width:92px}
+  .desafio .arte::before,.desafio .arte::after{top:auto;bottom:-15px;left:-13px;width:26px;height:26px}
+  .desafio .arte::after{left:auto;right:-13px}
+  .desafio .selo{text-align:left}
+  .chamado{gap:10px;padding:16px 16px 20px}
+  /* a meta usa a linha inteira, embaixo da foto e do botão; com letra ampliada, o botão desce em vez de cortar o nome */
+  .provas li{display:flex;flex-wrap:wrap;gap:7px 12px;padding:10px 0}
+  .provas img{width:72px;height:54px}
+  .provas .qual{flex:1;align-self:center;min-width:min-content}
+  .provas .qual p{font-size:15px;line-height:1.25;hyphens:manual;overflow-wrap:break-word}
+  .provas :is(.meta,.marca-do-dia,.desafiar){flex:0 0 100%;order:1}
+  .provas .desafiar{margin-top:0}
+  .adesivo{right:-7px;bottom:-6px;width:28px;height:28px;padding:3px}
   .chamado p{line-height:1.45}
-  .provas .botao{min-width:92px;padding:0 14px}
+  .provas .botao{min-width:92px;padding:0 10px}
   .cartas .conquistas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .cartas .mes ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .mes .carta{padding:6px 4px 10px;border-radius:12px}
@@ -375,7 +414,7 @@ details p{max-width:42em;padding-bottom:20px}
   .pecas{grid-template-columns:repeat(3,minmax(0,1fr))}
   .figurinha .acoes{align-self:stretch}
   .botao{padding-inline:16px}
-  .figurinha .botao{flex:1 1 100%}
+  .figurinha .botao,.figurinha .legenda .acoes .so-toque{flex:1 1 100%}
   .figurinha{grid-column:1/-1;gap:16px}
   .figurinha .ajuda{margin-inline:auto}
   /* os espaços vazios viram linhas, para não alongar a página */
@@ -407,14 +446,15 @@ details p{max-width:42em;padding-bottom:20px}
   .abertura h1{font-size:38px}
   .abertura .intro{margin:6px 0 12px;font-size:16px;line-height:1.35}
   .caramelo{width:104px}
-  .desafio .arte{min-height:0}
+  .desafio .arte{padding:12px}
   .chamado{gap:8px;padding:14px 24px 16px}
+  .provas img{width:72px;height:54px}
   .chamado h2{font-size:34px}
   .chamado p{font-size:16px;line-height:1.35}
   .chamado .botao{min-height:48px}
 }
-@media(max-width:359px){.desafio .arte{height:104px}.desafio::before,.desafio::after{top:102px}.caramelo{width:80px}.topo{padding-inline:12px}.marca{font-size:23px}.marca img{width:34px;height:34px}.topo nav a{padding:0 5px}}
-@media(prefers-reduced-motion:reduce){.figurinha .arte{transition:none}.figurinha:hover .arte{transform:none}}
+@media(max-width:359px){.provas li{column-gap:10px}.provas h3{font-size:18px}.provas img{width:60px;height:45px}.provas .botao{min-width:84px;padding:0 6px;font-size:17px}.caramelo{width:80px}.topo{padding-inline:12px}.marca{font-size:23px}.marca img{width:34px;height:34px}.topo nav a{padding:0 5px}}
+@media(prefers-reduced-motion:reduce){.adesivo{animation:none}.figurinha .arte{transition:none}.figurinha:hover .arte{transform:none}}
 
 /* Tempo de jogo */
 .tempo-hoje{font-size:24px;font-weight:750}

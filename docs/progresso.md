@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #89 | Página inicial mostra os jogos na primeira tela, com o ranking depois do álbum; no celular, não pede mais o Cerejeira Drift; quem vence desafia o amigo com um toque |
 | 2026-12-25 | #87 | Documentação alinhada com o que está no ar |
 | 2026-12-25 | #85 | Quem entra no ranking ganha um botão para chamar amigos no WhatsApp, com o lugar e o mesmo desafio |
 | 2026-12-25 | #83 | Ranking vazio convida a pessoa a ser a primeira e abre o desafio do dia |
