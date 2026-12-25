@@ -2,11 +2,11 @@
 
 Resumo para começar rápido, para pessoas e para IAs. O porquê de cada escolha está em `decisoes.md`; os detalhes de código, em `tecnica.md` e na ficha de cada jogo, em `jogos/`. O andamento está em `progresso.md`. Atualize ao mudar jogo, recurso, serviço ou pasta.
 
-Última atualização: 24/12/2026
+Última atualização: 2026-12-25
 
 ## O que é
 
-Portal de jogos grátis de navegador, em português, sem cadastro, anúncio ou compra. O diferencial é **competir com amigos**: desafio do dia e convite pelo WhatsApp. O público é qualquer pessoa, o que inclui crianças. Responde pelo site uma pessoa física, sem receita.
+Portal de jogos grátis de navegador, em português, sem cadastro, anúncio ou compra. O diferencial é **competir com amigos**: desafio do dia, ranking e convite pelo WhatsApp. O público é qualquer pessoa, o que inclui crianças. Responde pelo site uma pessoa física, sem receita.
 
 No ar em https://jogarena.pages.dev.
 
@@ -19,7 +19,7 @@ No ar em https://jogarena.pages.dev.
 | Cerejeira Drift | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
 | Mar Bravo | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
 
-O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no Poeira, o controle só foi testado imitado.
+O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no Poeira, o controle só foi testado imitado. O Brasa e o Mar Bravo funcionaram no celular dele. iPhone ainda não foi testado.
 
 ## Recursos do site
 
@@ -29,8 +29,11 @@ O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no 
 | Continue jogando, favoritos, busca e categorias | No ar | `site/src/Album.tsx` |
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
-| Mais jogados | Pronto; aparece com o banco ligado | `servidor/jogadas.ts` |
-| Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts` |
+| Mais jogados | No ar desde 2026-12-25 | `servidor/jogadas.ts` |
+| Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/ranking.ts` |
+| Progresso em outro aparelho, por código, e avatar | No ar | `/progresso/` |
+| Login com Google | Pronto, fechado; pausado pelo dono | `servidor/conta.ts` |
+| Termos de uso e privacidade | No ar | `/termos/`, `/privacidade/` |
 
 ## Como as peças se ligam
 
@@ -62,4 +65,4 @@ Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova 
 
 ## O que falta
 
-A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: teste em mais aparelhos de verdade e revisão jurídica antes de abrir o login.
+A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: gente jogando, teste em mais aparelhos de verdade (#7) e revisão jurídica (#6), recomendada já e necessária antes de abrir o login.

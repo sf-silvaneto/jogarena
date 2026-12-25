@@ -56,12 +56,12 @@ Nome curto e textos no nosso modo de falar. O cenário ainda é o do original, c
 - [x] 3. Melhorias
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
-- [ ] 6. Testes: falta celular de verdade
+- [ ] 6. Testes: funcionou no celular e no controle do dono; faltam iPhone e Android simples
 - [x] 7. Publicação e depois: no ar
 
 ## Pendências
 
-- Testar em Android e iPhone de verdade (#7)
+- Testar em iPhone e em Android simples (#7)
 - Conferir se o mapa de neve está escuro demais no celular
 - Saber se as metas do desafio (ondas 5 a 7) estão fáceis ou difíceis
 
@@ -80,10 +80,13 @@ Nome curto e textos no nosso modo de falar. O cenário ainda é o do original, c
 | `50-rig.js`, `51-bestiary.js` | Corpos e animação dos monstros |
 | `60-towers.js`, `61-monsters.js` | Torres e monstros: nomes, custos, vida, dano |
 | `62-game.js` | Ondas, dificuldade, fases da partida |
+| `61-album.js` | Desafio, cartas e convites; preenchido na montagem com `jogos/album.ts` |
 | `63-partida.js` | Abertura, início, fim, recorde e aviso ao portal |
 | `64-ranking.js` | Ranking do desafio do dia |
-| `70-pixelfont.js` | Letras (com acentos) e ícones |
+| `65-tempo.js` | Tempo de jogo e limite do dia |
 | `66-controle.js` | Controle nas telas de início, pausa e resultado |
+| `67-tutorial.js` | Resumo e tutorial, preenchidos na montagem |
+| `70-pixelfont.js` | Letras (com acentos) e ícones |
 | `72-ui.js` | Painéis, menus, toque, teclado e controle. Pausa se o controle em uso some (nas corridas, `jogos/controle-caiu.ts`) |
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
@@ -157,4 +160,5 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #67 | Girar o celular no meio da partida pausa |
 | 2026-12-25 | #69 | Volume na abertura e na pausa |
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
-| 2026-12-25 | #79 | Lista geral do dia, com os quatro jogos |
+| 2026-12-25 | #79 | Ranking próprio e geral, com os quatro jogos |
+| 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |

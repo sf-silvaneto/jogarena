@@ -1,5 +1,7 @@
 # Ranking do desafio do dia
 
+**Situação:** no ar no site principal desde 2026-12-25. Na prévia, o banco está ligado, mas o ranking fica fechado; para ver a tela, use `npm run abrir`.
+
 São duas chaves no painel da Cloudflare. Sem elas, o servidor responde "desligado", e o site e os jogos escondem tudo.
 
 | Chave | Liga |
@@ -64,9 +66,9 @@ UPDATE perfis SET removida = 1 WHERE apelido = 'Tatu Veloz 42';
 
 `npm run abrir` já traz um ranking de mentira, que some ao fechar. `npm run testar:api` confere só o servidor.
 
-## Antes de abrir para o público
+## Conferências para o público
 
 - [x] Nome completo de quem responde pelo site, em `site/src/responsavel.ts`, e os termos de uso em `/termos/`
-- [ ] Revisão de um advogado, recomendada, na página de privacidade e na avaliação do ECA Digital
-- [ ] Teste em celular de verdade
+- [ ] Revisão de um advogado, recomendada, nos termos, na página de privacidade e na avaliação do ECA Digital (#6)
+- [ ] Entrar no ranking em um celular de verdade (#7)
 - [x] `endereco: '/ranking/'` em `site/src/paginas.ts`, para o Google encontrar a página

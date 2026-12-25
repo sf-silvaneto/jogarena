@@ -13,7 +13,7 @@ O caminho de todo jogo, em oito fases. Cada fase termina com uma pergunta: **só
 | 6. Testes | Máquina e gente | Testes passando e aparelhos conferidos |
 | 7. Publicação e depois | Ir ao ar e acompanhar | Partida jogada no site no ar |
 
-**Anote tudo na ficha do jogo**, em `docs/jogos/<id>.md`, copiada de [jogos/_modelo.md](jogos/_modelo.md). Ela nasce na fase 0 e acompanha o jogo para sempre. Para comparar com o que já foi feito, veja [Brasa](jogos/brasa.md), [Poeira](jogos/poeira.md) e [Cerejeira Drift](jogos/cerejeira.md).
+**Anote tudo na ficha do jogo**, em `docs/jogos/<id>.md`, copiada de [jogos/_modelo.md](jogos/_modelo.md). Ela nasce na fase 0 e acompanha o jogo para sempre. Para comparar com o que já foi feito, veja [Brasa](jogos/brasa.md), [Poeira](jogos/poeira.md), [Cerejeira Drift](jogos/cerejeira.md) e [Mar Bravo](jogos/mar-bravo.md).
 
 O tamanho de cada mudança e o número da tarefa seguem [fluxo-git.md](fluxo-git.md). Um jogo pode ocupar mais de um PR; o quadradinho só aparece no site quando a fase 5 termina.
 
@@ -46,7 +46,7 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 
 | Caminho | Quando | Exemplo |
 | --- | --- | --- |
-| Adaptar inteiro | Licença livre e peso aceitável | Brasa, vindo do Cinderwatch |
+| Adaptar inteiro | Licença livre e peso aceitável | Brasa, vindo do Cinderwatch, e Mar Bravo, do Storm Passage |
 | Aproveitar partes | O miolo é bom, mas o resto pesa ou tem marca | Poeira, com a direção do Fuji Drift |
 | Manter o original e limitar o aparelho | O visual é o motivo de existir | Cerejeira Drift, só para computador |
 | Usar só a ideia | Não há licença | Surfe e ladeira, ainda por fazer |
@@ -115,7 +115,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Começa direto com `#direto=1`, sem outro botão "Jogar"
 - [ ] Recorde em `<id>.recorde`
 - [ ] Ao começar: `contarJogada('<id>')` e `comecou('<id>')`. Ao terminar: `registrar(...)` e a frase de carta nova
-- [ ] `JOGOS` em `servidor/jogadas.ts`
+- [ ] `JOGOS` em `servidor/jogadas.ts`, e `JOGOS_DO_RANKING` e `suspeita` em `servidor/ranking.ts`
 - [ ] Resumo em `site/src/jogos.ts`, usado no quadradinho e na página: duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que faz pontuar ou dá graça. Só sobre o jogo: aparelho e peso ficam nos selos
 - [ ] `peso` em `site/src/jogos.ts`: quantos MB baixa na primeira visita. Até 5 é leve, até 30 é médio e acima disso é pesado. O teste compara com os arquivos montados
 - [ ] Cadastro em `site/src/jogos.ts`: categoria e onde funciona. O que ninguém testou de verdade fica `em-teste`

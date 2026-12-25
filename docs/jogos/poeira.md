@@ -44,7 +44,7 @@
 
 ## Cara da Jogarena
 
-É o mais nosso dos três: cenário brasileiro, nome curto e o vira-lata caramelo de copiloto na janela.
+Foi o primeiro com cenário todo nosso: cenário brasileiro, nome curto e o vira-lata caramelo de copiloto na janela.
 
 ## Fases
 
@@ -59,7 +59,7 @@
 
 ## Pendências
 
-- Testar em Android e iPhone de verdade, e confirmar o controle: o dono só testou nos outros dois jogos (#7)
+- Testar em Android e iPhone de verdade, e confirmar o controle: o dono testou nos outros três jogos, não neste (#7)
 - Saber se as metas do desafio (3 a 6 mil pontos) estão fáceis ou difíceis
 
 ## Como funciona por dentro
@@ -77,7 +77,7 @@
 
 - Do original só vieram as partes de `nucleo/`. O cenário completo está no Cerejeira Drift.
 - A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
-- `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos e não vale para ranking.
+- `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos; o ranking só vale no desafio do dia.
 - No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores.
 - As fotos do portal saem de `ferramentas/fotos-poeira.mjs`.
 - Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.
@@ -100,3 +100,4 @@
 | 2026-12-25 | #69 | Volume na abertura e na pausa, tecla M; com controle no celular, o carro não acelera sozinho; botão do desafio na página |
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
 | 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |
+| 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |

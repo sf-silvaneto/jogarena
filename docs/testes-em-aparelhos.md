@@ -18,7 +18,9 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 - [ ] Busca, filtros e o coração de favorito respondem ao toque
 - [ ] O tema troca e continua depois de fechar e abrir
 - [ ] "Desafiar no WhatsApp" abre o aplicativo com a mensagem pronta
-- [ ] O link recebido abre o mesmo mapa ou a mesma largada
+- [ ] O link recebido abre o mesmo mapa, a mesma largada ou os mesmos botes
+- [ ] No fim do desafio do dia, dá para escrever o apelido e entrar no ranking sem o teclado cobrir o botão
+- [ ] "Chamar amigos no WhatsApp" abre a mensagem com o lugar certo
 - [ ] Com a letra do aparelho no maior tamanho, dá para ler e tocar em tudo
 
 ## Em cada jogo
@@ -36,6 +38,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Brasa | Escolher a base certa com o dedo, dar zoom com dois dedos e ler o mapa de neve |
 | Poeira | Virar e derrapar ao mesmo tempo, em pé e deitado |
 | Cerejeira Drift | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
+| Mar Bravo | Se o mar roda liso, se o balanço enjoa e se dá para ler as placas dos botes |
 
 ## Controle
 
@@ -52,3 +55,5 @@ Passou? Troque `em-teste` por `sim` em `site/src/jogos.ts`.
 | --- | --- | --- | --- |
 | 2026-12-24 | Controle no computador, modelo não informado | Site no ar | Brasa e Cerejeira Drift funcionaram, segundo o dono. Poeira não foi testado; usa a mesma leitura do controle |
 | 2026-12-25 | Controle, modelo e aparelho não informados | Site no ar | Mar Bravo funcionou, segundo o dono |
+| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Mar Bravo rodou liso, segundo o dono |
+| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Brasa funcionou, segundo o dono |

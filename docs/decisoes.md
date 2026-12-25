@@ -5,6 +5,9 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: ranking aberto antes da revisão jurídica
+- **Decisão:** o dono pediu para abrir o ranking no site principal. A revisão dos termos e da privacidade (#6) segue recomendada, mas não segura mais o ranking; segura só o login, que está pausado.
+
 ## 2026-12-25: um ranking por jogo e o geral (#79)
 - **Decisão:** cada jogo tem a sua lista, e a geral soma os quatro, por dia, semana, mês e desde o começo. A geral fica na página inicial; a do jogo, só na página dele. Bater a meta vale 100 pontos e o dobro vale 200, o máximo por jogo.
 - **Motivo:** onda, pontos e pescadores não se somam direto; pela meta, nenhum jogo pesa mais que o outro.

@@ -1,6 +1,6 @@
 # Detalhes técnicos
 
-O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: [Brasa](jogos/brasa.md), [Poeira](jogos/poeira.md) e [Cerejeira Drift](jogos/cerejeira.md).
+O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: [Brasa](jogos/brasa.md), [Poeira](jogos/poeira.md), [Cerejeira Drift](jogos/cerejeira.md) e [Mar Bravo](jogos/mar-bravo.md).
 
 ## Peças comuns dos jogos
 
@@ -13,21 +13,23 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `som-geral.ts` | Volume, som desligado e tecla M, iguais em todos | Poeira, Cerejeira Drift e Mar Bravo |
 | `volta.ts` | Medalhas, porcentagem da volta e aviso do tempo máximo | Poeira e Cerejeira Drift |
 | `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Os quatro; o Brasa recebe pela montagem |
-| `contar.ts` | Avisar o servidor que uma partida começou | Poeira e Cerejeira Drift |
-| `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira e Cerejeira Drift |
+| `contar.ts` | Avisar o servidor que uma partida começou | Poeira, Cerejeira Drift e Mar Bravo |
+| `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Poeira, Cerejeira Drift e Mar Bravo |
+| `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
+| `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira, Cerejeira Drift e Mar Bravo |
 | `../ferramentas/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Poeira, Cerejeira Drift e Mar Bravo |
 
 O Brasa não usa módulos: recebe os textos e as regras na montagem e tem a própria versão do resto. Mudou uma peça? Veja o comentário no começo do arquivo, que diz onde está a cópia.
 
 ## Resumo e tutorial
 
-Os textos dos três jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira e o Cerejeira Drift (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho) e depois pelo botão "Como jogar", no início e na pausa.
+Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira, o Cerejeira Drift e o Mar Bravo (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho) e depois pelo botão "Como jogar", no início e na pausa.
 
 ## Desafios do dia e cartas
 
-As regras ficam em `jogos/album.ts`, usado pelo site, pelo Poeira, pelo Cerejeira Drift e pelo Brasa (a montagem tira os tipos e põe o código em `61-album.js`).
+As regras ficam em `jogos/album.ts`, usado pelo site, pelo servidor e pelos quatro jogos (no Brasa, a montagem tira os tipos e põe o código em `61-album.js`).
 
-- **Desafio:** cada jogo tem uma meta por dia. No Brasa, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). Link de outro dia abre a mesma largada, mas não vale carta.
+- **Desafio:** cada jogo tem uma meta por dia. No Brasa, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). No Mar Bravo, os botes nascem nos mesmos lugares (`#dia=`). Link de outro dia abre o mesmo desafio, mas não vale carta.
 - **Álbum do mês:** são 31 bichos, um para cada dia do mês (`cartaDoDia`). A primeira vitória do dia dá o bicho do dia; cada outra, em outro jogo, recupera o último que ficou para trás (`proximaCarta`). Quatro desafios por dia fecham o mês em oito dias.
 - **Brilho:** o bicho ganho em 2 meses vira prata, em 3 ouro e em 6 lendária. Os meses ficam em `meses`, com um bit por bicho.
 - **Conquistas e avatar:** cada conquista libera uma peça (`jogos/avatar.ts`), e cada bicho ganho pode virar o avatar. Conquista nova precisa liberar algo; o teste cobra. O desenho das peças fica em `site/src/Avatar.tsx`, com o lugar da cabeça e dos olhos de cada bicho em `CABECAS`.
@@ -59,7 +61,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 - `public/_headers` define segurança (CSP) e cache; o servidor local aplica a parte de segurança. Serviço externo novo (fonte, métrica, script) precisa ser liberado ali. Ao trocar uma imagem de `/img/`, mude o nome dela.
 - `X-Frame-Options: SAMEORIGIN` deixa só o próprio site abrir o jogo em `iframe`.
 - Preços, comandos e nomes em `paginas/Brasa.tsx` são copiados do jogo. Se mudarem lá, mude aqui.
-- O jogo continua em JavaScript puro, separado do portal.
+- Os jogos são páginas separadas do portal. O Brasa é em JavaScript puro; os outros, em TypeScript.
 
 ## Ranking
 

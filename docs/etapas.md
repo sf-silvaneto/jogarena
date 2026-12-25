@@ -10,7 +10,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Traduzir menus, avisos, torres e monstros
 - [x] Trocar nome e tela de abertura
 - [x] Desligar os atalhos de trapaça do endereço
-- [ ] Testar em um celular real
+- [x] Testar o Brasa em um celular de verdade
 
 ## Etapa 2: portal e ranking
 
@@ -19,20 +19,21 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
 - [x] Tela do ranking (`ranking.md`)
-- [x] Começar, pausar e jogar de novo pelo controle (falta testar com um controle de verdade)
+- [x] Começar, pausar e jogar de novo pelo controle (o dono confirmou no Brasa, no Cerejeira Drift e no Mar Bravo)
 - [x] Banco e servidor, em TypeScript (Pages Functions e D1)
-- [ ] Criar o banco no painel da Cloudflare e ligar em `BANCO`, primeiro só na prévia (`ranking.md`)
+- [x] Banco criado na Cloudflare e ligado em `BANCO`, na prévia e no site principal (`ranking.md`)
+- [x] Ranking aberto no site principal em 2026-12-25
 - [x] Ligar o início e o fim da partida ao servidor
 - [x] Mostrar a posição de quem está fora dos primeiros (#81)
 - [x] Convite para ser a primeira pessoa no ranking vazio (#83)
 - [x] Chamar amigos no WhatsApp depois de entrar no ranking (#85)
-- [x] Nomes sorteados de uma lista, no lugar do apelido digitado
+- [x] Apelido sugerido, que a pessoa pode trocar pelo dela, com filtro de ofensas
 - [x] Regras contra trapaça
 - [x] ECA Digital: avaliação técnica, canal de denúncia e prazos para apagar
-- [ ] ECA Digital: parecer jurídico
+- [ ] ECA Digital: parecer jurídico, recomendado (#6)
 - [x] Página de privacidade completa
-- [x] Nome do responsável, local do banco e prazos na página de privacidade
-- [ ] Revisão jurídica da privacidade, recomendada antes de abrir o ranking
+- [x] Nome do responsável e prazos na página de privacidade, e termos de uso em `/termos/`
+- [ ] Revisão jurídica dos termos e da privacidade, recomendada; o ranking já está aberto (#6)
 - [x] Filtros do catálogo por aparelho
 - [x] Selos de celular, computador e controle em cada jogo
 - [x] Tempo jogado no dia e limite opcional, só no aparelho (`/tempo/`)
@@ -40,22 +41,23 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Segundo jogo: Poeira, corrida de derrapagem com partes do Fuji Drift (MIT), carro e cenário próprios
 - [x] Terceiro jogo: Cerejeira Drift, o Fuji Drift com o cenário original, sem marcas e só para computador
 - [x] Resumo e tutorial em cada jogo, dentro dele e na página
-- [ ] Cerejeira Drift: testar em outros computadores e com controle de verdade
-- [ ] Poeira: testar em celular e controle de verdade
+- [x] Cerejeira Drift: testar com controle de verdade
+- [ ] Cerejeira Drift: testar em computador sem placa de vídeo dedicada (#7)
+- [ ] Poeira: testar em celular e controle de verdade (#7)
 
 ## Etapa 3: motivo para voltar e lançamento
 
-- [x] Desafio do dia, guardado no aparelho (o ranking dele depende do servidor)
+- [x] Desafio do dia, guardado no aparelho
 - [x] Link de desafio pelo WhatsApp, com o mesmo mapa e a onda a passar
-- [x] Lista de mais jogados, com filtro de período (aparece quando o banco está ligado)
-- [x] Desafio do dia nos três jogos, cartas de bichos, conquistas e dias seguidos (`/cartas/`)
+- [x] Lista de mais jogados, com filtro de período (no ar desde 2026-12-25)
+- [x] Desafio do dia em todos os jogos, cartas de bichos, conquistas e dias seguidos (`/cartas/`)
 - [x] Continue jogando, favoritos, busca e categorias na página inicial
 - [x] Documentação base: contexto, decisões, novo jogo, segurança e testes em aparelhos
 - [x] Celular: topo das páginas dos jogos, mapa inteiro do Brasa em pé, encerrar com confirmação e aviso de carregamento
-- [x] Pausa automática quando o controle em uso desconecta, nos três jogos
+- [x] Pausa automática quando o controle em uso desconecta, em todos os jogos
 - [x] Brasa: velocidade e zoom pelo controle
 - [x] Índice, progresso, ficha por jogo e caminho de um jogo em oito fases (`README.md` desta pasta)
-- [ ] Medir visitas, partidas e retorno
+- [ ] Medir visitas e retorno (as partidas já são contadas)
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
 - [ ] Divulgar
 
@@ -63,7 +65,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 - [x] Meu progresso, com código para levar a outro aparelho (`/progresso/`)
 - [x] Login com Google, fechado até ligar no painel ([conta.md](conta.md))
-- [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica
+- [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica (pausado pelo dono)
 - [x] Mar Bravo, o antigo Barco na tempestade, na página inicial
 - [x] Mar Bravo no desafio do dia, com três cartas
 - [x] Mar Bravo com litoral brasileiro: vila, barcos e morros
@@ -80,6 +82,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Pausa e abertura que gastam menos bateria, regras do Brasa explicadas e chefe que não some
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
 - [x] Mar Bravo: testar em celular
-- [ ] Mar Bravo: ajustar a dificuldade
+- [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade do Mar Bravo, depois que mais gente jogar
+- [ ] Mar Bravo: conferir o nome no INPI
 - [ ] Surfe original
 - [ ] Ladeira original
