@@ -20,3 +20,16 @@ export function Selos({ onde }: { onde: Compatibilidade }) {
     </ul>
   );
 }
+
+/** Quanto o jogo baixa na primeira visita. As barras e a palavra dizem o mesmo que o numero. */
+export function Peso({ mb }: { mb: number }) {
+  const nivel = mb <= 5 ? 1 : mb <= 30 ? 2 : 3;
+  return (
+    <p className="peso">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {[1, 2, 3].map(n => <rect key={n} className={n <= nivel ? 'cheia' : undefined} x={n * 7 - 5} y={19 - n * 5} width="5" height={n * 5 + 2} rx="1.5" />)}
+      </svg>
+      {`${['Leve', 'Médio', 'Pesado'][nivel - 1]}: baixa ${mb.toLocaleString('pt-BR')} MB`}
+    </p>
+  );
+}

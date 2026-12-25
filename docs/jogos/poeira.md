@@ -6,7 +6,7 @@
 | --- | --- |
 | O que é | Uma volta de carro na serra, em estrada de terra: quanto mais derrapa, mais pontos |
 | Categoria | Corrida |
-| Onde funciona | Celular, computador e controle (em teste) |
+| Onde funciona | Celular, computador e controle |
 | Pontuação | Pontos de derrapagem em uma volta de 2 a 3 minutos |
 | Endereço | `/jogar/poeira/` |
 | Tarefa | #15 |
@@ -54,12 +54,12 @@
 - [x] 3. Melhorias
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
-- [ ] 6. Testes: faltam celular e controle de verdade
+- [ ] 6. Testes: falta celular de verdade
 - [ ] 7. Publicação e depois: no ar, falta a classificação indicativa
 
 ## Pendências
 
-- Testar em Android, iPhone e controle de verdade (#7)
+- Testar em Android e iPhone de verdade, e confirmar o controle: o dono só testou nos outros dois jogos (#7)
 - Classificação indicativa
 - Saber se as metas do desafio (3 a 6 mil pontos) estão fáceis ou difíceis
 
