@@ -84,6 +84,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
 - [x] Mar Bravo: testar em celular
 - [x] Página inicial: jogos na primeira tela, ranking depois do álbum, filtros só com 10 jogos e convite como botão de quem venceu
+- [x] "Jogar" abre o desafio até a pessoa vencer, ranking no menu e no desafio, e letras que seguem o navegador
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade do Mar Bravo, depois que mais gente jogar
 - [ ] Mar Bravo: conferir o nome no INPI
 - [ ] Surfe original

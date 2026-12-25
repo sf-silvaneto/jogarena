@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { cartaDoDia, conferirRecordes, conviteDaCorrida, conviteDoMar, contarMes, dataDe, desafioDe, lerValor, proximaCarta, temNoMes, type Jogo } from '../../jogos/album';
-import { useSoToque } from './aparelho';
-import { useAlbum } from './guardados';
-import { linkDaProva, linkDoConvite, terraDaSemente, useGuardado, useSementeDoDia } from './desafio';
-import { brasa, cerejeira, marBravo, poeira, type JogoPronto } from './jogos';
+import { cartaDoDia, cartasDeHoje, conferirRecordes, conviteDaCorrida, conviteDoMar, contarMes, dataDe, desafioDe, lerValor, proximaCarta, type Jogo } from '../../jogos/album';
+import { linkDoConvite, terraDaSemente, useGuardado } from './desafio';
+import { abrirDesafio, provas, useDesafiosDeHoje } from './hoje';
+import type { JogoPronto } from './jogos';
 
 function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; destaque: boolean }) {
   const id = jogo.id as Jogo, [guardado, valor] = useGuardado(`${id}.desafio`).split(':').map(Number);
@@ -22,10 +21,11 @@ function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; 
         <p>{jogo.genero}</p>
       </div>
       <div className="meta">
-        <p>{dia === null ? '\u00a0' : id === 'brasa' ? <>Chegue à {lerValor(id, meta)} {terraDaSemente(dia).em} <strong>{terraDaSemente(dia).nome}</strong></> : id === 'mar-bravo' ? `Resgate ${lerValor(id, meta)}` : `Faça ${lerValor(id, meta)} em uma volta`}</p>
+        <p>{dia === null ? 'A meta muda todo dia.' : id === 'brasa' ? <>Chegue à {lerValor(id, meta)} {terraDaSemente(dia).em} <strong>{terraDaSemente(dia).nome}</strong></> : id === 'mar-bravo' ? `Resgate ${lerValor(id, meta)}` : `Faça ${lerValor(id, meta)} em uma volta`}</p>
         {jogo.peso > 30 && <p>Baixa {jogo.peso} MB na primeira vez.</p>}
       </div>
-      <a className={destaque ? 'botao' : venceu ? 'botao contorno' : 'botao claro'} href={linkDaProva(jogo, dia)}>{feito > 0 ? 'De novo' : 'Jogar'}<span className="so-leitor"> o desafio de {jogo.nome}</span></a>
+      {/* o link cobre a linha inteira (ver .cobre no CSS); os do WhatsApp ficam por cima */}
+      <a className={destaque ? 'botao ipe cobre' : 'botao contorno cobre'} {...abrirDesafio(jogo, dia)}>{feito > 0 ? 'De novo' : 'Jogar'}<span className="so-leitor"> o desafio de {jogo.nome}</span></a>
       {feito > 0 && (
         <p className="marca-do-dia">
           {venceu ? `Você venceu: ${oQueFez}.` : <>Hoje você {oQueFez}. <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a></>}
@@ -41,22 +41,15 @@ function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; 
   );
 }
 
-const provas = [brasa, poeira, cerejeira, marBravo];
-/** O que falta vencer hoje. Só conta o que dá para jogar neste aparelho: no celular, ninguém pode vencer o que não abre. */
-function useDesafiosDeHoje() {
-  const toque = useSoToque(), dia = useSementeDoDia(), album = useAlbum(), venceuHoje = album.hoje.dia === dia ? album.hoje.jogos : [];
-  return { toque, dia, album, faltam: provas.filter(j => (j.onde.celular || !toque) && !venceuHoje.includes(j.id)) };
-}
-
 /** O fim da página abre o próximo desafio; para quem venceu todos, leva aos convites. */
 export function ChamadaFinal() {
-  const { dia, faltam } = useDesafiosDeHoje(), proximo = faltam[0];
+  const { dia, faltam, proximo } = useDesafiosDeHoje(), falta = faltam.length > 0;
   return (
     <section className="faixa final">
-      <h2>{proximo ? 'Qual desafio você vence hoje?' : 'Você venceu todos. E seus amigos?'}</h2>
-      {dia !== null && proximo
-        ? <a className="botao" href={linkDaProva(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>
-        : <a className="botao" href="#desafio">{proximo ? 'Escolher um desafio' : 'Desafiar um amigo'}</a>}
+      <h2>{falta ? 'Qual desafio você vence hoje?' : 'Você venceu todos. E seus amigos?'}</h2>
+      {dia !== null && falta
+        ? <a className="botao" {...abrirDesafio(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>
+        : <a className="botao" href="#desafio">{falta ? 'Escolher um desafio' : 'Desafiar um amigo'}</a>}
     </section>
   );
 }
@@ -64,26 +57,25 @@ export function ChamadaFinal() {
 export function DesafioDoDia() {
   const { toque, dia, album, faltam } = useDesafiosDeHoje();
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
-  const carta = dia === null ? null : cartaDoDia(dia), data = dia === null ? null : dataDe(dia), tem = data !== null && temNoMes(album, dia!, data.diaDoMes - 1), proxima = dia === null ? null : proximaCarta(album, dia), doMes = data ? contarMes(album.meses[data.chave] ?? 0, data.tamanho) : 0;
+  const carta = dia === null ? null : cartaDoDia(dia), data = dia === null ? null : dataDe(dia), ganhas = dia === null ? [] : cartasDeHoje(album, dia), tem = ganhas.length > 0, proxima = dia === null ? null : proximaCarta(album, dia), doMes = data ? contarMes(album.meses[data.chave] ?? 0, data.tamanho) : 0;
   return (
     <section className="desafio" aria-labelledby="desafio">
-      <div className="arte">
-        {carta && (
-          <>
-            <img src={`/img/cartas/${carta.id}.svg`} alt="" width={200} height={200} />
-            <p className="selo">{tem ? 'Você ganhou a carta' : 'Carta de hoje:'} <strong>{carta.nome}</strong></p>
-          </>
-        )}
-      </div>
       <div className="chamado">
         <h2 id="desafio">Desafio do dia</h2>
         <p>{dia !== null && !faltam.length ? `Você venceu todos os desafios de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um destes desafios até a meia-noite de Brasília e ganhe a carta de hoje.' : proxima ? <>A carta de hoje já é sua. Vença outro desafio e recupere <strong>{proxima.nome}</strong>.</> : 'A carta de hoje já é sua. Amanhã tem outra.'}</p>
         <ul className="provas" role="list">
           {provas.map(j => <Prova key={j.id} jogo={j} dia={dia} destaque={j === faltam[0]} />)}
         </ul>
-        <p className="resumo-cartas">
-          <a href="/cartas/">Minhas cartas{data && doMes > 0 && ` (${doMes} de ${data.tamanho} neste mês)`}</a>
-        </p>
+        <p className="ver-ranking"><a href="/ranking/">Ranking de hoje</a></p>
+      </div>
+      <div className="arte">
+        <div className={ganhas.length > 1 ? 'bichos varios' : 'bichos'}>
+          {(tem ? ganhas : carta ? [carta] : []).map(c => <img key={c.id} src={`/img/cartas/${c.id}.svg`} alt={ganhas.length > 1 ? c.nome : ''} width={200} height={200} />)}
+        </div>
+        <div className="canhoto">
+          {carta && <p className="selo">{ganhas.length > 1 ? <>Você ganhou <strong>{ganhas.length} cartas</strong> hoje</> : <>{tem ? 'Você ganhou a carta' : 'Carta de hoje:'} <strong>{carta.nome}</strong></>}</p>}
+          <a href="/cartas/">{data && doMes > 0 ? `Minhas cartas (${doMes} de ${data.tamanho})` : 'Junte os bichos do mês'}</a>
+        </div>
       </div>
     </section>
   );

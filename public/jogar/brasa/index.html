@@ -3473,7 +3473,7 @@ const ALBUM = (() => {
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
 // a carta aparece antes de jogar, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
                                                                  
-                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                                   
                                                                              
 
 /** Dia no horario de Brasilia. A mesma conta existe em servidor/ranking.ts e no Brasa. */
@@ -3529,6 +3529,12 @@ const brilho = (n        )                                     => n >= 6 ? 'len
 function proximaCarta(g                         , dia        )                                                      {
   for (let i = dataDe(dia).diaDoMes - 1; i >= 0; i--) if (!temNoMes(g, dia, i)) return { ...BICHOS[i] , indice: i }
   return null
+}
+
+/** Os bichos ganhos hoje, na ordem do mes. Quem ganhou antes de a lista existir, ou trouxe o progresso de outro aparelho, ve so o do dia. */
+function cartasDeHoje(g                                  , dia        )                                 {
+  const ids          = g.hoje.dia === dia ? g.hoje.cartas : null, ganhas = Array.isArray(ids) ? BICHOS.filter(b => ids.includes(b.id)) : []
+  return ganhas.length ? ganhas : temNoMes(g, dia, dataDe(dia).diaDoMes - 1) ? [cartaDoDia(dia)] : []
 }
 
 const METAS                         = { brasa: [5, 6, 7, 6], poeira: [3000, 4000, 5000, 6000], cerejeira: [2500, 3000, 3500, 4500], 'mar-bravo': [4, 5, 6, 7] }
@@ -3605,6 +3611,7 @@ function registrar(jogo      , valor        , dia               )            {
         g.hoje.jogos.push(jogo); g.vencidos++
         const carta = proximaCarta(g, dia)
         if (carta) {
+          g.hoje.cartas = [...cartasDeHoje(g, dia).map(c => c.id), carta.id]
           const { chave } = dataDe(dia); g.meses[chave] = (g.meses[chave] ?? 0) | 1 << carta.indice; g.cartas[carta.id] ??= dia
           const b = brilho(vezes(g, carta.indice)); novas.push(b ? `${carta.nome} (${b})` : carta.nome)
         }
@@ -3632,7 +3639,7 @@ function fraseDoResultado(jogo      , r           )         {
   return partes.join(' ')
 }
 
-return { diaDeHoje, BICHOS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, desafioDe, lerValor, cartaNoConvite, conviteDaCorrida, conviteDoMar, conviteDoRanking, abrirGuardado, registrar, conferirRecordes, comecou, fraseDoResultado };
+return { diaDeHoje, BICHOS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, conviteDaCorrida, conviteDoMar, conviteDoRanking, abrirGuardado, registrar, conferirRecordes, comecou, fraseDoResultado };
 })();
 
 

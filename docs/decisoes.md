@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: "Jogar" abre o desafio do dia (#91)
+- **Decisão:** o dono escolheu, depois de uma segunda crítica da página inicial: "Jogar" abre o desafio de hoje até a pessoa vencer, e depois a partida livre. O ranking ganha link no menu do computador, no rodapé e no desafio. "Mais jogados" some da página até haver 10 jogos prontos, como os filtros; a contagem continua.
+- **Motivo:** quem tocava em "Jogar" no álbum jogava sem ganhar a carta nem entrar no ranking, e a página não avisava. O ranking só tinha link depois do álbum, e "Mais jogados" repetia os mesmos quatro jogos.
+- **Consequência:** pelo álbum, o Brasa abre no mapa do dia até a vitória. A figurinha só avisa o que foge do comum, como "Só no computador" e jogo pesado; os selos completos ficam na página de cada jogo. O botão principal do desafio é amarelo. As letras do portal seguem o tamanho escolhido no navegador: em `site.css`, use `rem` nas letras e `em` nos cortes de tela.
+
 ## 2026-12-25: a página inicial mostra os jogos primeiro (#89)
 - **Decisão:** o dono escolheu, depois de uma crítica da página: o desafio do dia mostra a figurinha e o tipo de cada jogo, o álbum vem logo depois e o ranking desce. Enquanto ninguém entrou hoje, o ranking é um aviso com link. Busca e filtros só aparecem com 10 jogos prontos. Quem vence um desafio vê "Desafiar no WhatsApp" como botão principal.
 - **Motivo:** a primeira tela não mostrava nenhum jogo, e a lista vazia e nove filtros ficavam antes das figurinhas, com só quatro jogos.

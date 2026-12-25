@@ -3,7 +3,7 @@ import { RankingCompleto } from '../Ranking';
 
 export function Ranking() {
   return (
-    <Moldura>
+    <Moldura atual="ranking">
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Ranking geral</h1>
         <p>A soma dos quatro jogos. Veja quem foi melhor hoje, na semana, no mês ou desde o começo.</p>

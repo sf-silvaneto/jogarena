@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Compatibilidade, Entrada } from './jogos';
+import type { Compatibilidade, Entrada, JogoPronto } from './jogos';
 
 const desenhos: Record<Entrada, { nome: string; icone: ReactNode }> = {
   celular: { nome: 'Celular', icone: <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.2h3" /></> },
@@ -31,5 +31,16 @@ export function Peso({ mb }: { mb: number }) {
       </svg>
       {`${['Leve', 'Médio', 'Pesado'][nivel - 1]}: baixa ${mb.toLocaleString('pt-BR')} MB`}
     </p>
+  );
+}
+
+/** No álbum, só o que foge do comum: jogo que não abre no celular, que baixa muito ou que ainda está em teste. */
+export function Avisos({ jogo: { onde, peso } }: { jogo: JogoPronto }) {
+  return (
+    <>
+      {Object.values(onde).includes('em-teste') && <Selos onde={onde} />}
+      {!onde.celular && <p className="peso so-computador"><svg viewBox="0 0 24 24" aria-hidden="true">{desenhos.computador.icone}</svg>Só no computador</p>}
+      {peso > 30 && <Peso mb={peso} />}
+    </>
   );
 }

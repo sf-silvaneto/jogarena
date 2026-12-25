@@ -3,6 +3,7 @@ import { lerValor, type Jogo } from '../../jogos/album';
 import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ranking';
 import { Avatar } from './Avatar';
 import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
+import { abrirDesafio, useDesafiosDeHoje } from './hoje';
 import { jogos, type JogoPronto } from './jogos';
 
 type Qual = 'geral' | Jogo;
@@ -56,15 +57,15 @@ function quantoFalta(qual: Qual, n: number): string {
 }
 
 const vagas: Record<PeriodoDoRanking, string> = { hoje: 'O 1º lugar de hoje está vago', semana: 'O 1º lugar desta semana está vago', mes: 'O 1º lugar deste mês está vago', tudo: 'Ninguém entrou nesta lista ainda' };
-/** Lista vazia: convida a ser a primeira pessoa. Na página do jogo, abre o desafio dele; no geral, leva à escolha do jogo. */
+/** Lista vazia: convida a ser a primeira pessoa. Na página do jogo, abre o desafio dele; no geral, o próximo que a pessoa ainda não venceu. */
 function Convite({ qual, periodo }: { qual: Qual; periodo: PeriodoDoRanking }) {
-  const dia = useSementeDoDia(), jogo = prontos.find(j => j.id === qual), soComputador = jogo && !jogo.onde.celular;
+  const { dia, proximo } = useDesafiosDeHoje(), jogo = prontos.find(j => j.id === qual), soComputador = jogo && !jogo.onde.celular;
   return (
     <div className="convite">
       <p className="livre">{vagas[periodo]}</p>
       <p>Jogue o desafio do dia e, no fim, toque em “Entrar no ranking”. Não precisa bater a meta.</p>
       {soComputador && <p className="so-toque">Este jogo só funciona no computador.</p>}
-      <a className={soComputador ? 'botao escuro so-computador' : 'botao escuro'} href={jogo ? linkDaProva(jogo, dia) : '/#desafio'}>{jogo ? 'Jogar o desafio de hoje' : 'Escolher um desafio'}</a>
+      <a className={soComputador ? 'botao escuro so-computador' : 'botao escuro'} {...abrirDesafio(jogo ?? proximo, dia)}>{jogo ? 'Jogar o desafio de hoje' : `Jogar o desafio de ${proximo.nome}`}</a>
     </div>
   );
 }
@@ -81,7 +82,7 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
       {estado.fase === 'carregando' && <p className="vazio" role="status">Buscando o ranking...</p>}
       {estado.fase === 'falhou' && (
         <div role="alert">
-          <p className="vazio">O ranking não carregou. Confira a internet.</p>
+          <p className="vazio">O ranking não carregou. Confira a internet ou tente daqui a pouco.</p>
           <button type="button" className="botao escuro" onClick={atualizar}>Tentar de novo</button>
         </div>
       )}
@@ -109,14 +110,33 @@ function useAberto(estado: Estado) {
   return ligado || abriu;
 }
 
-/** Na página inicial: só a lista geral. Enquanto ninguém entrou hoje, cabe em uma linha; o convite completo fica em /ranking/. */
+/**
+ * Na página inicial: só a lista geral. Começa como uma linha, que já vem na página, e vira lista quando há gente e ela ainda está
+ * abaixo da tela, para nada pular sob o dedo. Com o dia vazio, mostra a semana.
+ */
 export function RankingGeral() {
   const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 5);
-  if (!useAberto(estado)) return null;
-  if (periodo === 'hoje' && semNinguem(estado)) return <p className="ranking-vago">O 1º lugar de hoje no ranking está vago. <a href="/ranking/">Ver o ranking</a></p>;
+  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLParagraphElement>(null);
+  const { dia, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
+  const ligado = estado.fase !== 'pronto' || estado.dados.ligado, vazio = ligado && semNinguem(estado);
+  useEffect(() => { if (!aberta && vazio && periodo === 'hoje') { setHojeVago(true); mudar('semana'); } }, [aberta, vazio, periodo]);
+  useEffect(() => { if (primeiro && linha.current && linha.current.getBoundingClientRect().top >= window.innerHeight) abrir(true); }, [primeiro]);
+  if (!ligado && !aberta) return null;
+  const jogar = <a {...abrirDesafio(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>;
+  if (!aberta) return (
+    <p className="ranking-vago" ref={linha}>
+      {primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? 'O 1º lugar de hoje está vago.' : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}
+      {primeiro ? <button type="button" className="simples" onClick={() => abrir(true)}>Ver os primeiros</button> : hojeVago && jogar}
+      <a href="/ranking/">Ver o ranking</a>
+    </p>
+  );
   return (
     <section className="ranking" aria-labelledby="ranking">
-      <h2 id="ranking">Ranking geral</h2>
+      <div>
+        <h2 id="ranking">Ranking geral</h2>
+        <p className="regra">Cada meta do dia batida vale 100 pontos. O dobro da meta vale 200.</p>
+        {hojeVago && <p className="regra">O 1º lugar de hoje está vago. {jogar}</p>}
+      </div>
       <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
       <a className="ajuda" href="/ranking/">Ver o ranking completo</a>
     </section>
