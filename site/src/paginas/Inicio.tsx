@@ -1,5 +1,4 @@
 import { Album, Continuar } from '../Album';
-import { linkDoDesafio, useSementeDoDia } from '../desafio';
 import { DesafioDoDia } from '../DesafioDoDia';
 import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
@@ -15,7 +14,6 @@ const perguntas = [
 ];
 
 export function Inicio() {
-  const semente = useSementeDoDia();
   return (
     <Moldura atual="jogos">
       <main id="conteudo" tabIndex={-1}>
@@ -52,8 +50,8 @@ export function Inicio() {
           </div>
         </section>
         <section className="faixa final">
-          <h2>Até que onda você chega?</h2>
-          <a className="botao" href={linkDoDesafio(semente)}>Jogar o desafio de hoje</a>
+          <h2>Qual desafio você vence hoje?</h2>
+          <a className="botao" href="#desafio">Escolher um desafio</a>
         </section>
       </main>
     </Moldura>

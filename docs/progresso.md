@@ -27,6 +27,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #75 | Nome escolhido no ranking, código de 6 letras para levar o progresso, clarões suaves no Brasa, cartas que contam dias sem precisar ser seguidos e limite de nomes por conexão |
 | 2026-12-25 | #73 | Tempo de jogo na página inicial, no menu e em Meu progresso; página de erro já oferece os jogos; Mar Bravo sai do "em teste" no controle |
 | 2026-12-25 | #71 | Convite do dia mostra também a meta que dá a carta, Mais jogados abre direto o jogo e o site avisa quando um arquivo não carrega |
 | 2026-12-25 | #69 | Volume (alto, médio, baixo e desligado) que vale para os quatro jogos, tecla M em todos, desafio do dia nas páginas dos jogos e controle no celular sem acelerar sozinho |

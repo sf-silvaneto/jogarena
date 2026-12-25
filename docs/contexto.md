@@ -42,7 +42,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 
 - As páginas saem prontas em HTML e o React assume no navegador.
 - Cada jogo é uma página própria. Jogo e portal conversam pelo que fica guardado no aparelho.
-- O servidor só conta partidas, guarda o ranking e, para quem entrar com Google, o progresso ([conta.md](conta.md)). Sem ele, tudo o mais funciona.
+- O servidor só conta partidas, guarda o ranking e, para quem entrar com Google ou criar um código curto, o progresso ([conta.md](conta.md)). Sem ele, tudo o mais funciona.
 - Tudo cabe no plano gratuito da Cloudflare.
 
 ## O que fica guardado no aparelho
@@ -53,7 +53,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
 | `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado e volume, para todos os jogos, e tema |
-| `brasa.vibra` | Vibração do Brasa desligada |
+| `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves no Brasa |
 | `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 

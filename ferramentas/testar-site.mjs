@@ -184,9 +184,12 @@ try {
   };
   const k = await nav.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true }), errosRanking = []; k.casa = base;
   k.on('pageerror', e => errosRanking.push(e.message)); k.on('console', m => { if (m.type() === 'error') errosRanking.push(m.text()); });
-  const onda = await perder(k), nome1 = await k.locator('#rk-nome').textContent();
+  const onda = await perder(k), nome1 = await k.locator('#rk-nome').inputValue();
   exigir(await k.evaluate(() => localStorage.getItem('jogarena.jogador')) === null, 'o codigo nasceu antes de a pessoa entrar no ranking');
-  await k.locator('#rk-trocar').tap(); const nome = await k.locator('#rk-nome').textContent(); exigir(nome !== nome1, 'o nome nao trocou');
+  await k.locator('#rk-trocar').tap(); exigir(nome1 && await k.locator('#rk-nome').inputValue() !== nome1, 'o nome nao trocou');
+  // Escrever o proprio nome: o filtro explica a recusa, e as teclas nao mexem no jogo.
+  const nome = 'Mapa do Drift 7'; await k.locator('#rk-nome').fill('p0rra'); await k.locator('#rk-entrar').tap(); await k.getByText('Este nome não pode aparecer').waitFor({ timeout: 5000 }); errosRanking.splice(0, 9, ...errosRanking.filter(e => !e.includes('422')));
+  await k.locator('#rk-nome').fill(''); await k.locator('#rk-nome').pressSequentially(nome); exigir(await k.locator('#rk-nome').inputValue() === nome, 'o campo do nome perdeu letras');
   await k.screenshot({ path: join(fotos, 'site-jogo-ranking.png') });
   await k.locator('#rk-entrar').tap(); await k.getByText('Você está em 1º lugar').waitFor({ timeout: 5000 });
   await k.locator('#jogar').scrollIntoViewIfNeeded(); await k.screenshot({ path: join(fotos, 'site-jogo-ranking-2.png') });
@@ -233,11 +236,15 @@ try {
   // Progresso: o codigo leva tudo a outro aparelho, e o login (com um Google de mentira) mantem dois iguais.
   const errosProgresso = [], aparelho = async (inicio, tamanho = { width: 390, height: 844 }) => { const x = await nav.newContext({ viewport: tamanho }), g = await x.newPage(); g.on('pageerror', e => errosProgresso.push(e.message)); g.on('console', m => { if (m.type() === 'error') errosProgresso.push(m.text()); }); await g.goto(base + '/progresso/'); await g.evaluate(v => Object.entries(v).forEach(([c, n]) => localStorage.setItem(c, n)), inicio); await g.reload(); return g; };
   const a1 = await aparelho({ 'brasa.recorde': '12', 'jogarena.favoritos': 'poeira' }), a2 = await aparelho({ 'brasa.recorde': '7', 'poeira.recorde': '5000' }, { width: 1280, height: 720 });
-  await a1.getByText('onda 12').waitFor({ timeout: 5000 }); const zap = await a1.getByRole('link', { name: 'Enviar pelo WhatsApp' }).getAttribute('href'), linkCodigo = decodeURIComponent(zap).split('aparelho: ')[1];
+  await a1.getByText('onda 12').waitFor({ timeout: 5000 }); await a1.getByRole('button', { name: 'Criar código' }).click(); await a1.locator('.codigo-curto').waitFor({ timeout: 5000 }); await a1.screenshot({ path: join(fotos, 'site-codigo-curto.png'), fullPage: true });
+  const zap = await a1.getByRole('link', { name: 'Enviar pelo WhatsApp' }).getAttribute('href'), linkCodigo = decodeURIComponent(zap).split('aparelho: ')[1];
   await a2.goto('about:blank'); await a2.goto(linkCodigo); await a2.getByText('Este código traz: Brasa, onda 12').waitFor({ timeout: 5000 }); exigir(!a2.url().includes('codigo='), 'o codigo ficou no endereco');
   await a2.screenshot({ path: join(fotos, 'site-progresso-codigo.png'), fullPage: true });
   await a2.getByRole('button', { name: 'Juntar com o meu' }).click(); await a2.getByText('Pronto! O progresso').waitFor(); exigir(await a2.evaluate(() => localStorage.getItem('brasa.recorde') === '12' && localStorage.getItem('poeira.recorde') === '5000'), 'o codigo nao juntou o melhor');
-  await a2.getByLabel('Cole o código').fill('abc'); await a2.getByText('incompleto ou vazio').waitFor();
+  await a2.getByLabel('Digite o código').fill('abc'); await a2.getByText('O código tem 6 letras').waitFor();
+  await a2.getByLabel('Digite o código').fill('zzz zzz'); await a2.getByText('Código não encontrado').waitFor({ timeout: 5000 }); errosProgresso.splice(0, 9, ...errosProgresso.filter(e => !e.includes('404')));
+  // A reserva comprida, dos links antigos, continua valendo.
+  { const reserva = await a1.evaluate(async () => { let t = ''; navigator.clipboard.writeText = async x => { t = x; }; [...document.querySelectorAll('button')].find(b => b.textContent === 'Copiar reserva que não vence').click(); await new Promise(r => setTimeout(r, 100)); return t; }); exigir(reserva.length > 30, 'a reserva nao foi copiada'); await a2.getByLabel('Digite o código').fill(reserva); await a2.getByText('Este código traz: Brasa, onda 12').waitFor({ timeout: 5000 }); }
   for (const g of [a1, a2]) { await g.getByRole('link', { name: 'Continuar com Google' }).click(); await g.getByText('Tudo salvo na sua conta').waitFor({ timeout: 8000 }); }
   await a1.reload(); await a1.getByText('5.000 pontos').waitFor({ timeout: 8000 }); await a1.screenshot({ path: join(fotos, 'site-progresso-conta.png'), fullPage: true });
   // Um favorito mudado na pagina inicial chega ao outro aparelho.

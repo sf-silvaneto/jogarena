@@ -5,6 +5,19 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: nome escrito pela pessoa no ranking
+- **Decisão:** o dono pediu nome livre. O site sugere um apelido, e quem quiser escreve outro. Substitui os nomes só sorteados.
+- **Motivo:** competir com amigos pede um nome que eles reconheçam.
+- **Consequência:** passa a existir texto livre de menores. Há filtro, aviso para não usar nome completo, limite por conexão e retirada por denúncia. A revisão jurídica precisa olhar isso.
+
+## 2026-12-25: código do progresso com 6 letras, por um dia
+- **Decisão:** a cópia fica no servidor por 24 horas, só quando a pessoa pede. O texto comprido vira reserva.
+- **Motivo:** ninguém digita um código de cem letras em outro aparelho.
+
+## 2026-12-25: nenhum prêmio por dias seguidos
+- **Decisão:** as cartas "Três dias" e "Semana cheia" somam os dias vencidos, com ou sem falta no meio.
+- **Motivo:** menores jogam, e a página de privacidade promete não cobrar a volta diária.
+
 ## 2026-12-25: setas escolhem a base no Brasa
 - **Decisão:** as setas andam pelas bases e o Enter abre e confirma. O mapa se move com WASD, a próxima onda é só no Espaço, e o Esc sem menu aberto pausa.
 - **Motivo:** sem mouse, não dava para construir a primeira torre.

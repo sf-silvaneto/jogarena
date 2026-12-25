@@ -126,6 +126,7 @@ async function aparelho() {
   const andar = s => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __cw.avancar(1 / 30, 1 / 30); }, s), acesa = () => p.evaluate(() => __acesa), pausar = async v => { await p.evaluate(v => { __cw.G.paused = v; }, v); await andar(.1); };
   await abrirJogo(); exigir(await acesa() === 0, 'a abertura prende a tela acesa'); await p.tap('#jogar'); await andar(8); exigir(await acesa() === 1, 'a partida nao segura a tela acesa'); await pausar(true); exigir(await acesa() === 0, 'a pausa prende a tela acesa');
   const cabe = await p.evaluate(() => [...document.querySelectorAll('#pausa button, #pausa a')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 43.5 ? '' : e.id; }).filter(Boolean)); await p.screenshot({ path: join(fotos, 'pausa-568.png') }); exigir(!cabe.length, 'a pausa nao cabe deitada: ' + cabe);
+  await p.tap('#claroes'); exigir(await p.textContent('#claroes') === 'Clarões suaves' && await p.evaluate(() => localStorage.getItem('brasa.claroes')) === 'suaves', 'os claroes nao ficaram suaves');
   await p.tap('#vibra'); exigir(await p.textContent('#vibra') === 'Vibração desligada', 'a vibracao nao desligou'); exigir(await p.evaluate(() => localStorage.getItem('brasa.vibra')) === '0', 'a escolha da vibracao nao foi gravada'); await p.tap('#continuar'); await andar(.2); exigir(await acesa() === 1, 'continuar nao segura a tela de novo');
   const tremer = () => p.evaluate(() => { __tremeu = 0; __cw.G.gold = 0; const b = __cw.G.B.pads[0]; __cw.UI.gp.sel = 0; __cw.UI.gp.active = true; __cw.UI.menu = { pad: b, tower: null, t: 0, focus: 0, sel: null, sellArm: false }; __cw.UI.touch = true; __cw.UI.pedir('archer'); return __tremeu; });
   exigir(await tremer() === 0, 'vibrou desligada'); await abrirJogo(); await p.tap('#jogar'); await andar(8); exigir(await tremer() === 0, 'a escolha da vibracao nao ficou guardada: ' + await p.evaluate(() => [localStorage.getItem('brasa.vibra'), document.getElementById('vibra').textContent, __tremeu, window.__quem].join(' | '))); await pausar(true); await p.tap('#vibra'); await p.tap('#continuar'); exigir(await tremer() > 0, 'a vibracao nao voltou');
@@ -166,9 +167,9 @@ async function controle() {
   await apertar(0); exigir((await G()).torres === 1, 'controle: A nao construiu');
   await apertar(9); exigir((await G()).pausado && await p.isVisible('#pausa'), 'controle: Start nao pausou');
   await andar(1); await apertar(13); exigir((await G()).foco === 'como-pausa', 'controle: o direcional pulou Como jogar');
-  await apertar(13); exigir((await G()).foco === 'encerrar', `controle: o direcional parou em ${(await G()).foco}`);
+  await apertar(13); await apertar(13); exigir((await G()).foco === 'encerrar', `controle: o direcional parou em ${(await G()).foco}`);
   await p.screenshot({ path: join(fotos, 'controle-pausa.png') });
-  await apertar(12); await apertar(0); exigir(await p.isVisible('#tutorial'), 'controle: A nao abriu Como jogar');
+  await apertar(12); await apertar(12); await apertar(0); exigir(await p.isVisible('#tutorial'), 'controle: A nao abriu Como jogar');
   await andar(1); await apertar(1); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), 'controle: B nao voltou do tutorial para a pausa');
   await andar(1); await apertar(12); await apertar(0); e = await G();
   exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');

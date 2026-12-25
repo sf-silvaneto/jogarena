@@ -26,19 +26,21 @@ const RANK = (() => {
     enviar('partidas', { semente: G.semente }).then(r => {
       if (esta !== vez || !r.ok || !r.corpo.ligado) return;
       partida = r.corpo.partida; const antigo = ler('jogarena.apelido').split(':')[1];
-      nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0;
+      nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0; $('rk-nome').value = nomes[0];
     }).catch(() => {});
   };
   const aviso = t => { $('rk-aviso').textContent = t; };
   T.oferecer = r => {
     onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
-    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; $('rk-nome').textContent = nomes[i]; aviso('');
+    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; aviso('');
   };
-  const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').textContent = nomes[i]; };
+  const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').value = nomes[i]; };
   T.init = () => {
-    $('rk-trocar').addEventListener('click', () => { trocar(); aviso(''); });
+    $('rk-trocar').addEventListener('click', () => { trocar(); aviso('Nome sugerido: ' + nomes[i]); });
+    // Escrever nao pode mexer no jogo atras da tela.
+    for (const ev of ['keydown', 'keyup']) $('rk-nome').addEventListener(ev, e => { e.stopPropagation(); if (ev === 'keydown' && e.key === 'Enter') { e.preventDefault(); $('rk-entrar').click(); } });
     $('rk-entrar').addEventListener('click', () => {
-      const b = $('rk-entrar'), esta = vez, nome = nomes[i]; if (b.disabled || !partida) return;
+      const b = $('rk-entrar'), esta = vez, nome = $('rk-nome').value.trim(); if (b.disabled || !partida) return;
       b.disabled = true; aviso('Enviando...');
       enviar('pontos', { partida, jogador: meuCodigo(), apelido: nome, onda }).then(({ ok, corpo }) => {
         if (esta !== vez) return;
@@ -48,8 +50,8 @@ const RANK = (() => {
           aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.onda + '.' + (corpo.total > 1 ? ' O ranking tem ' + corpo.total + ' jogadores.' : ''));
           $('rk-ver').focus({ preventScroll: true }); return;
         }
-        if (corpo.erro.codigo === 'apelido-ocupado') trocar();
         if (corpo.erro.codigo === 'partida') $('rk-escolha').hidden = true;
+        if (corpo.erro.codigo === 'apelido' || corpo.erro.codigo === 'apelido-ocupado') $('rk-nome').focus({ preventScroll: true });
         aviso(corpo.erro.mensagem);
       }).catch(() => { if (esta === vez) aviso('Não deu para enviar. Confira a internet e tente de novo.'); }).finally(() => { b.disabled = false; });
     });

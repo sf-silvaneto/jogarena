@@ -10,7 +10,14 @@
 <meta property="og:title" content="Brasa: defenda o fogo">
 <meta property="og:description" content="Construa torres e segure as ondas de monstros. Grátis, no celular ou no computador.">
 <meta property="og:url" content="https://jogarena.pages.dev/jogar/brasa/">
-<meta property="og:image" content="https://jogarena.pages.dev/capa-brasa.jpg">
+<meta property="og:image" content="https://jogarena.pages.dev/img/capa-brasa-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monstro de ossos atacando a torre do fogo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jogarena">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jogarena.pages.dev/jogar/brasa/">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,7 +40,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
 #tela [hidden],#tela[hidden]{display:none!important}
 #tela>div{width:100%;max-width:27em;margin:auto auto 0}
-#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>p{flex:1 1 100%}#tela #rk-nome{font-size:20px;font-weight:750;color:#ffd9a8}
+#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>:is(p,label){flex:1 1 100%}#tela #rk-nome{box-sizing:border-box;flex:1 1 210px;min-width:0;min-height:48px;padding:0 12px;border:2px solid #ffd9a880;border-radius:6px;background:#05060c;color:#ffd9a8;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
 #rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}#rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffd9a8;color:#1a0d05;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}#rk-entrar:hover{background:#fff0dc}#rk-entrar:disabled{opacity:.6;cursor:default}
 #tela #rk-privado{margin-top:8px;font-size:14px;color:#c9bda6}#rk-aviso{font-weight:650}#rk-aviso:not(:empty){padding-top:8px}#ranking a{color:#ffd9a8;text-underline-offset:3px}#rk-ver{display:inline-flex;align-items:center;min-height:44px}#ranking :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #tela h1{margin:0;font-size:clamp(64px,17vmin,132px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
@@ -63,7 +70,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-passos strong{display:block;color:#ffd9a8;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#0a0c14}
-#tutorial .forte,#como-jogar,#como-pausa,#vibra,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
+#tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
@@ -81,11 +88,11 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
 <section id="ranking" aria-label="Ranking de hoje" hidden>
 <div id="rk-escolha">
-<p>Entre no ranking de hoje como</p>
-<strong id="rk-nome" aria-live="polite" translate="no"></strong>
-<button id="rk-trocar" type="button">Outro nome</button>
+<label for="rk-nome">Seu nome no ranking de hoje</label>
+<input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
+<button id="rk-trocar" type="button">Sugerir outro</button>
 <button id="rk-entrar" type="button">Entrar no ranking</button>
-<p id="rk-privado">Só aparecem este nome e a sua onda. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p>
+<p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p>
 </div>
 <p id="rk-aviso" role="status"></p>
 <a id="rk-ver" href="/ranking/" hidden>Ver o ranking</a>
@@ -105,6 +112,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
 <button id="como-pausa" type="button">Como jogar</button>
 <button id="vibra" type="button" aria-pressed="true" hidden>Vibração ligada</button>
+<button id="claroes" type="button" aria-pressed="false">Clarões normais</button>
 <button id="encerrar" type="button">Encerrar partida</button>
 <button id="som" type="button">Som</button>
 <a id="sair" href="/">Sair para a Jogarena</a>
@@ -2167,7 +2175,9 @@ function scheduleShadows(busy) {
   set(LT.beacon, f === 1);
   set(LT.spots[0].l, f === 0); set(LT.spots[1].l, f === 2); set(LT.spots[2].l, f === 2);
 }
+// Claroes suaves (pausa): a luz cresce menos e apaga mais devagar, sem piscar.
 function lightFlash(x, y, z, color, intensity, dur, range = 24) {
+  if (FX.suave) { intensity *= .15; dur *= 2.5; }
   let best = LT.flashes[0];
   for (const f of LT.flashes) { if (f.t >= 1) { best = f; break; } if (f.l.intensity < best.l.intensity) best = f; }
   best.l.position.set(x, y, z); best.l.color.set(color); best.l.distance = range; best.i0 = intensity; best.t = 0; best.dur = dur; best.l.intensity = intensity;
@@ -2418,7 +2428,7 @@ void main(){ float r = length(vUv); float sd = floor(vCol.a) ; float al = fract(
 
 const FX = {
   add: null, alpha: null, segs: null, decals: null,
-  parts: [], smokes: [], flames: [], timed: [], bolts: [], shake: 0, shakeK: 1, shakeX: 0, shakeY: 0, groundAt: () => 0,
+  parts: [], smokes: [], flames: [], timed: [], bolts: [], shake: 0, shakeK: 1, suave: false, shakeX: 0, shakeY: 0, groundAt: () => 0,
 };
 function initFX() {
   FX.add = new SpriteBatch(2600, false); FX.alpha = new SpriteBatch(700, true); FX.segs = new SegBatch(600); FX.decals = new DecalBatch(40);
@@ -2450,8 +2460,8 @@ function fxTimed(type, x, y, z, w, h, r, g, b, a, life, o = {}) {
 }
 function fxExplosion(x, y, z, sc = 1) {
   lightFlash(x, y + 1.1, z, 0xffb060, 520 * sc * sc, .4, 20 + sc * 6);
-  fxTimed(3, x, y + .45 * sc, z, 2.6 * sc, 2.6 * sc, 5.0, 4.2, 3.2, 1, .42, { grow: 1.3 });
-  fxTimed(5, x, y + .4 * sc, z, 4.2 * sc, 4.2 * sc, 3.5, 2.4, 1.2, 1, .12);
+  const k = FX.suave ? .35 : 1; fxTimed(3, x, y + .45 * sc, z, 2.6 * sc, 2.6 * sc, 5 * k, 4.2 * k, 3.2 * k, 1, .42, { grow: 1.3 });
+  if (!FX.suave) fxTimed(5, x, y + .4 * sc, z, 4.2 * sc, 4.2 * sc, 3.5, 2.4, 1.2, 1, .12);
   fxTimed(4, x, y + .08, z, 5.4 * sc, 5.4 * sc, 1.6, 1.0, .5, .55, .4, { ground: true });
   fxSparks(x, y + .2, z, Math.round(22 * sc), 7.5 * sc, 3.2, 1.7, .5, { size: .08 });
   for (let i = 0; i < 9 * sc; i++) { const a = rnd() * TAU, s = rr(.4, 1.6) * sc; fxSmoke(x + Math.cos(a) * .3, y + rr(.2, .7), z + Math.sin(a) * .3, Math.cos(a) * s, rr(.6, 1.7), Math.sin(a) * s, rr(1.6, 3.4), rr(.7, 1.1) * sc, 1.5 * sc, .2, .19, .19, .62, { drag: 1.5, rise: .25 }); }
@@ -2459,6 +2469,7 @@ function fxExplosion(x, y, z, sc = 1) {
   FX.shake = Math.min(1.2, FX.shake + .32 * sc);
 }
 function fxBolt(a, b, life = .22, col = [.55, .8, 1.6], width = .09) {
+  if (FX.suave) col = col.map(c => c * .35);
   FX.bolts.push({ a: a.slice(), b: b.slice(), life, max: life, col, width, seed: Math.floor(rnd() * 1000), re: 0, pts: null });
 }
 function addFlame(o) {
@@ -3486,8 +3497,8 @@ const CONQUISTAS                                                                
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
   { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
-  { id: 'dias-3', nome: 'Três seguidos', como: 'Vença desafios em três dias seguidos' },
-  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias seguidos' },
+  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não' },
+  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não' },
 ]
 
 const cartaDoDia = (dia        ) => BICHOS[dia % BICHOS.length] 
@@ -3540,8 +3551,8 @@ function diasSeguidos(dias          , hoje        )         {
   return n
 }
 function conquistar(g          , hoje        , valores                               )           {
-  const seguidos = diasSeguidos(g.dias, hoje), novas           = []
-  const regras                          = { 'desafio-1': g.vencidos >= 1, 'desafio-10': g.vencidos >= 10, dupla: g.hoje.jogos.length >= 2, 'dias-3': seguidos >= 3, 'dias-7': seguidos >= 7 }
+  const novas           = []
+  const regras                          = { 'desafio-1': g.vencidos >= 1, 'desafio-10': g.vencidos >= 10, dupla: g.hoje.jogos.length >= 2, 'dias-3': g.dias.length >= 3, 'dias-7': g.dias.length >= 7 }
   for (const c of CONQUISTAS) {
     if (g.cartas[c.id] || !(c.jogo ? (valores[c.jogo] ?? 0) >= c.valor  : regras[c.id])) continue
     g.cartas[c.id] = hoje
@@ -4302,19 +4313,21 @@ const RANK = (() => {
     enviar('partidas', { semente: G.semente }).then(r => {
       if (esta !== vez || !r.ok || !r.corpo.ligado) return;
       partida = r.corpo.partida; const antigo = ler('jogarena.apelido').split(':')[1];
-      nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0;
+      nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0; $('rk-nome').value = nomes[0];
     }).catch(() => {});
   };
   const aviso = t => { $('rk-aviso').textContent = t; };
   T.oferecer = r => {
     onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
-    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; $('rk-nome').textContent = nomes[i]; aviso('');
+    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; aviso('');
   };
-  const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').textContent = nomes[i]; };
+  const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').value = nomes[i]; };
   T.init = () => {
-    $('rk-trocar').addEventListener('click', () => { trocar(); aviso(''); });
+    $('rk-trocar').addEventListener('click', () => { trocar(); aviso('Nome sugerido: ' + nomes[i]); });
+    // Escrever nao pode mexer no jogo atras da tela.
+    for (const ev of ['keydown', 'keyup']) $('rk-nome').addEventListener(ev, e => { e.stopPropagation(); if (ev === 'keydown' && e.key === 'Enter') { e.preventDefault(); $('rk-entrar').click(); } });
     $('rk-entrar').addEventListener('click', () => {
-      const b = $('rk-entrar'), esta = vez, nome = nomes[i]; if (b.disabled || !partida) return;
+      const b = $('rk-entrar'), esta = vez, nome = $('rk-nome').value.trim(); if (b.disabled || !partida) return;
       b.disabled = true; aviso('Enviando...');
       enviar('pontos', { partida, jogador: meuCodigo(), apelido: nome, onda }).then(({ ok, corpo }) => {
         if (esta !== vez) return;
@@ -4324,8 +4337,8 @@ const RANK = (() => {
           aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.onda + '.' + (corpo.total > 1 ? ' O ranking tem ' + corpo.total + ' jogadores.' : ''));
           $('rk-ver').focus({ preventScroll: true }); return;
         }
-        if (corpo.erro.codigo === 'apelido-ocupado') trocar();
         if (corpo.erro.codigo === 'partida') $('rk-escolha').hidden = true;
+        if (corpo.erro.codigo === 'apelido' || corpo.erro.codigo === 'apelido-ocupado') $('rk-nome').focus({ preventScroll: true });
         aviso(corpo.erro.mensagem);
       }).catch(() => { if (esta === vez) aviso('Não deu para enviar. Confira a internet e tente de novo.'); }).finally(() => { b.disabled = false; });
     });
@@ -4357,7 +4370,7 @@ const TEMPO = (() => {
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
     $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
-    $('som').hidden = certeza; $('vibra').hidden = certeza || !UI.podeVibrar();
+    $('som').hidden = $('claroes').hidden = certeza; $('vibra').hidden = certeza || !UI.podeVibrar();
     $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida';
   }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
@@ -4946,6 +4959,7 @@ const UI = (() => {
 
   function initUI() {
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
+    mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
     const mk = (seg, col) => {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((seg + 1) * 6), 3)); const idx = [];
@@ -5059,6 +5073,9 @@ const UI = (() => {
   }
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
   let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
+  /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
+  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.textContent = FX.suave ? 'Clarões suaves' : 'Clarões normais'; b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.textContent = vibra ? 'Vibração ligada' : 'Vibração desligada'; b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
   function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }

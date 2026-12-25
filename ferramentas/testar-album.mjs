@@ -30,10 +30,10 @@ try {
   r = A.registrar('poeira', 7000, D); exigir(r.novas.join() === 'Bronze na serra,Dose dupla' && album().vencidos === 2, `segunda vitoria do dia: ${r.novas}`);
 
   // Dias seguidos: faltar recomeca a conta, mas nenhuma carta some.
-  A.registrar('poeira', 7000, D + 1); r = A.registrar('poeira', 7000, D + 2); exigir(r.novas.includes('Três seguidos'), 'tres dias seguidos nao contaram');
+  A.registrar('poeira', 7000, D + 1); r = A.registrar('poeira', 7000, D + 2); exigir(r.novas.includes('Três dias'), 'tres dias nao contaram');
   exigir(A.diasSeguidos(album().dias, D + 3) === 3 && A.diasSeguidos(album().dias, D + 4) === 0, 'conta de dias seguidos errada');
   const antes = Object.keys(album().cartas).length; A.registrar('poeira', 7000, D + 9); exigir(A.diasSeguidos(album().dias, D + 9) === 1 && Object.keys(album().cartas).length >= antes, 'faltar tirou cartas');
-  for (let i = 10; i < 16; i++) r = A.registrar('poeira', 7000, D + i); exigir(r.novas.includes('Semana cheia') && album().cartas['desafio-10'], 'sete dias seguidos nao contaram');
+  for (const i of [12, 20, 31]) r = A.registrar('poeira', 7000, D + i); exigir(r.novas.includes('Semana cheia'), 'sete dias com falta no meio nao contaram'); for (const i of [32, 33, 34]) A.registrar('poeira', 7000, D + i); exigir(album().cartas['desafio-10'], 'dez desafios nao contaram');
 
   // Recorde antigo vira carta; texto guardado estragado nao quebra; sem acesso ao aparelho, segue na memoria.
   guardado.set('cerejeira.recorde', '12000'); exigir(A.conferirRecordes() && album().cartas['cerejeira-prata'] && !album().cartas['cerejeira-ouro'] && !A.conferirRecordes(), 'o recorde antigo nao virou carta');

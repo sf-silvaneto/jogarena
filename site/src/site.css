@@ -78,8 +78,10 @@ a.botao.escuro:hover{background:var(--suave)}
 .cartao h3{outline-offset:6px}
 .lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px);margin-top:22px}
 .cartao label{display:block;font-weight:650}
-.cartao textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--linha);border-radius:12px;background:transparent;color:var(--tinta);font:16px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
-.cartao textarea:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.cartao input[type=text]{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--linha);border-radius:12px;background:transparent;color:var(--tinta);font:700 22px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:none}
+.cartao input::placeholder{color:var(--suave);opacity:.75}
+.codigo-curto{color:var(--tinta);font:900 clamp(48px,11vw,72px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.cartao input[type=text]:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 .google{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font-size:18px;font-weight:650;text-decoration:none}
 .google:hover{background:#f3f3f3}
 .google svg{width:24px;height:24px}

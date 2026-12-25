@@ -28,8 +28,8 @@ export const CONQUISTAS: { id: string; nome: string; como: string; jogo?: Jogo; 
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
   { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
-  { id: 'dias-3', nome: 'Três seguidos', como: 'Vença desafios em três dias seguidos' },
-  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias seguidos' },
+  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não' },
+  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não' },
 ]
 
 export const cartaDoDia = (dia: number) => BICHOS[dia % BICHOS.length]!
@@ -82,8 +82,8 @@ export function diasSeguidos(dias: number[], hoje: number): number {
   return n
 }
 function conquistar(g: Guardado, hoje: number, valores: Partial<Record<Jogo, number>>): string[] {
-  const seguidos = diasSeguidos(g.dias, hoje), novas: string[] = []
-  const regras: Record<string, boolean> = { 'desafio-1': g.vencidos >= 1, 'desafio-10': g.vencidos >= 10, dupla: g.hoje.jogos.length >= 2, 'dias-3': seguidos >= 3, 'dias-7': seguidos >= 7 }
+  const novas: string[] = []
+  const regras: Record<string, boolean> = { 'desafio-1': g.vencidos >= 1, 'desafio-10': g.vencidos >= 10, dupla: g.hoje.jogos.length >= 2, 'dias-3': g.dias.length >= 3, 'dias-7': g.dias.length >= 7 }
   for (const c of CONQUISTAS) {
     if (g.cartas[c.id] || !(c.jogo ? (valores[c.jogo] ?? 0) >= c.valor! : regras[c.id])) continue
     g.cartas[c.id] = hoje

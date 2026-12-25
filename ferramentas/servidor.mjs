@@ -5,6 +5,7 @@ import { join, normalize, extname, dirname, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { abrirBanco } from './banco-local.mjs';
+import { abrirCodigo, criarCodigo } from '../servidor/codigos.ts';
 import { apagarConta, entrar, sair, salvarConta, verConta, voltar } from '../servidor/conta.ts';
 import { contarJogada, verJogadas } from '../servidor/jogadas.ts';
 import { apagarJogador, comecarPartida, enviarPontos, verRanking } from '../servidor/ranking.ts';
@@ -35,7 +36,7 @@ function cabecalhos(caminho) {
 
 // Os mesmos enderecos de functions/api/. O ranking local some ao fechar; RANKING=desligado imita o site sem banco.
 const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco(), RANKING: 'ligado', CONTAS: 'ligado', GOOGLE_ID: 'google-de-mentira', GOOGLE_SEGREDO: 'nenhum' };
-const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador, 'GET /api/conta': verConta, 'PUT /api/conta': salvarConta, 'DELETE /api/conta': apagarConta, 'GET /api/conta/entrar': entrar, 'GET /api/conta/volta': voltar, 'POST /api/conta/sair': sair };
+const api = { 'POST /api/codigo': criarCodigo, 'POST /api/codigo/abrir': abrirCodigo, 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador, 'GET /api/conta': verConta, 'PUT /api/conta': salvarConta, 'DELETE /api/conta': apagarConta, 'GET /api/conta/entrar': entrar, 'GET /api/conta/volta': voltar, 'POST /api/conta/sair': sair };
 // Google de mentira: a tela de escolher a conta volta na hora, sempre com a mesma pessoa. Só existe neste servidor local.
 const deVerdade = globalThis.fetch;
 globalThis.fetch = async (url, o) => {
