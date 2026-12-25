@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: Mar Bravo vai ao ar antes do teste em celular (#41)
+- **Decisão:** o jogo entra na página inicial já, com celular e controle marcados "em teste". Substitui a consequência da decisão abaixo, que pedia o teste antes.
+- **Motivo:** pedido do dono. O selo avisa quem joga.
+- **Consequência:** ainda sem desafio do dia nem cartas. Faltam a classificação indicativa e a consulta do nome no INPI.
+
 ## 2026-12-24: o jogo do barco é de resgate e se chama Mar Bravo (#37)
 - **Decisão:** a partida é achar pescadores e levar ao farol, e não entregar carga, como dizia o plano original. O nome é Mar Bravo.
 - **Motivo:** resgate se entende na hora e rende um convite fácil: "Resgatei 7 pescadores". Ninguém se fere, porque crianças vão jogar.

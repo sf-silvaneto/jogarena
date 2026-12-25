@@ -2,7 +2,7 @@
 import { atender, diaDeHoje, Falha, lerCorpo, limitar, responder } from './ranking.ts';
 
 /** Os mesmos ids de site/src/jogos.ts; o teste confere. */
-export const JOGOS = ['brasa', 'poeira', 'cerejeira'] as const;
+export const JOGOS = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'] as const;
 export const PERIODOS = ['hoje', 'semana', 'mes', 'ano', 'tudo'] as const;
 export type Periodo = (typeof PERIODOS)[number];
 export interface Jogadas { jogo: string; vezes: number }

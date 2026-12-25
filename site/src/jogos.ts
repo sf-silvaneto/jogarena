@@ -7,7 +7,7 @@ interface Base {
 export type Entrada = 'celular' | 'computador' | 'controle';
 /** Quem falta não funciona. Use 'em-teste' enquanto ninguém jogou assim em um aparelho de verdade. */
 export type Compatibilidade = Partial<Record<Entrada, 'sim' | 'em-teste'>>;
-export const categorias = ['Estratégia', 'Corrida'] as const;
+export const categorias = ['Estratégia', 'Corrida', 'Aventura'] as const;
 export type Categoria = (typeof categorias)[number];
 export interface JogoPronto extends Base {
   categoria: Categoria;
@@ -69,11 +69,25 @@ export const cerejeira: JogoPronto = {
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
 
+export const marBravo: JogoPronto = {
+  situacao: 'pronto',
+  id: 'mar-bravo',
+  categoria: 'Aventura',
+  nome: 'Mar Bravo',
+  imagem: '/img/mar-bravo-figurinha.webp',
+  endereco: '/jogar/mar-bravo/',
+  detalhes: '/jogos/mar-bravo/',
+  resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
+  onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' },
+  chaveRecorde: 'mar-bravo.recorde',
+  lerRecorde: n => `${n} ${n === 1 ? 'pescador' : 'pescadores'}`,
+};
+
 export const jogos: Jogo[] = [
   brasa,
   poeira,
   cerejeira,
-  { situacao: 'em-breve', id: 'barco', nome: 'Barco na tempestade', genero: 'Aventura no mar', imagem: '/img/vaga-barco.svg' },
+  marBravo,
   { situacao: 'em-breve', id: 'surfe', nome: 'Surfe', genero: 'Manobras na onda', imagem: '/img/vaga-surfe.svg' },
   { situacao: 'em-breve', id: 'ladeira', nome: 'Ladeira', genero: 'Descida de skate', imagem: '/img/vaga-ladeira.svg' },
 ];

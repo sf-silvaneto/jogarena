@@ -18,6 +18,8 @@ import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarTutorial } from '../../tutorial.ts';
+import { comecou } from '../../album.ts';
+import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
 
@@ -110,7 +112,7 @@ function comecar() {
   }
   function iniciar() {
     if (naTela()) return;
-    partida = new Resgate(crypto.getRandomValues(new Uint32Array(1))[0]); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false);
+    partida = new Resgate(crypto.getRandomValues(new Uint32Array(1))[0]); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo');
     recado('Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
@@ -215,13 +217,14 @@ function comecar() {
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = false; }
   porNaAgua(20, 105, 1.4); avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();
+  if (HASH.has('direto') && !tempoAcabou()) jogar();
   if (TESTE) Object.assign(window, { __mar: {
     avancar, desenhar,
     /** Joga sozinho, pelo mesmo caminho de quem joga, sem desenhar. */
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) mover(1 / 30); olho.update(navio, mar, 1 / 30); },
     solo() { robo = false; },
     estado: () => ({ fase, pausado, x: navio.position.x, z: navio.position.z, rumo: navio.heading, v: navio.speed, salvos: partida?.salvos ?? 0, aBordo: partida?.aBordo ?? 0, resta: partida?.resta ?? DURACAO, viagem: partida?.viagem ?? 0, botes: partida?.botes.length ?? 0, toque: cmd.toque, media, escala, suave, raios: raio.enabled }),
-    foto(giro: number, dist: number, alt: number, x = navio.position.x, z = navio.position.z, mira = 3) { desenhar(1 / 60); const c = olho.camera; c.position.set(x + Math.sin(giro) * dist, alt, z + Math.cos(giro) * dist); c.lookAt(x, mira, z); c.updateMatrixWorld(); lente.render(cena, c, 1 / 60); },
+    foto(giro: number, dist: number, alt: number, x = navio.position.x, z = navio.position.z, mira = 3, naOnda = false) { desenhar(1 / 60); const c = olho.camera, h = naOnda ? mar.height(x, z) : 0; c.position.set(x + Math.sin(giro) * dist, alt + h, z + Math.cos(giro) * dist); c.lookAt(x, mira + h, z); c.updateMatrixWorld(); lente.render(cena, c, 1 / 60); },
     botes: () => partida?.botes.map(b => ({ ...b })) ?? [],
   } });
   if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(quadro);

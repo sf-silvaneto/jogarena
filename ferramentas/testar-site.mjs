@@ -53,7 +53,7 @@ async function pagina(caminho, nome, viewport) {
     // So aparece se o React assumiu a pagina.
     await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 5000 });
     await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 5000 });
-    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle (em teste),Celular,Computador,Controle (em teste),Computador,Controle (em teste)', `${onde}: selos errados`);
+    exigir((await p.locator('.figurinha .selos li').allTextContents()).join() === 'Celular,Computador,Controle (em teste),Celular,Computador,Controle (em teste),Computador,Controle (em teste),Celular (em teste),Computador,Controle (em teste)', `${onde}: selos errados`);
     exigir(await p.locator('.figurinha a[href="/jogar/brasa/#direto=1"]').count() === 1, `${onde}: o quadradinho do Brasa nao abre o jogo`);
     exigir(await p.locator('.figurinha a[href="/jogar/poeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Poeira nao abre o jogo`);
   }
@@ -66,16 +66,16 @@ async function pagina(caminho, nome, viewport) {
   if (nome === 'inicio') { // o filtro esconde o que nao funciona no aparelho
     exigir(await p.locator('.figurinha a[href="/jogar/cerejeira/#direto=1"]').count() === 1, `${onde}: o quadradinho do Cerejeira Drift nao abre o jogo`);
     await p.getByRole('button', { name: 'Celular', exact: true }).click();
-    exigir(await p.locator('.figurinha').count() === 2 && await p.locator('.vaga').count() === 0, `${onde}: o filtro de celular esta errado`);
-    await p.getByRole('button', { name: 'Todos', exact: true }).click(); exigir(await p.locator('.figurinha').count() === 3, `${onde}: o filtro nao voltou`);
+    exigir(await p.locator('.figurinha').count() === 3 && await p.locator('.vaga').count() === 0, `${onde}: o filtro de celular esta errado`);
+    await p.getByRole('button', { name: 'Todos', exact: true }).click(); exigir(await p.locator('.figurinha').count() === 4, `${onde}: o filtro nao voltou`);
     // Categoria, busca sem acento e favoritos, que passam para a frente e continuam depois de recarregar.
     const jogos = async () => (await p.locator('.figurinha h3').allTextContents()).join(), botao = n => p.locator('.procurar').getByRole('button', { name: n, exact: true }), busca = p.getByRole('searchbox');
     await botao('Corrida').click(); exigir(await jogos() === 'Poeira,Cerejeira Drift', `${onde}: categoria errada`); await botao('Todas').click();
     await busca.fill('ESTRATEGIA'); exigir(await jogos() === 'Brasa', `${onde}: a busca nao ignora acentos`);
-    await busca.fill('xadrez'); await p.getByText('Nenhum jogo combina').waitFor(); await p.getByRole('button', { name: 'Ver todos os jogos' }).click(); exigir(await p.locator('.figurinha').count() === 3 && await p.locator('.vaga').count() === 3, `${onde}: a busca nao voltou`);
+    await busca.fill('xadrez'); await p.getByText('Nenhum jogo combina').waitFor(); await p.getByRole('button', { name: 'Ver todos os jogos' }).click(); exigir(await p.locator('.figurinha').count() === 4 && await p.locator('.vaga').count() === 2, `${onde}: a busca nao voltou`);
     await botao('Favoritos').click(); await p.getByText('ainda não tem favoritos').waitFor(); await botao('Todas').click();
-    await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Poeira,Brasa,Cerejeira Drift' && new URL(p.url()).pathname === '/', `${onde}: o favorito nao foi para a frente`);
-    await p.reload(); await p.waitForFunction(() => document.querySelector('.figurinha h3').textContent === 'Poeira', null, { timeout: 5000 }); await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Brasa,Poeira,Cerejeira Drift', `${onde}: o favorito nao saiu`);
+    await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Poeira,Brasa,Cerejeira Drift,Mar Bravo' && new URL(p.url()).pathname === '/', `${onde}: o favorito nao foi para a frente`);
+    await p.reload(); await p.waitForFunction(() => document.querySelector('.figurinha h3').textContent === 'Poeira', null, { timeout: 5000 }); await p.getByRole('button', { name: 'Poeira nos favoritos' }).click(); exigir(await jogos() === 'Brasa,Poeira,Cerejeira Drift,Mar Bravo', `${onde}: o favorito nao saiu`);
     exigir(await p.locator('.provas li:visible').count() === (celular ? 2 : 3), `${onde}: desafios errados para o aparelho`);
   }
   const d = await p.evaluate(largura => ({
@@ -125,7 +125,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }));
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.hoje.map(l => [l.jogo, l.vezes]));
@@ -152,6 +152,9 @@ try {
   exigir((await jogadas()).poeira === 4, 'a partida do Poeira nao foi contada');
   exigir(!(await p.evaluate(() => '__poeira' in window)), 'poeira publicado com atalhos de teste');
   exigir(!erros.length, `poeira publicado: ${erros.join(' | ')}`);
+  // O Mar Bravo publicado: abre direto, conta a partida e vira o ultimo jogo.
+  await p.goto(base + '/jogar/mar-bravo/#direto=1'); await p.locator('#hud').waitFor({ timeout: 60000 });
+  exigir((await jogadas())['mar-bravo'] === 1 && await p.evaluate(() => localStorage.getItem('jogarena.ultimo') === 'mar-bravo' && !('__mar' in window)), 'mar-bravo publicado: partida nao contada ou com atalhos de teste'); exigir(!erros.length, `mar-bravo publicado: ${erros.join(' | ')}`);
   // O Cerejeira Drift publicado: todos os arquivos existem e, com placa de video, a pista abre com as regras do site.
   const listaCerejeira = readdirSync(join(raiz, 'public/jogar/cerejeira/assets')); exigir(listaCerejeira.length > 150, 'faltam arquivos do cerejeira');
   if (!process.env.SEM_GPU) {

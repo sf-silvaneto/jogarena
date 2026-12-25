@@ -3,6 +3,7 @@ import { Brasa } from './paginas/Brasa';
 import { Cartas } from './paginas/Cartas';
 import { Cerejeira } from './paginas/Cerejeira';
 import { Inicio } from './paginas/Inicio';
+import { MarBravo } from './paginas/MarBravo';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { Poeira } from './paginas/Poeira';
 import { Privacidade } from './paginas/Privacidade';
@@ -45,6 +46,11 @@ export const paginas: Record<string, Pagina> = {
     Componente: Cerejeira, arquivo: 'jogos/cerejeira/index.html', endereco: '/jogos/cerejeira/', capa: 'img/capa-cerejeira-link.jpg', capaTexto: 'Cena do jogo Cerejeira Drift: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
     titulo: 'Cerejeira Drift: como jogar | Jogarena',
     descricao: 'Comandos e requisitos de Cerejeira Drift, jogo grátis de derrapagem em 3D para computador.',
+  },
+  marBravo: {
+    Componente: MarBravo, arquivo: 'jogos/mar-bravo/index.html', endereco: '/jogos/mar-bravo/', capa: 'img/capa-mar-bravo-link.jpg', capaTexto: 'Cena do jogo Mar Bravo: um barco azul e vermelho em um temporal, com um farol ao fundo',
+    titulo: 'Mar Bravo: como jogar | Jogarena',
+    descricao: 'Comandos e dicas de Mar Bravo, jogo grátis de resgate no mar em 3D no navegador.',
   },
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
