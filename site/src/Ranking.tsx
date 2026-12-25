@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { lerValor, type Jogo } from '../../jogos/album';
-import type { PeriodoDoRanking, RespostaRanking } from '../../servidor/ranking';
+import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ranking';
 import { Avatar } from './Avatar';
-import { esquecer, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
+import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { jogos, type JogoPronto } from './jogos';
 
 type Qual = 'geral' | Jogo;
@@ -18,7 +18,9 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 5
     let vale = true;
     const mudar = (e: Estado) => { if (vale) setVindos(v => ({ ...v, [periodo]: e })); };
     const buscar = () => {
-      fetch(`/api/ranking?lista=${qual}&periodo=${periodo}&primeiros=${primeiros}`)
+      // Quem entrou no ranking manda o código do aparelho, para o servidor dizer em que lugar está.
+      const codigo = ler('jogarena.jogador');
+      fetch(`/api/ranking?lista=${qual}&periodo=${periodo}&primeiros=${primeiros}`, codigo ? { headers: { 'x-jogador': codigo } } : undefined)
         .then(async r => {
           if (!r.ok) throw new Error(String(r.status));
           return (await r.json()) as RespostaRanking;
@@ -35,6 +37,22 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 5
   }, [vez, qual, periodo, primeiros]);
   const estado: Estado = vindos[periodo] ?? { fase: 'carregando' };
   return { estado, atualizar: useCallback(() => { setVindos({}); setVez(v => v + 1); }, []) };
+}
+
+function LinhaDoPlacar({ qual, linha: l, eu, fora }: { qual: Qual; linha: Linha; eu: boolean; fora?: boolean }) {
+  return (
+    <li className={eu ? (fora ? 'eu fora' : 'eu') : undefined}>
+      <span className="lugar">{l.posicao}º</span>
+      <Avatar valor={l.avatar} tamanho={40} />
+      <span className="nome"><span translate="no">{l.apelido}</span>{eu && ' (você)'}</span>
+      <span className="onda">{qual === 'geral' ? <>{l.pontos.toLocaleString('pt-BR')} pontos<small>{l.jogos === 1 ? 'em 1 jogo' : `em ${l.jogos} jogos`}</small></> : lerValor(qual, l.pontos)}</span>
+    </li>
+  );
+}
+const unidades: Partial<Record<Qual, [string, string]>> = { brasa: ['onda', 'ondas'], 'mar-bravo': ['pescador', 'pescadores'] };
+function quantoFalta(qual: Qual, n: number): string {
+  const [um, varios] = unidades[qual] ?? ['ponto', 'pontos'];
+  return n === 1 ? `Falta 1 ${um}` : `Faltam ${n.toLocaleString('pt-BR')} ${varios}`;
 }
 
 /** Os botões de período e a lista. */
@@ -56,19 +74,13 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
       )}
       <div aria-live="polite">
         {estado.fase === 'pronto' && (estado.dados.lista.length ? (
-          <ol className="placar" role="list">
-            {estado.dados.lista.map(l => {
-              const eu = meu === l.apelido;
-              return (
-                <li key={l.apelido} className={eu ? 'eu' : undefined}>
-                  <span className="lugar">{l.posicao}º</span>
-                  <Avatar valor={l.avatar} tamanho={40} />
-                  <span className="nome"><span translate="no">{l.apelido}</span>{eu && ' (você)'}</span>
-                  <span className="onda">{qual === 'geral' ? <>{l.pontos.toLocaleString('pt-BR')} pontos<small>{l.jogos === 1 ? 'em 1 jogo' : `em ${l.jogos} jogos`}</small></> : lerValor(qual, l.pontos)}</span>
-                </li>
-              );
-            })}
-          </ol>
+          <>
+            <ol className="placar" role="list">
+              {estado.dados.lista.map(l => <LinhaDoPlacar key={l.apelido} qual={qual} linha={l} eu={meu === l.apelido} />)}
+              {estado.dados.eu && <LinhaDoPlacar qual={qual} linha={estado.dados.eu} eu fora />}
+            </ol>
+            {estado.dados.eu && <p className="falta">{quantoFalta(qual, estado.dados.eu.faltam)} para você passar o {estado.dados.eu.posicao - 1}º lugar.</p>}
+          </>
         ) : <p className="vazio">Ninguém entrou nesta lista {quando && `${quando} `}ainda. Jogue o desafio do dia e comece você.</p>)}
       </div>
     </div>

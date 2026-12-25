@@ -54,7 +54,7 @@ export function Privacidade() {
         <ul>
           <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, o seu avatar e o seu melhor resultado em cada jogo, que ficam visíveis para todos nas listas de hoje, da semana, do mês e desde o começo;</li>
           <li>o dia, a hora e a duração da melhor partida de cada dia, que só nós vemos;</li>
-          <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
+          <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você ver a sua posição e melhorar ou apagar os seus pontos.</li>
         </ul>
         <p>Como há uma lista desde o começo, guardamos isso enquanto você continuar enviando pontos. Depois de um ano sem enviar, apagamos tudo. Quem entrou até 25 de dezembro de 2026 e não enviar mais nada sai em sete dias, como dizia esta página. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
         <p>Para barrar abusos no ranking, nos códigos e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>

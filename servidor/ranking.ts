@@ -18,8 +18,8 @@ export interface Linha { posicao: number; apelido: string; pontos: number; avata
 /** Os do pedido do dono: sem o ano, que os mais jogados têm. */
 export const PERIODOS_DO_RANKING = ['hoje', 'semana', 'mes', 'tudo'] as const satisfies readonly Periodo[];
 export type PeriodoDoRanking = (typeof PERIODOS_DO_RANKING)[number];
-/** "mais" diz que há gente além dos que aparecem. */
-export interface RespostaRanking { ligado: boolean; mais: boolean; lista: Linha[] }
+/** "mais" diz que há gente além dos que aparecem. "eu" só vem para quem está no ranking e fora da lista; "faltam" é quanto precisa para passar a pessoa da frente. */
+export interface RespostaRanking { ligado: boolean; mais: boolean; lista: Linha[]; eu?: Linha & { faltam: number } }
 
 const JOGOS_DO_RANKING: Jogo[] = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'];
 /** Conta sem uso e pessoa do ranking sem enviar pontos por um ano são apagadas. */
@@ -225,17 +225,31 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   return responder({ ligado: true, conferindo: false, dia: p.dia, apelido, ...noJogo, geral: noGeral }, 201);
 }, { chave: 'RANKING' });
 
-/** GET /api/ranking?lista=poeira&periodo=semana&primeiros=10. Sem nada, os 50 primeiros de hoje no geral. */
+/** A linha de quem ficou fora dos primeiros. Só lê do lugar da pessoa para cima, para caber no plano gratuito. */
+async function minhaLinha(banco: Banco, periodo: string, lista: string, quem: string): Promise<RespostaRanking['eu']> {
+  const eu = await banco.prepare(`SELECT apelido, r.pontos, avatar, r.jogos, r.quando FROM recordes r JOIN perfis USING (jogador)
+    WHERE r.periodo = ? AND r.lista = ? AND r.jogador = ? AND removida = 0`).bind(periodo, lista, quem).first<Omit<Linha, 'posicao'> & { quando: number }>();
+  if (!eu) return undefined;
+  const { quando, ...linha } = eu;
+  // No empate, fica na frente quem chegou primeiro: para passar, é preciso um a mais.
+  const frente = await banco.prepare(`SELECT COUNT(*) AS gente, MIN(r.pontos) AS pontos FROM recordes r JOIN perfis USING (jogador)
+    WHERE r.periodo = ?1 AND r.lista = ?2 AND r.pontos >= ?3 AND (r.pontos > ?3 OR r.quando < ?4) AND removida = 0`).bind(periodo, lista, eu.pontos, quando).first<{ gente: number; pontos: number | null }>();
+  return { ...linha, avatar: limparAvatar(eu.avatar), posicao: (frente?.gente ?? 0) + 1, faltam: (frente?.pontos ?? eu.pontos) - eu.pontos + 1 };
+}
+
+/** GET /api/ranking?lista=poeira&periodo=semana&primeiros=10. Sem nada, os 50 primeiros de hoje no geral. O código do aparelho vem no cabeçalho x-jogador, nunca no endereço. */
 export const verRanking = atender({ ligado: false, mais: false, lista: [] } satisfies RespostaRanking, async ({ request }, banco) => {
   const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje')), qual = ['geral', ...JOGOS_DO_RANKING].find(l => l === (q.get('lista') ?? 'geral'));
   if (!periodo || !qual) throw new Falha(400, 'dados', 'Esta lista não existe.');
   const quantos = [5, 10].find(n => String(n) === q.get('primeiros')) ?? TAMANHO_DA_LISTA;
   await aceitarConferidas(banco);
   // O código embaralhado de cada pessoa não sai do servidor.
-  const { results } = await banco.prepare(`SELECT apelido, r.pontos, avatar, r.jogos FROM recordes r JOIN perfis USING (jogador)
-    WHERE r.periodo = ? AND r.lista = ? AND removida = 0 ORDER BY r.pontos DESC, r.quando LIMIT ${quantos + 1}`).bind(chaves(diaDeHoje(Date.now()))[periodo], qual).all<Omit<Linha, 'posicao'>>();
-  const lista = results.slice(0, quantos).map((x, i) => ({ ...x, avatar: limparAvatar(x.avatar), posicao: i + 1 }));
-  return responder({ ligado: true, mais: results.length > quantos, lista } satisfies RespostaRanking);
+  const chave = chaves(diaDeHoje(Date.now()))[periodo], codigo = request.headers.get('x-jogador'), quem = codigoValido(codigo) ? await resumo(`jogarena|${codigo}`) : '';
+  const { results } = await banco.prepare(`SELECT jogador, apelido, r.pontos, avatar, r.jogos FROM recordes r JOIN perfis USING (jogador)
+    WHERE r.periodo = ? AND r.lista = ? AND removida = 0 ORDER BY r.pontos DESC, r.quando LIMIT ${quantos + 1}`).bind(chave, qual).all<Omit<Linha, 'posicao'> & { jogador: string }>();
+  const primeiros = results.slice(0, quantos), lista = primeiros.map(({ jogador: _, ...x }, i) => ({ ...x, avatar: limparAvatar(x.avatar), posicao: i + 1 }));
+  const eu = quem && results.length > quantos && !primeiros.some(x => x.jogador === quem) ? await minhaLinha(banco, chave, qual, quem) : undefined;
+  return responder({ ligado: true, mais: results.length > quantos, lista, eu } satisfies RespostaRanking);
 }, { chave: 'RANKING' });
 
 /** Só quem tem o código, que está no aparelho, apaga os próprios pontos. Funciona também com o ranking fechado. */

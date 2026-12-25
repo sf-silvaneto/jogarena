@@ -36,7 +36,7 @@ export function assinar(avisar: () => void) {
     clearInterval(relogio);
   };
 }
-function ler(chave: string): string {
+export function ler(chave: string): string {
   try {
     return localStorage.getItem(chave) ?? '';
   } catch {

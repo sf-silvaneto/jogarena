@@ -248,6 +248,9 @@ a.botao.escuro:hover{background:var(--suave)}
 .placar .nome{flex:1;overflow-wrap:anywhere}
 .placar .onda{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
 .placar .eu{border-radius:8px;border-color:transparent;background:var(--tinta);color:var(--fundo);font-weight:700}
+/* quem está fora dos primeiros: linha separada da lista */
+.placar .fora{margin-top:14px}
+.falta{margin:10px 0 0;padding-inline:10px;font-weight:650}
 .texto .placar{margin-top:24px}
 .vazio{padding:11px 0}
 .sair{margin-top:20px}
