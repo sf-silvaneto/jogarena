@@ -27,6 +27,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #85 | Quem entra no ranking ganha um botão para chamar amigos no WhatsApp, com o lugar e o mesmo desafio |
 | 2026-12-25 | #83 | Ranking vazio convida a pessoa a ser a primeira e abre o desafio do dia |
 | 2026-12-25 | #81 | Quem está fora dos primeiros do ranking vê a própria posição e quanto falta para passar a pessoa da frente |
 | 2026-12-25 | #79 | Ranking nos quatro jogos e geral, por dia, semana, mês e desde o começo; a privacidade não cita mais a região do banco |

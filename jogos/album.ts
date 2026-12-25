@@ -84,6 +84,13 @@ export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, d
 export const conviteDoMar = (salvos: number, dia: number | null): string =>
   `https://wa.me/?text=${encodeURIComponent(`Resgatei ${lerValor('mar-bravo', salvos)} no Mar Bravo. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)}`
 
+/** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
+export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
+  const nome = { brasa: 'Brasa', poeira: 'Poeira', cerejeira: 'Cerejeira Drift', 'mar-bravo': 'Mar Bravo' }[jogo], onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
+  const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
+  return `https://wa.me/?text=${encodeURIComponent(`Estou em ${posicao}º lugar hoje no ranking do ${nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${onde}${link}`)}`
+}
+
 let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
 const ler = (chave: string): string => { try { return localStorage.getItem(chave) ?? '' } catch { return '' } }
 const gravar = (chave: string, valor: string): void => { try { localStorage.setItem(chave, valor) } catch { /* idem */ } }

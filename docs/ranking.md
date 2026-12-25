@@ -35,6 +35,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 - **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
 - **Onde aparece:** a geral, na página inicial e em `/ranking/`; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
 - **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
+- **Chamar amigos:** depois de entrar, `conviteDoRanking` (`jogos/album.ts`) monta a mensagem com o lugar e o mesmo desafio, sem o apelido. Quando a pontuação fica para conferir, o botão não aparece.
 - **Lista vazia:** convida a ser a primeira pessoa (`Convite`). Na página do jogo, o botão abre o desafio dele; no geral, leva à escolha do jogo.
 - **Sua posição:** quem está no ranking e fora dos primeiros vê a própria linha embaixo da lista (`minhaLinha`). O código vai no cabeçalho, nunca no endereço, para não ficar em histórico. No empate, fica na frente quem chegou primeiro, então falta sempre um a mais.
 - **Nos jogos:** `jogos/ranking.ts` e `ranking.css` fazem a tela no Poeira, no Cerejeira Drift e no Mar Bravo; o Brasa usa `64-ranking.js`. Jogo novo entra em `JOGOS_DO_RANKING` e em `suspeita`.

@@ -12,4 +12,5 @@
 #rk-aviso:not(:empty){padding-top:8px}
 #ranking a{color:#fff;text-underline-offset:3px}
 #rk-ver{display:inline-flex;align-items:center;min-height:44px}
+#ranking #rk-chamar{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:0 16px;border-radius:6px;background:#ffc933;color:#2b0f3a;font-weight:750;text-decoration:none}
 #ranking :focus-visible{outline:3px solid #fff;outline-offset:3px}

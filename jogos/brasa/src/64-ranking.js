@@ -32,7 +32,7 @@ const RANK = (() => {
   const aviso = t => { $('rk-aviso').textContent = t; };
   T.oferecer = r => {
     onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
-    $('rk-escolha').hidden = false; $('rk-ver').hidden = true; aviso('');
+    $('rk-escolha').hidden = false; $('rk-ver').hidden = $('rk-chamar').hidden = true; aviso('');
   };
   const trocar = () => { i = (i + 1) % nomes.length; $('rk-nome').value = nomes[i]; };
   T.init = () => {
@@ -48,7 +48,11 @@ const RANK = (() => {
           partida = null; $('rk-escolha').hidden = true; $('rk-ver').hidden = false;
           gravar('jogarena.apelido', corpo.dia + ':' + (corpo.apelido || nome)); gravar('jogarena.nome', corpo.apelido || nome);
           aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.pontos + '. No geral, em ' + corpo.geral.posicao + 'º.');
-          $('rk-ver').focus({ preventScroll: true }); return;
+          if (!corpo.conferindo) {
+            // Este convite diz o lugar e fica no lugar do outro, que volta no proximo resultado.
+            $('rk-chamar').href = ALBUM.conviteDoRanking('brasa', corpo.posicao, corpo.pontos, corpo.dia); $('rk-chamar').hidden = false; $('desafiar').hidden = true;
+          }
+          $(corpo.conferindo ? 'rk-ver' : 'rk-chamar').focus({ preventScroll: true }); return;
         }
         if (corpo.erro.codigo === 'partida') $('rk-escolha').hidden = true;
         if (corpo.erro.codigo === 'apelido' || corpo.erro.codigo === 'apelido-ocupado') $('rk-nome').focus({ preventScroll: true });

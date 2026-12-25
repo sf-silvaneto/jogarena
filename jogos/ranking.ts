@@ -1,6 +1,6 @@
 // Oferta de entrar no ranking do dia, na tela de resultado do Poeira, do Cerejeira Drift e do Mar Bravo. O Brasa tem a sua (64-ranking.js).
 // So conversa com o servidor nas partidas do desafio de hoje, e so mostra a pontuacao de quem tocar em entrar.
-import { diaDeHoje, lerValor, type Jogo } from './album.ts'
+import { conviteDoRanking, diaDeHoje, lerValor, type Jogo } from './album.ts'
 import './ranking.css'
 
 interface Lugar { posicao: number; total: number; pontos: number }
@@ -28,13 +28,13 @@ export function criarRanking(jogo: Exclude<Jogo, 'brasa'>, depoisDe: HTMLElement
 <input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
 <button id="rk-trocar" type="button">Sugerir outro</button><button id="rk-entrar" type="button">Entrar no ranking</button>
 <p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p></div>
-<p id="rk-aviso" role="status"></p><a id="rk-ver" href="/jogos/${jogo}/#ranking" hidden>Ver o ranking</a>`
+<p id="rk-aviso" role="status"></p><a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a><a id="rk-ver" href="/jogos/${jogo}/#ranking" hidden>Ver o ranking</a>`
   depoisDe.after(el)
   const $ = <E extends HTMLElement>(id: string) => el.querySelector<E>('#' + id)!
-  const nome = $<HTMLInputElement>('rk-nome'), entrar = $<HTMLButtonElement>('rk-entrar'), escolha = $('rk-escolha'), ver = $('rk-ver')
+  const nome = $<HTMLInputElement>('rk-nome'), entrar = $<HTMLButtonElement>('rk-entrar'), escolha = $('rk-escolha'), ver = $('rk-ver'), chamar = $<HTMLAnchorElement>('rk-chamar')
   const aviso = (t: string) => { $('rk-aviso').textContent = t }
   let vez = 0, partida = '', nomes: string[] = [], i = 0, pontos = 0, noFim = false
-  const mostrar = () => { el.hidden = !partida || pontos < 1; escolha.hidden = false; ver.hidden = true; aviso('') }
+  const mostrar = () => { el.hidden = !partida || pontos < 1; escolha.hidden = false; ver.hidden = chamar.hidden = true; aviso('') }
 
   $('rk-trocar').addEventListener('click', () => { i = (i + 1) % nomes.length; nome.value = nomes[i]!; aviso('Nome sugerido: ' + nomes[i]) })
   // Escrever nao pode mexer no jogo atras da tela.
@@ -51,7 +51,12 @@ export function criarRanking(jogo: Exclude<Jogo, 'brasa'>, depoisDe: HTMLElement
         partida = ''; escolha.hidden = true; ver.hidden = false
         gravar('jogarena.apelido', `${r.dia}:${ficou}`); gravar('jogarena.nome', ficou)
         aviso(r.conferindo || !r.geral ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : `Você está em ${r.posicao}º lugar hoje, com ${lerValor(jogo, r.pontos!)}. No geral, em ${r.geral.posicao}º.`)
-        ver.focus({ preventScroll: true }); return
+        if (!r.conferindo && r.posicao && r.pontos && r.dia) {
+          // Este convite diz o lugar e fica no lugar do outro, que volta no proximo resultado.
+          chamar.href = conviteDoRanking(jogo, r.posicao, r.pontos, r.dia); chamar.hidden = false
+          const outro = document.getElementById('desafiar'); if (outro) outro.hidden = true
+        }
+        (chamar.hidden ? ver : chamar).focus({ preventScroll: true }); return
       }
       if (r.erro?.codigo === 'partida') escolha.hidden = true
       if (r.erro?.codigo.startsWith('apelido')) nome.focus({ preventScroll: true })
