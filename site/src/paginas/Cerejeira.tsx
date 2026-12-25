@@ -20,7 +20,7 @@ export function Cerejeira() {
         <Topo />
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
           <h1 className="longo" translate="no">Cerejeira Drift</h1>
-          <p>Uma volta ao pé da montanha, entre o lago e a mata. Quanto mais você derrapa, mais pontos faz.</p>
+          <p>{cerejeira.resumo}</p>
           <Selos onde={cerejeira.onde} />
           <div className="acoes"><a className="botao" href="/jogar/cerejeira/#direto=1">Jogar</a></div>
         </main>

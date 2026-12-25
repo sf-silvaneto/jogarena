@@ -17,7 +17,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 
 ## O que vem agora
 
-1. Testar em Android, iPhone e controle de verdade.
+1. Testar em Android e iPhone de verdade.
 2. Pedir a classificação indicativa dos três jogos.
 3. Ligar o banco e mostrar o Mais jogados.
 4. [Barco na tempestade](jogos/barco.md): escolher o objetivo e o nome, e seguir para a fase 2.
@@ -28,6 +28,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-24 | #39 | Controle sai do "em teste" e os resumos dos jogos seguem um padrão |
 | 2026-12-24 | #35 | Quarto jogo analisado, sem código ainda: Barco na tempestade |
 | 2026-12-24 | #32 | Índice da documentação, este progresso, uma ficha por jogo e o caminho de um jogo em oito fases |
 | 2026-12-24 | #31 | Brasa: velocidade e zoom pelo controle; X e Y não agem com o menu aberto |
