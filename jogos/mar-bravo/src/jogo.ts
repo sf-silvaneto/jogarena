@@ -18,7 +18,7 @@ import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarTutorial } from '../../tutorial.ts';
-import { cartaDoDia, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
+import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
@@ -241,7 +241,7 @@ function comecar() {
   let ultimo = 0;
   // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela.
   const quadro = (agora: number) => { const menu = fase !== 'jogo'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms); };
-  if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.`;
+  if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.${cartaNoConvite('mar-bravo', DIA)}`;
   else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = false; }

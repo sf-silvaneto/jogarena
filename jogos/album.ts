@@ -43,6 +43,12 @@ export function desafioDe(jogo: Jogo, dia: number): { meta: number; largada: num
   return { meta: METAS[jogo][(dia + passo) % 4]!, largada: jogo === 'brasa' || jogo === 'mar-bravo' ? 0 : ((dia * 5 + passo) % 7) / 7 }
 }
 export const lerValor = (jogo: Jogo, n: number): string => jogo === 'brasa' ? `onda ${n}` : jogo === 'mar-bravo' ? `${n} ${n === 1 ? 'pescador' : 'pescadores'}` : `${n.toLocaleString('pt-BR')} pontos`
+/** No convite de um amigo para o desafio de hoje: a meta que da a carta, que nao e a marca do amigo. Vazio em outro dia. */
+export function cartaNoConvite(jogo: Jogo, dia: number): string {
+  if (!dia || dia !== diaDeHoje()) return ''
+  const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
+  return ` ${jogo === 'brasa' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
+}
 /** Convite das corridas. O do Brasa fica em 63-partida.js e site/src/desafio.ts. */
 export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, dia: number | null): string {
   const nome = jogo === 'poeira' ? 'no Poeira' : 'no Cerejeira Drift', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''

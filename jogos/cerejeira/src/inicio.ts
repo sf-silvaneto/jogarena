@@ -1,6 +1,6 @@
 // Abertura: aviso no celular, mapa visto de cima e carga da pista. O jogo em 3D so entra depois, em jogo.ts.
 import './jogo.css'
-import { cartaDoDia, diaDeHoje } from '../../album.ts'
+import { cartaDoDia, cartaNoConvite, diaDeHoje } from '../../album.ts'
 import { criarTutorial } from '../../tutorial.ts'
 import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
@@ -79,7 +79,7 @@ function comecar() {
   if (celular) return avisar()
   if (!document.createElement('canvas').getContext('webgl2'))
     return avisar('Este navegador não abre o jogo em 3D', 'Atualize o navegador ou ligue a aceleração de vídeo nas configurações dele.', 'Escolher outro jogo', '/')
-  if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`; $('convite').hidden = false }
+  if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('cerejeira', DIA)}`; $('convite').hidden = false }
   else if (DIA) { $('convite').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${numero(DESAFIO.meta)} pontos largando daqui e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${numero(DESAFIO.meta)} pontos largando daqui. Este não dá mais carta.`; $('convite').hidden = false }
   else if (Number(ler('cerejeira.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('cerejeira.recorde')))} pontos`; $('convite').hidden = false }
   const fim = tempoAcabou()

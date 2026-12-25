@@ -43,6 +43,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 | `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
 | `paginas/` | O conteúdo de cada página |
 | `Moldura.tsx`, `site.css` | Topo, rodapé e estilo |
+| `public/aviso.js` | Faixa com "Tentar de novo" quando o programa ou o estilo do site não chega. `cliente.tsx` avisa que abriu |
 | `tema.ts` e `public/tema.js` | Tema claro e escuro. O segundo roda antes de a página aparecer, para não piscar |
 | `desafio.ts`, `terras.ts` | Desafio do dia e o que fica guardado no aparelho |
 | `cliente.tsx`, `gerar.tsx` | Entrada no navegador e geração do HTML |
