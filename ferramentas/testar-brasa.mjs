@@ -132,7 +132,10 @@ async function aparelho() {
   await pausar(true); await p.evaluate(d => { localStorage.setItem('jogarena.limite', '5'); localStorage.setItem('jogarena.tempo', `${d}:400:0`); __cw.G.paused = false; }, Math.floor((Date.now() - 3 * 3600000) / 86400000)); await andar(.2);
   const ordem = await p.evaluate(() => ['esgotou', 'mais-tempo', 'encerrar', 'sair'].map(i => { const r = document.getElementById(i).getBoundingClientRect(); return [r.top, r.bottom, r.left]; })); await p.screenshot({ path: join(fotos, 'limite-568.png') });
   exigir(ordem.every(r => r[0] >= 0 && r[1] <= 320) && ordem[0][1] <= ordem[1][0] && ordem[1][2] < ordem[2][2], 'a pausa do limite saiu do lugar deitada: ' + JSON.stringify(ordem));
-  await c.close(); console.log('ok  brasa: tela acesa so na partida e vibracao que desliga');
+  // Girar na partida pausa; na abertura, nao.
+  await p.evaluate(() => { localStorage.removeItem('jogarena.limite'); }); await abrirJogo(); await p.setViewportSize({ width: 320, height: 568 }); await p.waitForTimeout(300); exigir(!(await p.evaluate(() => __cw.G.paused)), 'girar pausou a abertura');
+  await p.tap('#jogar'); await andar(4); exigir(!(await p.evaluate(() => __cw.G.paused)), 'a partida comecou pausada'); await p.setViewportSize({ width: 568, height: 320 }); await p.waitForFunction(() => __cw.G.paused, null, { timeout: 8000 }).catch(() => { throw new Error('girar nao pausou a partida'); });
+  await c.close(); console.log('ok  brasa: tela acesa so na partida, vibracao que desliga e girar pausa');
 }
 // Partida so com o teclado: comecar, andar pelas bases, construir, vender e pausar, sem encostar no mouse.
 async function teclado() {

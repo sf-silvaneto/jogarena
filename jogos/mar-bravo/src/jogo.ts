@@ -181,6 +181,8 @@ function comecar() {
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
+  // Girar o celular muda os botoes de lugar no meio da partida: pausa, e a pessoa volta quando estiver pronta.
+  matchMedia('(orientation:portrait)').addEventListener?.('change', () => { if (cmd.toque && jogando()) { pausar(true); desenhar(0); } });
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { if (jogando()) pausar(true); else som.pause(true); } else if (pausado) desenhar(0); else som.pause(false); });
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
   /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */

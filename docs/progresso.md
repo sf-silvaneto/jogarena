@@ -27,6 +27,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #67 | Girar o celular pausa a partida, botões do Poeira não se encostam em tela estreita e as corridas explicam quando a sequência acaba |
 | 2026-12-25 | #65 | Mar Bravo sai do "em teste" no celular; Mais jogados no ar |
 | 2026-12-25 | #63 | Tempo de jogo mostra quanto falta e aceita 5 e 10 minutos; Brasa deixa desligar a vibração e a tela apagar na pausa |
 | 2026-12-25 | #61 | Brasa só pelo teclado; Poeira e Cerejeira Drift mostram a porcentagem da volta, avisam antes do tempo máximo e dizem quanto falta para a próxima medalha |

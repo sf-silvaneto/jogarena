@@ -71,7 +71,8 @@ async function telas() {
     for (let i = 0; i < 6; i++) { await p.evaluate(() => __mar.robo(9)); await passar(p, .1); await conferirTela(p, `${l}x${a}`, PAINEL); }
     await p.screenshot({ path: join(fotos, `mar-tela-${l}.png`) }); await fim();
   }
-  console.log('ok  mar-bravo em telas pequenas');
+  const { p, fim } = await abrir({ width: 390, height: 844 }, true); await p.tap('#jogar'); await passar(p, .2); await p.setViewportSize({ width: 844, height: 390 }); await p.locator('#continuar').waitFor({ timeout: 8000 }).catch(() => { throw new Error('girar nao pausou o barco'); }); await p.screenshot({ path: join(fotos, 'mar-girou.png') }); await fim();
+  console.log('ok  mar-bravo em telas pequenas, e girar pausa');
 }
 async function dia() { // mesmos botes para todos, vencer da a carta, e o link de outro dia nao vale
   const hoje = Math.floor((Date.now() - 3 * 3600000) / 86400000), inicio = async (d, extra = '') => { const o = await abrir({ width: 390, height: 844 }, true, `&dia=${d}${extra}`); const texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); const b = await o.p.evaluate(() => __mar.botes().map(b => [b.x, b.z, b.gente])); await passar(o.p, .2); return { ...o, texto, b: JSON.stringify(b) }; };

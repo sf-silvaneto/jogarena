@@ -153,3 +153,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #59 | Volta pausado de outro aplicativo; erro no meio da partida ou placa de vídeo que para mostra o que fazer |
 | 2026-12-25 | #61 | Partida inteira só pelo teclado: setas e Enter escolhem, WASD move o mapa, Esc pausa |
 | 2026-12-25 | #63 | Vibração que desliga na pausa, e tela acesa só com a partida andando |
+| 2026-12-25 | #67 | Girar o celular no meio da partida pausa |
