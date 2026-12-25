@@ -241,6 +241,7 @@ a.botao.escuro:hover{background:var(--suave)}
 .placar small{display:block;font-size:14px;font-weight:500}
 .mais-jogados a.nome{display:flex;align-items:center;min-height:44px;color:inherit}
 .ranking .ajuda{grid-column:2;justify-self:start}
+.sob-placar{grid-column:2;margin-top:8px}
 .placar{margin:0;padding:0;list-style:none}
 .placar li{display:flex;align-items:center;gap:6px 14px;padding:11px 10px;border-bottom:2px solid var(--risco);font-size:18px;line-height:1.3}
 .placar .lugar{flex:none;min-width:2.2em;font-weight:750;font-variant-numeric:tabular-nums}
@@ -339,7 +340,7 @@ details p{max-width:42em;padding-bottom:20px}
   .numeros{gap:10px;padding:18px 16px}
   .numeros dt{font-size:15px}
   .ranking{grid-template-columns:minmax(0,1fr)}
-  .ranking .ajuda{grid-column:1}
+  .ranking .ajuda,.sob-placar{grid-column:1}
   .topo{gap:4px;padding-block:8px}
   .marca{gap:8px;font-size:27px}
   .topo nav a{padding:0 7px}

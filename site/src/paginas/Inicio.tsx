@@ -2,7 +2,7 @@ import { Album, Continuar } from '../Album';
 import { DesafioDoDia } from '../DesafioDoDia';
 import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
-import { RankingDeHoje } from '../Ranking';
+import { RankingGeral } from '../Ranking';
 
 const perguntas = [
   { p: 'É grátis mesmo?', r: 'É. Não há cadastro, compra nem propaganda.' },
@@ -25,7 +25,7 @@ export function Inicio() {
           </div>
           <Continuar />
           <DesafioDoDia />
-          <RankingDeHoje />
+          <RankingGeral />
           <Album />
           <MaisJogados />
         </div>

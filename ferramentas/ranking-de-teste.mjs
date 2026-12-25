@@ -14,5 +14,5 @@ export async function entrarNoRanking(p, jogo, pontos, envios, fotos) {
   await p.locator('#rk-entrar').click(); await p.getByText('Você está em 2º lugar').waitFor({ timeout: 5000 });
   const e = envios.find(e => e.rota === 'pontos')?.corpo, c = envios.find(e => e.rota === 'partidas')?.corpo;
   exigir(c?.jogo === jogo && e?.pontos === pontos && e.apelido === 'Rapaz Mimado' && /^[0-9a-f]{32}$/.test(e.jogador), `envio errado: ${JSON.stringify([c, e])}, esperava ${pontos}`);
-  exigir(await p.isHidden('#rk-escolha') && await p.getAttribute('#rk-ver', 'href') === `/ranking/#${jogo}` && await p.evaluate(() => localStorage.getItem('jogarena.nome')) === 'Rapaz Mimado', 'depois de entrar, a tela ficou errada');
+  exigir(await p.isHidden('#rk-escolha') && await p.getAttribute('#rk-ver', 'href') === `/jogos/${jogo}/#ranking` && await p.evaluate(() => localStorage.getItem('jogarena.nome')) === 'Rapaz Mimado', 'depois de entrar, a tela ficou errada');
 }

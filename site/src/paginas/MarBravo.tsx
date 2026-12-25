@@ -1,6 +1,7 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { marBravo } from '../jogos';
+import { RankingDoJogo } from '../Ranking';
 import { Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
@@ -46,6 +47,8 @@ export function MarBravo() {
           ))}
         </div>
       </section>
+
+      <RankingDoJogo jogo={marBravo} />
 
       <section className="faixa final">
         <h2>Quantos pescadores você resgata?</h2>

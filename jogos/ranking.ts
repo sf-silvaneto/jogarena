@@ -28,7 +28,7 @@ export function criarRanking(jogo: Exclude<Jogo, 'brasa'>, depoisDe: HTMLElement
 <input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
 <button id="rk-trocar" type="button">Sugerir outro</button><button id="rk-entrar" type="button">Entrar no ranking</button>
 <p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p></div>
-<p id="rk-aviso" role="status"></p><a id="rk-ver" href="/ranking/#${jogo}" hidden>Ver o ranking</a>`
+<p id="rk-aviso" role="status"></p><a id="rk-ver" href="/jogos/${jogo}/#ranking" hidden>Ver o ranking</a>`
   depoisDe.after(el)
   const $ = <E extends HTMLElement>(id: string) => el.querySelector<E>('#' + id)!
   const nome = $<HTMLInputElement>('rk-nome'), entrar = $<HTMLButtonElement>('rk-entrar'), escolha = $('rk-escolha'), ver = $('rk-ver')

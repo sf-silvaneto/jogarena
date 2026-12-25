@@ -15,12 +15,11 @@ export interface Contexto {
 }
 /** "pontos" é a onda no Brasa, os pontos nas corridas e os pescadores no Mar Bravo; no geral, a soma dos dias e dos jogos. "jogos" diz em quantos jogos. */
 export interface Linha { posicao: number; apelido: string; pontos: number; avatar: string; jogos: number }
-/** "mais" diz que há gente além dos que aparecem. */
-export interface Tabela { mais: boolean; lista: Linha[] }
 /** Os do pedido do dono: sem o ano, que os mais jogados têm. */
 export const PERIODOS_DO_RANKING = ['hoje', 'semana', 'mes', 'tudo'] as const satisfies readonly Periodo[];
 export type PeriodoDoRanking = (typeof PERIODOS_DO_RANKING)[number];
-export interface RespostaRanking { ligado: boolean; geral: Tabela; jogos: Record<Jogo, Tabela> }
+/** "mais" diz que há gente além dos que aparecem. */
+export interface RespostaRanking { ligado: boolean; mais: boolean; lista: Linha[] }
 
 const JOGOS_DO_RANKING: Jogo[] = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'];
 /** Conta sem uso e pessoa do ranking sem enviar pontos por um ano são apagadas. */
@@ -226,18 +225,17 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   return responder({ ligado: true, conferindo: false, dia: p.dia, apelido, ...noJogo, geral: noGeral }, 201);
 }, { chave: 'RANKING' });
 
-const vazia: Tabela = { mais: false, lista: [] };
-/** GET /api/ranking?periodo=semana&primeiros=5. Sem nada, os 50 primeiros de hoje. */
-export const verRanking = atender({ ligado: false, geral: vazia, jogos: { brasa: vazia, poeira: vazia, cerejeira: vazia, 'mar-bravo': vazia } } satisfies RespostaRanking, async ({ request }, banco) => {
-  const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje'));
-  if (!periodo) throw new Falha(400, 'dados', 'Período desconhecido.');
-  const quantos = q.get('primeiros') === '5' ? 5 : TAMANHO_DA_LISTA, chave = chaves(diaDeHoje(Date.now()))[periodo];
+/** GET /api/ranking?lista=poeira&periodo=semana&primeiros=10. Sem nada, os 50 primeiros de hoje no geral. */
+export const verRanking = atender({ ligado: false, mais: false, lista: [] } satisfies RespostaRanking, async ({ request }, banco) => {
+  const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje')), qual = ['geral', ...JOGOS_DO_RANKING].find(l => l === (q.get('lista') ?? 'geral'));
+  if (!periodo || !qual) throw new Falha(400, 'dados', 'Esta lista não existe.');
+  const quantos = [5, 10].find(n => String(n) === q.get('primeiros')) ?? TAMANHO_DA_LISTA;
   await aceitarConferidas(banco);
-  const respostas = await banco.batch<Omit<Linha, 'posicao'>>(['geral', ...JOGOS_DO_RANKING].map(lista => banco.prepare(`SELECT apelido, r.pontos, avatar, r.jogos FROM recordes r JOIN perfis USING (jogador)
-    WHERE r.periodo = ? AND r.lista = ? AND removida = 0 ORDER BY r.pontos DESC, r.quando LIMIT ${quantos + 1}`).bind(chave, lista)));
   // O código embaralhado de cada pessoa não sai do servidor.
-  const [geral, brasa, poeira, cerejeira, mar] = respostas.map(({ results: l }): Tabela => ({ mais: l.length > quantos, lista: l.slice(0, quantos).map((x, i) => ({ ...x, avatar: limparAvatar(x.avatar), posicao: i + 1 })) }));
-  return responder({ ligado: true, geral: geral!, jogos: { brasa: brasa!, poeira: poeira!, cerejeira: cerejeira!, 'mar-bravo': mar! } } satisfies RespostaRanking);
+  const { results } = await banco.prepare(`SELECT apelido, r.pontos, avatar, r.jogos FROM recordes r JOIN perfis USING (jogador)
+    WHERE r.periodo = ? AND r.lista = ? AND removida = 0 ORDER BY r.pontos DESC, r.quando LIMIT ${quantos + 1}`).bind(chaves(diaDeHoje(Date.now()))[periodo], qual).all<Omit<Linha, 'posicao'>>();
+  const lista = results.slice(0, quantos).map((x, i) => ({ ...x, avatar: limparAvatar(x.avatar), posicao: i + 1 }));
+  return responder({ ligado: true, mais: results.length > quantos, lista } satisfies RespostaRanking);
 }, { chave: 'RANKING' });
 
 /** Só quem tem o código, que está no aparelho, apaga os próprios pontos. Funciona também com o ranking fechado. */

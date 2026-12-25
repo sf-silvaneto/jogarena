@@ -86,7 +86,7 @@ export const paginas: Record<string, Pagina> = {
   },
   ranking: {
     Componente: Ranking, arquivo: 'ranking/index.html', endereco: '/ranking/', ...capaDoSite,
-    titulo: 'Ranking | Jogarena',
+    titulo: 'Ranking geral | Jogarena',
     descricao: 'Quem foi mais longe hoje, na semana, no mês e desde o começo em Brasa, Poeira, Cerejeira Drift e Mar Bravo, e a lista geral.',
   },
   erro: {

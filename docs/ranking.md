@@ -24,7 +24,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 | --- | --- |
 | `POST /api/partidas` | Marca o começo da partida do desafio de um jogo e oferece nomes |
 | `POST /api/pontos` | Recebe o resultado de quem tocou em "Entrar no ranking" |
-| `GET /api/ranking` | Lista geral e a de cada jogo, até 50 nomes em cada. `?periodo=` aceita `hoje`, `semana`, `mes` e `tudo`; `&primeiros=5` traz só cinco |
+| `GET /api/ranking` | Uma lista, até 50 nomes. `?lista=` aceita `geral` ou o jogo; `?periodo=` aceita `hoje`, `semana`, `mes` e `tudo`; `&primeiros=` aceita 5 ou 10 |
 | `POST /api/jogadas` | Soma uma partida do jogo, sem dizer de quem |
 | `GET /api/jogadas` | Mais jogados hoje, na semana, no mês, no ano e desde o começo |
 | `POST /api/codigo` | Guarda uma cópia do progresso por 24 horas e devolve um código de 6 letras. Só precisa do `BANCO` |
@@ -33,6 +33,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
 - **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
+- **Onde aparece:** a geral, na página inicial e em `/ranking/`; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
 - **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
 - **Nos jogos:** `jogos/ranking.ts` e `ranking.css` fazem a tela no Poeira, no Cerejeira Drift e no Mar Bravo; o Brasa usa `64-ranking.js`. Jogo novo entra em `JOGOS_DO_RANKING` e em `suspeita`.
 - **Tabelas antigas:** `partidas`, `pontos` e `aparencias` eram do ranking só do Brasa. O que houver nelas passa sozinho para as novas; podem sair do código em 2027.

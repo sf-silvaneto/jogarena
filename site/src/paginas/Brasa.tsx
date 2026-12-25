@@ -1,6 +1,7 @@
 import { linkDoDesafio, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { brasa } from '../jogos';
+import { RankingDoJogo } from '../Ranking';
 import { Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 import { terras } from '../terras';
@@ -80,6 +81,8 @@ export function Brasa() {
           ))}
         </div>
       </section>
+
+      <RankingDoJogo jogo={brasa} />
 
       <section className="faixa final">
         <h2>Até que onda você segura?</h2>
