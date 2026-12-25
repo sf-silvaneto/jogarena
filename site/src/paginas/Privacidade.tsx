@@ -8,11 +8,11 @@ export function Privacidade() {
     <Moldura>
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Privacidade</h1>
-        <p>Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
+        <p>Você joga sem cadastro e sem dizer quem é. Entrar com Google é uma escolha. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
         <p>Atualizada em 24 de dezembro de 2026.</p>
 
         <h2>Se você só joga</h2>
-        <p>Estas coisas ficam guardadas só no seu aparelho, e a Jogarena não as recebe:</p>
+        <p>Estas coisas ficam guardadas só no seu aparelho, e a Jogarena só recebe alguma se você <a href="#conta">entrar com Google</a>:</p>
         <ul>
           <li>seu recorde e até onde você chegou nos desafios do dia;</li>
           <li>suas cartas e os dias em que você venceu desafios;</li>
@@ -23,7 +23,17 @@ export function Privacidade() {
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos do jogo Cerejeira Drift, para ele abrir mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, limpe os dados deste site nas configurações do navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, limpe os dados deste site nas configurações do navegador. Se você levar o progresso por código, ele vai dentro do próprio link: nós não o recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
+
+        <h2 id="conta">Se você entrar com Google</h2>
+        <p>O login é opcional, e só aparece em <a href="/progresso/">Meu progresso</a> quando está aberto. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
+        <ul>
+          <li>esse número, embaralhado, para reconhecer você na próxima vez;</li>
+          <li>recordes, resultados do desafio do dia, cartas, dias em que venceu e favoritos;</li>
+          <li>o último dia em que a conta foi usada.</li>
+        </ul>
+        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e não há perfil público.</p>
+        <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
 
         <h2>Contagem de partidas</h2>
         <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
@@ -44,15 +54,16 @@ export function Privacidade() {
         <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso os nomes são sorteados e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
 
         <h2>Quem mais participa</h2>
-        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. O banco do ranking fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
+        <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. O banco de dados fica na União Europeia, que a autoridade brasileira reconhece como lugar com proteção de dados equivalente à nossa (Resolução CD/ANPD nº 32/2026). Já as páginas são entregues pelo servidor da Cloudflare mais perto de você, e parte dos dados técnicos pode ser tratada em outros países, como os Estados Unidos. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
         <p>O botão “Desafiar no WhatsApp” abre o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
         <p>Se você nos escrever, a mensagem fica no Gmail, do Google, que também pode guardá-la fora do Brasil. Usamos só para responder e apagamos até seis meses depois de resolver o assunto, a não ser que a lei ou uma autoridade mande guardar por mais tempo.</p>
 
         <h2 id="menores">Crianças e adolescentes</h2>
         <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
         <ul>
-          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil, comentário nem mensagem entre jogadores.</li>
+          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil público, comentário nem mensagem entre jogadores.</li>
           <li><strong>Exposição:</strong> ninguém entra no ranking sem querer, e os nomes são sorteados. Não dá para escrever nome, telefone ou ofensa.</li>
+          <li><strong>Conta:</strong> não é preciso ter. Quem entra com Google não nos passa nome, e-mail nem idade; com menos de 16 anos, entre junto com um responsável.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
           <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e não há prêmio por jogar todos os dias. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
           <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia. Poeira e Cerejeira Drift são corridas de carro, sem outras pessoas na pista. Mar Bravo é um resgate em um temporal, e ninguém se fere.</li>

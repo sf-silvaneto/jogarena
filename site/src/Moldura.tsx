@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useSincronia, useTemConta } from './conta';
 import { escolherTema, useTema } from './tema';
 
 function BotaoTema() {
@@ -12,9 +13,11 @@ function BotaoTema() {
   );
 }
 
-type Atual = 'jogos' | 'cartas' | 'sobre';
+type Atual = 'jogos' | 'cartas' | 'progresso' | 'sobre';
 
 export function Topo({ atual }: { atual?: Atual }) {
+  const tem = useTemConta();
+  useSincronia();
   return (
     <header className="topo">
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -23,9 +26,12 @@ export function Topo({ atual }: { atual?: Atual }) {
         jogarena
       </a>
       <nav aria-label="Principal">
-        <a href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
+        <a className="so-largo" href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
         <a href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
       </nav>
+      <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.3" /><path d="M3.800 20.500c.700-4.300 4-6.300 8.200-6.300s7.500 2 8.200 6.300" /></svg>
+      </a>
       <BotaoTema />
     </header>
   );
@@ -53,6 +59,7 @@ export function Rodape() {
         <a href="/jogos/poeira/">Como jogar Poeira</a>
         <a href="/jogos/cerejeira/">Como jogar Cerejeira Drift</a>
         <a href="/jogos/mar-bravo/">Como jogar Mar Bravo</a>
+        <a href="/progresso/">Meu progresso</a>
         <a href="/sobre/">Sobre</a>
         <a href="/tempo/">Tempo de jogo</a>
         <a href="/privacidade/">Privacidade</a>

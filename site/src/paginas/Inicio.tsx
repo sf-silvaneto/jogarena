@@ -11,7 +11,7 @@ const perguntas = [
   { p: 'Preciso baixar alguma coisa?', r: 'Não. Os jogos abrem no navegador. Cerejeira Drift é só para computador; os outros também funcionam no celular. O peso ao lado de cada jogo é o que ele usa de internet na primeira vez.' },
   { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Brasa, quem receber joga no mesmo mapa e vê a onda a passar. Em Poeira e Cerejeira Drift, vê os pontos a passar na mesma pista. Em Mar Bravo, vê quantos pescadores precisa resgatar.' },
   { p: 'Como ganho cartas?', r: 'Vença um desafio do dia para ganhar o bicho daquele dia. Conquistas, como chegar à onda 10 em Brasa, também dão carta. Nada é sorteado nem vendido, e o bicho que você perder volta em oito dias.' },
-  { p: 'Meu recorde e minhas cartas ficam salvos?', r: 'Ficam, mas só neste aparelho e neste navegador. Se você trocar de celular ou limpar os dados do site, eles somem.' },
+  { p: 'Meu recorde e minhas cartas ficam salvos?', r: 'Ficam neste navegador. Se você limpar os dados do site, eles somem, então guarde uma cópia: em “Meu progresso”, o boneco no topo, você leva tudo para outro aparelho.' },
 ];
 
 export function Inicio() {

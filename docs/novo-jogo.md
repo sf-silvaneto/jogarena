@@ -120,6 +120,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Cadastro em `site/src/jogos.ts`: categoria e onde funciona. O que ninguém testou de verdade fica `em-teste`
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts` e no rodapé (`site/src/Moldura.tsx`)
 - [ ] Desafio do dia: meta e conquistas em `jogos/album.ts` e a linha em `site/src/DesafioDoDia.tsx`
+- [ ] `TETOS` em `jogos/progresso.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630
 - [ ] Crédito em Sobre; privacidade, se guardar algo novo
 - [ ] Regra em `public/_headers`, só se precisar de algo além do padrão

@@ -26,6 +26,7 @@ Comece por aqui. Cada assunto mora em um lugar só; os outros documentos apontam
 | [jogos/](jogos/README.md) | Uma ficha por jogo: origem, mudanças, fases e código | Mudar qualquer coisa em um jogo |
 | [tecnica.md](tecnica.md) | O que é comum: portal, tutorial, cartas, montagem | Mudar uma peça usada por mais de um jogo |
 | [ranking.md](ranking.md) | Servidor, banco e regras do ranking | Mudar o servidor |
+| [conta.md](conta.md) | Progresso, código e login com Google, e como ligar | Mudar o que é guardado ou o login |
 | [marca.md](marca.md) | Cores, letra, mascote e modo de falar | Mudar a identidade |
 | [fluxo-git.md](fluxo-git.md) | Tarefa, branch, commit, PR e versões | Mudar o processo |
 | [publicar.md](publicar.md) | Como o site vai ao ar | Mudar a hospedagem |

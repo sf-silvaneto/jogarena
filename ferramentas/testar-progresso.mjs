@@ -1,0 +1,66 @@
+// Testa sem navegador: juntar progressos, o codigo para outro aparelho e o login com Google.
+import { abrirBanco } from './banco-local.mjs';
+const guardado = new Map();
+globalThis.localStorage = { getItem: k => guardado.get(k) ?? null, setItem: (k, v) => guardado.set(k, String(v)), removeItem: k => guardado.delete(k) };
+const P = await import('../jogos/progresso.ts'), { registrar, diaDeHoje } = await import('../jogos/album.ts'), { jogos } = await import('../site/src/jogos.ts');
+const C = await import('../servidor/conta.ts');
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const H = diaDeHoje();
+try {
+  exigir(igual(Object.keys(P.TETOS).sort(), jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()), 'TETOS difere de site/src/jogos.ts');
+  // Um aparelho com de tudo vira codigo e volta igual.
+  for (const [k, v] of [['brasa.recorde', 12], ['poeira.recorde', 18450], ['mar-bravo.recorde', 9], ['jogarena.favoritos', 'poeira,brasa'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30]]) localStorage.setItem(k, v);
+  for (const d of [H - 2, H - 1, H]) { registrar('brasa', 12, d); registrar('poeira', 18450, d); }
+  const a = P.lerDoAparelho(), cod = P.paraCodigo(a);
+  exigir(a.vencidos === 6 && a.dias.length === 3 && a.cartas['dias-3'] && a.favoritos.join() === 'poeira,brasa', `leitura do aparelho: ${JSON.stringify(a)}`);
+  exigir(igual(P.deCodigo(cod), a) && /^[\w-]+$/.test(cod), 'o codigo nao voltou igual');
+  exigir(igual(P.deCodigo(`Meu progresso: https://jogarena.pages.dev/progresso/#codigo=${cod} `), a) && igual(P.deCodigo(cod.slice(0, 40) + '\n ' + cod.slice(40)), a), 'nao leu o link ou o codigo quebrado em linhas');
+  // Copia incompleta, trocada ou inventada nao passa, nem derruba a pagina.
+  for (const t of ['', 'oi', cod.slice(0, -1), cod.slice(1), cod.replace(/[a-z]/, 'Z'), 'x'.repeat(9000), '<script>', `${cod}a`]) exigir(P.deCodigo(t) === null, `aceitou ${t.slice(0, 30)}`);
+  const lixo = P.limpar({ recordes: { brasa: 1e9, poeira: '7', fuji: 3, 'mar-bravo': -2 }, cartas: { capivara: H + 50, dragao: H, onca: H }, dias: [1, H, H, 'x', H + 9], vencidos: 1.5, hoje: { dia: H, jogos: ['brasa', 'x'] }, desafios: { brasa: { dia: H, valor: 1e7 }, __proto__: 1 }, favoritos: ['x', 'brasa', 'brasa'], favoritosEm: 1e15 });
+  exigir(igual(lixo, { recordes: {}, cartas: { onca: H }, dias: [H], vencidos: 0, hoje: { dia: H, jogos: ['brasa'] }, desafios: {}, favoritos: ['brasa'], favoritosEm: 0 }), `lixo passou: ${JSON.stringify(lixo)}`);
+  for (const v of [null, 7, [], 'x', { recordes: [], cartas: 3, dias: {}, hoje: null }]) exigir(P.vazio(P.limpar(v)), 'dado estranho virou progresso');
+  // Juntar fica com o melhor, em qualquer ordem, e repetir nao muda nada.
+  const b = P.limpar({ recordes: { brasa: 7, cerejeira: 5000 }, cartas: { coruja: H - 5, 'brasa-5': H - 9 }, dias: [H - 5, H], vencidos: 2, hoje: { dia: H, jogos: ['cerejeira'] }, desafios: { brasa: { dia: H, valor: 14 }, poeira: { dia: H - 3, valor: 99999 } } });
+  const ab = P.juntar(a, b), ba = P.juntar(b, a), solto = p => ({ ...p, cartas: Object.entries(p.cartas).sort(), recordes: Object.entries(p.recordes).sort(), desafios: Object.entries(p.desafios).sort(), favoritos: [...p.favoritos].sort() });
+  exigir(igual(solto(ab), solto(ba)) && igual(solto(P.juntar(ab, b)), solto(ab)), 'a ordem ou a repeticao mudou o resultado');
+  exigir(ab.recordes.brasa === 12 && ab.recordes.cerejeira === 5000 && ab.cartas.coruja && ab.cartas['brasa-5'] === H - 9 && ab.vencidos === 6 && ab.hoje.jogos.length === 3 && ab.desafios.brasa.valor === 14 && ab.desafios.poeira.dia === H, `juntou errado: ${JSON.stringify(ab)}`);
+  exigir(P.juntar(a, { ...b, favoritos: ['cerejeira'], favoritosEm: a.favoritosEm + 1 }).favoritos.join() === 'cerejeira' && P.juntar({ ...a, favoritosEm: 0 }, { ...b, favoritos: ['cerejeira'] }).favoritos.length === 3, 'favoritos juntados errado');
+  exigir(P.gravarNoAparelho(ab) && igual(solto(P.lerDoAparelho()), solto(ab)) && localStorage.getItem('jogarena.limite') === '30', 'gravar e ler nao bate, ou mexeu no limite de tempo');
+  P.apagarDoAparelho(); exigir(P.vazio(P.lerDoAparelho()) && localStorage.getItem('jogarena.limite') === '30', 'apagar deixou sobras ou tirou o limite de tempo');
+
+  // Login. O Google e imitado; o resto e o servidor de verdade.
+  const banco = abrirBanco(), env = { BANCO: banco, CONTAS: 'ligado', GOOGLE_ID: 'id', GOOGLE_SEGREDO: 's' }, base = 'https://jogarena.pages.dev';
+  let sub = '111', troca = {}, muda = {}, envios = 0, relogio = Date.now; const real = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { envios++; troca = Object.fromEntries(new URLSearchParams(o.body)); return muda.status ? new Response('{}', { status: muda.status }) : Response.json({ id_token: `x.${Buffer.from(JSON.stringify({ iss: 'https://accounts.google.com', aud: 'id', sub, nonce: troca.code, exp: Date.now() / 1000 + 60, ...muda })).toString('base64url')}.x` }); };
+  const pedir = async (f, metodo, caminho, { corpo, cookie = '', cab = {}, e = env } = {}) => f({ env: e, request: new Request(base + caminho, { method: metodo, headers: { cookie, 'cf-connecting-ip': '1.1.1.1', ...(metodo === 'GET' ? {} : { 'content-type': 'application/json' }), ...cab }, body: metodo === 'GET' ? undefined : JSON.stringify(corpo ?? {}) }) });
+  const cookies = r => Object.fromEntries(r.headers.getSetCookie().map(c => [c.split('=')[0], c.split(';')[0]]));
+  async function ida() { const r = await pedir(C.entrar, 'GET', '/api/conta/entrar'); return { q: new URL(r.headers.get('location')).searchParams, r, cookie: cookies(r)['__Host-jogarena-ida'] }; }
+  async function entrar(s = '111') { sub = s; const { q, cookie } = await ida(), r = await pedir(C.voltar, 'GET', `/api/conta/volta?state=${q.get('state')}&code=${q.get('nonce')}`, { cookie }); return { r, cookie: cookies(r)['__Host-jogarena'], ida: cookie, q }; }
+  for (const e of [{}, { BANCO: banco }, { ...env, CONTAS: 'nao' }, { ...env, GOOGLE_SEGREDO: '' }]) for (const [f, m] of [[C.verConta, 'GET'], [C.entrar, 'GET'], [C.voltar, 'GET'], [C.salvarConta, 'PUT']]) { const d = await (await pedir(f, m, '/api/conta', { e })).json(); exigir(d.ligado === false && !d.entrou, 'o login abriu sem estar ligado'); }
+  const i = await ida(); exigir(i.r.status === 303 && i.q.get('scope') === 'openid' && i.q.get('code_challenge_method') === 'S256' && i.q.get('redirect_uri') === `${base}/api/conta/volta`, 'ida ao Google errada: so pode pedir openid');
+  const l = await entrar(), sc = l.r.headers.getSetCookie().find(c => c.startsWith('__Host-jogarena='));
+  exigir(l.r.headers.get('location') === '/progresso/#entrou=sim' && ['Secure', 'HttpOnly', 'SameSite=Lax', 'Path=/'].every(x => sc.includes(x)) && troca.client_secret === 's' && troca.code_verifier.length === 64, `volta do Google errada: ${l.r.headers.get('location')} ${sc}`);
+  // Fraudes na volta: estado trocado, sem o cookie, resposta para outro site, vencida, com outro nonce ou recusada.
+  envios = 0; for (const [cam, cookie] of [[`?state=errado&code=x`, i.cookie], [`?state=${i.q.get('state')}&code=x`, '']]) exigir((await pedir(C.voltar, 'GET', '/api/conta/volta' + cam, { cookie })).headers.get('location').endsWith('erro'), 'aceitou volta forjada'); exigir(!envios, 'falou com o Google numa volta forjada');
+  const erro = console.error; console.error = () => {}; for (muda of [{ aud: 'outro' }, { exp: 1 }, { nonce: 'n' }, { iss: 'https://mau.com' }, { sub: '' }, { status: 400 }]) exigir((await entrar()).r.headers.get('location').endsWith('erro'), `aceitou ${JSON.stringify(muda)}`); muda = {}; console.error = erro;
+  exigir((await pedir(C.voltar, 'GET', `/api/conta/volta?state=${i.q.get('state')}&error=access_denied`, { cookie: i.cookie })).headers.get('location').endsWith('nao'), 'desistir virou erro');
+  // Dois aparelhos da mesma pessoa se juntam; outra pessoa nao ve nada.
+  const salvar = async (cookie, progresso, op = {}) => { const r = await pedir(C.salvarConta, 'PUT', '/api/conta', { cookie, corpo: { progresso }, ...op }); return { status: r.status, ...(await r.json()) }; };
+  exigir((await salvar(l.cookie, a)).progresso.recordes.brasa === 12, 'nao salvou');
+  const l2 = await entrar(), r2 = await salvar(l2.cookie, b); exigir(r2.progresso.recordes.brasa === 12 && r2.progresso.recordes.cerejeira === 5000, 'o segundo aparelho nao juntou');
+  const outro = await entrar('222'); exigir(P.vazio((await salvar(outro.cookie, {})).progresso), 'uma pessoa viu o progresso de outra');
+  for (const c of ['', '__Host-jogarena=' + 'a'.repeat(32), "__Host-jogarena=' OR 1=1"]) exigir((await salvar(c, a)).status === 401, 'salvou sem entrar');
+  exigir((await salvar(l.cookie, a, { cab: { origin: 'https://mau.com' } })).status === 403 && (await salvar(l.cookie, { x: 'x'.repeat(7000) })).status === 413, 'aceitou envio de outro site ou gigante');
+  exigir((await salvar(l.cookie, { recordes: { brasa: 1e9 } })).progresso.recordes.brasa === 12, 'recorde absurdo entrou');
+  const tudo = JSON.stringify([(await banco.prepare('SELECT * FROM contas').all()).results, (await banco.prepare('SELECT * FROM sessoes').all()).results]);
+  exigir(!tudo.includes('"111"') && !tudo.includes(l.cookie.split('=')[1]), 'o numero do Google ou o cookie foi guardado as claras');
+  // Sair vale so para aquele aparelho; apagar vale para todos.
+  await pedir(C.sair, 'POST', '/api/conta/sair', { cookie: l.cookie }); exigir((await salvar(l.cookie, a)).status === 401 && (await salvar(l2.cookie, a)).status === 200, 'sair errado');
+  exigir((await pedir(C.apagarConta, 'DELETE', '/api/conta', { cookie: l2.cookie, e: { BANCO: banco } })).status === 200 && (await salvar(l2.cookie, a)).status === 401, 'apagar nao funcionou com o login fechado');
+  const n = async t => (await banco.prepare(`SELECT COUNT(*) n FROM ${t}`).first()).n; exigir((await n('contas')) === 1 && (await n('sessoes')) === 1, 'sobraram dados da conta apagada');
+  // Sessao vence em 90 dias; conta parada some depois de um ano.
+  const t0 = relogio(); Date.now = () => t0 + 91 * 86400000; exigir((await salvar(outro.cookie, a)).status === 401, 'a sessao nao venceu');
+  Date.now = () => t0 + 367 * 86400000; await ida(); exigir((await n('contas')) === 0 && (await n('sessoes')) === 0, 'a conta parada nao foi apagada'); Date.now = relogio; globalThis.fetch = real;
+  console.log('ok  progresso, codigo e login');
+} catch (e) { console.error('FALHOU: progresso:', e.message); process.exitCode = 1; }

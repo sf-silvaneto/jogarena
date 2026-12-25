@@ -5,6 +5,7 @@ import { join, normalize, extname, dirname, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { abrirBanco } from './banco-local.mjs';
+import { apagarConta, entrar, sair, salvarConta, verConta, voltar } from '../servidor/conta.ts';
 import { contarJogada, verJogadas } from '../servidor/jogadas.ts';
 import { apagarJogador, comecarPartida, enviarPontos, verRanking } from '../servidor/ranking.ts';
 
@@ -33,13 +34,25 @@ function cabecalhos(caminho) {
 }
 
 // Os mesmos enderecos de functions/api/. O ranking local some ao fechar; RANKING=desligado imita o site sem banco.
-const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco(), RANKING: 'ligado' };
-const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador };
+const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco(), RANKING: 'ligado', CONTAS: 'ligado', GOOGLE_ID: 'google-de-mentira', GOOGLE_SEGREDO: 'nenhum' };
+const api = { 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador, 'GET /api/conta': verConta, 'PUT /api/conta': salvarConta, 'DELETE /api/conta': apagarConta, 'GET /api/conta/entrar': entrar, 'GET /api/conta/volta': voltar, 'POST /api/conta/sair': sair };
+// Google de mentira: a tela de escolher a conta volta na hora, sempre com a mesma pessoa. Só existe neste servidor local.
+const deVerdade = globalThis.fetch;
+globalThis.fetch = async (url, o) => {
+  if (String(url) !== 'https://oauth2.googleapis.com/token') return deVerdade(url, o);
+  const nonce = new URLSearchParams(o.body).get('code'), d = { iss: 'https://accounts.google.com', aud: env.GOOGLE_ID, sub: '1234567890', nonce, exp: Date.now() / 1000 + 600 };
+  return Response.json({ id_token: `x.${Buffer.from(JSON.stringify(d)).toString('base64url')}.x` });
+};
+function semGoogle(r) {
+  const l = r.headers.get('location'); if (!l?.startsWith('https://accounts.google.com/')) return;
+  const q = new URL(l).searchParams; r.headers.set('location', `${q.get('redirect_uri')}?state=${q.get('state')}&code=${q.get('nonce')}`);
+}
 async function responderApi(fazer, req, res) {
   const partes = []; for await (const p of req) partes.push(p);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: partes.length ? Buffer.concat(partes) : undefined });
   const r = await fazer({ request, env });
-  res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
+  semGoogle(r);
+  res.writeHead(r.status, { ...Object.fromEntries(r.headers), 'set-cookie': r.headers.getSetCookie() }).end(Buffer.from(await r.arrayBuffer()));
 }
 
 createServer(async (req, res) => {

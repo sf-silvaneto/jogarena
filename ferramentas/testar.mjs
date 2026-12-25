@@ -16,6 +16,7 @@ const paginas = (process.env.SEM_GPU ? partidas : Promise.resolve()).then(() => 
 const r = await Promise.all([
   Promise.all(['site', 'servidor', 'jogos/poeira', 'jogos/cerejeira', 'jogos/mar-bravo'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
   rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-api.mjs']),
+  rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-progresso.mjs']),
   rodar(['ferramentas/testar-fluxo.mjs']),
   rodar(['ferramentas/testar-docs.mjs']),
   rodar(['ferramentas/testar-album.mjs']),

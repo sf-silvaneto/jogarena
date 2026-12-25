@@ -13,6 +13,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Desafio do dia e cartas | No ar em Brasa, Poeira e Cerejeira Drift | Incluir o Mar Bravo e ajustar as metas depois de gente jogar |
 | Mais jogados | Pronto, escondido | Ligar o banco no site principal (#4) |
 | Ranking do desafio | Pronto, fechado | Banco (#4) e revisão jurídica (#6) |
+| Login com Google | Pronto, fechado | [Chaves do Google](conta.md), banco (#4) e revisão jurídica (#6) |
 | Divulgação | Não começou | Depende dos itens acima |
 
 ## O que vem agora
@@ -28,6 +29,8 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-24 | #45 | Entrar com Google para salvar o progresso, fechado até ligar no painel |
+| 2026-12-24 | #44 | Página Meu progresso, com código para levar tudo a outro aparelho |
 | 2026-12-24 | #42 | Peso de cada jogo no álbum e na página dele |
 | 2026-12-24 | #39 | Controle sai do "em teste" e os resumos dos jogos seguem um padrão |
 | 2026-12-24 | #41 | **Quarto jogo: Mar Bravo**, na página inicial, com a categoria Aventura |

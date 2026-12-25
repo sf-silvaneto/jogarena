@@ -64,7 +64,10 @@ async function partida(nome, viewport, celular) {
 async function telas() {
   for (const [l, a] of [[320, 568], [844, 390], [568, 320]]) {
     const { p, fim } = await abrir({ width: l, height: a }, true, '&meta=9'); exigir((await p.textContent('#texto')).includes('mais de 9 pescadores'), 'o desafio nao mostra a meta');
-    await p.tap('#jogar'); await passar(p, .2); for (let i = 0; i < 6; i++) { await p.evaluate(() => __mar.robo(9)); await passar(p, .1); await conferirTela(p, `${l}x${a}`, PAINEL); }
+    await p.tap('#jogar'); await passar(p, .2);
+    // O recado mais comprido, com o placar em dois numeros. As placas mudam de lugar e sao conferidas no passeio.
+    await p.evaluate(() => { document.getElementById('salvos').textContent = '18'; document.getElementById('recado').textContent = '4 pescadores no farol! +12 segundos'; }); await conferirTela(p, `${l}x${a} com recado comprido`, '.placar, #recado, #resta, #pausar');
+    for (let i = 0; i < 6; i++) { await p.evaluate(() => __mar.robo(9)); await passar(p, .1); await conferirTela(p, `${l}x${a}`, PAINEL); }
     await p.screenshot({ path: join(fotos, `mar-tela-${l}.png`) }); await fim();
   }
   console.log('ok  mar-bravo em telas pequenas');

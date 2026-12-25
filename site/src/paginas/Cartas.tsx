@@ -24,7 +24,7 @@ export function Cartas() {
     <Moldura atual="cartas">
       <main className="faixa cartas" id="conteudo" tabIndex={-1}>
         <h1>Minhas cartas</h1>
-        <p className="intro">Você tem {bichos + conquistas} de {BICHOS.length + CONQUISTAS.length}. Elas ficam guardadas só neste aparelho, e carta ganha não se perde.</p>
+        <p className="intro">Você tem {bichos + conquistas} de {BICHOS.length + CONQUISTAS.length}. Carta ganha não se perde, e dá para <a href="/progresso/">levar para outro aparelho</a>.</p>
         {seguidos > 0 && <p className="intro"><strong>{seguidos === 1 ? '1 dia de desafio vencido.' : `${seguidos} dias seguidos vencendo desafios.`}</strong></p>}
         <h2>Bichos do desafio do dia</h2>
         <p className="intro">Vença um desafio do dia e ganhe o bicho daquele dia. Perdeu? Cada um volta a cada {BICHOS.length} dias.</p>
