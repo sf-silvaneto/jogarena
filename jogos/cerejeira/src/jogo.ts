@@ -21,7 +21,7 @@ import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
 import { $, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
-import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts'
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts'
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
@@ -285,7 +285,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     if (pausado) return // a ultima imagem continua na tela e a placa de video descansa
     if (fase === 'corrida') {
       if (lap.ticks) contarTempo(interval) // o tempo de verdade: em computador lento ele passa do dt
-      if (tempoAcabou()) { esgotou = true; pausar(true); return }
+      if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); pausar(true); return }
       mostrarAvisoDoTempo(avisoDoTempo())
       simulate(dt)
     } else if (!calmo) giro += dt * .12
@@ -343,7 +343,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       }
     } })
   }
-  if (tempoAcabou()) { esgotou = true; terminar() } else iniciar()
+  if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); terminar() } else iniciar()
   last = performance.now()
   renderer.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')))
   await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)))

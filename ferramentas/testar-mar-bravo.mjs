@@ -103,7 +103,7 @@ async function noMeio() { // recomecar guarda quem ja chegou ao farol
   await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som desligado em outro jogo nao valeu'); await fim(); console.log('ok  mar-bravo: recomecar guarda o resultado, aviso e som');
 }
 async function erro() { // erro no meio guarda os pescadores; e bote buscado por outro barco e explicado
-  const { p, fim } = await abrir({ width: 390, height: 844 }, false); await p.click('#jogar'); let viu = false;
+  const { p, fim } = await abrir({ width: 390, height: 844 }, false, '&dia=2'); await p.click('#jogar'); let viu = false; // largada fixa: sorteada, nem sempre some um bote a vista
   for (let i = 0; i < 85 && !viu; i++) { await p.evaluate(() => { for (let k = 0; k < 10; k++) __mar.avancar(.1); }); viu = await p.textContent('#recado') === 'Outro barco já buscou esse pessoal'; }
   exigir(viu, 'o bote sumiu sem explicacao'); await passar(p, .1); await conferirTela(p, 'recado do bote', '.placar, #recado, #resta, #pausar'); await p.screenshot({ path: join(fotos, 'mar-outro-barco.png') }); await fim();
   const c = await nav.newContext({ viewport: { width: 320, height: 568 } }), q = await c.newPage(); await q.goto(base); await q.waitForFunction(() => window.__mar, null, { timeout: 90000 }); await q.click('#jogar'); await q.waitForFunction(() => __mar.estado().fase === 'jogo', null, { timeout: 60000 });

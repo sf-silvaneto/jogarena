@@ -207,9 +207,12 @@ try {
   await t.goto(base + '/tempo/'); await t.getByLabel('Limite por dia').selectOption('15'); await t.getByText('limite de 15 minutos').waitFor({ timeout: 5000 });
   await tempo(890); await t.reload(); await t.getByText('Hoje: 14 minutos').waitFor({ timeout: 5000 });
   exigir(await t.getByLabel('Limite por dia').inputValue() === '15', 'o limite nao ficou salvo');
+  const falta = async (s, frase) => { await tempo(s); await t.reload(); await t.getByText(frase, { exact: true }).waitFor({ timeout: 5000 }).catch(async () => { throw new Error(`falta de ${s}: ${await t.locator('#falta').textContent()}`); }); };
+  await falta('890:0', 'Falta 1 minuto para o limite de hoje.'); await falta('60:0', 'Faltam 14 minutos para o limite de hoje.'); await falta('950:0', 'O limite de hoje já acabou. Dentro do jogo, ainda dá para pedir mais cinco minutos.'); await falta('900:5', 'Faltam 5 minutos para o limite de hoje. Os cinco minutos a mais de hoje já foram pedidos.');
+  await t.getByLabel('Limite por dia').selectOption('5'); await t.getByText('O limite de hoje já acabou. Os cinco').waitFor({ timeout: 5000 }); await t.screenshot({ path: join(fotos, 'site-tempo-falta.png') }); await t.getByLabel('Limite por dia').selectOption('15'); await tempo('890:0');
   await jogar(); await segundos(6); exigir(await t.locator('#pausa').isHidden(), 'parou antes do limite');
   exigir(await guardado() === `${dia}:895:0`, `tempo guardado errado: ${await guardado()}`);
-  await segundos(5); exigir(await t.locator('#esgotou').isVisible(), 'o limite nao parou a partida');
+  await segundos(5); exigir(await t.locator('#esgotou').isVisible(), 'o limite nao parou a partida'); exigir(await t.locator('#aviso-tempo').isHidden(), 'o recado cobre a pausa do limite');
   await t.screenshot({ path: join(fotos, 'site-jogo-limite.png') });
   await t.keyboard.press('p'); await segundos(1); exigir(await t.locator('#esgotou').isVisible() && await t.locator('#continuar').isHidden(), 'a tecla P furou o limite');
   await t.locator('#mais-tempo').tap(); await segundos(20); exigir(await t.locator('#pausa').isHidden(), 'os cinco minutos a mais nao valeram');

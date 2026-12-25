@@ -3,7 +3,7 @@
 import { useGuardado, useSementeDoDia } from './desafio';
 
 const TEMPO = 'jogarena.tempo', LIMITE = 'jogarena.limite';
-export const opcoes = [15, 30, 45, 60, 90, 120] as const;
+export const opcoes = [5, 10, 15, 30, 45, 60, 90, 120] as const;
 
 export function porExtenso(minutos: number): string {
   if (minutos < 60) return minutos === 1 ? '1 minuto' : `${minutos} minutos`;
@@ -15,6 +15,13 @@ export function useMinutosDeHoje(): number | null {
   const [dia, segundos] = useGuardado(TEMPO).split(':').map(Number), hoje = useSementeDoDia();
   if (hoje === null) return null;
   return dia === hoje && segundos !== undefined && segundos > 0 ? Math.floor(segundos / 60) : 0;
+}
+/** Quanto falta hoje, em minutos, contando os que a pessoa já pediu a mais. Nulo sem limite ou na página gerada. */
+export function useFalta(): { minutos: number; pediu: boolean } | null {
+  const [dia, segundos, extra] = useGuardado(TEMPO).split(':').map(Number), hoje = useSementeDoDia(), limite = useLimite();
+  if (hoje === null || !limite) return null;
+  const s = dia === hoje && segundos ? segundos : 0, x = dia === hoje && extra ? extra : 0;
+  return { minutos: Math.max(0, Math.ceil(((limite + x) * 60 - s) / 60)), pediu: x > 0 };
 }
 export function useLimite(): number {
   const m = Math.floor(Number(useGuardado(LIMITE)));
