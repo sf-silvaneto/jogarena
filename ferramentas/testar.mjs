@@ -10,11 +10,11 @@ const brasa = rodar(['ferramentas/testar-brasa.mjs']);
 const poeira = (process.env.SEM_GPU ? brasa : Promise.resolve()).then(() => rodar(['ferramentas/testar-poeira.mjs']));
 // O Cerejeira Drift e o mais pesado: espera os outros dois.
 const cerejeira = Promise.all([brasa, poeira]).then(() => rodar(['ferramentas/testar-cerejeira.mjs']));
-const tutorial = cerejeira.then(() => rodar(['ferramentas/testar-tutorial.mjs']));
-const partidas = Promise.all([brasa, poeira, cerejeira, tutorial]).then(r => r.every(Boolean));
+const tutorial = cerejeira.then(() => rodar(['ferramentas/testar-tutorial.mjs'])), mar = tutorial.then(() => rodar(['ferramentas/testar-mar-bravo.mjs']));
+const partidas = Promise.all([brasa, poeira, cerejeira, tutorial, mar]).then(r => r.every(Boolean));
 const paginas = (process.env.SEM_GPU ? partidas : Promise.resolve()).then(() => rodar(['ferramentas/testar-site.mjs']));
 const r = await Promise.all([
-  Promise.all(['site', 'servidor', 'jogos/poeira', 'jogos/cerejeira'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
+  Promise.all(['site', 'servidor', 'jogos/poeira', 'jogos/cerejeira', 'jogos/mar-bravo'].map(p => rodar(['node_modules/typescript/bin/tsc', '-p', p]))).then(r => r.every(Boolean)).then(ok => { console.log(ok ? 'ok  tipos' : 'FALHOU: tipos'); return ok; }),
   rodar(['--disable-warning=ExperimentalWarning', 'ferramentas/testar-api.mjs']),
   rodar(['ferramentas/testar-fluxo.mjs']),
   rodar(['ferramentas/testar-docs.mjs']),

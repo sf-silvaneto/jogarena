@@ -5,7 +5,7 @@ import tutoriais from './tutoriais.json'
 export type Modo = 'toque' | 'teclado' | 'controle'
 const $ = (id: string) => document.getElementById(id)!
 
-export function criarTutorial(jogo: 'poeira' | 'cerejeira', modo: () => Modo) {
+export function criarTutorial(jogo: 'poeira' | 'cerejeira' | 'mar-bravo', modo: () => Modo) {
   const dados = tutoriais[jogo], comandos: Partial<Record<Modo, string[][]>> = dados.comandos, chave = `${jogo}.tutorial`
   const el = $('tutorial'), ok = $('tt-ok')
   let depois: (() => void) | undefined, visto = false

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: o jogo do barco é de resgate e se chama Mar Bravo (#37)
+- **Decisão:** a partida é achar pescadores e levar ao farol, e não entregar carga, como dizia o plano original. O nome é Mar Bravo.
+- **Motivo:** resgate se entende na hora e rende um convite fácil: "Resgatei 7 pescadores". Ninguém se fere, porque crianças vão jogar.
+- **Consequência:** a primeira versão fica só na prévia até ser testada em um celular simples. O nome ainda precisa ser conferido no INPI.
+
 ## 2026-12-24: todo jogo passa pelas mesmas oito fases (#32)
 - **Decisão:** cada jogo tem uma ficha em `jogos/` e segue `novo-jogo.md`, com uma pergunta no fim de cada fase. O teste recusa jogo pronto sem ficha.
 - **Motivo:** pedido do dono, no modelo do Prontuhub, para os próximos jogos partirem do que já aprendemos.

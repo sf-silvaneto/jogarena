@@ -1,0 +1,95 @@
+// Joga uma partida inteira do Mar Bravo, em computador e em celular, e confere regras, telas, toque, controle, pausa e limite de tempo.
+// As imagens ficam em jogos/brasa/tools/shots/.
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { abrirPoeira, raiz } from './poeira-local.mjs';
+import { LUGARES, Resgate } from '../jogos/mar-bravo/src/resgate.ts';
+
+const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
+
+function regras() {
+  for (let semente = 1; semente <= 40; semente++) { // quem visita cada bote e volta ao farol sempre pontua, e o tempo sempre acaba
+    const r = new Resgate(semente), g = new Resgate(semente); exigir(JSON.stringify(r.botes) === JSON.stringify(g.botes), 'a mesma semente deu outro mar');
+    let n = 0, entregues = 0;
+    while (!r.acabou && n++ < 4000) {
+      const b = r.botes[0], cheio = r.aBordo === LUGARES, avisos = r.passo(.1, cheio ? 0 : b.x, cheio ? 0 : b.z);
+      for (const a of avisos) if (a.tipo === 'entregou') entregues += a.n;
+      exigir(r.aBordo >= 0 && r.aBordo <= LUGARES && r.botes.length === 4 && r.botes.every(q => q.gente > 0 && Math.hypot(q.x, q.z) > 90), 'regra quebrada na semente ' + semente);
+    }
+    exigir(r.acabou && r.passou <= 181 && r.salvos === entregues && r.salvos >= 8, `partida estranha: ${r.salvos} em ${r.passou}`);
+  }
+  console.log('ok  mar-bravo: regras do resgate');
+}
+
+const { nav, base, fechar } = await abrirPoeira('mar-bravo');
+const estado = p => p.evaluate(() => __mar.estado());
+const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __mar.avancar(1 / 30); __mar.desenhar(1 / 30); }, seg);
+async function abrir(viewport, celular, hash = '', antes) {
+  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, deviceScaleFactor: process.env.SEM_GPU ? 1 : celular ? 2 : 1 }); if (antes) await c.addInitScript(antes);
+  const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
+  await p.goto(base + '#manual' + hash); await p.locator('#tela').waitFor({ timeout: 90000 });
+  return { p, fim: async () => { exigir(!erros.length, 'erros no console: ' + erros.join(' | ')); await c.close(); } };
+}
+/** Tudo dentro da tela, sem um botao em cima do outro e com 44 px ou mais. */
+async function conferirTela(p, onde, seletor) {
+  const ruim = await p.evaluate(s => {
+    const v = [...document.querySelectorAll(s)].filter(e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed').map(e => ({ n: e.id || e.className || e.tagName, b: e.matches('button, a, b'), r: e.getBoundingClientRect() })).filter(e => e.r.width), l = [];
+    for (const e of v) { if (e.r.left < -1 || e.r.right > innerWidth + 1 || e.r.top < -1 || e.r.bottom > innerHeight + 1) l.push(e.n + " fora da tela " + [e.r.left, e.r.top, e.r.width].map(Math.round)); if (e.b && e.r.height < 43.5) l.push(e.n + ' baixo demais'); }
+    for (let i = 0; i < v.length; i++) for (let j = 0; j < i; j++) { const a = v[i].r, b = v[j].r; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) l.push(`${v[i].n} sobre ${v[j].n}`); }
+    return l;
+  }, seletor); exigir(!ruim.length, `${onde}: ${ruim.join(', ')}`);
+}
+const PAINEL = '.placar, #resta, #recado, #pausar, #volante b, #re, .placa:not([hidden])';
+
+async function partida(nome, viewport, celular) {
+  const { p, fim } = await abrir(viewport, celular), clicar = s => celular ? p.tap(s) : p.click(s);
+  await passar(p, .5); await conferirTela(p, nome + ' abertura', '#tela button, #tela a'); await p.screenshot({ path: join(fotos, `mar-${nome}-1-abertura.png`) });
+  await clicar('#jogar'); await p.waitForFunction(() => __mar.estado().fase === 'jogo'); await passar(p, .3); let e = await estado(p); exigir(e.toque === celular && e.botes === 4, 'a partida comecou errada');
+  if (celular) { // o barco anda sozinho e o dedo na esquerda vira para a esquerda
+    const toque = await p.context().newCDPSession(p), r = await p.locator('#volante').boundingBox(), dedo = (type, x) => toque.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{ x, y: r.y + 40 }] : [] });
+    const a = e.rumo; await dedo('touchStart', r.x + 20); await passar(p, 1); const b = (await estado(p)).rumo; await dedo('touchMove', r.x + r.width - 20); await passar(p, 2); const c = (await estado(p)).rumo; await dedo('touchEnd');
+    exigir(b < a && c > b && (await estado(p)).v > 6, `o toque nao leva o barco: ${[a, b, c]}`);
+  } else { const v = e.v; await p.keyboard.down('ArrowUp'); await passar(p, 2); await p.keyboard.up('ArrowUp'); exigir((await estado(p)).v > v + 2, 'a seta para cima nao acelera'); }
+  await p.evaluate(() => __mar.robo(12)); await passar(p, .2); await conferirTela(p, nome, PAINEL); await p.screenshot({ path: join(fotos, `mar-${nome}-2-jogo.png`) });
+  await clicar('#pausar'); await passar(p, .1); const parado = (await estado(p)).resta; await passar(p, 1); e = await estado(p); exigir(e.pausado && e.resta === parado, 'o tempo correu na pausa');
+  await conferirTela(p, nome + ' pausa', '#pausa button, #pausa a'); await p.screenshot({ path: join(fotos, `mar-${nome}-3-pausa.png`) });
+  const raios = e.raios; await clicar('#raios'); await clicar('#suave'); e = await estado(p); exigir(e.raios !== raios && e.suave, 'as opcoes de conforto nao mudam');
+  await clicar('#continuar'); await p.evaluate(() => __mar.robo(200)); await passar(p, .6); e = await estado(p); exigir(e.fase === 'fim' && e.salvos >= 6, 'a partida nao terminou bem: ' + JSON.stringify(e));
+  await conferirTela(p, nome + ' fim', '#tela button, #tela a'); await p.screenshot({ path: join(fotos, `mar-${nome}-4-fim.png`) });
+  exigir(await p.textContent('#titulo') === `${e.salvos} pescadores` && decodeURIComponent(await p.getAttribute('#desafiar', 'href')).endsWith(`/jogar/mar-bravo/#meta=${e.salvos}`), 'resultado ou convite errado');
+  exigir(await p.evaluate(() => localStorage.getItem('mar-bravo.recorde')) === String(e.salvos), 'o recorde nao ficou guardado');
+  await clicar('#jogar'); await passar(p, .2); const nova = await estado(p); exigir(nova.fase === 'jogo' && nova.salvos === 0 && nova.resta > 148, 'jogar de novo nao zerou'); await fim(); console.log(`ok  mar-bravo ${nome}: ${e.salvos} pescadores`);
+}
+async function telas() {
+  for (const [l, a] of [[320, 568], [844, 390], [568, 320]]) {
+    const { p, fim } = await abrir({ width: l, height: a }, true, '&meta=9'); exigir((await p.textContent('#texto')).includes('mais de 9 pescadores'), 'o desafio nao mostra a meta');
+    await p.tap('#jogar'); await passar(p, .2); for (let i = 0; i < 6; i++) { await p.evaluate(() => __mar.robo(9)); await passar(p, .1); await conferirTela(p, `${l}x${a}`, PAINEL); }
+    await p.screenshot({ path: join(fotos, `mar-tela-${l}.png`) }); await fim();
+  }
+  console.log('ok  mar-bravo em telas pequenas');
+}
+async function pedras() { // bater no farol so segura o barco
+  const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.keyboard.down('ArrowUp');
+  let perto = 999; for (let i = 0; i < 24; i++) { await p.evaluate(() => { const e = __mar.estado(), q = Math.atan2(-e.x, e.z), d = Math.atan2(Math.sin(q - e.rumo), Math.cos(q - e.rumo)); for (const [t, on] of [['ArrowRight', d > .1], ['ArrowLeft', d < -.1]]) dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: t })); }); await passar(p, .5); const e = await estado(p); perto = Math.min(perto, Math.hypot(e.x, e.z)); exigir(e.fase === 'jogo', 'bater acabou com a partida'); }
+  exigir(perto > 34 && perto < 40, 'o barco atravessou as pedras ou nao chegou: ' + perto); await fim(); console.log('ok  mar-bravo: pedras do farol');
+}
+async function limite() {
+  const { p, fim } = await abrir({ width: 390, height: 844 }, true, '', () => { if (localStorage.getItem('jogarena.limite')) return; localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:896:0`); });
+  await p.tap('#jogar'); await passar(p, 6); exigir((await estado(p)).pausado && await p.isVisible('#esgotou') && !(await p.isVisible('#continuar')), 'o limite nao parou a partida');
+  await p.keyboard.press('p'); exigir((await estado(p)).pausado, 'a tecla P fura o limite'); await p.tap('#mais-tempo'); await passar(p, 1); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
+  await p.evaluate(() => { const [d, , x] = localStorage.getItem('jogarena.tempo').split(':'); localStorage.setItem('jogarena.tempo', `${d}:1300:${x}`); }); await passar(p, 1); await p.tap('#encerrar'); await passar(p, .1);
+  exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#jogar')) && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia'); await fim(); console.log('ok  mar-bravo: limite de tempo');
+}
+async function controle() {
+  const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; });
+  const botao = (i, on) => p.evaluate(([i, on]) => { __b[i] = { pressed: on, value: Number(on) }; }, [i, on]), apertar = async (i, seg = .1) => { await botao(i, true); await passar(p, seg); await botao(i, false); await passar(p, .1); };
+  await passar(p, .7); await apertar(0); exigir((await estado(p)).fase === 'jogo', 'A nao comeca'); const a = await estado(p); await p.evaluate(() => { __eixos[0] = 1; }); await apertar(7, 2); await p.evaluate(() => { __eixos[0] = 0; }); const b = await estado(p); exigir(b.v > a.v && b.rumo > a.rumo + .3, 'o controle nao leva o barco');
+  await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
+  await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log('ok  mar-bravo: controle');
+}
+try {
+  regras();
+  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, pedras, limite, controle];
+  if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 3).map(f => f())); await Promise.all(provas.slice(3).map(f => f())); }
+} catch (e) { console.error('FALHOU: mar-bravo: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

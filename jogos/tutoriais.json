@@ -39,5 +39,19 @@
       "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["H", "Esconde o painel"]],
       "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "mar-bravo": {
+    "resumo": "Um temporal pegou os pescadores de surpresa. Você tem 2 minutos e meio para achar os botes pela luz vermelha e levar todo mundo ao farol.",
+    "passos": [
+      ["Siga as setas", "As placas vermelhas mostram onde estão os botes e quantas pessoas há em cada um."],
+      ["Passe perto", "Chegou ao lado do bote, eles sobem sozinhos. Cabem 4 no barco."],
+      ["Volte ao farol", "O resgate só conta quando eles chegam. Fique longe das pedras."],
+      ["Encha o barco", "Levar mais gente de uma vez dá segundos extras."]
+    ],
+    "comandos": {
+      "toque": [["Setas", "Viram o barco, que anda sozinho"], ["Freio", "Freia e dá ré"]],
+      "teclado": [["Setas ou WASD", "Levam o barco"], ["S ou Espaço", "Freia e dá ré"], ["P ou Esc", "Pausa"]],
+      "controle": [["Analógico", "Vira o barco"], ["Gatilho direito ou A", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["Start ou Options", "Pausa"]]
+    }
   }
 }
