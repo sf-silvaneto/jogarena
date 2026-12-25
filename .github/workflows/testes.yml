@@ -14,9 +14,15 @@ permissions:
   contents: read
 
 jobs:
-  testes:
+  partes:
+    name: parte (${{ matrix.parte }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # As mesmas de ferramentas/partes.mjs; o teste do fluxo confere.
+        parte: [brasa-e-poeira, cerejeira-e-site, mar-bravo-1, mar-bravo-2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,6 +40,16 @@ jobs:
       - name: Testes
         env:
           SEM_GPU: 1
-        run: npm run testar
+        run: npm run testar -- ${{ matrix.parte }}
       - name: Jogo gerado atualizado
         run: git diff --exit-code --stat -- public/jogar || { echo "Rode npm run construir e inclua public/jogar no commit."; exit 1; }
+
+  # O item que a main exige: so passa se todas as partes passarem.
+  testes:
+    needs: partes
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Todas as partes passaram
+        run: test "${{ needs.partes.result }}" = success

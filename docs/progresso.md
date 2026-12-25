@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #57 | Testes do GitHub em quatro partes, ao mesmo tempo |
 | 2026-12-25 | #55 | Celular descansa na pausa e na abertura, regras do Brasa explicadas e chefe que só libera a passagem quando cai ou chega ao fogo |
 | 2026-12-25 | #53 | Aviso antes de o limite de tempo acabar, som desligado valendo para todos os jogos e botão "Apagar tudo" em Meu progresso |
 | 2026-12-24 | #51 | Pontos guardados ao recomeçar ou sair, aviso quando o jogo não baixa, Cerejeira Drift só baixa ao tocar em Jogar, tempo de jogo certo em aparelho lento e bases visíveis na neve |
