@@ -9,22 +9,22 @@ São duas chaves no painel da Cloudflare. Sem elas, o servidor responde "desliga
 
 ## Ligar (uma vez, no painel da Cloudflare)
 
-1. Em **Storage & Databases > D1**, crie dois bancos: `jogarena` e `jogarena-previa`. Os dois cabem no plano gratuito. **Em "Data location", marque "Specify jurisdiction" e escolha European Union (`eu`) nos dois.** Isso não pode ser mudado depois, e a página de privacidade diz que o banco fica lá. Se já criou sem essa opção, apague o banco vazio e crie outro.
+1. Em **Storage & Databases > D1**, crie dois bancos: `jogarena` e `jogarena-previa`. Os dois cabem no plano gratuito. A região só pode ser escolhida ao criar; a página de privacidade não cita nenhuma.
 2. Em **Workers & Pages > jogarena > Settings > Bindings**, adicione um **D1 database** com o nome de variável `BANCO`:
    - em **Production**, escolha `jogarena`;
    - em **Preview**, escolha `jogarena-previa`.
 3. Para abrir o ranking do desafio, em **Settings > Variables and Secrets**, adicione a variável de texto `RANKING` com o valor `ligado`, em **Preview** ou em **Production**.
 4. Publique de novo (aba **Deployments**, "Retry deployment"). As tabelas são criadas sozinhas no primeiro uso.
 
-O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver na União Europeia. O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fechar só o ranking, remova `RANKING`; para desligar tudo, remova `BANCO`. Depois, publique de novo.
+O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fechar só o ranking, remova `RANKING`; para desligar tudo, remova `BANCO`. Depois, publique de novo.
 
 ## Como funciona
 
 | Endereço | O que faz |
 | --- | --- |
-| `POST /api/partidas` | Marca o começo da partida do desafio e oferece nomes |
-| `POST /api/pontos` | Recebe a onda de quem tocou em "Entrar no ranking" |
-| `GET /api/ranking` | Lista de hoje, até 50 nomes |
+| `POST /api/partidas` | Marca o começo da partida do desafio de um jogo e oferece nomes |
+| `POST /api/pontos` | Recebe o resultado de quem tocou em "Entrar no ranking" |
+| `GET /api/ranking` | Uma lista, até 50 nomes. `?lista=` aceita `geral` ou o jogo; `?periodo=` aceita `hoje`, `semana`, `mes` e `tudo`; `&primeiros=` aceita 5 ou 10 |
 | `POST /api/jogadas` | Soma uma partida do jogo, sem dizer de quem |
 | `GET /api/jogadas` | Mais jogados hoje, na semana, no mês, no ano e desde o começo |
 | `POST /api/codigo` | Guarda uma cópia do progresso por 24 horas e devolve um código de 6 letras. Só precisa do `BANCO` |
@@ -32,12 +32,17 @@ O Mais jogados pode ir para **Production** assim que o banco `jogarena` estiver 
 | `DELETE /api/jogador` | Apaga os pontos de quem tem o código do aparelho |
 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
+- **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
+- **Onde aparece:** a geral, na página inicial e em `/ranking/`; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
+- **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
+- **Nos jogos:** `jogos/ranking.ts` e `ranking.css` fazem a tela no Poeira, no Cerejeira Drift e no Mar Bravo; o Brasa usa `64-ranking.js`. Jogo novo entra em `JOGOS_DO_RANKING` e em `suspeita`.
+- **Tabelas antigas:** `partidas`, `pontos` e `aparencias` eram do ranking só do Brasa. O que houver nelas passa sozinho para as novas; podem sair do código em 2027.
 - **Mais jogados:** as regras ficam em `servidor/jogadas.ts`. Cada jogo avisa ao começar a partida (`jogos/contar.ts` e `64-*.js` do Brasa), no máximo uma vez por minuto. Jogo novo entra em `JOGOS`; o teste cobra. Começou a contar quando o banco foi ligado.
 - **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, telefone, ano e nome que finge ser do site. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
-- **Avatar:** vai junto com a pontuação, fica na tabela `aparencias` e some com ela. O servidor só aceita peças que existem em `jogos/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
+- **Avatar:** vai junto com a pontuação, fica na tabela `perfis` e some com ela. O servidor só aceita peças que existem em `jogos/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
 - **Limite por conexão:** até 100 pessoas novas por dia, com folga para uma escola. Quem já entrou continua melhorando a marca. Em IPv6, vale a casa inteira (/64).
-- **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Onda alcançada mais rápido do que seria possível, ou acima de 60, fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
-- **Dados:** pontos saem depois de 7 dias; partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
+- **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Resultado rápido ou alto demais para ser possível (`suspeita`) fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
+- **Dados:** nome, avatar e pontos saem depois de um ano sem enviar, ou na hora pelo botão da página (quem entrou até 2026-12-25 e não voltar sai em 7 dias, como foi prometido); partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
 
 ## Conferir pontuações e denúncias
 
@@ -45,11 +50,11 @@ No painel, abra o banco e use a aba **Console**. O número do dia é a semente d
 
 ```sql
 -- pontuações escondidas
-SELECT dia, apelido, onda, segundos FROM pontos WHERE situacao = 'suspeita';
--- aceitar
-UPDATE pontos SET situacao = 'valida' WHERE dia = 20811 AND apelido = 'Tatu Veloz 42';
--- retirar (a mesma pessoa não volta no mesmo dia)
-UPDATE pontos SET situacao = 'removida' WHERE dia = 20811 AND apelido = 'Tatu Veloz 42';
+SELECT dia, jogo, apelido, pontos, segundos FROM resultados JOIN perfis USING (jogador) WHERE situacao = 'suspeita';
+-- aceitar (entra nas listas na próxima visita à página)
+UPDATE resultados SET situacao = 'aceita' WHERE dia = 20811 AND jogo = 'brasa' AND jogador = (SELECT jogador FROM perfis WHERE apelido = 'Tatu Veloz 42');
+-- retirar a pessoa de todas as listas (não volta nem trocando de nome; para desfazer, use 0)
+UPDATE perfis SET removida = 1 WHERE apelido = 'Tatu Veloz 42';
 ```
 
 ## Testar
@@ -59,7 +64,6 @@ UPDATE pontos SET situacao = 'removida' WHERE dia = 20811 AND apelido = 'Tatu Ve
 ## Antes de abrir para o público
 
 - [x] Nome completo de quem responde pelo site, em `site/src/responsavel.ts`, e os termos de uso em `/termos/`
-- [ ] Os dois bancos criados com a localização União Europeia
 - [ ] Revisão de um advogado, recomendada, na página de privacidade e na avaliação do ECA Digital
 - [ ] Teste em celular de verdade
 - [x] `endereco: '/ranking/'` em `site/src/paginas.ts`, para o Google encontrar a página

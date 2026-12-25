@@ -4,10 +4,11 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
+import { entrarNoRanking } from './ranking-de-teste.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const { nav, base, fechar } = await abrirPoeira();
+const { nav, base, envios, fechar } = await abrirPoeira();
 const estado = p => p.evaluate(() => __poeira.estado());
 const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __poeira.avancar(1 / 30); __poeira.desenhar(1 / 30); }, seg);
 
@@ -86,12 +87,12 @@ async function dia() { // desafio do dia: cada largada fecha a volta, vencer da 
   await tocar(p, '#jogar'); await passar(p, 3.2); await conferirTela(p, 'desafio do dia', PAINEL + ', #meta'); exigir((await p.textContent('#meta')).startsWith('Meta: '), 'a meta nao aparece');
   await p.evaluate(() => __poeira.robo(480, true)); await passar(p, .2); const e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta do desafio nao fechou: ' + JSON.stringify(e));
   exigir((await p.textContent('#ganhou')).includes('desafio de hoje') && await p.evaluate(d => localStorage.getItem('poeira.desafio').startsWith(d + ':') && localStorage.getItem('jogarena.ultimo') === 'poeira', hoje), 'o resultado do dia nao foi guardado');
-  exigir((await p.getAttribute('#desafiar', 'href')).endsWith(encodeURIComponent(`&dia=${hoje}`)), 'o convite nao leva o dia'); await p.screenshot({ path: join(fotos, 'poeira-desafio.png') }); await fim();
+  exigir((await p.getAttribute('#desafiar', 'href')).endsWith(encodeURIComponent(`&dia=${hoje}`)), 'o convite nao leva o dia'); await p.screenshot({ path: join(fotos, 'poeira-desafio.png') }); await entrarNoRanking(p, 'poeira', e.pontos, envios, fotos); await fim(); const n = envios.length;
   for (let i = 1; i < 7; i++) { // dias passados: as outras seis largadas
     const o = await abrir({ width: 640, height: 360 }, true, `&dia=${hoje - i}`); await tocar(o.p, '#jogar'); await passar(o.p, 3.2); await conferirTela(o.p, 'desafio deitado', PAINEL + ', #meta'); await o.p.evaluate(() => __poeira.robo(480, true)); await passar(o.p, .2);
     const f = await estado(o.p); exigir(f.fase === 'fim' && f.progresso > 3500, `a largada do dia ${hoje - i} nao fecha a volta`); exigir(await o.p.evaluate(() => !localStorage.getItem('poeira.desafio')), 'o link de outro dia valeu para hoje'); await o.fim();
   }
-  console.log('ok  poeira: desafio do dia e as sete largadas');
+  exigir(envios.length === n, 'desafio de outro dia falou com o ranking'); console.log('ok  poeira: desafio do dia, ranking e as sete largadas');
 }
 async function limite() { // desafio recebido, limite do dia, mais 5 minutos e encerrar
   const { p, fim } = await abrir({ width: 390, height: 844 }, true, '&meta=5000', () => {

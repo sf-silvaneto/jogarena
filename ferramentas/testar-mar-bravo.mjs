@@ -3,6 +3,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
+import { entrarNoRanking } from './ranking-de-teste.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { LUGARES, Resgate } from '../jogos/mar-bravo/src/resgate.ts';
 
@@ -23,7 +24,7 @@ function regras() {
   console.log('ok  mar-bravo: regras do resgate');
 }
 
-const { nav, base, fechar } = await abrirPoeira('mar-bravo');
+const { nav, base, envios, fechar } = await abrirPoeira('mar-bravo');
 const estado = p => p.evaluate(() => __mar.estado());
 const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __mar.avancar(1 / 30); __mar.desenhar(1 / 30); }, seg);
 async function abrir(viewport, celular, hash = '', antes) {
@@ -82,8 +83,9 @@ async function dia() { // mesmos botes para todos, vencer da a carta, e o link d
   await conferirTela(a.p, 'desafio', PAINEL); exigir(/^de [4-7]$/.test(await a.p.textContent('#rotulo')) && await b.p.textContent('#rotulo') === 'de 4', 'a meta nao aparece no placar'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-1.png') });
   for (const o of [a, c]) { await o.p.evaluate(() => __mar.robo(200)); await passar(o.p, .6); exigir((await estado(o.p)).fase === 'fim', 'o desafio nao terminou'); }
   const n = (await estado(a.p)).salvos; exigir((await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(v => localStorage.getItem('mar-bravo.desafio') === v, `${hoje}:${n}`), 'a vitoria do dia nao foi guardada');
+  await entrarNoRanking(a.p, 'mar-bravo', n, envios, fotos); exigir(envios.filter(e => e.rota === 'partidas').every(e => e.corpo.semente === hoje), 'desafio de outro dia falou com o ranking');
   await conferirTela(a.p, 'desafio fim', '#tela button, #tela a'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-2.png') }); exigir(decodeURIComponent(await a.p.getAttribute('#desafiar', 'href')).endsWith(`#meta=${n}&dia=${hoje}`), 'o convite nao leva o dia');
-  exigir(await c.p.evaluate(() => !localStorage.getItem('mar-bravo.desafio')), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log('ok  mar-bravo: desafio do dia');
+  exigir(await c.p.evaluate(() => !localStorage.getItem('mar-bravo.desafio')), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log('ok  mar-bravo: desafio do dia e ranking');
 }
 async function pedras() { // bater no farol ou no costao so segura o barco
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.keyboard.down('ArrowUp');

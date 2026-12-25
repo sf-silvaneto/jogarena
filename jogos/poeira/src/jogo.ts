@@ -14,6 +14,7 @@ import { ligarBotoesDeSom } from '../../som-geral.ts';
 import { criarSom } from './som.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
+import { criarRanking } from '../../ranking.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
@@ -111,10 +112,11 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira');
+    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira'); ranking.comecar(DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
+  const ranking = criarRanking('poeira', $('ganhou'));
   let ultimoNumero = 0, vale = false;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
@@ -133,7 +135,7 @@ function comecar() {
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = !(recorde > 0) || novo;
     $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('poeira', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
     const frase = fraseDoResultado('poeira', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
-    guia = piloto(estilos.bom, 7); mostrarTelas(); som.apito(880, .4);
+    ranking.oferecer(r.points); guia = piloto(estilos.bom, 7); mostrarTelas(); som.apito(880, .4);
   }
   /** Mostra o tempo de hoje na tela de inicio e na de resultado. Devolve verdadeiro se o limite acabou. */
   function naTela() {

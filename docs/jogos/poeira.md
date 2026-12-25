@@ -99,3 +99,4 @@
 | 2026-12-25 | #67 | Girar o celular pausa; botões de virar não encostam nos pedais em tela estreita; tutorial explica a sequência e a curva repetida |
 | 2026-12-25 | #69 | Volume na abertura e na pausa, tecla M; com controle no celular, o carro não acelera sozinho; botão do desafio na página |
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
+| 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |

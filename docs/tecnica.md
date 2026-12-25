@@ -63,4 +63,4 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 
 ## Ranking
 
-No ar. Regras, tabelas e como ligar estão em `ranking.md`. No jogo, a conversa com o servidor fica em `64-ranking.js`.
+No ar. Regras, tabelas e como ligar estão em `ranking.md`. A conversa com o servidor fica em `jogos/ranking.ts` e, no Brasa, em `64-ranking.js`.

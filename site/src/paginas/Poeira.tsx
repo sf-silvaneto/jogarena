@@ -1,6 +1,7 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
 import { Rodape, Topo } from '../Moldura';
 import { poeira } from '../jogos';
+import { RankingDoJogo } from '../Ranking';
 import { Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
@@ -46,6 +47,8 @@ export function Poeira() {
           ))}
         </div>
       </section>
+
+      <RankingDoJogo jogo={poeira} />
 
       <section className="faixa final">
         <h2>Quanta poeira você levanta?</h2>

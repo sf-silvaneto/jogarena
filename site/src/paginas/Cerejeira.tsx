@@ -1,6 +1,7 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
 import { cerejeira } from '../jogos';
 import { Rodape, Topo } from '../Moldura';
+import { RankingDoJogo } from '../Ranking';
 import { Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
@@ -55,6 +56,8 @@ export function Cerejeira() {
           ))}
         </div>
       </section>
+
+      <RankingDoJogo jogo={cerejeira} />
 
       <section className="faixa final">
         <h2>Quanto você consegue derrapar?</h2>

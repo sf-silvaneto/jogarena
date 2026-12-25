@@ -16,7 +16,7 @@ export function Termos() {
         <p>Leia esta página com um responsável e combinem juntos o que jogar e por quanto tempo. A página <a href="/tempo/">Tempo de jogo</a> ajuda a escolher um limite. Os pais e responsáveis podem pedir para apagar os dados de um filho a qualquer momento.</p>
 
         <h2 id="ranking">Ranking, apelido e avatar</h2>
-        <p>Entrar no ranking é uma escolha. Se você entrar, seu apelido, seu avatar e seu resultado aparecem para todos no dia. Então:</p>
+        <p>Entrar no ranking é uma escolha. Se você entrar, seu apelido, seu avatar e seus resultados aparecem para todos nas listas de hoje, da semana, do mês e desde o começo. Você pode sair e apagar tudo quando quiser. Então:</p>
         <ul>
           <li>não use nome completo, telefone, escola, endereço nem dados de outra pessoa;</li>
           <li>não use nome que ofenda, ameace, discrimine ou tenha conteúdo sexual;</li>

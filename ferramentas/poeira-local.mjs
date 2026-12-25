@@ -13,8 +13,17 @@ export const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 export async function abrirPoeira(jogo = 'poeira') {
   const pasta = join(raiz, 'jogos', jogo, 'teste');
+  /** O que os jogos mandaram ao ranking. */
+  const envios = [];
   const servidor = createServer((q, r) => {
-    // Como o site sem banco.
+    // Ranking de mentira: aceita tudo e responde sempre os mesmos lugares.
+    if (q.url === '/api/partidas' || q.url === '/api/pontos') {
+      let t = ''; q.on('data', d => { t += d; }); q.on('end', () => {
+        const corpo = JSON.parse(t), rota = q.url.slice(5); envios.push({ rota, corpo }); r.writeHead(201, { 'content-type': 'application/json' });
+        r.end(JSON.stringify(rota === 'partidas' ? { ligado: true, partida: 'f'.repeat(32), apelidos: ['Tatu Veloz 42', 'Boto Feliz 33'] } : { ligado: true, conferindo: false, dia: 1, apelido: corpo.apelido, pontos: corpo.pontos, posicao: 2, total: 5, geral: { posicao: 3, pontos: 100, total: 9 } }));
+      }); return;
+    }
+    // O resto, como o site sem banco.
     if (q.url.startsWith('/api/')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ligado":false}'); }
     const c = normalize(decodeURIComponent(q.url.split('?')[0])), f = join(pasta, c.endsWith('/') || c.endsWith('\\') ? c + 'index.html' : c);
     if (!f.startsWith(pasta) || !existsSync(f)) { r.writeHead(404); return r.end(); }
@@ -23,5 +32,5 @@ export async function abrirPoeira(jogo = 'poeira') {
   await new Promise(ok => servidor.listen(0, '127.0.0.1', ok));
   const args = process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];
   const nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args })), base = `http://127.0.0.1:${servidor.address().port}/`;
-  return { nav, base, fechar: async () => { await nav.close(); servidor.close(); } };
+  return { nav, base, envios, fechar: async () => { await nav.close(); servidor.close(); } };
 }

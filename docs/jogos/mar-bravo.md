@@ -133,3 +133,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #69 | Volume na abertura e na pausa, tecla M; com controle no celular, o barco não anda sozinho; botão do desafio na página |
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
 | 2026-12-25 | #73 | Funcionou no controle do dono: sai do "em teste" |
+| 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |

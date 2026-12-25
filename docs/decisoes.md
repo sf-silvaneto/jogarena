@@ -5,6 +5,15 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: um ranking por jogo e o geral (#79)
+- **Decisão:** cada jogo tem a sua lista, e a geral soma os quatro, por dia, semana, mês e desde o começo. A geral fica na página inicial; a do jogo, só na página dele. Bater a meta vale 100 pontos e o dobro vale 200, o máximo por jogo.
+- **Motivo:** onda, pontos e pescadores não se somam direto; pela meta, nenhum jogo pesa mais que o outro.
+- **Consequência:** nome, avatar e pontos passam a ficar guardados até um ano sem envio, em vez de sete dias. A privacidade e os termos dizem isso, e a pessoa apaga quando quiser.
+
+## 2026-12-25: a privacidade não cita a região do banco (#79)
+- **Decisão:** o dono pediu para tirar a União Europeia da página. Ela diz que os dados ficam na Cloudflare e podem ser guardados ou tratados fora do Brasil.
+- **Consequência:** a região do banco não precisa mais ser conferida para a página estar certa.
+
 ## 2026-12-25: álbum do mês e avatar
 - **Decisão:** o dono pediu uma carta por dia do mês, ganha uma vez por mês, e enfeites conforme a pessoa joga. São 31 bichos brasileiros desenhados para o site e um avatar com fundo, enfeite e moldura. Substitui os oito bichos em rodízio.
 - **Motivo:** dar o que descobrir o mês todo sem castigar quem falta. Por isso existe a recuperação, e nada é sorteado, vendido ou retirado.

@@ -193,12 +193,12 @@ try {
   await k.screenshot({ path: join(fotos, 'site-jogo-ranking.png') });
   await k.locator('#rk-entrar').tap(); await k.getByText('Você está em 1º lugar').waitFor({ timeout: 5000 });
   await k.locator('#jogar').scrollIntoViewIfNeeded(); await k.screenshot({ path: join(fotos, 'site-jogo-ranking-2.png') });
-  await k.goto(base + '/'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 });
+  await k.goto(base + '/'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 }); exigir(/\d+ pontosem 1 jogo/.test(await k.locator('.ranking .eu').textContent()), 'a lista geral esta errada'); exigir(!(await k.locator('.ranking').first().textContent()).includes('onda '), 'a lista de um jogo apareceu na pagina inicial'); await k.screenshot({ path: join(fotos, 'site-inicio-ranking.png'), fullPage: true });
+  await k.goto(base + '/jogos/brasa/#ranking'); await k.locator('.ranking .eu', { hasText: nome }).waitFor({ timeout: 5000 }); await k.waitForFunction(() => { const y = document.getElementById('ranking').getBoundingClientRect().top; return y > -10 && y < 300; }, null, { timeout: 5000 }).catch(() => { throw new Error('o link do jogo nao levou ate a lista'); }); await k.screenshot({ path: join(fotos, 'site-ranking-jogo.png') });
   exigir((await k.locator('.ranking .eu').textContent()).includes(`onda ${onda}`), 'a onda do ranking esta errada');
-  await k.screenshot({ path: join(fotos, 'site-inicio-ranking.png'), fullPage: true });
-  await k.goto(base + '/ranking/'); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); exigir(await k.locator('.placar .eu').evaluate(e => e.clientWidth > 200 && e.clientHeight < 110 && !!e.querySelector('.avatar')), 'a linha de quem joga saiu espremida no ranking'); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
+  await k.goto(base + '/jogos/poeira/#ranking'); await k.getByText('Ninguém entrou nesta lista hoje ainda').waitFor({ timeout: 5000 }); await k.screenshot({ path: join(fotos, 'site-ranking-vazio.png') }); await k.goto(base + '/ranking/'); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); for (const n of ['Semana', 'Mês', 'Desde o começo']) { await k.getByRole('button', { name: n }).tap(); await k.locator(`[aria-pressed=true]:text-is('${n}')`).waitFor(); await k.locator('.placar .eu').waitFor({ timeout: 5000 }); } exigir(await k.locator('.placar .eu').evaluate(e => e.clientWidth > 200 && e.clientHeight < 110 && !!e.querySelector('.avatar')), 'a linha de quem joga saiu espremida no ranking'); await k.screenshot({ path: join(fotos, 'site-ranking-cheio.png'), fullPage: true });
   await k.getByRole('button', { name: 'Apagar meu nome' }).tap(); await k.getByText('saíram do ranking').waitFor({ timeout: 5000 });
-  await k.getByText('Ninguém entrou no ranking hoje ainda').waitFor({ timeout: 5000 });
+  await k.getByText('Ninguém entrou nesta lista ainda').waitFor({ timeout: 5000 });
   exigir(await k.evaluate(() => !localStorage.getItem('jogarena.jogador') && !localStorage.getItem('jogarena.apelido')), 'o codigo ficou no aparelho');
   k.casa = `http://localhost:${porta + 1}`; await k.goto(k.casa + '/'); await k.waitForLoadState('networkidle');
   exigir(await k.locator('.ranking').count() === 0, 'sem banco, a pagina inicial mostrou o ranking');

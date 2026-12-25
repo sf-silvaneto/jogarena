@@ -39,7 +39,7 @@
 
 **Entrou**
 - Português com acentos, abertura, pausa e resultado
-- Mapa do dia, convite pelo WhatsApp, cartas e ranking (fechado)
+- Mapa do dia, convite pelo WhatsApp, cartas e ranking
 - Tutorial, limite de tempo e controle do começo ao fim
 - Câmera girada no celular em pé, para o mapa caber inteiro
 - Encerrar com confirmação, sem aparecer como derrota
@@ -157,3 +157,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #67 | Girar o celular no meio da partida pausa |
 | 2026-12-25 | #69 | Volume na abertura e na pausa |
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
+| 2026-12-25 | #79 | Lista geral do dia, com os quatro jogos |

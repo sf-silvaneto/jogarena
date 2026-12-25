@@ -27,6 +27,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #79 | Ranking nos quatro jogos e geral, por dia, semana, mês e desde o começo; a privacidade não cita mais a região do banco |
 | 2026-12-25 | #76 | Termos de uso, privacidade atualizada e ranking do Brasa aberto |
 | 2026-12-25 | #76 | Álbum do mês com 31 bichos brasileiros, cartas que brilham quando voltam, três conquistas de mês, avatar para montar e linha "você" do ranking que saía espremida |
 | 2026-12-25 | #75 | Nome escolhido no ranking, código de 6 letras para levar o progresso, clarões suaves no Brasa, cartas que contam dias sem precisar ser seguidos e limite de nomes por conexão |

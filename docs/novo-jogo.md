@@ -103,6 +103,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Algo de próprio: cenário, humor ou personagem que não seja o do original
 - [ ] Tela de início, pausa e resultado com os mesmos botões dos outros: Jogar, Continuar, Como jogar, Desafiar no WhatsApp e Voltar à Jogarena
 - [ ] Resumo e tutorial em `jogos/tutoriais.json`, que abre sozinho só na primeira vez
+- [ ] Ranking do jogo na página dele (`RankingDoJogo`) e na tela de resultado (`ranking.md`)
 - [ ] Limite de tempo do dia respeitado (copie `jogos/poeira/src/tempo.ts`)
 - [ ] Sem sorteio, raridade, contagem para apressar ou prêmio que se perde
 - [ ] Figurinha e capas mostram o jogo de verdade, com uma cena de ação

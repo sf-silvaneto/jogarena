@@ -1,22 +1,21 @@
-import { linkDoDesafio, useSementeDoDia } from '../desafio';
 import { Moldura } from '../Moldura';
 import { RankingCompleto } from '../Ranking';
 
 export function Ranking() {
-  const semente = useSementeDoDia();
   return (
     <Moldura>
       <main className="texto" id="conteudo" tabIndex={-1}>
-        <h1>Ranking do Brasa</h1>
-        <p>Quem foi mais longe hoje no desafio do dia do Brasa. A lista recomeça à meia-noite de Brasília. Os outros jogos ainda não têm ranking: neles, vença a meta do dia e desafie um amigo.</p>
+        <h1>Ranking geral</h1>
+        <p>A soma dos quatro jogos. Veja quem foi melhor hoje, na semana, no mês ou desde o começo.</p>
         <RankingCompleto />
-        <p><a className="botao" href={linkDoDesafio(semente)}>Jogar o desafio do Brasa</a></p>
         <h2>Como funciona</h2>
         <ul>
-          <li>Vale a sua maior onda do dia, e você pode tentar quantas vezes quiser.</li>
-          <li>No empate, fica na frente quem chegou primeiro.</li>
-          <li>Só entra quem tocar em “Entrar no ranking” no fim da partida.</li>
-          <li>Você escolhe o apelido ou usa um sugerido. Não coloque nome completo, escola nem telefone.</li>
+          <li><strong>Na lista de cada jogo,</strong> que fica na página dele, vale o seu melhor resultado do período nos desafios do dia. Conta a onda no Brasa, os pontos no Poeira e no Cerejeira Drift e os pescadores no Mar Bravo.</li>
+          <li><strong>No geral:</strong> bater a meta do dia de um jogo vale 100 pontos, e o dobro da meta vale 200, o máximo por jogo em cada dia. A semana, o mês e a lista desde o começo somam os seus dias.</li>
+          <li><strong>Quando recomeça:</strong> a lista de hoje, à meia-noite de Brasília; a da semana, na segunda-feira; a do mês, no dia 1º.</li>
+          <li>Tente quantas vezes quiser. No empate, fica na frente quem chegou primeiro.</li>
+          <li>Só entra quem tocar em “Entrar no ranking” no fim da partida do desafio.</li>
+          <li>Você escolhe o apelido ou usa um sugerido, e ele vale para todos os jogos. Enquanto você estiver no ranking, ninguém mais usa o seu. Não coloque nome completo, escola nem telefone.</li>
           <li>Pontuação rápida demais para ser possível fica escondida até uma pessoa conferir.</li>
         </ul>
         <p>Viu uma pontuação falsa ou um nome que ofende? <a href="/sobre/#denuncias">Faça uma denúncia</a>.</p>
