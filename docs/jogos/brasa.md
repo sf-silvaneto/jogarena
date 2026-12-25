@@ -56,12 +56,12 @@ Nome curto e textos no nosso modo de falar. O cenário ainda é o do original, c
 - [x] 3. Melhorias
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
-- [ ] 6. Testes: falta celular de verdade
+- [ ] 6. Testes: funcionou no celular e no controle do dono; faltam iPhone e Android simples
 - [x] 7. Publicação e depois: no ar
 
 ## Pendências
 
-- Testar em Android e iPhone de verdade (#7)
+- Testar em iPhone e em Android simples (#7)
 - Conferir se o mapa de neve está escuro demais no celular
 - Saber se as metas do desafio (ondas 5 a 7) estão fáceis ou difíceis
 

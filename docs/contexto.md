@@ -19,7 +19,7 @@ No ar em https://jogarena.pages.dev.
 | Cerejeira Drift | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
 | Mar Bravo | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
 
-O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no Poeira, o controle só foi testado imitado. O Mar Bravo rodou liso no celular dele. iPhone ainda não foi testado.
+O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no Poeira, o controle só foi testado imitado. O Brasa e o Mar Bravo funcionaram no celular dele. iPhone ainda não foi testado.
 
 ## Recursos do site
 

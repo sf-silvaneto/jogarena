@@ -10,7 +10,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Traduzir menus, avisos, torres e monstros
 - [x] Trocar nome e tela de abertura
 - [x] Desligar os atalhos de trapaça do endereço
-- [ ] Testar o Brasa em Android e iPhone de verdade (#7)
+- [x] Testar o Brasa em um celular de verdade
 
 ## Etapa 2: portal e ranking
 
