@@ -11,6 +11,7 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
 | `contar.ts` | Avisar o servidor que uma partida começou | Poeira e Cerejeira Drift |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira e Cerejeira Drift |
+| `../ferramentas/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Poeira, Cerejeira Drift e Mar Bravo |
 
 O Brasa não usa módulos: recebe os textos e as regras na montagem e tem a própria versão do resto. Mudou uma peça? Veja o comentário no começo do arquivo, que diz onde está a cópia.
 

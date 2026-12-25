@@ -36,7 +36,7 @@ export function Privacidade() {
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
 
         <h2>Contagem de partidas</h2>
-        <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
+        <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo. Se a contagem estiver ligada, nós somamos um; se não, nada é guardado. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
 
         <h2 id="ranking">Quando o ranking está aberto</h2>
         <p>Ao começar o desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>

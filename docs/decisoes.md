@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-24: sair no meio guarda os pontos, e o Cerejeira Drift só baixa ao tocar em Jogar (#51)
+- **Decisão:** em Poeira, Cerejeira Drift e Mar Bravo, recomeçar, sair ou voltar pelo navegador guarda recorde, desafio e cartas, sem perguntar. O Cerejeira Drift não baixa mais a pista enquanto a pessoa olha o mapa.
+- **Motivo:** guardar evita perder a partida em um toque errado e não prende ninguém com uma pergunta. Baixar 90 MB sem pedido gasta a internet de quem só abriu o link.
+- **Consequência:** a primeira corrida do Cerejeira Drift demora mais para abrir depois do toque. O limite de tempo agora conta o tempo de verdade, também em aparelho lento.
+
 ## 2026-12-24: metas do Mar Bravo começam baixas (#47)
 - **Decisão:** a meta do dia vai de 4 a 7 pescadores, e as cartas saem com 5, 10 e 16. O dia escolhe os botes, iguais para todos no começo da partida.
 - **Motivo:** o piloto automático resgata de 13 a 17, e uma pessoa no celular erra bem mais. Começar fácil é melhor do que travar quem chega.

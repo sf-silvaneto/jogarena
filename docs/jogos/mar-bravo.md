@@ -125,3 +125,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-24 | #44 | Recado comprido não passa mais por cima do placar com o celular pequeno deitado |
 | 2026-12-24 | #47 | Desafio do dia, com os mesmos botes para todos, e três cartas |
 | 2026-12-24 | #49 | Litoral brasileiro: vila de pescadores, barcos ancorados e morros no horizonte |
+| 2026-12-24 | #51 | Recomeçar ou sair guarda os pescadores entregues; tempo do dia certo em aparelho lento; aviso quando o jogo não baixa |

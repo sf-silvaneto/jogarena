@@ -129,7 +129,8 @@ try {
   const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
-  const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.hoje.map(l => [l.jogo, l.vezes]));
+  // Pelo total: o de hoje zera se o teste passar pela meia-noite de Brasilia.
+  const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.tudo.map(l => [l.jogo, l.vezes]));
   for (const jogo of ['poeira', 'poeira', 'poeira', 'brasa']) await fetch(base + '/api/jogadas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jogo }) });
   for (let i = 0; i < telas.length; i += 2)
     for (const l of (await Promise.all(telas.slice(i, i + 2).flatMap(t => paginas.map(([c, n]) => pagina(c, n, t))))).flatMap(s => [...s])) links.add(l);

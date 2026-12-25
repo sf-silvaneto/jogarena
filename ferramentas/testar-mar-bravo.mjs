@@ -94,6 +94,10 @@ async function limite() {
   await p.evaluate(() => { const [d, , x] = localStorage.getItem('jogarena.tempo').split(':'); localStorage.setItem('jogarena.tempo', `${d}:1300:${x}`); }); await passar(p, 1); await p.tap('#encerrar'); await passar(p, .1);
   exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#jogar')) && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia'); await fim(); console.log('ok  mar-bravo: limite de tempo');
 }
+async function noMeio() { // recomecar guarda quem ja chegou ao farol
+  const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.evaluate(() => { for (let i = 0; i < 140 && !__mar.estado().salvos; i++) __mar.robo(1); }); const n = (await estado(p)).salvos; exigir(n > 0, 'o piloto nao salvou ninguem');
+  await p.evaluate(() => __mar.solo()); await p.keyboard.press('p'); await p.click('#recomecar'); const e = await estado(p); exigir(e.salvos === 0 && await p.evaluate(() => Number(localStorage.getItem('mar-bravo.recorde'))) === n, 'recomecar perdeu os pescadores'); await fim(); console.log('ok  mar-bravo: recomecar guarda o resultado');
+}
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; });
   const botao = (i, on) => p.evaluate(([i, on]) => { __b[i] = { pressed: on, value: Number(on) }; }, [i, on]), apertar = async (i, seg = .1) => { await botao(i, true); await passar(p, seg); await botao(i, false); await passar(p, .1); };
@@ -103,6 +107,6 @@ async function controle() {
 }
 try {
   regras();
-  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle];
+  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio];
   if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 3).map(f => f())); await Promise.all(provas.slice(3).map(f => f())); }
 } catch (e) { console.error('FALHOU: mar-bravo: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

@@ -12,6 +12,7 @@ function Prova({ jogo, dia, destaque }: { jogo: JogoPronto; dia: number | null; 
       <div>
         <h3 translate="no">{jogo.nome}</h3>
         <p>{dia === null ? '\u00a0' : id === 'brasa' ? <>Chegue à {lerValor(id, meta)} {terraDaSemente(dia).em} <strong>{terraDaSemente(dia).nome}</strong></> : id === 'mar-bravo' ? `Resgate ${lerValor(id, meta)}` : `Faça ${lerValor(id, meta)} em uma volta`}</p>
+        {jogo.peso > 30 && <p>Baixa {jogo.peso} MB na primeira vez.</p>}
         {feito > 0 && dia !== null && (
           <p className="marca-do-dia">
             {venceu ? 'Vencido: ' : id === 'brasa' ? 'Hoje você chegou à ' : id === 'mar-bravo' ? 'Hoje você resgatou ' : 'Hoje você fez '}{lerValor(id, feito)}.{' '}
@@ -41,7 +42,7 @@ export function DesafioDoDia() {
       </div>
       <div className="chamado">
         <h2 id="desafio">Desafio do dia</h2>
-        <p>{venceuHoje.length > 0 ? 'A carta de hoje já é sua. Amanhã tem outra.' : 'Vença um deles até a meia-noite e ganhe a carta de hoje.'}</p>
+        <p>{venceuHoje.length > 0 ? 'A carta de hoje já é sua. Amanhã tem outra.' : 'Vença um deles até a meia-noite de Brasília e ganhe a carta de hoje.'}</p>
         <ul className="provas" role="list">
           {provas.map(j => <Prova key={j.id} jogo={j} dia={dia} destaque={j === primeira} />)}
         </ul>

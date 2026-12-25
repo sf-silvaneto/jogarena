@@ -28,6 +28,7 @@ const relogio = (ms: number) => { const s = Math.floor(ms / 1000); return `${Mat
 /** Dia do desafio que veio no endereco, ou zero. O link de ontem ainda larga no mesmo lugar, mas nao vale carta. */
 const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0)), DESAFIO = desafioDe('poeira', DIA);
 
+document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs
 function semJogo(motivo: string) {
   const c = $('carga'); c.hidden = false; c.replaceChildren(motivo, document.createElement('br'));
   const a = document.createElement('a'); a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.append(a);
@@ -111,9 +112,16 @@ function comecar() {
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
   let ultimoNumero = 0, vale = false;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
+  /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
+  let ganhas: string[] = [];
+  /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio da volta. */
+  function guardarPontos() {
+    const r = volta.result, novo = r.points > recorde; if (novo) { recorde = r.points; gravar('poeira.recorde', String(recorde)); }
+    const premio = registrar('poeira', r.points, vale ? DIA : null); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
+  }
+  const guardarNoMeio = () => { if (fase === 'corrida' && volta.result.points > 0) guardarPontos(); };
   function terminar() {
-    fase = 'fim'; guardarTempo(); const r = volta.result, novo = r.points > recorde, completa = volta.finished;
-    if (novo) { recorde = r.points; gravar('poeira.recorde', String(recorde)); }
+    fase = 'fim'; guardarTempo(); const { r, novo, premio } = guardarPontos(), completa = volta.finished; ganhas = [];
     const m = MEDALHAS.find(([n]) => r.points >= n)?.[1];
     $('titulo').textContent = `${numero(r.points)} ${r.points === 1 ? 'ponto' : 'pontos'}`; $('titulo').className = 'fim';
     const proxima = [...MEDALHAS].reverse().find(([n]) => r.points < n);
@@ -122,7 +130,7 @@ function comecar() {
     $('numeros').hidden = false; $('n-tempo').textContent = relogio(r.ms); $('n-metros').textContent = `${numero(r.distance)} m`; $('n-medalha').textContent = m ?? 'Nenhuma';
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = !(recorde > 0) || novo;
     $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('poeira', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
-    const frase = fraseDoResultado('poeira', registrar('poeira', r.points, vale ? DIA : null)); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
+    const frase = fraseDoResultado('poeira', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
     guia = piloto(estilos.bom, 7); mostrarTelas(); som.apito(880, .4);
   }
   /** Mostra o tempo de hoje na tela de inicio e na de resultado. Devolve verdadeiro se o limite acabou. */
@@ -138,7 +146,7 @@ function comecar() {
     $('dica').textContent = cmd.temControle ? 'Gatilho direito acelera, A ou ✕ derrapa, RB ou R1 solta o nitro.' : cmd.toque ? (innerHeight > innerWidth ? 'Vire o celular para ver melhor a estrada. O carro acelera sozinho.' : 'O carro acelera sozinho.') : 'Setas ou WASD dirigem, Espaço derrapa e Shift solta o nitro.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou;
-      $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('som').setAttribute('aria-pressed', String(!som.mudo)); $('pausa-tempo').textContent = fraseDoTempo();
+      $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('som').setAttribute('aria-pressed', String(!som.mudo)); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.';
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -150,19 +158,19 @@ function comecar() {
   // Pausa ja no toque: logo depois de soltar o volante, o navegador as vezes nao gera o clique.
   for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
   $('continuar').addEventListener('click', () => { som.ligar(); pausar(false); });
-  $('recomecar').addEventListener('click', () => { pausado = false; iniciar(); });
+  $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; terminar(); });
   $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('poeira.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
   $('som').addEventListener('click', () => { som.alternar(); $('som').setAttribute('aria-pressed', String(!som.mudo)); });
   addEventListener('keydown', e => {
-    if (e.repeat) return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'KeyP' || e.code === 'Escape') { if (fase === 'corrida' || fase === 'largada') { e.preventDefault(); pausar(!pausado); } }
     else if (e.code === 'KeyR' && fase === 'corrida' && !pausado) voltarParaPista();
   });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (correndo()) som.ligar(); }, { passive: true });
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { som.atualizar(car, false); if (correndo()) pausar(true); } });
-  addEventListener('pagehide', guardarTempo);
+  addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
 
   // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
   let telaAberta: HTMLElement | null = null, desde = 0; const queda = vigiarQueda();
@@ -212,11 +220,12 @@ function comecar() {
       if (volta.finished || volta.ticks * step >= TETO) terminar();
     } else if (fase !== 'largada') drive(car, guia(car)); // demonstracao ao fundo
   }
-  function avancar(dt: number) {
+  /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
+  function avancar(dt: number, real = dt) {
     relogioGeral += dt; menus(dt);
     if (pausado) { som.atualizar(car, false); return; }
     if (fase === 'corrida' || fase === 'largada') {
-      contarTempo(dt);
+      contarTempo(real);
       if (tempoAcabou()) { esgotou = true; pausar(true); return; }
     }
     if (fase === 'largada') {
@@ -240,8 +249,8 @@ function comecar() {
   }
 
   let ultimo = 0;
-  const quadro = (agora: number) => { const ms = Math.min(250, agora - (ultimo || agora)); ultimo = agora; avancar(Math.min(.1, ms / 1000)); desenhar(ms / 1000); if (ms && !pausado) cuidarDoQuadro(ms); };
-  if (DIA && !META) $('texto').textContent = `Desafio do dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.`;
+  const quadro = (agora: number) => { const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); desenhar(ms / 1000); if (ms && !pausado) cuidarDoQuadro(ms); };
+  if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`;
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }
   avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();

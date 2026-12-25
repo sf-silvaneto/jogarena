@@ -66,7 +66,11 @@ async function desafio() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), dia = Math.floor((Date.now() - 3 * 3600000) / 86400000);
   await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + `#semente=${dia}&manual=1&noscale=1`);
   await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
+  exigir((await p.textContent('#tela-texto')).startsWith('Desafio do dia: chegue à onda'), 'a abertura nao diz a meta do dia');
   await p.click('#jogar');
+  // Atalho do navegador nao pausa, e mudar a velocidade nao tira da pausa.
+  await p.keyboard.press('Control+p'); exigir(!(await p.evaluate(() => __cw.G.paused)), 'Ctrl+P pausou a partida');
+  await p.keyboard.press('p'); await p.evaluate(() => { document.activeElement.blur(); }); await p.keyboard.press('Tab'); exigir(await p.evaluate(() => __cw.G.paused && __cw.G.speed === 2), 'mudar a velocidade tirou da pausa'); await p.evaluate(() => { __cw.G.paused = false; __cw.G.speed = 1; });
   // Quem sai antes do fim nao perde o dia: a onda ja fica guardada quando comeca.
   const cedo = await p.evaluate(() => { let n = 0; while (__cw.G.k < 1 && n++ < 9000) __cw.step(1 / 30); return [!__cw.G.ultima, localStorage.getItem('brasa.desafio')]; });
   exigir(cedo[0] && cedo[1] === `${dia}:1`, `a primeira onda do desafio nao foi guardada: ${cedo}`);
