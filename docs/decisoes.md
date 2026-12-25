@@ -5,6 +5,15 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 Modelo:
 
 ```
+## 2026-12-25: setas escolhem a base no Brasa
+- **Decisão:** as setas andam pelas bases e o Enter abre e confirma. O mapa se move com WASD, a próxima onda é só no Espaço, e o Esc sem menu aberto pausa.
+- **Motivo:** sem mouse, não dava para construir a primeira torre.
+- **Consequência:** quem movia o mapa com as setas ou chamava a onda com o Enter precisa mudar o hábito. O tutorial explica.
+
+## 2026-12-25: volta incompleta continua valendo pontos
+- **Decisão:** a volta que acaba pelo tempo máximo (8 minutos no Poeira, 10 no Cerejeira Drift) ou por escolha continua valendo recorde, medalha e desafio. O jogo avisa 1 minuto antes, e o resultado sempre diz a porcentagem feita.
+- **Motivo:** perder os pontos castigaria quem é mais lento ou precisa parar.
+
 ## 2026-12-25: erro passageiro não para a partida
 - **Decisão:** um erro solto em um quadro é ignorado. Dez, com menos de 2 segundos entre um e outro, guardam o resultado, param o jogo e mostram "Abrir de novo" e "Voltar à Jogarena". O mesmo aviso aparece quando a placa de vídeo para. Vale para os quatro jogos (`jogos/erro-no-meio.ts`).
 - **Motivo:** antes, a imagem congelava sem explicação e a pessoa podia perder o recorde.

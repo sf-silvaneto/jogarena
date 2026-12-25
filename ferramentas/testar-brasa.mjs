@@ -116,6 +116,18 @@ async function erro() {
   await abrirJogo(); await p.click('#jogar'); await p.evaluate(() => __cw.R.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()); await p.getByText('O aparelho parou de mostrar o jogo').waitFor({ timeout: 8000 });
   await p.close(); console.log('ok  brasa: sair pausa, e erro no meio da partida avisa');
 }
+// Partida so com o teclado: comecar, andar pelas bases, construir, vender e pausar, sem encostar no mouse.
+async function teclado() {
+  const p = await nav.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
+  const andar = s => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __cw.avancar(1 / 30, 1 / 30); __cw.UI.draw(); }, s), tecla = async k => { await p.keyboard.press(k); await andar(.1); };
+  const e = () => p.evaluate(() => { const { G, UI } = __cw; return { demo: G.demo, fase: G.phase, pausado: G.paused, torres: G.towers.filter(t => t.alive).length, menu: !!UI.menu, sel: UI.gp.sel, ouro: G.gold }; });
+  await andar(.5); await tecla('Enter'); await andar(10); let a = await e(); exigir(!a.demo && a.fase === 'play', 'teclado: Enter nao comecou');
+  const bases = new Set(); for (const k of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowLeft']) { await tecla(k); bases.add((await e()).sel); } exigir(bases.size >= 4, `teclado: as setas so chegam a ${bases.size} bases`);
+  await tecla('Enter'); exigir((await e()).menu, 'teclado: Enter nao abriu as torres'); await p.screenshot({ path: join(fotos, 'teclado-torres.png') }); await tecla('ArrowRight'); await tecla('Enter'); a = await e(); exigir(a.torres === 1 && !a.menu, 'teclado: Enter nao construiu');
+  await tecla('Enter'); await tecla('x'); await tecla('x'); exigir((await e()).torres === 0, 'teclado: X nao vendeu'); await tecla('1'); exigir((await e()).torres === 1, 'teclado: 1 nao construiu na base marcada');
+  await tecla('Enter'); await tecla('Escape'); a = await e(); exigir(!a.menu && !a.pausado, 'teclado: Esc devia so fechar o menu'); await tecla('Escape'); exigir((await e()).pausado && await p.isVisible('#pausa'), 'teclado: Esc nao pausou');
+  const sel = (await e()).sel; await p.keyboard.press('ArrowRight'); exigir((await e()).sel === sel, 'teclado: a seta mexeu no jogo pausado'); await tecla('Escape'); exigir(!(await e()).pausado, 'teclado: Esc nao voltou'); await p.close(); console.log('ok  brasa: partida so com o teclado');
+}
 // Partida so com o controle, imitado: comecar, construir, pausar, continuar, perder e jogar de novo.
 async function controle() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }), erros = [];
@@ -181,6 +193,7 @@ try {
     chefe(),
     descanso(),
     erro(),
+    teclado(),
   ]);
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));

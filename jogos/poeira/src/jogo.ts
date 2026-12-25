@@ -16,6 +16,7 @@ import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
@@ -23,7 +24,6 @@ const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
 const HASH = new URLSearchParams(location.hash.slice(1));
 const META = Math.min(999999, Math.max(0, Math.floor(Number(HASH.get('meta'))) || 0));
-const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 'Bronze']];
 const TETO = 480; // segundos: depois disso a corrida termina com o que ja foi feito
 const numero = (n: number) => Math.round(n).toLocaleString('pt-BR');
 const relogio = (ms: number) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -93,7 +93,7 @@ function comecar() {
   function painel() {
     $('pontos').textContent = numero(volta.points); $('veloz').textContent = String(Math.round(Math.hypot(car.forward, car.sideways) * 3.6));
     $('combo').hidden = volta.combo <= 1; $('combo').textContent = `x${volta.combo.toLocaleString('pt-BR')}`;
-    $('avanco').style.transform = `scaleX(${clamp(volta.progress / circuit, 0, 1)})`; $('relogio').textContent = relogio(volta.ticks * step * 1000);
+    $('avanco').style.transform = `scaleX(${clamp(volta.progress / circuit, 0, 1)})`; $('relogio').textContent = `${relogio(volta.ticks * step * 1000)} · ${porcento(volta.progress / circuit, volta.finished)}%`;
     const usa = car.nitroTicks * step / nitroDuration, falta = car.cooldownTicks * step / nitroCooldown, cheio = !car.nitroTicks && !car.cooldownTicks;
     $('nitro').style.transform = `scaleX(${car.nitroTicks ? 1 - usa : 1 - falta})`; $('nitro-texto').className = cheio ? 'cheio' : ''; pedalNitro.classList.toggle('gasto', car.cooldownTicks > 0);
     mapa.clearRect(0, 0, 220, 180); mapa.lineJoin = 'round';
@@ -125,13 +125,10 @@ function comecar() {
   }
   const guardarNoMeio = () => { if (fase === 'corrida' && volta.result.points > 0) guardarPontos(); };
   function terminar() {
-    fase = 'fim'; guardarTempo(); const { r, novo, premio } = guardarPontos(), completa = volta.finished; ganhas = [];
-    const m = MEDALHAS.find(([n]) => r.points >= n)?.[1];
+    fase = 'fim'; guardarTempo(); const { r, novo, premio } = guardarPontos(); ganhas = [];
     $('titulo').textContent = `${numero(r.points)} ${r.points === 1 ? 'ponto' : 'pontos'}`; $('titulo').className = 'fim';
-    const proxima = [...MEDALHAS].reverse().find(([n]) => r.points < n);
-    $('texto').textContent = META ? (r.points > META ? `Desafio vencido! Você passou os ${numero(META)} pontos.` : `Faltaram ${numero(META - r.points + 1)} pontos para vencer o desafio. Tente de novo!`)
-      : novo && r.points > 0 ? 'Novo recorde! Você nunca levantou tanta poeira.' : !completa ? 'A volta não terminou, mas os pontos valem.' : proxima ? `Faltam ${numero(proxima[0] - r.points)} pontos para a medalha de ${proxima[1].toLowerCase()}.` : 'Volta de mestre!';
-    $('numeros').hidden = false; $('n-tempo').textContent = relogio(r.ms); $('n-metros').textContent = `${numero(r.distance)} m`; $('n-medalha').textContent = m ?? 'Nenhuma';
+    $('texto').textContent = fraseDaVolta({ pontos: r.points, meta: META, novo, parte: volta.progress / circuit, terminou: volta.finished }); $('proxima').textContent = faltaParaMedalha(r.points); $('proxima').hidden = !$('proxima').textContent;
+    $('numeros').hidden = false; $('n-tempo').textContent = relogio(r.ms); $('n-metros').textContent = `${numero(r.distance)} m`; $('n-medalha').textContent = medalha(r.points);
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = !(recorde > 0) || novo;
     $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('poeira', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
     const frase = fraseDoResultado('poeira', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
@@ -216,11 +213,13 @@ function comecar() {
     v.s = wrap(a.s + (wrap(b.s - a.s + length / 2) - length / 2) * t); return v;
   }
 
+  const avisoDoTeto = criarAvisoDoTeto(TETO);
   function passo() {
     anterior = { ...car };
     if (fase === 'corrida') {
       const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i); volta.advance(car, bateu); comentar();
       if (car.recovered) recado('Era para o outro lado', 1.6);
+      mostrarAvisoDoTempo(avisoDoTeto(volta.ticks * step));
       if (volta.finished || volta.ticks * step >= TETO) terminar();
     } else if (fase !== 'largada') drive(car, guia(car)); // demonstracao ao fundo
   }
@@ -272,6 +271,8 @@ function comecar() {
     robo(seg: number, derrapar = false) { cmd.entrada = () => robo(derrapar); for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); },
     estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, media, escala, toque: cmd.toque, quadros: pintor.info.render.frame, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
     foto(giro: number, dist: number, alt: number, mira: number, lado: number) { desenhar(1 / 60); const v = car, a = v.yaw + giro, y = carro.raiz.position.y; cam.position.set(v.x + Math.sin(a) * dist, y + alt, v.z - Math.cos(a) * dist); cam.up.set(0, 1, 0); cam.lookAt(v.x - Math.cos(a) * lado, y + mira, v.z - Math.sin(a) * lado); cam.updateProjectionMatrix(); mundo.atualizar(cam.position, 0, 900); pintor.render(cena, cam); },
+    /** Sem piloto e sem comando: o carro para. */
+    solto() { cmd.entrada = () => ({ steer: 0, throttle: 0, brake: 0, nitro: false, handbrake: false }); },
     ligarGuia(derrapar: boolean) { cmd.entrada = () => robo(derrapar); },
   } });
   if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')));

@@ -31,7 +31,7 @@ export function Poeira() {
 
       <section className="faixa">
         <h2>Da represa ao alto da serra</h2>
-        <p className="intro">Uma volta leva de 2 a 3 minutos. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil. A ajuda na direção freia antes das curvas e pode ser desligada na pausa.</p>
+        <p className="intro">Uma volta leva de 2 a 3 minutos, e o tempo máximo é de 8. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil. A ajuda na direção freia antes das curvas e pode ser desligada na pausa.</p>
         <div className="terras tres">
           {lugares.map(l => (
             <figure key={l.arquivo}>

@@ -22,12 +22,11 @@ import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
 import { $, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
 import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
+import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts'
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts'
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
 import { installTerrainOcclusion } from './visibility.ts'
 import { buildWorld, worldRenderer } from './world.ts'
-
-const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 'Bronze']]
 
 export async function abrir(som: ReturnType<typeof sound>, largada: number, progresso: (f: number) => void) {
   const canvas = document.querySelector('canvas')!
@@ -111,6 +110,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     previous = { ...car }
     dust.clear()
   }
+  const avisoDoTeto = criarAvisoDoTeto(maxTicks * step)
   function passo() {
     if (fase !== 'corrida') return
     input = robo ? robo(lap.ticks) : drivingInput(keys, document.hasFocus() ? lerControle() : undefined)
@@ -120,6 +120,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     const hit = drive(car, input)
     lap.advance(car, hit)
     if (car.recovered) { previous = { ...car }; dust.clear() }
+    mostrarAvisoDoTempo(avisoDoTeto(lap.ticks * step))
     if (lap.finished || lap.ticks >= maxTicks) terminar()
   }
   function simulate(dt: number) {
@@ -132,6 +133,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     readout($('points'), numero(r.points))
     readout($('combo'), lap.combo > 1 ? `${lap.combo.toLocaleString('pt-BR')}×` : '')
     readout($('lap-clock'), relogio(r.ms))
+    readout($('lap-part'), `VOLTA ${porcento(lap.progress / circuit, lap.finished)}%`)
     readout($('lap-distance'), `${numero(r.distance)} m derrapando`)
     $<HTMLProgressElement>('lap-progress').value = Math.max(0, lap.progress / circuit)
     const a = driftAngle(car)
@@ -153,13 +155,13 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     guardarTempo()
     const { r, novo, premio } = guardarPontos()
     ganhas = []
-    const proxima = [...MEDALHAS].reverse().find(([n]) => r.points < n)
     $('titulo').textContent = `${numero(r.points)} ${r.points === 1 ? 'ponto' : 'pontos'}`
-    $('texto').textContent = META ? (r.points > META ? `Desafio vencido! Você passou os ${numero(META)} pontos.` : `Faltaram ${numero(META - r.points + 1)} pontos para vencer o desafio. Tente de novo!`)
-      : novo ? 'Novo recorde!' : !lap.finished ? 'A volta não terminou, mas os pontos valem.' : proxima ? `Faltam ${numero(proxima[0] - r.points)} pontos para a medalha de ${proxima[1].toLowerCase()}.` : 'Volta de mestre!'
+    $('texto').textContent = fraseDaVolta({ pontos: r.points, meta: META, novo, parte: lap.progress / circuit, terminou: lap.finished })
+    $('proxima').textContent = faltaParaMedalha(r.points)
+    $('proxima').hidden = !$('proxima').textContent
     $('n-tempo').textContent = relogio(r.ms)
     $('n-metros').textContent = `${numero(r.distance)} m`
-    $('n-medalha').textContent = MEDALHAS.find(([n]) => r.points >= n)?.[1] ?? 'Nenhuma'
+    $('n-medalha').textContent = medalha(r.points)
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`
     $('recorde').hidden = novo || !recorde
     $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('cerejeira', r.points, DIA || null)

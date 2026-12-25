@@ -42,5 +42,15 @@ try {
   exigir(A.fraseDoResultado('brasa', { novas: [], meta: 0, venceu: false }) === '' && A.fraseDoResultado('poeira', { novas: [], meta: 4000, venceu: false }).includes('faça 4.000 pontos'), 'frase do resultado errada');
   exigir(decodeURIComponent(A.conviteDaCorrida('poeira', 5000, D)).endsWith(`/jogar/poeira/#meta=5000&dia=${D}`), 'convite sem o dia');
   exigir(A.fraseDoResultado('mar-bravo', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('mar-bravo', 1) === '1 pescador' && decodeURIComponent(A.conviteDoMar(5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Mar Bravo errados');
-  console.log('ok  desafios e cartas');
+  // As frases da volta, iguais no Poeira e no Cerejeira Drift.
+{
+  const v = await import('../jogos/volta.ts'), frase = o => v.fraseDaVolta({ pontos: 5000, meta: 0, novo: false, parte: 1, terminou: true, ...o });
+  const bate = (a, b) => { if (a !== b) throw new Error(`volta: ${a} em vez de ${b}`); };
+  bate(v.medalha(3999), 'Nenhuma'); bate(v.medalha(4000), 'Bronze'); bate(v.faltaParaMedalha(9999), 'Falta 1 ponto para a medalha de prata.'); bate(v.faltaParaMedalha(18000), '');
+  bate(v.porcento(.999), 99); bate(v.porcento(-.1), 0); bate(v.porcento(1, true), 100);
+  bate(frase({}), 'Volta completa!'); bate(frase({ pontos: 18000 }), 'Volta de mestre!'); bate(frase({ novo: true, terminou: false, parte: .634 }), 'Novo recorde! Você fez 63% da volta, e os pontos valem.');
+  bate(frase({ meta: 5000 }), 'Faltou 1 ponto para vencer o desafio. Tente de novo!'); bate(frase({ meta: 4000 }), 'Desafio vencido! Você passou os 4.000 pontos.');
+  const a = v.criarAvisoDoTeto(480); bate(a(400), ''); bate(a(420), 'Falta 1 minuto para esta volta acabar'); bate(a(421), ''); a(1); bate(a(430), 'Falta 1 minuto para esta volta acabar');
+}
+console.log('ok  desafios e cartas');
 } catch (e) { console.error('FALHOU: desafios e cartas:', e.message); process.exitCode = 1; }

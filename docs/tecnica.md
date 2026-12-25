@@ -11,6 +11,7 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
 | `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Poeira, Cerejeira Drift e Mar Bravo |
 | `som-geral.ts` | Som desligado em um jogo vale para todos | Poeira, Cerejeira Drift e Mar Bravo |
+| `volta.ts` | Medalhas, porcentagem da volta e aviso do tempo máximo | Poeira e Cerejeira Drift |
 | `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Os quatro; o Brasa recebe pela montagem |
 | `contar.ts` | Avisar o servidor que uma partida começou | Poeira e Cerejeira Drift |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira e Cerejeira Drift |

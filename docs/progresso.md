@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #61 | Brasa só pelo teclado; Poeira e Cerejeira Drift mostram a porcentagem da volta, avisam antes do tempo máximo e dizem quanto falta para a próxima medalha |
 | 2026-12-25 | #59 | Erro no meio da partida guarda o resultado e explica o que fazer, Brasa volta pausado de outro aplicativo e Mar Bravo avisa quando outro barco busca o bote |
 | 2026-12-25 | #57 | Testes do GitHub em quatro partes, ao mesmo tempo |
 | 2026-12-25 | #55 | Celular descansa na pausa e na abertura, regras do Brasa explicadas e chefe que só libera a passagem quando cai ou chega ao fogo |
