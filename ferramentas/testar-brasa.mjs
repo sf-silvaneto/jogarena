@@ -96,9 +96,14 @@ async function chefe() {
 // Na pausa, a placa de video descansa; ao mexer no mapa, volta ao ritmo normal.
 async function descanso() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForTimeout(1500);
-  const ritmo = () => p.evaluate(async () => { const q = () => __cw.R.renderer.info.render.frame, a = q(); await new Promise(ok => setTimeout(ok, 1500)); return q() - a; });
-  const jogando = await ritmo(); await p.evaluate(() => { __cw.G.paused = true; }); await p.waitForTimeout(1300); const parado = await ritmo(); exigir(parado > 0 && parado < jogando * .4, `pausa desenha ${parado} de ${jogando}`);
-  await p.close(); console.log('ok  pausa: a placa de video descansa');
+  // Conta quadros desenhados em 1,5 s. O limite da pausa e fixo, porque sem placa de video (GitHub) a partida ja anda a poucos quadros.
+  await p.evaluate(() => { const d = __cw.UI.draw; window.__q = 0; __cw.UI.draw = function () { window.__q++; return d.apply(this, arguments); }; });
+  const ritmo = async mexer => { const a = await p.evaluate(() => window.__q); for (let i = 0; i < 15; i++) { if (mexer) await p.mouse.move(300 + i * 5, 300); await p.waitForTimeout(100); } return await p.evaluate(() => window.__q) - a; };
+  const jogando = await ritmo(); await p.evaluate(() => { __cw.G.paused = true; }); await p.waitForTimeout(1300);
+  const parado = await ritmo(), mexendo = await ritmo(true);
+  exigir(jogando > 0 && parado > 0 && parado <= 9, `pausa desenhou ${parado} vezes em 1,5 s; jogando, ${jogando}`);
+  if (jogando > 40) exigir(mexendo > parado * 2, `mexer no mapa pausado desenhou so ${mexendo}`);
+  await p.close(); console.log(`ok  pausa: a placa de video descansa (${jogando}, ${parado} e ${mexendo} ao mexer)`);
 }
 // Partida so com o controle, imitado: comecar, construir, pausar, continuar, perder e jogar de novo.
 async function controle() {
