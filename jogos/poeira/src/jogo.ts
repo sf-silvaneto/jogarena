@@ -15,7 +15,7 @@ import { cartaDoDia, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoRes
 import { contarJogada } from '../../contar.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
-import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
@@ -229,7 +229,7 @@ function comecar() {
     if (pausado) { som.atualizar(car, false); return; }
     if (fase === 'corrida' || fase === 'largada') {
       contarTempo(real);
-      if (tempoAcabou()) { esgotou = true; pausar(true); return; }
+      if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); pausar(true); return; }
       mostrarAvisoDoTempo(avisoDoTempo());
     }
     if (fase === 'largada') {

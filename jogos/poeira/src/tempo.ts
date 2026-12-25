@@ -17,10 +17,10 @@ export function guardarTempo() { if (soma < 1) return; const h = hoje(); salvar(
 export function contarTempo(segundos: number) { soma += Math.min(1, segundos); if (soma >= 5) guardarTempo(); }
 export function tempoAcabou() { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; }
 let marca = 9;
-/** O recado de que o limite esta perto, uma vez a 5 minutos e outra a 1 minuto do fim. Vazio no resto do tempo. */
+/** O recado de que o limite esta perto, uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. Vazio no resto do tempo. */
 export function avisoDoTempo(): string {
   const m = limite(); if (!m) return '';
-  const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 ? 5 : 9, novo = agora < marca; marca = agora;
+  const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 && m + h.x > 5 ? 5 : 9, novo = agora < marca; marca = agora;
   return !novo || !agora ? '' : agora === 1 ? 'Falta 1 minuto para o limite de hoje' : `Faltam ${Math.ceil(resta / 60)} minutos para o limite de hoje`;
 }
 export const podePedirMais = () => hoje().x === 0;

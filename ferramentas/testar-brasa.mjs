@@ -116,6 +116,22 @@ async function erro() {
   await abrirJogo(); await p.click('#jogar'); await p.evaluate(() => __cw.R.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()); await p.getByText('O aparelho parou de mostrar o jogo').waitFor({ timeout: 8000 });
   await p.close(); console.log('ok  brasa: sair pausa, e erro no meio da partida avisa');
 }
+// A tela so fica acesa com a partida andando, e a vibracao desliga e continua desligada.
+async function aparelho() {
+  const c = await nav.newContext({ viewport: { width: 568, height: 320 }, isMobile: true, hasTouch: true }), p = await c.newPage(); await p.addInitScript(() => { window.__acesa = 0; window.__tremeu = 0; navigator.vibrate = () => { __tremeu++; return true; };
+    Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { __acesa++; const w = { released: false, release: async () => { if (!w.released) { w.released = true; __acesa--; } } }; return w; } } }); });
+  const abrirJogo = async () => { await p.goto('about:blank'); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); await andar(.2); };
+  const andar = s => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __cw.avancar(1 / 30, 1 / 30); }, s), acesa = () => p.evaluate(() => __acesa), pausar = async v => { await p.evaluate(v => { __cw.G.paused = v; }, v); await andar(.1); };
+  await abrirJogo(); exigir(await acesa() === 0, 'a abertura prende a tela acesa'); await p.tap('#jogar'); await andar(8); exigir(await acesa() === 1, 'a partida nao segura a tela acesa'); await pausar(true); exigir(await acesa() === 0, 'a pausa prende a tela acesa');
+  const cabe = await p.evaluate(() => [...document.querySelectorAll('#pausa button, #pausa a')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 43.5 ? '' : e.id; }).filter(Boolean)); await p.screenshot({ path: join(fotos, 'pausa-568.png') }); exigir(!cabe.length, 'a pausa nao cabe deitada: ' + cabe);
+  await p.tap('#vibra'); exigir(await p.textContent('#vibra') === 'Vibração desligada', 'a vibracao nao desligou'); await p.tap('#continuar'); await andar(.2); exigir(await acesa() === 1, 'continuar nao segura a tela de novo');
+  const tremer = () => p.evaluate(() => { __tremeu = 0; __cw.G.gold = 0; const b = __cw.G.B.pads[0]; __cw.UI.gp.sel = 0; __cw.UI.gp.active = true; __cw.UI.menu = { pad: b, tower: null, t: 0, focus: 0, sel: null, sellArm: false }; __cw.UI.touch = true; __cw.UI.pedir('archer'); return __tremeu; });
+  exigir(await tremer() === 0, 'vibrou desligada'); await abrirJogo(); await p.tap('#jogar'); await andar(8); exigir(await tremer() === 0, 'a escolha da vibracao nao ficou guardada'); await pausar(true); await p.tap('#vibra'); await p.tap('#continuar'); exigir(await tremer() > 0, 'a vibracao nao voltou');
+  await pausar(true); await p.evaluate(d => { localStorage.setItem('jogarena.limite', '5'); localStorage.setItem('jogarena.tempo', `${d}:400:0`); __cw.G.paused = false; }, Math.floor((Date.now() - 3 * 3600000) / 86400000)); await andar(.2);
+  const ordem = await p.evaluate(() => ['esgotou', 'mais-tempo', 'encerrar', 'sair'].map(i => { const r = document.getElementById(i).getBoundingClientRect(); return [r.top, r.bottom, r.left]; })); await p.screenshot({ path: join(fotos, 'limite-568.png') });
+  exigir(ordem.every(r => r[0] >= 0 && r[1] <= 320) && ordem[0][1] <= ordem[1][0] && ordem[1][2] < ordem[2][2], 'a pausa do limite saiu do lugar deitada: ' + JSON.stringify(ordem));
+  await c.close(); console.log('ok  brasa: tela acesa so na partida e vibracao que desliga');
+}
 // Partida so com o teclado: comecar, andar pelas bases, construir, vender e pausar, sem encostar no mouse.
 async function teclado() {
   const p = await nav.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
@@ -194,6 +210,7 @@ try {
     descanso(),
     erro(),
     teclado(),
+    aparelho(),
   ]);
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));

@@ -21,7 +21,7 @@ import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
-import { mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { comecaMudo, guardarMudo } from '../../som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
@@ -226,7 +226,7 @@ function comecar() {
   /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
   function avancar(dt: number, real = dt) {
     relogioGeral += dt; menus(dt); if (pausado || tutorial.aberto) return;
-    if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; pausar(true); return; } mostrarAvisoDoTempo(avisoDoTempo()); }
+    if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); pausar(true); return; } mostrarAvisoDoTempo(avisoDoTempo()); }
     mover(dt); olho.update(navio, mar, dt); trovao = raio.update(t, olho.camera.position, navio.position);
     respingos.update(navio, mar, olho.camera.position, t, dt); som.update(t, navio, mar.surge, trovao, olho.camera, raio.mesh.position);
     if (recadoAte && relogioGeral > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; }

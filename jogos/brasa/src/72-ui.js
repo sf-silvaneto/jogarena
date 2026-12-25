@@ -31,6 +31,7 @@ const UI = (() => {
   const tw = str => PX.measure(str) * U.s, num = v => v.toFixed(1).replace('.', ',');
 
   function initUI() {
+    mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
     const mk = (seg, col) => {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((seg + 1) * 6), 3)); const idx = [];
@@ -113,7 +114,10 @@ const UI = (() => {
   function cycleSpeed() { G.speed = G.speed % 3 + 1; sfx('uiClick', CAM.x, CAM.z, .6); }
   function soundTap() { if (AU.ready && U.sndArmed) setMute(!AU.muted); }
   U.sawMonster = type => { if (G.demo || G.seen[type]) return; G.seen[type] = 1; if (MON[type].tip && U.tips.length < 4) U.tips.push(type); };
-  U.keepAwake = () => { try { if (navigator.wakeLock && !document.hidden && (!U.wake || U.wake.released)) navigator.wakeLock.request('screen').then(w => { U.wake = w; }, () => {}); } catch (e) {} };
+  // A tela so fica acesa com a partida andando. Na pausa, na abertura e no resultado, o aparelho pode apagar.
+  const querAcesa = () => !G.demo && !G.paused && G.phase !== 'defeat';
+  function vigiarTela() { const q = querAcesa(); if (q === U.acesa) return; U.acesa = q; if (q) U.keepAwake(); else if (U.wake && !U.wake.released) U.wake.release().catch(() => {}); }
+  U.keepAwake = () => { try { if (navigator.wakeLock && querAcesa() && !document.hidden && (!U.wake || U.wake.released)) navigator.wakeLock.request('screen').then(w => { U.wake = w; if (!querAcesa()) w.release().catch(() => {}); }, () => {}); } catch (e) {} };
   U.dropTouches = () => { U.ptrs.clear(); U.gest = null; U.press = null; if (U.touch) U.inside = false; };
   function fixPageZoom() {
     const vv = window.visualViewport, m = document.getElementById('vp'); if (!vv || !m || Math.abs(vv.scale - 1) < .02) { U.vvN = 0; return; }
@@ -128,7 +132,11 @@ const UI = (() => {
     const d = document, el = d.documentElement;
     try { if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
   }
-  function buzz(p) { if (U.touch && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+  U.podeVibrar = () => !!(U.touch && navigator.vibrate);
+  let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
+  function mostrarVibra() { const b = document.getElementById('vibra'); b.textContent = vibra ? 'Vibração ligada' : 'Vibração desligada'; b.setAttribute('aria-pressed', vibra); }
+  function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
+  function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }
   function inRect(r, x, y, min = 0) {
     if (!r) return false; const m = min * (R.dpr || 1), mw = Math.max(0, m - r.w) / 2, mh = Math.max(0, m - r.h) / 2;
     return x >= r.x - mw && x <= r.x + r.w + mw && y >= r.y - mh && y <= r.y + r.h + mh;
@@ -149,6 +157,7 @@ const UI = (() => {
     if (U.gp.active && U.gp.sel >= 0 && !G.B.pads[U.gp.sel].tower) { doBuild(G.B.pads[U.gp.sel], kind); return; }
     U.armed = U.armed === kind ? null : kind; U.menu = null; sfx('uiHover', CAM.x, CAM.z, .7);
   }
+  if (DEV) U.pedir = pickKind;
   function pickPad(mx, my) {
     if (!G.B || G.phase !== 'play') return null;
     const cam = R.cam; _o.set(mx / R.dw * 2 - 1, 1 - my / R.dh * 2, -1).unproject(cam); cam.getWorldDirection(_d);
@@ -238,6 +247,7 @@ const UI = (() => {
   }
 
   function update(dt) {
+    vigiarTela();
     U.idle += dt; U.moved += dt; U.hurt = Math.max(0, U.hurt - dt * 1.6); U.goldBump = Math.max(0, U.goldBump - dt * 5); U.deny = Math.max(0, U.deny - dt * 3); U.titleT += dt; U.slainBump = Math.max(0, U.slainBump - dt * 4);
     if (G.slain !== U.lastSlain) { U.lastSlain = G.slain; U.slainBump = 1; }
     { const dpr = R.dpr || 1, iw = n => PX.iconSize(n)[0], m3 = PX.measure('000'); let sc = Math.max(2, Math.round(clamp(Math.min(R.cssH / 430, R.cssW / 225), 1.6, 4) * dpr));
