@@ -12,7 +12,7 @@ export function Privacidade() {
         <h2>Em resumo</h2>
         <ul>
           <li><strong>Só jogar:</strong> recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.</li>
-          <li><strong>Entrar no ranking:</strong> apelido, avatar e resultado aparecem para todos no dia e são apagados cerca de sete dias depois.</li>
+          <li><strong>Entrar no ranking:</strong> apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.</li>
           <li><strong>Criar um código:</strong> uma cópia do progresso fica conosco e deixa de valer em 24 horas.</li>
           <li><strong>Escrever para nós:</strong> a mensagem é apagada até seis meses depois de resolver o assunto.</li>
         </ul>
@@ -52,16 +52,16 @@ export function Privacidade() {
         <p>Ao começar um desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida, qual é o jogo e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
         <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
         <ul>
-          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, o seu avatar e o seu melhor resultado em cada jogo, que ficam visíveis para todos no dia;</li>
-          <li>a hora e a duração da partida, que só nós vemos;</li>
+          <li>o apelido que você escreveu ou o que sugerimos, como “Capivara Veloz 42”, o seu avatar e o seu melhor resultado em cada jogo, que ficam visíveis para todos nas listas de hoje, da semana, do mês e desde o começo;</li>
+          <li>o dia, a hora e a duração da melhor partida de cada dia, que só nós vemos;</li>
           <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você melhorar ou apagar os seus pontos.</li>
         </ul>
-        <p>Apagamos tudo isso cerca de sete dias depois. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
+        <p>Como há uma lista desde o começo, guardamos isso enquanto você continuar enviando pontos. Depois de um ano sem enviar, apagamos tudo. Quem entrou até 25 de dezembro de 2026 e não enviar mais nada sai em sete dias, como dizia esta página. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
         <p>Para barrar abusos no ranking, nos códigos e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
 
         <h2>Por que podemos usar esses dados</h2>
-        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar, para guardar a cópia que você pediu e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é e os dados somem em poucos dias. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
+        <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar, para guardar a cópia que você pediu e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é, entrar é uma escolha e dá para apagar tudo com um toque. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
 
         <h2>Quem mais participa</h2>
         <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. As páginas são entregues pelo servidor da Cloudflare mais perto de você, e os dados podem ser guardados ou tratados fora do Brasil. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>

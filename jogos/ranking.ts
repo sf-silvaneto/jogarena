@@ -23,8 +23,8 @@ const enviar = (rota: string, corpo: object) => fetch('/api/' + rota, { method: 
 
 export function criarRanking(jogo: Exclude<Jogo, 'brasa'>, depoisDe: HTMLElement) {
   const el = document.createElement('section')
-  el.id = 'ranking'; el.hidden = true; el.setAttribute('aria-label', 'Ranking de hoje')
-  el.innerHTML = `<div id="rk-escolha"><label for="rk-nome">Seu nome no ranking de hoje</label>
+  el.id = 'ranking'; el.hidden = true; el.setAttribute('aria-label', 'Ranking')
+  el.innerHTML = `<div id="rk-escolha"><label for="rk-nome">Seu nome no ranking</label>
 <input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
 <button id="rk-trocar" type="button">Sugerir outro</button><button id="rk-entrar" type="button">Entrar no ranking</button>
 <p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p></div>

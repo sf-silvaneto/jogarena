@@ -17,31 +17,40 @@ const tabelas = [
     id TEXT PRIMARY KEY, dia INTEGER NOT NULL, jogo TEXT NOT NULL, inicio INTEGER NOT NULL, usada INTEGER NOT NULL DEFAULT 0
   ) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS rodadas_dia ON rodadas (dia)`,
-  // Só quem escolheu entrar no ranking. "jogador" é o resumo (SHA-256) do código que fica no aparelho. Um nome por dia, para todos os jogos.
-  `CREATE TABLE IF NOT EXISTS pessoas (
-    dia INTEGER NOT NULL, jogador TEXT NOT NULL, apelido TEXT NOT NULL COLLATE NOCASE, avatar TEXT NOT NULL, removida INTEGER NOT NULL DEFAULT 0,
-    PRIMARY KEY (dia, jogador)
+  // Só quem escolheu entrar no ranking. "jogador" é o resumo (SHA-256) do código que fica no aparelho; "visto", o último dia em que enviou pontos.
+  // Um nome por pessoa, em todos os jogos. Sai tudo depois de um ano sem enviar.
+  `CREATE TABLE IF NOT EXISTS perfis (
+    jogador TEXT PRIMARY KEY, apelido TEXT NOT NULL COLLATE NOCASE, avatar TEXT NOT NULL, visto INTEGER NOT NULL, removida INTEGER NOT NULL DEFAULT 0
   ) WITHOUT ROWID`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS pessoas_apelido ON pessoas (dia, apelido)`,
-  `CREATE INDEX IF NOT EXISTS pessoas_jogador ON pessoas (jogador)`,
-  // O melhor resultado do dia de cada pessoa em cada jogo: onda no Brasa, pontos nas corridas e pescadores no Mar Bravo.
-  `CREATE TABLE IF NOT EXISTS placar (
+  `CREATE UNIQUE INDEX IF NOT EXISTS perfis_apelido ON perfis (apelido)`,
+  `CREATE INDEX IF NOT EXISTS perfis_visto ON perfis (visto)`,
+  // O melhor de cada pessoa em cada jogo e dia: onda no Brasa, pontos nas corridas e pescadores no Mar Bravo. "valor" é quanto vale no geral.
+  // "aceita" é a suspeita que uma pessoa conferiu: na próxima consulta vira "valida" e entra nas listas.
+  `CREATE TABLE IF NOT EXISTS resultados (
     dia INTEGER NOT NULL, jogo TEXT NOT NULL, jogador TEXT NOT NULL,
-    pontos INTEGER NOT NULL CHECK (pontos BETWEEN 1 AND 999999), segundos INTEGER NOT NULL, quando INTEGER NOT NULL,
-    situacao TEXT NOT NULL CHECK (situacao IN ('valida', 'suspeita', 'removida')),
-    PRIMARY KEY (dia, jogo, jogador)
+    pontos INTEGER NOT NULL CHECK (pontos BETWEEN 1 AND 999999), valor INTEGER NOT NULL, segundos INTEGER NOT NULL, quando INTEGER NOT NULL,
+    situacao TEXT NOT NULL CHECK (situacao IN ('valida', 'suspeita', 'aceita', 'removida')),
+    PRIMARY KEY (jogador, dia, jogo)
   ) WITHOUT ROWID`,
-  `CREATE INDEX IF NOT EXISTS placar_jogador ON placar (jogador)`,
+  `CREATE INDEX IF NOT EXISTS resultados_aceitos ON resultados (jogador) WHERE situacao = 'aceita'`,
+  // As listas prontas, para a página ler só os primeiros. "lista" é o jogo ou "geral"; tudo aqui sai de "resultados".
+  `CREATE TABLE IF NOT EXISTS recordes (
+    periodo TEXT NOT NULL, lista TEXT NOT NULL, jogador TEXT NOT NULL, pontos INTEGER NOT NULL, jogos INTEGER NOT NULL, quando INTEGER NOT NULL,
+    PRIMARY KEY (periodo, lista, jogador)
+  ) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS recordes_ordem ON recordes (periodo, lista, pontos DESC, quando)`,
+  `CREATE INDEX IF NOT EXISTS recordes_jogador ON recordes (jogador)`,
   // Até 25/12/2026 o ranking era só do Brasa, nestas três tabelas. O que houver nelas passa para as novas e sai daqui.
-  // Pode ser retirado em 2027, quando os dados antigos já tiverem vencido.
+  // Quem entrou naquela época leu que os pontos sairiam em sete dias: por isso o "visto" vai atrasado, e eles vencem no prazo prometido.
   `CREATE TABLE IF NOT EXISTS partidas (id TEXT PRIMARY KEY, dia INTEGER NOT NULL, inicio INTEGER NOT NULL, usada INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS pontos (
     dia INTEGER NOT NULL, jogador TEXT NOT NULL, apelido TEXT NOT NULL, onda INTEGER NOT NULL, segundos INTEGER NOT NULL, quando INTEGER NOT NULL, situacao TEXT NOT NULL, PRIMARY KEY (dia, jogador)
   ) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS aparencias (dia INTEGER NOT NULL, jogador TEXT NOT NULL, avatar TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
   `INSERT OR IGNORE INTO rodadas (id, dia, jogo, inicio, usada) SELECT id, dia, 'brasa', inicio, usada FROM partidas`,
-  `INSERT OR IGNORE INTO pessoas (dia, jogador, apelido, avatar) SELECT dia, jogador, apelido, COALESCE(avatar, '') FROM pontos LEFT JOIN aparencias USING (dia, jogador)`,
-  `INSERT OR IGNORE INTO placar (dia, jogo, jogador, pontos, segundos, quando, situacao) SELECT dia, 'brasa', jogador, onda, segundos, quando, situacao FROM pontos`,
+  `INSERT OR IGNORE INTO perfis (jogador, apelido, avatar, visto, removida) SELECT jogador, apelido, COALESCE(avatar, ''), dia - 358, situacao = 'removida' FROM pontos LEFT JOIN aparencias USING (dia, jogador) ORDER BY dia DESC`,
+  `INSERT OR IGNORE INTO resultados (dia, jogo, jogador, pontos, valor, segundos, quando, situacao)
+    SELECT dia, 'brasa', jogador, onda, MIN(200, onda * 100 / CASE dia % 4 WHEN 0 THEN 5 WHEN 2 THEN 7 ELSE 6 END), segundos, quando, CASE situacao WHEN 'valida' THEN 'aceita' ELSE situacao END FROM pontos`,
   `DELETE FROM partidas`, `DELETE FROM pontos`, `DELETE FROM aparencias`,
   // Partidas começadas de cada jogo, somadas por dia, semana, mês, ano e desde o começo.
   `CREATE TABLE IF NOT EXISTS jogadas (

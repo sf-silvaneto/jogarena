@@ -24,7 +24,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 | --- | --- |
 | `POST /api/partidas` | Marca o começo da partida do desafio de um jogo e oferece nomes |
 | `POST /api/pontos` | Recebe o resultado de quem tocou em "Entrar no ranking" |
-| `GET /api/ranking` | Listas de hoje, a geral e a de cada jogo, até 50 nomes em cada |
+| `GET /api/ranking` | Lista geral e a de cada jogo, até 50 nomes em cada. `?periodo=` aceita `hoje`, `semana`, `mes` e `tudo`; `&primeiros=5` traz só cinco |
 | `POST /api/jogadas` | Soma uma partida do jogo, sem dizer de quem |
 | `GET /api/jogadas` | Mais jogados hoje, na semana, no mês, no ano e desde o começo |
 | `POST /api/codigo` | Guarda uma cópia do progresso por 24 horas e devolve um código de 6 letras. Só precisa do `BANCO` |
@@ -32,15 +32,16 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 | `DELETE /api/jogador` | Apaga os pontos de quem tem o código do aparelho |
 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
-- **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `placar`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `pessoas` e valem para todos.
+- **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
+- **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
 - **Nos jogos:** `jogos/ranking.ts` e `ranking.css` fazem a tela no Poeira, no Cerejeira Drift e no Mar Bravo; o Brasa usa `64-ranking.js`. Jogo novo entra em `JOGOS_DO_RANKING` e em `suspeita`.
 - **Tabelas antigas:** `partidas`, `pontos` e `aparencias` eram do ranking só do Brasa. O que houver nelas passa sozinho para as novas; podem sair do código em 2027.
 - **Mais jogados:** as regras ficam em `servidor/jogadas.ts`. Cada jogo avisa ao começar a partida (`jogos/contar.ts` e `64-*.js` do Brasa), no máximo uma vez por minuto. Jogo novo entra em `JOGOS`; o teste cobra. Começou a contar quando o banco foi ligado.
 - **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, telefone, ano e nome que finge ser do site. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
-- **Avatar:** vai junto com a pontuação, fica na tabela `pessoas` e some com ela. O servidor só aceita peças que existem em `jogos/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
+- **Avatar:** vai junto com a pontuação, fica na tabela `perfis` e some com ela. O servidor só aceita peças que existem em `jogos/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
 - **Limite por conexão:** até 100 pessoas novas por dia, com folga para uma escola. Quem já entrou continua melhorando a marca. Em IPv6, vale a casa inteira (/64).
 - **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Resultado rápido ou alto demais para ser possível (`suspeita`) fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
-- **Dados:** pontos saem depois de 7 dias; partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
+- **Dados:** nome, avatar e pontos saem depois de um ano sem enviar, ou na hora pelo botão da página (quem entrou até 2026-12-25 e não voltar sai em 7 dias, como foi prometido); partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
 
 ## Conferir pontuações e denúncias
 
@@ -48,11 +49,11 @@ No painel, abra o banco e use a aba **Console**. O número do dia é a semente d
 
 ```sql
 -- pontuações escondidas
-SELECT dia, jogo, apelido, pontos, segundos FROM placar JOIN pessoas USING (dia, jogador) WHERE situacao = 'suspeita';
--- aceitar
-UPDATE placar SET situacao = 'valida' WHERE dia = 20811 AND jogo = 'brasa' AND jogador = (SELECT jogador FROM pessoas WHERE dia = 20811 AND apelido = 'Tatu Veloz 42');
--- retirar a pessoa de todas as listas do dia (ela não volta no mesmo dia, nem trocando de nome)
-UPDATE pessoas SET removida = 1 WHERE dia = 20811 AND apelido = 'Tatu Veloz 42';
+SELECT dia, jogo, apelido, pontos, segundos FROM resultados JOIN perfis USING (jogador) WHERE situacao = 'suspeita';
+-- aceitar (entra nas listas na próxima visita à página)
+UPDATE resultados SET situacao = 'aceita' WHERE dia = 20811 AND jogo = 'brasa' AND jogador = (SELECT jogador FROM perfis WHERE apelido = 'Tatu Veloz 42');
+-- retirar a pessoa de todas as listas (não volta nem trocando de nome; para desfazer, use 0)
+UPDATE perfis SET removida = 1 WHERE apelido = 'Tatu Veloz 42';
 ```
 
 ## Testar

@@ -3,6 +3,7 @@ import { conferirNome, sortearApelidos } from './apelidos.ts';
 import { preparar, type Banco } from './banco.ts';
 import { desafioDe, type Jogo } from '../jogos/album.ts';
 import { limparAvatar } from '../jogos/avatar.ts';
+import { chaves, type Periodo } from './periodos.ts';
 
 export interface Contexto {
   request: Request;
@@ -12,14 +13,17 @@ export interface Contexto {
    */
   env: { BANCO?: Banco; RANKING?: string; CONTAS?: string; GOOGLE_ID?: string; GOOGLE_SEGREDO?: string };
 }
-/** "pontos" é a onda no Brasa, os pontos nas corridas e os pescadores no Mar Bravo; no geral, a soma dos jogos. "jogos" diz em quantos. */
+/** "pontos" é a onda no Brasa, os pontos nas corridas e os pescadores no Mar Bravo; no geral, a soma dos dias e dos jogos. "jogos" diz em quantos jogos. */
 export interface Linha { posicao: number; apelido: string; pontos: number; avatar: string; jogos: number }
-export interface Tabela { total: number; lista: Linha[] }
-export interface RespostaRanking { ligado: boolean; dia: number; geral: Tabela; jogos: Record<Jogo, Tabela> }
+/** "mais" diz que há gente além dos que aparecem. */
+export interface Tabela { mais: boolean; lista: Linha[] }
+/** Os do pedido do dono: sem o ano, que os mais jogados têm. */
+export const PERIODOS_DO_RANKING = ['hoje', 'semana', 'mes', 'tudo'] as const satisfies readonly Periodo[];
+export type PeriodoDoRanking = (typeof PERIODOS_DO_RANKING)[number];
+export interface RespostaRanking { ligado: boolean; geral: Tabela; jogos: Record<Jogo, Tabela> }
 
 const JOGOS_DO_RANKING: Jogo[] = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'];
-const DIAS_GUARDADOS = 7;
-/** Conta sem uso por um ano é apagada. */
+/** Conta sem uso e pessoa do ranking sem enviar pontos por um ano são apagadas. */
 const DIAS_DE_CONTA = 365;
 const TAMANHO_DA_LISTA = 50;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
@@ -118,8 +122,10 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
       banco.prepare('DELETE FROM sais WHERE dia < ?').bind(dia),
       banco.prepare('DELETE FROM limites WHERE dia < ?').bind(dia),
       banco.prepare('DELETE FROM rodadas WHERE dia < ?').bind(dia - 1),
-      banco.prepare('DELETE FROM placar WHERE dia < ?').bind(dia - DIAS_GUARDADOS),
-      banco.prepare('DELETE FROM pessoas WHERE dia < ?').bind(dia - DIAS_GUARDADOS),
+      ...['resultados', 'recordes'].map(t => banco.prepare(`DELETE FROM ${t} WHERE jogador IN (SELECT jogador FROM perfis WHERE visto < ?)`).bind(dia - DIAS_DE_CONTA)),
+      banco.prepare('DELETE FROM perfis WHERE visto < ?').bind(dia - DIAS_DE_CONTA),
+      // As listas dos períodos que já passaram.
+      banco.prepare('DELETE FROM recordes WHERE periodo NOT IN (?, ?, ?, ?)').bind(...periodosDe(dia).map(p => p.chave)),
       banco.prepare('DELETE FROM contas WHERE vista < ?').bind(dia - DIAS_DE_CONTA),
       banco.prepare('DELETE FROM sessoes WHERE validade < ?').bind(agora),
       banco.prepare('DELETE FROM codigos WHERE ate < ?').bind(agora),
@@ -132,20 +138,31 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
   if ((r?.vezes ?? 0) > LIMITES[tipo]) throw new Falha(429, 'limite', POR_DIA.has(tipo) ? 'Muita gente já entrou hoje no ranking por esta conexão. Tente amanhã ou por outra internet.' : 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
 }
 
-/** Lê o dia uma vez e monta a lista de cada jogo e a geral. Quem está escondido ou foi retirado não entra. */
-async function montar(banco: Banco, dia: number): Promise<{ geral: (Linha & { jogador: string })[]; jogos: Record<Jogo, (Linha & { jogador: string })[]> }> {
-  const { results } = await banco.prepare(`SELECT jogo, jogador, apelido, avatar, pontos, quando FROM placar JOIN pessoas USING (dia, jogador)
-    WHERE dia = ? AND situacao = 'valida' AND removida = 0 ORDER BY pontos DESC, quando`).bind(dia).all<{ jogo: Jogo; jogador: string; apelido: string; avatar: string; pontos: number; quando: number }>();
-  const jogos = { brasa: [], poeira: [], cerejeira: [], 'mar-bravo': [] } as Record<Jogo, (Linha & { jogador: string })[]>;
-  const somas = new Map<string, Linha & { jogador: string; quando: number }>();
-  for (const { jogo, quando, ...l } of results) {
-    const lista = jogos[jogo], avatar = limparAvatar(l.avatar), valor = valorNoGeral(jogo, dia, l.pontos), s = somas.get(l.jogador);
-    lista.push({ ...l, avatar, jogos: 1, posicao: lista.length + 1 });
-    if (s) { s.pontos += valor; s.jogos++; s.quando = Math.max(s.quando, quando); } else somas.set(l.jogador, { ...l, avatar, jogos: 1, pontos: valor, quando, posicao: 0 });
-  }
-  // No empate, fica na frente quem chegou primeiro àquela soma.
-  const geral = [...somas.values()].sort((a, b) => b.pontos - a.pontos || a.quando - b.quando).map(({ quando: _, ...l }, i) => ({ ...l, posicao: i + 1 }));
-  return { geral, jogos };
+/** Os períodos do ranking em que o dia cai, com o primeiro e o último dia de cada um. */
+function periodosDe(dia: number) {
+  const c = chaves(dia), data = new Date(dia * 86_400_000), semana = Number(c.semana.slice(1)), mes = dia - data.getUTCDate() + 1;
+  const fimDoMes = Date.UTC(data.getUTCFullYear(), data.getUTCMonth() + 1, 0) / 86_400_000;
+  return [{ chave: c.hoje, de: dia, ate: dia }, { chave: c.semana, de: semana, ate: semana + 6 }, { chave: c.mes, de: mes, ate: fimDoMes }, { chave: c.tudo, de: 0, ate: 999_999 }];
+}
+/**
+ * Refaz as linhas da pessoa nas listas prontas a partir dos resultados dela. Nos jogos vale o melhor do período; no geral, a soma dos dias.
+ * No empate, fica na frente quem chegou primeiro. Só grava o que mudou, para caber no plano gratuito.
+ */
+const refazer = (banco: Banco, quem: string, dia: number) => periodosDe(dia).map(({ chave, de, ate }) => banco.prepare(`INSERT INTO recordes (periodo, lista, jogador, pontos, jogos, quando)
+  SELECT * FROM (
+    SELECT ?1, jogo, jogador, pontos, 1, quando FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY jogo ORDER BY pontos DESC, quando) AS n FROM resultados WHERE jogador = ?2 AND dia BETWEEN ?3 AND ?4 AND situacao = 'valida') WHERE n = 1
+    UNION ALL
+    SELECT ?1, 'geral', jogador, SUM(valor), COUNT(DISTINCT jogo), MAX(quando) FROM resultados WHERE jogador = ?2 AND dia BETWEEN ?3 AND ?4 AND situacao = 'valida' GROUP BY jogador
+  ) WHERE true
+  ON CONFLICT (periodo, lista, jogador) DO UPDATE SET pontos = excluded.pontos, jogos = excluded.jogos, quando = excluded.quando
+  WHERE excluded.pontos <> recordes.pontos OR excluded.jogos <> recordes.jogos OR excluded.quando <> recordes.quando`).bind(chave, quem, de, ate));
+
+/** Põe nas listas o que uma pessoa conferiu e aceitou no painel. Quase sempre não há nada, e a consulta não lê nenhuma linha. */
+async function aceitarConferidas(banco: Banco): Promise<void> {
+  const { results } = await banco.prepare(`SELECT DISTINCT jogador, dia FROM resultados WHERE situacao = 'aceita' LIMIT 50`).all<{ jogador: string; dia: number }>();
+  if (!results.length) return;
+  const hoje = diaDeHoje(Date.now()), pessoas = [...new Set(results.map(l => l.jogador))];
+  await banco.batch(pessoas.flatMap(j => [banco.prepare(`UPDATE resultados SET situacao = 'valida' WHERE jogador = ? AND situacao = 'aceita'`).bind(j), ...refazer(banco, j, hoje)]));
 }
 
 /** Começo da partida: o servidor marca a hora, para conferir a duração no fim. */
@@ -172,25 +189,27 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   const p = await banco.prepare('SELECT dia, jogo, inicio, usada FROM rodadas WHERE id = ?').bind(partida).first<{ dia: number; jogo: Jogo; inicio: number; usada: number }>();
   if (!p || p.usada || agora - p.inicio > PARTIDA_MAIS_LONGA) throw new Falha(409, 'partida', 'Esta partida não vale mais para o ranking. Jogue de novo.');
   const quem = await resumo(`jogarena|${jogador}`), segundos = Math.round((agora - p.inicio) / 1000);
-  const dono = await banco.prepare('SELECT 1 AS ja FROM pessoas WHERE dia = ? AND apelido = ? AND jogador <> ?').bind(p.dia, apelido, quem).first();
-  const nomeOcupado = () => new Falha(409, 'apelido-ocupado', 'Alguém já entrou hoje com esse nome. Escolha outro.');
+  const dono = await banco.prepare('SELECT 1 AS ja FROM perfis WHERE apelido = ? AND jogador <> ?').bind(apelido, quem).first();
+  const nomeOcupado = () => new Falha(409, 'apelido-ocupado', 'Esse nome já é de alguém no ranking. Escolha outro.');
   if (dono) throw nomeOcupado();
-  if (!(await banco.prepare('SELECT 1 AS ja FROM pessoas WHERE dia = ? AND jogador = ?').bind(p.dia, quem).first())) await limitar(banco, request, 'nomes', agora);
+  if (!(await banco.prepare('SELECT 1 AS ja FROM perfis WHERE jogador = ?').bind(quem).first())) await limitar(banco, request, 'nomes', agora);
 
+  await aceitarConferidas(banco);
   const situacao = suspeita(p.jogo, pontos, segundos) ? 'suspeita' : 'valida';
   let marcada: { results: unknown[] } | undefined;
   try {
     // Junto: gravar os pontos e gastar a partida. Fica o melhor resultado do dia em cada jogo; o que a moderação removeu não volta.
     [, , marcada] = await banco.batch([
       // Nome e avatar trocam em todos os jogos, mesmo sem melhorar a marca.
-      banco.prepare(`INSERT INTO pessoas (dia, jogador, apelido, avatar) SELECT dia, ?, ?, ? FROM rodadas WHERE id = ? AND usada = 0
-        ON CONFLICT (dia, jogador) DO UPDATE SET apelido = excluded.apelido, avatar = excluded.avatar`).bind(quem, apelido, limparAvatar(corpo.avatar), partida),
-      banco.prepare(`INSERT INTO placar (dia, jogo, jogador, pontos, segundos, quando, situacao)
-        SELECT dia, jogo, ?, ?, ?, ?, ? FROM rodadas WHERE id = ? AND usada = 0
-        ON CONFLICT (dia, jogo, jogador) DO UPDATE SET pontos = excluded.pontos, segundos = excluded.segundos, quando = excluded.quando, situacao = excluded.situacao
-        WHERE (excluded.situacao = 'valida' AND placar.situacao = 'suspeita') OR (excluded.situacao = placar.situacao AND excluded.pontos > placar.pontos)`)
-        .bind(quem, pontos, segundos, agora, situacao, partida),
+      banco.prepare(`INSERT INTO perfis (jogador, apelido, avatar, visto) SELECT ?, ?, ?, dia FROM rodadas WHERE id = ? AND usada = 0
+        ON CONFLICT (jogador) DO UPDATE SET apelido = excluded.apelido, avatar = excluded.avatar, visto = excluded.visto`).bind(quem, apelido, limparAvatar(corpo.avatar), partida),
+      banco.prepare(`INSERT INTO resultados (dia, jogo, jogador, pontos, valor, segundos, quando, situacao)
+        SELECT dia, jogo, ?, ?, ?, ?, ?, ? FROM rodadas WHERE id = ? AND usada = 0
+        ON CONFLICT (jogador, dia, jogo) DO UPDATE SET pontos = excluded.pontos, valor = excluded.valor, segundos = excluded.segundos, quando = excluded.quando, situacao = excluded.situacao
+        WHERE (excluded.situacao = 'valida' AND resultados.situacao = 'suspeita') OR (excluded.situacao = resultados.situacao AND excluded.pontos > resultados.pontos)`)
+        .bind(quem, pontos, valorNoGeral(p.jogo, p.dia, pontos), segundos, agora, situacao, partida),
       banco.prepare('UPDATE rodadas SET usada = 1 WHERE id = ? AND usada = 0 RETURNING id').bind(partida),
+      ...refazer(banco, quem, p.dia),
     ]);
   } catch (e) {
     if (e instanceof Error && /UNIQUE/i.test(e.message)) throw nomeOcupado();
@@ -198,20 +217,27 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   }
   if (!marcada?.results.length) throw new Falha(409, 'partida', 'Esta partida não vale mais para o ranking. Jogue de novo.');
 
-  const { geral, jogos } = await montar(banco, p.dia), eu = jogos[p.jogo].find(l => l.jogador === quem), noGeral = geral.find(l => l.jogador === quem);
-  if (!eu || !noGeral) return responder({ ligado: true, conferindo: true, dia: p.dia }, 201);
-  return responder({
-    ligado: true, conferindo: false, dia: p.dia, apelido: eu.apelido, pontos: eu.pontos, posicao: eu.posicao, total: jogos[p.jogo].length,
-    geral: { posicao: noGeral.posicao, pontos: noGeral.pontos, total: geral.length },
-  }, 201);
+  // O lugar de hoje no jogo e no geral. Quem está escondido ou foi retirado não aparece.
+  const lugar = (lista: string) => banco.prepare(`SELECT eu.pontos, COUNT(*) AS total, SUM(r.pontos > eu.pontos OR (r.pontos = eu.pontos AND r.quando < eu.quando)) + 1 AS posicao
+    FROM recordes eu JOIN perfis m ON m.jogador = eu.jogador AND m.removida = 0 JOIN recordes r ON r.periodo = eu.periodo AND r.lista = eu.lista JOIN perfis p ON p.jogador = r.jogador AND p.removida = 0
+    WHERE eu.periodo = ? AND eu.lista = ? AND eu.jogador = ? GROUP BY eu.jogador`).bind(`d${p.dia}`, lista, quem);
+  const [noJogo, noGeral] = (await banco.batch<{ pontos: number; total: number; posicao: number }>([lugar(p.jogo), lugar('geral')])).map(x => x.results[0]);
+  if (!noJogo || !noGeral) return responder({ ligado: true, conferindo: true, dia: p.dia }, 201);
+  return responder({ ligado: true, conferindo: false, dia: p.dia, apelido, ...noJogo, geral: noGeral }, 201);
 }, { chave: 'RANKING' });
 
-const vazia: Tabela = { total: 0, lista: [] };
-export const verRanking = atender({ ligado: false, dia: 0, geral: vazia, jogos: { brasa: vazia, poeira: vazia, cerejeira: vazia, 'mar-bravo': vazia } } satisfies RespostaRanking, async (_, banco) => {
-  const dia = diaDeHoje(Date.now()), { geral, jogos } = await montar(banco, dia);
+const vazia: Tabela = { mais: false, lista: [] };
+/** GET /api/ranking?periodo=semana&primeiros=5. Sem nada, os 50 primeiros de hoje. */
+export const verRanking = atender({ ligado: false, geral: vazia, jogos: { brasa: vazia, poeira: vazia, cerejeira: vazia, 'mar-bravo': vazia } } satisfies RespostaRanking, async ({ request }, banco) => {
+  const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje'));
+  if (!periodo) throw new Falha(400, 'dados', 'Período desconhecido.');
+  const quantos = q.get('primeiros') === '5' ? 5 : TAMANHO_DA_LISTA, chave = chaves(diaDeHoje(Date.now()))[periodo];
+  await aceitarConferidas(banco);
+  const respostas = await banco.batch<Omit<Linha, 'posicao'>>(['geral', ...JOGOS_DO_RANKING].map(lista => banco.prepare(`SELECT apelido, r.pontos, avatar, r.jogos FROM recordes r JOIN perfis USING (jogador)
+    WHERE r.periodo = ? AND r.lista = ? AND removida = 0 ORDER BY r.pontos DESC, r.quando LIMIT ${quantos + 1}`).bind(chave, lista)));
   // O código embaralhado de cada pessoa não sai do servidor.
-  const cortar = (l: (Linha & { jogador: string })[]): Tabela => ({ total: l.length, lista: l.slice(0, TAMANHO_DA_LISTA).map(({ posicao, apelido, pontos, avatar, jogos: n }) => ({ posicao, apelido, pontos, avatar, jogos: n })) });
-  return responder({ ligado: true, dia, geral: cortar(geral), jogos: { brasa: cortar(jogos.brasa), poeira: cortar(jogos.poeira), cerejeira: cortar(jogos.cerejeira), 'mar-bravo': cortar(jogos['mar-bravo']) } } satisfies RespostaRanking);
+  const [geral, brasa, poeira, cerejeira, mar] = respostas.map(({ results: l }): Tabela => ({ mais: l.length > quantos, lista: l.slice(0, quantos).map((x, i) => ({ ...x, avatar: limparAvatar(x.avatar), posicao: i + 1 })) }));
+  return responder({ ligado: true, geral: geral!, jogos: { brasa: brasa!, poeira: poeira!, cerejeira: cerejeira!, 'mar-bravo': mar! } } satisfies RespostaRanking);
 }, { chave: 'RANKING' });
 
 /** Só quem tem o código, que está no aparelho, apaga os próprios pontos. Funciona também com o ranking fechado. */
@@ -220,6 +246,6 @@ export const apagarJogador = atender({ ligado: false }, async ({ request }, banc
   if (!codigoValido(corpo.jogador)) throw new Falha(400, 'dados', 'Código em formato errado.');
   await limitar(banco, request, 'apagar', Date.now());
   const quem = await resumo(`jogarena|${corpo.jogador}`);
-  await banco.batch([banco.prepare('DELETE FROM placar WHERE jogador = ?').bind(quem), banco.prepare('DELETE FROM pessoas WHERE jogador = ?').bind(quem)]);
+  await banco.batch(['perfis', 'resultados', 'recordes'].map(t => banco.prepare(`DELETE FROM ${t} WHERE jogador = ?`).bind(quem)));
   return responder({ ligado: true });
 });

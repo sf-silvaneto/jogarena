@@ -6,8 +6,9 @@ Modelo:
 
 ```
 ## 2026-12-25: um ranking por jogo e o geral (#79)
-- **Decisão:** cada jogo tem a sua lista do dia, e a geral soma os quatro. Bater a meta vale 100 pontos e o dobro vale 200, o máximo por jogo.
+- **Decisão:** cada jogo tem a sua lista, e a geral soma os quatro, por dia, semana, mês e desde o começo. Bater a meta vale 100 pontos e o dobro vale 200, o máximo por jogo.
 - **Motivo:** onda, pontos e pescadores não se somam direto; pela meta, nenhum jogo pesa mais que o outro.
+- **Consequência:** nome, avatar e pontos passam a ficar guardados até um ano sem envio, em vez de sete dias. A privacidade e os termos dizem isso, e a pessoa apaga quando quiser.
 
 ## 2026-12-25: a privacidade não cita a região do banco (#79)
 - **Decisão:** o dono pediu para tirar a União Europeia da página. Ela diz que os dados ficam na Cloudflare e podem ser guardados ou tratados fora do Brasil.

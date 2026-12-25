@@ -1,18 +1,13 @@
 // Mais jogados: quantas partidas de cada jogo começaram, por período. Nada aqui diz quem jogou.
+import { chaves, PERIODOS, type Periodo } from './periodos.ts';
 import { atender, diaDeHoje, Falha, lerCorpo, limitar, responder } from './ranking.ts';
 
 /** Os mesmos ids de site/src/jogos.ts; o teste confere. */
 export const JOGOS = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'] as const;
-export const PERIODOS = ['hoje', 'semana', 'mes', 'ano', 'tudo'] as const;
-export type Periodo = (typeof PERIODOS)[number];
+export { chaves, type Periodo };
 export interface Jogadas { jogo: string; vezes: number }
 export interface RespostaJogadas { ligado: boolean; periodos: Record<Periodo, Jogadas[]> }
 
-/** A chave de cada período em que o dia cai, no horário de Brasília. A semana começa na segunda. */
-export function chaves(dia: number): Record<Periodo, string> {
-  const data = new Date(dia * 86_400_000).toISOString();
-  return { hoje: `d${dia}`, semana: `s${dia - ((dia + 3) % 7)}`, mes: `m${data.slice(0, 7)}`, ano: `a${data.slice(0, 4)}`, tudo: 'tudo' };
-}
 const vazio = (): Record<Periodo, Jogadas[]> => ({ hoje: [], semana: [], mes: [], ano: [], tudo: [] });
 
 export const contarJogada = atender({ ligado: false }, async ({ request }, banco) => {
