@@ -133,11 +133,22 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     const a = driftAngle(car)
     readout($('status'), !lap.ticks ? 'Acelere para começar' : a ? `Derrapando: ${Math.abs(a)}°` : car.forward < -.1 ? 'Ré' : '')
   }
+  /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
+  let ganhas: string[] = []
+  /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio da volta. */
+  function guardarPontos() {
+    const r = lap.result, novo = r.points > recorde
+    if (novo) { recorde = r.points; gravar('cerejeira.recorde', String(recorde)) }
+    const premio = registrar('cerejeira', r.points, vale ? DIA : null)
+    ganhas = premio.novas = [...ganhas, ...premio.novas]
+    return { r, novo, premio }
+  }
+  const guardarNoMeio = () => { if (fase === 'corrida' && lap.result.points > 0) guardarPontos() }
   function terminar() {
     fase = 'fim'
     guardarTempo()
-    const r = lap.result, novo = r.points > recorde
-    if (novo) { recorde = r.points; gravar('cerejeira.recorde', String(recorde)) }
+    const { r, novo, premio } = guardarPontos()
+    ganhas = []
     const proxima = [...MEDALHAS].reverse().find(([n]) => r.points < n)
     $('titulo').textContent = `${numero(r.points)} ${r.points === 1 ? 'ponto' : 'pontos'}`
     $('texto').textContent = META ? (r.points > META ? `Desafio vencido! Você passou os ${numero(META)} pontos.` : `Faltaram ${numero(META - r.points + 1)} pontos para vencer o desafio. Tente de novo!`)
@@ -149,7 +160,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('recorde').hidden = novo || !recorde
     $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('cerejeira', r.points, DIA || null)
     $('desafiar').hidden = r.points < 1
-    const frase = fraseDoResultado('cerejeira', registrar('cerejeira', r.points, vale ? DIA : null))
+    const frase = fraseDoResultado('cerejeira', premio)
     $('ganhou').hidden = !frase
     $('ganhou').firstChild!.textContent = frase + ' '
     mostrarTempoNoFim()
@@ -170,7 +181,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       $('esgotou').hidden = !esgotou
       $('continuar').hidden = $('recomecar').hidden = $('como-pausa').hidden = esgotou
       $('mais-tempo').hidden = !esgotou || !podePedirMais()
-      $('pausa-tempo').textContent = fraseDoTempo()
+      $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.'
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
     } else if (fase === 'fim') $($('de-novo').hidden ? 'fim-sair' : 'de-novo').focus({ preventScroll: true })
   }
@@ -187,7 +198,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   Object.assign(naCorrida, { pausar: () => pausar(true), continuar: () => pausar(false), pista: voltarParaPista })
 
   $('continuar').addEventListener('click', () => pausar(false))
-  $('recomecar').addEventListener('click', iniciar)
+  $('recomecar').addEventListener('click', () => { guardarNoMeio(); iniciar() })
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false) })
   $('encerrar').addEventListener('click', () => { esgotou = pausado = false; terminar() })
   $('de-novo').addEventListener('click', iniciar)
@@ -204,7 +215,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     else if (e.code === 'KeyH') document.body.classList.toggle('clean')
   })
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) pausar(true) })
-  addEventListener('pagehide', guardarTempo)
+  addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio() })
 
   // --- imagem
   const forward = new V(), lastEye = new V()
@@ -265,7 +276,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     last = now
     if (pausado) return // a ultima imagem continua na tela e a placa de video descansa
     if (fase === 'corrida') {
-      if (lap.ticks) contarTempo(dt)
+      if (lap.ticks) contarTempo(interval) // o tempo de verdade: em computador lento ele passa do dt
       if (tempoAcabou()) { esgotou = true; pausar(true); return }
       simulate(dt)
     } else if (!calmo) giro += dt * .12

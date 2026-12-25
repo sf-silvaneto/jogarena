@@ -126,13 +126,21 @@ function comecar() {
     else if (a.tipo === 'entregou') { const s = partida!.salvos; recado(ALVO && s >= ALVO && s - a.n < ALVO ? 'Desafio vencido! Continue!' : a.extra ? `${pescadores(a.n)} no farol! +${a.extra} segundos` : `${pescadores(a.n)} no farol!`, 2.4); [523, 659, 784, 1047].slice(0, a.n + 1).forEach((n, i) => som.tone(n, .3, i * .11)); }
     if (a.tipo !== 'cheio') barco.crew(partida!.aBordo);
   }
+  /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
+  let ganhas: string[] = [];
+  /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
+  function guardarSalvos() {
+    const n = partida!.salvos, novo = n > recorde; if (novo) { recorde = n; gravar('mar-bravo.recorde', String(n)); }
+    const premio = registrar('mar-bravo', n, vale ? DIA : null); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+  }
+  const guardarNoMeio = () => { if (fase === 'jogo' && partida?.salvos) guardarSalvos(); };
   function terminar() {
-    fase = 'fim'; guardarTempo(); const r = partida!, n = r.salvos, novo = n > recorde; if (novo) { recorde = n; gravar('mar-bravo.recorde', String(n)); }
+    fase = 'fim'; guardarTempo(); const r = partida!, { n, novo, premio } = guardarSalvos(); ganhas = [];
     $('titulo').textContent = n ? pescadores(n) : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou os ${pescadores(META)}.` : `Faltou resgatar mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
       : novo ? 'Novo recorde! Todo mundo seco e em terra firme.' : r.aBordo ? `Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo. Volte ao farol um pouco antes!` : 'Outro barco buscou quem faltava. Todo mundo está bem.';
     $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo;
-    const frase = fraseDoResultado('mar-bravo', registrar('mar-bravo', n, vale ? DIA : null)); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
+    const frase = fraseDoResultado('mar-bravo', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDoMar(n, DIA || null);
     mostrarTelas(); som.tone(784, .5); som.tone(1047, .7, .18);
   }
@@ -146,7 +154,7 @@ function comecar() {
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; $('hud').classList.toggle('alto', innerHeight > innerWidth);
     $('dica').textContent = cmd.temControle ? 'Analógico vira o barco, gatilho direito acelera.' : cmd.toque ? 'O barco anda sozinho. Você só vira.' : 'Setas ou WASD levam o barco.';
     if (pausado) {
-      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou; $('pausa-tempo').textContent = fraseDoTempo(); opcoes();
+      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou; $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, quem já chegou ao farol continua contando.'; opcoes();
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -157,16 +165,16 @@ function comecar() {
   for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })));
   for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
   $('continuar').addEventListener('click', () => pausar(false));
-  $('recomecar').addEventListener('click', () => { pausado = false; iniciar(); });
+  $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
   $('som').addEventListener('click', () => { gravar('mar-bravo.mudo', som.toggle() ? '' : '1'); opcoes(); });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });
-  addEventListener('keydown', e => { if (!e.repeat && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
+  addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
   document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { if (jogando()) pausar(true); else som.pause(true); } else if (!pausado) som.pause(false); });
-  addEventListener('pagehide', guardarTempo);
+  addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
   tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pintor.setAnimationLoop(null); som.pause(true); semJogo('O aparelho ficou sem memória. Recarregue a página para jogar de novo.'); });
 
   // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
@@ -205,9 +213,10 @@ function comecar() {
     if (fase === 'jogo' && partida) { for (const a of partida.passo(dt, navio.position.x, navio.position.z)) avisar(a); if (partida.acabou) terminar(); }
   }
   let trovao = 0;
-  function avancar(dt: number) {
+  /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
+  function avancar(dt: number, real = dt) {
     relogioGeral += dt; menus(dt); if (pausado || tutorial.aberto) return;
-    if (fase === 'jogo') { contarTempo(dt); if (tempoAcabou()) { esgotou = true; pausar(true); return; } }
+    if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; pausar(true); return; } }
     mover(dt); olho.update(navio, mar, dt); trovao = raio.update(t, olho.camera.position, navio.position);
     respingos.update(navio, mar, olho.camera.position, t, dt); som.update(t, navio, mar.surge, trovao, olho.camera, raio.mesh.position);
     if (recadoAte && relogioGeral > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; }
@@ -218,9 +227,9 @@ function comecar() {
   }
 
   let ultimo = 0;
-  const quadro = (agora: number) => { const ms = Math.min(250, agora - (ultimo || agora)), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt); if (pausado) return; desenhar(dt); if (ms) cuidarDoQuadro(ms); };
+  const quadro = (agora: number) => { const real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms) cuidarDoQuadro(ms); };
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.`;
-  else if (DIA) $('texto').textContent = `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.`;
+  else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = false; }
   porNaAgua(20, 105, 1.4); avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();
@@ -237,6 +246,7 @@ function comecar() {
   if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(quadro);
 }
 
+document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs
 // Um respiro antes do trabalho pesado, para o aviso de carga aparecer.
 requestAnimationFrame(() => setTimeout(() => {
   try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo em 3D.'); }

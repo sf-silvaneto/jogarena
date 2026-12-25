@@ -16,8 +16,9 @@ export function Sobre() {
         <ul>
           <li>em que página ou jogo aconteceu e o que você viu;</li>
           <li>o dia e, se for do ranking, o nome que aparece na lista;</li>
-          <li>seu nome e um contato, para recebermos a denúncia e respondermos.</li>
+          <li>se quiser resposta, um contato. Não precisa dizer seu nome.</li>
         </ul>
+        <p>Se você tem menos de 18 anos, peça ajuda a um responsável. Não mande foto, documento, endereço nem o nome da escola.</p>
         <p>Uma pessoa lê cada denúncia. Se houver violação, o conteúdo sai do ar sem precisar de ordem da Justiça. Se uma pontuação sua foi retirada e você não concorda, escreva para o mesmo e-mail em até 30 dias: explicamos o motivo, uma pessoa olha de novo e a resposta sai em até 15 dias.</p>
         <p>Se uma criança ou um adolescente estiver em perigo agora, ligue 190. Para denunciar violência ou abuso, ligue 100, de graça e a qualquer hora.</p>
 

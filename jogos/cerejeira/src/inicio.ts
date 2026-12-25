@@ -1,6 +1,6 @@
 // Abertura: aviso no celular, mapa visto de cima e carga da pista. O jogo em 3D so entra depois, em jogo.ts.
 import './jogo.css'
-import { cartaDoDia } from '../../album.ts'
+import { cartaDoDia, diaDeHoje } from '../../album.ts'
 import { criarTutorial } from '../../tutorial.ts'
 import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
@@ -17,6 +17,7 @@ const tutorial = criarTutorial('cerejeira', () => lerControle() ? 'controle' : '
 const parar = new AbortController()
 const fracao = (f: number) => carga.style.setProperty('--ready', String(f))
 
+document.documentElement.dataset.abriu = '1' // ver ferramentas/aviso-de-carga.mjs
 let largada = DIA ? DESAFIO.largada * length : 0, comecou = false, baixa: Promise<void> | undefined
 /** Baixa os arquivos da pista uma vez so. O que falhar aqui e pedido de novo na hora de jogar. */
 function baixar() {
@@ -70,9 +71,7 @@ function mostrarMapa() {
     const s = pickRoad(mapPoint(0).set((e.clientX - r.left) / escala, (e.clientY - r.top) / escala), Math.max(22, 14 / escala))
     if (s !== undefined && !DIA) escolher(s % length)
   })
-  // Economia de dados: nada e baixado antes de a pessoa tocar em Jogar.
-  const rede = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
-  if (!rede?.saveData) void foto.decode().then(baixar).catch(() => { baixa = undefined })
+  // A pista pesa 90 MB: so baixa quando a pessoa toca em Jogar.
 }
 
 function comecar() {
@@ -80,7 +79,7 @@ function comecar() {
   if (!document.createElement('canvas').getContext('webgl2'))
     return avisar('Este navegador não abre o jogo em 3D', 'Atualize o navegador ou ligue a aceleração de vídeo nas configurações dele.', 'Escolher outro jogo', '/')
   if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.`; $('convite').hidden = false }
-  else if (DIA) { $('convite').textContent = `Desafio do dia: faça ${numero(DESAFIO.meta)} pontos largando daqui e ganhe a carta ${cartaDoDia(DIA).nome}.`; $('convite').hidden = false }
+  else if (DIA) { $('convite').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${numero(DESAFIO.meta)} pontos largando daqui e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${numero(DESAFIO.meta)} pontos largando daqui. Este não dá mais carta.`; $('convite').hidden = false }
   else if (Number(ler('cerejeira.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('cerejeira.recorde')))} pontos`; $('convite').hidden = false }
   const fim = tempoAcabou()
   if (fim) { $('jogar').hidden = true; $('peso').textContent = `${fraseDoTempo()} O limite de hoje acabou. Até amanhã!` }

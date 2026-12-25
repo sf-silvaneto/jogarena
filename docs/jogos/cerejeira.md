@@ -91,3 +91,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-24 | #29 | Pausa quando o controle desconecta |
 | 2026-12-24 | #21 | Desafio do dia, com sete largadas, e cartas |
 | 2026-12-24 | #17 | Entrada no site, com resumo e tutorial |
+| 2026-12-24 | #51 | A pista só baixa ao tocar em Jogar; recomeçar ou sair guarda os pontos; aviso quando o jogo não baixa |

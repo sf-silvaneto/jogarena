@@ -6,7 +6,7 @@ import { abrirPoeira, raiz } from './poeira-local.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const p1 = await abrirPoeira(), p2 = await abrirPoeira('cerejeira');
+const p1 = await abrirPoeira(), p2 = await abrirPoeira('cerejeira'), p3 = await abrirPoeira('mar-bravo');
 const JOGOS = {
   brasa: { url: pathToFileURL(join(raiz, 'jogos/brasa/dev.html')).href + '#manual=1&noscale=1&direto=1', pronto: () => window.__cw, jogando: () => !__cw.G.demo, andar: () => { for (let i = 0; i < 20; i++) __cw.avancar(1 / 30, 1 / 30); } },
   poeira: { url: p1.base + '#manual=1&direto=1', pronto: () => window.__poeira, jogando: () => ['largada', 'corrida'].includes(__poeira.estado().fase), andar: () => { for (let i = 0; i < 20; i++) __poeira.avancar(1 / 30); } },
@@ -41,8 +41,19 @@ async function cerejeira() {
   exigir(await p.isVisible('#tutorial') && !(await p.evaluate(() => __cerejeira.estado().ticks)), 'cerejeira: a corrida comecou atras do tutorial');
   await p.click('#tt-ok'); await p.keyboard.down('ArrowUp'); await p.waitForFunction(() => __cerejeira.estado().v > 3, null, { timeout: 8000 }); await p.keyboard.up('ArrowUp');
 }
+/** O programa do jogo nao chega: aparece o aviso com as duas saidas, e tentar de novo abre o jogo. */
+async function semArquivo() {
+  await Promise.all([['poeira', p1], ['cerejeira', p2], ['mar-bravo', p3]].map(async ([jogo, s]) => {
+    const p = await (await s.nav.newContext({ viewport: { width: 320, height: 568 } })).newPage(); await p.route('**/assets/*.js', r => r.abort()); await p.goto(s.base + '#manual=1');
+    await p.getByText('O jogo não abriu').waitFor({ timeout: 8000 }).catch(() => { throw new Error(jogo + ': sem o arquivo do jogo, nada avisa'); });
+    exigir(await p.evaluate(() => [...document.querySelectorAll('#sem-abrir button, #sem-abrir a')].every(e => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })), jogo + ': o aviso nao cabe');
+    if (jogo === 'poeira') await p.screenshot({ path: join(fotos, 'sem-abrir.png') });
+    await p.unroute('**/assets/*.js'); await p.click('#sem-abrir button'); await p.waitForFunction(() => document.documentElement.hasAttribute('data-abriu'), null, { timeout: 30000 }); exigir(await p.locator('#sem-abrir').count() === 0, jogo + ': o aviso ficou depois de abrir');
+  }));
+}
 try {
   const provas = ['brasa', 'poeira'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); console.log(`ok  tutorial: ${j}`); });
   provas.push(async () => { await cerejeira(); console.log('ok  tutorial: cerejeira'); });
+  provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
-} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar()]); }
+} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar()]); }

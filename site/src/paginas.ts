@@ -31,7 +31,7 @@ export const paginas: Record<string, Pagina> = {
   inicio: {
     Componente: Inicio, arquivo: 'index.html', endereco: '/', ...capaDoSite,
     titulo: 'Jogarena: jogos grátis no navegador',
-    descricao: 'Jogue grátis no navegador e desafie seus amigos no mesmo mapa. Em português, sem cadastro e sem baixar nada.',
+    descricao: 'Jogue grátis no navegador e desafie seus amigos no mesmo mapa. Em português, sem cadastro e sem instalar nada.',
   },
   brasa: {
     Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link.jpg', capaTexto: 'Cena do jogo Brasa: torres acesas ao longo de uma estrada de pedra, à noite',

@@ -102,6 +102,14 @@ async function limite() { // desafio recebido, limite do dia, mais 5 minutos e e
   await tocar(p, '#encerrar'); await passar(p, .1); exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#jogar')) && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia');
   await fim(); console.log('ok  poeira: desafio e limite de tempo');
 }
+async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do dia conta o tempo de verdade
+  const { p, fim } = await abrir({ width: 640, height: 360 }, false), guardado = () => p.evaluate(() => Number(localStorage.getItem('poeira.recorde')));
+  await p.click('#jogar'); await passar(p, 3.2); await p.evaluate(() => __poeira.robo(40, true)); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos');
+  await p.keyboard.press('Control+p'); exigir(!(await estado(p)).pausado, 'Ctrl+P mexeu na corrida'); await p.keyboard.press('p'); await p.click('#recomecar'); exigir(Math.abs(await guardado() - a) <= 1 && (await estado(p)).pontos === 0, `recomecar perdeu os pontos: ${await guardado()} de ${a}`);
+  await passar(p, 3.2); await p.evaluate(() => { localStorage.setItem('poeira.recorde', '0'); __poeira.robo(60, true); }); await p.reload(); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); exigir(await guardado() >= a, 'sair no meio perdeu os pontos');
+  const jogado = () => p.evaluate(() => { dispatchEvent(new Event('pagehide')); return Number((localStorage.getItem('jogarena.tempo') || '').split(':')[1]) || 0; });
+  await p.click('#jogar'); const t = await jogado(); await p.evaluate(() => { for (let i = 0; i < 40; i++) __poeira.avancar(.1, .5); }); const d = await jogado() - t; exigir(d >= 19 && d <= 21, `aparelho lento contou ${d} de 20 segundos`); await fim(); console.log('ok  poeira: recomecar, sair e tempo de verdade');
+}
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => {
     window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0];
@@ -118,6 +126,6 @@ async function controle() {
   await fim(); console.log('ok  poeira: controle');
 }
 try {
-  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia];
+  const provas = [() => corrida('pc', { width: 1280, height: 720 }, false), () => corrida('celular', { width: 390, height: 844 }, true), telas, limite, controle, dia, noMeio];
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
 } catch (e) { console.error('FALHOU: poeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

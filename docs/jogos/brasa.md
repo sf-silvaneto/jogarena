@@ -148,3 +148,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-24 | #11 | Menus pelo controle |
 | 2026-12-24 | #3 | Limite de tempo do dia |
 | 2026-12-24 | antes da numeração | Entrada no site, desafio do dia e ranking |
+| 2026-12-24 | #51 | Bases visíveis na neve, Rio de Lava mais claro, velocidade não tira da pausa, atalhos do navegador ignorados e meta do dia na abertura |

@@ -92,3 +92,4 @@
 | 2026-12-24 | #21 | Desafio do dia, com sete largadas, e cartas |
 | 2026-12-24 | #17 | Resumo e tutorial |
 | 2026-12-24 | #15 | Entrada no site |
+| 2026-12-24 | #51 | Recomeçar ou sair guarda os pontos; tempo do dia certo em aparelho lento; aviso quando o jogo não baixa |
