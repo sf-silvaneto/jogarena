@@ -20,6 +20,7 @@ export function gerar(js: string, css: string[], fontes: string[]): { arquivo: s
 <meta name="description" content="${esc(p.descricao)}">
 <meta name="theme-color" content="#ffc933">
 <script src="/tema.js"></script>
+<script src="/aviso.js"></script>
 ${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
 <meta property="og:site_name" content="Jogarena">
 <meta property="og:title" content="${esc(p.titulo)}">

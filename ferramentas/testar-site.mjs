@@ -60,7 +60,8 @@ async function pagina(caminho, nome, viewport) {
   }
   if (nome === 'inicio') { // mais jogados: comeca na semana, troca de periodo e avisa quando nao ha partidas
     const m = p.locator('.mais-jogados'); await m.waitFor({ timeout: 5000 });
-    exigir((await m.locator('li').allTextContents()).join() === '1ºPoeira3 partidas,2ºBrasa1 partida', `${onde}: mais jogados errado: ${await m.locator('li').allTextContents()}`);
+    exigir((await m.locator('li').allTextContents()).join() === '1ºJogar Poeira3 partidas,2ºJogar Brasa1 partida', `${onde}: mais jogados errado: ${await m.locator('li').allTextContents()}`);
+    exigir((await m.locator('li a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === '/jogar/poeira/#direto=1,/jogar/brasa/#direto=1', `${onde}: mais jogados nao leva ao jogo`);
     for (const f of ['Hoje', 'Mês', 'Ano', 'Desde o começo']) { await m.getByRole('button', { name: f, exact: true }).click(); exigir(await m.locator('li').count() === 2 && await m.locator('[aria-pressed=true]').textContent() === f, `${onde}: periodo ${f}`); }
     await m.screenshot({ path: join(fotos, `mais-jogados-${viewport.width}.png`) });
   }
@@ -296,8 +297,18 @@ try {
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a pagina de quem ja jogou passa da largura');
   await v.getByRole('link', { name: 'Minhas cartas (4 de 25)' }).tap(); await v.locator('.carta.ganha', { hasText: 'Guarda da brasa' }).waitFor({ timeout: 5000 });
   exigir(await v.locator('.carta').count() === 25 && await v.locator('.carta.ganha').count() === 4, 'cartas erradas'); await v.close();
+  // Arquivo do site que nao chega: a faixa avisa e tenta de novo. Com tudo certo, ela nao aparece.
+  for (const tipo of ['script', 'stylesheet']) {
+    const f = await nav.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+    await f.route('**/assets/**', r => (r.request().resourceType() === tipo ? r.abort() : r.continue())); await f.goto(base + '/');
+    await f.locator('#faltou').waitFor({ timeout: 5000 }); await f.waitForTimeout(300); await f.screenshot({ path: join(fotos, `site-faltou-${tipo}.png`) });
+    exigir(await f.evaluate(() => { const c = document.querySelector('#faltou button').getBoundingClientRect(); return c.height >= 44 && c.right <= innerWidth && c.bottom <= innerHeight; }), 'o botao da faixa nao cabe na tela');
+    await f.unroute('**/assets/**'); await f.tap('#faltou button'); await f.getByText('Mais jogados').first().waitFor({ timeout: 8000 });
+    exigir(await f.locator('#faltou').count() === 0, 'a faixa continuou depois de recarregar'); await f.close();
+  }
+  console.log('ok  site avisa quando um arquivo nao chega');
   // Convite: mostra a onda a bater. Valor estranho no endereco e ignorado.
-  for (const [resto, texto] of [['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
+  for (const [resto, texto] of [[`semente=${dia}&meta=12`, 'ganha a carta de hoje'], ['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
     await p.goto('about:blank'); await p.goto(`${base}/jogar/brasa/#${resto}`);
     await p.locator('#tela-texto', { hasText: texto }).waitFor({ timeout: 40000 });
   }

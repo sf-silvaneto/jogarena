@@ -81,6 +81,7 @@ async function telas() { // aparelhos pequenos, em pe e deitados
 }
 async function dia() { // desafio do dia: cada largada fecha a volta, vencer da a carta e link velho nao vale
   const hoje = Math.floor((Date.now() - 3 * 3600000) / 86400000), { p, fim } = await abrir({ width: 390, height: 844 }, true, `&dia=${hoje}`);
+  for (const [width, height] of [[320, 568], [568, 320]]) { const o = await abrir({ width, height }, true, `&dia=${hoje}&meta=12345`); exigir(/mais de 12\.345 pontos.*ganha a carta de hoje/.test(await o.p.textContent('#texto')), 'o convite do dia nao fala da carta'); await conferirTela(o.p, 'convite do dia', '#tela button, #tela a'); await o.p.screenshot({ path: join(fotos, `poeira-convite-${width}.png`) }); await o.fim(); }
   exigir((await p.textContent('#texto')).includes('Desafio do dia'), 'a abertura nao fala do desafio do dia');
   await tocar(p, '#jogar'); await passar(p, 3.2); await conferirTela(p, 'desafio do dia', PAINEL + ', #meta'); exigir((await p.textContent('#meta')).startsWith('Meta: '), 'a meta nao aparece');
   await p.evaluate(() => __poeira.robo(480, true)); await passar(p, .2); const e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta do desafio nao fechou: ' + JSON.stringify(e));

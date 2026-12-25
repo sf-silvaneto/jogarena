@@ -155,3 +155,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #63 | Vibração que desliga na pausa, e tela acesa só com a partida andando |
 | 2026-12-25 | #67 | Girar o celular no meio da partida pausa |
 | 2026-12-25 | #69 | Volume na abertura e na pausa |
+| 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
