@@ -1,12 +1,10 @@
-import { linkDaProva, useSementeDoDia } from '../desafio';
 import { lago, serra } from '../jogos';
-import { AvisoDeConforto } from '../Conforto';
+import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
-import { Rodape, Topo } from '../Moldura';
+import { Rodape } from '../Moldura';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais, Peso, Selos } from '../Selos';
+import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -23,28 +21,9 @@ const regras = [
 ];
 
 export function DriftNoLago() {
-  const dia = useSementeDoDia();
   return (
     <>
-      <div className="capa de-drift-no-lago">
-        <picture>
-          <source media="(max-width:640px)" srcSet="/img/drift-no-lago-capa-celular.webp" />
-          <img src="/img/drift-no-lago-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />
-        </picture>
-        <Topo />
-        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">{lago.nome}</h1>
-          <p>{lago.resumo}</p>
-          <Selos onde={lago.onde} />
-          <Peso mb={lago.peso} />
-          <MetaDeHoje jogo={lago.id} />
-          <div className="acoes" id="desafio">
-            <a className="botao" href="/jogar/drift-no-lago/#direto=1">Jogar</a>
-            <a className="botao claro so-computador" href={linkDaProva(lago, dia)}>Desafio do dia</a>
-          </div>
-          <AvisoDeConforto jogo={lago} />
-        </main>
-      </div>
+      <CapaDoJogo jogo={lago} />
 
       <Tutorial jogo="drift-no-lago">
         <div>
@@ -74,10 +53,7 @@ export function DriftNoLago() {
 
       <RankingDoJogo jogo={lago} />
 
-      <section className="faixa final">
-        <h2>Quanto você consegue derrapar?</h2>
-        <a className="botao" href="/jogar/drift-no-lago/#direto=1">Jogar {lago.nome}</a>
-      </section>
+      <FinalDoJogo jogo={lago} titulo="Quanto você consegue derrapar?" />
       <ParaPais jogo={lago} />
       <Creditos jogo="drift-no-lago" />
       <Rodape />

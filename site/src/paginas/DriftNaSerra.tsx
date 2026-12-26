@@ -1,12 +1,10 @@
-import { linkDaProva, useSementeDoDia } from '../desafio';
-import { AvisoDeConforto } from '../Conforto';
+import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
-import { Rodape, Topo } from '../Moldura';
+import { Rodape } from '../Moldura';
 import { serra } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais, Peso, Selos } from '../Selos';
+import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -23,28 +21,9 @@ const regras = [
 ];
 
 export function DriftNaSerra() {
-  const dia = useSementeDoDia();
   return (
     <>
-      <div className="capa de-drift-na-serra">
-        <picture>
-          <source media="(max-width:640px)" srcSet="/img/drift-na-serra-capa-celular.webp" />
-          <img src="/img/drift-na-serra-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />
-        </picture>
-        <Topo />
-        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">{serra.nome}</h1>
-          <p>{serra.resumo}</p>
-          <Selos onde={serra.onde} />
-          <Peso mb={serra.peso} />
-          <MetaDeHoje jogo={serra.id} />
-          <div className="acoes" id="desafio">
-            <a className="botao" href="/jogar/drift-na-serra/#direto=1">Jogar</a>
-            <a className="botao claro" href={linkDaProva(serra, dia)}>Desafio do dia</a>
-          </div>
-          <AvisoDeConforto jogo={serra} />
-        </main>
-      </div>
+      <CapaDoJogo jogo={serra} />
 
       <Tutorial jogo="drift-na-serra" />
 
@@ -65,10 +44,7 @@ export function DriftNaSerra() {
 
       <RankingDoJogo jogo={serra} />
 
-      <section className="faixa final">
-        <h2>Quanta serra você levanta?</h2>
-        <a className="botao" href="/jogar/drift-na-serra/#direto=1">Jogar {serra.nome}</a>
-      </section>
+      <FinalDoJogo jogo={serra} titulo="Quanta serra você levanta?" />
       <ParaPais jogo={serra} />
       <Creditos jogo="drift-na-serra" />
       <Rodape />

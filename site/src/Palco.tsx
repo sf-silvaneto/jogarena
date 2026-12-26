@@ -2,9 +2,10 @@
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
 import { useEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
-import { desafioDe, type Jogo } from '../../jogos/comum/album';
+import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
+import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
-import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
+import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
 import { jogos, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia } from './MetaDeHoje';
@@ -13,6 +14,14 @@ import { Avisos, lerAparelhos } from './Selos';
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
 const capaDe = (j: JogoPronto) => `/img/${j.id}-capa`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
+
+/** A carta que uma vitória neste desafio dá agora, ou a que ela já deu. */
+function useCarta(id: Jogo, dia: number | null) {
+  const album = useAlbum();
+  if (dia === null) return { vale: null, ganhou: null };
+  const { dia: d, jogos: venceu, cartas = [] } = album.hoje, vez = d === dia && venceu.length === cartas.length ? venceu.indexOf(id) : -1;
+  return { vale: cartasDeHoje(album, dia).length ? proximaCarta(album, dia) : cartaDoDia(dia), ganhou: BICHOS.find(b => b.id === cartas[vez]) ?? null };
+}
 
 /** O que a pessoa já fez no desafio de hoje deste jogo. */
 function useHoje(jogo: JogoPronto, dia: number | null) {
@@ -23,23 +32,28 @@ function useHoje(jogo: JogoPronto, dia: number | null) {
 
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
+  const { vale, ganhou } = useCarta(id, dia);
   const favoritos = useFavoritos(), favorito = favoritos.includes(id), [recado, setRecado] = useState('');
   const oQueFez = `${REGRAS[id].verbo[1]} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
   const favoritar = () => { setRecado(favorito ? 'Saiu dos favoritos' : 'Agora vem primeiro na lista de jogos'); alternarFavorito(favoritos, id); };
   return (
     <div className={jogo.onde.celular ? 'painel' : 'painel so-no-computador'}>
-      <h1>Jogue e desafie seus amigos</h1>
+      <h1>Jogue grátis e desafie seus amigos</h1>
       <h2 translate="no">{jogo.nome}</h2>
       <p className="resumo">{jogo.resumo.split('. ')[0]}.</p>
       <p className="meta">{metaDoDia(id, dia)}</p>
-      {feito > 0 && <p className="marca-do-dia">{venceu ? `Você venceu: ${oQueFez}. A carta de hoje é sua.` : `Hoje você ${oQueFez}.`}</p>}
+      {feito > 0 && <p className="marca-do-dia">{venceu ? `Você venceu: ${oQueFez}.${ganhou ? ` Ganhou a carta ${ganhou.nome}.` : ''}` : `Hoje você ${oQueFez}.`}</p>}
       {!jogo.onde.celular && <p className="so-toque aviso-computador">Este jogo só abre no computador.</p>}
       <div className="acoes">
         {/* quem venceu já tem o que provocar: chamar o amigo passa a ser o botão cheio */}
         {venceu && <a className="botao ipe desafiar" href={convite} target="_blank" rel="noopener"><Balao />Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={`botao ${venceu ? 'contorno' : 'ipe'} jogar${abre}`} {...abrirDesafio(jogo, dia)}>{venceu ? 'Jogar de novo' : feito > 0 ? 'Tentar de novo' : 'Jogar o desafio'}<span className="so-leitor"> de {jogo.nome}</span></a>
+        <OutroCaminho jogo={jogo} dia={dia} />
       </div>
+      {venceu
+        ? <p className="nota-do-desafio">Criança? Peça a um responsável para mandar.</p>
+        : <p className={`nota-do-desafio${abre}`}>{vale ? `Vale a carta ${vale.nome}. ` : ''}{feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
       <div className="outras">
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Partida livre<span className="so-leitor"> de {jogo.nome}</span></a>
@@ -63,22 +77,31 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
     <li className={jogo.onde.celular ? undefined : 'so-no-computador'}>
       <button type="button" aria-pressed={ligada} onClick={escolher} onPointerEnter={adiantar} onFocus={adiantar}>
         <span className="foto">
-          <img src={jogo.imagem} alt="" width={1000} height={750} />
+          <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 156px, 22vw" alt="" width={1000} height={750} />
           {favorito && <svg className="coracao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5L4.3 13a5 5 0 0 1 7-7.1l.7.7.7-.7a5 5 0 0 1 7 7.1z" /></svg>}
           {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
         </span>
         <span className="nome" translate="no">{jogo.nome}</span>
         <span className="tipo">{jogo.genero}{venceu && <span className="so-leitor">, desafio vencido</span>}{favorito && <span className="so-leitor">, favorito</span>}</span>
-        <span className="tipo onde">{lerAparelhos(jogo.onde)}</span>
+        {!(jogo.onde.celular && jogo.onde.computador) && <span className="tipo onde">{lerAparelhos(jogo.onde)}</span>}
       </button>
     </li>
   );
 }
 
 export function Palco() {
-  const { dia, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), palco = useRef<HTMLElement>(null);
-  const jogo = escolhido ?? proximo, capa = capaDe(jogo);
-  const elenco = [...provas].sort((a, b) => Number(naFrente.includes(b.id)) - Number(naFrente.includes(a.id)));
+  const { toque, dia, faltam, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), palco = useRef<HTMLElement>(null), tira = useRef<HTMLUListElement>(null);
+  // Começa pelo favorito que ainda falta vencer; sem favorito, pelo próximo desafio.
+  const jogo = escolhido ?? faltam.find(j => naFrente.includes(j.id)) ?? proximo, capa = capaDe(jogo);
+  // O favorito vem primeiro, e o que não abre neste aparelho, por último: na tela e para quem usa teclado ou leitor.
+  const peso = (j: JogoPronto) => (toque && !j.onde.celular ? 2 : naFrente.includes(j.id) ? 0 : 1);
+  const elenco = [...provas].sort((a, b) => peso(a) - peso(b)), ordem = elenco.map(j => j.id).join();
+  // A tira do celular volta ao começo quando a ordem muda, e a miniatura escolhida fica sempre à vista.
+  useEffect(() => { if (tira.current) tira.current.scrollLeft = 0; }, [ordem]);
+  useEffect(() => {
+    const u = tira.current, r = u?.querySelector('[aria-pressed=true]')?.getBoundingClientRect(), c = u?.getBoundingClientRect();
+    if (u && r && c && (r.left < c.left || r.right > c.right)) u.scrollLeft += r.left - c.left - 20;
+  }, [ordem, jogo.id]);
   // O jogo escolhido fica no endereço, para recarregar ou mandar o link sem perder a escolha.
   useEffect(() => { const pasta = /^#jogo=([\w-]+)$/.exec(location.hash)?.[1], j = pasta && provas.find(p => p.id === pasta); if (j) escolher(j); }, []);
   const trocar = (j: JogoPronto) => {
@@ -94,11 +117,13 @@ export function Palco() {
           <source media="(max-width:40em)" srcSet={`${capa}-celular.webp`} />
           <img src={`${capa}.webp`} alt="" width={1600} height={900} fetchPriority="high" />
         </picture>
+        <p className="so-leitor" role="status">{escolhido ? `${jogo.nome} escolhido. ${metaDoDia(jogo.id as Jogo, dia)}` : ''}</p>
         <Painel key={jogo.id} jogo={jogo} dia={dia} />
       </section>
       <section className="elenco" id="jogos" aria-label="Escolher o jogo">
-        <ul role="list">{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} />)}</ul>
-        <p>Grátis, sem cadastro nem instalação. Em breve: {listar.format(emBreve)}.</p>
+        <ul role="list" ref={tira}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} />)}</ul>
+        <p>Sem cadastro nem instalação. Em breve: {listar.format(emBreve)}.</p>
+        <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um: {provas.map(j => <a key={j.id} href={j.detalhes}>{j.nome}</a>)}</p></noscript>
       </section>
     </>
   );

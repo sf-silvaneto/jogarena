@@ -1,12 +1,10 @@
-import { linkDaProva, useSementeDoDia } from '../desafio';
-import { AvisoDeConforto } from '../Conforto';
+import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
-import { Rodape, Topo } from '../Moldura';
+import { Rodape } from '../Moldura';
 import { temporal } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais, Peso, Selos } from '../Selos';
+import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -24,28 +22,9 @@ const regras = [
 ];
 
 export function ResgateNoTemporal() {
-  const dia = useSementeDoDia();
   return (
     <>
-      <div className="capa de-resgate-no-temporal">
-        <picture>
-          <source media="(max-width:640px)" srcSet="/img/resgate-no-temporal-capa-celular.webp" />
-          <img src="/img/resgate-no-temporal-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />
-        </picture>
-        <Topo />
-        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">{temporal.nome}</h1>
-          <p>{temporal.resumo}</p>
-          <Selos onde={temporal.onde} />
-          <Peso mb={temporal.peso} />
-          <MetaDeHoje jogo={temporal.id} />
-          <div className="acoes" id="desafio">
-            <a className="botao" href="/jogar/resgate-no-temporal/#direto=1">Jogar</a>
-            <a className="botao claro" href={linkDaProva(temporal, dia)}>Desafio do dia</a>
-          </div>
-          <AvisoDeConforto jogo={temporal} />
-        </main>
-      </div>
+      <CapaDoJogo jogo={temporal} />
 
       <Tutorial jogo="resgate-no-temporal" />
 
@@ -66,10 +45,7 @@ export function ResgateNoTemporal() {
 
       <RankingDoJogo jogo={temporal} />
 
-      <section className="faixa final">
-        <h2>Quantos pescadores você resgata?</h2>
-        <a className="botao" href="/jogar/resgate-no-temporal/#direto=1">Jogar {temporal.nome}</a>
-      </section>
+      <FinalDoJogo jogo={temporal} titulo="Quantos pescadores você resgata?" />
       <ParaPais jogo={temporal} />
       <Creditos jogo="resgate-no-temporal" />
       <Rodape />

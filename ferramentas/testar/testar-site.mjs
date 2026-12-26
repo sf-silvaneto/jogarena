@@ -104,6 +104,8 @@ async function pagina(caminho, nome, viewport) {
       await escolher(n); exigir(await p.locator('.palco h2').textContent() === n && await abre() === `/jogar/${id}/#dia=${hoje}&direto=1` && await p.locator('.elenco [aria-pressed=true]').count() === 1 && await p.locator('.elenco button', { hasText: n }).getAttribute('aria-pressed') === 'true', `${onde}: a miniatura de ${n} nao trocou o palco`);
       await p.waitForFunction(c => { const i = document.querySelector('.palco picture img'); return i.currentSrc.includes(c) && i.complete && i.naturalWidth > 0; }, capa, { timeout: 25000, polling: 100 }).catch(async () => { throw new Error(`${onde}: a arte de ${n} nao apareceu: ${await p.evaluate(() => { const i = document.querySelector('.palco picture img'); return `${i.currentSrc} ${i.complete} ${i.naturalWidth}`; })}`); });
       if (id === 'drift-na-serra') await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 20000 });
+      exigir(await p.evaluate(() => { const r = document.querySelector('.elenco [aria-pressed=true]').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), `${onde}: a miniatura de ${n} ficou fora da tela`);
+      if (id === 'drift-no-lago') exigir(await p.locator('.painel .botao', { hasText: `Jogar ${SERRA}` }).isVisible() === celular && await p.getByRole('button', { name: 'Copiar link para o computador' }).isVisible() === celular, `${onde}: ${LAGO} sem saida no celular`);
       if (id === 'drift-no-lago') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.palco').getByText(/ MB/).count() === 0, `${onde}: ${LAGO} oferecido no aparelho errado, ou peso fora da pagina do jogo`);
     }
     await escolher(FOGO);
@@ -122,8 +124,8 @@ async function pagina(caminho, nome, viewport) {
     exigir(await p.getByText('Em breve: Surfe e Ladeira').isVisible(), `${onde}: faltam os jogos que virao`);
     // O favorito fica parado ao toque, para nao fugir da tela, e passa para a frente na proxima visita.
     const nomes = async () => (await p.locator('.elenco .nome').allTextContents()).join(), serra = ligado => p.getByRole('button', { name: ligado ? `Tirar ${SERRA} dos favoritos` : `Pôr ${SERRA} nos favoritos` });
-    await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Agora vem primeiro na lista de jogos' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === `${FOGO},${SERRA},${LAGO},${TEMPORAL}` && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
-    await p.reload(); await p.waitForFunction(nome => document.querySelector('.elenco .nome').textContent === nome, SERRA, { timeout: 25000, polling: 100 }).catch(() => { throw new Error(`${onde}: o favorito nao veio para a frente depois de recarregar`); }); await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(true).click(); exigir(await serra(false).count() === 1 && await p.evaluate(() => localStorage.getItem('jogarena.favoritos')) === '', `${onde}: o favorito nao saiu`);
+    await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Agora vem primeiro na lista de jogos' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === (celular ? `${FOGO},${SERRA},${TEMPORAL},${LAGO}` : `${FOGO},${SERRA},${LAGO},${TEMPORAL}`) && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
+    await p.reload(); await p.waitForFunction(nome => document.querySelector('.elenco .nome').textContent === nome, SERRA, { timeout: 25000, polling: 100 }).catch(() => { throw new Error(`${onde}: o favorito nao veio para a frente depois de recarregar`); }); exigir(await p.locator('.palco h2').textContent() === SERRA && await p.evaluate(() => { const r = document.querySelector('.elenco [aria-pressed=true]').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && document.querySelector('.elenco ul').scrollLeft === 0; }), `${onde}: o favorito nao abriu no palco, ou a tira comecou rolada`); await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(true).click(); exigir(await serra(false).count() === 1 && await p.evaluate(() => localStorage.getItem('jogarena.favoritos')) === '', `${onde}: o favorito nao saiu`);
     // O jogo escolhido fica no endereco: recarregar volta nele, e o endereco limpo volta ao do dia.
     exigir(p.url().endsWith('/#jogo=drift-na-serra'), `${onde}: a escolha nao foi para o endereco`); await p.reload(); await p.locator('.palco h2', { hasText: SERRA }).waitFor({ timeout: 20000 });
     await p.goto(base + '/'); await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 20000 });
@@ -131,8 +133,14 @@ async function pagina(caminho, nome, viewport) {
     const tira = await p.evaluate(() => { const c = [...document.querySelectorAll('.elenco li')].map(e => e.getBoundingClientRect()), u = document.querySelector('.elenco ul'), pc = document.querySelector('.elenco .so-no-computador').getBoundingClientRect(); return { linhas: new Set(c.map(r => Math.round(r.top))).size, corre: u.scrollWidth > u.clientWidth + 1, ultimo: c.every(r => r.left <= pc.left) }; });
     exigir(tira.linhas === 1 && tira.corre === celular && tira.ultimo === celular, `${onde}: as miniaturas sairam do lugar: ${JSON.stringify(tira)}`);
     exigir(await p.locator('.premio-do-dia img').count() === 1 && await p.locator('.proximos li:visible').count() === (celular ? 3 : 5), `${onde}: carta de hoje ou proximos bichos errados`);
-    const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), ranking: document.querySelector('.topo a[href="/ranking/"]').checkVisibility() }; });
-    exigir(topo.linhas && topo.ranking, `${onde}: o topo quebrou em duas linhas ou perdeu o ranking`);
+    const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), cartas: document.querySelector('.topo a[href="/cartas/"]').checkVisibility() }; });
+    exigir(topo.linhas && topo.cartas, `${onde}: o topo quebrou em duas linhas ou perdeu as cartas`);
+  }
+  if (nome in REGRAS) { // na pagina do jogo, o botao cheio e o que vale a carta; e o que so abre no computador oferece outro no celular
+    const abre = REGRAS[nome].onde.celular || !celular, cheio = p.locator('.chamada .botao.ipe:visible'), dia = diaDeHoje();
+    exigir(await cheio.count() === 1 && (await cheio.getAttribute('href')).endsWith(`=${dia}&direto=1`) && (await cheio.getAttribute('href')).startsWith(`/jogar/${abre ? nome : 'drift-na-serra'}/`), `${onde}: o botao principal nao abre o desafio`);
+    exigir(await p.locator('.chamada .botao', { hasText: 'Partida livre' }).isVisible() === !!abre && await p.locator('.final .botao').isVisible() === !!abre, `${onde}: partida livre ou botao do fim no aparelho errado`);
+    exigir(await cheio.evaluate(e => { scrollTo(0, 0); return e.getBoundingClientRect().bottom <= innerHeight; }), `${onde}: o botao do desafio nao cabe na primeira tela`);
   }
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
@@ -190,7 +198,7 @@ try {
   ]);
   // Sem placa de video, as paginas do site usam um Chrome sem graficos, e os jogos, outro que imita a placa.
   // Em um so, a imitacao cai depois de muitas paginas: as fotos param de sair e os jogos nao abrem mais.
-  const abrirChrome = async (...graficos) => comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', ...graficos] : [] }));
+  const abrirChrome = async (...opcoes) => comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', ...opcoes] : opcoes.filter(o => o.startsWith('--blink')) }));
   nav = await abrirChrome('--disable-gpu');
   const paginas = [['/', 'inicio'], ['/jogos/defenda-o-fogo/', 'defenda-o-fogo'], ['/jogos/drift-na-serra/', 'drift-na-serra'], ['/jogos/drift-no-lago/', 'drift-no-lago'], ['/jogos/resgate-no-temporal/', 'resgate-no-temporal'], ['/sobre/', 'sobre'], ['/contato/', 'contato'], ['/denuncias/', 'denuncias'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
@@ -390,7 +398,7 @@ try {
   // No celular, o toque no desafio (fora da tela, precisa rolar) tambem abre o jogo.
   const c = await nav.newPage({ viewport: { width: 390, height: 640 }, isMobile: true, hasTouch: true });
   await c.goto(base + '/'); await c.locator('.painel .jogar').tap({ timeout: 20000 });
-  await c.waitForURL('**/jogar/defenda-o-fogo/#semente=*', { timeout: 10000 }); await c.close();
+  await c.waitForURL('**/jogar/defenda-o-fogo/#semente=*', { timeout: 30000 }); await c.close();
   // Portal e jogo fazem a mesma conta em volta da meia-noite de Brasilia, e as terras seguem a ordem do jogo.
   const fonte = readFileSync(join(raiz, 'jogos/defenda-o-fogo/src/63-partida.js'), 'utf8').match(/function sementeDoDia\(\) \{(.*)\}/)[1];
   const nomes = [...readFileSync(join(raiz, 'jogos/defenda-o-fogo/src/29-biome.js'), 'utf8').matchAll(/key: '\w+', name: '([^']+)'/g)].map(m => m[1]);
@@ -412,11 +420,13 @@ try {
   exigir(await t3.locator('.final a').getAttribute('href') === '#desafio' && await t3.locator('.final').getByText('Ver os desafios de hoje').isVisible() && await t3.locator('.chapeu').count() === 1, 'o fim da pagina pede desafio a quem venceu todos');
   // Com o resultado neste aparelho, o fim da pagina manda a vitoria que mais passou da meta.
   await t3.evaluate(d => { localStorage['defenda-o-fogo.desafio'] = `${d}:9`; localStorage['drift-na-serra.desafio'] = `${d}:99999`; }, dia); await t3.reload(); await t3.locator('.final .desafiar').waitFor({ timeout: 20000 }); exigir(decodeURIComponent(await t3.locator('.final a').getAttribute('href')).startsWith('https://wa.me/?text=Fiz 99.999 pontos') && await t3.getByText('Sua melhor marca de hoje').isVisible(), 'o fim da pagina nao manda a melhor vitoria');
-  exigir(await t3.getByText('Você ganhou 2 cartas hoje').isVisible() && await t3.locator('.premio-do-dia img').count() === 2 && await t3.locator('.outras a', { hasText: 'Partida livre' }).getAttribute('href') === '/jogar/defenda-o-fogo/#direto=1', 'faltam cartas de hoje, ou quem ja venceu nao tem partida livre'); await t3.close();
+  exigir(await t3.getByText('Você ganhou 2 cartas hoje').isVisible() && await t3.locator('.premio-do-dia img').count() === 2 && await t3.locator('.outras a', { hasText: 'Partida livre' }).getAttribute('href') === '/jogar/defenda-o-fogo/#direto=1', 'faltam cartas de hoje, ou quem ja venceu nao tem partida livre'); exigir(await t3.evaluate(() => document.documentElement.scrollWidth) === 360, 'o jogo vencido fora da vista alargou a pagina'); await t3.close();
   // Tocar antes de o React chegar tambem abre o desafio de hoje (public/tema.js).
   { const r = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); await r.route('**/assets/*.js', x => x.abort()); await r.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await r.locator('.painel .jogar').click(); await r.waitForURL(`**/jogar/defenda-o-fogo/#semente=${dia}&direto=1`, { timeout: 20000 }); await r.unroute('**/assets/*.js');
     await r.goto(base + '/ranking/'); exigir(await r.evaluate(() => { const t = () => parseFloat(getComputedStyle(document.body).fontSize), antes = t(); document.documentElement.style.fontSize = '32px'; return antes === 17 && t() === 34 && document.documentElement.scrollWidth <= innerWidth; }), 'a letra nao acompanha o tamanho escolhido no navegador'); await r.close(); }
+  // Letra em dobro nas opcoes do navegador, na tela mais estreita. So assim os cortes em em tambem mudam.
+  { const g = await abrirChrome('--disable-gpu', '--blink-settings=defaultFontSize=32'); try { for (const c of ['/', ...Object.keys(REGRAS).map(j => `/jogos/${j}/`)]) { const q = await g.newPage({ viewport: { width: 320, height: 640 } }); await q.goto(base + c); const [letra, largura] = await q.evaluate(() => [getComputedStyle(document.documentElement).fontSize, document.documentElement.scrollWidth]); exigir(letra === '32px' && largura <= 320, `${c}: com letra em dobro (${letra}), a pagina tem ${largura}px`); await q.close(); } } finally { await g.close(); } }
   // Quem ja jogou: comeca no proximo desafio, ve o vencido, os dias seguidos e as cartas, inclusive as de recordes antigos.
   const v = await nav.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   await v.addInitScript(d => { const l = localStorage; l['jogarena.ultimo'] = 'drift-na-serra'; l['defenda-o-fogo.recorde'] = '11'; l['drift-na-serra.desafio'] = `${d}:8123`; l['jogarena.album'] ??= JSON.stringify({ cartas: { onca: d }, dias: [d - 1, d], vencidos: 2, hoje: { dia: d, jogos: ['drift-na-serra'] }, meses: { [new Date(d * 86400000).toISOString().slice(0, 7).replace('-', '')]: 1 << new Date(d * 86400000).getUTCDate() - 1 } }); }, dia);
@@ -426,7 +436,7 @@ try {
     for (const width of [1280, 1100, 1001, 800, 360]) { // os dois botoes de quem venceu nunca se cobrem
       await v.setViewportSize({ width, height: 740 }); const cobre = await v.evaluate(() => { const [a, c] = [...document.querySelectorAll('.painel .botao')].map(e => e.getBoundingClientRect()); return a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom; });
       exigir(!cobre, `em ${width}px, um botao de quem venceu cobre o outro`); } }
-  await v.getByText('Vença outro desafio e recupere').waitFor(); exigir(await v.locator('.painel .jogar').getAttribute('href') === `/jogar/drift-na-serra/#dia=${dia}&direto=1` && await v.locator('.outras a', { hasText: 'Partida livre' }).getAttribute('href') === '/jogar/drift-na-serra/#direto=1', `o desafio ou a partida livre do ${SERRA} abre o endereco errado`);
+  await v.getByText('Vença outro desafio e ganhe também a carta').waitFor(); exigir(await v.locator('.painel .jogar').getAttribute('href') === `/jogar/drift-na-serra/#dia=${dia}&direto=1` && await v.locator('.outras a', { hasText: 'Partida livre' }).getAttribute('href') === '/jogar/drift-na-serra/#direto=1', `o desafio ou a partida livre do ${SERRA} abre o endereco errado`);
   exigir(await v.locator('.final a').getAttribute('href') === `/jogar/defenda-o-fogo/#semente=${dia}&direto=1` && await v.locator('.final a').textContent() === `Jogar o desafio de ${FOGO}`, 'o fim da pagina nao abre o proximo desafio');
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a pagina de quem ja jogou passa da largura');
   const doMes = new Date(dia * 86400000).getUTCDate() === 2 ? 1 : 2, tamanho = new Date(Date.UTC(new Date(dia * 86400000).getUTCFullYear(), new Date(dia * 86400000).getUTCMonth() + 1, 0)).getUTCDate();

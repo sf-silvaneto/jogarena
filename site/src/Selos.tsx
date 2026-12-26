@@ -47,7 +47,7 @@ export function Avisos({ jogo: { onde } }: { jogo: JogoPronto }) {
   return (
     <>
       {Object.values(onde).includes('em-teste') && <Selos onde={onde} />}
-      {!onde.celular && <p className="peso so-computador"><svg viewBox="0 0 24 24" aria-hidden="true">{desenhos.computador.icone}</svg>Só no computador</p>}
+      {!onde.celular && <p className="peso so-computador"><svg viewBox="0 0 24 24" aria-hidden="true">{desenhos.computador.icone}</svg>Só no computador. O primeiro carregamento é grande</p>}
     </>
   );
 }

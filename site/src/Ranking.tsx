@@ -129,7 +129,7 @@ function useAberto(estado: Estado) {
  */
 export function RankingGeral() {
   const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 5);
-  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLDivElement>(null), titulo = useRef<HTMLHeadingElement>(null);
+  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLElement>(null), titulo = useRef<HTMLHeadingElement>(null);
   const [tentou, setTentou] = useState(false), pediu = useRef(false);
   const { dia, faltam, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
   const ligado = estado.fase !== 'pronto' || estado.dados.ligado, vazio = ligado && semNinguem(estado);
@@ -139,16 +139,16 @@ export function RankingGeral() {
   useEffect(() => { if (aberta && pediu.current) titulo.current?.focus({ preventScroll: true }); }, [aberta]);
   useEffect(() => { if (tentou && estado.fase === 'pronto') { setTentou(false); if (document.activeElement === document.body) linha.current?.querySelector<HTMLElement>('a,button')?.focus({ preventScroll: true }); } }, [tentou, estado.fase]);
   if (!ligado && !aberta) return null;
-  const vago = faltam.length ? 'O 1º lugar de hoje está vago.' : 'O 1º lugar de hoje está vago. Jogue de novo e, no fim, toque em “Entrar no ranking”.';
+  const vago = faltam.length ? 'O 1º lugar de hoje está vago.' : 'O 1º lugar de hoje está vago. Jogue de novo para entrar.';
   const jogar = <a {...abrirDesafio(proximo, dia)}>{faltam.length ? 'Jogar' : 'Tentar de novo'} o desafio de {proximo.nome}</a>;
   if (!aberta) return (
-    <div className="ranking-vago" ref={linha}>
-      <h2>Ranking de hoje</h2>
-      <p className="regra">{REGRA}</p>
-      <p>{primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}</p>
+    <section className="ranking-vago" ref={linha} aria-labelledby="ranking-vago">
+      <h2 id="ranking-vago">Ranking geral</h2>
+      <p>{primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora. Confira a internet ou tente daqui a pouco. Jogar continua funcionando.' : 'Quem está na frente hoje?'}</p>
       {primeiro ? <button type="button" className="simples" onClick={() => { pediu.current = true; abrir(true); }}>Ver os primeiros</button> : hojeVago ? jogar : (estado.fase === 'falhou' || tentou) && <button type="button" className="simples" onClick={() => { setTentou(true); atualizar(); }}>Tentar de novo</button>}
       <a href="/ranking/">Ver o ranking</a>
-    </div>
+      {estado.fase !== 'falhou' && <p className="regra">Entrar é opcional: no fim do desafio, toque em “Entrar no ranking”.</p>}
+    </section>
   );
   return (
     <section className="ranking" aria-labelledby="ranking">

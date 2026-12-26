@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useJogar } from '../hoje';
 import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/comum/album';
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/comum/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
@@ -26,6 +27,7 @@ function descrever(p: Dados): string {
 }
 
 function Resumo({ p }: { p: Dados | null }) {
+  const jogar = useJogar();
   const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).length : 0, data = dia === null ? null : dataDe(dia), doMes = p && data ? contarMes(p.meses[data.chave] ?? 0, data.tamanho) : 0;
   return (
     <>
@@ -48,7 +50,7 @@ function Resumo({ p }: { p: Dados | null }) {
               <p>{p?.recordes[j.id] ? j.lerRecorde(p.recordes[j.id]!) : 'Ainda sem recorde'}</p>
               {!j.onde.celular && <p className="miudo">Só no computador</p>}
             </div>
-            <a className="cobre" href={`${j.endereco}#direto=1`}>Jogar<span className="so-leitor"> {j.nome}</span></a>
+            <a className="cobre" {...jogar(j).link}>Jogar<span className="so-leitor"> {j.nome}</span></a>
           </li>
         ))}
       </ul>

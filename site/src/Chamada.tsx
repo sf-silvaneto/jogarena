@@ -1,0 +1,71 @@
+// O alto e o fim da página de cada jogo. Os quatro e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
+import { useState } from 'react';
+import type { Jogo } from '../../jogos/cadastro';
+import { AvisoDeConforto } from './Conforto';
+import { useSementeDoDia } from './desafio';
+import { abrirDesafio } from './hoje';
+import { prontos, type JogoPronto } from './jogos';
+import { metaDoDia } from './MetaDeHoje';
+import { Topo } from './Moldura';
+import { Peso, Selos } from './Selos';
+
+/** No celular, o jogo que só abre no computador oferece um parecido e leva o endereço para o outro aparelho. */
+export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
+  const [recado, setRecado] = useState(''), noCelular = prontos.filter(j => j.onde.celular), parecido = noCelular.find(j => j.categoria === jogo.categoria) ?? noCelular[0];
+  if (jogo.onde.celular) return null;
+  const copiar = async () => {
+    const endereco = location.origin + jogo.detalhes;
+    try { await navigator.clipboard.writeText(endereco); setRecado('Link copiado. Mande para você e abra no computador.'); }
+    catch { setRecado(`Não deu para copiar. No computador, abra ${endereco.replace('https://', '')}`); }
+  };
+  return (
+    <>
+      {parecido && <a className="botao ipe so-toque" {...abrirDesafio(parecido, dia)}>Jogar {parecido.nome}</a>}
+      <button type="button" className="botao contorno so-toque" onClick={copiar}>Copiar link para o computador</button>
+      <p className="recado-do-link so-toque" role="status">{recado}</p>
+    </>
+  );
+}
+
+const soNoComputador = (jogo: JogoPronto) => (jogo.onde.celular ? '' : ' so-computador');
+
+export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
+  const dia = useSementeDoDia(), so = soNoComputador(jogo);
+  return (
+    <div className={`capa de-${jogo.id}`}>
+      <picture>
+        <source media="(max-width:640px)" srcSet={`/img/${jogo.id}-capa-celular.webp`} />
+        <img src={`/img/${jogo.id}-capa.webp`} alt="" width={1600} height={900} fetchPriority="high" />
+      </picture>
+      <Topo />
+      <main className="faixa chamada" id="conteudo" tabIndex={-1}>
+        <div className="letreiro">
+          <h1 className="longo" translate="no">{jogo.nome}</h1>
+          <p>{jogo.resumo}</p>
+          <p className="meta-de-hoje">{metaDoDia(jogo.id as Jogo, dia)}</p>
+          {so && <p className="so-toque">Este jogo só abre no computador.</p>}
+          <div className="acoes" id="desafio">
+            <a className={`botao ipe${so}`} {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>
+            <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Partida livre</a>
+            <OutroCaminho jogo={jogo} dia={dia} />
+          </div>
+          <Selos onde={jogo.onde} />
+          <Peso mb={jogo.peso} />
+          <AvisoDeConforto jogo={jogo} />
+          <a className="ir-aos-pais" href="#para-pais">Para pais e responsáveis</a>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export function FinalDoJogo({ jogo, titulo }: { jogo: JogoPronto; titulo: string }) {
+  const dia = useSementeDoDia(), so = soNoComputador(jogo);
+  return (
+    <section className="faixa final">
+      <h2>{titulo}</h2>
+      <a className={`botao${so}`} {...abrirDesafio(jogo, dia)}>Jogar o desafio de {jogo.nome}</a>
+      {so && <p className="so-toque">{jogo.nome} só abre no computador.</p>}
+    </section>
+  );
+}
