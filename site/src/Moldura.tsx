@@ -28,13 +28,14 @@ export function Topo({ atual }: { atual?: Atual }) {
       </a>
       <nav aria-label="Principal">
         <a className="so-largo so-amplo" href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
-        <a href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
-        <a className="so-largo" href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
+        <a className="so-largo" href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
+        <a href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
         <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
       </nav>
-      <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
+      <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Eu, meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
         <Avatar valor={avatar} tamanho={40} />
-        <span>Meu progresso</span>
+        <span className="curto">Eu</span>
+        <span className="inteiro">Meu progresso</span>
       </a>
       <BotaoTema />
     </header>
@@ -51,6 +52,12 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
   );
 }
 
+const grupos: [string, [string, string][]][] = [
+  ['Como jogar', [['/jogos/brasa/', 'Brasa'], ['/jogos/poeira/', 'Poeira'], ['/jogos/cerejeira/', 'Cerejeira Drift'], ['/jogos/mar-bravo/', 'Mar Bravo']]],
+  ['Você', [['/progresso/', 'Meu progresso'], ['/cartas/', 'Minhas cartas'], ['/ranking/', 'Ranking'], ['/tempo/', 'Tempo de jogo']]],
+  ['O site', [['/sobre/', 'Sobre'], ['/privacidade/', 'Privacidade'], ['/termos/', 'Termos de uso'], ['/sobre/#denuncias', 'Denúncias'], ['/sobre/#contato', 'Contato'], ['/licencas.txt', 'Licenças']]],
+];
+
 export function Rodape() {
   return (
     <footer className="faixa rodape">
@@ -59,19 +66,12 @@ export function Rodape() {
         <p>Feito no Brasil. Brasa é uma versão modificada de Cinderwatch, de kevintngo. Cerejeira Drift é uma versão modificada do Fuji Drift, da Diffusion Studio, e Poeira usa partes dele. Mar Bravo é uma versão modificada do Storm Passage, de Heldeneye.</p>
       </div>
       <nav aria-label="Rodapé">
-        <a href="/jogos/brasa/">Como jogar Brasa</a>
-        <a href="/jogos/poeira/">Como jogar Poeira</a>
-        <a href="/jogos/cerejeira/">Como jogar Cerejeira Drift</a>
-        <a href="/jogos/mar-bravo/">Como jogar Mar Bravo</a>
-        <a href="/ranking/">Ranking</a>
-        <a href="/progresso/">Meu progresso</a>
-        <a href="/sobre/">Sobre</a>
-        <a href="/tempo/">Tempo de jogo</a>
-        <a href="/privacidade/">Privacidade</a>
-        <a href="/termos/">Termos de uso</a>
-        <a href="/sobre/#denuncias">Denúncias</a>
-        <a href="/sobre/#contato">Contato</a>
-        <a href="/licencas.txt">Licenças</a>
+        {grupos.map(([titulo, links]) => (
+          <div key={titulo}>
+            <h2>{titulo}</h2>
+            <ul role="list">{links.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul>
+          </div>
+        ))}
       </nav>
     </footer>
   );

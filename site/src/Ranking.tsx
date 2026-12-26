@@ -116,26 +116,31 @@ function useAberto(estado: Estado) {
  */
 export function RankingGeral() {
   const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 5);
-  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLParagraphElement>(null);
-  const { dia, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
+  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLParagraphElement>(null), titulo = useRef<HTMLHeadingElement>(null);
+  const [tentou, setTentou] = useState(false), pediu = useRef(false);
+  const { dia, faltam, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
   const ligado = estado.fase !== 'pronto' || estado.dados.ligado, vazio = ligado && semNinguem(estado);
   useEffect(() => { if (!aberta && vazio && periodo === 'hoje') { setHojeVago(true); mudar('semana'); } }, [aberta, vazio, periodo]);
   useEffect(() => { if (primeiro && linha.current && linha.current.getBoundingClientRect().top >= window.innerHeight) abrir(true); }, [primeiro]);
+  // Quem abriu a lista ou tentou de novo pelo teclado continua de onde estava: o botão que tocou deixa de existir.
+  useEffect(() => { if (aberta && pediu.current) titulo.current?.focus({ preventScroll: true }); }, [aberta]);
+  useEffect(() => { if (tentou && estado.fase === 'pronto') { setTentou(false); if (document.activeElement === document.body) linha.current?.querySelector<HTMLElement>('a,button')?.focus({ preventScroll: true }); } }, [tentou, estado.fase]);
   if (!ligado && !aberta) return null;
-  const jogar = <a {...abrirDesafio(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>;
+  const vago = faltam.length ? 'O 1º lugar de hoje está vago.' : 'O 1º lugar de hoje está vago. Jogue de novo e, no fim, toque em “Entrar no ranking”.';
+  const jogar = <a {...abrirDesafio(proximo, dia)}>{faltam.length ? 'Jogar' : 'Tentar de novo'} o desafio de {proximo.nome}</a>;
   if (!aberta) return (
     <p className="ranking-vago" ref={linha}>
-      {primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? 'O 1º lugar de hoje está vago.' : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}
-      {primeiro ? <button type="button" className="simples" onClick={() => abrir(true)}>Ver os primeiros</button> : hojeVago && jogar}
+      {primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}
+      {primeiro ? <button type="button" className="simples" onClick={() => { pediu.current = true; abrir(true); }}>Ver os primeiros</button> : hojeVago ? jogar : (estado.fase === 'falhou' || tentou) && <button type="button" className="simples" onClick={() => { setTentou(true); atualizar(); }}>Tentar de novo</button>}
       <a href="/ranking/">Ver o ranking</a>
     </p>
   );
   return (
     <section className="ranking" aria-labelledby="ranking">
       <div>
-        <h2 id="ranking">Ranking geral</h2>
+        <h2 id="ranking" ref={titulo} tabIndex={-1}>Ranking geral</h2>
         <p className="regra">Cada meta do dia batida vale 100 pontos. O dobro da meta vale 200.</p>
-        {hojeVago && <p className="regra">O 1º lugar de hoje está vago. {jogar}</p>}
+        {hojeVago && <p className="regra">{vago} {jogar}</p>}
       </div>
       <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
       <a className="ajuda" href="/ranking/">Ver o ranking completo</a>
