@@ -116,9 +116,9 @@ button.link{border:0;background:none;font:inherit;text-decoration:underline;curs
 .opcoes button{flex:1 1 44%}
 @media(max-height:480px){#volante b{height:88px}#re{width:80px;height:80px}#salvos{font-size:44px}#resta{font-size:36px}}
 #recado{top:calc(var(--c) + 54px);font-size:clamp(25px,3.6vw,40px)}
-#tela h1{white-space:nowrap;font-size:clamp(64px,17vmin,130px)}
+#tela h1{text-wrap:balance;font-size:clamp(58px,13vmin,100px)}#tela h1.fim{white-space:nowrap}
 @media(orientation:portrait){#recado{top:calc(var(--c) + 92px)}#resta{left:auto;right:calc(var(--d) + 62px);transform:none}}
-@media(max-height:480px){#recado{top:calc(var(--c) + 38px)}#tela h1{font-size:60px}}
+@media(max-height:480px){#recado{top:calc(var(--c) + 38px)}#tela h1{font-size:48px}}
 #recado{left:50%;right:auto;width:max-content;max-width:calc(100% - 24px);padding:0;transform:translateX(-50%);text-wrap:balance;pointer-events:none}
 /* deitado, sobra o meio entre o placar e a pausa */
 @media(max-height:480px) and (orientation:landscape){#recado{max-width:calc(100% - 320px)}}

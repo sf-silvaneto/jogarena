@@ -26,9 +26,9 @@ export function Privacidade() {
           <li>o avatar que você montou e o apelido que escolheu;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
-          <li>o volume do som, se ele está desligado e as opções de conforto do Brasa e do Mar Bravo;</li>
+          <li>o volume do som, se ele está desligado e as opções de conforto de Defenda o Fogo e de Resgate no Temporal;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
-          <li>os arquivos do jogo Cerejeira Drift, para ele abrir mais rápido na próxima vez.</li>
+          <li>os arquivos do jogo Drift no Lago, para ele abrir mais rápido na próxima vez.</li>
         </ul>
         <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
 
@@ -76,7 +76,7 @@ export function Privacidade() {
           <li><strong>Conta:</strong> não é preciso ter. Quem entra com Google não nos passa nome, e-mail nem idade; com menos de 16 anos, entre junto com um responsável.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
           <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e nenhum prêmio exige jogar dias seguidos: os dias em que você vence somam no seu ritmo. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
-          <li><strong>Conteúdo:</strong> Brasa tem monstros e combate de fantasia. Poeira e Cerejeira Drift são corridas de carro, sem outras pessoas na pista. Mar Bravo é um resgate em um temporal, e ninguém se fere.</li>
+          <li><strong>Conteúdo:</strong> Defenda o Fogo tem monstros e combate de fantasia. Drift na Serra e Drift no Lago são corridas de carro, sem outras pessoas na pista. Resgate no Temporal é um salvamento no mar, e ninguém se fere.</li>
         </ul>
         <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
 

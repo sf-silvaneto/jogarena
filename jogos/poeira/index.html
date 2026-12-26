@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- Poeira usa a direcao, o tracado, a pontuacao e o som do motor do Fuji Drift, Copyright (c) 2026 Diffusion Studio Inc., licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
+<!-- Drift na Serra usa a direcao, o tracado, a pontuacao e o som do motor do Fuji Drift, Copyright (c) 2026 Diffusion Studio Inc., licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Poeira: derrape na serra | Jogarena</title>
-<meta name="description" content="Poeira é um jogo grátis de corrida na terra, direto no navegador. Dê uma volta na serra, derrape nas curvas e passe a pontuação dos amigos.">
+<title>Drift na Serra: corrida na terra | Jogarena</title>
+<meta name="description" content="Drift na Serra é um jogo grátis de corrida na terra, direto no navegador. Dê uma volta na serra, derrape nas curvas e passe a pontuação dos amigos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b0f3a">
-<meta property="og:title" content="Poeira: derrape na serra">
+<meta property="og:title" content="Drift na Serra: corrida na terra">
 <meta property="og:description" content="Dê uma volta na serra e derrape o máximo que puder. Grátis, no celular ou no computador.">
 <meta property="og:url" content="https://jogarena.pages.dev/jogar/poeira/">
 <meta property="og:image" content="https://jogarena.pages.dev/img/capa-poeira-link.jpg">
@@ -26,8 +26,8 @@
 <script type="module" src="./src/jogo.ts"></script>
 </head>
 <body>
-<canvas id="gl" aria-label="Pista de Poeira"></canvas>
-<p id="carga" role="status">Carregando Poeira…</p>
+<canvas id="gl" aria-label="Pista de Drift na Serra"></canvas>
+<p id="carga" role="status">Carregando Drift na Serra…</p>
 
 <div id="hud" hidden>
   <div class="placar"><strong id="pontos">0</strong><span>pontos</span><em id="combo" hidden></em></div>
@@ -44,7 +44,7 @@
 </div>
 
 <main id="tela" hidden><div>
-  <h1 id="titulo">Poeira</h1>
+  <h1 id="titulo">Drift na Serra</h1>
   <p id="texto">Uma volta na serra. Quanto mais você derrapa, mais pontos faz.</p>
   <dl id="numeros" hidden><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
   <p id="proxima" hidden></p>

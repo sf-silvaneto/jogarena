@@ -22,7 +22,7 @@ export function Cerejeira() {
         </picture>
         <Topo />
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">Cerejeira Drift</h1>
+          <h1 className="longo" translate="no">Drift no Lago</h1>
           <p>{cerejeira.resumo}</p>
           <Selos onde={cerejeira.onde} />
           <Peso mb={cerejeira.peso} />
@@ -39,7 +39,7 @@ export function Cerejeira() {
           <dl>
             <div><dt>Computador</dt><dd>De preferência com placa de vídeo dedicada. Se ficar lento, o jogo baixa a resolução sozinho</dd></div>
             <div><dt>Internet</dt><dd>São cerca de 90 MB na primeira vez. Depois, abre bem mais rápido</dd></div>
-            <div><dt>Celular</dt><dd>Não funciona. Jogue <a href="/jogos/poeira/">Poeira</a>, que tem a mesma pista em outro cenário</dd></div>
+            <div><dt>Celular</dt><dd>Não funciona. Jogue <a href="/jogos/poeira/">Drift na Serra</a>, que tem a mesma pista em outro cenário</dd></div>
           </dl>
         </div>
       </Tutorial>
@@ -61,7 +61,7 @@ export function Cerejeira() {
 
       <section className="faixa final">
         <h2>Quanto você consegue derrapar?</h2>
-        <a className="botao" href="/jogar/cerejeira/#direto=1">Jogar Cerejeira Drift</a>
+        <a className="botao" href="/jogar/cerejeira/#direto=1">Jogar Drift no Lago</a>
       </section>
       <Rodape />
     </>

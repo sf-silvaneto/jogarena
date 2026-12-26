@@ -1,6 +1,6 @@
 # Detalhes técnicos
 
-O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: [Brasa](jogos/brasa.md), [Poeira](jogos/poeira.md), [Cerejeira Drift](jogos/cerejeira.md) e [Mar Bravo](jogos/mar-bravo.md).
+O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: [Defenda o Fogo](jogos/brasa.md), [Drift na Serra](jogos/poeira.md), [Drift no Lago](jogos/cerejeira.md) e [Resgate no Temporal](jogos/mar-bravo.md).
 
 ## Peças comuns dos jogos
 
@@ -9,29 +9,29 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os jogos e o site |
 | `album.ts` | Desafio do dia, cartas e conquistas | Os jogos e o site |
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
-| `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Poeira, Cerejeira Drift e Mar Bravo |
-| `som-geral.ts` | Volume, som desligado e tecla M, iguais em todos | Poeira, Cerejeira Drift e Mar Bravo |
-| `volta.ts` | Medalhas, porcentagem da volta e aviso do tempo máximo | Poeira e Cerejeira Drift |
-| `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Os quatro; o Brasa recebe pela montagem |
-| `contar.ts` | Avisar o servidor que uma partida começou | Poeira, Cerejeira Drift e Mar Bravo |
-| `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Poeira, Cerejeira Drift e Mar Bravo |
+| `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `som-geral.ts` | Volume, som desligado e tecla M, iguais em todos | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `volta.ts` | Medalhas, porcentagem da volta e aviso do tempo máximo | Drift na Serra e Drift no Lago |
+| `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Os quatro; Defenda o Fogo recebe pela montagem |
+| `contar.ts` | Avisar o servidor que uma partida começou | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
-| `menu-de-pausa.ts` | Setas no menu de pausa, "Encerrar mesmo?" e setinha do mouse escondida na partida | Poeira, Cerejeira Drift e Mar Bravo; o Brasa faz o mesmo menu no código dele |
-| `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Poeira e Cerejeira Drift |
-| `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira, Cerejeira Drift e Mar Bravo |
-| `../ferramentas/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Poeira, Cerejeira Drift e Mar Bravo |
+| `menu-de-pausa.ts` | Setas no menu de pausa, "Encerrar mesmo?" e setinha do mouse escondida na partida | Drift na Serra, Drift no Lago e Resgate no Temporal; Defenda o Fogo faz o mesmo menu no código dele |
+| `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
+| `controle-caiu.ts` | Pausar quando o controle em uso some | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `../ferramentas/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Drift na Serra, Drift no Lago e Resgate no Temporal |
 
-O Brasa não usa módulos: recebe os textos e as regras na montagem e tem a própria versão do resto. Mudou uma peça? Veja o comentário no começo do arquivo, que diz onde está a cópia.
+Defenda o Fogo não usa módulos: recebe os textos e as regras na montagem e tem a própria versão do resto. Mudou uma peça? Veja o comentário no começo do arquivo, que diz onde está a cópia.
 
 ## Resumo e tutorial
 
-Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira, o Cerejeira Drift e o Mar Bravo (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
+Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), Drift na Serra, Drift no Lago e Resgate no Temporal (`jogos/tutorial.ts`) e Defenda o Fogo (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
 
 ## Desafios do dia e cartas
 
-As regras ficam em `jogos/album.ts`, usado pelo site, pelo servidor e pelos quatro jogos (no Brasa, a montagem tira os tipos e põe o código em `61-album.js`).
+As regras ficam em `jogos/album.ts`, usado pelo site, pelo servidor e pelos quatro jogos (em Defenda o Fogo, a montagem tira os tipos e põe o código em `61-album.js`).
 
-- **Desafio:** cada jogo tem uma meta por dia. No Brasa, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). No Mar Bravo, os botes nascem nos mesmos lugares (`#dia=`). Link de outro dia abre o mesmo desafio, mas não vale carta.
+- **Desafio:** cada jogo tem uma meta por dia. Em Defenda o Fogo, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). Em Resgate no Temporal, os botes nascem nos mesmos lugares (`#dia=`). Link de outro dia abre o mesmo desafio, mas não vale carta.
 - **Álbum do mês:** são 31 bichos, um para cada dia do mês (`cartaDoDia`). A primeira vitória do dia dá o bicho do dia; cada outra, em outro jogo, recupera o último que ficou para trás (`proximaCarta`). Quatro desafios por dia fecham o mês em oito dias.
 - **Brilho:** o bicho ganho em 2 meses vira prata, em 3 ouro e em 6 lendária. Os meses ficam em `meses`, com um bit por bicho.
 - **Conquistas e avatar:** cada conquista libera uma peça (`jogos/avatar.ts`), e cada bicho ganho pode virar o avatar. Conquista nova precisa liberar algo; o teste cobra. O desenho das peças fica em `site/src/Avatar.tsx`, com o lugar da cabeça e dos olhos de cada bicho em `CABECAS`.
@@ -63,8 +63,8 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 - `public/_headers` define segurança (CSP) e cache; o servidor local aplica a parte de segurança. Serviço externo novo (fonte, métrica, script) precisa ser liberado ali. Ao trocar uma imagem de `/img/`, mude o nome dela.
 - `X-Frame-Options: SAMEORIGIN` deixa só o próprio site abrir o jogo em `iframe`.
 - Preços, comandos e nomes em `paginas/Brasa.tsx` são copiados do jogo. Se mudarem lá, mude aqui.
-- Os jogos são páginas separadas do portal. O Brasa é em JavaScript puro; os outros, em TypeScript.
+- Os jogos são páginas separadas do portal. Defenda o Fogo é em JavaScript puro; os outros, em TypeScript.
 
 ## Ranking
 
-No ar. Regras, tabelas e como ligar estão em `ranking.md`. A conversa com o servidor fica em `jogos/ranking.ts` e, no Brasa, em `64-ranking.js`.
+No ar. Regras, tabelas e como ligar estão em `ranking.md`. A conversa com o servidor fica em `jogos/ranking.ts` e, em Defenda o Fogo, em `64-ranking.js`.

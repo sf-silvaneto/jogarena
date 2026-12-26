@@ -1,4 +1,4 @@
-Brasa é uma versão modificada de Cinderwatch (https://github.com/kevintngo/cinderwatch).
+Defenda o Fogo é uma versão modificada de Cinderwatch (https://github.com/kevintngo/cinderwatch).
 
 MIT License
 
@@ -23,7 +23,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
-Mar Bravo é uma versão modificada do Storm Passage (https://github.com/heldeneye/storm-passage): ganhou objetivo, farol, botes, telas em português e imagens próprias, e perdeu a onda gigante e as criaturas do fundo.
+Resgate no Temporal é uma versão modificada do Storm Passage (https://github.com/heldeneye/storm-passage): ganhou objetivo, farol, botes, telas em português e imagens próprias, e perdeu a onda gigante e as criaturas do fundo.
 
 MIT License
 
@@ -48,8 +48,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
-Cerejeira Drift é uma versão modificada do Fuji Drift (https://github.com/diffusionstudio/fuji-drift): o carro perdeu as marcas, as imagens foram comprimidas, o ranking saiu e as telas foram traduzidas.
-Poeira usa a direção, o traçado, a pontuação e o som do motor do mesmo jogo, modificados.
+Drift no Lago é uma versão modificada do Fuji Drift (https://github.com/diffusionstudio/fuji-drift): o carro perdeu as marcas, as imagens foram comprimidas, o ranking saiu e as telas foram traduzidas.
+Drift na Serra usa a direção, o traçado, a pontuação e o som do motor do mesmo jogo, modificados.
 
 MIT License
 
@@ -74,7 +74,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
-Imagens de terceiros no Cerejeira Drift
+Imagens de terceiros em Drift no Lago
 
 Céu: derivado de "Kloofendal 48d Partly Cloudy (Pure Sky)", de Greg Zaal e Jarod Guest, Poly Haven, CC0 (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).
 Montanhas: Terrain Tiles, AWS Open Data / Mapzen. SRTM data courtesy of the U.S. Geological Survey (https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
@@ -82,7 +82,7 @@ Montanhas: Terrain Tiles, AWS Open Data / Mapzen. SRTM data courtesy of the U.S.
 ----------------------------------------
 three.js (https://threejs.org)
 
-three.js r170 (no Brasa) e r187 (no Poeira e no Cerejeira Drift)
+three.js r170 (em Defenda o Fogo) e r187 (em Drift na Serra e em Drift no Lago)
 
 The MIT License
 

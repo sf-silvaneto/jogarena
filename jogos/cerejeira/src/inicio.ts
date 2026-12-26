@@ -43,7 +43,7 @@ async function jogar() {
     if (tutorial.aberto) tutorial.focar()
   } catch (e) {
     console.error(e)
-    avisar('Não deu para abrir a pista', 'Confira a internet e tente de novo. Cerejeira Drift também precisa de um computador com placa de vídeo razoável.', 'Tentar de novo', location.href)
+    avisar('Não deu para abrir a pista', 'Confira a internet e tente de novo. Drift no Lago também precisa de um computador com placa de vídeo razoável.', 'Tentar de novo', location.href)
   }
 }
 function escolher(s: number) {

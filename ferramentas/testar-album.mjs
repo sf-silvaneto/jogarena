@@ -60,6 +60,7 @@ try {
   exigir(decodeURIComponent(A.conviteDaCorrida('poeira', 5000, D)).endsWith(`/jogar/poeira/#meta=5000&dia=${D}`), 'convite sem o dia');
   for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) { const hoje = A.diaDeHoje(), t = A.cartaNoConvite(j, hoje); exigir(t.includes(A.lerValor(j, A.desafioDe(j, hoje).meta)) && t.includes(A.cartaDoDia(hoje).nome) && !A.cartaNoConvite(j, hoje - 1) && !A.cartaNoConvite(j, 0), 'a carta no convite esta errada: ' + j + t); }
   exigir(A.fraseDoResultado('mar-bravo', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('mar-bravo', 1) === '1 pescador' && decodeURIComponent(A.conviteDoMar(5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Mar Bravo errados');
+  for (const [texto, nome] of [[A.conviteDaCorrida('poeira', 9, D), 'Drift na Serra'], [A.conviteDaCorrida('cerejeira', 9, D), 'Drift no Lago'], [A.conviteDoMar(5, D), 'Resgate no Temporal'], [A.conviteDoRanking('brasa', 1, 9, D), 'Defenda o Fogo']]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
   // As frases da volta, iguais no Poeira e no Cerejeira Drift.
 {
   const v = await import('../jogos/volta.ts'), frase = o => v.fraseDaVolta({ pontos: 5000, meta: 0, novo: false, parte: 1, terminou: true, ...o });

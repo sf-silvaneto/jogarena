@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: nomes que dizem o que é cada jogo (#110)
+- **Decisão:** o dono escolheu Defenda o Fogo (era Brasa), Drift na Serra (era Poeira), Drift no Lago (era Cerejeira Drift) e Resgate no Temporal (era Mar Bravo). Substitui os nomes das decisões anteriores.
+- **Motivo:** quem chega precisa entender o jogo pelo nome.
+- **Consequência:** pastas, endereços, ranking e chaves guardadas no aparelho seguem com os nomes antigos, para os convites já enviados abrirem e ninguém perder recorde. "Resgate no Mar" ficou de fora porque já é o nome de um jogo da FRVR. Uma busca simples não achou os outros; falta o INPI. Os avisos de licença continuam citando os jogos originais, como a licença exige.
+
 ## 2026-12-25: originais conferidos a cada 7 dias, só com aviso (#102)
 - **Decisão:** o dono pediu a conferência semanal e que nenhuma atualização entre direto: primeiro o aviso, depois a análise, e ele decide.
 - **Motivo:** mudança no original pode não ser melhor para o nosso jogo.

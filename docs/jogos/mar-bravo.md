@@ -1,4 +1,4 @@
-# Mar Bravo
+# Resgate no Temporal
 
 ## Em resumo
 
@@ -59,14 +59,14 @@ As opções eram resgate ou entrega de carga. O dono escolheu resgate: entende-s
 
 ## Cara da Jogarena
 
-- **Nome:** Mar Bravo, escolhido pelo dono. Uma busca simples não achou jogo com ele; falta conferir no INPI.
+- **Nome:** Resgate no Temporal, escolhido pelo dono em 2026-12-25 para dizer a missão. Até então era Mar Bravo. Uma busca simples não achou jogo com ele; falta conferir no INPI.
 - **Barco:** azul, vermelho e amarelo, com o vira-lata caramelo na popa, onde a câmera alcança, e não na proa
 - **Lugar:** farol listrado de vermelho e branco, com uma vila de pescadores em volta: casinhas coloridas sobre estacas, coqueiros, cais e barcos ancorados. No horizonte, morros de mata com luzes e um de pedra lisa. É um litoral inventado, sem copiar um lugar real.
 
 ## Fases
 
 - [x] 0. Escolha: abre uma categoria nova e tem um visual que chama atenção
-- [x] 1. Análise do bruto: resgate, com o nome Mar Bravo
+- [x] 1. Análise do bruto: resgate, com o nome Mar Bravo, que depois mudou
 - [x] 2. Base rodando
 - [x] 3. Melhorias: rodou liso no celular do dono
 - [x] 4. Cara da Jogarena: nome, barco, caramelo, vila e litoral

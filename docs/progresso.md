@@ -20,8 +20,8 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 
 1. Chamar os primeiros amigos para jogar e entrar no ranking.
 2. Testar em iPhone e em Android simples de verdade (#7).
-3. Corrigir o que as pessoas não entenderem e ajustar as metas do desafio e a dificuldade do [Mar Bravo](jogos/mar-bravo.md).
-4. Decidir se o carro do [Cerejeira Drift](jogos/cerejeira.md) muda, e conferir o nome Mar Bravo no INPI.
+3. Corrigir o que as pessoas não entenderem e ajustar as metas do desafio e a dificuldade de [Resgate no Temporal](jogos/mar-bravo.md).
+4. Decidir se o carro de [Drift no Lago](jogos/cerejeira.md) muda, e conferir no INPI os nomes dos quatro jogos.
 
 ## Entregas
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #110 | Nomes que dizem o jogo: Brasa virou Defenda o Fogo; Poeira, Drift na Serra; Cerejeira Drift, Drift no Lago; e Mar Bravo, Resgate no Temporal. Endereços e progresso não mudam |
 | 2026-12-25 | #109 | As dúvidas dizem "Não precisa de cadastro", e o resumo do produto conta os quatro jogos e o ranking |
 | 2026-12-25 | #107 | O teste do site tenta de novo quando o Chrome do GitHub não entrega a foto da tela, em vez de falhar à toa |
 | 2026-12-25 | #105 | Análises de 24/12, levantamento de jogos de IA e resumo do produto guardados no repositório |

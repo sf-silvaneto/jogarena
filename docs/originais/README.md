@@ -4,10 +4,10 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 
 | Nosso jogo | Original | Partimos de | Conferido em | O dono mudou depois? | Perdemos qualidade? |
 | --- | --- | --- | --- | --- | --- |
-| [Cerejeira Drift](../jogos/cerejeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | Sim: uma correção, já trazida | Não se nota na tela |
-| [Poeira](../jogos/poeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | A mesma correção, já trazida | Não se compara: o visual é outro, de propósito |
-| [Brasa](../jogos/brasa.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Ainda não comparado |
-| [Mar Bravo](../jogos/mar-bravo.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Ainda não comparado |
+| [Drift no Lago](../jogos/cerejeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | Sim: uma correção, já trazida | Não se nota na tela |
+| [Drift na Serra](../jogos/poeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | A mesma correção, já trazida | Não se compara: o visual é outro, de propósito |
+| [Defenda o Fogo](../jogos/brasa.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Ainda não comparado |
+| [Resgate no Temporal](../jogos/mar-bravo.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Ainda não comparado |
 
 ## Conferência a cada 7 dias
 
