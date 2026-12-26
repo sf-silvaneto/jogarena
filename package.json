@@ -2,6 +2,8 @@
   "name": "jogarena",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Silva Neto (https://github.com/sf-silvaneto)",
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {

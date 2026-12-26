@@ -3,10 +3,10 @@ import { Regras } from '../Regras';
 export function Sobre() {
   return (
     <Regras endereco="/sobre/" titulo="Sobre a Jogarena" bicho="tucano"
-      texto="Um lugar brasileiro para abrir um jogo em segundos, bater a meta do dia e provocar os amigos."
+      texto="Um site brasileiro com vários jogos grátis, fáceis de achar e de começar."
       secoes={[
         { id: 'ideia', titulo: 'Por que ela existe', corpo: <>
-          <p>Jogar com os amigos não deveria depender de aparelho caro, de instalar programa nem de pagar para continuar. Na Jogarena, você abre o site, escolhe um jogo e começa.</p>
+          <p>Jogar com os amigos não deveria depender de aparelho caro, de instalar programa nem de pagar para continuar. A Jogarena junta jogos de vários tipos em um só lugar: você abre o site, escolhe um e começa. Sempre que um jogo novo fica pronto, ele entra na lista.</p>
           <p>Todo dia cada jogo tem um desafio, igual para todo mundo. Venceu? Mande para um amigo e veja se ele consegue também.</p>
         </> },
         { id: 'combinado', titulo: 'O nosso combinado', corpo: <ul>
@@ -19,8 +19,8 @@ export function Sobre() {
         { id: 'contato', titulo: 'Fale com a gente', corpo: <p>Tem uma ideia ou achou um erro? Veja como escrever em <a href="/contato/">Contato</a>.</p> },
         { id: 'denuncias', titulo: 'Viu algo errado?', corpo: <p>Pontuação falsa, nome que ofende ou risco para uma criança: conte em <a href="/denuncias/">Denúncias</a>. Uma pessoa lê cada uma.</p> },
         { id: 'creditos', titulo: 'Créditos', corpo: <>
-          <p>Alguns jogos partem de projetos de outras pessoas, com licença que permite modificar e publicar. Os créditos ficam no fim da página de cada jogo.</p>
-          <p>O site usa <a href="https://react.dev">React</a>, com licença MIT, e a letra Rubik, com licença OFL. Leia os <a href="/licencas.txt">textos completos das licenças</a>.</p>
+          <p>Alguns jogos partem de projetos de outras pessoas, que permitem modificar e publicar. Os créditos ficam no fim da página de cada jogo.</p>
+          <p>A Jogarena é desenvolvida por <a href="https://github.com/sf-silvaneto" rel="author">Silva Neto</a>.</p>
         </> },
       ]} />
   );

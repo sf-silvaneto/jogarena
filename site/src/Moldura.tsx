@@ -56,14 +56,14 @@ const grupos: [string, [string, string][]][] = [
   ['Pais e segurança', [['/tempo/', 'Limite de tempo'], ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia']]],
   ['Jogarena', [['/sobre/', 'Sobre'], ['/contato/', 'Contato']]],
 ];
-const regras: [string, string][] = [['/termos/', 'Termos de uso'], ['/privacidade/', 'Privacidade'], ['/licencas.txt', 'Licenças']];
+const regras: [string, string][] = [['/termos/', 'Termos de uso'], ['/privacidade/', 'Privacidade']];
 
 export function Rodape() {
   return (
     <footer className="faixa rodape">
       <div className="assina">
         <p><Logo /></p>
-        <p>Abra, jogue e desafie os amigos. Um desafio novo por dia, de graça, em português e sem instalar nada.</p>
+        <p>Um monte de jogos grátis em um só lugar. Escolha o seu e aperte jogar: abre direto no navegador, no celular ou no computador, sem instalar nada.</p>
       </div>
       <nav aria-label="Rodapé">
         {grupos.map(([titulo, links]) => (
@@ -74,7 +74,7 @@ export function Rodape() {
         ))}
       </nav>
       <div className="fim-do-rodape">
-        <p>Feita no Brasil.</p>
+        <p>© 2026 Jogarena. Todos os direitos reservados.<br />Feito no Brasil. Desenvolvido por <a href="https://github.com/sf-silvaneto" rel="author">Silva Neto</a>.</p>
         <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul>
       </div>
     </footer>

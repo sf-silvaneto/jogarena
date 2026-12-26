@@ -62,6 +62,8 @@ O índice completo está em [docs/README.md](docs/README.md).
 | [Análise de mercado](docs/analise-de-mercado.md) | Concorrentes, licenças e regras no Brasil |
 | [Segurança](SECURITY.md) | Como avisar uma falha |
 
-## Licenças
+## Licença
 
-Defenda o Fogo é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Resgate no Temporal é uma versão modificada do [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye. Drift no Lago é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Drift na Serra usa partes dele. Os três originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.
+© 2026 [Silva Neto](https://github.com/sf-silvaneto). Todos os direitos reservados: o repositório é público só para consulta. Veja [LICENSE](LICENSE).
+
+As partes de outros autores continuam com a licença original. Defenda o Fogo é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Resgate no Temporal é uma versão modificada do [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye. Drift no Lago é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Drift na Serra usa partes dele. Os três originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.

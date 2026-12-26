@@ -1,7 +1,7 @@
 {
   "name": "Jogarena",
   "short_name": "Jogarena",
-  "description": "Jogos grátis em português, direto no navegador.",
+  "description": "Um monte de jogos grátis em um só lugar, direto no navegador.",
   "lang": "pt-BR",
   "start_url": "/",
   "display": "standalone",
