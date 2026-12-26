@@ -6,12 +6,12 @@ Tudo fica na página [Meu progresso](https://jogarena.pages.dev/progresso/), o b
 | --- | --- | --- |
 | Código de 6 letras | Banco: guarda uma cópia por 24 horas | No ar |
 | Código comprido ou link | Nada: o progresso vai dentro do próprio código | Funciona sempre |
-| Entrar com Google | Banco, chaves do Google e `CONTAS` com o valor `ligado` | Pronto, mas pausado pelo dono; fechado até ligar no painel |
+| Entrar com Google | Banco, chaves do Google e `CONTAS` com o valor `ligado` | No ar, opcional |
 | Entrar com Apple | Programa de desenvolvedor da Apple, 99 dólares por ano | Não feito, por ser pago |
 
 ## Ligar o login com Google
 
-Primeiro só em **Preview**. Em **Production**, só depois da revisão jurídica (#6). É grátis.
+Primeiro em **Preview**, depois em **Production**. É grátis. Variável nova só vale na publicação seguinte.
 
 ### 1. No Google
 

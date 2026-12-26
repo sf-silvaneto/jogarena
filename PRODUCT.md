@@ -64,7 +64,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 - Nome Jogarena: falta conferir a marca no INPI, o domínio jogarena.com.br e o @ nas redes.
 - Meta de sucesso: há só uma sugestão no escopo, de 100 jogadores na primeira semana e 20 voltando em outro dia.
 - Mascote e logo: existem, mas não foram confirmados como definitivos.
-- Login com Google: pronto, mas pausado pelo dono.
+- Login com Google: opcional, só para guardar o progresso.
 - Revisão jurídica da privacidade, dos termos e do ECA Digital: ainda não foi feita. É recomendada já, com o ranking aberto, e necessária antes do login.
 
 ## Brand Commitments

@@ -65,7 +65,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 
 - [ ] Jet ski original inspirado no Blue Velocity (sem licença: não copiar nem hospedar o original), conforme `analise-2026-12-24.md`
 - [x] Meu progresso, com código para levar a outro aparelho (`/progresso/`)
-- [x] Login com Google, fechado até ligar no painel ([conta.md](conta.md))
+- [x] Login opcional com Google ([conta.md](conta.md)), aberto na #138
 - [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica (pausado pelo dono)
 - [x] Mar Bravo, o antigo Barco na tempestade, na página inicial
 - [x] Mar Bravo no desafio do dia, com três cartas

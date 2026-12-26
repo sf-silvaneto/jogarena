@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: login com Google aberto (#138)
+- **Decisão:** o dono abriu o login opcional no site principal. Substitui a parte da #45 que esperava a revisão jurídica (#6).
+- **Motivo:** guardar o progresso em qualquer aparelho e preparar o que vier depois.
+- **Consequência:** a revisão continua recomendada, por causa das contas de menores de 16 anos. Para fechar, basta remover `CONTAS` e publicar de novo.
+
 ## 2026-12-26: Cloudflare continua, mesmo pensando em multijogador (#138)
 - **Decisão:** site, login, ranking e banco seguem na Cloudflare por enquanto. Azure e AWS foram comparadas de novo.
 - **Motivo:** os arquivos do site não têm limite de visitas. O plano grátis da Azure para sites para em 100 GB por mês, e o crédito da AWS acaba em até 6 meses.

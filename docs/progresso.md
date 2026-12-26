@@ -13,7 +13,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Desafio do dia e cartas | No ar nos quatro jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](ranking.md) |
-| Login com Google | Pausado pelo dono | [Chaves do Google](conta.md) e revisão jurídica (#6), quando voltar |
+| Login com Google | Aberto e opcional desde 2026-12-26 | Revisão jurídica recomendada (#6), por causa das contas de menores |
 | Divulgação | Não começou | Depende dos itens acima |
 
 ## O que vem agora
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #138 | Login opcional com Google aberto, para o progresso valer em todos os aparelhos |
 | 2026-12-26 | #136 | Tela de carregamento com a arte e uma dica de cada jogo; peso só na página do jogo; dúvidas refeitas; rodapé sem lista de jogos; páginas novas de Contato e Denúncias, no mesmo desenho de Sobre, Termos e Privacidade |
 | 2026-12-26 | #134 | Drift no Lago baixa cerca de 60 MB na primeira visita, e não 90, com a mesma imagem |
 | 2026-12-26 | #132 | Placa da largada do Drift na Serra com o nome atual e imagens de link dos quatro jogos com o logo e a letra novos |

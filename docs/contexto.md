@@ -36,7 +36,7 @@ O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com control
 | Mais jogados | Conta desde 2026-12-25; a lista fica escondida até haver 10 jogos prontos | `servidor/jogadas.ts` |
 | Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/ranking.ts` |
 | Progresso em outro aparelho, por código, e avatar | No ar | `/progresso/` |
-| Login com Google | Pronto, fechado; pausado pelo dono | `servidor/conta.ts` |
+| Login com Google | No ar, opcional | `servidor/conta.ts` |
 | Termos de uso e privacidade | No ar | `/termos/`, `/privacidade/` |
 
 ## Como as peças se ligam
