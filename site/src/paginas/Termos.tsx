@@ -55,11 +55,14 @@ export function Termos() {
         { id: 'falhas', titulo: 'Se algo falhar', corpo: <>
         <p>Cuidamos para o site funcionar bem, mas ele é grátis e pode ficar fora do ar, mudar ou deixar de ter um jogo. O desempenho depende do seu aparelho e da sua internet. Os jogos têm movimento e luzes: se sentir enjoo, tontura ou mal-estar, pare. Os jogos com clarões têm opções para suavizá-los. Nada aqui tira direitos que a lei brasileira garante a você, como os do Código de Defesa do Consumidor e do Estatuto da Criança e do Adolescente.</p>
         </> },
+        { id: 'fim', titulo: 'Se um jogo sair ou o site fechar', corpo: <>
+        <p>Se um jogo for sair, avisamos na página dele com pelo menos 15 dias. Se a Jogarena for fechar, avisamos na página inicial com pelo menos 30 dias, para você copiar o seu progresso, e depois apagamos o que está no servidor. Só não dá para avisar antes em caso de falha grave ou de ordem da Justiça.</p>
+        </> },
         { id: 'dados', titulo: 'Seus dados', corpo: <>
         <p>O que guardamos, por quanto tempo e como apagar está na página de <a href="/privacidade/">privacidade</a>.</p>
         </> },
         { id: 'lei', titulo: 'Mudanças e lei', corpo: <>
-        <p>Se estas regras mudarem, trocamos a data do começo. Vale a lei brasileira, e você pode procurar a Justiça da cidade onde mora.</p>
+        <p>Se estas regras mudarem, trocamos a data do começo. Se a mudança for importante, avisamos também na página inicial. Vale a lei brasileira, e você pode procurar a Justiça da cidade onde mora.</p>
         </> },
       ]} />
   );

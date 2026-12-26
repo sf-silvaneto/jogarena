@@ -60,10 +60,10 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   let car = spawn(largada), previous = { ...car }, lap = new Lap(largada)
   let gravacao = new Gravacao()
   let fase: 'corrida' | 'fim' | 'replay' = 'corrida', pausado = false, esgotou = false, elapsed = 0, giro = 0
-  let recorde = Math.max(0, Number(ler('cerejeira.recorde')) || 0)
+  let recorde = Math.max(0, Number(ler('drift-no-lago.recorde')) || 0)
   let vale = false
   $('meta').hidden = !META && !DIA
-  $('meta').textContent = `Meta: ${lerValor('cerejeira', META ? META + 1 : DESAFIO.meta)}`
+  $('meta').textContent = `Meta: ${lerValor('drift-no-lago', META ? META + 1 : DESAFIO.meta)}`
   let robo: ((tick: number) => Input) | undefined
   const keys = new Set<string>()
   let input = drivingInput(keys)
@@ -100,19 +100,19 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     keys.clear()
     dust.clear()
   }
-  const ranking = criarRanking('cerejeira', $('ganhou'))
+  const ranking = criarRanking('drift-no-lago', $('ganhou'))
   function iniciar() {
     if (tempoAcabou()) return mostrarTempoNoFim()
     zerar()
     vale = DIA === diaDeHoje()
     if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA)
-    comecou('cerejeira')
+    comecou('drift-no-lago')
     fase = 'corrida'
     pausado = false
     som.unlock()
     mostrar()
     canvas.focus({ preventScroll: true })
-    contarJogada('cerejeira')
+    contarJogada('drift-no-lago')
     ranking.comecar(DIA)
   }
   function voltarParaPista() {
@@ -161,8 +161,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio da volta. */
   function guardarPontos() {
     const r = lap.result, novo = r.points > recorde
-    if (novo) { recorde = r.points; gravar('cerejeira.recorde', String(recorde)) }
-    const premio = registrar('cerejeira', r.points, vale ? DIA : null, { volta: Number(lap.finished), combo: maiorCombo, limpa: lap.finished && !bateu ? r.points : 0 })
+    if (novo) { recorde = r.points; gravar('drift-no-lago.recorde', String(recorde)) }
+    const premio = registrar('drift-no-lago', r.points, vale ? DIA : null, { volta: Number(lap.finished), combo: maiorCombo, limpa: lap.finished && !bateu ? r.points : 0 })
     ganhas = premio.novas = [...ganhas, ...premio.novas]
     return { r, novo, premio }
   }
@@ -181,9 +181,9 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('n-medalha').textContent = medalha(r.points)
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`
     $('recorde').hidden = novo || !recorde
-    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('cerejeira', r.points, DIA || null)
+    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('drift-no-lago', r.points, DIA || null)
     $('desafiar').hidden = r.points < 1
-    const frase = fraseDoResultado('cerejeira', premio)
+    const frase = fraseDoResultado('drift-no-lago', premio)
     $('ganhou').hidden = !frase
     $('ganhou').firstChild!.textContent = frase + ' '
     ranking.oferecer(r.points)
@@ -211,7 +211,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       $('encerrar').hidden = false
       $('mais-tempo').hidden = !esgotou || !podePedirMais()
       $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.'
-      mostrarEstado(numero(lap.points), 'pontos nesta volta', linhaDaMeta(META || DIA ? lerValor('cerejeira', META ? META + 1 : DESAFIO.meta) : '', !META && DIA === diaDeHoje(), recorde > 0 ? lerValor('cerejeira', recorde) : ''))
+      mostrarEstado(numero(lap.points), 'pontos nesta volta', linhaDaMeta(META || DIA ? lerValor('drift-no-lago', META ? META + 1 : DESAFIO.meta) : '', !META && DIA === diaDeHoje(), recorde > 0 ? lerValor('drift-no-lago', recorde) : ''))
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
     } else if (fase === 'fim') $($('de-novo').hidden ? 'fim-sair' : 'de-novo').focus({ preventScroll: true })
   }

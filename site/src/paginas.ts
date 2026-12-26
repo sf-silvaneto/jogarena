@@ -34,7 +34,7 @@ export interface Pagina {
 const capaDoSite = { capa: 'img/capa-jogarena-2.jpg', capaTexto: `Jogarena: um vira-lata caramelo ao lado de uma cena do jogo ${fogo.nome}` };
 /** A página de um jogo. Os textos ficam em jogos/cadastro.ts. */
 const doJogo = (Componente: ComponentType, j: JogoPronto): Pagina => ({
-  Componente, arquivo: `jogos/${j.pasta}/index.html`, endereco: j.detalhes, capa: `img/capa-${j.pasta}-link-2.jpg`, capaTexto: j.capaTexto,
+  Componente, arquivo: `jogos/${j.id}/index.html`, endereco: j.detalhes, capa: `img/capa-${j.id}-link-2.jpg`, capaTexto: j.capaTexto,
   titulo: `${j.nome}: como jogar | Jogarena`, descricao: j.descricao,
 });
 

@@ -11,6 +11,24 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: um só nome por jogo, também por dentro (#158)
+
+- **Decisão:** o id de cada jogo passa a ser o nome atual em tudo, inclusive no que fica guardado no aparelho e no banco. Substitui a parte da #156 que mantinha os códigos antigos.
+- **Motivo:** pedido do dono. O site está em fase de teste, e perder o progresso do aparelho agora é aceitável; depois não seria.
+- **Consequência:** recordes e cartas guardados só no navegador recomeçam. Ranking, contagem de partidas e contas passam sozinhos, em `servidor/banco.ts`. Só os desvios em `public/_redirects` e essa passagem ainda citam os códigos antigos.
+
+## 2026-12-26: perfis no mesmo navegador, sem conta (#158)
+
+- **Decisão:** até quatro perfis por navegador, criados em Meu progresso. Só o navegador sabe deles, e não têm senha.
+- **Motivo:** irmãos dividem o aparelho e misturavam recordes e cartas. Guardar no servidor pediria mais dados de crianças.
+- **Consequência:** com a conta Google aberta não dá para trocar, porque ela juntaria o progresso de duas pessoas. O tempo de jogo e o limite continuam valendo para todos juntos.
+
+## 2026-12-26: prazos e quem mantém o site (#158)
+
+- **Decisão:** denúncia olhada em até 7 dias, como meta; aviso de 15 dias se um jogo sair e de 30 se o site fechar; e a frase "projeto pessoal, mantido por Silva Neto".
+- **Motivo:** quem usa, e principalmente os pais, precisa saber o que esperar e quem está por trás.
+- **Consequência:** são compromissos do dono. A revisão jurídica (#6) deve conferir estes textos.
+
 ## 2026-12-26: 8 segundos antes da primeira onda (#156)
 
 - **Decisão:** em Defenda o Fogo, a primeira onda da primeira terra espera 8 segundos. Antes, ela vinha quase na hora.

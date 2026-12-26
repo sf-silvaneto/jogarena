@@ -54,7 +54,9 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 
 ## O que fica guardado no aparelho
 
-`<jogo>` é o código de `jogos/cadastro.ts`, que não é o nome: `brasa` é Defenda o Fogo; `poeira`, Drift na Serra; `cerejeira`, Drift no Lago; `mar-bravo`, Resgate no Temporal. São códigos antigos, e trocar apagaria o que as pessoas já têm.
+`<jogo>` é o id em `jogos/cadastro.ts`, igual ao da pasta e do endereço, como `defenda-o-fogo`.
+
+Estas chaves são de quem está jogando. Os outros perfis do navegador esperam inteiros em `jogarena.perfis`, e trocar de perfil só troca o que está nas chaves (`site/src/outros-perfis.ts`). Tempo, limite, tema, conta e esperas são do aparelho e não trocam.
 
 | Chave | Conteúdo |
 | --- | --- |
@@ -63,12 +65,13 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
 | `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado, volume (número de 5 a 100) e tema, para todos os jogos |
 | `jogarena.calmo` | Menos movimento e luzes, para todos os jogos |
-| `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
-| `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
+| `defenda-o-fogo.vibra`, `defenda-o-fogo.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
+| `drift-na-serra.ajuda`, `resgate-no-temporal.raios`, `resgate-no-temporal.suave` | Opções de cada jogo |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
+| `jogarena.perfis` | Os outros perfis deste navegador, até três |
 
-Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade e começa com `jogarena.` ou o id do jogo, para o botão "Apagar tudo" de `/progresso/` alcançar.
+Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade. Se for do aparelho, e não da pessoa, entra também em `DO_APARELHO`, em `site/src/outros-perfis.ts`.
 
 ## O que falta
 

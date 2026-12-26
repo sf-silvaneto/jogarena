@@ -33,7 +33,7 @@ const TETO = 480; // segundos: depois disso a corrida termina com o que ja foi f
 const numero = (n: number) => Math.round(n).toLocaleString('pt-BR');
 const relogio = (ms: number) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 /** Dia do desafio que veio no endereco, ou zero. O link de ontem ainda larga no mesmo lugar, mas nao vale carta. */
-const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0)), DESAFIO = desafioDe('poeira', DIA);
+const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0)), DESAFIO = desafioDe('drift-na-serra', DIA);
 
 document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs
 function semJogo(motivo: string) {
@@ -62,10 +62,10 @@ function comecar() {
   type Fase = 'abertura' | 'largada' | 'corrida' | 'fim';
   let fase: Fase = 'abertura', pausado = false, contagem = 0, sobra = 0, relogioGeral = 0, esgotou = false;
   let car: Car = spawn(length * .72), anterior: Car = { ...car }, volta = new Lap(0), guia = piloto(estilos.bom, 7), ajudar = ajuda();
-  let comAjuda = ler('poeira.ajuda') !== 'nao', recorde = Math.max(0, Number(ler('poeira.recorde')) || 0);
+  let comAjuda = ler('drift-na-serra.ajuda') !== 'nao', recorde = Math.max(0, Number(ler('drift-na-serra.recorde')) || 0);
   const correndo = () => (fase === 'corrida' || fase === 'largada') && !pausado;
   const cmd = criarComandos(correndo);
-  const tutorial = criarTutorial('poeira', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
+  const tutorial = criarTutorial('drift-na-serra', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- tamanho e qualidade
   const limite = Math.min(devicePixelRatio || 1, celular ? 1.5 : 1.75);
@@ -116,19 +116,19 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira'); ranking.comecar(DIA); parado = 0; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
+    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('drift-na-serra'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('drift-na-serra'); ranking.comecar(DIA); parado = 0; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
-  const ranking = criarRanking('poeira', $('ganhou'));
+  const ranking = criarRanking('drift-na-serra', $('ganhou'));
   let parado = 0, ultimoNumero = 0, vale = false, maiorCombo = 1;
-  $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
+  $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('drift-na-serra', META ? META + 1 : DESAFIO.meta)}`;
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [];
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio da volta. */
   function guardarPontos() {
-    const r = volta.result, novo = r.points > recorde; if (novo) { recorde = r.points; gravar('poeira.recorde', String(recorde)); }
-    const premio = registrar('poeira', r.points, vale ? DIA : null, { volta: Number(volta.finished), combo: maiorCombo, metros: r.distance }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
+    const r = volta.result, novo = r.points > recorde; if (novo) { recorde = r.points; gravar('drift-na-serra.recorde', String(recorde)); }
+    const premio = registrar('drift-na-serra', r.points, vale ? DIA : null, { volta: Number(volta.finished), combo: maiorCombo, metros: r.distance }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'corrida' && volta.result.points > 0) guardarPontos(); };
   function terminar() {
@@ -137,8 +137,8 @@ function comecar() {
     $('texto').textContent = fraseDaVolta({ pontos: r.points, meta: META, novo, parte: volta.progress / circuit, terminou: volta.finished }); $('proxima').textContent = faltaParaMedalha(r.points); $('proxima').hidden = !$('proxima').textContent;
     $('numeros').hidden = false; $('n-tempo').textContent = relogio(r.ms); $('n-metros').textContent = `${numero(r.distance)} m`; $('n-medalha').textContent = medalha(r.points);
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = !(recorde > 0) || novo;
-    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('poeira', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
-    const frase = fraseDoResultado('poeira', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
+    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('drift-na-serra', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
+    const frase = fraseDoResultado('drift-na-serra', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
     ranking.oferecer(r.points); guia = piloto(estilos.bom, 7); mostrarTelas(); som.apito(880, .4);
   }
   /** Mostra o tempo de hoje na tela de inicio e na de resultado. Devolve verdadeiro se o limite acabou. */
@@ -155,7 +155,7 @@ function comecar() {
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou && fase === 'largada';
       $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.';
-      mostrarEstado(numero(volta.points), 'pontos nesta volta', linhaDaMeta(META || DIA ? lerValor('poeira', META ? META + 1 : DESAFIO.meta) : '', !META && DIA === diaDeHoje(), recorde > 0 ? lerValor('poeira', recorde) : ''));
+      mostrarEstado(numero(volta.points), 'pontos nesta volta', linhaDaMeta(META || DIA ? lerValor('drift-na-serra', META ? META + 1 : DESAFIO.meta) : '', !META && DIA === diaDeHoje(), recorde > 0 ? lerValor('drift-na-serra', recorde) : ''));
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -171,7 +171,7 @@ function comecar() {
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(); });
   setasNasTelas();
-  $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('poeira.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
+  $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('drift-na-serra.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
   ligarSom(som);
   addEventListener('keydown', e => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -269,8 +269,8 @@ function comecar() {
   let ultimo = 0;
   // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela e a placa de video descansa.
   const quadro = (agora: number) => { const menu = fase === 'abertura' || fase === 'fim'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); if (pausado) return; desenhar(ms / 1000); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms); };
-  if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${lerValor('poeira', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
-  if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('poeira', DIA)}`;
+  if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
+  if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('drift-na-serra', DIA)}`;
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }
   avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();
@@ -293,6 +293,6 @@ function comecar() {
 }
 
 // Um respiro antes do trabalho pesado, para o aviso de carga aparecer; e a letra, para o portal de largada.
-void Promise.race([document.fonts.load('800 40px Rubik', 'POEIRA7'), new Promise(ok => setTimeout(ok, 1500))]).catch(() => null).then(() => requestAnimationFrame(() => setTimeout(() => {
+void Promise.race([document.fonts.load('800 40px Rubik', 'SERRA7'), new Promise(ok => setTimeout(ok, 1500))]).catch(() => null).then(() => requestAnimationFrame(() => setTimeout(() => {
   try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo em 3D.'); }
 }, 30)));

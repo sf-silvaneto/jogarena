@@ -33,7 +33,7 @@ function codigo() {
   let js = readdirSync(pasta).filter(f => f.endsWith('.js')).sort().map(f => ler(join(pasta, f))).join('\n');
   exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
   // Pecas comuns a todos os jogos, que aqui entram no mesmo arquivo. O que uma peca importa vem na terceira coluna, no lugar do import.
-  const textos = JSON.stringify({ brasa: JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa });
+  const textos = JSON.stringify({ 'defenda-o-fogo': JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json')))['defenda-o-fogo'] });
   for (const [marca, arquivo, importado = ''] of [['ALBUM', 'album.ts', `const REGRAS = ${JSON.stringify(REGRAS)}, IDS = Object.keys(REGRAS);`], ['ERRO', 'erro-no-meio.ts'], ['SOM', 'som-geral.ts'], ['CONFORTO', 'conforto.ts'], ['MENU', 'menu-de-pausa.ts'], ['TUTORIAL', 'tutorial.ts', `const { metaDaPartida } = ALBUM, tutoriais = ${textos};`]]) {
     exigir(js.split(`/*__${marca}__*/null`).length === 2, `marca __${marca}__ nao encontrada`);
     const peca = stripTypeScriptTypes(ler(join(raiz, 'jogos', arquivo))).replace(/^import .*$/gm, ''), nomes = [...peca.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
@@ -46,10 +46,10 @@ function codigo() {
 const a = three(), b = codigo();
 exigir(!a.includes('</script') && !b.includes('</script'), 'o codigo nao pode conter </script');
 // Confere a sintaxe: sem isto, um erro de digitacao iria ao ar sem aviso.
-new Script(a, { filename: 'three' }); new Script(b, { filename: 'brasa' });
-const pagina = porTelas(porCabecalho(ler(join(jogo, 'src', 'shell.html')), 'brasa'), 'brasa');
+new Script(a, { filename: 'three' }); new Script(b, { filename: 'defenda-o-fogo' });
+const pagina = porTelas(porCabecalho(ler(join(jogo, 'src', 'shell.html')), 'defenda-o-fogo'), 'defenda-o-fogo');
 for (const m of ['/*__THREE__*/', '/*__GAME__*/', '/*__TELAS__*/', '<!--CARGA-->']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
-const html = pagina.replace('<!--CARGA-->', () => telaDeCarga('brasa', { id: 'load' })).replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'telas.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
+const html = pagina.replace('<!--CARGA-->', () => telaDeCarga('defenda-o-fogo', { id: 'load' })).replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'telas.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
 const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'defenda-o-fogo', 'index.html');
 mkdirSync(dirname(saida), { recursive: true });
 writeFileSync(saida, html);

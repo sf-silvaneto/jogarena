@@ -8,6 +8,7 @@ import { useGuardado, useSementeDoDia } from '../desafio';
 import { Conforto } from '../Conforto';
 import { MaisPerto } from '../Conquistas';
 import { EditorAvatar } from '../EditorAvatar';
+import { Perfis } from '../Perfis';
 import { useEspera } from '../espera';
 import { lago, prontos } from '../jogos';
 import { Cabeca, Moldura } from '../Moldura';
@@ -166,7 +167,7 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e digite no outro aparelho. Ele vale por um dia pode ser usado mais de uma vez nesse prazo e serve também para trocar de navegador. É para você mudar de aparelho, e não para dar a outra pessoa: ele leva tudo o que está aqui. O limite de tempo, o som e o tema não vão junto.</p>
+      <p>Crie um código de 6 letras e digite no outro aparelho. Ele vale por um dia, pode ser usado mais de uma vez nesse prazo e serve também para trocar de navegador. É para você mudar de aparelho, e não para dar a outra pessoa: ele leva tudo o que é deste perfil. O limite de tempo, o som e o tema não vão junto.</p>
       <div role="status">
         {vale && (
           <>
@@ -254,16 +255,16 @@ function Apagar() {
     try { for (const c of await caches.keys()) await caches.delete(c); } catch { /* navegador sem essa memória */ }
     window.dispatchEvent(new Event('jogarena:guardado'));
     setOcupado(false); setPerguntar(false);
-    setRecado(!ok ? 'Este navegador não deixou apagar. Tente pelas configurações dele.' : saiuDoRanking ? 'Pronto. Este navegador ficou limpo.' : 'Este navegador ficou limpo, mas seus pontos do ranking não saíram agora. Guardamos só o código deles, para você tentar de novo mais tarde.');
+    setRecado(!ok ? 'Este navegador não deixou apagar. Tente pelas configurações dele.' : saiuDoRanking ? 'Pronto. Este perfil ficou limpo.' : 'Este perfil ficou limpo, mas seus pontos do ranking não saíram agora. Guardamos só o código deles, para você tentar de novo mais tarde.');
   }
   return (
     <section className="cartao" aria-labelledby="apagar">
-      <h2 id="apagar">Apagar deste navegador</h2>
+      <h2 id="apagar">Apagar o que é deste perfil</h2>
       <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {lago.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
-      <p className="miudo">Tudo aqui é deste navegador, e não de uma pessoa: quem divide o aparelho divide recordes e cartas, e pode apagar. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
+      <p className="miudo">Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. Quem usa este navegador pode ver e apagar tudo, porque não há senha. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
-          <div className="pergunta" role="group" aria-label="Apagar deste navegador">
+          <div className="pergunta" role="group" aria-label="Apagar o que é deste perfil">
             <p>Apagar tudo? Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
             <div className="acoes">
               <button type="button" className="botao" disabled={ocupado} onClick={() => void apagar()}>Sim, apagar tudo</button>
@@ -284,6 +285,7 @@ export function Progresso() {
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
         <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu perfil, seus recordes e suas cartas.</> : 'Aqui ficam seu perfil, seus recordes e suas cartas.'} arte={<Avatar valor={avatar} tamanho={150} />} />
         <EditorAvatar />
+        <Perfis />
         <Conta />
         <Resumo p={p} />
         <Conforto />

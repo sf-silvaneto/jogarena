@@ -1,5 +1,5 @@
 {
-  "brasa": {
+  "defenda-o-fogo": {
     "primeira": "Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.",
     "essenciais": ["Toque na base", "Arraste", "Clique", "Espaço", "Direcional", "A ou ✕", "Y ou △"],
     "resumo": "Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga. O jogo não tem fim: depois da quinta terra, elas voltam mais difíceis.",
@@ -15,7 +15,7 @@
       "controle": [["Direcional", "Escolhe a base ou o botão"], ["A ou ✕", "Começa, abre e confirma"], ["B ou ○", "Fecha"], ["X ou □", "Melhora a torre"], ["Y ou △", "Chama a próxima onda"], ["LB ou L1", "Aproxima e afasta"], ["RB ou R1", "Muda a velocidade"], ["Start ou Options", "Pausa"]]
     }
   },
-  "poeira": {
+  "drift-na-serra": {
     "primeira": "Derrape nas curvas: quanto mais o carro anda de lado, mais pontos você faz.",
     "essenciais": ["Setas", "Derrapar", "↑ ou W", "← → ou A e D", "Espaço", "Analógico esquerdo", "Gatilho direito", "A ou ✕"],
     "resumo": "Você corre, sem outros carros na pista, uma volta de 3,56 km na serra. O que vale não é chegar rápido: é derrapar. Quanto mais o carro anda de lado, mais pontos você faz.",
@@ -31,7 +31,7 @@
       "controle": [["Analógico esquerdo", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e, parado, dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },
-  "cerejeira": {
+  "drift-no-lago": {
     "primeira": "Derrape nas curvas: quanto mais o carro anda de lado, mais pontos você faz. Solte o acelerador antes das curvas fechadas.",
     "essenciais": ["↑ ou W", "← → ou A e D", "Espaço", "Analógico esquerdo", "Gatilho direito", "A ou ✕"],
     "resumo": "Você corre, sem outros carros na pista, uma volta de 3,56 km entre o lago, a mata e a vila. O que vale não é chegar rápido: é derrapar. Aqui não há ajuda na direção, então o carro roda mais fácil.",
@@ -46,7 +46,7 @@
       "controle": [["Analógico esquerdo", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e, parado, dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },
-  "mar-bravo": {
+  "resgate-no-temporal": {
     "primeira": "Siga as placas vermelhas até os botes. Passe perto para as pessoas subirem e leve todos ao farol. Cabem 4 no barco.",
     "essenciais": ["Setas", "Freio", "↑ ou W", "← → ou A e D", "S, ↓ ou Espaço", "Analógico esquerdo", "Gatilho direito ou A"],
     "resumo": "Um temporal pegou os pescadores de surpresa. Você tem 2 minutos e meio para achar os botes pela luz vermelha e levar todo mundo ao farol.",

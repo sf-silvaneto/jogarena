@@ -46,7 +46,7 @@ export function DriftNaSerra() {
         </main>
       </div>
 
-      <Tutorial jogo="poeira" />
+      <Tutorial jogo="drift-na-serra" />
 
       <ListaDeRegras titulo="Regras da volta" regras={regras} />
 
@@ -70,7 +70,7 @@ export function DriftNaSerra() {
         <a className="botao" href="/jogar/drift-na-serra/#direto=1">Jogar {serra.nome}</a>
       </section>
       <ParaPais jogo={serra} />
-      <Creditos jogo="poeira" />
+      <Creditos jogo="drift-na-serra" />
       <Rodape />
     </>
   );

@@ -48,8 +48,8 @@ export const tempoMinimo = (onda: number) => (onda <= 3 ? 0 : 1.6 * onda + 0.28 
  * O piloto automático faz cerca de 60 pontos por segundo nas corridas e resgata 17 pescadores em três minutos; a folga é grande.
  */
 export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean {
-  if (jogo === 'brasa') return pontos > 60 || segundos < tempoMinimo(pontos);
-  if (jogo === 'mar-bravo') return pontos > 40 || segundos < pontos * 4;
+  if (jogo === 'defenda-o-fogo') return pontos > 60 || segundos < tempoMinimo(pontos);
+  if (jogo === 'resgate-no-temporal') return pontos > 40 || segundos < pontos * 4;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */
@@ -172,7 +172,7 @@ async function aceitarConferidas(banco: Banco): Promise<void> {
 /** Começo da partida: o servidor marca a hora, para conferir a duração no fim. */
 export const comecarPartida = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), dia = diaDeHoje(agora), corpo = await lerCorpo(request);
-  const jogo = IDS.find(j => j === (corpo.jogo ?? 'brasa'));
+  const jogo = IDS.find(j => j === (corpo.jogo ?? 'defenda-o-fogo'));
   if (!jogo) throw new Falha(400, 'dados', 'Este jogo não tem ranking.');
   if (corpo.semente !== dia) throw new Falha(409, 'dia', 'Este não é o desafio de hoje.');
   await limitar(banco, request, 'partidas', agora);
@@ -244,7 +244,7 @@ async function minhaLinha(banco: Banco, periodo: string, lista: string, quem: st
   return { ...linha, avatar: limparAvatar(eu.avatar), posicao: (frente?.gente ?? 0) + 1, faltam: (frente?.pontos ?? eu.pontos) - eu.pontos + 1 };
 }
 
-/** GET /api/ranking?lista=poeira&periodo=semana&primeiros=10. Sem nada, os 50 primeiros de hoje no geral. O código do aparelho vem no cabeçalho x-jogador, nunca no endereço. */
+/** GET /api/ranking?lista=drift-na-serra&periodo=semana&primeiros=10. Sem nada, os 50 primeiros de hoje no geral. O código do aparelho vem no cabeçalho x-jogador, nunca no endereço. */
 export const verRanking = atender({ ligado: false, mais: false, lista: [] } satisfies RespostaRanking, async ({ request }, banco) => {
   const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje')), qual = ['geral', ...IDS].find(l => l === (q.get('lista') ?? 'geral'));
   if (!periodo || !qual) throw new Falha(400, 'dados', 'Esta lista não existe.');

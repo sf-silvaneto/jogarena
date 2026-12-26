@@ -15,7 +15,7 @@ export function useDesafiosDeHoje() {
 }
 
 /** Mensagem do WhatsApp com o que a pessoa fez no desafio de hoje. */
-export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'brasa' ? conviteDoFogo(feito, dia) : id === 'mar-bravo' ? conviteDoMar(feito, dia) : conviteDaCorrida(id, feito, dia);
+export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'defenda-o-fogo' ? conviteDoFogo(feito, dia) : id === 'resgate-no-temporal' ? conviteDoMar(feito, dia) : conviteDaCorrida(id, feito, dia);
 
 /** A vitória de hoje que mais passou da meta, para o convite do fim da página. Nulo se o resultado ficou em outro aparelho. */
 export function useMelhorVitoria(): { jogo: JogoPronto; valor: number; convite: string } | null {
@@ -38,4 +38,4 @@ export function useJogar(): (jogo: JogoPronto) => { desafio: boolean; link: { hr
 }
 
 /** Enquanto o dia não chega (página gerada), data-dia pede a public/tema.js que complete o endereço no toque. */
-export const abrirDesafio = (jogo: JogoPronto, dia: number | null) => ({ href: linkDaProva(jogo, dia), 'data-dia': dia === null ? (jogo.id === 'brasa' ? 'semente' : 'dia') : undefined });
+export const abrirDesafio = (jogo: JogoPronto, dia: number | null) => ({ href: linkDaProva(jogo, dia), 'data-dia': dia === null ? (jogo.id === 'defenda-o-fogo' ? 'semente' : 'dia') : undefined });

@@ -689,3 +689,10 @@ details p+p{margin-top:10px}
 .atalhos small{display:block;font-size:.875rem;font-weight:500}
 .bicho-de-hoje{margin:4px 0 12px}
 .curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}
+
+/* perfis no mesmo navegador */
+.perfis ul{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none}
+.perfis li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.perfis li>p{flex:1 1 8rem;margin:0;overflow-wrap:anywhere}.perfis li>p span{display:block;color:var(--suave);font-size:.9375rem}
+.perfis li .acoes{margin:0}.perfis li .pergunta{flex-basis:100%}
+.perfis form{display:grid;gap:8px;max-width:24rem;justify-items:start}.perfis form input{width:100%}

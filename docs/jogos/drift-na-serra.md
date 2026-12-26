@@ -76,7 +76,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | `som.ts`, `tempo.ts` | Som e tempo de jogo do dia |
 
 - Do original só vieram as partes de `nucleo/`. O cenário completo está em Drift no Lago.
-- A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
+- A partida é uma volta de 3,56 km. Os pontos valem o recorde (`drift-na-serra.recorde`); quem encerra antes mantém os pontos feitos.
 - `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos; o ranking só vale no desafio do dia.
 - No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores. A resolução volta aos poucos quando o jogo anda liso (`jogos/nitidez.ts`).
 - As fotos do portal saem de `ferramentas/fotos-drift-na-serra.mjs`.

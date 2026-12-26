@@ -13,7 +13,7 @@ export function terraDaSemente(semente: number) {
 /** direto=1 pula a abertura do jogo: a pessoa já escolheu jogar. */
 /** Nas corridas e no Resgate no Temporal, o dia vai no endereço; no Defenda o Fogo, é o mapa. */
 export const linkDaProva = (jogo: { id: string; endereco: string }, dia: number | null) =>
-  jogo.id === 'brasa' ? linkDoDesafio(dia) : `${jogo.endereco}#${dia === null ? '' : `dia=${dia}&`}direto=1`;
+  jogo.id === 'defenda-o-fogo' ? linkDoDesafio(dia) : `${jogo.endereco}#${dia === null ? '' : `dia=${dia}&`}direto=1`;
 export const linkDoDesafio = (semente: number | null) => (semente === null ? '/jogar/defenda-o-fogo/#direto=1' : `/jogar/defenda-o-fogo/#semente=${semente}&direto=1`);
 export function assinar(avisar: () => void) {
   // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.

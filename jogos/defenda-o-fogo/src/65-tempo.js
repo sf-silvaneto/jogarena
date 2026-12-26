@@ -11,7 +11,7 @@ const TEMPO = (() => {
   const limite = () => { const m = Math.floor(+ler('jogarena.limite')); return m > 0 && m <= 1440 ? m : 0; };
   function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
   const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
-  // Uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. A mesma conta e o mesmo recado de poeira/src/tempo.ts e jogos/aviso-de-tempo.ts.
+  // Uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. A mesma conta e o mesmo recado de drift-na-serra/src/tempo.ts e jogos/aviso-de-tempo.ts.
   function avisarPerto() {
     const m = limite(); if (!m) return;
     const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 && m + h.x > 5 ? 5 : 9, novo = agora < marca; marca = agora;

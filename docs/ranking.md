@@ -58,7 +58,7 @@ No painel, abra o banco e use a aba **Console**. O número do dia é a semente d
 -- pontuações escondidas
 SELECT dia, jogo, apelido, pontos, segundos FROM resultados JOIN perfis USING (jogador) WHERE situacao = 'suspeita';
 -- aceitar (entra nas listas na próxima visita à página)
-UPDATE resultados SET situacao = 'aceita' WHERE dia = 20811 AND jogo = 'brasa' AND jogador = (SELECT jogador FROM perfis WHERE apelido = 'Tatu Veloz 42');
+UPDATE resultados SET situacao = 'aceita' WHERE dia = 20811 AND jogo = 'defenda-o-fogo' AND jogador = (SELECT jogador FROM perfis WHERE apelido = 'Tatu Veloz 42');
 -- retirar a pessoa de todas as listas (não volta nem trocando de nome; para desfazer, use 0)
 UPDATE perfis SET removida = 1 WHERE apelido = 'Tatu Veloz 42';
 ```

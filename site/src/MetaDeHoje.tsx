@@ -8,6 +8,6 @@ export const lerJunto = (id: Jogo, n: number) => lerValor(id, n).replace(' ', '\
 export function metaDoDia(id: Jogo, dia: number | null): string {
   if (dia === null) return 'Um desafio novo todo dia';
   const alvo = lerJunto(id, desafioDe(id, dia).meta), terra = terraDaSemente(dia);
-  return `Desafio de hoje: ${id === 'brasa' ? `chegue à ${alvo} ${terra.em} ${terra.nome}` : id === 'mar-bravo' ? `resgate ${alvo}` : `faça ${alvo} em uma volta`}`;
+  return `Desafio de hoje: ${id === 'defenda-o-fogo' ? `chegue à ${alvo} ${terra.em} ${terra.nome}` : id === 'resgate-no-temporal' ? `resgate ${alvo}` : `faça ${alvo} em uma volta`}`;
 }
 export const MetaDeHoje = ({ jogo }: { jogo: string }) => <p className="meta-de-hoje">{metaDoDia(jogo as Jogo, useSementeDoDia())}. Bateu a meta, venceu o desafio.</p>;

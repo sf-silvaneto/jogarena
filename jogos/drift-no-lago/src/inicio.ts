@@ -16,7 +16,7 @@ import { $, avisar, DESAFIO, DIA, HASH, META, numero, TESTE } from './telas.ts'
 const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 const mapa = $('map'), aerea = $('aerial'), marca = $('marker'), carga = $('loading')
 const som = sound()
-const tutorial = criarTutorial('cerejeira', () => lerControle() ? 'controle' : 'teclado')
+const tutorial = criarTutorial('drift-no-lago', () => lerControle() ? 'controle' : 'teclado')
 const parar = new AbortController()
 const fracao = (f: number) => { carga.style.setProperty('--ready', String(f)); carga.querySelector('.c-parte')!.textContent = Math.round(f * 100) + '%' }
 
@@ -36,7 +36,7 @@ function videoFraco(): boolean {
 }
 async function jogar() {
   if (comecou || tempoAcabou()) return
-  if (videoFraco()) return avisar('Este computador pode não aguentar', `${REGRAS.cerejeira.nome} pede placa de vídeo. ${carga.querySelector('.c-peso span')!.textContent} Neste navegador, a aceleração de vídeo está desligada ou não existe. Você pode ligá-la nas configurações dele.`, 'Tentar mesmo assim', `${location.pathname}#${[HASH, 'direto=1&tentar=1'].filter(String).join('&')}`)
+  if (videoFraco()) return avisar('Este computador pode não aguentar', `${REGRAS['drift-no-lago'].nome} pede placa de vídeo. ${carga.querySelector('.c-peso span')!.textContent} Neste navegador, a aceleração de vídeo está desligada ou não existe. Você pode ligá-la nas configurações dele.`, 'Tentar mesmo assim', `${location.pathname}#${[HASH, 'direto=1&tentar=1'].filter(String).join('&')}`)
   comecou = true
   som.unlock()
   document.body.classList.remove('mapping')
@@ -52,7 +52,7 @@ async function jogar() {
     if (tutorial.aberto) tutorial.focar()
   } catch (e) {
     console.error(e)
-    avisar('Não deu para abrir a pista', `Confira a internet e tente de novo. ${REGRAS.cerejeira.nome} também precisa de um computador com placa de vídeo razoável.`, 'Tentar de novo', location.href)
+    avisar('Não deu para abrir a pista', `Confira a internet e tente de novo. ${REGRAS['drift-no-lago'].nome} também precisa de um computador com placa de vídeo razoável.`, 'Tentar de novo', location.href)
   }
 }
 function escolher(s: number) {
@@ -89,9 +89,9 @@ function comecar() {
   if (celular) return avisar()
   if (!document.createElement('canvas').getContext('webgl2'))
     return avisar('Este navegador não abre o jogo em 3D', 'Atualize o navegador ou ligue a aceleração de vídeo nas configurações dele.', 'Escolher outro jogo', '/')
-  if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('cerejeira', DIA)}`; $('convite').hidden = false }
+  if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('drift-no-lago', DIA)}`; $('convite').hidden = false }
   else if (DIA) { $('convite').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${numero(DESAFIO.meta)} pontos largando daqui e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${numero(DESAFIO.meta)} pontos largando daqui. Este não dá mais carta.`; $('convite').hidden = false }
-  else if (Number(ler('cerejeira.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('cerejeira.recorde')))} pontos`; $('convite').hidden = false }
+  else if (Number(ler('drift-no-lago.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('drift-no-lago.recorde')))} pontos`; $('convite').hidden = false }
   const fim = tempoAcabou()
   if (fim) { $('jogar').hidden = true; $('peso').textContent = `${fraseDoTempo()} O limite de hoje acabou. Até amanhã!` }
   $('jogar').addEventListener('click', jogar)

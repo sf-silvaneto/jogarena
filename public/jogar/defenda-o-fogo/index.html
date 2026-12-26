@@ -3641,7 +3641,7 @@ function explodeAt(x, y, z, dmg, splash, tower) {
 
 // Cartas e desafios do dia. O codigo vem de jogos/album.ts, posto aqui na montagem.
 const ALBUM = (() => {
-const REGRAS = {"brasa":{"nome":"Defenda o Fogo","pasta":"defenda-o-fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"metas":[5,6,7,6],"passo":0,"teto":999},"poeira":{"nome":"Drift na Serra","pasta":"drift-na-serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"cerejeira":{"nome":"Drift no Lago","pasta":"drift-no-lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"mar-bravo":{"nome":"Resgate no Temporal","pasta":"resgate-no-temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"metas":[4,5,6,7],"passo":2,"teto":999}}, IDS = Object.keys(REGRAS);
+const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"metas":[4,5,6,7],"passo":2,"teto":999}}, IDS = Object.keys(REGRAS);
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
 // (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
@@ -3671,37 +3671,37 @@ const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária']
                                                                                                                                       
 /** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim. */
                                            
-const FOGO = REGRAS.brasa.nome, SERRA = REGRAS.poeira.nome, LAGO = REGRAS.cerejeira.nome, TEMPORAL = REGRAS['mar-bravo'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome
 const CONQUISTAS              = [
-  { id: 'brasa-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'brasa' },
-  { id: 'brasa-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'brasa', mede: 'chefes' },
-  { id: 'brasa-10', nome: 'Guarda da brasa', como: `Chegue à onda 10 em ${FOGO}`, nivel: 2, valor: 10, jogo: 'brasa' },
-  { id: 'brasa-abates', nome: 'Chuva de flechas', como: `Derrote 150 monstros em uma partida de ${FOGO}`, nivel: 2, valor: 150, jogo: 'brasa', mede: 'abates' },
-  { id: 'brasa-20', nome: 'Fogo que não apaga', como: `Chegue à onda 20 em ${FOGO}`, nivel: 3, valor: 20, jogo: 'brasa' },
-  { id: 'brasa-intacto', nome: 'Lampião inteiro', como: `Passe as 5 primeiras ondas de ${FOGO} sem deixar nenhum monstro chegar ao fogo`, nivel: 3, valor: 5, jogo: 'brasa', mede: 'limpas' },
-  { id: 'brasa-chefes', nome: 'Três cabeças', como: `Derrote 3 chefes na mesma partida de ${FOGO}`, nivel: 3, valor: 3, jogo: 'brasa', mede: 'chefes' },
-  { id: 'brasa-30', nome: 'Rei da fogueira', como: `Chegue à onda 30 em ${FOGO}`, nivel: 4, valor: 30, jogo: 'brasa' },
-  { id: 'poeira-volta', nome: 'Bandeirada', como: `Complete uma volta em ${SERRA}`, nivel: 1, valor: 1, jogo: 'poeira', mede: 'volta' },
-  { id: 'poeira-bronze', nome: 'Bronze na serra', como: `Faça 4 mil pontos em ${SERRA}`, nivel: 1, valor: 4000, jogo: 'poeira' },
-  { id: 'poeira-combo', nome: 'Zigue-zague', como: `Emende derrapadas até o x3 em ${SERRA}`, nivel: 2, valor: 3, jogo: 'poeira', mede: 'combo' },
-  { id: 'poeira-prata', nome: 'Prata na serra', como: `Faça 10 mil pontos em ${SERRA}`, nivel: 2, valor: 10000, jogo: 'poeira' },
-  { id: 'poeira-metros', nome: 'Pneu fumegante', como: `Derrape mil metros em uma volta de ${SERRA}`, nivel: 3, valor: 1000, jogo: 'poeira', mede: 'metros' },
-  { id: 'poeira-ouro', nome: 'Ouro na serra', como: `Faça 18 mil pontos em ${SERRA}`, nivel: 3, valor: 18000, jogo: 'poeira' },
-  { id: 'poeira-mestre', nome: 'Volante de ouro', como: `Faça 28 mil pontos em ${SERRA}`, nivel: 4, valor: 28000, jogo: 'poeira' },
-  { id: 'cerejeira-volta', nome: 'Passeio no lago', como: `Complete uma volta em ${LAGO}`, nivel: 1, valor: 1, jogo: 'cerejeira', mede: 'volta' },
-  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: `Faça 4 mil pontos em ${LAGO}`, nivel: 1, valor: 4000, jogo: 'cerejeira' },
-  { id: 'cerejeira-combo', nome: 'Dança das pétalas', como: `Emende derrapadas até o x3 em ${LAGO}`, nivel: 2, valor: 3, jogo: 'cerejeira', mede: 'combo' },
-  { id: 'cerejeira-prata', nome: 'Prata no lago', como: `Faça 10 mil pontos em ${LAGO}`, nivel: 2, valor: 10000, jogo: 'cerejeira' },
-  { id: 'cerejeira-limpa', nome: 'Sem um arranhão', como: `Complete a volta de ${LAGO} com 4 mil pontos, sem bater nem voltar para a pista`, nivel: 3, valor: 4000, jogo: 'cerejeira', mede: 'limpa' },
-  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: `Faça 18 mil pontos em ${LAGO}`, nivel: 3, valor: 18000, jogo: 'cerejeira' },
-  { id: 'cerejeira-mestre', nome: 'Taça da cerejeira', como: `Faça 28 mil pontos em ${LAGO}`, nivel: 4, valor: 28000, jogo: 'cerejeira' },
-  { id: 'mar-bronze', nome: 'Primeiro farol', como: `Leve 5 pescadores ao farol em ${TEMPORAL}`, nivel: 1, valor: 5, jogo: 'mar-bravo' },
-  { id: 'mar-cheio', nome: 'Barco cheio', como: `Leve 4 pescadores de uma só vez em ${TEMPORAL}`, nivel: 1, valor: 1, jogo: 'mar-bravo', mede: 'cheias' },
-  { id: 'mar-prata', nome: 'Porto seguro', como: `Leve 10 pescadores ao farol em ${TEMPORAL}`, nivel: 2, valor: 10, jogo: 'mar-bravo' },
-  { id: 'mar-tarde', nome: 'Em cima da hora', como: `Entregue alguém no farol com menos de 10 segundos no relógio em ${TEMPORAL}`, nivel: 2, valor: 1, jogo: 'mar-bravo', mede: 'noFim' },
-  { id: 'mar-frota', nome: 'Lotação total', como: `Encha o barco e volte ao farol 3 vezes na mesma partida de ${TEMPORAL}`, nivel: 3, valor: 3, jogo: 'mar-bravo', mede: 'cheias' },
-  { id: 'mar-ouro', nome: 'Dono do temporal', como: `Leve 16 pescadores ao farol em ${TEMPORAL}`, nivel: 3, valor: 16, jogo: 'mar-bravo' },
-  { id: 'mar-lenda', nome: 'Lenda do farol', como: `Leve 20 pescadores ao farol em ${TEMPORAL}`, nivel: 4, valor: 20, jogo: 'mar-bravo' },
+  { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
+  { id: 'defenda-o-fogo-10', nome: 'Guarda do fogo', como: `Chegue à onda 10 em ${FOGO}`, nivel: 2, valor: 10, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-abates', nome: 'Chuva de flechas', como: `Derrote 150 monstros em uma partida de ${FOGO}`, nivel: 2, valor: 150, jogo: 'defenda-o-fogo', mede: 'abates' },
+  { id: 'defenda-o-fogo-20', nome: 'Fogo que não apaga', como: `Chegue à onda 20 em ${FOGO}`, nivel: 3, valor: 20, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-intacto', nome: 'Lampião inteiro', como: `Passe as 5 primeiras ondas de ${FOGO} sem deixar nenhum monstro chegar ao fogo`, nivel: 3, valor: 5, jogo: 'defenda-o-fogo', mede: 'limpas' },
+  { id: 'defenda-o-fogo-chefes', nome: 'Três cabeças', como: `Derrote 3 chefes na mesma partida de ${FOGO}`, nivel: 3, valor: 3, jogo: 'defenda-o-fogo', mede: 'chefes' },
+  { id: 'defenda-o-fogo-30', nome: 'Rei da fogueira', como: `Chegue à onda 30 em ${FOGO}`, nivel: 4, valor: 30, jogo: 'defenda-o-fogo' },
+  { id: 'drift-na-serra-volta', nome: 'Bandeirada', como: `Complete uma volta em ${SERRA}`, nivel: 1, valor: 1, jogo: 'drift-na-serra', mede: 'volta' },
+  { id: 'drift-na-serra-bronze', nome: 'Bronze na serra', como: `Faça 4 mil pontos em ${SERRA}`, nivel: 1, valor: 4000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-combo', nome: 'Zigue-zague', como: `Emende derrapadas até o x3 em ${SERRA}`, nivel: 2, valor: 3, jogo: 'drift-na-serra', mede: 'combo' },
+  { id: 'drift-na-serra-prata', nome: 'Prata na serra', como: `Faça 10 mil pontos em ${SERRA}`, nivel: 2, valor: 10000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-metros', nome: 'Pneu fumegante', como: `Derrape mil metros em uma volta de ${SERRA}`, nivel: 3, valor: 1000, jogo: 'drift-na-serra', mede: 'metros' },
+  { id: 'drift-na-serra-ouro', nome: 'Ouro na serra', como: `Faça 18 mil pontos em ${SERRA}`, nivel: 3, valor: 18000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-mestre', nome: 'Volante de ouro', como: `Faça 28 mil pontos em ${SERRA}`, nivel: 4, valor: 28000, jogo: 'drift-na-serra' },
+  { id: 'drift-no-lago-volta', nome: 'Passeio no lago', como: `Complete uma volta em ${LAGO}`, nivel: 1, valor: 1, jogo: 'drift-no-lago', mede: 'volta' },
+  { id: 'drift-no-lago-bronze', nome: 'Bronze no lago', como: `Faça 4 mil pontos em ${LAGO}`, nivel: 1, valor: 4000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-combo', nome: 'Dança das pétalas', como: `Emende derrapadas até o x3 em ${LAGO}`, nivel: 2, valor: 3, jogo: 'drift-no-lago', mede: 'combo' },
+  { id: 'drift-no-lago-prata', nome: 'Prata no lago', como: `Faça 10 mil pontos em ${LAGO}`, nivel: 2, valor: 10000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-limpa', nome: 'Sem um arranhão', como: `Complete a volta de ${LAGO} com 4 mil pontos, sem bater nem voltar para a pista`, nivel: 3, valor: 4000, jogo: 'drift-no-lago', mede: 'limpa' },
+  { id: 'drift-no-lago-ouro', nome: 'Ouro no lago', como: `Faça 18 mil pontos em ${LAGO}`, nivel: 3, valor: 18000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-mestre', nome: 'Taça do lago', como: `Faça 28 mil pontos em ${LAGO}`, nivel: 4, valor: 28000, jogo: 'drift-no-lago' },
+  { id: 'resgate-no-temporal-bronze', nome: 'Primeiro farol', como: `Leve 5 pescadores ao farol em ${TEMPORAL}`, nivel: 1, valor: 5, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-cheio', nome: 'Barco cheio', como: `Leve 4 pescadores de uma só vez em ${TEMPORAL}`, nivel: 1, valor: 1, jogo: 'resgate-no-temporal', mede: 'cheias' },
+  { id: 'resgate-no-temporal-prata', nome: 'Porto seguro', como: `Leve 10 pescadores ao farol em ${TEMPORAL}`, nivel: 2, valor: 10, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-tarde', nome: 'Em cima da hora', como: `Entregue alguém no farol com menos de 10 segundos no relógio em ${TEMPORAL}`, nivel: 2, valor: 1, jogo: 'resgate-no-temporal', mede: 'noFim' },
+  { id: 'resgate-no-temporal-frota', nome: 'Lotação total', como: `Encha o barco e volte ao farol 3 vezes na mesma partida de ${TEMPORAL}`, nivel: 3, valor: 3, jogo: 'resgate-no-temporal', mede: 'cheias' },
+  { id: 'resgate-no-temporal-ouro', nome: 'Dono do temporal', como: `Leve 16 pescadores ao farol em ${TEMPORAL}`, nivel: 3, valor: 16, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-lenda', nome: 'Lenda do farol', como: `Leve 20 pescadores ao farol em ${TEMPORAL}`, nivel: 4, valor: 20, jogo: 'resgate-no-temporal' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -3749,19 +3749,19 @@ function desafioDe(jogo      , dia        )                                    {
   const { metas, passo, largadaMuda } = REGRAS[jogo]
   return { meta: metas[(dia + passo) % 4] , largada: largadaMuda ? ((dia * 5 + passo) % 7) / 7 : 0 }
 }
-const lerValor = (jogo      , n        )         => jogo === 'brasa' ? `onda ${n}` : `${n.toLocaleString('pt-BR')} ${REGRAS[jogo].unidade[n === 1 ? 0 : 1]}`
+const lerValor = (jogo      , n        )         => jogo === 'defenda-o-fogo' ? `onda ${n}` : `${n.toLocaleString('pt-BR')} ${REGRAS[jogo].unidade[n === 1 ? 0 : 1]}`
 /** No convite de um amigo para o desafio de hoje: a meta que da a carta, que nao e a marca do amigo. Vazio em outro dia. */
 function cartaNoConvite(jogo      , dia        )         {
   if (!dia || dia !== diaDeHoje()) return ''
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
-  return ` ${jogo === 'brasa' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
+  return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
 }
 /** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
 function metaDaPartida(jogo      , amigo        , dia        )                                           {
   const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
-  if (amigo) return { titulo: jogo === 'brasa' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'mar-bravo' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'brasa' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'resgate-no-temporal' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
   if (!dia) return null
-  return { titulo: jogo === 'brasa' ? `Chegue à ${alvo}` : jogo === 'mar-bravo' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+  return { titulo: jogo === 'defenda-o-fogo' ? `Chegue à ${alvo}` : jogo === 'resgate-no-temporal' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
 }
 const paraWhatsApp = (texto        )         => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */
@@ -3770,18 +3770,18 @@ const avisoDeAparelho = (jogo      )         => REGRAS[jogo].onde.celular ? '' :
 const conviteDoFogo = (onda        , semente        )         =>
   paraWhatsApp(`Cheguei à onda ${onda} no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/defenda-o-fogo/#semente=${semente}&meta=${onda}`)
 /** Convite das corridas. */
-function conviteDaCorrida(jogo                        , pontos        , dia               )         {
-  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${REGRAS[jogo].pasta}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
+function conviteDaCorrida(jogo                                    , pontos        , dia               )         {
+  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
 }
 
 /** Convite do Resgate no Temporal. Com o dia, quem recebe encontra os mesmos botes no comeco. */
 const conviteDoMar = (salvos        , dia               )         =>
-  paraWhatsApp(`Resgatei ${lerValor('mar-bravo', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
+  paraWhatsApp(`Resgatei ${lerValor('resgate-no-temporal', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
 
 /** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
 function conviteDoRanking(jogo      , posicao        , pontos        , dia        )         {
-  const link = `https://jogarena.pages.dev/jogar/${REGRAS[jogo].pasta}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
-  return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
+  const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'defenda-o-fogo' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
+  return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'defenda-o-fogo' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
 }
 
 let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
@@ -3805,7 +3805,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g          ) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
                                            
-const OUROS = ['brasa-20', 'poeira-ouro', 'cerejeira-ouro', 'mar-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro']
 const recordes = ()         => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g                                                                   , r        )                         {
@@ -3871,7 +3871,7 @@ const comecou = (jogo      )       => gravar('jogarena.ultimo', jogo)
 /** O que dizer no resultado; vazio quando nao ha novidade. */
 function fraseDoResultado(jogo      , r           )         {
   const partes           = []
-  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'brasa' ? `chegue à onda ${r.meta}` : jogo === 'mar-bravo' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
+  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'defenda-o-fogo' ? `chegue à onda ${r.meta}` : jogo === 'resgate-no-temporal' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
   if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.length > 4 ? `${r.novas.slice(0, 3).join(', ')} e mais ${r.novas.length - 3}` : r.novas.join(', ')}.`)
   return partes.join(' ')
 }
@@ -4298,7 +4298,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.bossDown = false; G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.vazou) G.limpas = waveNumber() - 1; if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.bossDown = false; G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('defenda-o-fogo.recorde', '' + G.best); } catch (e) {} } if (!G.vazou) G.limpas = waveNumber() - 1; if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber() + (G.bonus ? ' · +' + G.bonus + ' de ouro' : ''), G.bossWave ? 3.6 : 2.2, G.bossWave); G.bonus = 0;
 }
@@ -4497,7 +4497,7 @@ Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDi
 
 function avisarPortal(msg) {
   if (window.parent === window) return;
-  try { window.parent.postMessage(Object.assign({ origem: 'jogarena', jogo: 'brasa' }, msg), location.origin); } catch (e) {}
+  try { window.parent.postMessage(Object.assign({ origem: 'jogarena', jogo: 'defenda-o-fogo' }, msg), location.origin); } catch (e) {}
 }
 function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.random() * 999999); }
 
@@ -4506,7 +4506,7 @@ function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 8640000
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
 // Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
-  const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+  const a = ALBUM.registrar('defenda-o-fogo', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
 /** Semente de um desafio que ja passou. As sorteadas ficam longe destes numeros. */
@@ -4517,8 +4517,8 @@ function iniciarPartida() {
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
-  G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('brasa', G.semente).meta : 0; // a onda que o painel mostra como meta
-  RANK.comecar(); RANK.contar(); ALBUM.comecou('brasa');
+  G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('defenda-o-fogo', G.semente).meta : 0; // a onda que o painel mostra como meta
+  RANK.comecar(); RANK.contar(); ALBUM.comecou('defenda-o-fogo');
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
@@ -4544,8 +4544,8 @@ const TELA = (() => {
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
-    if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.' + ALBUM.cartaNoConvite('brasa', +HASH.seed);
-    else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('brasa', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
+    if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.' + ALBUM.cartaNoConvite('defenda-o-fogo', +HASH.seed);
+    else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('defenda-o-fogo', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     else if (deOutroDia()) $('tela-texto').textContent = 'Desafio de outro dia: o mapa é o mesmo, mas não dá mais carta.';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
@@ -4561,7 +4561,7 @@ const TELA = (() => {
     $('tela-texto').textContent = G.encerrou ? 'Partida encerrada. ' + abates + (r.recorde ? ' É o seu novo recorde!' : '') : r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. ' + abates;
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : G.encerrou ? 'Você parou na onda ' + r.onda + '. Para vencer o desafio, passe da onda ' + META + '.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
-    const frase = ALBUM.fraseDoResultado('brasa', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
+    const frase = ALBUM.fraseDoResultado('defenda-o-fogo', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
     $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
@@ -4587,13 +4587,13 @@ const RANK = (() => {
   /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/contar.ts. */
   T.contar = () => {
     if (!location.protocol.startsWith('http') || performance.now() - ultima < 60000) return;
-    ultima = performance.now(); enviar('jogadas', { jogo: 'brasa' }).catch(() => {});
+    ultima = performance.now(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
   };
   T.comecar = () => {
     const esta = ++vez; partida = null;
     if (!G.doDia || !location.protocol.startsWith('http')) return;
     // Sem internet ou com o ranking desligado, o jogo segue igual e nada aparece.
-    enviar('partidas', { jogo: 'brasa', semente: G.semente }).then(r => {
+    enviar('partidas', { jogo: 'defenda-o-fogo', semente: G.semente }).then(r => {
       if (esta !== vez || !r.ok || !r.corpo.ligado) return;
       partida = r.corpo.partida; const antigo = ler('jogarena.nome') || ler('jogarena.apelido').split(':')[1];
       nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0; $('rk-nome').value = nomes[0];
@@ -4620,7 +4620,7 @@ const RANK = (() => {
           aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.pontos + '. No geral, em ' + corpo.geral.posicao + 'º.');
           if (!corpo.conferindo) {
             // Este convite diz o lugar e fica no lugar do outro, que volta no proximo resultado.
-            $('rk-chamar').href = ALBUM.conviteDoRanking('brasa', corpo.posicao, corpo.pontos, corpo.dia); $('rk-chamar').hidden = false; $('desafiar').hidden = true;
+            $('rk-chamar').href = ALBUM.conviteDoRanking('defenda-o-fogo', corpo.posicao, corpo.pontos, corpo.dia); $('rk-chamar').hidden = false; $('desafiar').hidden = true;
           }
           $(corpo.conferindo ? 'rk-ver' : 'rk-chamar').focus({ preventScroll: true }); return;
         }
@@ -4646,7 +4646,7 @@ const TEMPO = (() => {
   const limite = () => { const m = Math.floor(+ler('jogarena.limite')); return m > 0 && m <= 1440 ? m : 0; };
   function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
   const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
-  // Uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. A mesma conta e o mesmo recado de poeira/src/tempo.ts e jogos/aviso-de-tempo.ts.
+  // Uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. A mesma conta e o mesmo recado de drift-na-serra/src/tempo.ts e jogos/aviso-de-tempo.ts.
   function avisarPerto() {
     const m = limite(); if (!m) return;
     const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 && m + h.x > 5 ? 5 : 9, novo = agora < marca; marca = agora;
@@ -4779,7 +4779,7 @@ const MENU = (() => {
 const TUTORIAL = (() => {
   const $ = id => document.getElementById(id), modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
   const T = (() => {
-const { metaDaPartida } = ALBUM, tutoriais = {"brasa":{"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga. O jogo não tem fim: depois da quinta terra, elas voltam mais difíceis.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três, ou para vender. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Toque na torre","Melhora ou vende"],["Placa da onda","Chama a próxima"],["Botão 1x","Velocidade"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"],["Botão de pausa","Pausa e ajusta o som"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Roda, + e −","Aproxima e afasta"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["V","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}};
+const { metaDaPartida } = ALBUM, tutoriais = {"defenda-o-fogo":{"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga. O jogo não tem fim: depois da quinta terra, elas voltam mais difíceis.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três, ou para vender. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Toque na torre","Melhora ou vende"],["Placa da onda","Chama a próxima"],["Botão 1x","Velocidade"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"],["Botão de pausa","Pausa e ajusta o som"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Roda, + e −","Aproxima e afasta"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["V","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}};
 // Tutorial dentro dos quatro jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
 // O texto completo abre em "Como jogar", no inicio e na pausa.
 // Os textos ficam em tutoriais.json, que o site tambem usa.
@@ -4843,7 +4843,7 @@ function criarTutorial(jogo      , modo            ) {
 }
 
 return { criarTutorial };
-})().criarTutorial('brasa', modo);
+})().criarTutorial('defenda-o-fogo', modo);
   for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => T.abrir(() => $(id).focus({ preventScroll: true })));
   return T;
 })();
@@ -5324,8 +5324,8 @@ const SOM = (() => {
 const CHAVE = 'jogarena.mudo'
 const ler = (c        )         => { try { return localStorage.getItem(c) ?? '' } catch { return '' } }
 const gravar = (c        , v        )       => { try { localStorage.setItem(c, v) } catch { /* aba anonima: vale so agora */ } }
-/** Antes cada jogo guardava o seu: quem ja tinha desligado em algum continua sem som. */
-const comecaMudo = ()          => ler(CHAVE) ? ler(CHAVE) === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => ler(`${j}.mudo`) === '1')
+/** O som escolhido em um jogo vale nos outros. */
+const comecaMudo = ()          => ler(CHAVE) === '1'
 
 // Ate dezembro de 2026 eram tres niveis com nome. O numero ao lado soa igual.
 const ANTIGOS                         = { alto: 100, 'médio': 65, baixo: 40 }
@@ -5386,7 +5386,7 @@ const CONFORTO = (() => {
 // Defenda o Fogo recebe este arquivo pela montagem; por isso, sem import aqui.
 const CALMO = 'jogarena.calmo'
 /** As opcoes da pausa de cada jogo. Quem mexe nelas depois decide so aquele jogo. */
-const DOS_JOGOS = ['brasa.claroes', 'mar-bravo.raios', 'mar-bravo.suave']
+const DOS_JOGOS = ['defenda-o-fogo.claroes', 'resgate-no-temporal.raios', 'resgate-no-temporal.suave']
 
 function menosMovimento()          {
   let v = ''
@@ -5434,7 +5434,7 @@ const UI = (() => {
   function initUI() {
     if (document.fonts) document.fonts.load('800 40px Rubik').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
-    mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
+    mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('defenda-o-fogo.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
     const mk = (seg, col) => {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((seg + 1) * 6), 3)); const idx = [];
@@ -5486,7 +5486,7 @@ const UI = (() => {
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
     AU.muted = SOM.comecaMudo(); AU.setVolume(SOM.volumeGeral()); U.som = SOM.ligarSom({ get mudo() { return AU.muted; }, ajustar(mudo) { if (!AU.ready) AU.unlock(); AU.setVolume(SOM.volumeGeral()); AU.setMuted(mudo); } });
-    try { G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
+    try { G.best = +localStorage.getItem('defenda-o-fogo.recorde') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -5537,12 +5537,12 @@ const UI = (() => {
     try { if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
   }
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
-  let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
+  let vibra = true; try { vibra = localStorage.getItem('defenda-o-fogo.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
-  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
+  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('defenda-o-fogo.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
   function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
-  function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
+  function trocarVibra() { vibra = !vibra; try { localStorage.setItem('defenda-o-fogo.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
   function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }
   function inRect(r, x, y, min = 0) {
     if (!r) return false; const m = min * (R.dpr || 1), mw = Math.max(0, m - r.w) / 2, mh = Math.max(0, m - r.h) / 2;

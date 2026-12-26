@@ -40,7 +40,7 @@ export function Tempo() {
           <li>Na tela de pausa, quem está jogando pode pedir mais cinco minutos, uma vez por dia e sem senha, ou encerrar a partida. Combinem antes se isso pode.</li>
           <li>O resultado não se perde: vale para o recorde, a carta do dia e o ranking.</li>
           <li>Você volta a jogar no dia seguinte. A conta recomeça à meia-noite de Brasília, pelo relógio do aparelho.</li>
-          <li>Quem divide este navegador divide também o tempo e o limite.</li>
+          <li>Quem divide este navegador divide também o tempo e o limite, mesmo com <a href="/progresso/#perfis">perfis</a> separados.</li>
           <li>Só conta a partida andando. Pausa, abertura, resultado e o passeio pelo site ficam de fora: o tempo de tela é maior que este número.</li>
         </ul>
         </div>

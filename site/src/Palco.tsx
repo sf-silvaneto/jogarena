@@ -10,7 +10,7 @@ import { lerJunto, metaDoDia } from './MetaDeHoje';
 import { Avisos, lerAparelhos } from './Selos';
 
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
-const capaDe = (j: JogoPronto) => `/img/${j.pasta}-capa`;
+const capaDe = (j: JogoPronto) => `/img/${j.id}-capa`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
 /** O que a pessoa já fez no desafio de hoje deste jogo. */
@@ -23,7 +23,7 @@ function useHoje(jogo: JogoPronto, dia: number | null) {
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   const favoritos = useFavoritos(), favorito = favoritos.includes(id), [recado, setRecado] = useState('');
-  const oQueFez = `${id === 'brasa' ? 'chegou à' : id === 'mar-bravo' ? 'resgatou' : 'fez'} ${lerJunto(id, feito)}`;
+  const oQueFez = `${id === 'defenda-o-fogo' ? 'chegou à' : id === 'resgate-no-temporal' ? 'resgatou' : 'fez'} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
   const favoritar = () => { setRecado(favorito ? 'Saiu dos favoritos' : 'Agora vem primeiro na lista de jogos'); alternarFavorito(favoritos, id); };
   return (
@@ -79,10 +79,10 @@ export function Palco() {
   const jogo = escolhido ?? proximo, capa = capaDe(jogo);
   const elenco = [...provas].sort((a, b) => Number(naFrente.includes(b.id)) - Number(naFrente.includes(a.id)));
   // O jogo escolhido fica no endereço, para recarregar ou mandar o link sem perder a escolha.
-  useEffect(() => { const pasta = /^#jogo=([\w-]+)$/.exec(location.hash)?.[1], j = pasta && provas.find(p => p.pasta === pasta); if (j) escolher(j); }, []);
+  useEffect(() => { const pasta = /^#jogo=([\w-]+)$/.exec(location.hash)?.[1], j = pasta && provas.find(p => p.id === pasta); if (j) escolher(j); }, []);
   const trocar = (j: JogoPronto) => {
     escolher(j);
-    history.replaceState(history.state, '', `#jogo=${j.pasta}`);
+    history.replaceState(history.state, '', `#jogo=${j.id}`);
     // Em tela pequena as miniaturas ficam embaixo: se o nome do jogo já saiu da tela, volta a ele.
     if ((palco.current?.querySelector('h2')?.getBoundingClientRect().top ?? 0) < 0) palco.current?.scrollIntoView({ block: 'start' });
   };

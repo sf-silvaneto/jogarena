@@ -10,7 +10,7 @@ import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const { nav, base, envios, fechar } = await abrirTeste('cerejeira');
+const { nav, base, envios, fechar } = await abrirTeste('drift-no-lago');
 const estado = p => p.evaluate(() => __lago.estado());
 const dia = Math.floor((Date.now() - 3 * 3600000) / 86400000);
 
@@ -28,7 +28,7 @@ async function celular() {
   exigir(await p.getAttribute('#aviso-acao', 'href') === '/jogar/drift-na-serra/', 'o aviso nao leva ao Drift na Serra');
   exigir(await p.evaluate(() => { const r = document.querySelector('#aviso > div').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && [...document.querySelectorAll('#aviso a')].every(a => a.getBoundingClientRect().height >= 44); }), 'o aviso nao cabe na tela');
   await p.waitForTimeout(600); exigir(!pesados.length, 'o celular baixou a pista: ' + pesados[0]);
-  await p.screenshot({ path: join(fotos, 'cerejeira-celular.png') }); await fim(); console.log('ok  drift-no-lago: aviso no celular');
+  await p.screenshot({ path: join(fotos, 'drift-no-lago-celular.png') }); await fim(); console.log('ok  drift-no-lago: aviso no celular');
 }
 async function mapa() {
   const { p, fim } = await abrir('#meta=5000'), pesados = []; p.on('request', r => { if (/\.(glb|bin|webp|avif)$/.test(r.url()) && !/mapa/.test(r.url())) pesados.push(r.url()); }); await p.locator('#jogar').waitFor({ timeout: 10000 });
@@ -38,7 +38,7 @@ async function mapa() {
   const antes = await p.getAttribute('#marker', 'style');
   const [x, y] = await p.evaluate(() => { const r = document.getElementById('aerial').getBoundingClientRect(), [px, py] = document.querySelector('#aerial polyline').getAttribute('points').split(' ')[600].split(',').map(Number); return [r.left + px / 4608 * r.width, r.top + py / 3072 * r.height]; });
   await p.mouse.click(x, y); exigir(await p.getAttribute('#marker', 'style') !== antes, 'clicar na estrada nao muda a largada');
-  await p.waitForTimeout(1200); exigir(!pesados.length, 'baixou a pista antes do Jogar: ' + pesados[0]); await p.screenshot({ path: join(fotos, 'cerejeira-mapa.png') }); await fim();
+  await p.waitForTimeout(1200); exigir(!pesados.length, 'baixou a pista antes do Jogar: ' + pesados[0]); await p.screenshot({ path: join(fotos, 'drift-no-lago-mapa.png') }); await fim();
   // Nenhuma marca do carro original no que vai ao ar.
   const marcas = /nissan|skyline|gt-r|\br34\b|brembo|bayside|nismo/i, pasta = join(raiz, 'jogos', 'drift-no-lago', 'teste'), modelo = readFileSync(join(raiz, 'jogos/drift-no-lago/assets/carro/carro.glb'));
   exigir(!marcas.test(modelo.subarray(20, 20 + modelo.readUInt32LE(12)).toString()), 'marca no modelo do carro');
@@ -61,28 +61,28 @@ async function corrida() { // teclado e controle, uma volta inteira
   await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await p.keyboard.up('ArrowRight'); await p.keyboard.up('ArrowUp'); exigir((await estado(p)).giro > y0, 'a seta para a direita nao vira');
   await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('Escape'); await conferirVolume(p, exigir); exigir(/^[\d.]+ pontos nesta volta/.test(await p.textContent('#pausa-estado')) && await p.evaluate(() => ['#pausar', '#speedometer'].every(s => getComputedStyle(document.querySelector(s)).visibility === 'hidden')), 'o menu nao diz os pontos ou deixou o painel do carro'); await p.keyboard.press('Escape');
   await p.keyboard.press('p'); exigir((await estado(p)).pausado && await p.isVisible('#continuar'), 'P nao pausa'); const parado = (await estado(p)).ticks;
-  await p.waitForTimeout(700); exigir((await estado(p)).ticks === parado, 'o carro andou na pausa'); await p.screenshot({ path: join(fotos, 'cerejeira-pausa.png') });
+  await p.waitForTimeout(700); exigir((await estado(p)).ticks === parado, 'o carro andou na pausa'); await p.screenshot({ path: join(fotos, 'drift-no-lago-pausa.png') });
   await apertar(13); exigir(await p.evaluate(() => document.activeElement.id) === 'recomecar', 'o direcional nao anda na pausa');
   await apertar(0); e = await estado(p); exigir(!e.pausado && !e.ticks, 'A nao recomecou a volta');
   await p.evaluate(() => { __b[7] = { pressed: true, value: 1 }; }); await espera(() => __lago.estado().v > 5, 'o gatilho nao acelera'); await p.evaluate(() => { __b[7] = { pressed: false, value: 0 }; });
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await p.waitForTimeout(600); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
-  await p.evaluate(() => { __pad = false; }); await p.locator('#sem-controle').waitFor({ timeout: 3000 }).catch(() => { throw new Error('desconectar o controle nao pausou'); }); exigir((await estado(p)).pausado, 'avisou sem pausar'); await p.screenshot({ path: join(fotos, 'cerejeira-controle-caiu.png') });
+  await p.evaluate(() => { __pad = false; }); await p.locator('#sem-controle').waitFor({ timeout: 3000 }).catch(() => { throw new Error('desconectar o controle nao pausou'); }); exigir((await estado(p)).pausado, 'avisou sem pausar'); await p.screenshot({ path: join(fotos, 'drift-no-lago-controle-caiu.png') });
   await p.evaluate(() => { __pad = true; }); await p.waitForTimeout(600); exigir(await p.isHidden('#sem-controle'), 'o aviso ficou depois de ligar de novo'); await apertar(0); exigir(!(await estado(p)).pausado, 'nao continuou depois de ligar de novo');
   await p.keyboard.press('Shift'); await p.evaluate(() => { __pad = false; }); await p.waitForTimeout(200); exigir(!(await estado(p)).pausado, 'parou quem estava no teclado');
   // Uma derrapada vale pontos; depois, a volta gravada vai ate o fim.
   await p.evaluate(() => { __lago.ir(2105); __lago.correr(9, true); }); e = await estado(p); exigir(e.pontos > 50, 'a derrapada nao pontuou: ' + JSON.stringify(e)); const pontos = e.pontos;
-  await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-corrida.png') });
+  await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'drift-no-lago-corrida.png') });
   await p.keyboard.press('p'); await p.click('#encerrar'); await p.click('#encerrar'); const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
   e = await estado(p); exigir(e.fase === 'fim' && e.pontos >= pontos && convite.endsWith(`/jogar/drift-no-lago/#meta=${e.pontos}`), 'encerrar perdeu os pontos ou o convite: ' + convite);
-  exigir(await p.evaluate(() => localStorage.getItem('cerejeira.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
-  await p.click('#de-novo'); await p.evaluate(() => __lago.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e)); exigir(await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('jogarena.album')).cartas; return 'cerejeira-volta' in c && !('cerejeira-limpa' in c); }), 'a volta completa nao deu a conquista certa');
-  await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-fim.png') });
+  exigir(await p.evaluate(() => localStorage.getItem('drift-no-lago.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
+  await p.click('#de-novo'); await p.evaluate(() => __lago.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e)); exigir(await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('jogarena.album')).cartas; return 'drift-no-lago-volta' in c && !('drift-no-lago-limpa' in c); }), 'a volta completa nao deu a conquista certa');
+  await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'drift-no-lago-fim.png') });
   // Replay: abre pelo resultado, para, pula, troca a camera e volta para o mesmo resultado, com teclado e controle.
   const rp = () => p.evaluate(() => __lago.replay()), pts = (await p.textContent('#titulo')).split(' ')[0], volta = e.ticks, onde = await rp();
   await p.click('#ver-replay'); await p.waitForTimeout(700); let r = await rp(); exigir((await estado(p)).fase === 'replay' && r.tocando && r.instante > .2 && await p.isHidden('#fim') && await p.isHidden('#pausar'), 'o replay nao abriu: ' + JSON.stringify(r));
   exigir(Math.abs(r.total - volta / 120) < .02 && await p.evaluate(() => getComputedStyle(document.body).cursor) !== 'none', 'replay incompleto, ou sem a setinha do mouse');
   await p.locator('#rp-tocar').blur(); await p.keyboard.press('Space'); r = await rp(); await p.waitForTimeout(300); exigir(!r.tocando && (await rp()).instante === r.instante, 'Espaco nao para o replay');
-  await p.keyboard.press('ArrowRight'); exigir(Math.abs((await rp()).instante - r.instante - 5) < .01, 'a seta nao pula 5 segundos'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('c'); await p.keyboard.press('c'); await p.waitForTimeout(400); exigir((await rp()).cam === 2 && (await p.textContent('#rp-camera')).includes('da pista'), 'C nao troca a camera'); await p.screenshot({ path: join(fotos, 'cerejeira-replay.png') });
+  await p.keyboard.press('ArrowRight'); exigir(Math.abs((await rp()).instante - r.instante - 5) < .01, 'a seta nao pula 5 segundos'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('c'); await p.keyboard.press('c'); await p.waitForTimeout(400); exigir((await rp()).cam === 2 && (await p.textContent('#rp-camera')).includes('da pista'), 'C nao troca a camera'); await p.screenshot({ path: join(fotos, 'drift-no-lago-replay.png') });
   await p.locator('#rp-tempo').fill(String(Math.floor(r.total))); await p.keyboard.press('ArrowRight'); r = await rp(); exigir(!r.tocando && r.instante === r.total && Math.hypot(r.x - onde.x, r.z - onde.z) < 1e-6 && await p.textContent('#points') === pts, `o replay terminou em outro lugar: ${JSON.stringify([r, onde, pts])}`);
   await p.keyboard.press('Escape'); exigir((await estado(p)).fase === 'fim' && (await p.textContent('#titulo')).startsWith(pts + ' ') && await p.isHidden('#replay'), 'Esc nao volta ao resultado');
   await p.click('#ver-replay'); await p.waitForTimeout(700); await apertar(15); exigir((await rp()).instante > 5, 'o direcional nao pula no replay'); await apertar(1); exigir((await estado(p)).fase === 'fim', 'B nao sai do replay');
@@ -106,7 +106,7 @@ async function gravacao() { // o replay refaz a volta passo a passo, tambem depo
 }
 async function erro() { // erro no meio da volta guarda os pontos e explica
   const c = await nav.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); await p.goto(base + '#direto=1'); await p.waitForFunction(() => window.__lago && document.getElementById('loading').hidden, null, { timeout: 90000 });
-  await p.evaluate(() => { __lago.ir(2105); __lago.correr(9, true); }); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos'); await erroNoMeio(p, join(fotos, 'erro-cerejeira.png')); exigir(await p.evaluate(() => Number(localStorage.getItem('cerejeira.recorde'))) >= a - 1, 'o erro perdeu os pontos'); await c.close(); console.log('ok  drift-no-lago: erro no meio da volta avisa');
+  await p.evaluate(() => { __lago.ir(2105); __lago.correr(9, true); }); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos'); await erroNoMeio(p, join(fotos, 'erro-drift-no-lago.png')); exigir(await p.evaluate(() => Number(localStorage.getItem('drift-no-lago.recorde'))) >= a - 1, 'o erro perdeu os pontos'); await c.close(); console.log('ok  drift-no-lago: erro no meio da volta avisa');
 }
 /** Sem placa de video, avisa antes de baixar a pista; quem quiser tenta assim mesmo, e a carga tem saida. */
 async function fraco() {
@@ -123,8 +123,8 @@ async function limite() {
   await p.evaluate(() => { __lago.ir(2105); __lago.correr(9, true); }); await p.evaluate(d => localStorage.setItem('jogarena.tempo', `${d}:1300:5`), dia); await p.locator('#encerrar').waitFor({ timeout: 8000 });
   exigir(!(await p.isVisible('#mais-tempo')), 'pediu mais tempo duas vezes'); await p.click('#encerrar');
   exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#de-novo')) && (await p.textContent('#fim-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia');
-  exigir((await p.textContent('#ganhou')).includes('desafio de hoje') && (await p.getAttribute('#desafiar', 'href') ?? '').includes(encodeURIComponent(`&dia=${dia}`)) && await p.evaluate(d => localStorage.getItem('cerejeira.desafio').startsWith(d + ':') && localStorage.getItem('jogarena.ultimo') === 'cerejeira', dia), 'o desafio do dia nao foi guardado'); await p.screenshot({ path: join(fotos, 'cerejeira-desafio.png') });
-  await entrarNoRanking(p, 'cerejeira', (await estado(p)).pontos, envios, fotos); await fim(); console.log('ok  drift-no-lago: limite de tempo, desafio do dia e ranking');
+  exigir((await p.textContent('#ganhou')).includes('desafio de hoje') && (await p.getAttribute('#desafiar', 'href') ?? '').includes(encodeURIComponent(`&dia=${dia}`)) && await p.evaluate(d => localStorage.getItem('drift-no-lago.desafio').startsWith(d + ':') && localStorage.getItem('jogarena.ultimo') === 'drift-no-lago', dia), 'o desafio do dia nao foi guardado'); await p.screenshot({ path: join(fotos, 'drift-no-lago-desafio.png') });
+  await entrarNoRanking(p, 'drift-no-lago', (await estado(p)).pontos, envios, fotos); await fim(); console.log('ok  drift-no-lago: limite de tempo, desafio do dia e ranking');
 }
 try {
   await gravacao(); await Promise.all([celular(), mapa(), fraco()]);

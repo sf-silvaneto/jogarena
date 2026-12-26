@@ -9,14 +9,14 @@ export function porCabecalho(html, id) {
   const m = MONTAGEM[id], nome = REGRAS[id]?.nome;
   if (!m) throw new Error(`cabecalho: ${id} nao esta em jogos/cadastro.ts`);
   if (html.split('<!--CABECALHO-->').length !== 2) throw new Error(`cabecalho: a marca precisa aparecer uma vez na pagina de ${id}`);
-  const titulo = esc(`${nome}: ${m.titulo}`), endereco = `${SITE}/jogar/${REGRAS[id].pasta}/`;
+  const titulo = esc(`${nome}: ${m.titulo}`), endereco = `${SITE}/jogar/${id}/`;
   return html.replace('<!--CABECALHO-->', () => `<title>${titulo} | Jogarena</title>
 <meta name="description" content="${esc(m.busca)}">
 <meta name="theme-color" content="${m.barra ?? m.cor}">
 <meta property="og:title" content="${titulo}">
 <meta property="og:description" content="${esc(m.link)}">
 <meta property="og:url" content="${endereco}">
-<meta property="og:image" content="${SITE}/img/capa-${REGRAS[id].pasta}-link-2.jpg">
+<meta property="og:image" content="${SITE}/img/capa-${id}-link-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(m.linkTexto)}">

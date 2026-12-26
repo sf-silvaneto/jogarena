@@ -96,7 +96,7 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 - `G.demo` é verdadeiro na abertura e depois da derrota: o comandante automático joga ao fundo. Em partida de verdade ele não age.
 - A pontuação é a onda alcançada, `waveNumber()`.
 - Fases: `rise` (mapa sobe) → `play` → `clear` (chefe vencido, a cada 5 ondas) ou `defeat` → `crumble` (mapa cai).
-- O recorde fica em `localStorage`, na chave `brasa.recorde`.
+- O recorde fica em `localStorage`, na chave `defenda-o-fogo.recorde`.
 
 ### Controle
 
@@ -115,7 +115,7 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 
 `#semente=N` no endereço fixa a terra, o mapa e o sorteio dos monstros de cada onda. É a base do desafio do dia e do convite.
 
-- **Desafio do dia:** a semente é o número de dias desde 1970, no horário de Brasília. A conta existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. O melhor resultado do dia fica em `brasa.desafio`, como `semente:onda`, e é salvo no começo de cada onda.
+- **Desafio do dia:** a semente é o número de dias desde 1970, no horário de Brasília. A conta existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. O melhor resultado do dia fica em `defenda-o-fogo.desafio`, como `semente:onda`, e é salvo no começo de cada onda.
 - **Convite:** `#semente=N&meta=M` abre o mesmo mapa e mostra a onda a passar. O texto da mensagem existe em `site/src/desafio.ts` e em `63-partida.js`; mude nos dois. Qualquer pessoa pode mudar `meta` no endereço; é brincadeira entre amigos e não vale para ranking.
 
 - **Começo direto:** `direto=1` pula a abertura. Os links do portal usam; o convite do WhatsApp não, porque a abertura mostra a onda a passar.
@@ -130,8 +130,8 @@ Duas ressalvas:
 Quando o jogo roda dentro de um `iframe` da mesma origem, envia por `postMessage`:
 
 ```js
-{ origem: 'jogarena', jogo: 'brasa', tipo: 'inicio', semente }
-{ origem: 'jogarena', jogo: 'brasa', tipo: 'fim', onda, abates, semente, segundos, recorde }
+{ origem: 'jogarena', jogo: 'defenda-o-fogo', tipo: 'inicio', semente }
+{ origem: 'jogarena', jogo: 'defenda-o-fogo', tipo: 'fim', onda, abates, semente, segundos, recorde }
 ```
 
 Hoje a página inicial leva direto a `/jogar/defenda-o-fogo/`, sem `iframe`, então nada recebe esses avisos. O ranking não depende deles: o jogo fala com o servidor por conta própria.

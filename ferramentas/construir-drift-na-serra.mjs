@@ -12,6 +12,6 @@ import { comTelas } from './telas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), dev = process.argv.includes('--dev');
 const saida = dev ? join(raiz, 'jogos', 'drift-na-serra', 'teste') : join(raiz, 'public', 'jogar', 'drift-na-serra');
-await build({ root: join(raiz, 'jogos', 'drift-na-serra'), base: './', configFile: false, plugins: [comCabecalho('poeira'), comTelas('poeira'), comTelaDeCarga('poeira'), avisoDeCarga], publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production', build: { outDir: saida, emptyOutDir: true, target: 'safari14', chunkSizeWarningLimit: 1000, assetsInlineLimit: 0 } });
+await build({ root: join(raiz, 'jogos', 'drift-na-serra'), base: './', configFile: false, plugins: [comCabecalho('drift-na-serra'), comTelas('drift-na-serra'), comTelaDeCarga('drift-na-serra'), avisoDeCarga], publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production', build: { outDir: saida, emptyOutDir: true, target: 'safari14', chunkSizeWarningLimit: 1000, assetsInlineLimit: 0 } });
 const kb = readdirSync(saida, { recursive: true }).map(f => statSync(join(saida, f))).reduce((s, f) => s + (f.isFile() ? f.size : 0), 0) / 1024;
 console.log(`drift-na-serra: ${kb.toFixed(0)} KB -> ${saida}`);

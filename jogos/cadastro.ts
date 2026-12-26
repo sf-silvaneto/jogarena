@@ -9,8 +9,6 @@ export type Categoria = (typeof categorias)[number]
 
 export interface Regra {
   nome: string
-  /** A pasta do jogo: endereços, imagens, código e ficha. Mudou depois de publicado, desvie o endereço antigo em public/_redirects. */
-  pasta: string
   onde: Compatibilidade
   /** O que a pontuação conta: um e vários. */
   unidade: [string, string]
@@ -25,22 +23,18 @@ export interface Regra {
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
 const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal'
 const regras = {
-  brasa: { nome: FOGO, pasta: 'defenda-o-fogo', onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
-  poeira: { nome: SERRA, pasta: 'drift-na-serra', onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
-  cerejeira: { nome: LAGO, pasta: 'drift-no-lago', onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
-  'mar-bravo': { nome: TEMPORAL, pasta: 'resgate-no-temporal', onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
+  'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
+  'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
+  'drift-no-lago': { nome: LAGO, onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
+  'resgate-no-temporal': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
 /**
- * Na ordem em que aparecem no site. O id é só o código com que recordes, cartas e ranking estão guardados, nos aparelhos e no banco:
- * trocar apagaria o progresso de todo mundo. Por isso os quatro primeiros têm códigos de quando os jogos se chamavam de outro jeito.
- * O que a pessoa vê e as pastas usam `nome` e `pasta`. Jogo novo: id igual à pasta.
+ * Na ordem em que aparecem no site. O id é um só para tudo: endereço, pastas, imagens, ficha, recordes, cartas e ranking.
+ * Trocar depois de publicado pede desvio em public/_redirects e a passagem do que está no banco (servidor/banco.ts).
  */
 export const IDS = Object.keys(regras) as Jogo[]
-
-/** A arte de uma conquista leva a pasta do jogo no lugar do código. As que não são de um jogo ficam com o próprio id. */
-export const arteDaConquista = (id: string, jogo?: Jogo) => `${jogo ? REGRAS[jogo].pasta + id.slice(id.indexOf('-')) : id}.svg`
 
 export interface Ficha {
   categoria: Categoria
@@ -59,7 +53,7 @@ export interface Ficha {
   capaTexto: string
 }
 export const FICHAS: Record<Jogo, Ficha> = {
-  brasa: {
+  'defenda-o-fogo': {
     categoria: 'Estratégia', genero: 'Defesa de torre', peso: 0.5,
     resumo: 'Construa torres e não deixe os monstros apagarem o fogo. O desafio traz um mapa novo todo dia.',
     paraPais: 'Tem monstros e combate de fantasia, sem sangue. Os clarões podem ser suavizados no menu de pausa.',
@@ -67,7 +61,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     descricao: `Comandos, torres e terras de ${FOGO}, jogo grátis de defesa de torre em 3D no navegador.`,
     capaTexto: `Cena do jogo ${FOGO}: torres acesas ao longo de uma estrada de pedra, à noite`,
   },
-  poeira: {
+  'drift-na-serra': {
     categoria: 'Corrida', genero: 'Derrapagem na terra', peso: 0.2,
     resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Quanto mais o carro anda de lado, mais pontos.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
@@ -75,7 +69,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     descricao: `Comandos e dicas de ${SERRA}, jogo grátis de corrida na terra em 3D no navegador.`,
     capaTexto: `Cena do jogo ${SERRA}: um carro verde derrapa em uma estrada de terra vermelha`,
   },
-  cerejeira: {
+  'drift-no-lago': {
     categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60,
     resumo: 'Derrape entre o lago, a mata e uma vila com cerejeiras. O carro roda fácil, e quem segura a curva pontua mais.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
@@ -83,7 +77,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     descricao: `Comandos e requisitos de ${LAGO}, jogo grátis de derrapagem em 3D para computador.`,
     capaTexto: `Cena do jogo ${LAGO}: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo`,
   },
-  'mar-bravo': {
+  'resgate-no-temporal': {
     categoria: 'Aventura', genero: 'Resgate no mar', peso: 0.2,
     resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
     paraPais: 'É um salvamento no mar, e ninguém se fere. Os relâmpagos são fracos e podem ser desligados no menu de pausa.',
@@ -114,7 +108,7 @@ export interface Montagem {
   }
 }
 export const MONTAGEM: Record<Jogo, Montagem> = {
-  brasa: {
+  'defenda-o-fogo': {
     cor: '#0a0c14', barra: '#020308',
     titulo: 'torres contra monstros',
     busca: `${FOGO} é um jogo grátis de defesa de torre em 3D, direto no navegador. Construa torres, segure as ondas de monstros e não deixe o fogo apagar.`,
@@ -129,12 +123,12 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       opcoes: [{ id: 'claroes', nome: 'Clarões mais fracos' }, { id: 'vibra', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
-  poeira: {
+  'drift-na-serra': {
     cor: '#2b0f3a',
     titulo: 'corrida na terra',
     busca: `${SERRA} é um jogo grátis de corrida na terra, direto no navegador. Dê uma volta na serra, derrape nas curvas e passe a pontuação dos amigos.`,
     link: 'Dê uma volta na serra e derrape o máximo que puder. Grátis, no celular ou no computador.',
-    linkTexto: 'Carro verde levantando poeira em uma estrada de terra na serra',
+    linkTexto: 'Carro verde levantando drift-na-serra em uma estrada de terra na serra',
     capa: { nome: 'Drift<br>na Serra', frase: 'Derrape nas curvas e passe a pontuação dos amigos' },
     dicas: ['Quanto mais o carro anda de lado, mais pontos você faz.', 'Emende as curvas: os pontos chegam a valer o triplo.', 'Vire para o outro lado no meio da derrapagem, para o carro não rodar.', 'A sequência acaba se você bater ou ficar 2 segundos sem derrapar.'],
     telas: {
@@ -144,7 +138,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       opcoes: [{ id: 'ajuda', nome: 'Ajuda na direção', explica: 'Freia antes das curvas e segura o carro', ligada: true }],
     },
   },
-  cerejeira: {
+  'drift-no-lago': {
     cor: '#0d2127', barra: '#12222a',
     titulo: 'derrape ao pé da montanha',
     busca: `${LAGO} é um jogo grátis de derrapagem para computador, direto no navegador. Dê uma volta entre o lago e a montanha e passe a pontuação dos amigos.`,
@@ -158,7 +152,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       recomecar: 'Recomeçar a volta', encerrar: 'Encerrar corrida',
     },
   },
-  'mar-bravo': {
+  'resgate-no-temporal': {
     cor: '#06263d',
     titulo: 'salve os pescadores',
     busca: `${TEMPORAL} é um jogo grátis de resgate no mar. Ache os pescadores pelo sinalizador e leve todos ao farol antes do tempo acabar.`,

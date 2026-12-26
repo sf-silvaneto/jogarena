@@ -47,7 +47,7 @@ export function ResgateNoTemporal() {
         </main>
       </div>
 
-      <Tutorial jogo="mar-bravo" />
+      <Tutorial jogo="resgate-no-temporal" />
 
       <ListaDeRegras titulo="Regras do resgate" regras={regras} />
 
@@ -71,7 +71,7 @@ export function ResgateNoTemporal() {
         <a className="botao" href="/jogar/resgate-no-temporal/#direto=1">Jogar {temporal.nome}</a>
       </section>
       <ParaPais jogo={temporal} />
-      <Creditos jogo="mar-bravo" />
+      <Creditos jogo="resgate-no-temporal" />
       <Rodape />
     </>
   );

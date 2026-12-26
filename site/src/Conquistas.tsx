@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { andamento, CONQUISTAS, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/album';
 import { premioDe } from '../../jogos/avatar';
-import { arteDaConquista } from '../../jogos/cadastro';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
 import { useAlbum } from './guardados';
 import { jogos, prontos } from './jogos';
 
-const arte = (c: Conquista) => `/img/conquistas/${arteDaConquista(c.id, c.jogo)}`;
+const arte = (c: Conquista) => `/img/conquistas/${`${c.id}.svg`}`;
 const conta = (tem: number, c: Conquista) => `${tem.toLocaleString('pt-BR')} de ${c.valor.toLocaleString('pt-BR')}`;
 /** Dentro do grupo do jogo, o nome dele não precisa se repetir em cada carta. */
 const semNome = (texto: string, nome: string) => texto.replace(` em ${nome}`, '').replace(` de ${nome}`, '');
@@ -20,7 +19,7 @@ const GRUPOS: { id: Jogo | 'geral'; nome: string; lista: Conquista[] }[] = [
 /** As que faltam pouco. No celular, deixa de fora o jogo que só abre no computador. */
 export function MaisPerto() {
   const album = useAlbum(), recordes = useProgresso()?.recordes ?? {}, toque = useSoToque();
-  const lista = maisPerto(album, recordes, 3, toque ? 'cerejeira' : undefined);
+  const lista = maisPerto(album, recordes, 3, toque ? 'drift-no-lago' : undefined);
   if (!lista.length) return <p className="intro">Você já tem todas as conquistas que dá para acompanhar por aqui. Parabéns!</p>;
   return (
     <ul className="perto" role="list">

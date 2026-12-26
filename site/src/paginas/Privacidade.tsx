@@ -20,13 +20,14 @@ export function Privacidade() {
           <li>suas cartas e os dias em que você venceu desafios;</li>
           <li>seus jogos favoritos e o último que você abriu;</li>
           <li>o avatar que você montou e o apelido que escolheu;</li>
+          <li>os outros perfis deste navegador, se vocês criaram: são só seus, não têm senha e nunca vêm para nós;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
           <li>o volume do som, se ele está desligado e se você pediu menos movimento e luzes;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
         </> },
         { id: 'conta', titulo: 'Se você entrar com Google', corpo: <>
         <p>Entrar é opcional e fica em <a href="/progresso/">Meu progresso</a>. Você joga tudo sem conta. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
@@ -77,9 +78,9 @@ export function Privacidade() {
         <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de uma criança, usem o botão do ranking no aparelho dela ou escrevam para nós.</p>
         </> },
         { id: 'direitos', titulo: 'Seus direitos', corpo: <>
-        <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
+        <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias corridos. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
         <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <Email assunto="Privacidade na Jogarena" />. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
-        <p>As regras para usar o site estão nos <a href="/termos/">termos de uso</a>. Se esta página mudar, trocamos a data do começo.</p>
+        <p>As regras para usar o site estão nos <a href="/termos/">termos de uso</a>. Se esta página mudar, trocamos a data do começo. Se a mudança for importante, avisamos também na página inicial.</p>
         </> },
       ]} />
   );

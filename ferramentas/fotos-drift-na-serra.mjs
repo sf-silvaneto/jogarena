@@ -22,7 +22,7 @@ try {
       j.ir(s); for (let i = 0; i < 700; i++) { j.robo(1 / 60, true); j.desenhar(1 / 60); const e = j.estado(); if (i > (s < 100 ? 90 : 20) && (s < 100 || (Math.abs(e.angulo) > 27 && e.v > 11))) break; }
       const g = Math.sign(j.estado().angulo || 1); j.foto(foto[0] * g, foto[1], foto[2], foto[3], foto[4]);
     }, [s, foto]);
-    if (nome.endsWith('.jpg')) await escreverCapa(p, capaDe('poeira'));
+    if (nome.endsWith('.jpg')) await escreverCapa(p, capaDe('drift-na-serra'));
     if (nome.endsWith('.jpg')) { await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 }); }
     else {
       const png = (await p.screenshot()).toString('base64');

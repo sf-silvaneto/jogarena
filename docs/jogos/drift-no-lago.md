@@ -79,7 +79,7 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 - O formato do carro ainda lembra um modelo real.
 - São cerca de 60 MB na primeira visita. O navegador guarda em `jogarena-lago-v1` e apaga sozinho o que ficou velho.
 - Modelos e texturas passam por endereços `blob:`, liberados em `public/_headers` só para `/jogar/drift-no-lago/`.
-- `#direto=1` pula o mapa, `#meta=N` mostra os pontos a passar e o recorde fica em `cerejeira.recorde`.
+- `#direto=1` pula o mapa, `#meta=N` mostra os pontos a passar e o recorde fica em `drift-no-lago.recorde`.
 - **Testes:** a corrida em 3D só roda em computador com placa de vídeo. No GitHub, o teste confere o aviso, o mapa, os arquivos e a ausência de marcas. Rode `npm run testar` no computador antes de publicar mudança em Drift no Lago.
 - As fotos do portal saem de `ferramentas/fotos-drift-no-lago.mjs`.
 - Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.

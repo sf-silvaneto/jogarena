@@ -2,12 +2,13 @@
 
 // Keep compressed blobs only until Play takes them. Cache Storage survives a
 // reload even when the scene is larger than the browser's regular HTTP cache.
+const CACHE = 'jogarena-lago-v1'
 const downloads = new Map<string, Promise<Blob>>()
 async function openCache() {
   try {
-    // O endereco dos arquivos mudou em 26/12/2026: o que ficou guardado com o antigo so ocuparia espaco.
-    void caches.delete('jogarena-cerejeira-v1').catch(() => {})
-    return await caches.open('jogarena-lago-v1')
+    // O que ficou de uma versao antiga so ocuparia espaco.
+    void caches.keys().then(nomes => nomes.forEach(n => { if (n !== CACHE) void caches.delete(n) })).catch(() => {})
+    return await caches.open(CACHE)
   } catch {
     // Private browsing and some embedded contexts can disable storage.
     return undefined

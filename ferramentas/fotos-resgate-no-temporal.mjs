@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 
-const { nav, base, fechar } = await abrirTeste('mar-bravo');
+const { nav, base, fechar } = await abrirTeste('resgate-no-temporal');
 const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, cena, giro, distancia, altura da camera, mira, segundos de jogo
 const fotos = [
@@ -22,7 +22,7 @@ try {
       const b = j.botes()[0], e = j.estado(); if (cena === 'farol') j.foto(giro, dist, alt, 0, 0, mira); else if (cena === 'bote') j.foto(giro, dist, alt, b.x, b.z, mira, true); else j.foto(cena === 'popa' ? -e.rumo + .45 : giro, dist, alt, e.x, e.z, mira, cena === 'popa');
     }, [cena, giro, dist, alt, mira, seg]);
     if (nome.endsWith('.jpg')) {
-      await escreverCapa(p, capaDe('mar-bravo'));
+      await escreverCapa(p, capaDe('resgate-no-temporal'));
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

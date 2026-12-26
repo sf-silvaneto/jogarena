@@ -36,7 +36,7 @@ const UI = (() => {
   function initUI() {
     if (document.fonts) document.fonts.load('800 40px Rubik').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
-    mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
+    mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('defenda-o-fogo.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
     const mk = (seg, col) => {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((seg + 1) * 6), 3)); const idx = [];
@@ -88,7 +88,7 @@ const UI = (() => {
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
     AU.muted = SOM.comecaMudo(); AU.setVolume(SOM.volumeGeral()); U.som = SOM.ligarSom({ get mudo() { return AU.muted; }, ajustar(mudo) { if (!AU.ready) AU.unlock(); AU.setVolume(SOM.volumeGeral()); AU.setMuted(mudo); } });
-    try { G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
+    try { G.best = +localStorage.getItem('defenda-o-fogo.recorde') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -139,12 +139,12 @@ const UI = (() => {
     try { if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
   }
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
-  let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
+  let vibra = true; try { vibra = localStorage.getItem('defenda-o-fogo.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
-  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
+  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('defenda-o-fogo.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
   function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
-  function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
+  function trocarVibra() { vibra = !vibra; try { localStorage.setItem('defenda-o-fogo.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
   function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }
   function inRect(r, x, y, min = 0) {
     if (!r) return false; const m = min * (R.dpr || 1), mw = Math.max(0, m - r.w) / 2, mh = Math.max(0, m - r.h) / 2;

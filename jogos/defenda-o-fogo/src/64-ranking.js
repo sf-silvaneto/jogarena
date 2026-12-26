@@ -17,13 +17,13 @@ const RANK = (() => {
   /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/contar.ts. */
   T.contar = () => {
     if (!location.protocol.startsWith('http') || performance.now() - ultima < 60000) return;
-    ultima = performance.now(); enviar('jogadas', { jogo: 'brasa' }).catch(() => {});
+    ultima = performance.now(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
   };
   T.comecar = () => {
     const esta = ++vez; partida = null;
     if (!G.doDia || !location.protocol.startsWith('http')) return;
     // Sem internet ou com o ranking desligado, o jogo segue igual e nada aparece.
-    enviar('partidas', { jogo: 'brasa', semente: G.semente }).then(r => {
+    enviar('partidas', { jogo: 'defenda-o-fogo', semente: G.semente }).then(r => {
       if (esta !== vez || !r.ok || !r.corpo.ligado) return;
       partida = r.corpo.partida; const antigo = ler('jogarena.nome') || ler('jogarena.apelido').split(':')[1];
       nomes = (antigo ? [antigo] : []).concat(r.corpo.apelidos); i = 0; $('rk-nome').value = nomes[0];
@@ -50,7 +50,7 @@ const RANK = (() => {
           aviso(corpo.conferindo ? 'Recebemos sua pontuação. Ela só aparece depois de conferida.' : 'Você está em ' + corpo.posicao + 'º lugar hoje, com a onda ' + corpo.pontos + '. No geral, em ' + corpo.geral.posicao + 'º.');
           if (!corpo.conferindo) {
             // Este convite diz o lugar e fica no lugar do outro, que volta no proximo resultado.
-            $('rk-chamar').href = ALBUM.conviteDoRanking('brasa', corpo.posicao, corpo.pontos, corpo.dia); $('rk-chamar').hidden = false; $('desafiar').hidden = true;
+            $('rk-chamar').href = ALBUM.conviteDoRanking('defenda-o-fogo', corpo.posicao, corpo.pontos, corpo.dia); $('rk-chamar').hidden = false; $('desafiar').hidden = true;
           }
           $(corpo.conferindo ? 'rk-ver' : 'rk-chamar').focus({ preventScroll: true }); return;
         }

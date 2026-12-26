@@ -8,7 +8,7 @@ import { marca, montarAviso } from './aviso-de-originais.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 const lista = JSON.parse(ler('docs/originais/originais.json')), indice = ler('docs/originais/README.md');
-for (const id of IDS.map(i => REGRAS[i].pasta)) {
+for (const id of IDS.map(i => i)) {
   const o = lista.find(o => o.jogos.includes(id)), ficha = ler(`docs/jogos/${id}.md`);
   if (!o) { if (!ficha.includes('Feito do zero')) erros.push(`${id} nao esta em docs/originais/originais.json; se nao veio de outro jogo, escreva "Feito do zero" na ficha`); continue; }
   if (!ficha.includes(o.partida)) erros.push(`a ficha de ${id} nao diz o commit de partida ${o.partida}`);

@@ -3,7 +3,7 @@ Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDi
 
 function avisarPortal(msg) {
   if (window.parent === window) return;
-  try { window.parent.postMessage(Object.assign({ origem: 'jogarena', jogo: 'brasa' }, msg), location.origin); } catch (e) {}
+  try { window.parent.postMessage(Object.assign({ origem: 'jogarena', jogo: 'defenda-o-fogo' }, msg), location.origin); } catch (e) {}
 }
 function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.random() * 999999); }
 
@@ -12,7 +12,7 @@ function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 8640000
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
 // Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
-  const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+  const a = ALBUM.registrar('defenda-o-fogo', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
 /** Semente de um desafio que ja passou. As sorteadas ficam longe destes numeros. */
@@ -23,8 +23,8 @@ function iniciarPartida() {
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
-  G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('brasa', G.semente).meta : 0; // a onda que o painel mostra como meta
-  RANK.comecar(); RANK.contar(); ALBUM.comecou('brasa');
+  G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('defenda-o-fogo', G.semente).meta : 0; // a onda que o painel mostra como meta
+  RANK.comecar(); RANK.contar(); ALBUM.comecou('defenda-o-fogo');
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
@@ -50,8 +50,8 @@ const TELA = (() => {
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
-    if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.' + ALBUM.cartaNoConvite('brasa', +HASH.seed);
-    else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('brasa', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
+    if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.' + ALBUM.cartaNoConvite('defenda-o-fogo', +HASH.seed);
+    else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('defenda-o-fogo', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     else if (deOutroDia()) $('tela-texto').textContent = 'Desafio de outro dia: o mapa é o mesmo, mas não dá mais carta.';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
@@ -67,7 +67,7 @@ const TELA = (() => {
     $('tela-texto').textContent = G.encerrou ? 'Partida encerrada. ' + abates + (r.recorde ? ' É o seu novo recorde!' : '') : r.recorde ? 'Novo recorde! O fogo apagou, mas você foi mais longe do que nunca.' : 'O fogo apagou. ' + abates;
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : G.encerrou ? 'Você parou na onda ' + r.onda + '. Para vencer o desafio, passe da onda ' + META + '.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
-    const frase = ALBUM.fraseDoResultado('brasa', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
+    const frase = ALBUM.fraseDoResultado('defenda-o-fogo', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
     $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };

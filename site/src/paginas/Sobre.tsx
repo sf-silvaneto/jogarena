@@ -11,6 +11,7 @@ export function Sobre() {
         </> },
         { id: 'combinado', titulo: 'O nosso combinado', corpo: <ul>
           <li><strong>É grátis.</strong> Não há compra, assinatura nem propaganda.</li>
+          <li><strong>Quem paga as contas?</strong> É um projeto pessoal, mantido por Silva Neto. Se isso mudar, contamos aqui.</li>
           <li><strong>É em português,</strong> feito no Brasil.</li>
           <li><strong>Você não precisa se cadastrar.</strong> Entrar no ranking é uma escolha.</li>
           <li><strong>O endereço é um só:</strong> jogarena.pages.dev. Desconfie de cópias que peçam senha, telefone ou dinheiro.</li>

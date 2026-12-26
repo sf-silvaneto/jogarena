@@ -49,7 +49,7 @@ export function DefendaOFogo() {
         </main>
       </div>
 
-      <Tutorial jogo="brasa" />
+      <Tutorial jogo="defenda-o-fogo" />
 
       <section className="faixa torres">
         <h2>Quatro torres para defender o fogo</h2>
@@ -88,7 +88,7 @@ export function DefendaOFogo() {
         <a className="botao" href="/jogar/defenda-o-fogo/#direto=1">Jogar {fogo.nome}</a>
       </section>
       <ParaPais jogo={fogo} />
-      <Creditos jogo="brasa" />
+      <Creditos jogo="defenda-o-fogo" />
       <Rodape />
     </>
   );

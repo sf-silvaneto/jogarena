@@ -76,10 +76,13 @@ export function apagarDoAparelho(): void {
   try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.avatar', 'jogarena.avatar-em', 'jogarena.ultimo', ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
 }
 
-/** Apaga tudo o que a Jogarena guarda, menos o limite e o tempo de hoje, que são um combinado. `poupar` mantém outras chaves. */
+/** Se a chave é nossa. Os quatro últimos são códigos usados até 26/12/2026, que ainda podem estar no navegador de alguém. */
+export const daJogarena = (chave: string): boolean => ['jogarena', ...JOGOS, 'brasa', 'poeira', 'cerejeira', 'mar-bravo'].includes(chave.split('.')[0]!)
+
+/** Apaga tudo o que é de quem está jogando. Ficam o limite e o tempo de hoje, que são um combinado, e os outros perfis (site/src/outros-perfis.ts). `poupar` mantém outras chaves. */
 export function limparAparelho(poupar: string[] = []): boolean {
   try {
-    const nossas = Object.keys(localStorage).filter(c => ['jogarena', ...JOGOS].includes(c.split('.')[0]!) && !['jogarena.limite', 'jogarena.tempo', ...poupar].includes(c))
+    const nossas = Object.keys(localStorage).filter(c => daJogarena(c) && !['jogarena.limite', 'jogarena.tempo', 'jogarena.perfis', ...poupar].includes(c))
     for (const c of nossas) localStorage.removeItem(c)
     return true
   } catch { return false }

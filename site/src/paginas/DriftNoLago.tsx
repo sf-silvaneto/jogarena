@@ -46,7 +46,7 @@ export function DriftNoLago() {
         </main>
       </div>
 
-      <Tutorial jogo="cerejeira">
+      <Tutorial jogo="drift-no-lago">
         <div>
           <h3>O que precisa</h3>
           <dl>
@@ -79,7 +79,7 @@ export function DriftNoLago() {
         <a className="botao" href="/jogar/drift-no-lago/#direto=1">Jogar {lago.nome}</a>
       </section>
       <ParaPais jogo={lago} />
-      <Creditos jogo="cerejeira" />
+      <Creditos jogo="drift-no-lago" />
       <Rodape />
     </>
   );

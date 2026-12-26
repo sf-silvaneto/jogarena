@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 
-const { nav, base, fechar } = await abrirTeste('cerejeira');
+const { nav, base, fechar } = await abrirTeste('drift-no-lago');
 const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, trecho da pista, giro da camera, altura, quanto aproxima
 const fotos = [
@@ -24,7 +24,7 @@ try {
       j.foto(giro * Math.sign(e.angulo || 1), alt, perto);
     }, [s, ...foto]);
     if (nome.endsWith('.jpg')) {
-      await escreverCapa(p, capaDe('cerejeira'));
+      await escreverCapa(p, capaDe('drift-no-lago'));
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

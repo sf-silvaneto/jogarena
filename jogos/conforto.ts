@@ -2,7 +2,7 @@
 // Defenda o Fogo recebe este arquivo pela montagem; por isso, sem import aqui.
 const CALMO = 'jogarena.calmo'
 /** As opcoes da pausa de cada jogo. Quem mexe nelas depois decide so aquele jogo. */
-const DOS_JOGOS = ['brasa.claroes', 'mar-bravo.raios', 'mar-bravo.suave']
+const DOS_JOGOS = ['defenda-o-fogo.claroes', 'resgate-no-temporal.raios', 'resgate-no-temporal.suave']
 
 export function menosMovimento(): boolean {
   let v = ''

@@ -27,37 +27,37 @@ export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
 export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
 /** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim. */
 export type Feitos = Record<string, number>
-const FOGO = REGRAS.brasa.nome, SERRA = REGRAS.poeira.nome, LAGO = REGRAS.cerejeira.nome, TEMPORAL = REGRAS['mar-bravo'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome
 export const CONQUISTAS: Conquista[] = [
-  { id: 'brasa-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'brasa' },
-  { id: 'brasa-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'brasa', mede: 'chefes' },
-  { id: 'brasa-10', nome: 'Guarda da brasa', como: `Chegue à onda 10 em ${FOGO}`, nivel: 2, valor: 10, jogo: 'brasa' },
-  { id: 'brasa-abates', nome: 'Chuva de flechas', como: `Derrote 150 monstros em uma partida de ${FOGO}`, nivel: 2, valor: 150, jogo: 'brasa', mede: 'abates' },
-  { id: 'brasa-20', nome: 'Fogo que não apaga', como: `Chegue à onda 20 em ${FOGO}`, nivel: 3, valor: 20, jogo: 'brasa' },
-  { id: 'brasa-intacto', nome: 'Lampião inteiro', como: `Passe as 5 primeiras ondas de ${FOGO} sem deixar nenhum monstro chegar ao fogo`, nivel: 3, valor: 5, jogo: 'brasa', mede: 'limpas' },
-  { id: 'brasa-chefes', nome: 'Três cabeças', como: `Derrote 3 chefes na mesma partida de ${FOGO}`, nivel: 3, valor: 3, jogo: 'brasa', mede: 'chefes' },
-  { id: 'brasa-30', nome: 'Rei da fogueira', como: `Chegue à onda 30 em ${FOGO}`, nivel: 4, valor: 30, jogo: 'brasa' },
-  { id: 'poeira-volta', nome: 'Bandeirada', como: `Complete uma volta em ${SERRA}`, nivel: 1, valor: 1, jogo: 'poeira', mede: 'volta' },
-  { id: 'poeira-bronze', nome: 'Bronze na serra', como: `Faça 4 mil pontos em ${SERRA}`, nivel: 1, valor: 4000, jogo: 'poeira' },
-  { id: 'poeira-combo', nome: 'Zigue-zague', como: `Emende derrapadas até o x3 em ${SERRA}`, nivel: 2, valor: 3, jogo: 'poeira', mede: 'combo' },
-  { id: 'poeira-prata', nome: 'Prata na serra', como: `Faça 10 mil pontos em ${SERRA}`, nivel: 2, valor: 10000, jogo: 'poeira' },
-  { id: 'poeira-metros', nome: 'Pneu fumegante', como: `Derrape mil metros em uma volta de ${SERRA}`, nivel: 3, valor: 1000, jogo: 'poeira', mede: 'metros' },
-  { id: 'poeira-ouro', nome: 'Ouro na serra', como: `Faça 18 mil pontos em ${SERRA}`, nivel: 3, valor: 18000, jogo: 'poeira' },
-  { id: 'poeira-mestre', nome: 'Volante de ouro', como: `Faça 28 mil pontos em ${SERRA}`, nivel: 4, valor: 28000, jogo: 'poeira' },
-  { id: 'cerejeira-volta', nome: 'Passeio no lago', como: `Complete uma volta em ${LAGO}`, nivel: 1, valor: 1, jogo: 'cerejeira', mede: 'volta' },
-  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: `Faça 4 mil pontos em ${LAGO}`, nivel: 1, valor: 4000, jogo: 'cerejeira' },
-  { id: 'cerejeira-combo', nome: 'Dança das pétalas', como: `Emende derrapadas até o x3 em ${LAGO}`, nivel: 2, valor: 3, jogo: 'cerejeira', mede: 'combo' },
-  { id: 'cerejeira-prata', nome: 'Prata no lago', como: `Faça 10 mil pontos em ${LAGO}`, nivel: 2, valor: 10000, jogo: 'cerejeira' },
-  { id: 'cerejeira-limpa', nome: 'Sem um arranhão', como: `Complete a volta de ${LAGO} com 4 mil pontos, sem bater nem voltar para a pista`, nivel: 3, valor: 4000, jogo: 'cerejeira', mede: 'limpa' },
-  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: `Faça 18 mil pontos em ${LAGO}`, nivel: 3, valor: 18000, jogo: 'cerejeira' },
-  { id: 'cerejeira-mestre', nome: 'Taça da cerejeira', como: `Faça 28 mil pontos em ${LAGO}`, nivel: 4, valor: 28000, jogo: 'cerejeira' },
-  { id: 'mar-bronze', nome: 'Primeiro farol', como: `Leve 5 pescadores ao farol em ${TEMPORAL}`, nivel: 1, valor: 5, jogo: 'mar-bravo' },
-  { id: 'mar-cheio', nome: 'Barco cheio', como: `Leve 4 pescadores de uma só vez em ${TEMPORAL}`, nivel: 1, valor: 1, jogo: 'mar-bravo', mede: 'cheias' },
-  { id: 'mar-prata', nome: 'Porto seguro', como: `Leve 10 pescadores ao farol em ${TEMPORAL}`, nivel: 2, valor: 10, jogo: 'mar-bravo' },
-  { id: 'mar-tarde', nome: 'Em cima da hora', como: `Entregue alguém no farol com menos de 10 segundos no relógio em ${TEMPORAL}`, nivel: 2, valor: 1, jogo: 'mar-bravo', mede: 'noFim' },
-  { id: 'mar-frota', nome: 'Lotação total', como: `Encha o barco e volte ao farol 3 vezes na mesma partida de ${TEMPORAL}`, nivel: 3, valor: 3, jogo: 'mar-bravo', mede: 'cheias' },
-  { id: 'mar-ouro', nome: 'Dono do temporal', como: `Leve 16 pescadores ao farol em ${TEMPORAL}`, nivel: 3, valor: 16, jogo: 'mar-bravo' },
-  { id: 'mar-lenda', nome: 'Lenda do farol', como: `Leve 20 pescadores ao farol em ${TEMPORAL}`, nivel: 4, valor: 20, jogo: 'mar-bravo' },
+  { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
+  { id: 'defenda-o-fogo-10', nome: 'Guarda do fogo', como: `Chegue à onda 10 em ${FOGO}`, nivel: 2, valor: 10, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-abates', nome: 'Chuva de flechas', como: `Derrote 150 monstros em uma partida de ${FOGO}`, nivel: 2, valor: 150, jogo: 'defenda-o-fogo', mede: 'abates' },
+  { id: 'defenda-o-fogo-20', nome: 'Fogo que não apaga', como: `Chegue à onda 20 em ${FOGO}`, nivel: 3, valor: 20, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-intacto', nome: 'Lampião inteiro', como: `Passe as 5 primeiras ondas de ${FOGO} sem deixar nenhum monstro chegar ao fogo`, nivel: 3, valor: 5, jogo: 'defenda-o-fogo', mede: 'limpas' },
+  { id: 'defenda-o-fogo-chefes', nome: 'Três cabeças', como: `Derrote 3 chefes na mesma partida de ${FOGO}`, nivel: 3, valor: 3, jogo: 'defenda-o-fogo', mede: 'chefes' },
+  { id: 'defenda-o-fogo-30', nome: 'Rei da fogueira', como: `Chegue à onda 30 em ${FOGO}`, nivel: 4, valor: 30, jogo: 'defenda-o-fogo' },
+  { id: 'drift-na-serra-volta', nome: 'Bandeirada', como: `Complete uma volta em ${SERRA}`, nivel: 1, valor: 1, jogo: 'drift-na-serra', mede: 'volta' },
+  { id: 'drift-na-serra-bronze', nome: 'Bronze na serra', como: `Faça 4 mil pontos em ${SERRA}`, nivel: 1, valor: 4000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-combo', nome: 'Zigue-zague', como: `Emende derrapadas até o x3 em ${SERRA}`, nivel: 2, valor: 3, jogo: 'drift-na-serra', mede: 'combo' },
+  { id: 'drift-na-serra-prata', nome: 'Prata na serra', como: `Faça 10 mil pontos em ${SERRA}`, nivel: 2, valor: 10000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-metros', nome: 'Pneu fumegante', como: `Derrape mil metros em uma volta de ${SERRA}`, nivel: 3, valor: 1000, jogo: 'drift-na-serra', mede: 'metros' },
+  { id: 'drift-na-serra-ouro', nome: 'Ouro na serra', como: `Faça 18 mil pontos em ${SERRA}`, nivel: 3, valor: 18000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-mestre', nome: 'Volante de ouro', como: `Faça 28 mil pontos em ${SERRA}`, nivel: 4, valor: 28000, jogo: 'drift-na-serra' },
+  { id: 'drift-no-lago-volta', nome: 'Passeio no lago', como: `Complete uma volta em ${LAGO}`, nivel: 1, valor: 1, jogo: 'drift-no-lago', mede: 'volta' },
+  { id: 'drift-no-lago-bronze', nome: 'Bronze no lago', como: `Faça 4 mil pontos em ${LAGO}`, nivel: 1, valor: 4000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-combo', nome: 'Dança das pétalas', como: `Emende derrapadas até o x3 em ${LAGO}`, nivel: 2, valor: 3, jogo: 'drift-no-lago', mede: 'combo' },
+  { id: 'drift-no-lago-prata', nome: 'Prata no lago', como: `Faça 10 mil pontos em ${LAGO}`, nivel: 2, valor: 10000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-limpa', nome: 'Sem um arranhão', como: `Complete a volta de ${LAGO} com 4 mil pontos, sem bater nem voltar para a pista`, nivel: 3, valor: 4000, jogo: 'drift-no-lago', mede: 'limpa' },
+  { id: 'drift-no-lago-ouro', nome: 'Ouro no lago', como: `Faça 18 mil pontos em ${LAGO}`, nivel: 3, valor: 18000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-mestre', nome: 'Taça do lago', como: `Faça 28 mil pontos em ${LAGO}`, nivel: 4, valor: 28000, jogo: 'drift-no-lago' },
+  { id: 'resgate-no-temporal-bronze', nome: 'Primeiro farol', como: `Leve 5 pescadores ao farol em ${TEMPORAL}`, nivel: 1, valor: 5, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-cheio', nome: 'Barco cheio', como: `Leve 4 pescadores de uma só vez em ${TEMPORAL}`, nivel: 1, valor: 1, jogo: 'resgate-no-temporal', mede: 'cheias' },
+  { id: 'resgate-no-temporal-prata', nome: 'Porto seguro', como: `Leve 10 pescadores ao farol em ${TEMPORAL}`, nivel: 2, valor: 10, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-tarde', nome: 'Em cima da hora', como: `Entregue alguém no farol com menos de 10 segundos no relógio em ${TEMPORAL}`, nivel: 2, valor: 1, jogo: 'resgate-no-temporal', mede: 'noFim' },
+  { id: 'resgate-no-temporal-frota', nome: 'Lotação total', como: `Encha o barco e volte ao farol 3 vezes na mesma partida de ${TEMPORAL}`, nivel: 3, valor: 3, jogo: 'resgate-no-temporal', mede: 'cheias' },
+  { id: 'resgate-no-temporal-ouro', nome: 'Dono do temporal', como: `Leve 16 pescadores ao farol em ${TEMPORAL}`, nivel: 3, valor: 16, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-lenda', nome: 'Lenda do farol', como: `Leve 20 pescadores ao farol em ${TEMPORAL}`, nivel: 4, valor: 20, jogo: 'resgate-no-temporal' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -105,19 +105,19 @@ export function desafioDe(jogo: Jogo, dia: number): { meta: number; largada: num
   const { metas, passo, largadaMuda } = REGRAS[jogo]
   return { meta: metas[(dia + passo) % 4]!, largada: largadaMuda ? ((dia * 5 + passo) % 7) / 7 : 0 }
 }
-export const lerValor = (jogo: Jogo, n: number): string => jogo === 'brasa' ? `onda ${n}` : `${n.toLocaleString('pt-BR')} ${REGRAS[jogo].unidade[n === 1 ? 0 : 1]}`
+export const lerValor = (jogo: Jogo, n: number): string => jogo === 'defenda-o-fogo' ? `onda ${n}` : `${n.toLocaleString('pt-BR')} ${REGRAS[jogo].unidade[n === 1 ? 0 : 1]}`
 /** No convite de um amigo para o desafio de hoje: a meta que da a carta, que nao e a marca do amigo. Vazio em outro dia. */
 export function cartaNoConvite(jogo: Jogo, dia: number): string {
   if (!dia || dia !== diaDeHoje()) return ''
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
-  return ` ${jogo === 'brasa' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
+  return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
 }
 /** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
 export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo: string; texto: string } | null {
   const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
-  if (amigo) return { titulo: jogo === 'brasa' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'mar-bravo' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'brasa' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'resgate-no-temporal' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
   if (!dia) return null
-  return { titulo: jogo === 'brasa' ? `Chegue à ${alvo}` : jogo === 'mar-bravo' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+  return { titulo: jogo === 'defenda-o-fogo' ? `Chegue à ${alvo}` : jogo === 'resgate-no-temporal' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
 }
 const paraWhatsApp = (texto: string): string => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */
@@ -126,18 +126,18 @@ const avisoDeAparelho = (jogo: Jogo): string => REGRAS[jogo].onde.celular ? '' :
 export const conviteDoFogo = (onda: number, semente: number): string =>
   paraWhatsApp(`Cheguei à onda ${onda} no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/defenda-o-fogo/#semente=${semente}&meta=${onda}`)
 /** Convite das corridas. */
-export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, dia: number | null): string {
-  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${REGRAS[jogo].pasta}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
+export function conviteDaCorrida(jogo: 'drift-na-serra' | 'drift-no-lago', pontos: number, dia: number | null): string {
+  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
 }
 
 /** Convite do Resgate no Temporal. Com o dia, quem recebe encontra os mesmos botes no comeco. */
 export const conviteDoMar = (salvos: number, dia: number | null): string =>
-  paraWhatsApp(`Resgatei ${lerValor('mar-bravo', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
+  paraWhatsApp(`Resgatei ${lerValor('resgate-no-temporal', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
 
 /** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
 export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
-  const link = `https://jogarena.pages.dev/jogar/${REGRAS[jogo].pasta}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
-  return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
+  const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'defenda-o-fogo' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
+  return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'defenda-o-fogo' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
 }
 
 let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
@@ -161,7 +161,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
 type Marcas = Partial<Record<Jogo, number>>
-const OUROS = ['brasa-20', 'poeira-ouro', 'cerejeira-ouro', 'mar-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro']
 const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {
@@ -227,7 +227,7 @@ export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
 /** O que dizer no resultado; vazio quando nao ha novidade. */
 export function fraseDoResultado(jogo: Jogo, r: Resultado): string {
   const partes: string[] = []
-  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'brasa' ? `chegue à onda ${r.meta}` : jogo === 'mar-bravo' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
+  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'defenda-o-fogo' ? `chegue à onda ${r.meta}` : jogo === 'resgate-no-temporal' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
   if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.length > 4 ? `${r.novas.slice(0, 3).join(', ')} e mais ${r.novas.length - 3}` : r.novas.join(', ')}.`)
   return partes.join(' ')
 }

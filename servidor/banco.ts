@@ -47,10 +47,10 @@ const tabelas = [
     dia INTEGER NOT NULL, jogador TEXT NOT NULL, apelido TEXT NOT NULL, onda INTEGER NOT NULL, segundos INTEGER NOT NULL, quando INTEGER NOT NULL, situacao TEXT NOT NULL, PRIMARY KEY (dia, jogador)
   ) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS aparencias (dia INTEGER NOT NULL, jogador TEXT NOT NULL, avatar TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
-  `INSERT OR IGNORE INTO rodadas (id, dia, jogo, inicio, usada) SELECT id, dia, 'brasa', inicio, usada FROM partidas`,
+  `INSERT OR IGNORE INTO rodadas (id, dia, jogo, inicio, usada) SELECT id, dia, 'defenda-o-fogo', inicio, usada FROM partidas`,
   `INSERT OR IGNORE INTO perfis (jogador, apelido, avatar, visto, removida) SELECT jogador, apelido, COALESCE(avatar, ''), dia - 358, situacao = 'removida' FROM pontos LEFT JOIN aparencias USING (dia, jogador) ORDER BY dia DESC`,
   `INSERT OR IGNORE INTO resultados (dia, jogo, jogador, pontos, valor, segundos, quando, situacao)
-    SELECT dia, 'brasa', jogador, onda, MIN(200, onda * 100 / CASE dia % 4 WHEN 0 THEN 5 WHEN 2 THEN 7 ELSE 6 END), segundos, quando, CASE situacao WHEN 'valida' THEN 'aceita' ELSE situacao END FROM pontos`,
+    SELECT dia, 'defenda-o-fogo', jogador, onda, MIN(200, onda * 100 / CASE dia % 4 WHEN 0 THEN 5 WHEN 2 THEN 7 ELSE 6 END), segundos, quando, CASE situacao WHEN 'valida' THEN 'aceita' ELSE situacao END FROM pontos`,
   `DELETE FROM partidas`, `DELETE FROM pontos`, `DELETE FROM aparencias`,
   // Partidas começadas de cada jogo, somadas por dia, semana, mês, ano e desde o começo.
   `CREATE TABLE IF NOT EXISTS jogadas (
@@ -64,6 +64,11 @@ const tabelas = [
   // Progresso à espera do outro aparelho. "ate" é a hora em que o código deixa de valer.
   `CREATE TABLE IF NOT EXISTS codigos (codigo TEXT PRIMARY KEY, progresso TEXT NOT NULL, ate INTEGER NOT NULL) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS codigos_ate ON codigos (ate)`,
+  // Até 26/12/2026 os jogos tinham outros códigos. O que estava guardado com eles passa para os de hoje. Dá para tirar daqui depois de uns dias no ar.
+  ...(['rodadas.jogo', 'resultados.jogo', 'recordes.lista', 'jogadas.jogo'].map(x => x.split('.') as [string, string])).map(([tabela, coluna]) =>
+    `UPDATE OR IGNORE ${tabela} SET ${coluna} = CASE ${coluna} WHEN 'brasa' THEN 'defenda-o-fogo' WHEN 'poeira' THEN 'drift-na-serra' WHEN 'cerejeira' THEN 'drift-no-lago' ELSE 'resgate-no-temporal' END WHERE ${coluna} IN ('brasa', 'poeira', 'cerejeira', 'mar-bravo')`),
+  `UPDATE contas SET progresso = replace(replace(replace(replace(replace(progresso, '"brasa', '"defenda-o-fogo'), '"poeira', '"drift-na-serra'), '"cerejeira', '"drift-no-lago'), '"mar-bravo', '"resgate-no-temporal'), '"mar-', '"resgate-no-temporal-')
+    WHERE progresso LIKE '%"brasa%' OR progresso LIKE '%"poeira%' OR progresso LIKE '%"cerejeira%' OR progresso LIKE '%"mar-%'`,
   // Contagem por conexão. A chave é embaralhada com o sal do dia, que é apagado no dia seguinte.
   `CREATE TABLE IF NOT EXISTS sais (dia INTEGER PRIMARY KEY, sal TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS limites (

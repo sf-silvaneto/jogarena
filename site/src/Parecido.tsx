@@ -8,7 +8,7 @@ export function Parecido() {
     const atual = location.pathname, certo = atual.toLowerCase();
     if (certo !== atual) fetch(certo, { method: 'HEAD' }).then(r => { if (r.ok) location.replace(certo + location.search + location.hash); }).catch(() => {});
     // Sem as palavras curtas, que todos os nomes têm: "drift-serra" ainda acha Drift na Serra.
-    const partes = certo.split(/[^a-z0-9]+/).filter(p => p.length > 3), nota = (j: JogoPronto) => j.pasta.split('-').filter(p => p.length > 3 && partes.includes(p)).length;
+    const partes = certo.split(/[^a-z0-9]+/).filter(p => p.length > 3), nota = (j: JogoPronto) => j.id.split('-').filter(p => p.length > 3 && partes.includes(p)).length;
     const melhor = [...prontos].sort((a, b) => nota(b) - nota(a))[0];
     if (melhor && nota(melhor)) mostrar(melhor);
   }, []);

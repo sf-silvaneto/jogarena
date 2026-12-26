@@ -12,8 +12,8 @@ catch { console.error('Falta o playwright-core. Rode: npm install'); process.exi
 
 export const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml' };
-export async function abrirTeste(jogo = 'poeira') {
-  const pasta = join(raiz, 'jogos', REGRAS[jogo].pasta, 'teste');
+export async function abrirTeste(jogo = 'drift-na-serra') {
+  const pasta = join(raiz, 'jogos', jogo, 'teste');
   /** O que os jogos mandaram ao ranking. */
   const envios = [];
   const servidor = createServer((q, r) => {

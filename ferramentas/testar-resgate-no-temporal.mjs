@@ -26,7 +26,7 @@ function regras() {
   console.log('ok  resgate-no-temporal: regras do resgate');
 }
 
-const { nav, base, envios, fechar } = await abrirTeste('mar-bravo');
+const { nav, base, envios, fechar } = await abrirTeste('resgate-no-temporal');
 const estado = p => p.evaluate(() => __mar.estado());
 const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __mar.avancar(1 / 30); __mar.desenhar(1 / 30); }, seg);
 async function abrir(viewport, celular, hash = '', antes) {
@@ -62,7 +62,7 @@ async function partida(nome, viewport, celular) {
   await clicar('#continuar'); await p.evaluate(() => __mar.robo(200)); await passar(p, .6); e = await estado(p); exigir(e.fase === 'fim' && e.salvos >= 6, 'a partida nao terminou bem: ' + JSON.stringify(e));
   await conferirTela(p, nome + ' fim', '#tela button, #tela a'); await p.screenshot({ path: join(fotos, `mar-${nome}-4-fim.png`) });
   exigir(await p.textContent('#titulo') === `${e.salvos} pescadores` && decodeURIComponent(await p.getAttribute('#desafiar', 'href')).endsWith(`/jogar/resgate-no-temporal/#meta=${e.salvos}`), 'resultado ou convite errado');
-  exigir(await p.evaluate(() => localStorage.getItem('mar-bravo.recorde')) === String(e.salvos), 'o recorde nao ficou guardado');
+  exigir(await p.evaluate(() => localStorage.getItem('resgate-no-temporal.recorde')) === String(e.salvos), 'o recorde nao ficou guardado');
   await clicar('#jogar'); await passar(p, .2); const nova = await estado(p); exigir(nova.fase === 'jogo' && nova.salvos === 0 && nova.resta > 148, 'jogar de novo nao zerou'); await fim(); console.log(`ok  resgate-no-temporal ${nome}: ${e.salvos} pescadores`);
 }
 async function telas() {
@@ -84,10 +84,10 @@ async function dia() { // mesmos botes para todos, vencer da a carta, e o link d
   { const o = await abrir({ width: 320, height: 568 }, true, `&dia=${hoje}&meta=12`); await conferirTela(o.p, 'convite do dia', '#tela button, #tela a'); await o.p.screenshot({ path: join(fotos, 'mar-convite.png') }); await o.fim(); }
   await conferirTela(a.p, 'desafio', PAINEL); exigir(/^de [4-7]$/.test(await a.p.textContent('#rotulo')) && await b.p.textContent('#rotulo') === 'de 4', 'a meta nao aparece no placar'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-1.png') });
   for (const o of [a, c]) { await o.p.evaluate(() => __mar.robo(200)); await passar(o.p, .6); exigir((await estado(o.p)).fase === 'fim', 'o desafio nao terminou'); }
-  const n = (await estado(a.p)).salvos; exigir((await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(v => localStorage.getItem('mar-bravo.desafio') === v, `${hoje}:${n}`), 'a vitoria do dia nao foi guardada');
-  await entrarNoRanking(a.p, 'mar-bravo', n, envios, fotos); exigir(envios.filter(e => e.rota === 'partidas').every(e => e.corpo.semente === hoje), 'desafio de outro dia falou com o ranking');
+  const n = (await estado(a.p)).salvos; exigir((await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(v => localStorage.getItem('resgate-no-temporal.desafio') === v, `${hoje}:${n}`), 'a vitoria do dia nao foi guardada');
+  await entrarNoRanking(a.p, 'resgate-no-temporal', n, envios, fotos); exigir(envios.filter(e => e.rota === 'partidas').every(e => e.corpo.semente === hoje), 'desafio de outro dia falou com o ranking');
   await conferirTela(a.p, 'desafio fim', '#tela button, #tela a'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-2.png') }); exigir(decodeURIComponent(await a.p.getAttribute('#desafiar', 'href')).endsWith(`#meta=${n}&dia=${hoje}`), 'o convite nao leva o dia');
-  exigir(await c.p.evaluate(() => !localStorage.getItem('mar-bravo.desafio')), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log('ok  resgate-no-temporal: desafio do dia e ranking');
+  exigir(await c.p.evaluate(() => !localStorage.getItem('resgate-no-temporal.desafio')), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log('ok  resgate-no-temporal: desafio do dia e ranking');
 }
 async function pedras() { // bater no farol ou no costao so segura o barco
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.keyboard.down('ArrowUp');
@@ -103,8 +103,8 @@ async function limite() {
 }
 async function noMeio() { // recomecar guarda quem ja chegou ao farol
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.evaluate(() => { for (let i = 0; i < 140 && !__mar.estado().salvos; i++) __mar.robo(1); }); const n = (await estado(p)).salvos; exigir(n > 0, 'o piloto nao salvou ninguem');
-  await p.evaluate(() => __mar.solo()); await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('p'); await p.click('#recomecar'); const e = await estado(p); exigir(e.salvos === 0 && await p.evaluate(() => Number(localStorage.getItem('mar-bravo.recorde'))) === n, 'recomecar perdeu os pescadores'); 
-  await p.evaluate(() => { localStorage.setItem('jogarena.mudo', ''); localStorage.setItem('brasa.mudo', '1'); }); await p.reload(); await p.waitForFunction(() => window.__mar, null, { timeout: 90000 }); await p.click('#jogar');
+  await p.evaluate(() => __mar.solo()); await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('p'); await p.click('#recomecar'); const e = await estado(p); exigir(e.salvos === 0 && await p.evaluate(() => Number(localStorage.getItem('resgate-no-temporal.recorde'))) === n, 'recomecar perdeu os pescadores'); 
+  await p.evaluate(() => { localStorage.setItem('jogarena.mudo', ''); localStorage.setItem('jogarena.mudo', '1'); }); await p.reload(); await p.waitForFunction(() => window.__mar, null, { timeout: 90000 }); await p.click('#jogar');
   const recado = await p.evaluate(() => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:845:0`); __mar.avancar(1 / 30); return document.getElementById('aviso-tempo')?.textContent; }); exigir(recado === 'Falta 1 minuto para o limite de hoje', 'nao avisou o limite: ' + recado);
   await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som desligado em outro jogo nao valeu'); await conferirVolume(p, exigir); for (const [antigo, novo] of [['médio', '65%'], ['50', '50%'], ['nada', '100%']]) { await p.evaluate(v => localStorage.setItem('jogarena.volume', v), antigo); await p.reload(); await p.waitForFunction(() => window.__mar, null, { timeout: 90000 }); exigir(await p.textContent('#som-inicio') === 'Som: ' + novo, `a abertura nao entende o volume guardado ${antigo}`); } await fim(); console.log('ok  resgate-no-temporal: recomecar guarda o resultado, aviso e som');
 }
@@ -114,7 +114,7 @@ async function erro() { // erro no meio guarda os pescadores; e bote buscado por
   exigir(viu, 'o bote sumiu sem explicacao'); await passar(p, .1); await conferirTela(p, 'recado do bote', '.placar, #recado, #resta, #pausar'); await p.screenshot({ path: join(fotos, 'mar-outro-barco.png') }); await fim();
   const c = await nav.newContext({ viewport: { width: 320, height: 568 } }), q = await c.newPage(); await q.goto(base); await q.waitForFunction(() => window.__mar, null, { timeout: 90000 }); await q.click('#jogar'); await q.waitForFunction(() => __mar.estado().fase === 'jogo', null, { timeout: 60000 });
   const n = await q.evaluate(() => { for (let i = 0; i < 140 && !__mar.estado().salvos; i++) __mar.robo(1); return __mar.estado().salvos; }); exigir(n > 0, 'o piloto nao salvou ninguem');
-  await erroNoMeio(q, join(fotos, 'erro-mar.png')); exigir(await q.evaluate(() => Number(localStorage.getItem('mar-bravo.recorde'))) >= n, 'o erro perdeu os pescadores'); await c.close(); console.log('ok  resgate-no-temporal: erro avisa e outro barco e explicado');
+  await erroNoMeio(q, join(fotos, 'erro-mar.png')); exigir(await q.evaluate(() => Number(localStorage.getItem('resgate-no-temporal.recorde'))) >= n, 'o erro perdeu os pescadores'); await c.close(); console.log('ok  resgate-no-temporal: erro avisa e outro barco e explicado');
 }
 async function controle() {
   const { p, fim } = await abrir({ width: 1280, height: 720 }, false, '', () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; });
