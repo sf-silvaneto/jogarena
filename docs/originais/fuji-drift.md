@@ -24,7 +24,18 @@
 | Imagens | Mesmas medidas em pixels nas amostras, com mais compressão: de 183 para 90 MB |
 | Relevo do asfalto, da terra e do concreto | Foi o que mais perdeu na compressão, medido no arquivo; na tela não aparece |
 
-Como foi visto: a mesma corrida, em cinco pontos da pista e em 1920x1080, com as nossas imagens e com as originais. A diferença ficou pouco acima da que o vento nas plantas já causa entre duas capturas nossas, e lado a lado não se nota. Falta olhar em tela 4K, onde a compressão poderia aparecer.
+Como foi visto: a mesma corrida, em cinco pontos da pista e em 1920x1080, com as nossas imagens e com as originais. A diferença ficou pouco acima da que o vento nas plantas já causa entre duas capturas nossas, e lado a lado não se nota.
+
+**Com o original rodando (#102):** a mesma volta do piloto automático, no site deles e no nosso, em quatro pontos da pista, em Full HD e em 4K. A nitidez é igual, também de perto no chão, que foi a imagem mais comprimida.
+
+| Ponto da volta | Detalhe da imagem, nosso | Original |
+| --- | --- | --- |
+| 12 s | 3,71 | 3,70 |
+| 34 s | 2,50 | 2,66 |
+| 58 s | 3,60 | 3,58 |
+| 95 s | 5,17 | 5,04 |
+
+Medido em 4K: quanto cada linha da imagem difere da de cima. Mais alto é mais detalhe. As cenas ficam a poucos metros uma da outra, então diferenças pequenas são esperadas. Os dois jogos desenham no máximo 2,3 milhões de pontos e ampliam para 4K, por isso uma tela maior não mostra mais defeito. O nosso baixa cerca de 90 MB; o deles, 170 MB.
 
 ## O que tiramos de propósito
 
