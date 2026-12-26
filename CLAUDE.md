@@ -10,7 +10,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 2. `docs/jogos/<id>.md`: a ficha de cada jogo, com origem, mudanças, pendências e código. `docs/tecnica.md`: o portal e as peças comuns.
 3. `docs/escopo.md`: o que entra e o que não entra em cada etapa.
 4. `docs/marca.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
-5. `docs/decisoes.md`: o que foi decidido e por quê. `docs/novo-jogo.md`: as oito fases de um jogo, do bruto ao ar; siga na ordem e não pule a pergunta do fim de cada uma.
+5. `docs/decisoes.md`: o que foi decidido e por quê. `docs/novo-jogo.md`: as oito fases de um jogo, do bruto ao ar; siga na ordem e não pule a pergunta do fim de cada uma. `docs/padrao-dos-jogos.md`: como cada tela, comando, som e conquista deve ser, e onde cadastrar o jogo; leia antes de criar um jogo ou mexer em tela comum.
 6. `docs/analise-2026-12-24.md`: decisões do Silvestre sobre vários jogos e compatibilidade (celular, computador e controle, com selos e filtros), análise do escopo e teste dos candidatos Blue Velocity e Fuji Drift. Sugestões ali não são decisões aprovadas.
 7. `docs/analise-site-2026-12-24.md`: análise somente leitura do site no ar em janela retrato, com erros confirmados, problemas prováveis, melhorias sugeridas e ordem recomendada. Sugestões ali não são decisões aprovadas; janela larga, paisagem e controle real ainda precisam de teste.
 

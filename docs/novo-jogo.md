@@ -1,6 +1,8 @@
 # Do jogo bruto à Jogarena
 
-O caminho de todo jogo, em oito fases. Cada fase termina com uma pergunta: **só passe adiante se a resposta for sim.** Parar cedo é barato; descobrir o problema com o jogo pronto é caro.
+O caminho de todo jogo, em oito fases. Aqui está **a ordem**; como cada tela, botão, som e conquista deve ficar, e onde cadastrar o jogo, está em [padrao-dos-jogos.md](padrao-dos-jogos.md).
+
+Cada fase termina com uma pergunta: **só passe adiante se a resposta for sim.** Parar cedo é barato; descobrir o problema com o jogo pronto é caro.
 
 | Fase | O que acontece | Sai daqui com |
 | --- | --- | --- |
@@ -58,9 +60,9 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 
 ## Fase 2: base rodando
 
-- [ ] Nome conferido: nenhum outro jogo com ele, curto e em português. Trocar depois de publicar quebra links e apaga recordes
-- [ ] `<id>` escolhido, curto e sem acento. Aparece no endereço para sempre
-- [ ] `jogos/<id>/` com `index.html`, `src/` e `tsconfig.json`, em TypeScript
+- [ ] Nome conferido: nenhum outro jogo com ele, curto, em português e dizendo o que se faz
+- [ ] `<id>` escolhido, curto e sem acento. É para sempre: trocar quebra os convites enviados e apaga recordes
+- [ ] `jogos/<id>/` com `index.html`, `src/` e `tsconfig.json`, em TypeScript, a partir de `jogos/mar-bravo/`
 - [ ] `ferramentas/construir-<id>.mjs`, chamado em `construir` e `construir:teste` no `package.json`
 - [ ] Pastas geradas no `.gitignore`
 - [ ] Aviso de licença em `public/licencas.txt` e no começo do `index.html`
@@ -85,7 +87,7 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 - [ ] Pausa ao trocar de aba e quando o controle em uso desconecta (`jogos/controle-caiu.ts`)
 
 **Desempenho**
-- [ ] Aviso "Carregando <jogo>…" com movimento, até o jogo aparecer
+- [ ] Tela de carregamento com a arte do jogo, até ele aparecer
 - [ ] A qualidade cai sozinha em aparelho fraco
 - [ ] Mensagem clara quando o navegador não consegue abrir
 
@@ -96,7 +98,7 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 
 ## Fase 4: cara da Jogarena
 
-Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo lugar. As regras estão em [marca.md](marca.md).
+Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo lugar. O detalhe de cada tela está em [padrao-dos-jogos.md](padrao-dos-jogos.md); cores, letra e voz, em [marca.md](marca.md).
 
 - [ ] Nome curto, que combine com os outros
 - [ ] Fala como amigo: direto, sem gíria forçada, sem pressão e sem culpa por parar
@@ -107,7 +109,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Setinha do mouse escondida na partida, se o jogo não usa o mouse
 - [ ] Resumo e tutorial em `jogos/tutoriais.json`, que abre sozinho só na primeira vez, em versão curta (`primeira` e `essenciais`), e a meta do dia à vista durante a partida
 - [ ] Ranking do jogo na página dele (`RankingDoJogo`) e na tela de resultado (`ranking.md`)
-- [ ] Limite de tempo do dia respeitado (copie `jogos/poeira/src/tempo.ts`)
+- [ ] Limite de tempo do dia respeitado (importe `jogos/poeira/src/tempo.ts`)
 - [ ] Sem sorteio, raridade, contagem para apressar ou prêmio que se perde
 - [ ] Figurinha e capas mostram o jogo de verdade, com uma cena de ação
 
@@ -115,6 +117,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 
 ## Fase 5: portal
 
+- [ ] Todo arquivo da tabela [Onde cadastrar](padrao-dos-jogos.md#onde-cadastrar) cita o jogo; o teste dos documentos lista o que faltou
 - [ ] Começa direto com `#direto=1`, sem outro botão "Jogar"
 - [ ] Recorde em `<id>.recorde`
 - [ ] Ao começar: `contarJogada('<id>')` e `comecou('<id>')`. Ao terminar: `registrar(...)` e a frase de carta nova
@@ -125,10 +128,12 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts`. O rodapé não lista jogos
 - [ ] `paraPais` em `site/src/jogos.ts`: uma ou duas frases sobre o que aparece no jogo, para os pais decidirem
 - [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e o jogo em `ferramentas/tela-de-carga.mjs`
-- [ ] Desafio do dia: meta e conquistas em `jogos/album.ts`, com os quatro níveis, o desenho de cada uma em `ferramentas/desenhar-conquistas.mjs` e a linha em `site/src/DesafioDoDia.tsx`
+- [ ] Desafio do dia: meta e conquistas em `jogos/album.ts`, com os quatro níveis e o desenho de cada uma em `ferramentas/desenhar-conquistas.mjs`
+- [ ] Uma peça de avatar nova por conquista, em `jogos/avatar.ts` e `site/src/pecas.tsx`
+- [ ] Convite em `site/src/hoje.ts` e, se a pontuação não for em pontos, a frase em `Palco.tsx` e a unidade em `Ranking.tsx`
 - [ ] `TETOS` em `jogos/progresso.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630
-- [ ] Crédito do original em `site/src/Creditos.tsx`, que aparece só na página do jogo, e o link em Sobre; privacidade, se guardar algo novo
+- [ ] Crédito do original em `site/src/Creditos.tsx`, em uma linha, que aparece só na página do jogo. Privacidade, se guardar algo novo
 - [ ] Regra em `public/_headers`, só se precisar de algo além do padrão
 
 **Passa se:** na prévia, dá para chegar pela página inicial, jogar, ganhar a carta, desafiar um amigo e voltar.
@@ -151,6 +156,6 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Merge do PR, com o ok do dono: publica na hora
 - [ ] Uma partida inteira no site no ar
 - [ ] Depois de uma semana: a meta do desafio está fácil ou difícil? As pessoas voltam?
-- [ ] O que aprendemos e vale para o próximo jogo entrou neste documento
+- [ ] O que aprendemos e vale para o próximo jogo entrou em [padrao-dos-jogos.md](padrao-dos-jogos.md), na parte "O que já deu errado"
 
 **Pronto se:** está no ar, foi jogado lá e a ficha diz o que falta.

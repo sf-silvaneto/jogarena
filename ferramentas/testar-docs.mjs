@@ -23,6 +23,16 @@ for (const id of prontos) {
   for (const t of pedidos) if (!tem.includes(t)) erros.push(`${ficha}: falta a parte "${t}"`);
   if (!painel.includes(`(${id}.md)`)) erros.push(`docs/jogos/README.md nao cita ${id}`);
 }
+// Todo jogo pronto esta em cada arquivo da tabela "Onde cadastrar" de docs/padrao-dos-jogos.md.
+const cadastro = ler('docs/padrao-dos-jogos.md').split('<!-- cadastro:')[1]?.split(/\r?\n## /)[0] ?? '';
+const lugares = cadastro.split(/\r?\n\r?\nTamb/)[0].match(/^\| `[^`]+`/gm)?.map(l => l.slice(3, -1)) ?? [];
+if (lugares.length < 20) erros.push('docs/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
+const FORA = { brasa: ['ferramentas/fotos-<id>.mjs', 'jogos/tutorial.ts'] }; // sem modulos: tem o proprio tutorial, e nao tem gerador de fotos so dele
+for (const id of prontos) for (const l of lugares.filter(l => !FORA[id]?.includes(l))) {
+  const f = l.replace('<id>', id);
+  if (!existsSync(join(raiz, f))) erros.push(`${id}: falta o arquivo ${f}`);
+  else if (!l.includes('<id>') && !new RegExp(`(?<![a-z])${id}(?![a-z])`).test(ler(f))) erros.push(`${id} nao esta em ${f} (docs/padrao-dos-jogos.md, "Onde cadastrar")`);
+}
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
 for (const [, id, peso] of ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'[^}]*?onde: \{[^}]*\},\s*peso: ([\d.]+)/g)) {
   const pasta = join(raiz, 'public/jogar', id), dito = Number(peso);

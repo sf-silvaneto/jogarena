@@ -20,6 +20,19 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 | Surfe | Do zero | A referência não tem licença |
 | Ladeira | Do zero | A referência não tem licença |
 
+### Candidatos
+
+Escolhidos entre os 56 da [pesquisa de jogos abertos](../Jogos-de-IA-para-a-Jogarena.docx) por acrescentar um tipo que ainda não temos e pedir pouco trabalho. **Nenhum foi aprovado nem testado**: a licença e o peso são os da pesquisa de 24/12/2026 e precisam ser conferidos de novo na fase 1.
+
+| Ordem | Original | O que é | Por que combina | Cuidado |
+| --- | --- | --- | --- | --- |
+| 1 | Bunbetsu Beat | Separar o lixo no ritmo da música, em 90 segundos | Ritmo; já aceita semente, boa para o desafio do dia | Regras de reciclagem do Brasil; está em japonês |
+| 2 | Pip & Pigment | Corrida sem fim por mundos de tinta | Fácil de entender, baixa cerca de 0,3 MB | Cenário próprio, para não parecer o original |
+| 3 | Cafe Rush | Atender clientes antes que percam a paciência | Culinária; pontuação clara | Virar padaria ou lanchonete brasileira |
+| 4 | Lamplight | Acertar o tempo com um botão só | Partida de 1 a 2 minutos, bom em celular simples | Mecânica simples: precisa de variedade |
+| 5 | Disc Dogs | Frisbee de cachorros contra gatos | Esporte; dá para usar o Caramelo | Vitória por placar: criar uma pontuação que se compare |
+| 6 | Paper Prix | Desenhar a pista e correr nela | Ideia única e desafio por link | Seria o terceiro de corrida |
+
 ## Abrir uma ficha
 
 Copie [_modelo.md](_modelo.md) para `<id>.md`, com o mesmo `<id>` da pasta em `jogos/`, e acrescente uma linha aqui.

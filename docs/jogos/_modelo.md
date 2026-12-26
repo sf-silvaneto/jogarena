@@ -43,6 +43,8 @@
 
 O que ele tem de nosso: nome, cenário, humor, personagem.
 
+O que foge de [padrao-dos-jogos.md](../padrao-dos-jogos.md), e por quê.
+
 ## Fases
 
 - [ ] 0. Escolha
