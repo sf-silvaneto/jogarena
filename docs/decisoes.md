@@ -11,6 +11,12 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: limites do tamanho de uma turma (#159)
+
+- **Decisão:** por conexão e por dia, até 40 pessoas novas no ranking, 15 pessoas com resultado alto entrando direto e 60 partidas somadas em cada jogo.
+- **Motivo:** nenhuma conexão deve poder decidir sozinha o ranking ou os mais jogados. O teto cabe em uma turma de escola.
+- **Consequência:** em uma turma muito boa, alguns resultados esperam conferência, com aviso na tela. Vale olhar as pontuações escondidas de vez em quando ([ranking.md](ranking.md)).
+
 ## 2026-12-26: um só nome por jogo, também por dentro (#158)
 
 - **Decisão:** o id de cada jogo passa a ser o nome atual em tudo, inclusive no que fica guardado no aparelho e no banco. Substitui a parte da #156 que mantinha os códigos antigos.

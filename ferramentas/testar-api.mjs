@@ -128,10 +128,16 @@ try {
     const v = await ver(), j = (await banco.prepare(`SELECT group_concat(jogo) x FROM (SELECT jogo FROM jogadas WHERE periodo = 'teste' ORDER BY jogo)`).first()).x, c = (await banco.prepare('SELECT progresso FROM contas').first()).progresso;
     exigir(v.total === 1 && v.lista[0].pontos === 9 && j === 'drift-na-serra,resgate-no-temporal', `codigos antigos no banco: ${JSON.stringify(v)} ${j}`);
     exigir(c === `{"recordes":{"defenda-o-fogo":12,"resgate-no-temporal":7},"cartas":{"drift-no-lago-prata":${d},"resgate-no-temporal-bronze":${d}},"hoje":{"dia":${d},"jogos":["drift-na-serra"]},"avatar":"onca.mar.coroa.brasas"}`, 'conta com codigos antigos: ' + c); banco = antes; }
-  // Uma conexao nao enche o ranking: cem pessoas novas por dia. Quem ja entrou continua melhorando. Em IPv6, vale a casa inteira.
+  // Uma conexao nao enche o ranking: quarenta pessoas novas por dia. Quem ja entrou continua melhorando. Em IPv6, vale a casa inteira.
   { const antes = banco; banco = abrirBanco(); let ultimo; const env = { BANCO: banco, RANKING: 'ligado' }, um = async (i, ip) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip, env }); seg(30); return pedir(enviarPontos, { partida, jogador: i.toString(16).padStart(32, '0'), apelido: `Turma ${String.fromCharCode(65 + i % 26)}Z${String.fromCharCode(65 + Math.floor(i / 26))}`, onda: 3 }, { ip, env }); };
-    for (let i = 0; i < 101; i++) ultimo = await um(i, `2001:db8:1:2::${(i + 1).toString(16)}`); const total = (await banco.prepare('SELECT COUNT(*) n FROM perfis').first()).n; exigir(ultimo.status === 429 && total === 100, `uma conexao pos ${total} nomes: ${JSON.stringify(ultimo)}`);
+    for (let i = 0; i < 41; i++) ultimo = await um(i, `2001:db8:1:2::${(i + 1).toString(16)}`); const total = (await banco.prepare('SELECT COUNT(*) n FROM perfis').first()).n; exigir(ultimo.status === 429 && total === 40, `uma conexao pos ${total} nomes: ${JSON.stringify(ultimo)}`);
     exigir((await um(5, '2001:db8:1:2::9')).status === 201 && (await um(200, '2001:db8:1:3::9')).status === 201, 'barrou quem ja estava ou outra casa'); banco = antes; }
+  // Resultado alto: quinze pessoas por conexao entram direto; as outras esperam conferencia. Quem ja entrou melhora, e resultado comum entra.
+  { const antes = banco; banco = abrirBanco(); const meta = desafioDe('defenda-o-fogo', diaDeHoje(agora)).meta, alto = Math.ceil(meta * 1.5), nome = i => `Turma ${String.fromCharCode(65 + i % 26)}`, manda = async (i, pontos, ip) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { ip }); seg(600); return pedir(enviarPontos, { partida, jogador: (i + 1).toString(16).padStart(32, '0'), apelido: nome(i), pontos }, { ip }); };
+    for (let i = 0; i < 15; i++) exigir((await manda(i, alto, '4.4.4.4')).conferindo === false, `o resultado alto ${i + 1} nao entrou`);
+    exigir((await manda(15, alto, '4.4.4.4')).conferindo && (await manda(15, alto + 1, '4.4.4.4')).conferindo, 'uma conexao passou do teto de resultados altos');
+    exigir((await manda(3, alto + 2, '4.4.4.4')).posicao === 1 && (await manda(16, meta, '4.4.4.4')).conferindo === false && (await manda(17, alto, '5.5.5.5')).conferindo === false, 'barrou quem ja entrou, resultado comum ou outra conexao');
+    exigir((await ver()).total === 17, 'a lista contou quem espera conferencia'); banco = antes; }
   // Trocar de nome no ranking: cinco vezes por dia para cada pessoa. Repetir o nome nao conta, e no dia seguinte volta.
   { const antes = banco, era = agora; banco = abrirBanco(); const nomes = ['Tatu Um', 'Tatu Dois', 'Tatu Tres', 'Tatu Quatro', 'Tatu Cinco', 'Tatu Seis']; let r; for (const n of [nomes[0], ...nomes, nomes[5]]) { r = await jogar('a', n, 5); exigir(r.status === 201, `a troca para ${n} foi barrada: ${JSON.stringify(r)}`); }
     r = await jogar('a', 'Tatu Sete', 9); exigir(r.status === 429 && /5 vezes/.test(r.erro.mensagem) && (await ver()).lista[0].apelido === 'Tatu Seis', 'a sexta troca passou: ' + JSON.stringify(r));
@@ -148,6 +154,9 @@ try {
   exigir((await banco.prepare("SELECT COUNT(*) n FROM jogadas WHERE periodo LIKE 'd%'").first()).n === 1, 'os dias passados nao foram apagados');
   for (const j of ['fuji', '', null, 3, ['defenda-o-fogo']]) exigir((await contar1(j)).status === 400, `contou o jogo ${j}`);
   exigir((await contar1('defenda-o-fogo', { cab: { origin: 'https://outro.com' } })).status === 403, 'contou de outro site');
-  let c1; for (let i = 0; i < 601; i++) c1 = (await contar1('defenda-o-fogo', { ip: '3.3.3.3' })).status; exigir(c1 === 429, 'o limite da contagem nao segurou');
+  // Uma conexao soma ate 60 por dia em cada jogo; insistir nao da erro nem muda nada, e outro jogo tem a propria conta.
+  const vezes = async jogo => (await banco.prepare("SELECT vezes FROM jogadas WHERE periodo = 'tudo' AND jogo = ?").bind(jogo).first())?.vezes ?? 0, tinha = await vezes('defenda-o-fogo'), tinhaLago = await vezes('drift-no-lago');
+  for (let i = 0; i < 70; i++) exigir((await contar1('defenda-o-fogo', { ip: '3.3.3.3' })).ligado, 'a contagem cheia deu erro'); await contar1('drift-no-lago', { ip: '3.3.3.3' });
+  exigir(await vezes('defenda-o-fogo') === tinha + 60 && await vezes('drift-no-lago') === tinhaLago + 1, `a conexao somou ${await vezes('defenda-o-fogo') - tinha}`);
   console.log('ok  servidor do ranking');
 } catch (e) { console.error('FALHOU: servidor do ranking:', e.message); process.exitCode = 1; } finally { Date.now = relogio; }
