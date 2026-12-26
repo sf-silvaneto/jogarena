@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
-import { conferirMenu } from './menu-de-pausa.mjs';
+import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
@@ -58,7 +58,7 @@ async function corrida() { // teclado e controle, uma volta inteira
   let e = await estado(p); exigir(!e.pausado && e.fase === 'corrida' && !e.ticks && (await p.textContent('#status')).includes('Acelere'), 'o relogio nao esperou a primeira acelerada');
   await p.keyboard.down('ArrowUp'); await espera(() => __cerejeira.estado().v > 5, 'a seta para cima nao acelera'); const y0 = (await estado(p)).giro;
   await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await p.keyboard.up('ArrowRight'); await p.keyboard.up('ArrowUp'); exigir((await estado(p)).giro > y0, 'a seta para a direita nao vira');
-  await conferirMenu(p, async () => (await estado(p)).pausado, exigir);
+  await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('Escape'); await conferirVolume(p, exigir); exigir(/^[\d.]+ pontos nesta volta/.test(await p.textContent('#pausa-estado')) && await p.evaluate(() => ['#pausar', '#speedometer'].every(s => getComputedStyle(document.querySelector(s)).visibility === 'hidden')), 'o menu nao diz os pontos ou deixou o painel do carro'); await p.keyboard.press('Escape');
   await p.keyboard.press('p'); exigir((await estado(p)).pausado && await p.isVisible('#continuar'), 'P nao pausa'); const parado = (await estado(p)).ticks;
   await p.waitForTimeout(700); exigir((await estado(p)).ticks === parado, 'o carro andou na pausa'); await p.screenshot({ path: join(fotos, 'cerejeira-pausa.png') });
   await apertar(13); exigir(await p.evaluate(() => document.activeElement.id) === 'recomecar', 'o direcional nao anda na pausa');

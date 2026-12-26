@@ -34,7 +34,6 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#2c1209,#020308 65%);color:#ffd9a8;font:800 30px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;transition:opacity .35s}
 #load small{max-width:22em;color:#d8c9b4;font-weight:500;font-size:16px}#load.saiu{opacity:0}#load.falhou{z-index:5}
 #load i{position:relative;width:200px;height:8px;margin:18px 0;border-radius:4px;background:#3a2413;overflow:hidden}#load i::before{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#ff8a3c;animation:carga 1.1s ease-in-out infinite alternate}@keyframes carga{to{transform:translateX(122%)}}@media(prefers-reduced-motion:reduce){#load i::before{animation-duration:4s}}
-#pausa #certeza,#pausa #sem-controle{max-width:16em;margin-bottom:6px;font-size:18px;font-weight:650;color:#ffd9a8}
 #load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
@@ -52,8 +51,89 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}@media(hover:hover){#desafiar:hover{background:#ffd9a822}}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 @media(hover:hover){#jogar:hover{background:#ffa05c}}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
-#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{box-sizing:border-box;min-width:220px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}@media(hover:hover){#mais-tempo:hover,#recomecar:hover,#encerrar:hover,#como-pausa:hover,#pausa #sair:hover{background:#ffd9a822}}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa #sair{justify-content:center;text-decoration:none}#pausa h2{margin:0;color:#ffd9a8;font-size:26px;line-height:1.1}#pausa .par{margin:0}@media(hover:none){#pausa .so-teclado{display:none}}#pausa{max-height:calc(100% - 16px);overflow-y:auto}#pausa p{margin:0;font-size:14px;color:#c9bda6}
-#continuar{min-width:220px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}@media(hover:hover){#continuar:hover{background:#ffa05c}}#continuar:active,#desafiar:active,#rk-entrar:active,#mais-tempo:active,#recomecar:active,#encerrar:active{transform:translateY(2px)}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
+/* na pausa, o lado do mapa continua livre para arrastar e aproximar */
+@font-face{font-family:Londrina;src:url(londrina.woff2) format('woff2');font-weight:900;font-display:swap}
+:root{--pausa:#0a0c14;--pausa-meio:#0a0c14b8}
+/* O menu de pausa, igual nos quatro jogos. Cada jogo escolhe a cor de fundo em --pausa e --pausa-meio (a mesma, meio transparente).
+   Defenda o Fogo recebe este arquivo na montagem. Os icones sao mascaras: pegam a cor do texto. */
+#pausa{position:fixed;inset:0;display:flex;margin:0;padding:0;overflow:hidden;background:linear-gradient(90deg,var(--pausa) 0,var(--pausa) 430px,var(--pausa-meio) 560px,transparent 880px);color:#fff;font:500 17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+#pausa[hidden],#pausa [hidden]{display:none!important}
+#pausa *{box-sizing:border-box}
+#pausa>div{display:flex;flex-direction:column;width:min(100%,484px);height:100%;padding:clamp(14px,4.4vh,44px) 44px clamp(10px,2.6vh,28px) max(64px,env(safe-area-inset-left,0px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+#pausa h2{margin:0;color:#fff;font:900 clamp(44px,9vh,72px)/1 Londrina,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:0}
+#pausa p{margin:0;color:inherit;font-size:17px;text-align:left}
+#pausa #pausa-estado{margin:6px 0 clamp(8px,2vh,18px);font-size:18px}
+#pausa-estado span{display:block}
+#pausa :is(#esgotou,#sem-controle,#certeza){max-width:none;margin:0 0 10px;padding:0;color:#ffd76b;font-size:17px;font-weight:700}
+
+/* a lista: o item com o foco ganha a faixa */
+#pausa .p-lista{flex:none}
+#pausa .p-lista>:is(button,a){display:flex;align-items:center;justify-content:flex-start;gap:14px;width:calc(100% + 40px);min-width:0;height:auto;min-height:clamp(44px,6.6vh,52px);margin:0 -20px 2px;padding:0 20px;border:0;border-radius:12px;background:none;color:#fff;font:650 21px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
+#pausa .p-lista>:is(button,a):focus{outline:0!important;background:#ffc933;color:#1c0b28}
+#pausa .p-lista>:is(button,a):active{transform:translateY(1px)}
+#pausa .p-lista>:is(button,a)::before,#pausa #som::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#continuar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E")}
+#mais-tempo{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E")}
+#recomecar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5'/%3E%3C/svg%3E")}
+#encerrar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4h13l-3 4.5L18 13H5'/%3E%3C/svg%3E")}
+#como-pausa{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4M12 17h.01'/%3E%3C/svg%3E")}
+#sair{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4H5v16h9M10 12h11M17 8l4 4-4 4'/%3E%3C/svg%3E")}
+#som{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}
+#som[aria-pressed=false]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+
+/* as opcoes: volume de 0 a 100% e chaves de liga e desliga */
+#pausa .p-ajustes{display:flex;flex:1 0 auto;flex-direction:column;margin-top:clamp(6px,1.6vh,14px);padding-top:clamp(4px,1vh,10px);border-top:1px solid #ffffff40}
+#pausa .p-volume{display:flex;align-items:center;gap:14px;min-height:48px}
+#pausa :is(#som,.p-chave){display:flex;align-items:center;width:auto;height:auto;min-height:46px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#fff;font:600 17px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation}
+#pausa #som{flex:none;gap:10px}
+#pausa #volume{flex:1;width:0;min-width:80px;height:46px;margin:0;padding:0;border:0;border-radius:8px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+#pausa output{flex:none;width:3em;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+#volume::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#ffc933 calc(12px + (100% - 24px)*var(--v,100)/100),#ffffff57 0)}
+#volume::-moz-range-track{height:8px;border-radius:9px;background:#ffffff57}
+#volume::-moz-range-progress{height:8px;border-radius:9px;background:#ffc933}
+#volume::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
+#volume::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
+#pausa .p-chave{justify-content:space-between;gap:14px;width:100%}
+#pausa .p-chave small{display:block;font-size:14px;font-weight:500;opacity:.85}
+#pausa .p-chave::after{content:"";flex:none;width:46px;height:26px;border-radius:99px;background:radial-gradient(circle at 13px 50%,#fff 9.5px,#fff0 10px),#ffffff2e;box-shadow:inset 0 0 0 1.5px #ffffff99}
+#pausa .p-chave[aria-pressed=true]::after{background:radial-gradient(circle at 33px 50%,#1c0b28 9.5px,#1c0b2800 10px),#ffc933;box-shadow:none}
+#pausa :is(#som,#volume,.p-chave):focus-visible,body[data-controle] #pausa :is(#som,#volume,.p-chave):focus{outline:3px solid #fff;outline-offset:3px}
+#pausa .p-pe{display:grid;gap:6px;margin-top:auto;padding-top:clamp(6px,1.6vh,14px)}
+#pausa .p-pe p{font-size:14px;line-height:1.35;opacity:.9}
+#pausa .p-pe kbd{display:inline-block;padding:1px 8px;border:0;border-radius:6px;background:#ffffff2b;color:inherit;font:650 14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(hover:none){#pausa .so-teclado{display:none}}
+
+/* celular em pe: a lista sobe de baixo, e o jogo aparece em cima */
+@media(max-width:700px) and (orientation:portrait){
+  #pausa{align-items:flex-end;background:none}
+  #pausa>div{width:100%;height:auto;max-height:100%;padding:clamp(24px,11vh,96px) max(22px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));background:linear-gradient(0deg,var(--pausa) 0,var(--pausa) calc(100% - 110px),transparent)}
+  #pausa h2{font-size:clamp(40px,6vh,52px)}
+  #pausa .p-lista>:is(button,a){width:calc(100% + 24px);margin-inline:-12px;padding-inline:14px;font-size:19px}
+}
+@media(max-width:700px) and (max-height:620px) and (orientation:portrait){
+  #pausa>div{padding-top:28px;padding-bottom:8px;background:linear-gradient(0deg,var(--pausa) 0,var(--pausa) calc(100% - 28px),transparent)}
+  #pausa h2{font-size:32px}
+  #pausa #pausa-estado{margin:2px 0 6px;font-size:16px}
+  #pausa .p-lista>:is(button,a){margin-bottom:0}
+  #pausa .p-ajustes{margin-top:4px;padding-top:2px}
+  #pausa :is(.p-volume,.p-chave,#som){min-height:44px}
+}
+/* celular deitado: a lista de um lado e as opcoes do outro */
+@media(max-height:480px) and (orientation:landscape){
+  #pausa{background:linear-gradient(90deg,var(--pausa) 0,var(--pausa) 70%,var(--pausa-meio))}
+  #pausa>div{flex-direction:row;gap:0 clamp(28px,6vw,64px);width:min(100%,800px);padding:10px max(20px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px))}
+  #pausa .p-lista{flex:1 1 0;min-width:0}
+  #pausa .p-ajustes{flex:1 1 0;min-width:0;height:max-content;min-height:100%;margin:0;padding:0;border:0}
+  #pausa h2{font-size:36px}
+  #pausa #pausa-estado{margin:0 0 6px;font-size:15px}
+  #pausa .p-lista>:is(button,a){width:calc(100% + 28px);min-height:44px;margin:0 -14px 1px;padding:0 14px;font-size:18px}
+  #pausa :is(.p-volume,.p-chave,#som){min-height:44px}
+}
+@media(max-height:380px) and (orientation:landscape){#pausa h2{display:none}#pausa .p-volume{gap:10px}}
+@media(forced-colors:active){#pausa{background:Canvas}#pausa .p-lista>:is(button,a):focus{outline:3px solid Highlight!important}#pausa .p-lista>:is(button,a)::before,#pausa #som::before{background:CanvasText}#pausa .p-chave::after{forced-color-adjust:none}}
+#pausa{pointer-events:none}#pausa>div{pointer-events:auto}
+#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}
+#desafiar:active,#rk-entrar:active{transform:translateY(2px)}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0;outline-offset:3px}
 #tutorial{position:fixed;inset:0;z-index:4;overflow-y:auto;display:flex;padding:14px;background:#020308b3;color:#fff;font:500 16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;touch-action:pan-y}
 #tutorial[hidden]{display:none}
@@ -76,8 +156,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 /* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
 body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
-#tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
-@media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{min-height:46px;min-width:200px}#pausa h2,#pausa .so-teclado{display:none}#continuar,#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
+#tutorial .forte,#como-jogar,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -111,26 +190,27 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 <p id="tela-tempo" hidden></p>
 </div>
 </main>
-<section id="pausa" aria-label="Jogo pausado" hidden>
-<h2>Pausa</h2>
-<p class="so-teclado">Esc volta ao jogo</p>
-<p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-<p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-<p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
-<button id="continuar" type="button">Continuar</button>
-<button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
-<button id="recomecar" type="button">Recomeçar</button>
-<button id="encerrar" type="button">Encerrar partida</button>
-<button id="como-pausa" type="button">Como jogar</button>
-<div class="par">
-<button id="vibra" type="button" aria-pressed="true" hidden>Vibração ligada</button>
-<button id="claroes" type="button" aria-pressed="false">Clarões normais</button>
-<button id="som" type="button">Som</button>
-</div>
-<a id="sair" href="/">Sair para a Jogarena</a>
-<p id="sair-aviso">Se você sair, esta partida termina.</p>
-<p id="pausa-tempo"></p>
-</section>
+<section id="pausa" aria-label="Jogo pausado" hidden><div>
+  <div class="p-lista">
+    <h2>Pausa</h2>
+    <p id="pausa-estado" hidden></p>
+    <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+    <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
+    <p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
+    <button id="continuar" type="button">Continuar</button>
+    <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+    <button id="recomecar" type="button">Recomeçar</button>
+    <button id="encerrar" type="button">Encerrar partida</button>
+    <button id="como-pausa" type="button">Como jogar</button>
+    <a id="sair" href="/">Sair para a Jogarena</a>
+  </div>
+  <div class="p-ajustes" role="group" aria-label="Opções">
+    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
+    <button id="claroes" class="p-chave" type="button" aria-pressed="false"><span>Clarões mais fracos</span></button>
+    <button id="vibra" class="p-chave" type="button" aria-pressed="true" hidden><span>Vibração</span></button>
+    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="sair-aviso">Se você sair, esta partida termina.</p><p id="pausa-tempo"></p></div>
+  </div>
+</div></section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
   <h2 id="tt-titulo">Como jogar</h2>
   <p id="tt-meta" hidden></p>
@@ -4325,7 +4405,9 @@ const TELA = (() => {
     const primeira = () => TUTORIAL.primeira(jogar, ALBUM.metaDaPartida('brasa', META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0));
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
-    $('pausa').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); MENU.andar($('pausa'), e.key === 'ArrowDown' ? 1 : -1); } if (e.key !== 'p' && e.key !== 'P' && e.key !== 'Escape') e.stopPropagation(); });
+    $('pausa').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); MENU.andar($('pausa'), e.key === 'ArrowDown' ? 1 : -1); } if (!/^(p|m|escape)$/i.test(e.key)) e.stopPropagation(); });
+    let onde = ''; // so o mouse andando escolhe: parado, um menu que muda de altura nao troca o item
+    $('pausa').addEventListener('pointermove', e => { const antes = onde; onde = e.screenX + ',' + e.screenY; const b = e.pointerType === 'mouse' && antes && antes !== onde && e.target.closest('.p-lista > button, .p-lista > a'); if (b) b.focus({ preventScroll: true }); });
     RANK.init(); TEMPO.init(); TUTORIAL.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
@@ -4442,8 +4524,9 @@ const TEMPO = (() => {
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
     $('certeza').hidden = !certeza; $('certeza').textContent = (certeza === 'recomecar' ? 'Recomeçar do zero?' : 'Encerrar esta partida?') + ' A onda em que você está fica guardada.';
+    const e = $('pausa-estado'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = 'Onda ' + waveNumber(); s.textContent = G.alvo ? (META ? 'Meta' : 'Meta de hoje') + ': onda ' + G.alvo : G.best > 1 ? 'Seu recorde: onda ' + G.best : ''; e.replaceChildren(b, s); e.hidden = !!certeza;
     $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = !!certeza; $('recomecar').hidden = aviso || certeza === 'encerrar'; $('encerrar').hidden = certeza === 'recomecar';
-    $('som').hidden = $('claroes').hidden = !!certeza; $('vibra').hidden = !!certeza || !UI.podeVibrar();
+    document.querySelector('#pausa .p-ajustes').hidden = !!certeza; $('vibra').hidden = !UI.podeVibrar();
     $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida'; $('recomecar').textContent = certeza ? 'Sim, recomeçar' : 'Recomeçar';
   }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
@@ -4486,7 +4569,7 @@ const MENU = (() => {
   /** A tela que esta na frente do jogo, ou null. */
   T.tela = () => ['tutorial', 'tela', 'pausa'].map($).find(e => !e.hidden) || null;
   // Links que abrem outra aba ficam de fora: sem toque ou clique, o navegador bloqueia.
-  const opcoes = el => [...el.querySelectorAll('button, a[href]')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
+  const opcoes = el => [...el.querySelectorAll('button, a[href], #volume')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
   const principal = lista => ['tt-ok', 'jogar', 'continuar', 'mais-tempo', 'encerrar', 'voltar'].map($).find(e => lista.includes(e)) || lista[0];
   /** passo: -1, 0 ou 1. Quem aperta botoes sem parar no fim da partida nao pula o resultado: a tela espera meio segundo. */
   T.usar = (el, dt, { passo, confirma, fecha }) => {
@@ -5009,6 +5092,68 @@ const PX = (() => {
 })();
 
 
+// Volume e som desligado, iguais em todos os jogos: jogos/som-geral.ts entra aqui na montagem.
+const SOM = (() => {
+// Som desligado e volume de 0 a 100% escolhidos em um jogo valem para todos. Defenda o Fogo recebe este arquivo na montagem.
+const CHAVE = 'jogarena.mudo'
+const ler = (c        )         => { try { return localStorage.getItem(c) ?? '' } catch { return '' } }
+const gravar = (c        , v        )       => { try { localStorage.setItem(c, v) } catch { /* aba anonima: vale so agora */ } }
+/** Antes cada jogo guardava o seu: quem ja tinha desligado em algum continua sem som. */
+const comecaMudo = ()          => ler(CHAVE) ? ler(CHAVE) === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => ler(`${j}.mudo`) === '1')
+
+// Ate dezembro de 2026 eram tres niveis com nome. O numero ao lado soa igual.
+const ANTIGOS                         = { alto: 100, 'médio': 65, baixo: 40 }
+const PASSO = 5
+/** O zero nao fica guardado: ele e o som desligado, e ligar de novo volta ao volume de antes. */
+function lerVolume(texto        )         {
+  const n = ANTIGOS[texto] ?? (texto ? Number(texto) : 100)
+  return Number.isFinite(n) ? Math.min(100, Math.max(PASSO, Math.round(n))) : 100
+}
+let volume = lerVolume(ler('jogarena.volume'))
+/** Quanto do som passa: 1 em 100%. Ao quadrado, porque o ouvido acha 50% quase igual a 100% quando a conta e direta. */
+const volumeGeral = ()         => (volume / 100) ** 2
+
+let previa                          
+/** Um toque curto no volume escolhido: na pausa o jogo esta calado, e sem isto nao da para comparar. */
+function amostraDoSom()       {
+  if (typeof AudioContext === 'undefined') return
+  try {
+    const c = previa ??= new AudioContext(); void c.resume().catch(() => { /* sem som, sem amostra */ })
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + .02
+    o.type = 'triangle'; o.frequency.value = 620; g.gain.setValueAtTime(Math.max(.0006, .3 * volumeGeral()), t); g.gain.exponentialRampToValueAtTime(.0005, t + .25)
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + .26); o.onended = () => { void c.suspend().catch(() => { /* ja parou */ }) }
+  } catch { /* sem som */ }
+}
+
+/** Liga o volume da pausa, o botao de som da abertura e a tecla M. ajustar recebe se fica mudo; o volume sai de volumeGeral. */
+function ligarSom(som                                                          )                       {
+  const e = (id        ) => document.getElementById(id) , campo = e('volume')                    , botao = e('som'), inicio = e('som-inicio')
+  const pintar = () => {
+    const v = som.mudo ? 0 : volume
+    campo.value = String(v); campo.style.setProperty('--v', String(v)); campo.setAttribute('aria-valuetext', `${v}%`); e('volume-valor').textContent = `${v}%`
+    botao.setAttribute('aria-pressed', String(!som.mudo)); inicio.setAttribute('aria-pressed', String(!som.mudo)); inicio.textContent = `Som: ${som.mudo ? 'desligado' : `${v}%`}`
+  }
+  const mudar = (mudo         ) => { som.ajustar(mudo); gravar(CHAVE, mudo ? '1' : '0'); pintar() }
+  const alternar = () => mudar(!som.mudo)
+  for (const b of [botao, inicio]) b.addEventListener('click', () => { alternar(); if (!som.mudo) amostraDoSom() })
+  campo.addEventListener('input', () => { const v = Number(campo.value); if (v) { volume = lerVolume(String(v)); gravar('jogarena.volume', String(volume)) } mudar(!v) })
+  campo.addEventListener('change', () => { if (!som.mudo) amostraDoSom() })
+  addEventListener('keydown', ev => { if (ev.code !== 'KeyM' || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return; alternar() })
+  pintar()
+  return { alternar }
+}
+
+/** Direcional para os lados, com o volume escolhido: de 10 em 10. Falso se o foco esta em outro lugar. */
+function passoNoVolume(lado        )          {
+  const campo = document.activeElement
+  if (!lado || !(campo instanceof HTMLInputElement) || campo.id !== 'volume') return false
+  campo.value = String(Number(campo.value) + lado * 10)
+  for (const ev of ['input', 'change']) campo.dispatchEvent(new Event(ev))
+  return true
+}
+
+return { comecaMudo, lerVolume, volumeGeral, ligarSom, passoNoVolume };
+})();
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
@@ -5041,6 +5186,7 @@ const UI = (() => {
   const tw = str => PX.measure(str) * U.s, num = v => v.toFixed(1).replace('.', ',');
 
   function initUI() {
+    if (document.fonts) document.fonts.load('900 40px Londrina').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
     mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
@@ -5093,9 +5239,8 @@ const UI = (() => {
     }, { passive: false });
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
-    try { const v = k => localStorage.getItem(k), geral = v('jogarena.mudo'); if (geral ? geral === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => v(j + '.mudo') === '1')) AU.muted = true; // a mesma regra de jogos/som-geral.ts
-      G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
-    AU.setVolume(NIVEIS[nivel][1]); mostrarSom(); for (const id of ['som', 'som-inicio']) document.getElementById(id).addEventListener('click', trocarSom);
+    AU.muted = SOM.comecaMudo(); AU.setVolume(SOM.volumeGeral()); U.som = SOM.ligarSom({ get mudo() { return AU.muted; }, ajustar(mudo) { if (!AU.ready) AU.unlock(); AU.setVolume(SOM.volumeGeral()); AU.setMuted(mudo); } });
+    try { G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -5115,7 +5260,6 @@ const UI = (() => {
       else if (k === 'p' || k === 'P') { togglePause(); }
       else if (k === 'Tab') { cycleSpeed(); e.preventDefault(); }
       else if (k === '0') { camReset(); }
-      else if (k === 'm' || k === 'M') { setMute(!AU.muted); }
       else if (k === '+' || k === '=') { camZoomBy(1.4); }
       else if (k === '-' || k === '_') { camZoomBy(1 / 1.4); }
       else if (k === 'f' || k === 'F' || k === 'Home') { camReset(); }
@@ -5124,7 +5268,7 @@ const UI = (() => {
   const PAN = { KeyA: [1, 0], KeyD: [-1, 0], KeyW: [0, 1], KeyS: [0, -1] };
   function togglePause() { G.paused = !G.paused; sfx('uiClick', CAM.x, CAM.z, .6); }
   function cycleSpeed() { G.speed = G.speed % 3 + 1; sfx('uiClick', CAM.x, CAM.z, .6); }
-  function soundTap() { if (AU.ready && U.sndArmed) setMute(!AU.muted); }
+  function soundTap() { if (AU.ready && U.sndArmed) U.som.alternar(); }
   U.sawMonster = type => { if (G.demo || G.seen[type]) return; G.seen[type] = 1; if (MON[type].tip && U.tips.length < 4) U.tips.push(type); };
   // A tela so fica acesa com a partida andando. Na pausa, na abertura e no resultado, o aparelho pode apagar.
   const querAcesa = () => !G.demo && !G.paused && G.phase !== 'defeat';
@@ -5136,17 +5280,6 @@ const UI = (() => {
     const now = performance.now(); if (now - U.vvT < 250 || U.vvN > 12) return; U.vvT = now; U.vvN++;
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
-  }
-  // Os mesmos niveis de jogos/som-geral.ts.
-  const NIVEIS = [['alto', 1], ['médio', .45], ['baixo', .15]]; let nivel = 0;
-  try { nivel = Math.max(0, NIVEIS.findIndex(n => n[0] === localStorage.getItem('jogarena.volume'))); } catch (e) {}
-  function mostrarSom() { for (const id of ['som', 'som-inicio']) { const b = document.getElementById(id); b.textContent = 'Som: ' + (AU.muted ? 'desligado' : NIVEIS[nivel][0]); b.setAttribute('aria-pressed', !AU.muted); } }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} mostrarSom(); }
-  function trocarSom() {
-    if (!AU.ready) AU.unlock();
-    let mudo = AU.muted; if (mudo) { nivel = 0; mudo = false; } else if (nivel < NIVEIS.length - 1) nivel++; else mudo = true;
-    try { localStorage.setItem('jogarena.volume', NIVEIS[nivel][0]); } catch (e) {}
-    AU.setVolume(NIVEIS[nivel][1]); setMute(mudo); if (!mudo) sfx('uiClick', CAM.x, CAM.z, 1);
   }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
@@ -5161,8 +5294,8 @@ const UI = (() => {
   let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
   U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
-  function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.textContent = FX.suave ? 'Clarões suaves' : 'Clarões normais'; b.setAttribute('aria-pressed', FX.suave); }
-  function mostrarVibra() { const b = document.getElementById('vibra'); b.textContent = vibra ? 'Vibração ligada' : 'Vibração desligada'; b.setAttribute('aria-pressed', vibra); }
+  function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
+  function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
   function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }
   function inRect(r, x, y, min = 0) {
@@ -5256,7 +5389,8 @@ const UI = (() => {
     const guardar = () => { for (let i = 0; i < 16; i++) st.prev[i] = b(i); }, tela = MENU.tela();
     if (tela) {
       const anda = (ax || ay) && st.t <= 0; if (anda) st.t = .22; if (!ax && !ay) st.t = 0;
-      MENU.usar(tela, dt, { passo: anda ? Math.sign(ay || ax) : 0, confirma: hit(0), fecha: hit(1) || hit(9) });
+      const noVolume = anda && !ay && SOM.passoNoVolume(ax); // para os lados, muda o volume
+      MENU.usar(tela, dt, { passo: anda && !noVolume ? Math.sign(ay || ax) : 0, confirma: hit(0), fecha: hit(1) || hit(9) });
       guardar(); return;
     }
     MENU.fechou();
@@ -5384,7 +5518,6 @@ const UI = (() => {
     if (tipB && !tch) { const w = tw(tipB.tip) + pad * 2, x = clamp(Math.round(tipB.x - w / 2), 4 * s + iL, Wr - w - 4 * s); plate(x, yB - g3 - hB, w, hB, { bd: COLR.bdHi }); text(tipB.tip, x + pad, yB - g3 - hB + pad - s, COLR.tx); yUp = Math.min(yUp, yB - g3 - hB - g3); }
     const wrap = (str, maxW) => { const out = []; let cur2 = ''; for (const wd of str.split(' ')) { const t = cur2 ? cur2 + ' ' + wd : wd; if (cur2 && tw(t) > maxW) { out.push(cur2); cur2 = wd; } else cur2 = t; } if (cur2) out.push(cur2); return out; };
     const boxW = Wr - iL - 10 * s;
-    if (G.paused) { const k = s + 1, t1 = 'Pausado', w = PX.measure(t1) * k + pad * 4, h = PX.LINE * k + pad * 2; plate(Math.round(W / 2 - w / 2), yUp - h, w, h, { bd: COLR.bdHi }); PX.text(c, t1, W / 2, yUp - h + pad, k, COLR.amber, { align: 'c' }); yUp -= h + g3; }
     if (U.tip && !U.menu) {
       const d = MON[U.tip.type], a = sat(Math.min(U.tip.t * 4, (5.2 - U.tip.t) * 2)), head = (d.boss ? 'Chefe: ' : 'Novo: ') + d.name, lines = wrap(d.tip, Math.min(boxW - pad * 2, 46 * 6 * s));
       let w = tw(head); for (const l of lines) w = Math.max(w, tw(l)); w += pad * 2; const h = LH * (lines.length + 1) + pad * 2 - s, x = Math.round((iL + Wr - w) / 2), y = yUp - h;

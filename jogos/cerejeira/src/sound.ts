@@ -1,4 +1,4 @@
-import { comecaMudo, guardarMudo, proximoSom, volumeGeral } from '../../som-geral.ts'
+import { comecaMudo, volumeGeral } from '../../som-geral.ts'
 import { type Car, slip } from './driving.ts'
 import { afterfire } from './powertrain.ts'
 import type { WetContact } from './ruts.ts'
@@ -81,14 +81,10 @@ export function sound() {
   return {
     unlock,
     get mudo() { return muted },
-    trocar() {
-      muted = proximoSom(muted)
+    /** Mudou o volume ou o som desligado: o volume vem de volumeGeral. */
+    ajustar(sem: boolean) {
+      muted = sem
       if (volume && context) volume.gain.setTargetAtTime(volumeGeral(), context.currentTime, .03)
-      if (!muted) unlock()
-    },
-    alternar() {
-      muted = !muted
-      guardarMudo(muted)
       if (!muted) unlock()
     },
     update(car: Car | undefined, shade: number, rate: number, patches: WetContact[]) {

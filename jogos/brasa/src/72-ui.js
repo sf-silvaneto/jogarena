@@ -1,4 +1,6 @@
 
+// Volume e som desligado, iguais em todos os jogos: jogos/som-geral.ts entra aqui na montagem.
+const SOM = /*__SOM__*/null;
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
@@ -31,6 +33,7 @@ const UI = (() => {
   const tw = str => PX.measure(str) * U.s, num = v => v.toFixed(1).replace('.', ',');
 
   function initUI() {
+    if (document.fonts) document.fonts.load('900 40px Londrina').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
     mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
@@ -83,9 +86,8 @@ const UI = (() => {
     }, { passive: false });
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
-    try { const v = k => localStorage.getItem(k), geral = v('jogarena.mudo'); if (geral ? geral === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => v(j + '.mudo') === '1')) AU.muted = true; // a mesma regra de jogos/som-geral.ts
-      G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
-    AU.setVolume(NIVEIS[nivel][1]); mostrarSom(); for (const id of ['som', 'som-inicio']) document.getElementById(id).addEventListener('click', trocarSom);
+    AU.muted = SOM.comecaMudo(); AU.setVolume(SOM.volumeGeral()); U.som = SOM.ligarSom({ get mudo() { return AU.muted; }, ajustar(mudo) { if (!AU.ready) AU.unlock(); AU.setVolume(SOM.volumeGeral()); AU.setMuted(mudo); } });
+    try { G.best = +localStorage.getItem('brasa.recorde') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -105,7 +107,6 @@ const UI = (() => {
       else if (k === 'p' || k === 'P') { togglePause(); }
       else if (k === 'Tab') { cycleSpeed(); e.preventDefault(); }
       else if (k === '0') { camReset(); }
-      else if (k === 'm' || k === 'M') { setMute(!AU.muted); }
       else if (k === '+' || k === '=') { camZoomBy(1.4); }
       else if (k === '-' || k === '_') { camZoomBy(1 / 1.4); }
       else if (k === 'f' || k === 'F' || k === 'Home') { camReset(); }
@@ -114,7 +115,7 @@ const UI = (() => {
   const PAN = { KeyA: [1, 0], KeyD: [-1, 0], KeyW: [0, 1], KeyS: [0, -1] };
   function togglePause() { G.paused = !G.paused; sfx('uiClick', CAM.x, CAM.z, .6); }
   function cycleSpeed() { G.speed = G.speed % 3 + 1; sfx('uiClick', CAM.x, CAM.z, .6); }
-  function soundTap() { if (AU.ready && U.sndArmed) setMute(!AU.muted); }
+  function soundTap() { if (AU.ready && U.sndArmed) U.som.alternar(); }
   U.sawMonster = type => { if (G.demo || G.seen[type]) return; G.seen[type] = 1; if (MON[type].tip && U.tips.length < 4) U.tips.push(type); };
   // A tela so fica acesa com a partida andando. Na pausa, na abertura e no resultado, o aparelho pode apagar.
   const querAcesa = () => !G.demo && !G.paused && G.phase !== 'defeat';
@@ -126,17 +127,6 @@ const UI = (() => {
     const now = performance.now(); if (now - U.vvT < 250 || U.vvN > 12) return; U.vvT = now; U.vvN++;
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
-  }
-  // Os mesmos niveis de jogos/som-geral.ts.
-  const NIVEIS = [['alto', 1], ['médio', .45], ['baixo', .15]]; let nivel = 0;
-  try { nivel = Math.max(0, NIVEIS.findIndex(n => n[0] === localStorage.getItem('jogarena.volume'))); } catch (e) {}
-  function mostrarSom() { for (const id of ['som', 'som-inicio']) { const b = document.getElementById(id); b.textContent = 'Som: ' + (AU.muted ? 'desligado' : NIVEIS[nivel][0]); b.setAttribute('aria-pressed', !AU.muted); } }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('jogarena.mudo', b ? '1' : '0'); } catch (e) {} mostrarSom(); }
-  function trocarSom() {
-    if (!AU.ready) AU.unlock();
-    let mudo = AU.muted; if (mudo) { nivel = 0; mudo = false; } else if (nivel < NIVEIS.length - 1) nivel++; else mudo = true;
-    try { localStorage.setItem('jogarena.volume', NIVEIS[nivel][0]); } catch (e) {}
-    AU.setVolume(NIVEIS[nivel][1]); setMute(mudo); if (!mudo) sfx('uiClick', CAM.x, CAM.z, 1);
   }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
@@ -151,8 +141,8 @@ const UI = (() => {
   let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
   U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
-  function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.textContent = FX.suave ? 'Clarões suaves' : 'Clarões normais'; b.setAttribute('aria-pressed', FX.suave); }
-  function mostrarVibra() { const b = document.getElementById('vibra'); b.textContent = vibra ? 'Vibração ligada' : 'Vibração desligada'; b.setAttribute('aria-pressed', vibra); }
+  function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
+  function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
   function buzz(p) { if (vibra && U.podeVibrar()) { try { navigator.vibrate(p); } catch (e) {} } }
   function inRect(r, x, y, min = 0) {
@@ -246,7 +236,8 @@ const UI = (() => {
     const guardar = () => { for (let i = 0; i < 16; i++) st.prev[i] = b(i); }, tela = MENU.tela();
     if (tela) {
       const anda = (ax || ay) && st.t <= 0; if (anda) st.t = .22; if (!ax && !ay) st.t = 0;
-      MENU.usar(tela, dt, { passo: anda ? Math.sign(ay || ax) : 0, confirma: hit(0), fecha: hit(1) || hit(9) });
+      const noVolume = anda && !ay && SOM.passoNoVolume(ax); // para os lados, muda o volume
+      MENU.usar(tela, dt, { passo: anda && !noVolume ? Math.sign(ay || ax) : 0, confirma: hit(0), fecha: hit(1) || hit(9) });
       guardar(); return;
     }
     MENU.fechou();
@@ -374,7 +365,6 @@ const UI = (() => {
     if (tipB && !tch) { const w = tw(tipB.tip) + pad * 2, x = clamp(Math.round(tipB.x - w / 2), 4 * s + iL, Wr - w - 4 * s); plate(x, yB - g3 - hB, w, hB, { bd: COLR.bdHi }); text(tipB.tip, x + pad, yB - g3 - hB + pad - s, COLR.tx); yUp = Math.min(yUp, yB - g3 - hB - g3); }
     const wrap = (str, maxW) => { const out = []; let cur2 = ''; for (const wd of str.split(' ')) { const t = cur2 ? cur2 + ' ' + wd : wd; if (cur2 && tw(t) > maxW) { out.push(cur2); cur2 = wd; } else cur2 = t; } if (cur2) out.push(cur2); return out; };
     const boxW = Wr - iL - 10 * s;
-    if (G.paused) { const k = s + 1, t1 = 'Pausado', w = PX.measure(t1) * k + pad * 4, h = PX.LINE * k + pad * 2; plate(Math.round(W / 2 - w / 2), yUp - h, w, h, { bd: COLR.bdHi }); PX.text(c, t1, W / 2, yUp - h + pad, k, COLR.amber, { align: 'c' }); yUp -= h + g3; }
     if (U.tip && !U.menu) {
       const d = MON[U.tip.type], a = sat(Math.min(U.tip.t * 4, (5.2 - U.tip.t) * 2)), head = (d.boss ? 'Chefe: ' : 'Novo: ') + d.name, lines = wrap(d.tip, Math.min(boxW - pad * 2, 46 * 6 * s));
       let w = tw(head); for (const l of lines) w = Math.max(w, tw(l)); w += pad * 2; const h = LH * (lines.length + 1) + pad * 2 - s, x = Math.round((iL + Wr - w) / 2), y = yUp - h;

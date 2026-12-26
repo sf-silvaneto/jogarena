@@ -10,8 +10,8 @@ import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
-import { encerrarComCerteza, esconderSeta, setasNaPausa } from '../../menu-de-pausa.ts';
-import { ligarBotoesDeSom } from '../../som-geral.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNaPausa } from '../../menu-de-pausa.ts';
+import { ligarSom, passoNoVolume } from '../../som-geral.ts';
 import { criarSom } from './som.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
@@ -154,6 +154,7 @@ function comecar() {
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou && fase === 'largada';
       $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.';
+      mostrarEstado(numero(volta.points), 'pontos nesta volta', linhaDaMeta(META || DIA ? lerValor('poeira', META ? META + 1 : DESAFIO.meta) : '', !META && DIA === diaDeHoje(), recorde > 0 ? lerValor('poeira', recorde) : ''));
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -170,7 +171,7 @@ function comecar() {
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(); });
   setasNaPausa();
   $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('poeira.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
-  ligarBotoesDeSom(som);
+  ligarSom(som);
   addEventListener('keydown', e => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'KeyP' || e.code === 'Escape') { if (fase === 'corrida' || fase === 'largada') { e.preventDefault(); pausar(!pausado); } }
@@ -189,11 +190,12 @@ function comecar() {
     const b = cmd.botoes(dt), el = tutorial.aberto ? $('tutorial') : !$('pausa').hidden ? $('pausa') : !$('tela').hidden ? $('tela') : null;
     if (el !== telaAberta) { telaAberta = el; desde = 0; } desde += dt;
     if (!el) { if (b.pausa) pausar(true); if (b.pista && fase === 'corrida') voltarParaPista(); return; }
+    if (passoNoVolume(b.lado)) return;
     if (!b.passo && !b.confirma && !b.fecha && !b.pausa) return;
     document.body.dataset.controle = ''; if (desde < .5) return;
     if (el.id === 'tutorial' && b.fecha) { tutorial.fechar(); return; }
     if (el.id === 'pausa' && (b.pausa || b.fecha)) { pausar(false); return; }
-    const l = [...el.querySelectorAll<HTMLElement>('button, a[href]')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
+    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
     if (b.passo) l[(Math.max(0, i) + b.passo + l.length) % l.length].focus(); else if (b.confirma) (l[i] ?? l[0]).click();
   }
   addEventListener('pointerdown', () => { delete document.body.dataset.controle; if (correndo()) { $('toque').hidden = !cmd.toque; document.body.classList.toggle('com-toque', cmd.toque); } }, true);

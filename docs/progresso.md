@@ -2,7 +2,7 @@
 
 Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](etapas.md); o porquê das escolhas, em [decisoes.md](decisoes.md).
 
-Última atualização: 2026-12-25
+Última atualização: 2026-12-26
 
 ## Onde estamos
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #123 | Menu de pausa redesenhado nos quatro jogos: fica ao lado da partida, com a cor de cada jogo, ícones, como está a partida e a meta. O volume agora vai de 0 a 100% |
 | 2026-12-26 | #120 | No celular, botão não fica mais com a cor de "mouse em cima" depois do toque, no portal e nos três jogos. Páginas dos jogos com dados estruturados para o Google |
 | 2026-12-26 | #119 | Resgate no Temporal mais leve para o processador, com a mesma imagem. Nele e no Drift na Serra, a nitidez que caiu para o jogo andar liso agora volta também em tela de 60 Hz |
 | 2026-12-26 | #117 | Resgate no Temporal: céu com nuvens de temporal e raios de luz no lugar das manchas claras, sem baixar nada a mais. Fotos do jogo no portal refeitas |

@@ -3,7 +3,7 @@ import type { Helm } from './nucleo/simulation/vessel.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 
 const TECLAS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
-export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean }
+export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean; lado: number }
 
 export function criarComandos(jogando: () => boolean) {
   const teclas = new Set<string>(), volante = document.getElementById('volante')!, re = document.getElementById('re')!;
@@ -43,7 +43,7 @@ export function criarComandos(jogando: () => boolean) {
       const p = controle(), b = p ? p.buttons.map(q => q.pressed) : [], novo = (i: number) => !!b[i] && !antes[i];
       const y = (p?.axes[1] ?? 0) + (b[13] ? 1 : 0) - (b[12] ? 1 : 0); let passo: -1 | 0 | 1 = 0;
       repete -= dt; if (Math.abs(y) < .5) repete = 0; else if (repete <= 0) { passo = y > 0 ? 1 : -1; repete = .28; }
-      const r = { passo, confirma: novo(0), fecha: novo(1), pausa: novo(9) };
+      const r = { passo, confirma: novo(0), fecha: novo(1), pausa: novo(9), lado: Number(novo(15)) - Number(novo(14)) };
       // Quem aperta o controle no celular leva o barco pelo controle: ele nao anda sozinho.
       if (p && (b.some(Boolean) || p.axes.some(a => Math.abs(a) > .3))) tocou = false;
       antes = b; return r;

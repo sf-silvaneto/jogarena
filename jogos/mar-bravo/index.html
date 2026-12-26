@@ -56,19 +56,24 @@
 </div></main>
 
 <section id="pausa" aria-label="Jogo pausado" hidden><div>
-  <h2>Pausa</h2>
-  <p class="so-teclado">Esc volta ao jogo</p>
-  <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-  <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-  <button id="continuar" class="forte" type="button">Continuar</button>
-  <button id="mais-tempo" class="forte" type="button" hidden>Mais 5 minutos</button>
-  <button id="recomecar" class="fraco" type="button">Recomeçar</button>
-  <button id="encerrar" class="fraco" type="button">Encerrar partida</button>
-  <button id="como-pausa" class="fraco" type="button">Como jogar</button>
-  <div class="opcoes"><button id="som" type="button" aria-pressed="true">Som</button><button id="raios" type="button" aria-pressed="true">Relâmpagos</button><button id="suave" type="button" aria-pressed="false">Mar mais calmo</button></div>
-  <p class="miudo">O mar mais calmo vale a partir da próxima partida.</p>
-  <a class="fraco" href="/">Sair para a Jogarena</a>
-  <p id="pausa-tempo" class="miudo"></p>
+  <div class="p-lista">
+    <h2>Pausa</h2>
+    <p id="pausa-estado" hidden></p>
+    <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+    <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
+    <button id="continuar" type="button">Continuar</button>
+    <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+    <button id="recomecar" type="button">Recomeçar</button>
+    <button id="encerrar" type="button">Encerrar partida</button>
+    <button id="como-pausa" type="button">Como jogar</button>
+    <a id="sair" href="/">Sair para a Jogarena</a>
+  </div>
+  <div class="p-ajustes" role="group" aria-label="Opções">
+    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
+    <button id="raios" class="p-chave" type="button" aria-pressed="true"><span>Relâmpagos</span></button>
+    <button id="suave" class="p-chave" type="button" aria-pressed="false"><span>Mar mais calmo<small>Vale a partir da próxima partida</small></span></button>
+    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="pausa-tempo"></p></div>
+  </div>
 </div></section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
   <h2 id="tt-titulo">Como jogar</h2>
