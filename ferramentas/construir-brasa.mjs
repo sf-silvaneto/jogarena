@@ -49,5 +49,5 @@ const html = pagina.replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'tela
 const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'brasa', 'index.html');
 mkdirSync(dirname(saida), { recursive: true });
 writeFileSync(saida, html);
-copyFileSync(join(raiz, 'node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2'), join(dirname(saida), 'londrina.woff2'));
+copyFileSync(join(raiz, 'node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2'), join(dirname(saida), 'rubik.woff2'));
 console.log(`${(html.length / 1024).toFixed(0)} KB -> ${saida}`);

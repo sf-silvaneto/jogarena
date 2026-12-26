@@ -31,16 +31,16 @@ html,body{position:fixed;left:0;top:0;right:0;bottom:0;margin:0;width:100%;heigh
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #hud{pointer-events:none}
-#load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--pausa);color:#ffc933;font:900 34px/1.2 Londrina,Impact,sans-serif;pointer-events:none;transition:opacity .35s}
-#load small{max-width:22em;color:#fff;font:500 17px/1.4 system-ui,sans-serif}#load.saiu{opacity:0}#load.falhou{z-index:5}
+#load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--pausa);color:#ffc933;font:800 28px/1.2 Rubik,system-ui,sans-serif;pointer-events:none;transition:opacity .35s}
+#load small{max-width:22em;color:#fff;font:500 17px/1.4 Rubik,system-ui,sans-serif}#load.saiu{opacity:0}#load.falhou{z-index:5}
 #load i{position:relative;width:200px;height:8px;margin:18px 0;border-radius:4px;background:#ffffff2e;overflow:hidden}#load i::before{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#ffc933;animation:carga 1.1s ease-in-out infinite alternate}@keyframes carga{to{transform:translateX(122%)}}@media(prefers-reduced-motion:reduce){#load i::before{animation-duration:4s}}
-#load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#fff;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
+#load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#fff;font:650 17px/1 Rubik,system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>:is(p,label){flex:1 1 100%}#tela #rk-nome{box-sizing:border-box;flex:1 1 210px;min-width:0;min-height:48px;padding:0 12px;border:2px solid #ffd9a880;border-radius:6px;background:#05060c;color:#ffd9a8;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
+#ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>:is(p,label){flex:1 1 100%}#tela #rk-nome{box-sizing:border-box;flex:1 1 210px;min-width:0;min-height:48px;padding:0 12px;border:2px solid #ffd9a880;border-radius:6px;background:#05060c;color:#ffd9a8;font:700 18px/1.2 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
 #rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}#rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffd9a8;color:#1a0d05;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}@media(hover:hover){#rk-entrar:hover{background:#fff0dc}}#rk-entrar:disabled{opacity:.6;cursor:default}
 #tela #rk-privado{margin-top:8px;font-size:14px;color:#c9bda6}#rk-aviso{font-weight:650}#rk-aviso:not(:empty){padding-top:8px}#ranking a{color:#ffd9a8;text-underline-offset:3px}#ranking #rk-chamar{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:0 16px;border-radius:6px;background:#ffd9a8;color:#1a0d05;font-weight:700;text-decoration:none}#ranking #rk-chamar[hidden]{display:none}#rk-ver{display:inline-flex;align-items:center;min-height:44px}#ranking :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 /* as telas; na pausa, o lado do mapa continua livre para arrastar e aproximar */
-@font-face{font-family:Londrina;src:url(londrina.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Rubik;src:url(rubik.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--pausa:#0a0c14;--pausa-meio:#0a0c14b8}
 /*__TELAS__*/
 #pausa{pointer-events:none}#pausa>div{pointer-events:auto}
@@ -118,6 +118,6 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </div></section>
 <script>/*__THREE__*/</script>
 <script>/*__GAME__*/</script>
-<p id="aviso-tempo" role="status" hidden style="position:fixed;left:50%;top:27%;z-index:8;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 16px;border-radius:12px;background:#1c1226e6;color:#fff;font:600 17px/1.3 system-ui,sans-serif;text-align:center;transform:translateX(-50%);pointer-events:none"></p>
+<p id="aviso-tempo" role="status" hidden style="position:fixed;left:50%;top:27%;z-index:8;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 16px;border-radius:12px;background:#1c1226e6;color:#fff;font:600 17px/1.3 Rubik,system-ui,sans-serif;text-align:center;transform:translateX(-50%);pointer-events:none"></p>
 </body>
 </html>

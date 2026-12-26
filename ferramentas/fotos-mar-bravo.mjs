@@ -21,7 +21,7 @@ try {
       const b = j.botes()[0], e = j.estado(); if (cena === 'farol') j.foto(giro, dist, alt, 0, 0, mira); else if (cena === 'bote') j.foto(giro, dist, alt, b.x, b.z, mira, true); else j.foto(cena === 'popa' ? -e.rumo + .45 : giro, dist, alt, e.x, e.z, mira, cena === 'popa');
     }, [cena, giro, dist, alt, mira, seg]);
     if (nome.endsWith('.jpg')) {
-      await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;padding:44px 56px;background:linear-gradient(90deg,#06263de6,#06263d00 62%);color:#fff;font:600 38px/1.25 system-ui'; d.innerHTML = '<b style="font:900 128px/.88 Londrina;color:#ffc933">Resgate no<br>Temporal</b><p style="margin:22px 0 0;width:11em">Salve os pescadores e passe a marca dos amigos</p>'; document.body.append(d); });
+      await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;padding:44px 56px;background:linear-gradient(90deg,#06263de6,#06263d00 62%);color:#fff;font:600 36px/1.3 Rubik'; d.innerHTML = '<b style="font:800 96px/.98 Rubik;letter-spacing:-.035em;color:#ffc933">Resgate no<br>Temporal</b><p style="margin:22px 0 0;width:11em">Salve os pescadores e passe a marca dos amigos</p>'; document.body.append(d); });
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

@@ -290,6 +290,6 @@ function comecar() {
 }
 
 // Um respiro antes do trabalho pesado, para o aviso de carga aparecer; e a letra, para o portal de largada.
-void Promise.race([document.fonts.load('900 40px Londrina', 'POEIRA7'), new Promise(ok => setTimeout(ok, 1500))]).catch(() => null).then(() => requestAnimationFrame(() => setTimeout(() => {
+void Promise.race([document.fonts.load('800 40px Rubik', 'POEIRA7'), new Promise(ok => setTimeout(ok, 1500))]).catch(() => null).then(() => requestAnimationFrame(() => setTimeout(() => {
   try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo em 3D.'); }
 }, 30)));

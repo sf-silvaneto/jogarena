@@ -92,6 +92,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Abertura, tutoriais e resultado dos quatro jogos no desenho do menu de pausa (#125)
 - [x] Crédito do original só na página de cada jogo (#126)
 - [x] Visual novo do portal: um jogo por vez em tela cheia, letra e logo novos (#128)
+- [x] Letra Rubik nos menus e placares dos quatro jogos (#130)
 - [x] Pasta dos jogos originais, com aviso de novidades e comparação do Fuji Drift
 - [x] Replay da própria volta no Cerejeira Drift
 - [x] Nomes que dizem o jogo: Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, no lugar de Brasa, Poeira, Cerejeira Drift e Mar Bravo

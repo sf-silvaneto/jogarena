@@ -6,7 +6,7 @@ body {
   background: #1b3337;
   color: white;
   font:
-    14px/1.3 system-ui,
+    14px/1.3 Rubik,system-ui,
     sans-serif;
   overflow: hidden;
   user-select: none;
@@ -252,7 +252,7 @@ kbd {
   min-width: 26px;
   height: 24px;
   padding: 0 6px;
-  font: 650 12px system-ui;
+  font: 650 12px Rubik,system-ui;
   color: white;
   border: 1px solid #ffffff42;
   border-bottom-width: 2px;
@@ -340,7 +340,7 @@ body:not(.driving) #lap-hud, .clean #lap-hud { display: none; }
 [hidden] { display: none !important; }
 #marker { pointer-events: none; }
 #map { cursor: crosshair; }
-#loading { z-index: 3; font: 900 34px/1.2 Londrina, Impact, sans-serif; letter-spacing: 0; text-align: center; }
+#loading { z-index: 3; font: 800 28px/1.2 Rubik,system-ui,sans-serif; letter-spacing: 0; text-align: center; }
 /* enquanto o tutorial abre por cima, o aviso fica na parte livre */
 body:has(#tutorial:not([hidden])) #loading { left: 440px; box-shadow: -440px 0 0 var(--pausa); }
 #loading p { margin: 0 20px 24px; }
@@ -349,7 +349,7 @@ canvas:focus-visible { outline: none; }
 #meta { margin: 4px 0; font-size: 15px; font-weight: 700; }
 
 /* menu de pausa */
-@font-face { font-family: Londrina; src: url('../../../node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: Rubik; src: url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
 :root { --pausa: #0d2127; --pausa-meio: #0d2127b8; }
 #pausa { z-index: 4; }
 /* na pausa, o menu ja diz os pontos e a meta */
@@ -365,7 +365,7 @@ body:not(.driving) #pausar, .clean #pausar { display: none; }
 #replay { position: absolute; z-index: 2; bottom: clamp(14px, min(2.6vw, 3.5vh), 42px); left: 50%; transform: translateX(-50%); width: min(560px, 100vw - 640px); min-width: 420px; box-sizing: border-box; padding: 10px 14px; border-radius: 16px; background: var(--pausa); color: #fff; text-align: center; }
 .rp-linha { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .rp-linha + .rp-linha { margin-top: 6px; }
-#replay button { flex: 1 1 auto; height: 44px; padding: 0 10px; font: 650 16px/1.2 system-ui, sans-serif; white-space: nowrap; border: 0; border-radius: 12px; background: #ffffff17; color: #fff; gap: 8px; }
+#replay button { flex: 1 1 auto; height: 44px; padding: 0 10px; font: 650 16px/1.2 Rubik,system-ui, sans-serif; white-space: nowrap; border: 0; border-radius: 12px; background: #ffffff17; color: #fff; gap: 8px; }
 #replay #rp-tocar { border: 0; flex: 0 0 48px; padding: 0; border-radius: 50%; background: #ffc933; color: #1c0b28; }
 #replay button:is(:hover, :focus-visible) { background: #ffc933; color: #1c0b28; }
 #replay #rp-tocar:is(:hover, :focus-visible) { background: #ffd269; }

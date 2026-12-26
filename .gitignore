@@ -4,7 +4,7 @@ node_modules/
 .env.*
 .dev.vars
 jogos/*/dev.html
-/jogos/brasa/londrina.woff2
+/jogos/brasa/rubik.woff2
 jogos/brasa/tools/shots/
 *.log
 .DS_Store
