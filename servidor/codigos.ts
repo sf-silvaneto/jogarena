@@ -1,5 +1,5 @@
 // Código curto para levar o progresso a outro aparelho, sem conta. Vale por um dia e depois some do banco.
-import { limpar, vazio, type Progresso } from '../jogos/progresso.ts';
+import { limpar, vazio, type Progresso } from '../jogos/comum/progresso.ts';
 import { atender, Falha, lerCorpo, limitar, responder } from './ranking.ts';
 
 /** Sem vogais, para não formar palavra, e sem o que se confunde ao ler: 0, 1, 5, 8, B, L e S. */

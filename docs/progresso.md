@@ -12,7 +12,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar nos quatro jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
-| Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](ranking.md) |
+| Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
 | Login com Google | Aberto e opcional desde 2026-12-26 | Revisão jurídica recomendada (#6), por causa das contas de menores |
 | Divulgação | Não começou | Depende dos itens acima |
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #161 | Pastas organizadas: `jogos/comum/`, `ferramentas/montar`, `testar` e `imagens`, e `docs/guias`, `sistema` e `arquivo`. Documentos atualizados. Nada muda para quem joga |
 | 2026-12-26 | #159 | Limites do servidor revistos no ranking e na contagem de partidas. Quem joga normalmente não nota |
 | 2026-12-26 | #158 | Até quatro perfis no mesmo navegador, cada um com recordes, cartas, avatar e escolhas. Os nomes atuais dos jogos valem também por dentro: o que estava só no aparelho com os códigos antigos recomeça; ranking, contagem e contas passam sozinhos. O site diz quem o mantém, em quanto tempo olha uma denúncia e com que prazo avisa se um jogo sair ou se fechar |
 | 2026-12-26 | #142 | 45 conquistas com nível de dificuldade e arte própria, quanto falta para as mais próximas, filtro por jogo em Minhas cartas, espera para sortear e salvar apelido, e até 5 trocas de nome por dia no ranking |
@@ -37,7 +38,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | 2026-12-26 | #153 | Nome, cor, textos e metas de cada jogo ficam em `jogos/cadastro.ts`. Nada muda na tela |
 | 2026-12-26 | #152 | Abertura, tutorial, menu do Esc e resultado dos quatro jogos saem de um arquivo só. Nada muda na tela |
 | 2026-12-26 | #150 | Revisão geral do código: ferramentas e trechos sem uso removidos, e fotos dos testes em `ferramentas/fotos/` |
-| 2026-12-26 | #148 | Padrão completo para jogos novos em `docs/padrao-dos-jogos.md`, com teste que lista onde falta cadastrar e seis jogos candidatos |
+| 2026-12-26 | #148 | Padrão completo para jogos novos em `docs/guias/padrao-dos-jogos.md`, com teste que lista onde falta cadastrar e seis jogos candidatos |
 | 2026-12-26 | #145 | Licença própria no GitHub, rodapé com direitos e autor, descrição nova do site e licenças fora da navegação |
 | 2026-12-26 | #144 | Avatar com 85 peças redesenhadas e no lugar certo em cada bicho, uma por conquista, caminho sem computador e prova da peça antes de ganhar |
 | 2026-12-26 | #140 | Perfil com Salvar e Sortear no apelido, sorteio do avatar, filtro de nomes mais forte e o login mais perto do topo |

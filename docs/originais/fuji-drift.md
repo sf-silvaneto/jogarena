@@ -9,7 +9,7 @@
 
 | Mudança | Serve para nós? | Situação |
 | --- | --- | --- |
-| `0a45f48`: evita que a tela fique preta quando uma pedra ou outro objeto de faces retas gera uma conta impossível | Sim, nos dois jogos | Trazida em `jogos/normal-plana.ts` (#98) |
+| `0a45f48`: evita que a tela fique preta quando uma pedra ou outro objeto de faces retas gera uma conta impossível | Sim, nos dois jogos | Trazida em `jogos/comum/normal-plana.ts` (#98) |
 | `ae3f32d`: empate no ranking conta uma vez só | Não, o nosso ranking é outro | Dispensada |
 
 ## Perdemos qualidade em Drift no Lago?

@@ -11,7 +11,7 @@ Closes #
 <!-- Comandos, telas e aparelhos. -->
 
 ## Checklist
-- [ ] Segue `docs/fluxo-git.md`
+- [ ] Segue `docs/guias/fluxo-git.md`
 - [ ] `npm run testar` passou
 - [ ] Prévia conferida em tamanho de celular
 - [ ] Sem senhas, tokens ou dados pessoais de jogadores

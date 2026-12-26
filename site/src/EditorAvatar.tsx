@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/apelidos';
-import { NIVEIS } from '../../jogos/album';
-import { abrirAvatar, comoLiberar, conquistaDe, fecharAvatar, liberada, PARTES, quantoFalta, type Parte, type Peca } from '../../jogos/avatar';
+import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/comum/apelidos';
+import { NIVEIS } from '../../jogos/comum/album';
+import { abrirAvatar, comoLiberar, conquistaDe, fecharAvatar, liberada, PARTES, quantoFalta, type Parte, type Peca } from '../../jogos/comum/avatar';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useProgresso } from './conta';
 import { useGuardado } from './desafio';

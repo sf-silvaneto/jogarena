@@ -1,6 +1,6 @@
 // O progresso na página: ler, levar por código e, para quem entrou com Google, manter igual em todos os aparelhos.
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { deCodigo, gravarNoAparelho, juntar, lerDoAparelho, limpar, paraCodigo, type Progresso } from '../../jogos/progresso';
+import { deCodigo, gravarNoAparelho, juntar, lerDoAparelho, limpar, paraCodigo, type Progresso } from '../../jogos/comum/progresso';
 import type { RespostaConta } from '../../servidor/conta';
 import { assinar, esquecer, useGuardado } from './desafio';
 

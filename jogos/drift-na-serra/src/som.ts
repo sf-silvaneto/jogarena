@@ -2,7 +2,7 @@
 import { type Car, slip } from './nucleo/driving.ts';
 import { clamp, moisture, smooth, surface } from './nucleo/map.ts';
 import { afterfire } from './nucleo/powertrain.ts';
-import { comecaMudo, volumeGeral } from '../../som-geral.ts';
+import { comecaMudo, volumeGeral } from '../../comum/som-geral.ts';
 
 function voz(car: Car) {
   const veloz = Math.hypot(car.forward, car.sideways), rola = smooth(veloz, .8, 11), terra = surface(car.s) === 'Gravel';

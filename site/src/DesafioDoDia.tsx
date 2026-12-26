@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/album';
+import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria } from './hoje';
 import { lerJunto } from './MetaDeHoje';
 import { Balao } from './Palco';

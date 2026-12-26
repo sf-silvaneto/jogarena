@@ -1,15 +1,15 @@
 // Abertura: aviso no celular, mapa visto de cima e carga da pista. O jogo em 3D so entra depois, em jogo.ts.
 import './jogo.css'
-import { cartaDoDia, cartaNoConvite, diaDeHoje } from '../../album.ts'
-import { criarTutorial } from '../../tutorial.ts'
+import { cartaDoDia, cartaNoConvite, diaDeHoje } from '../../comum/album.ts'
+import { criarTutorial } from '../../comum/tutorial.ts'
 import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
 import { REGRAS } from '../../cadastro.ts'
-import { setasNasTelas } from '../../menu-de-pausa.ts'
-import { ligarSom } from '../../som-geral.ts'
-import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
+import { setasNasTelas } from '../../comum/menu-de-pausa.ts'
+import { ligarSom } from '../../comum/som-geral.ts'
+import { fraseDoTempo, ler, tempoAcabou } from '../../comum/tempo.ts'
 import { $, avisar, DESAFIO, DIA, HASH, META, numero, TESTE } from './telas.ts'
 
 // O iPad pode se apresentar como Mac.
@@ -20,7 +20,7 @@ const tutorial = criarTutorial('drift-no-lago', () => lerControle() ? 'controle'
 const parar = new AbortController()
 const fracao = (f: number) => { carga.style.setProperty('--ready', String(f)); carga.querySelector('.c-parte')!.textContent = Math.round(f * 100) + '%' }
 
-document.documentElement.dataset.abriu = '1' // ver ferramentas/aviso-de-carga.mjs
+document.documentElement.dataset.abriu = '1' // ver ferramentas/montar/aviso-de-carga.mjs
 let largada = DIA ? DESAFIO.largada * length : 0, comecou = false, baixa: Promise<void> | undefined
 /** Baixa os arquivos da pista uma vez so. O que falhar aqui e pedido de novo na hora de jogar. */
 function baixar() {

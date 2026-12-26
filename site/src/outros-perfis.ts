@@ -1,7 +1,7 @@
 // Mais de uma pessoa no mesmo navegador. Quem está jogando usa as chaves de sempre, que os jogos já leem;
 // os outros ficam inteiros em uma chave só, à espera. Trocar é guardar um e abrir o outro. Nada disso vai para o servidor.
 import { useMemo } from 'react';
-import { daJogarena } from '../../jogos/progresso';
+import { daJogarena } from '../../jogos/comum/progresso';
 import { ler, useGuardado } from './desafio';
 
 const CHAVE = 'jogarena.perfis';

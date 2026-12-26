@@ -18,18 +18,18 @@ import { placeLights, worldUniforms } from './nucleo/render/world.ts';
 import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
-import { criarRanking } from '../../ranking.ts';
-import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../menu-de-pausa.ts';
-import { criarTutorial } from '../../tutorial.ts';
-import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
-import { contarJogada } from '../../contar.ts';
-import { vigiarQueda } from '../../controle-caiu.ts';
-import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../aviso-de-tempo.ts';
-import { menosMovimento } from '../../conforto.ts';
-import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
-import { criarSubida, LISO } from '../../nitidez.ts';
-import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../som-geral.ts';
-import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../drift-na-serra/src/tempo.ts';
+import { criarRanking } from '../../comum/ranking.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
+import { criarTutorial } from '../../comum/tutorial.ts';
+import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { contarJogada } from '../../comum/contar.ts';
+import { vigiarQueda } from '../../comum/controle-caiu.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
+import { menosMovimento } from '../../comum/conforto.ts';
+import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
+import { criarSubida, LISO } from '../../comum/nitidez.ts';
+import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
+import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
@@ -278,7 +278,7 @@ function comecar() {
   if (!(TESTE && HASH.has('manual'))) pintor.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')));
 }
 
-document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs
+document.documentElement.dataset.abriu = '1'; // ver ferramentas/montar/aviso-de-carga.mjs
 // Um respiro antes do trabalho pesado, para o aviso de carga aparecer.
 requestAnimationFrame(() => setTimeout(() => {
   try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo em 3D.'); }

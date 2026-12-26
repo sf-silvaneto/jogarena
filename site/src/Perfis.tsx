@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { conferirNome, NOME_MAX } from '../../jogos/apelidos';
+import { conferirNome, NOME_MAX } from '../../jogos/comum/apelidos';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { chamar, useTemConta } from './conta';
 import { useGuardado } from './desafio';

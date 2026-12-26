@@ -1,5 +1,5 @@
 // O desafio de hoje visto deste aparelho: o que falta vencer e para onde vai cada botão "Jogar".
-import { conviteDaCorrida, conviteDoFogo, conviteDoMar, desafioDe, type Jogo } from '../../jogos/album';
+import { conviteDaCorrida, conviteDoFogo, conviteDoMar, desafioDe, type Jogo } from '../../jogos/comum/album';
 import { useSoToque } from './aparelho';
 import { linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { useAlbum } from './guardados';

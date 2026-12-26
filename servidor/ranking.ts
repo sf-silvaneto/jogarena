@@ -1,9 +1,9 @@
 // Regras do ranking do desafio do dia. Os endereços ficam em functions/api/.
-import { conferirNome, sortearApelidos } from '../jogos/apelidos.ts';
+import { conferirNome, sortearApelidos } from '../jogos/comum/apelidos.ts';
 import { preparar, type Banco } from './banco.ts';
-import { desafioDe, type Jogo } from '../jogos/album.ts';
+import { desafioDe, type Jogo } from '../jogos/comum/album.ts';
 import { IDS } from '../jogos/cadastro.ts';
-import { limparAvatar } from '../jogos/avatar.ts';
+import { limparAvatar } from '../jogos/comum/avatar.ts';
 import { chaves, type Periodo } from './periodos.ts';
 
 export interface Contexto {

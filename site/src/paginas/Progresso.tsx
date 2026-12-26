@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/album';
-import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
+import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/comum/album';
+import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/comum/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
 import { Avatar, useMeuAvatar } from '../Avatar';

@@ -1,8 +1,35 @@
 # Etapas
 
-Escopo completo em `escopo.md`. Marque aqui o que for concluído.
+O que falta, primeiro; o que já foi feito, depois. O plano original está em [escopo.md](arquivo/escopo.md).
 
-## Etapa 1: jogo em português rodando
+## O que falta
+
+**Depende do dono**
+
+- [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
+- [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
+- [ ] Conferir no INPI os nomes dos quatro jogos e o do site
+- [ ] Trocar o segredo antigo do login do Google
+- [ ] Divulgar
+
+**Depois que mais gente jogar**
+
+- [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal
+- [ ] Medir visitas e retorno (as partidas já são contadas)
+
+**Jogos e ideias**
+
+- [ ] Quinto jogo: escolher entre os [candidatos](jogos/README.md)
+- [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
+- [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras
+
+**No código**
+
+- [ ] Juntar o que ainda está repetido: ranking e tempo de Defenda o Fogo e direção dos drifts
+
+## O que já foi feito
+
+### Etapa 1: jogo em português rodando
 
 - [x] Criar o repositório e a estrutura de pastas
 - [x] Trazer o Cinderwatch com a licença original
@@ -12,16 +39,16 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Desligar os atalhos de trapaça do endereço
 - [x] Testar o Defenda o Fogo em um celular de verdade
 
-## Etapa 2: portal e ranking
+### Etapa 2: portal e ranking
 
 - [x] Portal em React e TypeScript, com os jogos em quadradinhos
-- [x] Logo, mascote, identidade e tema claro e escuro (`marca.md`)
+- [x] Logo, mascote, identidade e tema claro e escuro ([marca.md](guias/marca.md))
 - [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
-- [x] Tela do ranking (`ranking.md`)
+- [x] Tela do ranking ([ranking.md](sistema/ranking.md))
 - [x] Começar, pausar e jogar de novo pelo controle (o dono confirmou no Defenda o Fogo, no Drift no Lago e no Resgate no Temporal)
 - [x] Banco e servidor, em TypeScript (Pages Functions e D1)
-- [x] Banco criado na Cloudflare e ligado em `BANCO`, na prévia e no site principal (`ranking.md`)
+- [x] Banco criado na Cloudflare e ligado em `BANCO`, na prévia e no site principal ([ranking.md](sistema/ranking.md))
 - [x] Ranking aberto no site principal em 2026-12-25
 - [x] Ligar o início e o fim da partida ao servidor
 - [x] Mostrar a posição de quem está fora dos primeiros (#81)
@@ -30,22 +57,18 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Apelido sugerido, que a pessoa pode trocar pelo dela, com filtro de ofensas
 - [x] Regras contra trapaça
 - [x] ECA Digital: avaliação técnica, canal de denúncia e prazos para apagar
-- [ ] ECA Digital: parecer jurídico, recomendado (#6)
 - [x] Página de privacidade completa
 - [x] Nome do responsável e prazos na página de privacidade, e termos de uso em `/termos/`
-- [ ] Revisão jurídica dos termos e da privacidade, recomendada; o ranking já está aberto (#6)
 - [x] Filtros do catálogo por aparelho
 - [x] Selos de celular, computador e controle em cada jogo
 - [x] Tempo jogado no dia e limite opcional, só no aparelho (`/tempo/`)
-- [x] Versionamento com tarefas numeradas e testes automáticos no GitHub (`fluxo-git.md`)
+- [x] Versionamento com tarefas numeradas e testes automáticos no GitHub ([fluxo-git.md](guias/fluxo-git.md))
 - [x] Segundo jogo: Drift na Serra, corrida de derrapagem com partes do Fuji Drift (MIT), carro e cenário próprios
 - [x] Terceiro jogo: Drift no Lago, o Fuji Drift com o cenário original, sem marcas e só para computador
 - [x] Resumo e tutorial em cada jogo, dentro dele e na página
 - [x] Drift no Lago: testar com controle de verdade
-- [ ] Drift no Lago: testar em computador sem placa de vídeo dedicada (#7)
-- [ ] Drift na Serra: testar em celular e controle de verdade (#7)
 
-## Etapa 3: motivo para voltar e lançamento
+### Etapa 3: motivo para voltar e lançamento
 
 - [x] Desafio do dia, guardado no aparelho
 - [x] Link de desafio pelo WhatsApp, com o mesmo mapa e a onda a passar
@@ -57,16 +80,12 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Pausa automática quando o controle em uso desconecta, em todos os jogos
 - [x] Defenda o Fogo: velocidade e zoom pelo controle
 - [x] Índice, progresso, ficha por jogo e caminho de um jogo em oito fases (`README.md` desta pasta)
-- [ ] Medir visitas e retorno (as partidas já são contadas)
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
-- [ ] Divulgar
 
-## Depois
+### Depois
 
-- [ ] Jet ski original inspirado no Blue Velocity (sem licença: não copiar nem hospedar o original), conforme `analise-2026-12-24.md`
 - [x] Meu progresso, com código para levar a outro aparelho (`/progresso/`)
-- [x] Login opcional com Google ([conta.md](conta.md)), aberto na #138
-- [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica (pausado pelo dono)
+- [x] Login opcional com Google ([conta.md](sistema/conta.md)), aberto na #138
 - [x] Resgate no Temporal, o antigo Barco na tempestade, na página inicial
 - [x] Resgate no Temporal no desafio do dia, com três cartas
 - [x] Resgate no Temporal com litoral brasileiro: vila, barcos e morros
@@ -99,11 +118,11 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Revisão geral: sobras de código removidas (#150)
 - [x] Avisos antes de jogar, conforto para todos os jogos, anúncios para leitor de tela e nomes atuais nos endereços (#156)
 - [x] Pontos médios e pequenos da análise do site: textos, regras, navegação e avisos (#156)
+- [x] Pastas, ferramentas e documentos organizados por assunto (#161)
 - [x] Limites do servidor revistos no ranking e na contagem (#159)
 - [x] Perfis no mesmo aparelho, nomes atuais também por dentro e prazos nos termos (#158)
 - [x] Telas dos quatro jogos em um lugar só (#152)
 - [x] Nome, cor e textos de cada jogo em um arquivo só (#153)
-- [ ] Juntar o resto do que está repetido: ranking e tempo do Defenda o Fogo e direção dos drifts
 - [x] Padrão escrito para jogos novos, com conferência automática do cadastro (#148)
 - [x] Licença do projeto, rodapé assinado e descrição nova (#145)
 - [x] Avatar com peças redesenhadas, uma por conquista, e caminho sem computador (#144)
@@ -118,7 +137,3 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
 - [x] Resgate no Temporal mais leve para o processador do celular, e nitidez que volta quando sobra folga
 - [x] Toque no celular sem efeito de mouse preso, e dados estruturados para o Google
-- [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal, depois que mais gente jogar
-- [ ] Conferir no INPI os nomes novos dos quatro jogos
-- [ ] Surfe original
-- [ ] Ladeira original

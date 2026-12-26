@@ -1,0 +1,233 @@
+// Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
+// (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
+// Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
+// a carta aparece antes de jogar, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
+import { IDS, REGRAS, type Jogo } from '../cadastro.ts'
+export type { Jogo }
+export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[]; /** Os bichos ganhos hoje, para mostrar todos. */ cartas?: string[] }; /** Por mes ("202612"), um bit para cada bicho ganho. */ meses: Record<string, number> }
+export interface Resultado { novas: string[]; meta: number; venceu: boolean }
+
+/** Dia no horario de Brasilia. A mesma conta existe em servidor/ranking.ts e no Defenda o Fogo. */
+export const diaDeHoje = (agora = Date.now()): number => Math.floor((agora - 3 * 3600000) / 86400000)
+
+export const BICHOS = [
+  { id: 'capivara', nome: 'Capivara' }, { id: 'onca', nome: 'Onça-pintada' }, { id: 'tucano', nome: 'Tucano' }, { id: 'tatu', nome: 'Tatu-bola' },
+  { id: 'boto', nome: 'Boto-cor-de-rosa' }, { id: 'jabuti', nome: 'Jabuti' }, { id: 'arara', nome: 'Arara-azul' }, { id: 'coruja', nome: 'Corujinha-do-mato' },
+  { id: 'lobo', nome: 'Lobo-guará' }, { id: 'perereca', nome: 'Perereca' }, { id: 'baleia', nome: 'Baleia-jubarte' }, { id: 'mico', nome: 'Mico-leão-dourado' },
+  { id: 'tamandua', nome: 'Tamanduá-bandeira' }, { id: 'bemtevi', nome: 'Bem-te-vi' }, { id: 'jacare', nome: 'Jacaré' }, { id: 'preguica', nome: 'Bicho-preguiça' },
+  { id: 'guara', nome: 'Guará' }, { id: 'quati', nome: 'Quati' }, { id: 'tartaruga', nome: 'Tartaruga-marinha' }, { id: 'jaguatirica', nome: 'Jaguatirica' },
+  { id: 'borboleta', nome: 'Borboleta-azul' }, { id: 'anta', nome: 'Anta' }, { id: 'guaiamum', nome: 'Guaiamum' }, { id: 'sabia', nome: 'Sabiá-laranjeira' },
+  { id: 'peixe-boi', nome: 'Peixe-boi' }, { id: 'sagui', nome: 'Sagui' }, { id: 'sucuri', nome: 'Sucuri' }, { id: 'cutia', nome: 'Cutia' },
+  { id: 'harpia', nome: 'Harpia' }, { id: 'ariranha', nome: 'Ariranha' }, { id: 'urubu-rei', nome: 'Urubu-rei' },
+]
+/** Do mais facil ao mais dificil. O nivel aparece escrito na carta. */
+export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
+/** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
+ * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
+export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim. */
+export type Feitos = Record<string, number>
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome
+export const CONQUISTAS: Conquista[] = [
+  { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
+  { id: 'defenda-o-fogo-10', nome: 'Guarda do fogo', como: `Chegue à onda 10 em ${FOGO}`, nivel: 2, valor: 10, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-abates', nome: 'Chuva de flechas', como: `Derrote 150 monstros em uma partida de ${FOGO}`, nivel: 2, valor: 150, jogo: 'defenda-o-fogo', mede: 'abates' },
+  { id: 'defenda-o-fogo-20', nome: 'Fogo que não apaga', como: `Chegue à onda 20 em ${FOGO}`, nivel: 3, valor: 20, jogo: 'defenda-o-fogo' },
+  { id: 'defenda-o-fogo-intacto', nome: 'Lampião inteiro', como: `Passe as 5 primeiras ondas de ${FOGO} sem deixar nenhum monstro chegar ao fogo`, nivel: 3, valor: 5, jogo: 'defenda-o-fogo', mede: 'limpas' },
+  { id: 'defenda-o-fogo-chefes', nome: 'Três cabeças', como: `Derrote 3 chefes na mesma partida de ${FOGO}`, nivel: 3, valor: 3, jogo: 'defenda-o-fogo', mede: 'chefes' },
+  { id: 'defenda-o-fogo-30', nome: 'Rei da fogueira', como: `Chegue à onda 30 em ${FOGO}`, nivel: 4, valor: 30, jogo: 'defenda-o-fogo' },
+  { id: 'drift-na-serra-volta', nome: 'Bandeirada', como: `Complete uma volta em ${SERRA}`, nivel: 1, valor: 1, jogo: 'drift-na-serra', mede: 'volta' },
+  { id: 'drift-na-serra-bronze', nome: 'Bronze na serra', como: `Faça 4 mil pontos em ${SERRA}`, nivel: 1, valor: 4000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-combo', nome: 'Zigue-zague', como: `Emende derrapadas até o x3 em ${SERRA}`, nivel: 2, valor: 3, jogo: 'drift-na-serra', mede: 'combo' },
+  { id: 'drift-na-serra-prata', nome: 'Prata na serra', como: `Faça 10 mil pontos em ${SERRA}`, nivel: 2, valor: 10000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-metros', nome: 'Pneu fumegante', como: `Derrape mil metros em uma volta de ${SERRA}`, nivel: 3, valor: 1000, jogo: 'drift-na-serra', mede: 'metros' },
+  { id: 'drift-na-serra-ouro', nome: 'Ouro na serra', como: `Faça 18 mil pontos em ${SERRA}`, nivel: 3, valor: 18000, jogo: 'drift-na-serra' },
+  { id: 'drift-na-serra-mestre', nome: 'Volante de ouro', como: `Faça 28 mil pontos em ${SERRA}`, nivel: 4, valor: 28000, jogo: 'drift-na-serra' },
+  { id: 'drift-no-lago-volta', nome: 'Passeio no lago', como: `Complete uma volta em ${LAGO}`, nivel: 1, valor: 1, jogo: 'drift-no-lago', mede: 'volta' },
+  { id: 'drift-no-lago-bronze', nome: 'Bronze no lago', como: `Faça 4 mil pontos em ${LAGO}`, nivel: 1, valor: 4000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-combo', nome: 'Dança das pétalas', como: `Emende derrapadas até o x3 em ${LAGO}`, nivel: 2, valor: 3, jogo: 'drift-no-lago', mede: 'combo' },
+  { id: 'drift-no-lago-prata', nome: 'Prata no lago', como: `Faça 10 mil pontos em ${LAGO}`, nivel: 2, valor: 10000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-limpa', nome: 'Sem um arranhão', como: `Complete a volta de ${LAGO} com 4 mil pontos, sem bater nem voltar para a pista`, nivel: 3, valor: 4000, jogo: 'drift-no-lago', mede: 'limpa' },
+  { id: 'drift-no-lago-ouro', nome: 'Ouro no lago', como: `Faça 18 mil pontos em ${LAGO}`, nivel: 3, valor: 18000, jogo: 'drift-no-lago' },
+  { id: 'drift-no-lago-mestre', nome: 'Taça do lago', como: `Faça 28 mil pontos em ${LAGO}`, nivel: 4, valor: 28000, jogo: 'drift-no-lago' },
+  { id: 'resgate-no-temporal-bronze', nome: 'Primeiro farol', como: `Leve 5 pescadores ao farol em ${TEMPORAL}`, nivel: 1, valor: 5, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-cheio', nome: 'Barco cheio', como: `Leve 4 pescadores de uma só vez em ${TEMPORAL}`, nivel: 1, valor: 1, jogo: 'resgate-no-temporal', mede: 'cheias' },
+  { id: 'resgate-no-temporal-prata', nome: 'Porto seguro', como: `Leve 10 pescadores ao farol em ${TEMPORAL}`, nivel: 2, valor: 10, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-tarde', nome: 'Em cima da hora', como: `Entregue alguém no farol com menos de 10 segundos no relógio em ${TEMPORAL}`, nivel: 2, valor: 1, jogo: 'resgate-no-temporal', mede: 'noFim' },
+  { id: 'resgate-no-temporal-frota', nome: 'Lotação total', como: `Encha o barco e volte ao farol 3 vezes na mesma partida de ${TEMPORAL}`, nivel: 3, valor: 3, jogo: 'resgate-no-temporal', mede: 'cheias' },
+  { id: 'resgate-no-temporal-ouro', nome: 'Dono do temporal', como: `Leve 16 pescadores ao farol em ${TEMPORAL}`, nivel: 3, valor: 16, jogo: 'resgate-no-temporal' },
+  { id: 'resgate-no-temporal-lenda', nome: 'Lenda do farol', como: `Leve 20 pescadores ao farol em ${TEMPORAL}`, nivel: 4, valor: 20, jogo: 'resgate-no-temporal' },
+  { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
+  { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
+  { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
+  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não', nivel: 1, valor: 3, mede: 'dias' },
+  { id: 'tripla', nome: 'Tarde de jogos', como: 'Vença três desafios no mesmo dia', nivel: 2, valor: 3, mede: 'noDia' },
+  { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia', nivel: 2, valor: 10, mede: 'vencidos' },
+  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não', nivel: 2, valor: 7, mede: 'dias' },
+  { id: 'mes-10', nome: 'Bando reunido', como: 'Junte 10 bichos no mesmo mês', nivel: 2, valor: 10, mede: 'noMes' },
+  { id: 'reencontro', nome: 'Velho amigo', como: 'Ganhe o mesmo bicho em dois meses diferentes', nivel: 2, valor: 2, mede: 'repetido' },
+  { id: 'quatro', nome: 'Trevo da sorte', como: 'Vença os quatro desafios no mesmo dia. Um deles precisa de computador', nivel: 3, valor: 4, mede: 'noDia' },
+  { id: 'mes-20', nome: 'Mata viva', como: 'Junte 20 bichos no mesmo mês', nivel: 3, valor: 20, mede: 'noMes' },
+  { id: 'dias-30', nome: 'Trinta dias', como: 'Vença desafios em trinta dias, seguidos ou não', nivel: 3, valor: 30, mede: 'dias' },
+  { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
+  { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
+  { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos ou 16 pescadores', nivel: 4, valor: 3, mede: 'ouros' },
+]
+
+/** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
+export function dataDe(dia: number): { ano: number; mes: number; diaDoMes: number; tamanho: number; chave: string } {
+  const d = new Date(dia * 86400000), ano = d.getUTCFullYear(), mes = d.getUTCMonth() + 1
+  return { ano, mes, diaDoMes: d.getUTCDate(), tamanho: new Date(Date.UTC(ano, mes, 0)).getUTCDate(), chave: String(ano * 100 + mes) }
+}
+export const cartaDoDia = (dia: number) => BICHOS[dataDe(dia).diaDoMes - 1]!
+/** Se o bicho (0 a 30) ja entrou no mes daquele dia. */
+export const temNoMes = (g: Pick<Guardado, 'meses'>, dia: number, indice: number): boolean => ((g.meses[dataDe(dia).chave] ?? 0) >> indice & 1) === 1
+export function contarMes(marcas: number, tamanho = 31): number { let n = 0; for (let i = 0; i < tamanho; i++) n += marcas >> i & 1; return n }
+/** Em quantos meses o bicho foi ganho: na segunda vez a carta vira prata, na terceira ouro, na sexta lendaria. */
+export const vezes = (g: Pick<Guardado, 'meses'>, indice: number): number => Object.values(g.meses).filter(m => m >> indice & 1).length
+export const brilho = (n: number): '' | 'prata' | 'ouro' | 'lendária' => n >= 6 ? 'lendária' : n >= 3 ? 'ouro' : n === 2 ? 'prata' : ''
+/** O bicho que o proximo desafio vencido hoje da: o do dia ou, se ele ja entrou, o ultimo que ficou para tras no mes. Nulo se nao falta nenhum. */
+export function proximaCarta(g: Pick<Guardado, 'meses'>, dia: number): { id: string; nome: string; indice: number } | null {
+  for (let i = dataDe(dia).diaDoMes - 1; i >= 0; i--) if (!temNoMes(g, dia, i)) return { ...BICHOS[i]!, indice: i }
+  return null
+}
+
+/** Os bichos ganhos hoje, na ordem do mes. Quem ganhou antes de a lista existir, ou trouxe o progresso de outro aparelho, ve so o do dia. */
+export function cartasDeHoje(g: Pick<Guardado, 'meses' | 'hoje'>, dia: number): { id: string; nome: string }[] {
+  const ids: unknown = g.hoje.dia === dia ? g.hoje.cartas : null, ganhas = Array.isArray(ids) ? BICHOS.filter(b => ids.includes(b.id)) : []
+  return ganhas.length ? ganhas : temNoMes(g, dia, dataDe(dia).diaDoMes - 1) ? [cartaDoDia(dia)] : []
+}
+
+/** A meta do dia e, nas corridas, de que parte da volta o carro larga (0 a 1). */
+export function desafioDe(jogo: Jogo, dia: number): { meta: number; largada: number } {
+  const { metas, passo, largadaMuda } = REGRAS[jogo]
+  return { meta: metas[(dia + passo) % 4]!, largada: largadaMuda ? ((dia * 5 + passo) % 7) / 7 : 0 }
+}
+export const lerValor = (jogo: Jogo, n: number): string => jogo === 'defenda-o-fogo' ? `onda ${n}` : `${n.toLocaleString('pt-BR')} ${REGRAS[jogo].unidade[n === 1 ? 0 : 1]}`
+/** No convite de um amigo para o desafio de hoje: a meta que da a carta, que nao e a marca do amigo. Vazio em outro dia. */
+export function cartaNoConvite(jogo: Jogo, dia: number): string {
+  if (!dia || dia !== diaDeHoje()) return ''
+  const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
+  return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
+}
+/** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
+export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo: string; texto: string } | null {
+  const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
+  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'resgate-no-temporal' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (!dia) return null
+  return { titulo: jogo === 'defenda-o-fogo' ? `Chegue à ${alvo}` : jogo === 'resgate-no-temporal' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+}
+const paraWhatsApp = (texto: string): string => `https://wa.me/?text=${encodeURIComponent(texto)}`
+/** O jogo que nao abre no celular avisa antes do endereco. */
+const avisoDeAparelho = (jogo: Jogo): string => REGRAS[jogo].onde.celular ? '' : 'Abra no computador: '
+/** Convite do Defenda o Fogo: a semente e o mapa. */
+export const conviteDoFogo = (onda: number, semente: number): string =>
+  paraWhatsApp(`Cheguei à onda ${onda} no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/defenda-o-fogo/#semente=${semente}&meta=${onda}`)
+/** Convite das corridas. */
+export function conviteDaCorrida(jogo: 'drift-na-serra' | 'drift-no-lago', pontos: number, dia: number | null): string {
+  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
+}
+
+/** Convite do Resgate no Temporal. Com o dia, quem recebe encontra os mesmos botes no comeco. */
+export const conviteDoMar = (salvos: number, dia: number | null): string =>
+  paraWhatsApp(`Resgatei ${lerValor('resgate-no-temporal', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
+
+/** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
+export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
+  const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'defenda-o-fogo' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
+  return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'defenda-o-fogo' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
+}
+
+let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
+const ler = (chave: string): string => { try { return localStorage.getItem(chave) ?? '' } catch { return '' } }
+const gravar = (chave: string, valor: string): void => { try { localStorage.setItem(chave, valor) } catch { /* idem */ } }
+/** Aceita qualquer coisa que esteja guardada: o que nao fizer sentido volta ao comeco. */
+export function abrirGuardado(texto: string): Guardado {
+  let g: Partial<Guardado> = {}
+  try { const v: unknown = JSON.parse(texto || '{}'); if (v && typeof v === 'object') g = v as Partial<Guardado> } catch { /* estragado */ }
+  const numeros = (v: unknown): number[] => Array.isArray(v) ? v.filter(n => Number.isInteger(n)) : []
+  const cartas = g.cartas && typeof g.cartas === 'object' && !Array.isArray(g.cartas) ? g.cartas : {}, meses: Record<string, number> = {}
+  if (g.meses && typeof g.meses === 'object') for (const [m, n] of Object.entries(g.meses)) if (/^20\d\d(0[1-9]|1[0-2])$/.test(m) && Number.isInteger(n) && n > 0 && n < 2 ** 31) meses[m] = n
+  // Bicho ganho antes do album do mes entra no mes em que foi ganho.
+  BICHOS.forEach((b, i) => { const dia = cartas[b.id]; if (Number.isInteger(dia) && dia! > 20000 && dia! < 60000) { const { chave } = dataDe(dia!); meses[chave] = (meses[chave] ?? 0) | 1 << i } })
+  return {
+    cartas, meses, dias: numeros(g.dias), vencidos: Number(g.vencidos) || 0,
+    hoje: g.hoje && Array.isArray(g.hoje.jogos) ? g.hoje : { dia: 0, jogos: [] },
+  }
+}
+const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
+function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
+
+type Marcas = Partial<Record<Jogo, number>>
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro']
+const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
+/** Os numeros das conquistas que nao sao de um jogo so. */
+function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {
+  const meses = Object.entries(g.meses), cheio = ([m, n]: [string, number]) => { const t = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(4)), 0)).getUTCDate(); return contarMes(n, t) >= t }
+  return { vencidos: g.vencidos, dias: g.dias.length, noDia: g.hoje.jogos.length, noMes: Math.max(0, ...meses.map(([, n]) => contarMes(n))), mesCheio: Number(meses.some(cheio)), colecao: BICHOS.filter(b => g.cartas[b.id]).length,
+    repetido: Math.max(...BICHOS.map((_, i) => vezes(g, i))), jogos: IDS.filter(j => (r[j] ?? 0) > 0).length, ouros: OUROS.filter(c => g.cartas[c]).length }
+}
+function conquistar(g: Guardado, hoje: number, marcas: Marcas, jogo?: Jogo, feitos: Feitos = {}): string[] {
+  const novas: string[] = [], todas = recordes(); for (const j of IDS) todas[j] = Math.max(todas[j]!, marcas[j] ?? 0)
+  for (const c of CONQUISTAS) {
+    if (g.cartas[c.id]) continue
+    // As contas sao refeitas a cada carta geral: "dono" depende das que acabaram de entrar.
+    const tem = !c.jogo ? contas(g, todas)[c.mede!] : !c.mede ? marcas[c.jogo] : c.jogo === jogo ? feitos[c.mede] : 0
+    if (!((tem ?? 0) >= c.valor)) continue
+    g.cartas[c.id] = hoje
+    novas.push(c.nome)
+  }
+  return novas
+}
+/** Quanto a pessoa ja tem de uma conquista. Nulo quando so da para saber dentro da partida. */
+export function andamento(c: Conquista, g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): number | null {
+  if (g.cartas[c.id]) return c.valor
+  return c.jogo ? (c.mede ? null : Math.min(c.valor, r[c.jogo] ?? 0)) : c.mede === 'noDia' || c.mede === 'mesCheio' ? null : Math.min(c.valor, contas(g, r)[c.mede!] ?? 0)
+}
+/** As que faltam e ja estao mais adiantadas; no comeco, as mais faceis. */
+export function maisPerto(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas, quantas: number, semJogo?: Jogo): { c: Conquista; tem: number }[] {
+  return CONQUISTAS.flatMap((c, i) => { const tem = g.cartas[c.id] || c.jogo === semJogo && semJogo ? null : andamento(c, g, r); return tem === null ? [] : [{ c, tem, i }] })
+    .sort((a, b) => b.tem / b.c.valor - a.tem / a.c.valor || a.c.nivel - b.c.nivel || a.i - b.i).slice(0, quantas).map(({ c, tem }) => ({ c, tem }))
+}
+/** Fim da partida (ou de uma onda). dia: o do desafio, ou null em partida livre. feitos: o que mais aconteceu na partida. Devolve o que a pessoa acabou de ganhar. */
+export function registrar(jogo: Jogo, valor: number, dia: number | null, feitos: Feitos = {}): Resultado {
+  const g = carregar(), novas: string[] = [], meta = dia ? desafioDe(jogo, dia).meta : 0, venceu = meta > 0 && valor >= meta
+  if (dia) {
+    const [d, melhor] = ler(`${jogo}.desafio`).split(':').map(Number)
+    if (d !== dia || !(melhor! >= valor)) gravar(`${jogo}.desafio`, `${dia}:${valor}`)
+    if (venceu) {
+      if (g.hoje.dia !== dia) g.hoje = { dia, jogos: [] }
+      if (!g.dias.includes(dia)) g.dias = [...g.dias, dia].slice(-60)
+      if (!g.hoje.jogos.includes(jogo)) {
+        g.hoje.jogos.push(jogo); g.vencidos++
+        const carta = proximaCarta(g, dia)
+        if (carta) {
+          g.hoje.cartas = [...cartasDeHoje(g, dia).map(c => c.id), carta.id]
+          const { chave } = dataDe(dia); g.meses[chave] = (g.meses[chave] ?? 0) | 1 << carta.indice; g.cartas[carta.id] ??= dia
+          const b = brilho(vezes(g, carta.indice)); novas.push(b ? `${carta.nome} (${b})` : carta.nome)
+        }
+      }
+    }
+  }
+  novas.push(...conquistar(g, dia ?? diaDeHoje(), { [jogo]: valor }, jogo, feitos))
+  if (novas.length || venceu) salvar(g)
+  return { novas, meta, venceu }
+}
+/** Para quem ja tinha recorde antes das cartas. Devolve verdadeiro se algo mudou. */
+export function conferirRecordes(): boolean {
+  const g = carregar(), novas = conquistar(g, diaDeHoje(), recordes())
+  if (novas.length) salvar(g)
+  return novas.length > 0
+}
+/** Para o "Continue jogando" da pagina inicial. */
+export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
+
+/** O que dizer no resultado; vazio quando nao ha novidade. */
+export function fraseDoResultado(jogo: Jogo, r: Resultado): string {
+  const partes: string[] = []
+  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'defenda-o-fogo' ? `chegue à onda ${r.meta}` : jogo === 'resgate-no-temporal' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
+  if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.length > 4 ? `${r.novas.slice(0, 3).join(', ')} e mais ${r.novas.length - 3}` : r.novas.join(', ')}.`)
+  return partes.join(' ')
+}

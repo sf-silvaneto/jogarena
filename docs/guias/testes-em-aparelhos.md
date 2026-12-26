@@ -1,0 +1,62 @@
+# Testes em aparelhos de verdade
+
+O `npm run testar` usa o Chrome no computador e imita celular e controle. O que está aqui só um aparelho de verdade mostra. Leva uns 15 minutos por aparelho.
+
+Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o que você fez, o que aconteceu e uma foto da tela.
+
+## Prioridade
+
+1. Android simples, de uns quatro anos, no Chrome
+2. iPhone, no Safari
+3. Computador sem placa de vídeo dedicada
+4. Controle de Xbox, PlayStation ou genérico
+5. Tablet
+
+## No site
+
+- [ ] A página inicial abre rápido, e nada fica cortado em pé ou deitado
+- [ ] As miniaturas trocam o jogo, e o coração de favorito responde ao toque
+- [ ] Em Meu progresso, dá para criar um perfil, trocar e voltar
+- [ ] O tema troca e continua depois de fechar e abrir
+- [ ] "Desafiar no WhatsApp" abre o aplicativo com a mensagem pronta
+- [ ] O link recebido abre o mesmo mapa, a mesma largada ou os mesmos botes
+- [ ] No fim do desafio do dia, dá para escrever o apelido e entrar no ranking sem o teclado cobrir o botão
+- [ ] "Chamar amigos no WhatsApp" abre a mensagem com o lugar certo
+- [ ] Com a letra do aparelho no maior tamanho, dá para ler e tocar em tudo
+
+## Em cada jogo
+
+- [ ] Abre em tempo aceitável no 4G
+- [ ] O tutorial aparece na primeira vez, e só nela
+- [ ] O som liga no primeiro toque e para ao sair da aba
+- [ ] Roda liso por 10 minutos, sem esquentar demais
+- [ ] Botões fáceis de acertar e longe das bordas e do entalhe da tela
+- [ ] Trocar de aplicativo pausa, e voltar funciona
+- [ ] O resultado, o recorde e a carta aparecem na página inicial depois
+
+| Jogo | Confira também |
+| --- | --- |
+| Defenda o Fogo | Escolher a base certa com o dedo, dar zoom com dois dedos e ler o mapa de neve |
+| Drift na Serra | Virar e derrapar ao mesmo tempo, em pé e deitado |
+| Drift no Lago | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
+| Resgate no Temporal | Se o mar roda liso, se o balanço enjoa e se dá para ler as placas dos botes |
+
+## Controle
+
+- [ ] O jogo reconhece ao apertar qualquer botão
+- [ ] Começar, pausar, continuar e jogar de novo sem usar o mouse
+- [ ] Drift no Lago: o replay abre pelo resultado, com som e sem travar
+- [ ] Esc abre o mesmo menu nos quatro jogos, também em tela cheia, e a setinha do mouse some na partida (menos em Defenda o Fogo)
+- [ ] Desligar o controle no meio da partida pausa e mostra o aviso; ligar de novo deixa continuar
+- [ ] Os botões fazem o que o tutorial diz
+
+Passou? Troque `em-teste` por `sim` no campo `onde` do jogo, em `jogos/cadastro.ts`.
+
+## Registro
+
+| Data | Aparelho e navegador | Versão ou PR | Resultado |
+| --- | --- | --- | --- |
+| 2026-12-24 | Controle no computador, modelo não informado | Site no ar | Defenda o Fogo e Drift no Lago funcionaram, segundo o dono. Drift na Serra não foi testado; usa a mesma leitura do controle |
+| 2026-12-25 | Controle, modelo e aparelho não informados | Site no ar | Resgate no Temporal funcionou, segundo o dono |
+| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Resgate no Temporal rodou liso, segundo o dono |
+| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Defenda o Fogo funcionou, segundo o dono |

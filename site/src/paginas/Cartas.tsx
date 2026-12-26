@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BICHOS, brilho, conferirRecordes, contarMes, dataDe, temNoMes, vezes } from '../../../jogos/album';
+import { BICHOS, brilho, conferirRecordes, contarMes, dataDe, temNoMes, vezes } from '../../../jogos/comum/album';
 import { CURIOSIDADES } from '../bichos';
 import { Conquistas } from '../Conquistas';
 import { useAlbum } from '../guardados';

@@ -1,6 +1,6 @@
 // Controle nas telas: direcional escolhe, A confirma, B volta e Start pausa.
-import { vigiarQueda } from '../../controle-caiu.ts'
-import { passoNoVolume } from '../../som-geral.ts'
+import { vigiarQueda } from '../../comum/controle-caiu.ts'
+import { passoNoVolume } from '../../comum/som-geral.ts'
 import { $ } from './telas.ts'
 
 export const naCorrida = { pausar() {}, continuar() {}, pista() {}, fecharTutorial() {}, sairDoReplay() {}, pular(_segundos: number) {} }

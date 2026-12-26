@@ -50,7 +50,7 @@
 - **Placas** que apontam os três botes mais próximos e o farol, mesmo fora da tela
 - **Toque:** o barco anda sozinho; a pessoa vira e freia. Teclado e controle também funcionam.
 - **Conforto:** um clarão lento e fraco por relâmpago, que dá para desligar, e a opção "Mar mais calmo". As duas começam no modo tranquilo em quem pede menos movimento no aparelho.
-- **Qualidade automática:** em aparelho lento, a imagem perde pontos, as ondas miúdas são calculadas em menos quadros e a chuva some. Se o limite é o processador, o jogo poupa as contas primeiro e a nitidez não cai de 50%. Ela volta aos poucos quando sobra folga (`jogos/nitidez.ts`)
+- **Qualidade automática:** em aparelho lento, a imagem perde pontos, as ondas miúdas são calculadas em menos quadros e a chuva some. Se o limite é o processador, o jogo poupa as contas primeiro e a nitidez não cai de 50%. Ela volta aos poucos quando sobra folga (`jogos/comum/nitidez.ts`)
 - Pausa, tutorial, recorde, limite diário e convite pelo WhatsApp
 
 ### Por que resgate
@@ -118,11 +118,11 @@ Em `jogos/resgate-no-temporal/src/`:
 | `texturas.ts` | As quatro imagens, desenhadas ao abrir |
 | `nucleo/` | O que veio do Storm Passage: mar, física do barco, chuva, respingos, som e efeitos |
 
-As ondas são calculadas no processador e usadas tanto pelo barco quanto pelo desenho. O tempo de jogo do dia vem de `jogos/drift-na-serra/src/tempo.ts`.
+As ondas são calculadas no processador e usadas tanto pelo barco quanto pelo desenho. O tempo de jogo do dia vem de `jogos/comum/tempo.ts`.
 
-Para refazer as fotos do portal: `npm run construir:teste && node ferramentas/fotos-resgate-no-temporal.mjs`.
+Para refazer as fotos do portal: `npm run construir:teste && node ferramentas/imagens/fotos-resgate-no-temporal.mjs`.
 
-O teste é `ferramentas/testar-resgate-no-temporal.mjs`. Na versão de teste, `__mar.robo(segundos)` joga sozinho.
+O teste é `ferramentas/testar/testar-resgate-no-temporal.mjs`. Na versão de teste, `__mar.robo(segundos)` joga sozinho.
 
 ## Histórico
 

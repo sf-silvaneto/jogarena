@@ -6,15 +6,19 @@ Site de jogos grátis de navegador, em português, para o público brasileiro. N
 
 Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/README.md`. Depois, conforme a tarefa:
 
-1. `docs/progresso.md`: onde o projeto está e o que cada entrega trouxe. `docs/etapas.md`: o plano e o que falta.
-2. `docs/jogos/<id>.md`: a ficha de cada jogo, com origem, mudanças, pendências e código. `docs/tecnica.md`: o portal e as peças comuns.
-3. `docs/escopo.md`: o que entra e o que não entra em cada etapa.
-4. `docs/marca.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
-5. `docs/decisoes.md`: o que foi decidido e por quê. `docs/novo-jogo.md`: as oito fases de um jogo, do bruto ao ar; siga na ordem e não pule a pergunta do fim de cada uma. `docs/padrao-dos-jogos.md`: como cada tela, comando, som e conquista deve ser, e onde cadastrar o jogo; leia antes de criar um jogo ou mexer em tela comum.
-6. `docs/analise-2026-12-24.md`: decisões do Silvestre sobre vários jogos e compatibilidade (celular, computador e controle, com selos e filtros), análise do escopo e teste dos candidatos Blue Velocity e Fuji Drift. Sugestões ali não são decisões aprovadas.
-7. `docs/analise-site-2026-12-24.md`: análise somente leitura do site no ar em janela retrato, com erros confirmados, problemas prováveis, melhorias sugeridas e ordem recomendada. Sugestões ali não são decisões aprovadas; janela larga, paisagem e controle real ainda precisam de teste.
+1. `docs/progresso.md`: onde o projeto está e o que cada entrega trouxe. `docs/etapas.md`: o que falta e o que já foi feito.
+2. `docs/jogos/<id>.md`: a ficha de cada jogo, com origem, mudanças, pendências e código. `docs/sistema/`: portal, peças comuns, servidor e login.
+3. `docs/guias/marca.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
+4. `docs/guias/novo-jogo.md`: as oito fases de um jogo, do bruto ao ar; siga na ordem e não pule a pergunta do fim de cada uma. `docs/guias/padrao-dos-jogos.md`: como cada tela, comando, som e conquista deve ser, e onde cadastrar o jogo; leia antes de criar um jogo ou mexer em tela comum.
+5. `docs/decisoes.md`: o que foi decidido e por quê.
 
-`docs/analise-de-mercado.md` traz concorrentes, licenças de outros jogos e regras no Brasil. Leia só quando o assunto for esse.
+`docs/arquivo/` é história: plano original, análises de 24/12/2026 e pesquisa de mercado. Leia só quando o assunto for esse; sugestões ali não são decisões aprovadas.
+
+## Onde fica cada coisa
+
+- `jogos/<id>/`: um jogo. `jogos/comum/`: o que mais de um jogo usa. `jogos/cadastro.ts` e `jogos/tutoriais.json`: nome, cor, metas e textos.
+- `site/src/`: o portal. `servidor/`: as regras; `functions/api/` só liga os endereços.
+- `ferramentas/montar/`, `testar/` e `imagens/`: scripts. Arquivo novo entra na pasta do assunto, e nunca solto na raiz do projeto.
 
 ## Comandos
 
@@ -25,8 +29,8 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 ## Regras
 
 - **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Toda mudança vai em uma branch, que ganha um endereço de prévia, e entra na `main` por PR.
-- Versionamento em `docs/fluxo-git.md`: tarefa numerada no GitHub, branch `área/número-assunto`, commit com `(#número)` e PR com `Closes #número`.
-- Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Nome, cor, textos e metas de cada jogo ficam só em `jogos/cadastro.ts`; as telas comuns, em `ferramentas/telas.mjs`.
+- Versionamento em `docs/guias/fluxo-git.md`: tarefa numerada no GitHub, branch `área/número-assunto`, commit com `(#número)` e PR com `Closes #número`.
+- Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Nome, cor, textos e metas de cada jogo ficam só em `jogos/cadastro.ts`; as telas comuns, em `ferramentas/montar/telas.mjs`.
 - Drift na Serra: edite `jogos/drift-na-serra/src/`; `public/jogar/drift-na-serra/` é gerado e fica fora do Git. Tudo gerado em código e leve: modelos e imagens do Fuji Drift original só entram em Drift no Lago.
 - Drift no Lago: edite `jogos/drift-no-lago/src/`; `public/jogar/drift-no-lago/` é gerado e fica fora do Git. Nenhuma marca de carro em modelo, imagem, texto ou nome de arquivo; o teste confere. Arquivo novo em `jogos/drift-no-lago/assets/` precisa ser comprimido e ter menos de 25 MiB.
 - Resgate no Temporal: edite `jogos/resgate-no-temporal/src/`; `public/jogar/resgate-no-temporal/` é gerado e fica fora do Git. Não traga de volta as quatro imagens do original.

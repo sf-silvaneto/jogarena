@@ -1,4 +1,4 @@
-import { comecaMudo, volumeGeral } from '../../som-geral.ts'
+import { comecaMudo, volumeGeral } from '../../comum/som-geral.ts'
 import { type Car, slip } from './driving.ts'
 import { afterfire } from './powertrain.ts'
 import type { WetContact } from './ruts.ts'

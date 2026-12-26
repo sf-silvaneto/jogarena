@@ -1,6 +1,6 @@
 ---
 name: Jogo novo
-about: Trazer ou criar um jogo, seguindo docs/novo-jogo.md
+about: Trazer ou criar um jogo, seguindo docs/guias/novo-jogo.md
 labels: funcionalidade
 ---
 
@@ -11,7 +11,7 @@ labels: funcionalidade
 
 **Por que ele merece entrar**
 
-**Fases** (o que cada uma pede está em `docs/novo-jogo.md`)
+**Fases** (o que cada uma pede está em `docs/guias/novo-jogo.md`)
 - [ ] 0. Escolha, com a ficha em `docs/jogos/`
 - [ ] 1. Análise do bruto, com o caminho escolhido
 - [ ] 2. Base rodando

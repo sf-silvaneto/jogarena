@@ -12,7 +12,7 @@
 | Pontuação | O que vale e quanto dura uma partida |
 | Endereço | `/jogar/<id>/` |
 | Tarefa | #N |
-| Situação | Fase atual, de [novo-jogo.md](../novo-jogo.md) |
+| Situação | Fase atual, de [novo-jogo.md](../guias/novo-jogo.md) |
 
 ## Origem e licença
 
@@ -43,7 +43,7 @@
 
 O que ele tem de nosso: nome, cenário, humor, personagem.
 
-O que foge de [padrao-dos-jogos.md](../padrao-dos-jogos.md), e por quê.
+O que foge de [padrao-dos-jogos.md](../guias/padrao-dos-jogos.md), e por quê.
 
 ## Fases
 

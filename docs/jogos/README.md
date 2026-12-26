@@ -1,6 +1,6 @@
 # Jogos
 
-Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo-jogo.md](../novo-jogo.md).
+Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo-jogo.md](../guias/novo-jogo.md).
 
 ## No ar
 
@@ -22,7 +22,7 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 ### Candidatos
 
-Escolhidos entre os 56 da [pesquisa de jogos abertos](../Jogos-de-IA-para-a-Jogarena.docx) por acrescentar um tipo que ainda não temos e pedir pouco trabalho. **Nenhum foi aprovado nem testado**: a licença e o peso são os da pesquisa de 24/12/2026 e precisam ser conferidos de novo na fase 1.
+Escolhidos entre os 56 da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) por acrescentar um tipo que ainda não temos e pedir pouco trabalho. **Nenhum foi aprovado nem testado**: a licença e o peso são os da pesquisa de 24/12/2026 e precisam ser conferidos de novo na fase 1.
 
 | Ordem | Original | O que é | Por que combina | Cuidado |
 | --- | --- | --- | --- | --- |

@@ -4,11 +4,11 @@ Jogos de navegador em português, com ranking e desafio do dia. São quatro: **D
 
 **No ar:** https://jogarena.pages.dev
 
-Enviar para a branch `main` publica o site sozinho. Veja `docs/publicar.md`.
+Enviar para a branch `main` publica o site sozinho. Veja [publicar.md](docs/guias/publicar.md).
 
 ## Rodar no computador
 
-Precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo. 
+Precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo.
 
 ```bash
 npm ci
@@ -21,46 +21,33 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run abrir` | Monta o jogo e abre o servidor de teste |
-| `npm run construir` | Monta o portal e o jogo em `public/` |
+| `npm run abrir` | Monta tudo e abre o servidor de teste |
+| `npm run construir` | Monta o portal e os jogos em `public/` |
 | `npm run testar` | Joga uma partida inteira sozinho, em tamanho de computador e de celular, e confere as páginas do site |
 | `npm run testar:site` | Confere só as páginas: links, largura, tamanho dos botões e página de erro |
+| `npm run testar:api` | Confere só o servidor |
+| `npm run originais` | Vê se os donos dos jogos originais mudaram algo |
 | `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/defenda-o-fogo/dev.html` e a pasta `teste/` dos outros três) |
 
 ## Pastas
 
 | Pasta | Conteúdo |
 | --- | --- |
+| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago` e `resgate-no-temporal` |
+| `jogos/comum/` | O que os jogos dividem: cartas, ranking, som, pausa, tutorial e tempo |
 | `site/` | Portal em React e TypeScript |
-| `public/` | O site como vai ao ar |
-| `jogos/defenda-o-fogo/src/` | Código do jogo Defenda o Fogo |
-| `jogos/drift-na-serra/src/` | Código do jogo Drift na Serra |
-| `jogos/drift-no-lago/` | Código, modelos e texturas do jogo Drift no Lago |
-| `jogos/resgate-no-temporal/` | Código do jogo Resgate no Temporal |
 | `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |
-| `ferramentas/` | Scripts de montagem e servidor de teste |
+| `public/` | O site como vai ao ar |
+| `ferramentas/` | Servidor local e, em `montar/`, `testar/` e `imagens/`, os scripts de cada assunto |
 | `docs/` | Documentação |
+
+Nome, cor, metas e textos de cada jogo ficam em `jogos/cadastro.ts`.
 
 Não edite `public/jogar/defenda-o-fogo/index.html` à mão: ele é gerado a partir de `jogos/defenda-o-fogo/src/`.
 
 ## Documentação
 
-O índice completo está em [docs/README.md](docs/README.md).
-
-| Documento | Para quê |
-| --- | --- |
-| [Contexto](docs/contexto.md) | Entender o projeto em poucos minutos |
-| [Progresso](docs/progresso.md) | Onde estamos e o que cada entrega trouxe |
-| [Jogos](docs/jogos/README.md) | A ficha de cada jogo |
-| [Etapas](docs/etapas.md) e [escopo](docs/escopo.md) | O que está feito, o que falta e o que não entra |
-| [Decisões](docs/decisoes.md) | O que foi decidido e por quê |
-| [Técnica](docs/tecnica.md), [ranking](docs/ranking.md) e [login](docs/conta.md) | Como os jogos, o portal e o servidor funcionam |
-| [Marca](docs/marca.md) | Cores, mascote e modo de falar |
-| [Novo jogo](docs/novo-jogo.md) | As oito fases de um jogo, do bruto ao ar |
-| [Fluxo no Git](docs/fluxo-git.md) e [publicar](docs/publicar.md) | Tarefas, branches, PRs e publicação |
-| [Testes em aparelhos](docs/testes-em-aparelhos.md) | O que conferir em celular, computador e controle |
-| [Análise de mercado](docs/analise-de-mercado.md) | Concorrentes, licenças e regras no Brasil |
-| [Segurança](SECURITY.md) | Como avisar uma falha |
+Comece por [docs/contexto.md](docs/contexto.md), que explica o projeto em poucos minutos. O índice completo está em [docs/README.md](docs/README.md). Para avisar uma falha de segurança, veja [SECURITY.md](SECURITY.md).
 
 ## Licença
 

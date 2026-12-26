@@ -1,4 +1,4 @@
-import { abrirAvatar } from '../../jogos/avatar';
+import { abrirAvatar } from '../../jogos/comum/avatar';
 import { useGuardado } from './desafio';
 import { ANEL, BAIXOS, CHAPEU, CORPOS, FoneDeLado, FUNDO, Oculos } from './pecas';
 
