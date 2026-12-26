@@ -39,7 +39,7 @@ export const brasa: JogoPronto = {
   imagem: '/img/brasa-figurinha.webp',
   endereco: '/jogar/brasa/',
   detalhes: '/jogos/brasa/',
-  resumo: 'Construa torres e não deixe os monstros apagarem o fogo. O mapa muda a cada partida.',
+  resumo: 'Construa torres e não deixe os monstros apagarem o fogo. O desafio traz um mapa novo todo dia.',
   onde: { celular: 'sim', computador: 'sim', controle: 'sim' },
   peso: 0.3,
   chaveRecorde: 'brasa.recorde',

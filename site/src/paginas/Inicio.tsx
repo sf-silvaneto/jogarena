@@ -1,13 +1,13 @@
 import { Album, Continuar } from '../Album';
-import { ChamadaFinal, DesafioDoDia } from '../DesafioDoDia';
+import { Caramelo, ChamadaFinal, DesafioDoDia } from '../DesafioDoDia';
 import { muitosJogos } from '../jogos';
 import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
 import { RankingGeral } from '../Ranking';
 
-const perguntas = [
+const perguntas: { p: string; r: string | string[] }[] = [
   { p: 'É grátis mesmo?', r: 'É. Não há cadastro, compra nem propaganda.' },
-  { p: 'Meu filho pode jogar?', r: 'Não há chat, contato com estranhos nem caixa de recompensa. Brasa tem monstros e combate de fantasia, e Poeira e Cerejeira Drift são corridas de carro sem ninguém na pista. Mar Bravo tem um temporal com relâmpagos fracos, que dá para desligar, e ninguém se fere. Vale jogar uma partida antes e decidir. O ranking é opcional: quem entra mostra o apelido, o avatar e os pontos para todos, e pode apagar quando quiser.' },
+  { p: 'Meu filho pode jogar?', r: ['Não há chat, contato com estranhos nem caixa de recompensa.', 'O ranking é opcional: quem entra mostra o apelido, o avatar e os pontos para todos, e pode apagar quando quiser.', 'Brasa tem monstros e combate de fantasia.', 'Poeira e Cerejeira Drift são corridas de carro sem ninguém na pista.', 'Mar Bravo tem um temporal com relâmpagos fracos, que dá para desligar, e ninguém se fere.', 'Vale jogar uma partida antes e decidir.'] },
   { p: 'Preciso instalar alguma coisa?', r: 'Não precisa instalar nada: os jogos abrem no navegador. Cerejeira Drift é só para computador; os outros também funcionam no celular. O peso na página de cada jogo é o que ele usa de internet na primeira vez.' },
   { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Brasa, quem receber joga no mesmo mapa e vê a onda a passar. Em Poeira e Cerejeira Drift, vê os pontos a passar na mesma pista. Em Mar Bravo, vê quantos pescadores precisa resgatar.' },
   { p: 'Como ganho cartas?', r: 'Cada dia do mês tem um bicho brasileiro. Vença um desafio do dia para ganhar o de hoje; cada outro desafio vencido no mesmo dia recupera um que ficou para trás. Conquistas também dão carta e liberam peças para o seu avatar. Nada é sorteado nem vendido.' },
@@ -21,9 +21,9 @@ export function Inicio() {
         <div className="faixa vitrine">
           <div className="abertura">
             <h1>Jogue e desafie seus amigos</h1>
-            <p className="intro">Veja até onde você chega e mande o desafio no WhatsApp. Grátis, sem cadastro e sem instalar nada.</p>
+            <p className="intro">Jogue e mande sua marca no WhatsApp para um amigo passar. Grátis, sem cadastro nem instalação.</p>
             <Continuar />
-            <img className="caramelo" src="/img/caramelo.svg" alt="" width={220} height={226} />
+            <Caramelo />
           </div>
           <DesafioDoDia />
           <Album />
@@ -45,7 +45,7 @@ export function Inicio() {
             {perguntas.map(({ p, r }) => (
               <details key={p}>
                 <summary>{p}</summary>
-                <p>{r}</p>
+                {typeof r === 'string' ? <p>{r}</p> : <ul>{r.map(f => <li key={f}>{f}</li>)}</ul>}
               </details>
             ))}
           </div>
