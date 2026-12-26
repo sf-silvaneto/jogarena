@@ -23,7 +23,7 @@ O Brasa não usa módulos: recebe os textos e as regras na montagem e tem a pró
 
 ## Resumo e tutorial
 
-Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira, o Cerejeira Drift e o Mar Bravo (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho) e depois pelo botão "Como jogar", no início e na pausa.
+Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), o Poeira, o Cerejeira Drift e o Mar Bravo (`jogos/tutorial.ts`) e o Brasa (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
 
 ## Desafios do dia e cartas
 

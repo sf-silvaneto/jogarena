@@ -99,3 +99,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-25 | #71 | Convite do desafio de hoje diz também a meta que dá a carta |
 | 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
+| 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |

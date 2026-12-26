@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: tutorial curto na primeira partida (#93)
+- **Decisão:** o dono escolheu, depois da terceira crítica: a primeira tela de cada jogo traz só a meta, uma frase, os comandos principais e a saída. O texto completo fica em "Como jogar". Substitui, na abertura automática, o tutorial inteiro do #17.
+- **Motivo:** quem tocava em "Jogar" encontrava uma tela cheia de texto, com um "Voltar à Jogarena" que não respondia, e no Brasa a meta do dia sumia durante a partida.
+- **Consequência:** com desafio, a placa do canto do Brasa mostra a meta no lugar do recorde, e "vencida" quando ela é batida. O recorde continua no resultado e nas partidas livres.
+
 ## 2026-12-25: "Jogar" abre o desafio do dia (#91)
 - **Decisão:** o dono escolheu, depois de uma segunda crítica da página inicial: "Jogar" abre o desafio de hoje até a pessoa vencer, e depois a partida livre. O ranking ganha link no menu do computador, no rodapé e no desafio. "Mais jogados" some da página até haver 10 jogos prontos, como os filtros; a contagem continua.
 - **Motivo:** quem tocava em "Jogar" no álbum jogava sem ganhar a carta nem entrar no ranking, e a página não avisava. O ranking só tinha link depois do álbum, e "Mais jogados" repetia os mesmos quatro jogos.
