@@ -1,5 +1,5 @@
 // Refaz as imagens do Mar Bravo usadas no portal, tiradas do proprio jogo. Precisa de placa de video.
-//   npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs
+//   npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
@@ -10,7 +10,7 @@ const img = n => join(raiz, 'public', 'img', n);
 const fotos = [
   ['mar-bravo-figurinha.webp', 1000, 750, 'barco', .12, 19, 5.5, 4.4, 1.2], ['mar-bravo-capa.webp', 1600, 900, 'barco', .1, 21, 5, 5, 1.2], ['mar-bravo-capa-celular.webp', 800, 1200, 'barco', .3, 24, 6, 1, 1.2],
   ['mar-bravo-farol.webp', 960, 640, 'farol', .45, 84, 13, 13, 1], ['mar-bravo-bote.webp', 960, 640, 'bote', .6, 8.5, 3.6, 1.2, 1], ['mar-bravo-popa.webp', 960, 640, 'popa', 0, 15, 6.4, 1.9, 4], ['capa-mar-bravo-link.jpg', 1200, 630, 'barco', .1, 21, 5, 4.4, 1.2],
-];
+].filter(([nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {
   await Promise.all(fotos.map(async ([nome, width, height, cena, giro, dist, alt, mira, seg]) => {
     const p = await nav.newPage({ viewport: { width, height } });
@@ -21,7 +21,7 @@ try {
       const b = j.botes()[0], e = j.estado(); if (cena === 'farol') j.foto(giro, dist, alt, 0, 0, mira); else if (cena === 'bote') j.foto(giro, dist, alt, b.x, b.z, mira, true); else j.foto(cena === 'popa' ? -e.rumo + .45 : giro, dist, alt, e.x, e.z, mira, cena === 'popa');
     }, [cena, giro, dist, alt, mira, seg]);
     if (nome.endsWith('.jpg')) {
-      await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;padding:44px 56px;background:linear-gradient(90deg,#06263de6,#06263d00 62%);color:#fff;font:600 38px/1.25 system-ui'; d.innerHTML = '<b style="font:900 150px/.9 Londrina;color:#ffc933">Mar<br>Bravo</b><p style="margin:22px 0 0;width:11em">Resgate os pescadores e passe a marca dos amigos</p>'; document.body.append(d); });
+      await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;padding:44px 56px;background:linear-gradient(90deg,#06263de6,#06263d00 62%);color:#fff;font:600 38px/1.25 system-ui'; d.innerHTML = '<b style="font:900 128px/.88 Londrina;color:#ffc933">Resgate no<br>Temporal</b><p style="margin:22px 0 0;width:11em">Salve os pescadores e passe a marca dos amigos</p>'; document.body.append(d); });
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

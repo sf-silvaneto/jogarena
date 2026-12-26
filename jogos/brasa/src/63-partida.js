@@ -17,7 +17,7 @@ function guardarDesafio(r) {
 }
 // O mesmo texto existe em site/src/desafio.ts.
 function linkDoConvite(r) {
-  const texto = 'Cheguei à onda ' + r.onda + ' no Brasa. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
+  const texto = 'Cheguei à onda ' + r.onda + ' no jogo Defenda o Fogo. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
   return 'https://wa.me/?text=' + encodeURIComponent(texto);
 }
 

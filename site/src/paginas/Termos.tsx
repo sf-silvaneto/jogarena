@@ -40,7 +40,7 @@ export function Termos() {
         <p>Alguns jogos partem de projetos de outras pessoas, com licença que permite modificar e publicar. Os autores estão nos <a href="/sobre/#creditos">créditos</a>, e as regras de cada parte, nas <a href="/licencas.txt">licenças</a>. O nome Jogarena, o mascote e os desenhos feitos para o site não podem ser usados como se fossem de outro produto. Você pode gravar e publicar vídeos jogando.</p>
 
         <h2>Se algo falhar</h2>
-        <p>Cuidamos para o site funcionar bem, mas ele é grátis e pode ficar fora do ar, mudar ou deixar de ter um jogo. O desempenho depende do seu aparelho e da sua internet. Os jogos têm movimento e luzes: se sentir enjoo, tontura ou mal-estar, pare. Brasa e Mar Bravo têm opções para suavizar os clarões. Nada aqui tira direitos que a lei brasileira garante a você, como os do Código de Defesa do Consumidor e do Estatuto da Criança e do Adolescente.</p>
+        <p>Cuidamos para o site funcionar bem, mas ele é grátis e pode ficar fora do ar, mudar ou deixar de ter um jogo. O desempenho depende do seu aparelho e da sua internet. Os jogos têm movimento e luzes: se sentir enjoo, tontura ou mal-estar, pare. Defenda o Fogo e Resgate no Temporal têm opções para suavizar os clarões. Nada aqui tira direitos que a lei brasileira garante a você, como os do Código de Defesa do Consumidor e do Estatuto da Criança e do Adolescente.</p>
 
         <h2>Seus dados</h2>
         <p>O que guardamos, por quanto tempo e como apagar está na página de <a href="/privacidade/">privacidade</a>.</p>

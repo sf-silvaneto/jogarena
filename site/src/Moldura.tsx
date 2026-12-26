@@ -53,7 +53,7 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
 }
 
 const grupos: [string, [string, string][]][] = [
-  ['Como jogar', [['/jogos/brasa/', 'Brasa'], ['/jogos/poeira/', 'Poeira'], ['/jogos/cerejeira/', 'Cerejeira Drift'], ['/jogos/mar-bravo/', 'Mar Bravo']]],
+  ['Como jogar', [['/jogos/brasa/', 'Defenda o Fogo'], ['/jogos/poeira/', 'Drift na Serra'], ['/jogos/cerejeira/', 'Drift no Lago'], ['/jogos/mar-bravo/', 'Resgate no Temporal']]],
   ['Você', [['/progresso/', 'Meu progresso'], ['/cartas/', 'Minhas cartas'], ['/ranking/', 'Ranking'], ['/tempo/', 'Tempo de jogo']]],
   ['O site', [['/sobre/', 'Sobre'], ['/privacidade/', 'Privacidade'], ['/termos/', 'Termos de uso'], ['/sobre/#denuncias', 'Denúncias'], ['/sobre/#contato', 'Contato'], ['/licencas.txt', 'Licenças']]],
 ];
@@ -63,7 +63,7 @@ export function Rodape() {
     <footer className="faixa rodape">
       <div>
         <p className="assina" translate="no">jogarena</p>
-        <p>Feito no Brasil. Brasa é uma versão modificada de Cinderwatch, de kevintngo. Cerejeira Drift é uma versão modificada do Fuji Drift, da Diffusion Studio, e Poeira usa partes dele. Mar Bravo é uma versão modificada do Storm Passage, de Heldeneye.</p>
+        <p>Feito no Brasil. Defenda o Fogo é uma versão modificada de Cinderwatch, de kevintngo. Drift no Lago é uma versão modificada do Fuji Drift, da Diffusion Studio, e Drift na Serra usa partes dele. Resgate no Temporal é uma versão modificada do Storm Passage, de Heldeneye.</p>
       </div>
       <nav aria-label="Rodapé">
         {grupos.map(([titulo, links]) => (

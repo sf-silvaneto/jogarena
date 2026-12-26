@@ -42,8 +42,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Terceiro jogo: Cerejeira Drift, o Fuji Drift com o cenário original, sem marcas e só para computador
 - [x] Resumo e tutorial em cada jogo, dentro dele e na página
 - [x] Cerejeira Drift: testar com controle de verdade
-- [ ] Cerejeira Drift: testar em computador sem placa de vídeo dedicada (#7)
-- [ ] Poeira: testar em celular e controle de verdade (#7)
+- [ ] Drift no Lago: testar em computador sem placa de vídeo dedicada (#7)
+- [ ] Drift na Serra: testar em celular e controle de verdade (#7)
 
 ## Etapa 3: motivo para voltar e lançamento
 
@@ -90,9 +90,10 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Mesmo menu de pausa nos quatro jogos, com Esc no computador, e setinha do mouse escondida na partida
 - [x] Pasta dos jogos originais, com aviso de novidades e comparação do Fuji Drift
 - [x] Replay da própria volta no Cerejeira Drift
+- [x] Nomes que dizem o jogo: Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, no lugar de Brasa, Poeira, Cerejeira Drift e Mar Bravo
 - [x] Conferência dos originais a cada 7 dias, só com aviso
-- [ ] Comparar lado a lado o Brasa com o Cinderwatch e o Mar Bravo com o Storm Passage
-- [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade do Mar Bravo, depois que mais gente jogar
-- [ ] Mar Bravo: conferir o nome no INPI
+- [ ] Comparar lado a lado Defenda o Fogo com o Cinderwatch e Resgate no Temporal com o Storm Passage
+- [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal, depois que mais gente jogar
+- [ ] Conferir no INPI os nomes novos dos quatro jogos
 - [ ] Surfe original
 - [ ] Ladeira original

@@ -250,7 +250,7 @@ function Apagar() {
   return (
     <section className="cartao" aria-labelledby="apagar">
       <h2 id="apagar">Apagar deste navegador</h2>
-      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som e de tema e os arquivos do Cerejeira Drift. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som e de tema e os arquivos de Drift no Lago. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
           <div className="pergunta" role="group" aria-label="Apagar deste navegador">

@@ -53,7 +53,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 #pausa{background:#2b0f3ab3}
 #tela>div{width:100%;max-width:27em;margin:auto auto 2vh}
 #pausa>div{width:min(100%,23em);margin:auto;padding:22px 22px 14px;border-radius:20px;background:var(--roxo)}
-#tela h1{margin:0;color:var(--ipe);font-size:clamp(84px,20vmin,170px);line-height:.85;text-shadow:0 4px 0 #2b0f3a}
+#tela h1{margin:0;color:var(--ipe);text-wrap:balance;font-size:clamp(66px,16vmin,130px);line-height:.85;text-shadow:0 4px 0 #2b0f3a}
 #tela h1.fim{font-size:clamp(50px,13vmin,72px)}
 #tela p,#pausa p{margin:12px 0 0;text-wrap:balance}
 #pausa #esgotou,#pausa #sem-controle{font-weight:700}
@@ -97,7 +97,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 @media(max-height:480px){
   #recado{top:15%}#recado.grande{top:12%;font-size:90px}
   #tela>div{margin-bottom:0}
-  #tela h1{font-size:64px}#tela h1.fim{font-size:48px}
+  #tela h1{font-size:50px}#tela h1.fim{font-size:48px}
   #tela p{margin-top:6px}#tela .forte{margin-top:10px;min-height:50px}.fraco{margin-top:8px;min-height:46px}
   #tela #dica{display:none}
   #pausa>div{padding:12px 16px 6px}.forte,#pausa .fraco{min-height:46px;margin-top:6px}.opcoes{margin-top:8px}#pausa .miudo{margin-top:4px;font-size:14px}

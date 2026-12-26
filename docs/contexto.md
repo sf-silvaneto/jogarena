@@ -14,12 +14,14 @@ No ar em https://jogarena.pages.dev.
 
 | Jogo | O que é | Onde funciona | Código |
 | --- | --- | --- | --- |
-| Brasa | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
-| Poeira | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
-| Cerejeira Drift | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
-| Mar Bravo | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
+| Defenda o Fogo | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
+| Drift na Serra | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
+| Drift no Lago | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
+| Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
 
-O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no Poeira, o controle só foi testado imitado. O Brasa e o Mar Bravo funcionaram no celular dele. iPhone ainda não foi testado.
+Os nomes mudaram em 2026-12-25: antes eram Brasa, Poeira, Cerejeira Drift e Mar Bravo. **As pastas, os endereços e as chaves guardadas no aparelho continuam com os nomes antigos**, para não quebrar convites já enviados nem apagar recordes. Os comentários do código também usam os antigos.
+
+O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com controle de verdade; em Drift na Serra, o controle só foi testado imitado. Defenda o Fogo e Resgate no Temporal funcionaram no celular dele. iPhone ainda não foi testado.
 
 ## Recursos do site
 
@@ -58,7 +60,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
 | `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado e volume, para todos os jogos, e tema |
-| `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves no Brasa |
+| `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
 | `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |

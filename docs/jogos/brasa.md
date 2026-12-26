@@ -1,4 +1,4 @@
-# Brasa
+# Defenda o Fogo
 
 ## Em resumo
 
@@ -46,7 +46,7 @@
 
 ## Cara da Jogarena
 
-Nome curto e textos no nosso modo de falar. O cenário ainda é o do original, com cinco terras de fantasia; nada nele é brasileiro.
+O nome diz o que se faz (até 2026-12-25 era Brasa), e os textos seguem o nosso modo de falar. O cenário ainda é o do original, com cinco terras de fantasia; nada nele é brasileiro.
 
 ## Fases
 

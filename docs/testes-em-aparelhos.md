@@ -35,17 +35,17 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 
 | Jogo | Confira também |
 | --- | --- |
-| Brasa | Escolher a base certa com o dedo, dar zoom com dois dedos e ler o mapa de neve |
-| Poeira | Virar e derrapar ao mesmo tempo, em pé e deitado |
-| Cerejeira Drift | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
-| Mar Bravo | Se o mar roda liso, se o balanço enjoa e se dá para ler as placas dos botes |
+| Defenda o Fogo | Escolher a base certa com o dedo, dar zoom com dois dedos e ler o mapa de neve |
+| Drift na Serra | Virar e derrapar ao mesmo tempo, em pé e deitado |
+| Drift no Lago | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
+| Resgate no Temporal | Se o mar roda liso, se o balanço enjoa e se dá para ler as placas dos botes |
 
 ## Controle
 
 - [ ] O jogo reconhece ao apertar qualquer botão
 - [ ] Começar, pausar, continuar e jogar de novo sem usar o mouse
-- [ ] Cerejeira Drift: o replay abre pelo resultado, com som e sem travar
-- [ ] Esc abre o mesmo menu nos quatro jogos, também em tela cheia, e a setinha do mouse some na partida (menos no Brasa)
+- [ ] Drift no Lago: o replay abre pelo resultado, com som e sem travar
+- [ ] Esc abre o mesmo menu nos quatro jogos, também em tela cheia, e a setinha do mouse some na partida (menos em Defenda o Fogo)
 - [ ] Desligar o controle no meio da partida pausa e mostra o aviso; ligar de novo deixa continuar
 - [ ] Os botões fazem o que o tutorial diz
 
@@ -55,7 +55,7 @@ Passou? Troque `em-teste` por `sim` em `site/src/jogos.ts`.
 
 | Data | Aparelho e navegador | Versão ou PR | Resultado |
 | --- | --- | --- | --- |
-| 2026-12-24 | Controle no computador, modelo não informado | Site no ar | Brasa e Cerejeira Drift funcionaram, segundo o dono. Poeira não foi testado; usa a mesma leitura do controle |
-| 2026-12-25 | Controle, modelo e aparelho não informados | Site no ar | Mar Bravo funcionou, segundo o dono |
-| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Mar Bravo rodou liso, segundo o dono |
-| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Brasa funcionou, segundo o dono |
+| 2026-12-24 | Controle no computador, modelo não informado | Site no ar | Defenda o Fogo e Drift no Lago funcionaram, segundo o dono. Drift na Serra não foi testado; usa a mesma leitura do controle |
+| 2026-12-25 | Controle, modelo e aparelho não informados | Site no ar | Resgate no Temporal funcionou, segundo o dono |
+| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Resgate no Temporal rodou liso, segundo o dono |
+| 2026-12-25 | Celular do dono, modelo não informado | Site no ar | Defenda o Fogo funcionou, segundo o dono |

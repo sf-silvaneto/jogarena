@@ -1,4 +1,4 @@
-# Poeira
+# Drift na Serra
 
 ## Em resumo
 
@@ -44,7 +44,7 @@
 
 ## Cara da Jogarena
 
-Foi o primeiro com cenário todo nosso: cenário brasileiro, nome curto e o vira-lata caramelo de copiloto na janela.
+Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo e o lugar (até 2026-12-25 era Poeira) e o vira-lata caramelo de copiloto na janela.
 
 ## Fases
 
@@ -75,7 +75,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome curto e o vira
 | `jogo.ts` | Largada, volta, resultado, pausa, câmera e ajuste de qualidade |
 | `som.ts`, `tempo.ts` | Som e tempo de jogo do dia |
 
-- Do original só vieram as partes de `nucleo/`. O cenário completo está no Cerejeira Drift.
+- Do original só vieram as partes de `nucleo/`. O cenário completo está em Drift no Lago.
 - A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
 - `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos; o ranking só vale no desafio do dia.
 - No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores.

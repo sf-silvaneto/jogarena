@@ -39,10 +39,10 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 
 | Jogo | O que é | O que pontua | Onde funciona |
 | --- | --- | --- | --- |
-| Brasa | Defesa de torre | Onda alcançada | Celular, computador e controle |
-| Poeira | Derrapagem na estrada de terra da serra | Pontos em uma volta | Celular, computador e controle |
-| Cerejeira Drift | Derrapagem em volta de um lago, com cenário realista | Pontos em uma volta | Computador e controle; baixa cerca de 90 MB |
-| Mar Bravo | Resgate de pescadores em um temporal | Pescadores levados ao farol | Celular, computador e controle |
+| Defenda o Fogo | Defesa de torre | Onda alcançada | Celular, computador e controle |
+| Drift na Serra | Derrapagem na estrada de terra da serra | Pontos em uma volta | Celular, computador e controle |
+| Drift no Lago | Derrapagem em volta de um lago, com cenário realista | Pontos em uma volta | Computador e controle; baixa cerca de 90 MB |
+| Resgate no Temporal | Resgate de pescadores em um temporal | Pescadores levados ao farol | Celular, computador e controle |
 
 - Desafio do dia nos quatro jogos, cartas do mês, conquistas e avatar.
 - Ranking por jogo e geral, por dia, semana, mês e desde o começo.
@@ -56,7 +56,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 - Jogo, código ou arte de terceiros só entra com licença conferida e aviso em `public/licencas.txt`.
 - Cada jogo tem o próprio visual; o tema claro ou escuro vale só no portal.
 
-**Termos:** figurinha (cada jogo), álbum (a lista de jogos), Em breve (jogo que ainda não existe), desafio do dia, partida livre (a que não vale carta nem ranking), carta (prêmio por vencer o desafio do dia ou uma conquista), onda (etapa da partida no Brasa).
+**Termos:** figurinha (cada jogo), álbum (a lista de jogos), Em breve (jogo que ainda não existe), desafio do dia, partida livre (a que não vale carta nem ranking), carta (prêmio por vencer o desafio do dia ou uma conquista), onda (etapa da partida em Defenda o Fogo).
 
 **Em aberto**
 
@@ -82,8 +82,8 @@ O mascote caramelo e o logo atuais podem ser revistos. O visual de hoje está de
 - Imagens dos quatro jogos em `public/img/`, tiradas deles mesmos.
 - Créditos e licenças em `public/licencas.txt`.
 - **Não existem:** depoimentos, número de jogadores, notas, prêmios ou imprensa. Não invente.
-- **Já testado pelo dono:** Brasa e Mar Bravo no celular dele; Brasa, Cerejeira Drift e Mar Bravo com controle.
-- **Ainda não testado:** iPhone, Safari, Android simples e Poeira com controle de verdade. Não prometa compatibilidade além do que foi conferido.
+- **Já testado pelo dono:** Defenda o Fogo e Resgate no Temporal no celular dele; Defenda o Fogo, Drift no Lago e Resgate no Temporal com controle.
+- **Ainda não testado:** iPhone, Safari, Android simples e Drift na Serra com controle de verdade. Não prometa compatibilidade além do que foi conferido.
 
 ## Product Principles
 

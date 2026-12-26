@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- Brasa e uma versao modificada de Cinderwatch, Copyright (c) 2026 kevintngo, licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
+<!-- Defenda o Fogo e uma versao modificada de Cinderwatch, Copyright (c) 2026 kevintngo, licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Brasa: defenda o fogo | Jogarena</title>
-<meta name="description" content="Brasa é um jogo grátis de defesa de torre em 3D, direto no navegador. Construa torres, segure as ondas de monstros e não deixe o fogo apagar.">
+<title>Defenda o Fogo: torres contra monstros | Jogarena</title>
+<meta name="description" content="Defenda o Fogo é um jogo grátis de defesa de torre em 3D, direto no navegador. Construa torres, segure as ondas de monstros e não deixe o fogo apagar.">
 <meta id="vp" name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#020308">
-<meta property="og:title" content="Brasa: defenda o fogo">
+<meta property="og:title" content="Defenda o Fogo: torres contra monstros">
 <meta property="og:description" content="Construa torres e segure as ondas de monstros. Grátis, no celular ou no computador.">
 <meta property="og:url" content="https://jogarena.pages.dev/jogar/brasa/">
 <meta property="og:image" content="https://jogarena.pages.dev/img/capa-brasa-link.jpg">
@@ -23,7 +23,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Brasa">
+<meta name="apple-mobile-web-app-title" content="Defenda o Fogo">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23090b11'/%3E%3Cpath d='M7 2h2v2h1v2h1v2h1v3h-1v2H9v1H7v-1H5v-2H4V8h1V6h1V4h1z' fill='%23ff8a3c'/%3E%3Cpath d='M7 7h2v2h1v2H9v1H7v-1H6V9h1z' fill='%23ffe2a0'/%3E%3C/svg%3E">
 <style>
@@ -43,7 +43,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>:is(p,label){flex:1 1 100%}#tela #rk-nome{box-sizing:border-box;flex:1 1 210px;min-width:0;min-height:48px;padding:0 12px;border:2px solid #ffd9a880;border-radius:6px;background:#05060c;color:#ffd9a8;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
 #rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}#rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffd9a8;color:#1a0d05;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}#rk-entrar:hover{background:#fff0dc}#rk-entrar:disabled{opacity:.6;cursor:default}
 #tela #rk-privado{margin-top:8px;font-size:14px;color:#c9bda6}#rk-aviso{font-weight:650}#rk-aviso:not(:empty){padding-top:8px}#ranking a{color:#ffd9a8;text-underline-offset:3px}#ranking #rk-chamar{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:0 16px;border-radius:6px;background:#ffd9a8;color:#1a0d05;font-weight:700;text-decoration:none}#ranking #rk-chamar[hidden]{display:none}#rk-ver{display:inline-flex;align-items:center;min-height:44px}#ranking :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
-#tela h1{margin:0;font-size:clamp(64px,17vmin,132px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
+#tela h1{margin:0;text-wrap:balance;font-size:clamp(50px,13vmin,104px);font-weight:800;letter-spacing:-.045em;line-height:.9;color:#ffd9a8;text-shadow:0 0 40px #ff8a3c99}
 #tela h1.fim{font-size:clamp(52px,13vmin,104px)}
 #tela p{margin:16px 0 0;text-wrap:balance}
 #ganhou{margin-top:8px;color:#ffe2a0}#ganhou a{display:block;width:max-content;margin:auto;padding:11px 4px;color:inherit}
@@ -85,10 +85,10 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
 <div id="safe"></div>
-<div id="load" role="status">Carregando Brasa…<i></i><small>Construa as torres perto da estrada, onde os monstros passam.</small></div>
+<div id="load" role="status">Carregando Defenda o Fogo…<i></i><small>Construa as torres perto da estrada, onde os monstros passam.</small></div>
 <main id="tela" hidden>
 <div>
-<h1 id="tela-titulo">Brasa</h1>
+<h1 id="tela-titulo">Defenda o Fogo</h1>
 <p id="tela-texto">Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
 <p id="recorde" hidden></p>
 <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
@@ -3503,18 +3503,18 @@ const BICHOS = [
   { id: 'harpia', nome: 'Harpia' }, { id: 'ariranha', nome: 'Ariranha' }, { id: 'urubu-rei', nome: 'Urubu-rei' },
 ]
 const CONQUISTAS                                                                            = [
-  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Brasa', jogo: 'brasa', valor: 5 },
-  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Brasa', jogo: 'brasa', valor: 10 },
-  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Brasa', jogo: 'brasa', valor: 20 },
-  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Poeira', jogo: 'poeira', valor: 4000 },
-  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Poeira', jogo: 'poeira', valor: 10000 },
-  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Poeira', jogo: 'poeira', valor: 18000 },
-  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 4000 },
-  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 10000 },
-  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 18000 },
-  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Resgate 5 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 5 },
-  { id: 'mar-prata', nome: 'Porto seguro', como: 'Resgate 10 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 10 },
-  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Resgate 16 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 16 },
+  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Defenda o Fogo', jogo: 'brasa', valor: 5 },
+  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Defenda o Fogo', jogo: 'brasa', valor: 10 },
+  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Defenda o Fogo', jogo: 'brasa', valor: 20 },
+  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Drift na Serra', jogo: 'poeira', valor: 4000 },
+  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Drift na Serra', jogo: 'poeira', valor: 10000 },
+  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Drift na Serra', jogo: 'poeira', valor: 18000 },
+  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 4000 },
+  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 10000 },
+  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 18000 },
+  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Leve 5 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 5 },
+  { id: 'mar-prata', nome: 'Porto seguro', como: 'Leve 10 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 10 },
+  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Leve 16 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 16 },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
   { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
@@ -3572,19 +3572,19 @@ function metaDaPartida(jogo      , amigo        , dia        )                  
 }
 /** Convite das corridas. O do Brasa fica em 63-partida.js e site/src/desafio.ts. */
 function conviteDaCorrida(jogo                        , pontos        , dia               )         {
-  const nome = jogo === 'poeira' ? 'no Poeira' : 'no Cerejeira Drift', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
-  return `https://wa.me/?text=${encodeURIComponent(`Fiz ${pontos.toLocaleString('pt-BR')} pontos derrapando ${nome}. Duvido você passar! ${onde}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)}`
+  const nome = jogo === 'poeira' ? 'Drift na Serra' : 'Drift no Lago', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
+  return `https://wa.me/?text=${encodeURIComponent(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${nome}. Duvido você passar! ${onde}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)}`
 }
 
 /** Convite do Mar Bravo. Com o dia, quem recebe encontra os mesmos botes no comeco. */
 const conviteDoMar = (salvos        , dia               )         =>
-  `https://wa.me/?text=${encodeURIComponent(`Resgatei ${lerValor('mar-bravo', salvos)} no Mar Bravo. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)}`
+  `https://wa.me/?text=${encodeURIComponent(`Resgatei ${lerValor('mar-bravo', salvos)} no jogo Resgate no Temporal. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)}`
 
 /** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
 function conviteDoRanking(jogo      , posicao        , pontos        , dia        )         {
-  const nome = { brasa: 'Brasa', poeira: 'Poeira', cerejeira: 'Cerejeira Drift', 'mar-bravo': 'Mar Bravo' }[jogo], onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
+  const nome = { brasa: 'Defenda o Fogo', poeira: 'Drift na Serra', cerejeira: 'Drift no Lago', 'mar-bravo': 'Resgate no Temporal' }[jogo], onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
   const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
-  return `https://wa.me/?text=${encodeURIComponent(`Estou em ${posicao}º lugar hoje no ranking do ${nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${onde}${link}`)}`
+  return `https://wa.me/?text=${encodeURIComponent(`Estou em ${posicao}º lugar hoje no ranking do jogo ${nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${onde}${link}`)}`
 }
 
 let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
@@ -4293,7 +4293,7 @@ function guardarDesafio(r) {
 }
 // O mesmo texto existe em site/src/desafio.ts.
 function linkDoConvite(r) {
-  const texto = 'Cheguei à onda ' + r.onda + ' no Brasa. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
+  const texto = 'Cheguei à onda ' + r.onda + ' no jogo Defenda o Fogo. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
   return 'https://wa.me/?text=' + encodeURIComponent(texto);
 }
 

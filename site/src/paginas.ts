@@ -26,7 +26,7 @@ export interface Pagina {
   capaTexto?: string;
 }
 
-const capaDoSite = { capa: 'img/capa-jogarena.jpg', capaTexto: 'Jogarena: um vira-lata caramelo ao lado de uma cena do jogo Brasa' };
+const capaDoSite = { capa: 'img/capa-jogarena.jpg', capaTexto: 'Jogarena: um vira-lata caramelo ao lado de uma cena do jogo Defenda o Fogo' };
 
 export const paginas: Record<string, Pagina> = {
   inicio: {
@@ -35,24 +35,24 @@ export const paginas: Record<string, Pagina> = {
     descricao: 'Jogue grátis no navegador e desafie seus amigos no mesmo mapa. Em português, sem cadastro e sem instalar nada.',
   },
   brasa: {
-    Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link.jpg', capaTexto: 'Cena do jogo Brasa: torres acesas ao longo de uma estrada de pedra, à noite',
-    titulo: 'Brasa: como jogar | Jogarena',
-    descricao: 'Comandos, torres e terras de Brasa, jogo grátis de defesa de torre em 3D no navegador.',
+    Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link.jpg', capaTexto: 'Cena do jogo Defenda o Fogo: torres acesas ao longo de uma estrada de pedra, à noite',
+    titulo: 'Defenda o Fogo: como jogar | Jogarena',
+    descricao: 'Comandos, torres e terras de Defenda o Fogo, jogo grátis de defesa de torre em 3D no navegador.',
   },
   poeira: {
-    Componente: Poeira, arquivo: 'jogos/poeira/index.html', endereco: '/jogos/poeira/', capa: 'img/capa-poeira-link.jpg', capaTexto: 'Cena do jogo Poeira: um carro verde derrapa em uma estrada de terra vermelha',
-    titulo: 'Poeira: como jogar | Jogarena',
-    descricao: 'Comandos e dicas de Poeira, jogo grátis de corrida na terra em 3D no navegador.',
+    Componente: Poeira, arquivo: 'jogos/poeira/index.html', endereco: '/jogos/poeira/', capa: 'img/capa-poeira-link.jpg', capaTexto: 'Cena do jogo Drift na Serra: um carro verde derrapa em uma estrada de terra vermelha',
+    titulo: 'Drift na Serra: como jogar | Jogarena',
+    descricao: 'Comandos e dicas de Drift na Serra, jogo grátis de corrida na terra em 3D no navegador.',
   },
   cerejeira: {
-    Componente: Cerejeira, arquivo: 'jogos/cerejeira/index.html', endereco: '/jogos/cerejeira/', capa: 'img/capa-cerejeira-link.jpg', capaTexto: 'Cena do jogo Cerejeira Drift: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
-    titulo: 'Cerejeira Drift: como jogar | Jogarena',
-    descricao: 'Comandos e requisitos de Cerejeira Drift, jogo grátis de derrapagem em 3D para computador.',
+    Componente: Cerejeira, arquivo: 'jogos/cerejeira/index.html', endereco: '/jogos/cerejeira/', capa: 'img/capa-cerejeira-link.jpg', capaTexto: 'Cena do jogo Drift no Lago: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
+    titulo: 'Drift no Lago: como jogar | Jogarena',
+    descricao: 'Comandos e requisitos de Drift no Lago, jogo grátis de derrapagem em 3D para computador.',
   },
   marBravo: {
-    Componente: MarBravo, arquivo: 'jogos/mar-bravo/index.html', endereco: '/jogos/mar-bravo/', capa: 'img/capa-mar-bravo-link.jpg', capaTexto: 'Cena do jogo Mar Bravo: um barco azul e vermelho em um temporal, com um farol ao fundo',
-    titulo: 'Mar Bravo: como jogar | Jogarena',
-    descricao: 'Comandos e dicas de Mar Bravo, jogo grátis de resgate no mar em 3D no navegador.',
+    Componente: MarBravo, arquivo: 'jogos/mar-bravo/index.html', endereco: '/jogos/mar-bravo/', capa: 'img/capa-mar-bravo-link.jpg', capaTexto: 'Cena do jogo Resgate no Temporal: um barco azul e vermelho em um temporal, com um farol ao fundo',
+    titulo: 'Resgate no Temporal: como jogar | Jogarena',
+    descricao: 'Comandos e dicas de Resgate no Temporal, jogo grátis de resgate no mar em 3D no navegador.',
   },
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
@@ -87,7 +87,7 @@ export const paginas: Record<string, Pagina> = {
   ranking: {
     Componente: Ranking, arquivo: 'ranking/index.html', endereco: '/ranking/', ...capaDoSite,
     titulo: 'Ranking geral | Jogarena',
-    descricao: 'Quem foi mais longe hoje, na semana, no mês e desde o começo em Brasa, Poeira, Cerejeira Drift e Mar Bravo, e a lista geral.',
+    descricao: 'Quem foi mais longe hoje, na semana, no mês e desde o começo em Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, e a lista geral.',
   },
   erro: {
     Componente: NaoEncontrada, arquivo: '404.html',

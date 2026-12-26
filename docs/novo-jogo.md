@@ -13,7 +13,7 @@ O caminho de todo jogo, em oito fases. Cada fase termina com uma pergunta: **só
 | 6. Testes | Máquina e gente | Testes passando e aparelhos conferidos |
 | 7. Publicação e depois | Ir ao ar e acompanhar | Partida jogada no site no ar |
 
-**Anote tudo na ficha do jogo**, em `docs/jogos/<id>.md`, copiada de [jogos/_modelo.md](jogos/_modelo.md). Ela nasce na fase 0 e acompanha o jogo para sempre. Para comparar com o que já foi feito, veja [Brasa](jogos/brasa.md), [Poeira](jogos/poeira.md), [Cerejeira Drift](jogos/cerejeira.md) e [Mar Bravo](jogos/mar-bravo.md).
+**Anote tudo na ficha do jogo**, em `docs/jogos/<id>.md`, copiada de [jogos/_modelo.md](jogos/_modelo.md). Ela nasce na fase 0 e acompanha o jogo para sempre. Para comparar com o que já foi feito, veja [Defenda o Fogo](jogos/brasa.md), [Drift na Serra](jogos/poeira.md), [Drift no Lago](jogos/cerejeira.md) e [Resgate no Temporal](jogos/mar-bravo.md).
 
 O tamanho de cada mudança e o número da tarefa seguem [fluxo-git.md](fluxo-git.md). Um jogo pode ocupar mais de um PR; o quadradinho só aparece no site quando a fase 5 termina.
 
@@ -46,13 +46,13 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 
 | Caminho | Quando | Exemplo |
 | --- | --- | --- |
-| Adaptar inteiro | Licença livre e peso aceitável | Brasa, vindo do Cinderwatch, e Mar Bravo, do Storm Passage |
-| Aproveitar partes | O miolo é bom, mas o resto pesa ou tem marca | Poeira, com a direção do Fuji Drift |
-| Manter o original e limitar o aparelho | O visual é o motivo de existir | Cerejeira Drift, só para computador |
+| Adaptar inteiro | Licença livre e peso aceitável | Defenda o Fogo, vindo do Cinderwatch, e Resgate no Temporal, do Storm Passage |
+| Aproveitar partes | O miolo é bom, mas o resto pesa ou tem marca | Drift na Serra, com a direção do Fuji Drift |
+| Manter o original e limitar o aparelho | O visual é o motivo de existir | Drift no Lago, só para computador |
 | Usar só a ideia | Não há licença | Surfe e ladeira, ainda por fazer |
 | Recusar | Conteúdo ou licença impedem | |
 
-**Mostre a diferença ao dono antes de refazer o visual.** No Poeira isso não foi feito, e o cenário original acabou virando outro jogo.
+**Mostre a diferença ao dono antes de refazer o visual.** Em Drift na Serra isso não foi feito, e o cenário original acabou virando outro jogo.
 
 **Passa se:** a licença está confirmada por escrito, o caminho foi escolhido e o dono concordou.
 

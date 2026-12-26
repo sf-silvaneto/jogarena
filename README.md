@@ -1,6 +1,6 @@
 # Jogarena
 
-Jogos de navegador em português, com ranking e desafio do dia. São quatro: **Brasa**, uma defesa de torre, **Poeira**, uma corrida de derrapagem na terra, **Cerejeira Drift**, outra corrida, só para computador, e **Mar Bravo**, um resgate no mar.
+Jogos de navegador em português, com ranking e desafio do dia. São quatro: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, e **Resgate no Temporal**, um resgate no mar.
 
 **No ar:** https://jogarena.pages.dev
 
@@ -33,10 +33,10 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | --- | --- |
 | `site/` | Portal em React e TypeScript |
 | `public/` | O site como vai ao ar |
-| `jogos/brasa/src/` | Código do jogo Brasa |
-| `jogos/poeira/src/` | Código do jogo Poeira |
-| `jogos/cerejeira/` | Código, modelos e texturas do jogo Cerejeira Drift |
-| `jogos/mar-bravo/` | Código do jogo Mar Bravo |
+| `jogos/brasa/src/` | Código do jogo Defenda o Fogo |
+| `jogos/poeira/src/` | Código do jogo Drift na Serra |
+| `jogos/cerejeira/` | Código, modelos e texturas do jogo Drift no Lago |
+| `jogos/mar-bravo/` | Código do jogo Resgate no Temporal |
 | `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |
 | `ferramentas/` | Scripts de montagem e servidor de teste |
 | `docs/` | Documentação |
@@ -64,4 +64,4 @@ O índice completo está em [docs/README.md](docs/README.md).
 
 ## Licenças
 
-Brasa é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Mar Bravo é uma versão modificada do [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye. Cerejeira Drift é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Poeira usa partes dele. Os três originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.
+Defenda o Fogo é uma versão modificada de [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Resgate no Temporal é uma versão modificada do [Storm Passage](https://github.com/heldeneye/storm-passage), de Heldeneye. Drift no Lago é uma versão modificada do [Fuji Drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, e Drift na Serra usa partes dele. Os três originais estão sob licença MIT. Os avisos ficam em `public/licencas.txt` e precisam continuar publicados junto com os jogos.

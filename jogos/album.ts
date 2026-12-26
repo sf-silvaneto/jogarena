@@ -20,18 +20,18 @@ export const BICHOS = [
   { id: 'harpia', nome: 'Harpia' }, { id: 'ariranha', nome: 'Ariranha' }, { id: 'urubu-rei', nome: 'Urubu-rei' },
 ]
 export const CONQUISTAS: { id: string; nome: string; como: string; jogo?: Jogo; valor?: number }[] = [
-  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Brasa', jogo: 'brasa', valor: 5 },
-  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Brasa', jogo: 'brasa', valor: 10 },
-  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Brasa', jogo: 'brasa', valor: 20 },
-  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Poeira', jogo: 'poeira', valor: 4000 },
-  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Poeira', jogo: 'poeira', valor: 10000 },
-  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Poeira', jogo: 'poeira', valor: 18000 },
-  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 4000 },
-  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 10000 },
-  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Cerejeira Drift', jogo: 'cerejeira', valor: 18000 },
-  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Resgate 5 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 5 },
-  { id: 'mar-prata', nome: 'Porto seguro', como: 'Resgate 10 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 10 },
-  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Resgate 16 pescadores em Mar Bravo', jogo: 'mar-bravo', valor: 16 },
+  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Defenda o Fogo', jogo: 'brasa', valor: 5 },
+  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Defenda o Fogo', jogo: 'brasa', valor: 10 },
+  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Defenda o Fogo', jogo: 'brasa', valor: 20 },
+  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Drift na Serra', jogo: 'poeira', valor: 4000 },
+  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Drift na Serra', jogo: 'poeira', valor: 10000 },
+  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Drift na Serra', jogo: 'poeira', valor: 18000 },
+  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 4000 },
+  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 10000 },
+  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 18000 },
+  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Leve 5 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 5 },
+  { id: 'mar-prata', nome: 'Porto seguro', como: 'Leve 10 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 10 },
+  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Leve 16 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 16 },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
   { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
@@ -89,19 +89,19 @@ export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo:
 }
 /** Convite das corridas. O do Brasa fica em 63-partida.js e site/src/desafio.ts. */
 export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, dia: number | null): string {
-  const nome = jogo === 'poeira' ? 'no Poeira' : 'no Cerejeira Drift', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
-  return `https://wa.me/?text=${encodeURIComponent(`Fiz ${pontos.toLocaleString('pt-BR')} pontos derrapando ${nome}. Duvido você passar! ${onde}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)}`
+  const nome = jogo === 'poeira' ? 'Drift na Serra' : 'Drift no Lago', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
+  return `https://wa.me/?text=${encodeURIComponent(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${nome}. Duvido você passar! ${onde}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)}`
 }
 
 /** Convite do Mar Bravo. Com o dia, quem recebe encontra os mesmos botes no comeco. */
 export const conviteDoMar = (salvos: number, dia: number | null): string =>
-  `https://wa.me/?text=${encodeURIComponent(`Resgatei ${lerValor('mar-bravo', salvos)} no Mar Bravo. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)}`
+  `https://wa.me/?text=${encodeURIComponent(`Resgatei ${lerValor('mar-bravo', salvos)} no jogo Resgate no Temporal. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)}`
 
 /** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
 export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
-  const nome = { brasa: 'Brasa', poeira: 'Poeira', cerejeira: 'Cerejeira Drift', 'mar-bravo': 'Mar Bravo' }[jogo], onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
+  const nome = { brasa: 'Defenda o Fogo', poeira: 'Drift na Serra', cerejeira: 'Drift no Lago', 'mar-bravo': 'Resgate no Temporal' }[jogo], onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
   const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
-  return `https://wa.me/?text=${encodeURIComponent(`Estou em ${posicao}º lugar hoje no ranking do ${nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${onde}${link}`)}`
+  return `https://wa.me/?text=${encodeURIComponent(`Estou em ${posicao}º lugar hoje no ranking do jogo ${nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${onde}${link}`)}`
 }
 
 let memoria = '' // aba anonima: vale enquanto a pagina estiver aberta
