@@ -115,9 +115,9 @@ export function cartaNoConvite(jogo: Jogo, dia: number): string {
 /** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
 export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo: string; texto: string } | null {
   const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
-  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'resgate-no-temporal' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${REGRAS[jogo].verbo[0]} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
   if (!dia) return null
-  return { titulo: jogo === 'defenda-o-fogo' ? `Chegue à ${alvo}` : jogo === 'resgate-no-temporal' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
 }
 const paraWhatsApp = (texto: string): string => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */
@@ -125,14 +125,10 @@ const avisoDeAparelho = (jogo: Jogo): string => REGRAS[jogo].onde.celular ? '' :
 /** Convite do Defenda o Fogo: a semente e o mapa. */
 export const conviteDoFogo = (onda: number, semente: number): string =>
   paraWhatsApp(`Cheguei à onda ${onda} no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/defenda-o-fogo/#semente=${semente}&meta=${onda}`)
-/** Convite das corridas. */
-export function conviteDaCorrida(jogo: 'drift-na-serra' | 'drift-no-lago', pontos: number, dia: number | null): string {
-  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
+/** Convite dos outros jogos. Com o dia, quem recebe joga a mesma partida: o mesmo ponto da pista ou os mesmos botes. */
+export function conviteDaPartida(jogo: Jogo, valor: number, dia: number | null): string {
+  return paraWhatsApp(`${REGRAS[jogo].verbo[2]} ${lerValor(jogo, valor)} no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${valor}${dia ? `&dia=${dia}` : ''}`)
 }
-
-/** Convite do Resgate no Temporal. Com o dia, quem recebe encontra os mesmos botes no comeco. */
-export const conviteDoMar = (salvos: number, dia: number | null): string =>
-  paraWhatsApp(`Resgatei ${lerValor('resgate-no-temporal', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
 
 /** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
 export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
@@ -227,7 +223,7 @@ export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
 /** O que dizer no resultado; vazio quando nao ha novidade. */
 export function fraseDoResultado(jogo: Jogo, r: Resultado): string {
   const partes: string[] = []
-  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'defenda-o-fogo' ? `chegue à onda ${r.meta}` : jogo === 'resgate-no-temporal' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
+  if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${REGRAS[jogo].verbo[0].toLowerCase()} ${lerValor(jogo, r.meta)}.`)
   if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.length > 4 ? `${r.novas.slice(0, 3).join(', ')} e mais ${r.novas.length - 3}` : r.novas.join(', ')}.`)
   return partes.join(' ')
 }

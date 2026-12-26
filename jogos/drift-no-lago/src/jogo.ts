@@ -1,5 +1,5 @@
 // A corrida: monta o mundo do Fuji Drift, dirige, conta os pontos e mostra pausa e resultado.
-import { comecou, conviteDaCorrida, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts'
+import { comecou, conviteDaPartida, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts'
 import { contarJogada } from '../../comum/contar.ts'
 import { criarRanking } from '../../comum/ranking.ts'
 import * as T from 'three'
@@ -181,7 +181,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('n-medalha').textContent = medalha(r.points)
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`
     $('recorde').hidden = novo || !recorde
-    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('drift-no-lago', r.points, DIA || null)
+    $<HTMLAnchorElement>('desafiar').href = conviteDaPartida('drift-no-lago', r.points, DIA || null)
     $('desafiar').hidden = r.points < 1
     const frase = fraseDoResultado('drift-no-lago', premio)
     $('ganhou').hidden = !frase

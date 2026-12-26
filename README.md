@@ -26,6 +26,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `npm run testar` | Joga uma partida inteira sozinho, em tamanho de computador e de celular, e confere as páginas do site |
 | `npm run testar:site` | Confere só as páginas: links, largura, tamanho dos botões e página de erro |
 | `npm run testar:api` | Confere só o servidor |
+| `npm run novo-jogo <id> "Nome"` | Começa um jogo no padrão, com um exemplo que já roda ([passo a passo](docs/guias/novo-jogo.md)) |
 | `npm run originais` | Vê se os donos dos jogos originais mudaram algo |
 | `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/defenda-o-fogo/dev.html` e a pasta `teste/` dos outros três) |
 

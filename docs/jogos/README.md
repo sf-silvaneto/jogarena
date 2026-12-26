@@ -35,4 +35,4 @@ Escolhidos entre os 56 da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-par
 
 ## Abrir uma ficha
 
-Copie [_modelo.md](_modelo.md) para `<id>.md`, com o mesmo `<id>` da pasta em `jogos/`, e acrescente uma linha aqui.
+`npm run novo-jogo <id> "Nome do Jogo"` cria a ficha junto com o jogo ([o molde](../guias/novo-jogo.md#o-molde)). Só a ficha, para uma ideia ainda em estudo: copie [_modelo.md](_modelo.md) para `<id>.md`. Nos dois casos, acrescente uma linha aqui.

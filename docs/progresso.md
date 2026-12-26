@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #163 | Molde de jogo novo: `npm run novo-jogo` cria um jogo que já roda no padrão, com telas, menu do Esc, som, desafio, ranking, teste e ficha. Jogo em construção aparece na prévia e nunca no site principal. Um texto do link do Drift na Serra foi corrigido |
 | 2026-12-26 | #161 | Pastas organizadas: `jogos/comum/`, `ferramentas/montar`, `testar` e `imagens`, e `docs/guias`, `sistema` e `arquivo`. Documentos atualizados. Nada muda para quem joga |
 | 2026-12-26 | #159 | Limites do servidor revistos no ranking e na contagem de partidas. Quem joga normalmente não nota |
 | 2026-12-26 | #158 | Até quatro perfis no mesmo navegador, cada um com recordes, cartas, avatar e escolhas. Os nomes atuais dos jogos valem também por dentro: o que estava só no aparelho com os códigos antigos recomeça; ranking, contagem e contas passam sozinhos. O site diz quem o mantém, em quanto tempo olha uma denúncia e com que prazo avisa se um jogo sair ou se fechar |

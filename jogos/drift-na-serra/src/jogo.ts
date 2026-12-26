@@ -13,7 +13,7 @@ import { estilos, piloto } from './nucleo/piloto.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { ligarSom, passoNoVolume } from '../../comum/som-geral.ts';
 import { criarSom } from './som.ts';
-import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
@@ -137,7 +137,7 @@ function comecar() {
     $('texto').textContent = fraseDaVolta({ pontos: r.points, meta: META, novo, parte: volta.progress / circuit, terminou: volta.finished }); $('proxima').textContent = faltaParaMedalha(r.points); $('proxima').hidden = !$('proxima').textContent;
     $('numeros').hidden = false; $('n-tempo').textContent = relogio(r.ms); $('n-metros').textContent = `${numero(r.distance)} m`; $('n-medalha').textContent = medalha(r.points);
     $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = !(recorde > 0) || novo;
-    $<HTMLAnchorElement>('desafiar').href = conviteDaCorrida('drift-na-serra', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
+    $<HTMLAnchorElement>('desafiar').href = conviteDaPartida('drift-na-serra', r.points, DIA || null); $('desafiar').hidden = r.points < 1; $('jogar').textContent = 'Jogar de novo';
     const frase = fraseDoResultado('drift-na-serra', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' ';
     ranking.oferecer(r.points); guia = piloto(estilos.bom, 7); mostrarTelas(); som.apito(880, .4);
   }

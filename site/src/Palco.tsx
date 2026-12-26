@@ -1,6 +1,7 @@
 // O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/comum/telas.css).
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
 import { useEffect, useRef, useState } from 'react';
+import { REGRAS } from '../../jogos/cadastro';
 import { desafioDe, type Jogo } from '../../jogos/comum/album';
 import { useGuardado } from './desafio';
 import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
@@ -23,7 +24,7 @@ function useHoje(jogo: JogoPronto, dia: number | null) {
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   const favoritos = useFavoritos(), favorito = favoritos.includes(id), [recado, setRecado] = useState('');
-  const oQueFez = `${id === 'defenda-o-fogo' ? 'chegou à' : id === 'resgate-no-temporal' ? 'resgatou' : 'fez'} ${lerJunto(id, feito)}`;
+  const oQueFez = `${REGRAS[id].verbo[1]} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
   const favoritar = () => { setRecado(favorito ? 'Saiu dos favoritos' : 'Agora vem primeiro na lista de jogos'); alternarFavorito(favoritos, id); };
   return (

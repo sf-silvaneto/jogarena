@@ -4,7 +4,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { FICHAS, IDS, REGRAS } from '../../jogos/cadastro.ts';
+import { FICHAS, IDS } from '../../jogos/cadastro.ts';
+import { faltaCadastrar, lugares } from '../o-que-falta.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 let pesados = 0;
@@ -25,15 +26,8 @@ for (const id of prontos) {
   if (!painel.includes(`(${id}.md)`)) erros.push(`docs/jogos/README.md nao cita ${id}`);
 }
 // Todo jogo pronto esta em cada arquivo da tabela "Onde cadastrar" de docs/guias/padrao-dos-jogos.md.
-const cadastro = ler('docs/guias/padrao-dos-jogos.md').split('<!-- cadastro:')[1]?.split(/\r?\n## /)[0] ?? '';
-const lugares = cadastro.split(/\r?\n\r?\nTamb/)[0].match(/^\| `[^`]+`/gm)?.map(l => l.slice(3, -1)) ?? [];
-if (lugares.length < 15) erros.push('docs/guias/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
-const FORA = { 'defenda-o-fogo': ['ferramentas/imagens/fotos-<id>.mjs'] }; // nao tem gerador de fotos so dele
-for (const id of prontos) for (const l of lugares.filter(l => !FORA[id]?.includes(l))) {
-  const f = l.replace('<id>', id);
-  if (!existsSync(join(raiz, f))) erros.push(`${id}: falta o arquivo ${f}`);
-  else if (!l.includes('<id>') && !new RegExp(`(?<![a-z])${id}(?![a-z])`).test(ler(f))) erros.push(`${id} nao esta em ${f} (docs/guias/padrao-dos-jogos.md, "Onde cadastrar")`);
-}
+if (lugares().length < 15) erros.push('docs/guias/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
+for (const id of prontos) for (const { arquivo, existe } of faltaCadastrar(id)) erros.push(`${id} ${existe ? 'nao esta em' : 'nao tem o arquivo'} ${arquivo} (docs/guias/padrao-dos-jogos.md, "Onde cadastrar")`);
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
 for (const id of prontos) {
   const pasta = join(raiz, 'public/jogar', id), dito = FICHAS[id].peso;

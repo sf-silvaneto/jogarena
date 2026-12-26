@@ -18,12 +18,13 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 
 - `jogos/<id>/`: um jogo. `jogos/comum/`: o que mais de um jogo usa. `jogos/cadastro.ts` e `jogos/tutoriais.json`: nome, cor, metas e textos.
 - `site/src/`: o portal. `servidor/`: as regras; `functions/api/` só liga os endereços.
-- `ferramentas/montar/`, `testar/` e `imagens/`: scripts. Arquivo novo entra na pasta do assunto, e nunca solto na raiz do projeto.
+- `ferramentas/montar/`, `testar/` e `imagens/`: scripts. `ferramentas/molde/`: o modelo dos jogos novos; peça comum nova entra lá também. Arquivo novo entra na pasta do assunto, e nunca solto na raiz do projeto.
 
 ## Comandos
 
 - `npm run construir`: monta a versão publicada.
 - `npm run testar`: monta tudo, confere os tipos e as páginas e joga uma partida inteira em tamanho de computador e de celular. Precisa do Chrome e, uma vez, de `npm install`.
+- `npm run novo-jogo <id> "Nome"`: cria um jogo no padrão, em construção (`jogos/<id>/rascunho.ts`). `npm run novo-jogo falta <id>` diz o que falta para ele entrar no site. Não comece copiando outro jogo.
 - `npm run abrir`: servidor local, com endereço para testar no celular.
 
 ## Regras

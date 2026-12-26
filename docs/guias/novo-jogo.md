@@ -19,10 +19,35 @@ Cada fase termina com uma pergunta: **só passe adiante se a resposta for sim.**
 
 O tamanho de cada mudança e o número da tarefa seguem [fluxo-git.md](fluxo-git.md). Um jogo pode ocupar mais de um PR; o quadradinho só aparece no site quando a fase 5 termina.
 
+## O molde
+
+```
+npm run novo-jogo separa-lixo "Separe o Lixo"
+```
+
+Cria um jogo que **já roda no padrão**, com um exemplo simples no lugar das regras: apanhar jabuticabas com um cesto. Já vêm prontos e testados a tela de carregamento, a abertura, o tutorial, o menu do Esc, o som de 0 a 100%, o desafio do dia, o ranking, o recorde, o limite de tempo, o controle, os botões de toque e o aviso de erro.
+
+| Arquivo | O que fazer com ele |
+| --- | --- |
+| `jogos/<id>/src/partida.ts` | As regras. **Troque primeiro** |
+| `jogos/<id>/src/desenho.ts` | O que aparece na tela. É em 2D; para 3D, veja o Resgate no Temporal |
+| `jogos/<id>/src/comandos.ts` e `som.ts` | Ajuste aos comandos e aos sons do seu jogo |
+| `jogos/<id>/src/jogo.ts` | A ligação com as peças comuns. Mexa por último e só no necessário |
+| `jogos/<id>/rascunho.ts` | Nome, cor, metas, textos das telas e tutorial |
+| `jogos/<id>/Pagina.tsx` | A página do site, à espera da fase 5 |
+| `ferramentas/…/construir-<id>.mjs`, `fotos-<id>.mjs`, `testar-<id>.mjs` | Montagem, fotos e teste, já funcionando |
+| `docs/jogos/<id>.md` | A ficha. Se já existia, fica como estava |
+
+**Em construção:** enquanto o jogo está só em `rascunho.ts`, ele roda com `npm run abrir` e na prévia do PR, no endereço `/jogar/<id>/`, mas não aparece na lista de jogos nem vai para o site principal, mesmo que o PR entre na `main`. O teste dele já roda junto com os outros.
+
+**O que falta:** `npm run novo-jogo falta <id>` lista cada arquivo em que o jogo ainda precisa entrar.
+
+Jogo adaptado de outro também começa pelo molde: o código do original entra no lugar de `partida.ts` e `desenho.ts`.
+
 ## Fase 0: escolha
 
 - [ ] Tarefa aberta com o modelo "Jogo novo"
-- [ ] Ficha criada a partir do modelo
+- [ ] Ficha criada a partir do modelo, à mão ou pelo molde
 - [ ] O que ele acrescenta: outra categoria, outro público ou outro jeito de competir
 - [ ] Dá para explicar em uma frase, sem termo de quem já joga
 - [ ] Tem uma pontuação que um amigo entenda e queira passar
@@ -62,9 +87,8 @@ Escolha um caminho e registre em [decisoes.md](../decisoes.md):
 
 - [ ] Nome conferido: nenhum outro jogo com ele, curto, em português e dizendo o que se faz
 - [ ] `<id>` escolhido, curto e sem acento. É para sempre: trocar quebra os convites enviados e apaga recordes
-- [ ] `jogos/<id>/` com `index.html`, `src/` e `tsconfig.json`, em TypeScript, a partir de `jogos/resgate-no-temporal/`
-- [ ] `ferramentas/montar/construir-<id>.mjs`, chamado em `construir` e `construir:teste` no `package.json`
-- [ ] Pastas geradas no `.gitignore`
+- [ ] `jogos/<id>/` com `index.html`, `src/` e `tsconfig.json`, montagem, fotos e teste criados pelo [molde](#o-molde)
+- [ ] Regras do exemplo trocadas pelas do jogo em `partida.ts`, e o desenho, em `desenho.ts`
 - [ ] Aviso de licença em `public/licencas.txt` e no começo do `index.html`
 - [ ] Versão exata do original (commit) anotada na ficha e em `docs/originais/`, com uma linha em `originais.json` ([como fazer](../originais/README.md))
 - [ ] Marcas, cookies, envios, links externos e atalhos de trapaça removidos
@@ -117,6 +141,9 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 
 ## Fase 5: portal
 
+Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.ts`, vão para `jogos/cadastro.ts`; `tutorial` vai para `jogos/tutoriais.json`; `Pagina.tsx` vai para o site; e `rascunho.ts` é apagado. `npm run novo-jogo falta <id>` acompanha o resto.
+
+- [ ] Nada do jogo de exemplo sobrou: nem texto de jabuticaba, nem as imagens de carregamento do molde
 - [ ] Todo arquivo da tabela [Onde cadastrar](padrao-dos-jogos.md#onde-cadastrar) cita o jogo; o teste dos documentos lista o que faltou
 - [ ] Começa direto com `#direto=1`, sem outro botão "Jogar"
 - [ ] Recorde em `<id>.recorde`
@@ -130,7 +157,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e as dicas em `jogos/cadastro.ts`
 - [ ] Desafio do dia: meta e conquistas em `jogos/comum/album.ts`, com os quatro níveis e o desenho de cada uma em `ferramentas/imagens/desenhar-conquistas.mjs`
 - [ ] Uma peça de avatar nova por conquista, em `jogos/comum/avatar.ts` e `site/src/pecas.tsx`
-- [ ] Convite em `site/src/hoje.ts` e, se a pontuação não for em pontos, a frase em `Palco.tsx`
+- [ ] `verbo` em `jogos/cadastro.ts`: com ele saem sozinhas as frases de meta e de convite, como "Resgate 5 pescadores"
 - [ ] `teto` em `jogos/cadastro.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630
 - [ ] Crédito do original em `site/src/Creditos.tsx`, em uma linha, que aparece só na página do jogo. Privacidade, se guardar algo novo
@@ -140,7 +167,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 
 ## Fase 6: testes
 
-- [ ] `ferramentas/testar/testar-<id>.mjs`, incluído em `partes.mjs` e na lista de `testar.mjs`, com partida até o fim no computador e no celular
+- [ ] `ferramentas/testar/testar-<id>.mjs`, criado pelo molde e ajustado às suas regras, incluído em `partes.mjs` e na lista de `testar.mjs`, com partida até o fim no computador e no celular
 - [ ] O jogo em `testar-tutorial.mjs` e nas contagens de `testar-site.mjs`
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros

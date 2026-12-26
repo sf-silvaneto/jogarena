@@ -1,5 +1,5 @@
 // O desafio de hoje visto deste aparelho: o que falta vencer e para onde vai cada botão "Jogar".
-import { conviteDaCorrida, conviteDoFogo, conviteDoMar, desafioDe, type Jogo } from '../../jogos/comum/album';
+import { conviteDaPartida, conviteDoFogo, desafioDe, type Jogo } from '../../jogos/comum/album';
 import { useSoToque } from './aparelho';
 import { linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { useAlbum } from './guardados';
@@ -15,7 +15,7 @@ export function useDesafiosDeHoje() {
 }
 
 /** Mensagem do WhatsApp com o que a pessoa fez no desafio de hoje. */
-export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'defenda-o-fogo' ? conviteDoFogo(feito, dia) : id === 'resgate-no-temporal' ? conviteDoMar(feito, dia) : conviteDaCorrida(id, feito, dia);
+export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'defenda-o-fogo' ? conviteDoFogo(feito, dia) : conviteDaPartida(id, feito, dia);
 
 /** A vitória de hoje que mais passou da meta, para o convite do fim da página. Nulo se o resultado ficou em outro aparelho. */
 export function useMelhorVitoria(): { jogo: JogoPronto; valor: number; convite: string } | null {
