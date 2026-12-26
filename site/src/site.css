@@ -161,7 +161,7 @@ a.botao.escuro:hover{background:var(--suave)}
 .desafiar svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
 .adesivo{position:absolute;right:-9px;bottom:-7px;width:36px;height:36px;padding:5px;border:3px solid #fff;border-radius:50%;background:#ffc933;box-shadow:0 2px 5px #1c0b2880;fill:none;stroke:#2b0f3a;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-10deg);animation:colar .38s .2s cubic-bezier(.16,1,.3,1) backwards}
 @keyframes colar{from{opacity:0;transform:rotate(16deg) scale(1.8)}}
-.provas h3{font:900 1.625rem/1.05 Londrina,Impact,"Arial Narrow Bold",sans-serif}
+.provas h3{font:900 1.625rem/1.05 Londrina,Impact,"Arial Narrow Bold",sans-serif;text-wrap:balance}
 .provas p{font-size:1rem;line-height:1.35;text-wrap:balance;hyphens:auto;overflow-wrap:anywhere}
 .provas .botao{grid-area:botao;min-height:48px;min-width:110px;padding:0 18px;font-size:1.125rem}
 .ver-ranking a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
@@ -510,7 +510,9 @@ details li+li{margin-top:6px}
   .chamado p{font-size:1rem;line-height:1.35}
   .chamado .botao{min-height:48px}
 }
-@media(max-width:22.4375em){.provas li{column-gap:10px}.provas h3{font-size:1.375rem}.provas img{width:60px;height:45px}.provas .botao{min-width:84px;padding:0 6px;font-size:1.0625rem}.caramelo{width:80px}.desafio .arte{min-height:100px;padding-block:12px}.bichos{width:76px}.abertura .intro{margin:6px 0 10px;font-size:0.9375rem;line-height:1.3}.chamado{gap:7px;padding-top:12px}.chamado>p{font-size:1rem;line-height:1.35}.provas li{padding:8px 0}.topo{padding-inline:12px}.marca{font-size:1.4375rem}.marca img{width:34px;height:34px}.topo nav a{padding:0 3px;font-size:1rem}.topo{gap:0 2px}.topo .eu{padding-right:2px}.topo .eu .curto{display:none}}
+/* até 384 px: foto e botão menores, para o nome do jogo caber em uma linha */
+@media(max-width:24em){.provas li{column-gap:10px}.provas h3{font-size:1.375rem}.provas img{width:60px;height:45px}.provas .botao{min-width:84px;padding:0 6px;font-size:1.0625rem}}
+@media(max-width:22.4375em){.caramelo{width:80px}.desafio .arte{min-height:100px;padding-block:12px}.bichos{width:76px}.abertura .intro{margin:6px 0 10px;font-size:0.9375rem;line-height:1.3}.chamado{gap:7px;padding-top:12px}.chamado>p{font-size:1rem;line-height:1.35}.provas li{padding:8px 0}.topo{padding-inline:12px}.marca{font-size:1.4375rem}.marca img{width:34px;height:34px}.topo nav a{padding:0 3px;font-size:1rem}.topo{gap:0 2px}.topo .eu{padding-right:2px}.topo .eu .curto{display:none}}
 @media(prefers-reduced-motion:reduce){.adesivo,.chapeu{animation:none}.figurinha .arte{transition:none}.figurinha:hover .arte{transform:none}}
 
 /* Tempo de jogo */
