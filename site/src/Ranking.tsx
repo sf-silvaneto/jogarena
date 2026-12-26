@@ -5,6 +5,7 @@ import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ra
 import { Avatar } from './Avatar';
 import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio, useDesafiosDeHoje } from './hoje';
+import { MetaDeHoje } from './MetaDeHoje';
 import { prontos, type JogoPronto } from './jogos';
 
 type Qual = 'geral' | Jogo;
@@ -26,7 +27,7 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 5
           if (!r.ok) throw new Error(String(r.status));
           return (await r.json()) as RespostaRanking;
         })
-        .then(dados => mudar({ fase: 'pronto', dados }), () => mudar({ fase: 'falhou' }));
+        .then(dados => mudar(Array.isArray(dados.lista) ? { fase: 'pronto', dados } : { fase: 'falhou' }), () => mudar({ fase: 'falhou' }));
     };
     const voltou = (e: PageTransitionEvent) => { if (e.persisted) buscar(); }; // volta do jogo pelo botão do navegador
     buscar();
@@ -100,6 +101,9 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
   );
 }
 
+/** Quem não bate a meta também pontua: ver valorNoGeral em servidor/ranking.ts. */
+const REGRA = 'Bater a meta do dia vale 100 pontos. Metade da meta vale 50, e o dobro vale 200, o máximo por jogo.';
+
 const semNinguem = (e: Estado) => e.fase === 'pronto' && !e.dados.lista.length;
 
 /** Some por inteiro enquanto o ranking não estiver ligado; depois de aberto, trocar de período não some com ele. */
@@ -130,7 +134,7 @@ export function RankingGeral() {
   if (!aberta) return (
     <div className="ranking-vago" ref={linha}>
       <h2>Ranking de hoje</h2>
-      <p className="regra">Cada meta batida vale 100 pontos. O dobro da meta vale 200.</p>
+      <p className="regra">{REGRA}</p>
       <p>{primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}</p>
       {primeiro ? <button type="button" className="simples" onClick={() => { pediu.current = true; abrir(true); }}>Ver os primeiros</button> : hojeVago ? jogar : (estado.fase === 'falhou' || tentou) && <button type="button" className="simples" onClick={() => { setTentou(true); atualizar(); }}>Tentar de novo</button>}
       <a href="/ranking/">Ver o ranking</a>
@@ -140,7 +144,7 @@ export function RankingGeral() {
     <section className="ranking" aria-labelledby="ranking">
       <div>
         <h2 id="ranking" ref={titulo} tabIndex={-1}>Ranking geral</h2>
-        <p className="regra">Cada meta do dia batida vale 100 pontos. O dobro da meta vale 200.</p>
+        <p className="regra">{REGRA}</p>
         {hojeVago && <p className="regra">{vago} {jogar}</p>}
       </div>
       <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
@@ -162,6 +166,7 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
         <section className="faixa" aria-labelledby="ranking-do-jogo">
           <div className="ranking">
             <h2 id="ranking-do-jogo">Ranking de {jogo.nome}</h2>
+            <MetaDeHoje jogo={id} />
             <Quadro qual={id} {...{ estado, periodo, mudar, atualizar }} />
             <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>
           </div>

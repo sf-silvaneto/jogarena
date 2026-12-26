@@ -129,6 +129,7 @@ let _abrindo = true, _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _ho
 function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
+  NARRADOR.passo(raw);
 }
 // Na pausa, a imagem quase nao muda: desenha 4 vezes por segundo, e no ritmo normal por 1 segundo depois de um toque, para mover o mapa.
 // Na abertura, metade dos quadros basta. Poupa bateria e calor.
@@ -167,7 +168,7 @@ function quadro(now) {
 
 function boot() {
   if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !HASH.noscale) R.quality = .85;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) FX.shakeK = .25;
+  if (CONFORTO.menosMovimento()) FX.shakeK = .25;
   initRenderer(); initMaterials(); resizeRenderer(); initLights(); initFX(); initWeather(); initKits(); UI.init();
   KIT.marker = new PartBatch(S => {
     const gold = mulC(COL.gold, .85), amber = C(0xc9682a);

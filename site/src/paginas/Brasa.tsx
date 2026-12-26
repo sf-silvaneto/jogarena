@@ -1,7 +1,9 @@
 import { linkDoDesafio, useSementeDoDia } from '../desafio';
+import { AvisoDeConforto } from '../Conforto';
 import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { brasa } from '../jogos';
+import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
 import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
@@ -35,10 +37,12 @@ export function Brasa() {
           <p>{brasa.resumo}</p>
           <Selos onde={brasa.onde} />
           <Peso mb={brasa.peso} />
+          <MetaDeHoje jogo={brasa.id} />
           <div className="acoes">
             <a className="botao" href="/jogar/brasa/#direto=1">Jogar</a>
             <a className="botao claro" href={linkDoDesafio(semente)}>Desafio do dia</a>
           </div>
+          <AvisoDeConforto jogo={brasa} />
         </main>
       </div>
 

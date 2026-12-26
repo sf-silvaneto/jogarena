@@ -20,6 +20,7 @@ import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts';
+import { menosMovimento } from '../../conforto.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { criarSubida, LISO } from '../../nitidez.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
@@ -41,7 +42,7 @@ function semJogo(motivo: string) {
 }
 
 function comecar() {
-  const celular = matchMedia('(pointer:coarse)').matches, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const celular = matchMedia('(pointer:coarse)').matches, calmo = menosMovimento();
   const tela = $<HTMLCanvasElement>('gl');
   const pintor = new T.WebGLRenderer({ canvas: tela, antialias: !celular, powerPreference: 'high-performance' });
   pintor.toneMapping = T.ACESFilmicToneMapping; pintor.toneMappingExposure = 1.12;

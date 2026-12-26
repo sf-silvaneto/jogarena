@@ -52,7 +52,7 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
 
 // Os jogos não entram aqui, porque a lista vai crescer: quem procura um jogo vai à página inicial.
 const grupos: [string, [string, string][]][] = [
-  ['Jogar', [['/#desafio', 'Todos os jogos'], ['/ranking/', 'Ranking'], ['/cartas/', 'Minhas cartas'], ['/progresso/', 'Meu progresso']]],
+  ['Jogar', [['/#desafio', 'Todos os jogos'], ['/ranking/', 'Ranking'], ['/cartas/', 'Minhas cartas'], ['/progresso/', 'Meu progresso'], ['/progresso/#conforto', 'Luzes, movimento e som']]],
   ['Pais e segurança', [['/tempo/', 'Limite de tempo'], ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia']]],
   ['Jogarena', [['/sobre/', 'Sobre'], ['/contato/', 'Contato']]],
 ];

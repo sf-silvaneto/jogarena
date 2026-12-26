@@ -108,6 +108,13 @@ async function erro() { // erro no meio da volta guarda os pontos e explica
   const c = await nav.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); await p.goto(base + '#direto=1'); await p.waitForFunction(() => window.__cerejeira && document.getElementById('loading').hidden, null, { timeout: 90000 });
   await p.evaluate(() => { __cerejeira.ir(2105); __cerejeira.correr(9, true); }); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos'); await erroNoMeio(p, join(fotos, 'erro-cerejeira.png')); exigir(await p.evaluate(() => Number(localStorage.getItem('cerejeira.recorde'))) >= a - 1, 'o erro perdeu os pontos'); await c.close(); console.log('ok  cerejeira: erro no meio da volta avisa');
 }
+/** Sem placa de video, avisa antes de baixar a pista; quem quiser tenta assim mesmo, e a carga tem saida. */
+async function fraco() {
+  const { p, fim } = await abrir('#fraco=1&direto=1'), pesados = []; p.on('request', r => { if (/\.(glb|bin|avif)$/.test(r.url())) pesados.push(r.url()); });
+  await p.getByText('Este computador pode não aguentar').waitFor({ timeout: 8000 }); await p.waitForTimeout(500); exigir(!pesados.length && (await p.textContent('#aviso-texto')).includes('60 MB'), 'o computador fraco baixou a pista, ou o aviso nao diz o peso');
+  await p.click('#aviso-acao'); await p.locator('#loading .c-peso a').waitFor({ timeout: 15000 }); exigir(await p.getAttribute('#loading .c-peso a', 'href') === '/jogos/cerejeira/' && await p.evaluate(() => document.querySelector('#loading .c-peso a').getBoundingClientRect().height >= 44), 'a carga nao tem como cancelar');
+  await fim(); console.log('ok  cerejeira: aviso de video fraco e cancelar a carga');
+}
 async function limite() {
   const { p, pronto, fim } = await abrir(`#direto=1&dia=${dia}`, d => { localStorage.setItem('jogarena.mudo', '1'); if (!localStorage.getItem('jogarena.limite')) { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:898:0`); } }, { viewport: { width: 960, height: 540 } });
   await pronto(); await p.keyboard.down('ArrowUp'); await p.locator('#esgotou').waitFor({ timeout: 15000 }).catch(() => { throw new Error('o limite nao parou a corrida'); }); await p.keyboard.up('ArrowUp');
@@ -120,6 +127,6 @@ async function limite() {
   await entrarNoRanking(p, 'cerejeira', (await estado(p)).pontos, envios, fotos); await fim(); console.log('ok  cerejeira: limite de tempo, desafio do dia e ranking');
 }
 try {
-  await gravacao(); await Promise.all([celular(), mapa()]);
+  await gravacao(); await Promise.all([celular(), mapa(), fraco()]);
   if (process.env.SEM_GPU) console.log('--  cerejeira: corrida em 3D nao testada aqui (sem placa de video)'); else await Promise.all([corrida(), limite(), erro()]);
 } catch (e) { console.error('FALHOU: cerejeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

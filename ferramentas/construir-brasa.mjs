@@ -34,7 +34,7 @@ function codigo() {
   exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
   // Pecas comuns a todos os jogos, que aqui entram no mesmo arquivo. O que uma peca importa vem na terceira coluna, no lugar do import.
   const textos = JSON.stringify({ brasa: JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa });
-  for (const [marca, arquivo, importado = ''] of [['ALBUM', 'album.ts', `const REGRAS = ${JSON.stringify(REGRAS)}, IDS = Object.keys(REGRAS);`], ['ERRO', 'erro-no-meio.ts'], ['SOM', 'som-geral.ts'], ['MENU', 'menu-de-pausa.ts'], ['TUTORIAL', 'tutorial.ts', `const { metaDaPartida } = ALBUM, tutoriais = ${textos};`]]) {
+  for (const [marca, arquivo, importado = ''] of [['ALBUM', 'album.ts', `const REGRAS = ${JSON.stringify(REGRAS)}, IDS = Object.keys(REGRAS);`], ['ERRO', 'erro-no-meio.ts'], ['SOM', 'som-geral.ts'], ['CONFORTO', 'conforto.ts'], ['MENU', 'menu-de-pausa.ts'], ['TUTORIAL', 'tutorial.ts', `const { metaDaPartida } = ALBUM, tutoriais = ${textos};`]]) {
     exigir(js.split(`/*__${marca}__*/null`).length === 2, `marca __${marca}__ nao encontrada`);
     const peca = stripTypeScriptTypes(ler(join(raiz, 'jogos', arquivo))).replace(/^import .*$/gm, ''), nomes = [...peca.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
     js = js.replace(`/*__${marca}__*/null`, () => `(() => {\n${importado}\n${peca.replace(/^export /gm, '')}\nreturn { ${nomes.join(', ')} };\n})()`);

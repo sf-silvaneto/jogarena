@@ -30,8 +30,9 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
-<canvas id="hud"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="hud" role="img" aria-label="Mapa com a estrada, as bases das torres e o painel da partida"></canvas>
+<p id="narrador" role="status" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
 <div id="safe"></div>
 <!--CARGA-->
 <!--ABERTURA-->

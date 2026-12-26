@@ -1,7 +1,7 @@
 // A tela de carregamento dos quatro jogos: a arte, o nome, a barra e uma dica, no mesmo desenho dos menus (jogos/telas.css).
 // Vai dentro da pagina, com o proprio estilo, para aparecer antes do programa do jogo. As imagens sao jogos/<id>/carga.webp e carga-celular.webp.
 // O nome, a cor e as dicas ficam em jogos/cadastro.ts.
-import { MONTAGEM, REGRAS } from '../jogos/cadastro.ts';
+import { FICHAS, MONTAGEM, REGRAS } from '../jogos/cadastro.ts';
 
 const ESTILO = `.carga{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--cor);color:#fff;font:500 18px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
 .carga[hidden]{display:none}
@@ -19,6 +19,8 @@ const ESTILO = `.carga{position:fixed;inset:0;z-index:3;overflow:hidden;backgrou
 @keyframes c-vai{to{transform:translateX(164%)}}
 @media(prefers-reduced-motion:reduce){.c-barra i{animation-duration:5s!important;transition:none!important}}
 .c-dica b{margin-right:.4em;color:#ffc933;font-weight:700}
+.carga .c-peso{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:6px}
+.carga .c-peso a{min-height:44px;margin:0;padding:0;border-radius:4px;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .carga h2{margin:0;font-size:clamp(28px,5vh,40px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .carga h2+p{margin-top:12px}
 .carga a{display:inline-flex;align-items:center;min-height:50px;margin-top:20px;padding:0 22px;border-radius:12px;background:#ffc933;color:#1c0b28;font-weight:700;text-decoration:none;pointer-events:auto}
@@ -30,7 +32,7 @@ const ESTILO = `.carga{position:fixed;inset:0;z-index:3;overflow:hidden;backgrou
 export function telaDeCarga(jogo, { id = 'carga', certa = false, fechada = false } = {}) {
   const { cor, dicas } = MONTAGEM[jogo], { nome } = REGRAS[jogo], carregar = fechada ? 'loading="lazy"' : 'fetchpriority="high"';
   return `<style>${ESTILO}</style>
-<section id="${id}" class="carga" style="--cor:${cor};--cor-meio:${cor}c0"${fechada ? ' hidden' : ''}><picture><source media="(max-width:640px) and (orientation:portrait)" srcset="./carga-celular.webp"><img src="./carga.webp" alt="" ${carregar}></picture><div><p role="status">Carregando</p><strong translate="no">${nome}</strong><div class="c-linha" aria-hidden="true"><div class="c-barra${certa ? ' certa' : ''}"><i></i></div>${certa ? '<span class="c-parte">5%</span>' : ''}</div><p class="c-dica"><b>Dica</b><span>${dicas[0]}</span></p></div></section>
+<section id="${id}" class="carga" style="--cor:${cor};--cor-meio:${cor}c0"${fechada ? ' hidden' : ''}><picture><source media="(max-width:640px) and (orientation:portrait)" srcset="./carga-celular.webp"><img src="./carga.webp" alt="" ${carregar}></picture><div><p role="status">Carregando</p><strong translate="no">${nome}</strong><div class="c-linha" aria-hidden="true"><div class="c-barra${certa ? ' certa' : ''}"><i></i></div>${certa ? '<span class="c-parte">5%</span>' : ''}</div>${certa ? `<p class="c-peso"><span>Baixa cerca de ${FICHAS[jogo].peso} MB na primeira vez.</span><a href="/jogos/${jogo}/">Cancelar</a></p>` : ''}<p class="c-dica"><b>Dica</b><span>${dicas[0]}</span></p></div></section>
 <script>(function(d){document.querySelector('#${id} .c-dica span').textContent=d[Math.floor(Math.random()*d.length)]})(${JSON.stringify(dicas)})</script>`;
 }
 

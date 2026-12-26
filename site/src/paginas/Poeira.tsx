@@ -1,7 +1,9 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
+import { AvisoDeConforto } from '../Conforto';
 import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { poeira } from '../jogos';
+import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
 import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
@@ -27,10 +29,12 @@ export function Poeira() {
           <p>{poeira.resumo}</p>
           <Selos onde={poeira.onde} />
           <Peso mb={poeira.peso} />
+          <MetaDeHoje jogo={poeira.id} />
           <div className="acoes">
             <a className="botao" href="/jogar/poeira/#direto=1">Jogar</a>
             <a className="botao claro" href={linkDaProva(poeira, dia)}>Desafio do dia</a>
           </div>
+          <AvisoDeConforto jogo={poeira} />
         </main>
       </div>
 

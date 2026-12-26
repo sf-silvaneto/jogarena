@@ -1,28 +1,27 @@
 // O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/telas.css).
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
 import { useRef, useState } from 'react';
-import { desafioDe, lerValor, type Jogo } from '../../jogos/album';
-import { terraDaSemente, useGuardado } from './desafio';
+import { desafioDe, type Jogo } from '../../jogos/album';
+import { useGuardado } from './desafio';
 import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
 import { jogos, type JogoPronto } from './jogos';
-import { Avisos } from './Selos';
+import { lerJunto, metaDoDia } from './MetaDeHoje';
+import { Avisos, lerAparelhos } from './Selos';
 
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
 const capaDe = (id: string) => (id === 'brasa' ? '/img/capa' : `/img/${id}-capa`);
-/** O valor não se separa da unidade no fim da linha. */
-export const lerJunto = (id: Jogo, n: number) => lerValor(id, n).replace(' ', '\u00a0');
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
 /** O que a pessoa já fez no desafio de hoje deste jogo. */
 function useHoje(jogo: JogoPronto, dia: number | null) {
   const id = jogo.id as Jogo, [guardado, valor] = useGuardado(`${id}.desafio`).split(':').map(Number);
   const feito = dia !== null && guardado === dia ? valor ?? 0 : 0, meta = dia === null ? 0 : desafioDe(id, dia).meta;
-  return { id, feito, meta, venceu: feito > 0 && feito >= meta };
+  return { id, feito, venceu: feito > 0 && feito >= meta };
 }
 
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
-  const { id, feito, meta, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
+  const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   const favoritos = useFavoritos(), favorito = favoritos.includes(id), [recado, setRecado] = useState('');
   const oQueFez = `${id === 'brasa' ? 'chegou à' : id === 'mar-bravo' ? 'resgatou' : 'fez'} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
@@ -32,7 +31,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       <h1>Jogue e desafie seus amigos</h1>
       <h2 translate="no">{jogo.nome}</h2>
       <p className="resumo">{jogo.resumo.split('. ')[0]}.</p>
-      <p className="meta">{dia === null ? 'Um desafio novo todo dia.' : id === 'brasa' ? <>Desafio de hoje: chegue à {lerJunto(id, meta)} {terraDaSemente(dia).em} {terraDaSemente(dia).nome}</> : id === 'mar-bravo' ? `Desafio de hoje: resgate ${lerJunto(id, meta)}` : `Desafio de hoje: faça ${lerJunto(id, meta)} em uma volta`}</p>
+      <p className="meta">{metaDoDia(id, dia)}</p>
       {feito > 0 && <p className="marca-do-dia">{venceu ? `Você venceu: ${oQueFez}.` : `Hoje você ${oQueFez}.`}</p>}
       {!jogo.onde.celular && <p className="so-toque aviso-computador">Este jogo só abre no computador.</p>}
       <div className="acoes">
@@ -68,7 +67,7 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
         </span>
         <span className="nome" translate="no">{jogo.nome}</span>
         <span className="tipo">{jogo.genero}{venceu && <span className="so-leitor">, desafio vencido</span>}</span>
-        {!jogo.onde.celular && <span className="so-toque tipo">Só no computador</span>}
+        <span className="tipo onde">{lerAparelhos(jogo.onde)}</span>
       </button>
     </li>
   );

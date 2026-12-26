@@ -1,7 +1,9 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
+import { AvisoDeConforto } from '../Conforto';
 import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { marBravo } from '../jogos';
+import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
 import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
@@ -27,10 +29,12 @@ export function MarBravo() {
           <p>{marBravo.resumo}</p>
           <Selos onde={marBravo.onde} />
           <Peso mb={marBravo.peso} />
+          <MetaDeHoje jogo={marBravo.id} />
           <div className="acoes">
             <a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar</a>
             <a className="botao claro" href={linkDaProva(marBravo, dia)}>Desafio do dia</a>
           </div>
+          <AvisoDeConforto jogo={marBravo} />
         </main>
       </div>
 

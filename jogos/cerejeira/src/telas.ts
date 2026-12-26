@@ -26,7 +26,8 @@ export function avisar(titulo?: string, texto?: string, acao?: string, destino?:
     $('aviso-texto').textContent = texto!
     a.textContent = acao!
     a.href = destino!
-    if (destino === location.href) a.addEventListener('click', e => { e.preventDefault(); location.reload() })
+    // Mesma pagina: trocar so o que vem depois do # nao recarrega sozinho.
+    if (a.pathname === location.pathname) a.addEventListener('click', e => { e.preventDefault(); location.replace(a.href); location.reload() })
   }
   $('aviso').hidden = false
   $('aviso-acao').focus()

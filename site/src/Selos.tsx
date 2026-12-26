@@ -21,6 +21,9 @@ export function Selos({ onde }: { onde: Compatibilidade }) {
   );
 }
 
+/** O mesmo em poucas palavras, para a miniatura da escolha. O controle fica na página do jogo. */
+export const lerAparelhos = (onde: Compatibilidade) => (onde.celular ? (onde.computador ? 'Celular e computador' : 'Só no celular') : 'Só no computador');
+
 /** Quanto o jogo baixa na primeira visita. Só na página do jogo. */
 export function Peso({ mb }: { mb: number }) {
   return (

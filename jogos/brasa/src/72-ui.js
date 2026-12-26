@@ -1,6 +1,7 @@
 
 // Volume e som desligado, iguais em todos os jogos: jogos/som-geral.ts entra aqui na montagem.
 const SOM = /*__SOM__*/null;
+const CONFORTO = /*__CONFORTO__*/null;
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
@@ -105,7 +106,7 @@ const UI = (() => {
       else if (k === 'u' || k === 'U') { const t = (U.menu && U.menu.tower) || (U.hover && U.hover.tower) || marcada; if (t) { touchInput(); doUpgrade(t); } }
       else if (k === 'x' || k === 'X' || k === 'Delete' || k === 'Backspace') { const t = U.menu && U.menu.tower; if (t) { touchInput(); if (U.menu.sellArm) doSell(t); else { U.menu.sellArm = true; sfx('uiHover', t.x, t.z, .8); } } }
       else if (k === 'p' || k === 'P') { togglePause(); }
-      else if (k === 'Tab') { cycleSpeed(); e.preventDefault(); }
+      else if (k === 'v' || k === 'V') { cycleSpeed(); } // o Tab fica com o navegador, para o teclado nunca ficar preso
       else if (k === '0') { camReset(); }
       else if (k === '+' || k === '=') { camZoomBy(1.4); }
       else if (k === '-' || k === '_') { camZoomBy(1 / 1.4); }
@@ -140,7 +141,7 @@ const UI = (() => {
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
   let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
-  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
   function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
@@ -347,7 +348,7 @@ const UI = (() => {
     const play = G.phase === 'play' || G.phase === 'defeat', nR = (fullscreenOK() && tch ? 3 : 2), rightW = nR * zb + (nR - 1) * g3;
     let xl = 5 * s + iL;
     sq('pause', xl, zb, togglePause, G.paused ? 'Continuar (P)' : 'Pausar (P)', bars, G.paused); xl += zb + g3;
-    sq('speed', xl, zb, cycleSpeed, 'Velocidade (Tab)', label(G.speed + 'x', G.speed > 1 ? COLR.amber : COLR.tx), G.speed > 1); xl += zb + g3;
+    sq('speed', xl, zb, cycleSpeed, 'Velocidade (V)', label(G.speed + 'x', G.speed > 1 ? COLR.amber : COLR.tx), G.speed > 1); xl += zb + g3;
     { const on = AU.ready && !AU.muted, icn = on ? 'sound' : 'mute', k = Math.max(s, Math.floor(zb / 14)), [iw2, ih2] = PX.iconSize(icn), lbl = 'Ligar o som', wl = iw2 * s + 3 * s + tw(lbl) + pad * 2;
       const wide = !AU.ready && xl + wl + g3 + rightW + 5 * s + iR <= W;
       U.soundRect = sq('sound', xl, wide ? wl : zb, soundTap, AU.ready ? (AU.muted ? 'Som desligado (M)' : 'Som ligado (M)') : 'Som', (x, y) => { if (wide) { PX.icon(c, icn, x + pad, y + Math.round((zb - ih2 * s) / 2), s, .85); text(lbl, x + pad + iw2 * s + 3 * s, y + Math.round((zb - LH) / 2) + s, COLR.tx); } else PX.icon(c, icn, x + Math.round((zb - iw2 * k) / 2), y + Math.round((zb - ih2 * k) / 2), k, AU.ready ? 1 : .8); }, !AU.ready);

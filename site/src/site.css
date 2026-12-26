@@ -96,6 +96,12 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .google{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font-size:1.125rem;font-weight:600;text-decoration:none}
 @media(hover:hover){.google:hover{background:#f3f3f3}}
 .google svg{width:24px;height:24px}
+.chave{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:38em;min-height:56px;margin-top:16px;padding:8px 0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer;touch-action:manipulation}
+.chave small{display:block;margin-top:2px;color:var(--suave);font-size:1rem;font-weight:500}
+.chave::after{content:"";flex:none;box-sizing:border-box;width:52px;height:30px;border:2px solid var(--tinta);border-radius:99px;background:radial-gradient(circle at 13px 50%,var(--tinta) 8.5px,transparent 9px)}
+.chave[aria-pressed=true]::after{background:radial-gradient(circle at 35px 50%,var(--folha) 8.5px,transparent 9px),var(--tinta)}
+.chave:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:8px}
+@media(forced-colors:active){.chave::after{forced-color-adjust:none;border-color:CanvasText;background:Canvas}.chave[aria-pressed=true]::after{background:Highlight}}
 .simples{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .miudo{color:var(--suave);font-size:1rem}
 .recado:empty,.situacao:empty{display:none}
@@ -345,6 +351,9 @@ details p+p{margin-top:10px}
 .chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}
 .chamada p{max-width:27em;margin-top:24px;font-size:1.1875rem;text-wrap:pretty}
 .chamada .acoes{margin-top:24px}
+.chamada .meta-de-hoje{margin-top:18px;font-weight:700}
+.chamada .aviso-de-conforto{margin-top:14px;font-size:1rem}
+.aviso-de-conforto a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
 
 .torres{background:var(--folha)}
 .lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
@@ -448,7 +457,7 @@ details p+p{margin-top:10px}
   .topo{padding-block:4px}
   .chamada{padding-block:12px 20px}
   .chamada h1,.chamada h1.longo{font-size:3.25rem}
-  .chamada p,.chamada .acoes{margin-top:12px}
+  .chamada p,.chamada .acoes,.chamada .meta-de-hoje{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){.adesivo,.chapeu{animation:none}.figurinha .arte{transition:none}.figurinha:hover .arte{transform:none}}
 
@@ -528,7 +537,8 @@ details p+p{margin-top:10px}
 @media(hover:hover){.elenco button:hover .foto img{transform:translateY(-3px)}}
 .elenco .nome{display:block;margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
 .elenco .tipo{margin-top:4px;color:var(--suave);font-size:.9375rem;line-height:1.3}
-.elenco span.tipo:not(.so-toque){display:block}
+.elenco span.tipo{display:block}
+.elenco .onde{font-weight:600}
 .elenco>p{margin-top:20px;color:var(--suave)}
 
 /* carta do dia e ranking, lado a lado */
@@ -639,6 +649,9 @@ details p+p{margin-top:10px}
   .painel .meta{margin-top:0;font-size:1.125rem}
   .painel .acoes{margin-top:14px}
 }
+:root[data-calmo] :is(.palco picture,.adesivo,.chapeu){animation:none}
+:root[data-calmo] :is(.figurinha .arte,.elenco .foto img){transition:none}
+@media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco button:hover .foto img){transform:none}}
 @media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto img{transition:none}.elenco button:hover .foto img{transform:none}}
 @media(forced-colors:active){.elenco [aria-pressed=true] .foto img{outline:4px solid Highlight}}
 

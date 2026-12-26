@@ -10,7 +10,7 @@ import { REGRAS } from '../../cadastro.ts'
 import { setasNasTelas } from '../../menu-de-pausa.ts'
 import { ligarSom } from '../../som-geral.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
-import { $, avisar, DESAFIO, DIA, HASH, META, numero } from './telas.ts'
+import { $, avisar, DESAFIO, DIA, HASH, META, numero, TESTE } from './telas.ts'
 
 // O iPad pode se apresentar como Mac.
 const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
@@ -27,8 +27,16 @@ function baixar() {
   baixa ??= import('./materials.ts').then(m => m.preloadScene(parar.signal, f => fracao(.05 + .65 * f)))
   return baixa
 }
+/** Sem placa de video, o navegador desenha pelo processador: a pista baixaria inteira para travar ou nem abrir. */
+function videoFraco(): boolean {
+  if (HASH.has('tentar') || TESTE && !HASH.has('fraco')) return false
+  const c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+  c?.getExtension('WEBGL_lose_context')?.loseContext()
+  return !c || HASH.has('fraco') && TESTE
+}
 async function jogar() {
   if (comecou || tempoAcabou()) return
+  if (videoFraco()) return avisar('Este computador pode não aguentar', `${REGRAS.cerejeira.nome} pede placa de vídeo. ${carga.querySelector('.c-peso span')!.textContent} Neste navegador, a aceleração de vídeo está desligada ou não existe. Você pode ligá-la nas configurações dele.`, 'Tentar mesmo assim', `${location.pathname}#${[HASH, 'direto=1&tentar=1'].filter(String).join('&')}`)
   comecou = true
   som.unlock()
   document.body.classList.remove('mapping')

@@ -75,7 +75,7 @@ async function desafio() {
   exigir(placas.join('|') === `Meta onda ${placas[4]}|Meta vencida||Recorde onda 7|${placas[4]}` && placas[4] >= 5, 'painel do Brasa errado: ' + placas.join('|'));
   // Atalho do navegador nao pausa, e mudar a velocidade nao tira da pausa.
   await p.keyboard.press('Control+p'); exigir(!(await p.evaluate(() => __cw.G.paused)), 'Ctrl+P pausou a partida');
-  await p.keyboard.press('p'); await p.evaluate(() => { document.activeElement.blur(); }); await p.keyboard.press('Tab'); exigir(await p.evaluate(() => __cw.G.paused && __cw.G.speed === 2), 'mudar a velocidade tirou da pausa'); await p.evaluate(() => { __cw.G.paused = false; __cw.G.speed = 1; });
+  await p.keyboard.press('p'); await p.evaluate(() => { document.activeElement.blur(); }); await p.keyboard.press('v'); exigir(await p.evaluate(() => __cw.G.paused && __cw.G.speed === 2), 'mudar a velocidade tirou da pausa'); await p.evaluate(() => { __cw.G.paused = false; __cw.G.speed = 1; });
   const recado = await p.evaluate(d => { localStorage.setItem('jogarena.limite', '15'); localStorage.setItem('jogarena.tempo', `${d}:610:0`); __cw.avancar(1 / 30, 1 / 30); const e = document.getElementById('aviso-tempo'), t = e.hidden ? '' : e.textContent; localStorage.removeItem('jogarena.limite'); return t; }, dia); exigir(recado === 'Faltam 5 minutos para o limite de hoje', 'nao avisou o limite: ' + recado);
   await p.keyboard.press('m'); exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao vale para todos'); await p.keyboard.press('m'); await p.evaluate(() => { __cw.G.paused = true; __cw.avancar(1 / 30, 1 / 30); }); await conferirVolume(p, exigir); exigir((await p.textContent('#pausa-estado')).startsWith('Onda ') && (await p.textContent('#pausa-estado')).includes(`Meta de hoje: onda ${placas[4]}`), 'a pausa nao diz a onda e a meta: ' + await p.textContent('#pausa-estado')); await p.evaluate(() => { __cw.G.paused = false; __cw.avancar(1 / 30, 1 / 30); });
   // Quem sai antes do fim nao perde o dia: a onda ja fica guardada quando comeca.
@@ -214,12 +214,20 @@ async function controle() {
   console.log('ok  controle: partida inteira sem mouse'); await p.close();
 }
 
+/** Leitor de tela: o teclado diz a base e a torre escolhidas, a onda e o ouro, e o Tab nunca fica preso no jogo. */
+async function narrador() {
+  const p = await nav.newPage({ viewport: { width: 640, height: 480 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&direto=1&noscale=1'); await p.waitForFunction(() => window.__cw?.G.phase === 'play' && !__cw.G.demo, null, { timeout: 90000 });
+  const ouvir = async parte => { await p.waitForFunction(t => document.getElementById('narrador').textContent.includes(t), parte, { timeout: 20000 }).catch(async () => { throw new Error(`o narrador nao disse "${parte}": ${await p.textContent('#narrador')}`); }); };
+  await p.keyboard.press('ArrowRight'); await ouvir('Base '); await p.keyboard.press('Enter'); await ouvir('Torre de arqueiros, 70 de ouro'); await p.keyboard.press('ArrowRight'); await ouvir('Canhão, 120 de ouro'); await p.keyboard.press('Enter'); await ouvir('Canhão, nível 1'); await ouvir('Onda 1.');
+  exigir(await p.evaluate(() => { const e = new KeyboardEvent('keydown', { key: 'Tab', code: 'Tab', bubbles: true, cancelable: true }); document.body.dispatchEvent(e); return !e.defaultPrevented && __cw.G.speed === 1; }), 'o jogo prende o Tab');
+  await p.close(); console.log('ok  narrador: base, torre, onda e Tab livre');
+}
 try {
   // As partidas nao dependem uma da outra: rodam juntas. Sem placa de video (GitHub), uma por vez: juntas, sobram 2 quadros por segundo e as esperas estouram.
   const provas = [
     () => partida('pc', { width: 1280, height: 720 }, false),
     () => partida('celular', { width: 390, height: 844 }, true),
-    desafio, controle, chefe, descanso, erro, teclado, aparelho,
+    desafio, controle, chefe, descanso, erro, teclado, aparelho, narrador,
   ];
   const r = [];
   if (process.env.SEM_GPU) for (const f of provas) r.push(...await Promise.allSettled([f()])); else r.push(...await Promise.allSettled(provas.map(f => f())));

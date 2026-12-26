@@ -43,6 +43,8 @@ export interface Ficha {
   peso: number
   /** O que aparece no jogo, para os pais decidirem. Uma ou duas frases. */
   paraPais: string
+  /** Luz, movimento e som, em uma frase curta: aparece junto do botão Jogar, para quem é sensível a isso. */
+  sentidos: string
   /** Página do jogo no portal: o que os buscadores mostram e o que há na imagem do link. */
   descricao: string
   capaTexto: string
@@ -52,6 +54,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     categoria: 'Estratégia', genero: 'Defesa de torre', peso: 0.5,
     resumo: 'Construa torres e não deixe os monstros apagarem o fogo. O desafio traz um mapa novo todo dia.',
     paraPais: 'Tem monstros e combate de fantasia, sem sangue. Os clarões podem ser suavizados no menu de pausa.',
+    sentidos: 'Tem clarões, câmera que treme e som.',
     descricao: `Comandos, torres e terras de ${FOGO}, jogo grátis de defesa de torre em 3D no navegador.`,
     capaTexto: `Cena do jogo ${FOGO}: torres acesas ao longo de uma estrada de pedra, à noite`,
   },
@@ -59,6 +62,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     categoria: 'Corrida', genero: 'Derrapagem na terra', peso: 0.2,
     resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Quanto mais o carro anda de lado, mais pontos.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${SERRA}, jogo grátis de corrida na terra em 3D no navegador.`,
     capaTexto: `Cena do jogo ${SERRA}: um carro verde derrapa em uma estrada de terra vermelha`,
   },
@@ -66,6 +70,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60,
     resumo: 'Derrape entre o lago, a mata e uma vila com cerejeiras. O carro roda fácil, e quem segura a curva pontua mais.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista.',
+    sentidos: 'Tem velocidade, câmera que inclina e som.',
     descricao: `Comandos e requisitos de ${LAGO}, jogo grátis de derrapagem em 3D para computador.`,
     capaTexto: `Cena do jogo ${LAGO}: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo`,
   },
@@ -73,6 +78,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     categoria: 'Aventura', genero: 'Resgate no mar', peso: 0.2,
     resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
     paraPais: 'É um salvamento no mar, e ninguém se fere. Os relâmpagos são fracos e podem ser desligados no menu de pausa.',
+    sentidos: 'Tem relâmpagos fracos, balanço do mar e som.',
     descricao: `Comandos e dicas de ${TEMPORAL}, jogo grátis de resgate no mar em 3D no navegador.`,
     capaTexto: `Cena do jogo ${TEMPORAL}: um barco azul e vermelho em um temporal, com um farol ao fundo`,
   },

@@ -6,6 +6,7 @@ import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { LUGARES, Resgate } from '../jogos/mar-bravo/src/resgate.ts';
+import { paraOnde } from '../jogos/mar-bravo/src/rumo.ts';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
@@ -98,7 +99,7 @@ async function limite() {
   await p.tap('#jogar'); await passar(p, 6); exigir((await estado(p)).pausado && await p.isVisible('#esgotou') && !(await p.isVisible('#continuar')), 'o limite nao parou a partida');
   await p.keyboard.press('p'); exigir((await estado(p)).pausado, 'a tecla P fura o limite'); await p.tap('#mais-tempo'); await passar(p, 1); exigir(!(await estado(p)).pausado, 'mais 5 minutos nao funcionou');
   await p.evaluate(() => { const [d, , x] = localStorage.getItem('jogarena.tempo').split(':'); localStorage.setItem('jogarena.tempo', `${d}:1300:${x}`); }); await passar(p, 1); await p.tap('#encerrar'); await passar(p, .1);
-  exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#jogar')) && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia'); await fim(); console.log('ok  mar-bravo: limite de tempo');
+  exigir((await estado(p)).fase === 'fim' && !(await p.isVisible('#jogar')) && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia'); exigir(!(await p.textContent('#texto')).includes('Outro barco'), 'quem encerra le que outro barco buscou todo mundo'); await fim(); console.log('ok  mar-bravo: limite de tempo');
 }
 async function noMeio() { // recomecar guarda quem ja chegou ao farol
   const { p, fim } = await abrir({ width: 640, height: 360 }, false); await p.click('#jogar'); await p.evaluate(() => { for (let i = 0; i < 140 && !__mar.estado().salvos; i++) __mar.robo(1); }); const n = (await estado(p)).salvos; exigir(n > 0, 'o piloto nao salvou ninguem');
@@ -121,6 +122,10 @@ async function controle() {
   await passar(p, .7); await apertar(0); exigir((await estado(p)).fase === 'jogo', 'A nao comeca'); const a = await estado(p); await p.evaluate(() => { __eixos[0] = 1; }); await apertar(7, 2); await p.evaluate(() => { __eixos[0] = 0; }); const b = await estado(p); exigir(b.v > a.v && b.rumo > a.rumo + .3, 'o controle nao leva o barco');
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log('ok  mar-bravo: controle');
+}
+{ // O caminho dito em texto: rumo 0 aponta para o norte (-z), e o leste (+x) fica a direita.
+  const b = (x, z, gente = 1) => ({ x, z, gente }), diz = (botes, aBordo, rumo = 0) => { const p = paraOnde({ botes, aBordo }, 0, 100, rumo); return p && `${p.alvo}, ${p.lado}, ${p.metros}`; };
+  for (const [veio, quer] of [[diz([b(200, 100)], 0), 'Bote com 1, à direita, 200'], [diz([b(200, 100)], 0, Math.PI / 2), 'Bote com 1, em frente, 200'], [diz([b(-60, 40, 2), b(300, 100)], 1), 'Bote com 2, um pouco à esquerda, 80'], [diz([b(0, 300)], 0), 'Bote com 1, atrás, 200'], [diz([b(0, 90)], 4), 'Farol, em frente, 100'], [diz([], 0), null]]) exigir(veio === quer, `o rumo falado errou: ${veio}, e era ${quer}`);
 }
 try {
   const parte = process.argv[2]; exigir(!parte || parte === '1' || parte === '2', 'parte desconhecida: ' + parte);

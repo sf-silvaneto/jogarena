@@ -10,8 +10,8 @@
       ["Misture as torres", "O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]
     ],
     "comandos": {
-      "toque": [["Toque na base", "Abre as torres"], ["Arraste", "Move o mapa"], ["Dois dedos", "Aproxima e afasta"]],
-      "teclado": [["Clique", "Abre as torres da base"], ["Setas e Enter", "Escolhem sem o mouse"], ["1 a 4", "Constrói direto"], ["WASD", "Move o mapa"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["X duas vezes", "Vende a torre"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"], ["Tab", "Muda a velocidade"]],
+      "toque": [["Toque na base", "Abre as torres"], ["Arraste", "Move o mapa"], ["Dois dedos", "Aproxima e afasta"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["Clique", "Abre as torres da base"], ["Setas e Enter", "Escolhem sem o mouse"], ["1 a 4", "Constrói direto"], ["WASD", "Move o mapa"], ["Espaço", "Chama a próxima onda"], ["U", "Melhora a torre"], ["X duas vezes", "Vende a torre"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"], ["V", "Muda a velocidade"]],
       "controle": [["Direcional", "Escolhe a base ou o botão"], ["A ou ✕", "Começa, abre e confirma"], ["B ou ○", "Fecha"], ["X ou □", "Melhora a torre"], ["Y ou △", "Chama a próxima onda"], ["LB ou L1", "Aproxima e afasta"], ["RB ou R1", "Muda a velocidade"], ["Start ou Options", "Pausa"]]
     }
   },
@@ -26,7 +26,7 @@
       ["Não perca a sequência", "Ela acaba se você bater ou ficar 2 segundos sem derrapar. Repetir a mesma curva não dá ponto de novo."]
     ],
     "comandos": {
-      "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e dá ré"], ["Nitro", "Dá um impulso curto"]],
+      "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e dá ré"], ["Nitro", "Dá um impulso curto"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
@@ -48,7 +48,7 @@
   },
   "mar-bravo": {
     "primeira": "Siga as placas vermelhas até os botes. Passe perto para as pessoas subirem e leve todos ao farol. Cabem 4 no barco.",
-    "essenciais": ["Setas", "Freio", "Setas ou WASD", "S ou Espaço", "Analógico", "Gatilho direito ou A"],
+    "essenciais": ["Setas", "Freio", "W, A, D ou setas", "S, ↓ ou Espaço", "Analógico", "Gatilho direito ou A"],
     "resumo": "Um temporal pegou os pescadores de surpresa. Você tem 2 minutos e meio para achar os botes pela luz vermelha e levar todo mundo ao farol.",
     "passos": [
       ["Siga as setas", "As placas vermelhas mostram onde estão os botes e quantas pessoas há neles. Com borda branca, corra: outro barco vai buscar."],
@@ -57,8 +57,8 @@
       ["Encha o barco", "Levar mais gente de uma vez dá segundos extras."]
     ],
     "comandos": {
-      "toque": [["Setas", "Viram o barco, que anda sozinho"], ["Freio", "Freia e dá ré"]],
-      "teclado": [["Setas ou WASD", "Levam o barco"], ["S ou Espaço", "Freia e dá ré"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "toque": [["Setas", "Viram o barco, que anda sozinho"], ["Freio", "Freia e dá ré"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["W, A, D ou setas", "Aceleram e viram o barco"], ["S, ↓ ou Espaço", "Freia e dá ré"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico", "Vira o barco"], ["Gatilho direito ou A", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["Start ou Options", "Pausa"]]
     }
   }

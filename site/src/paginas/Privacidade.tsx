@@ -22,7 +22,7 @@ export function Privacidade() {
           <li>o avatar que você montou e o apelido que escolheu;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
-          <li>o volume do som, se ele está desligado e as opções de conforto de cada jogo;</li>
+          <li>o volume do som, se ele está desligado e se você pediu menos movimento e luzes;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>

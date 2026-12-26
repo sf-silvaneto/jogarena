@@ -4,6 +4,7 @@ import './jogo.css';
 import { criarComandos } from './comandos.ts';
 import { criarMundo } from './mundo.ts';
 import { BORDA, DURACAO, ILHA, LUGARES, Resgate, type Aviso } from './resgate.ts';
+import { criarRumo } from './rumo.ts';
 import { criarTexturas } from './texturas.ts';
 import { StormAudio } from './nucleo/atmosphere/audio.ts';
 import { Lightning } from './nucleo/atmosphere/lightning.ts';
@@ -24,6 +25,7 @@ import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { menosMovimento } from '../../conforto.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { criarSubida, LISO } from '../../nitidez.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../som-geral.ts';
@@ -46,7 +48,7 @@ function semJogo(motivo: string) {
 }
 
 function comecar() {
-  const celular = matchMedia('(pointer:coarse)').matches, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const celular = matchMedia('(pointer:coarse)').matches, calmo = menosMovimento();
   const tela = $<HTMLCanvasElement>('gl');
   const pintor = new WebGLRenderer({ canvas: tela, alpha: false, antialias: false, powerPreference: 'high-performance' });
   const hdr = pintor.extensions.has('EXT_color_buffer_float') || pintor.extensions.has('EXT_color_buffer_half_float');
@@ -129,7 +131,7 @@ function comecar() {
   const ranking = criarRanking('mar-bravo', $('ganhou'));
   function iniciar() {
     if (naTela()) return;
-    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo'); ranking.comecar(DIA);
+    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); rumo.comecar(); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo'); ranking.comecar(DIA);
     recado(ALVO ? `Resgate ${pescadores(ALVO)}!` : 'Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
@@ -152,11 +154,13 @@ function comecar() {
     const premio = registrar('mar-bravo', n, vale ? DIA : null, { cheias: partida!.cheias, noFim: partida!.noFim }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'jogo' && partida?.salvos) guardarSalvos(); };
-  function terminar() {
+  /** encerrou: a pessoa parou antes do fim, e o texto nao pode dizer que outro barco buscou alguem. */
+  function terminar(encerrou = false) {
     fase = 'fim'; guardarTempo(); const r = partida!, { n, novo, premio } = guardarSalvos(); ganhas = [];
-    $('titulo').textContent = n ? pescadores(n) : 'Quase!'; $('titulo').className = 'fim';
+    $('titulo').textContent = n ? pescadores(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou os ${pescadores(META)}.` : `Faltou resgatar mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
       : novo ? 'Novo recorde! Todo mundo seco e em terra firme.' : r.aBordo ? `Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo. Volte ao farol um pouco antes!` : 'Outro barco buscou quem faltava. Todo mundo está bem.';
+    if (encerrou && !META && !novo) $('texto').textContent = `Você encerrou antes do fim.${r.aBordo ? ` Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo.` : ' Quando quiser, tente de novo!'}`;
     $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo;
     const frase = fraseDoResultado('mar-bravo', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDoMar(n, DIA || null);
@@ -186,7 +190,7 @@ function comecar() {
   $('continuar').addEventListener('click', () => pausar(false));
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
-  encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
+  encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; som.pause(false); terminar(true); });
   setasNasTelas();
   ligarSom({ get mudo() { return som.silent; }, ajustar(mudo) { som.set(mudo, volumeGeral()); if (jogando()) som.unlock(); } });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
@@ -235,8 +239,9 @@ function comecar() {
   }
   function mover(dt: number) {
     t += dt; mundo.uTime.value = t; mar.update(t, dt); navio.step(dt, mar, robo || fase !== 'jogo' ? piloto() : cmd.leme()); pedras();
-    if (fase === 'jogo' && partida) { for (const a of partida.passo(dt, navio.position.x, navio.position.z)) avisar(a); if (partida.acabou) terminar(); }
+    if (fase === 'jogo' && partida) { for (const a of partida.passo(dt, navio.position.x, navio.position.z)) avisar(a); if (partida.acabou) terminar(); else rumo.passo(dt, partida, navio.position.x, navio.position.z, navio.heading); }
   }
+  const rumo = criarRumo(texto => { $('rumo').textContent = texto; });
   let trovao = 0;
   /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
   function avancar(dt: number, real = dt) {

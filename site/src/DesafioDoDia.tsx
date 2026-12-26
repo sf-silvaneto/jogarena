@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria } from './hoje';
-import { Balao, lerJunto } from './Palco';
+import { lerJunto } from './MetaDeHoje';
+import { Balao } from './Palco';
 
 /** O fim da página abre o próximo desafio; para quem venceu todos, manda a melhor marca do dia a um amigo. */
 export function ChamadaFinal() {

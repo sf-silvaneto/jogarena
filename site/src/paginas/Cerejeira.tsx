@@ -1,7 +1,9 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
 import { cerejeira, poeira } from '../jogos';
+import { AvisoDeConforto } from '../Conforto';
 import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
+import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
 import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
@@ -27,10 +29,12 @@ export function Cerejeira() {
           <p>{cerejeira.resumo}</p>
           <Selos onde={cerejeira.onde} />
           <Peso mb={cerejeira.peso} />
+          <MetaDeHoje jogo={cerejeira.id} />
           <div className="acoes">
             <a className="botao" href="/jogar/cerejeira/#direto=1">Jogar</a>
             <a className="botao claro so-computador" href={linkDaProva(cerejeira, dia)}>Desafio do dia</a>
           </div>
+          <AvisoDeConforto jogo={cerejeira} />
         </main>
       </div>
 

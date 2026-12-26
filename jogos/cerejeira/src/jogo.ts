@@ -26,6 +26,7 @@ import { glassSpray } from './spray.ts'
 import { $, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts'
+import { menosMovimento } from '../../conforto.ts'
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts'
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts'
 import { installTerrainOcclusion } from './visibility.ts'
@@ -33,7 +34,7 @@ import { buildWorld, worldRenderer } from './world.ts'
 
 export async function abrir(som: ReturnType<typeof sound>, largada: number, progresso: (f: number) => void) {
   const canvas = document.querySelector('canvas')!
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const calmo = menosMovimento()
   const renderer = worldRenderer(canvas)
   /** So existe o que guardar depois que a pista termina de montar. */
   let aoFalhar = () => {}

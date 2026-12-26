@@ -206,8 +206,9 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
-<canvas id="hud"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="hud" role="img" aria-label="Mapa com a estrada, as bases das torres e o painel da partida"></canvas>
+<p id="narrador" role="status" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
 <div id="safe"></div>
 <style>.carga{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--cor);color:#fff;font:500 18px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
 .carga[hidden]{display:none}
@@ -225,6 +226,8 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 @keyframes c-vai{to{transform:translateX(164%)}}
 @media(prefers-reduced-motion:reduce){.c-barra i{animation-duration:5s!important;transition:none!important}}
 .c-dica b{margin-right:.4em;color:#ffc933;font-weight:700}
+.carga .c-peso{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:6px}
+.carga .c-peso a{min-height:44px;margin:0;padding:0;border-radius:4px;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .carga h2{margin:0;font-size:clamp(28px,5vh,40px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .carga h2+p{margin-top:12px}
 .carga a{display:inline-flex;align-items:center;min-height:50px;margin-top:20px;padding:0 22px;border-radius:12px;background:#ffc933;color:#1c0b28;font-weight:700;text-decoration:none;pointer-events:auto}
@@ -4772,7 +4775,7 @@ const MENU = (() => {
 const TUTORIAL = (() => {
   const $ = id => document.getElementById(id), modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
   const T = (() => {
-const { metaDaPartida } = ALBUM, tutoriais = {"brasa":{"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}};
+const { metaDaPartida } = ALBUM, tutoriais = {"brasa":{"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"],["Botão de pausa","Pausa e ajusta o som"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["V","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}};
 // Tutorial dentro dos quatro jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
 // O texto completo abre em "Como jogar", no inicio e na pausa.
 // Os textos ficam em tutoriais.json, que o site tambem usa.
@@ -5373,6 +5376,26 @@ function passoNoVolume(lado        )          {
 
 return { comecaMudo, lerVolume, volumeGeral, ligarSom, passoNoVolume };
 })();
+const CONFORTO = (() => {
+
+// Menos movimento e luzes: uma escolha so, no site (Meu progresso), que vale para todos os jogos. Sem escolha, vale a do aparelho.
+// Defenda o Fogo recebe este arquivo pela montagem; por isso, sem import aqui.
+const CALMO = 'jogarena.calmo'
+/** As opcoes da pausa de cada jogo. Quem mexe nelas depois decide so aquele jogo. */
+const DOS_JOGOS = ['brasa.claroes', 'mar-bravo.raios', 'mar-bravo.suave']
+
+function menosMovimento()          {
+  let v = ''
+  try { v = localStorage.getItem(CALMO) ?? '' } catch { /* aba anonima: fica a escolha do aparelho */ }
+  return v ? v === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+/** Vale para todos: apaga as escolhas antigas de cada jogo. Falso se o navegador nao deixou guardar. */
+function escolherMovimento(menos         )          {
+  try { localStorage.setItem(CALMO, menos ? '1' : '0'); for (const c of DOS_JOGOS) localStorage.removeItem(c); return true } catch { return false }
+}
+
+return { menosMovimento, escolherMovimento };
+})();
 const UI = (() => {
   const U = {
     ctx: null, s: 3, insetTop: 0, goldShown: 0, hurt: 0, coins: [], msg: null, hover: null, menu: null, armed: null, idle: 99, mx: -1, my: -1, inside: false,
@@ -5477,7 +5500,7 @@ const UI = (() => {
       else if (k === 'u' || k === 'U') { const t = (U.menu && U.menu.tower) || (U.hover && U.hover.tower) || marcada; if (t) { touchInput(); doUpgrade(t); } }
       else if (k === 'x' || k === 'X' || k === 'Delete' || k === 'Backspace') { const t = U.menu && U.menu.tower; if (t) { touchInput(); if (U.menu.sellArm) doSell(t); else { U.menu.sellArm = true; sfx('uiHover', t.x, t.z, .8); } } }
       else if (k === 'p' || k === 'P') { togglePause(); }
-      else if (k === 'Tab') { cycleSpeed(); e.preventDefault(); }
+      else if (k === 'v' || k === 'V') { cycleSpeed(); } // o Tab fica com o navegador, para o teclado nunca ficar preso
       else if (k === '0') { camReset(); }
       else if (k === '+' || k === '=') { camZoomBy(1.4); }
       else if (k === '-' || k === '_') { camZoomBy(1 / 1.4); }
@@ -5512,7 +5535,7 @@ const UI = (() => {
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
   let vibra = true; try { vibra = localStorage.getItem('brasa.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
-  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('brasa.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
   function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('brasa.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }
@@ -5719,7 +5742,7 @@ const UI = (() => {
     const play = G.phase === 'play' || G.phase === 'defeat', nR = (fullscreenOK() && tch ? 3 : 2), rightW = nR * zb + (nR - 1) * g3;
     let xl = 5 * s + iL;
     sq('pause', xl, zb, togglePause, G.paused ? 'Continuar (P)' : 'Pausar (P)', bars, G.paused); xl += zb + g3;
-    sq('speed', xl, zb, cycleSpeed, 'Velocidade (Tab)', label(G.speed + 'x', G.speed > 1 ? COLR.amber : COLR.tx), G.speed > 1); xl += zb + g3;
+    sq('speed', xl, zb, cycleSpeed, 'Velocidade (V)', label(G.speed + 'x', G.speed > 1 ? COLR.amber : COLR.tx), G.speed > 1); xl += zb + g3;
     { const on = AU.ready && !AU.muted, icn = on ? 'sound' : 'mute', k = Math.max(s, Math.floor(zb / 14)), [iw2, ih2] = PX.iconSize(icn), lbl = 'Ligar o som', wl = iw2 * s + 3 * s + tw(lbl) + pad * 2;
       const wide = !AU.ready && xl + wl + g3 + rightW + 5 * s + iR <= W;
       U.soundRect = sq('sound', xl, wide ? wl : zb, soundTap, AU.ready ? (AU.muted ? 'Som desligado (M)' : 'Som ligado (M)') : 'Som', (x, y) => { if (wide) { PX.icon(c, icn, x + pad, y + Math.round((zb - ih2 * s) / 2), s, .85); text(lbl, x + pad + iw2 * s + 3 * s, y + Math.round((zb - LH) / 2) + s, COLR.tx); } else PX.icon(c, icn, x + Math.round((zb - iw2 * k) / 2), y + Math.round((zb - ih2 * k) / 2), k, AU.ready ? 1 : .8); }, !AU.ready);
@@ -5817,6 +5840,34 @@ const UI = (() => {
   }
   U.init = initUI; U.update = update; U.draw = draw;
   return U;
+})();
+
+// O que o painel desenhado mostra, dito em texto para quem usa leitor de tela: a onda, o ouro, a vida e a base ou o botao escolhido no teclado.
+// Fala so quando algo muda, e a noticia da partida espera 2 segundos para nao cortar a frase anterior.
+const NARRADOR = (() => {
+  const T = {}, el = () => document.getElementById('narrador');
+  let onda = 0, vida = 0, alvo = '', fila = '', desde = 9, calma = 0, fase = '';
+  const base = i => { const t = G.B.pads[i].tower; return 'Base ' + (i + 1) + ' de ' + G.B.pads.length + ': ' + (t ? t.def.name + ', nível ' + (t.lvl + 1) : 'vazia. Enter abre as torres'); };
+  const botao = m => {
+    if (!m.tower) { const d = TOWER[TOWER_KINDS[m.focus % 4]]; return d.name + ', ' + d.cost[0] + ' de ouro' + (G.gold < d.cost[0] ? ', falta ouro' : ''); }
+    const t = m.tower, c = t.def.cost[t.lvl + 1];
+    return m.focus % 2 ? (m.sellArm ? 'Confirmar a venda, mais ' : 'Vender, mais ') + Math.round(t.spent * .6) + ' de ouro' : t.lvl >= 2 ? 'Nível máximo' : 'Melhorar, ' + c + ' de ouro' + (G.gold < c ? ', falta ouro' : '');
+  };
+  T.passo = dt => {
+    desde += dt;
+    if (G.demo || !G.B) { onda = 0; vida = G.lives; fase = ''; alvo = ''; fila = ''; return; }
+    if (G.paused) return;
+    if (G.phase !== fase) { fase = G.phase; if (fase === 'defeat' && !G.encerrou) fila = 'O fogo apagou.'; else if (fase === 'clear') fila = 'Você venceu este mapa.'; vida = G.lives; }
+    if (fase !== 'play') onda = 0;
+    else if (G.k && G.spawning && onda !== waveNumber()) { onda = waveNumber(); fila = 'Onda ' + onda + '. ' + Math.floor(G.gold) + ' de ouro, ' + G.lives + ' de vida.'; vida = G.lives; }
+    // Varios monstros passam juntos: espera um pouco e diz o total.
+    if (G.lives !== vida) { calma += dt; if (calma > 1.5) { if (G.lives < vida) fila = 'Monstro no fogo! Vida: ' + G.lives + '.'; vida = G.lives; calma = 0; } } else calma = 0;
+    // A escolha vem na frente: e a resposta ao que a pessoa acabou de apertar.
+    const novo = fase === 'play' && UI.gp.active && UI.gp.sel >= 0 ? (UI.menu ? botao(UI.menu) : base(UI.gp.sel)) : '';
+    if (novo !== alvo) { alvo = novo; if (novo) { el().textContent = novo; desde = 0; } }
+    if (fila && desde > 2) { el().textContent = fila; fila = ''; desde = 0; }
+  };
+  return T;
 })();
 
 const AU = (function () {
@@ -6571,6 +6622,7 @@ let _abrindo = true, _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _ho
 function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
   if (G.paused) { updateCamera(rdt); UI.update(rdt); } else for (let i = 0; i < G.speed; i++) step(rdt);
+  NARRADOR.passo(raw);
 }
 // Na pausa, a imagem quase nao muda: desenha 4 vezes por segundo, e no ritmo normal por 1 segundo depois de um toque, para mover o mapa.
 // Na abertura, metade dos quadros basta. Poupa bateria e calor.
@@ -6605,6 +6657,9 @@ function pararComAviso(motivo                  , guardar            )       {
   caixa.querySelector('p') .textContent = (guardou ? 'Seus recordes e cartas estão guardados. ' : '') + (motivo === 'video' ? 'Feche outros aplicativos ou abas e abra o jogo de novo.' : 'Abra o jogo de novo para começar outra.');
   // Os jogos escutam a janela inteira; sem isto, eles pegariam o toque e as teclas destes botoes.
   for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'keydown', 'keyup', 'wheel']) caixa.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+  // Com o foco fora do aviso, as teclas chegariam ao jogo parado. O navegador continua com o Tab e o Enter dele.
+  for (const ev of ['keydown', 'keyup']) window.addEventListener(ev, e => e.stopImmediatePropagation(), true);
+  for (const e of [...document.body.children]) e.setAttribute('inert', '');
   const botao = caixa.querySelector('button') ; botao.addEventListener('click', () => location.reload());
   document.body.classList.remove('sem-seta'); document.body.append(caixa); botao.focus();
 }
@@ -6645,7 +6700,7 @@ function quadro(now) {
 
 function boot() {
   if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !HASH.noscale) R.quality = .85;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) FX.shakeK = .25;
+  if (CONFORTO.menosMovimento()) FX.shakeK = .25;
   initRenderer(); initMaterials(); resizeRenderer(); initLights(); initFX(); initWeather(); initKits(); UI.init();
   KIT.marker = new PartBatch(S => {
     const gold = mulC(COL.gold, .85), amber = C(0xc9682a);
