@@ -92,6 +92,7 @@ O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até
 
 - Testar em um Android simples e em um iPhone. Se ficar lento, simplificar o mar (#7)
 - Ajustar duração, distância dos botes e velocidade depois que mais gente jogar
+- Vidros, pintura do barco e espuma ficaram piores que no original, por causa das imagens refeitas. Falta o dono decidir se refazemos ([comparação](../originais/storm-passage.md))
 - Conferir o nome no INPI
 - Ajustar as metas do dia (4 a 7 pescadores) e das cartas (5, 10 e 16), que são estimativas. O piloto automático faz de 13 a 17
 

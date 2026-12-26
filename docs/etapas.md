@@ -92,7 +92,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Replay da própria volta no Cerejeira Drift
 - [x] Nomes que dizem o jogo: Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, no lugar de Brasa, Poeira, Cerejeira Drift e Mar Bravo
 - [x] Conferência dos originais a cada 7 dias, só com aviso
-- [ ] Comparar lado a lado Defenda o Fogo com o Cinderwatch e Resgate no Temporal com o Storm Passage
+- [x] Comparar lado a lado Defenda o Fogo com o Cinderwatch e Resgate no Temporal com o Storm Passage
+- [ ] Decidir se refazemos o metal do barco e a espuma de Resgate no Temporal ([comparação](originais/storm-passage.md))
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal, depois que mais gente jogar
 - [ ] Conferir no INPI os nomes novos dos quatro jogos
 - [ ] Surfe original
