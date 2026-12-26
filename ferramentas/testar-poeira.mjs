@@ -1,5 +1,5 @@
 // Corre uma volta inteira no Poeira, em computador e em celular, e confere telas, toque, controle, pausa e limite de tempo.
-// As imagens ficam em jogos/brasa/tools/shots/.
+// As imagens ficam em ferramentas/fotos/.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
@@ -7,7 +7,7 @@ import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 
-const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const { nav, base, envios, fechar } = await abrirPoeira();
 const estado = p => p.evaluate(() => __poeira.estado());

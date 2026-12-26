@@ -1,12 +1,9 @@
-import { type Car, type Input, drive, slip, spawn, step } from './driving.ts'
+import { type Car, type Input, slip, step } from './driving.ts'
 import { clamp, length, meters, wrap } from './map.ts'
 
 export const maxTicks = 600 / step
 export const circuit = length * meters
 export type Run = { points: number, distance: number, ms: number }
-export type Board = 'drift' | 'time'
-export type Entry = Run & { name: string, mine: number, rank: number }
-export type Standings = { top: Entry[], best?: Entry }
 
 export function driftAngle(car: Car) {
   const angle = Math.round(slip(car) * 180 / Math.PI)
@@ -82,33 +79,5 @@ export class Lap {
     this.distance += gained
     this.points += gained * 5 * (1 + clamp((Math.abs(angle) - 9) / 36, 0, 1))
       * (1 + clamp((speed - 6) / 24, 0, 1)) * this.combo
-  }
-}
-
-export function verifyLap(recording: Recording, crossing?: Crossing) {
-  const { start, controls } = recording
-  if (!(Number.isFinite(start) && start >= 0 && start < length && Array.isArray(controls))) return
-  let ticks = 0
-  for (const segment of controls) {
-    if (!Array.isArray(segment) || segment.length !== 5 || !segment.every(Number.isFinite)) return
-    const [n, steer, gas, brake, flags] = segment
-    if (!Number.isInteger(n) || n < 1 || Math.abs(steer) > 1 || gas < 0 || gas > 1 ||
-        brake < 0 || brake > 1 || !Number.isInteger(flags) || flags < 0 || flags > 3) return
-    ticks += n
-    if (ticks > maxTicks) return
-  }
-  if (ticks * step < circuit / 100) return
-  if (crossing && crossing.start !== start) return
-  const car = crossing ? { ...crossing.car } : spawn(start)
-  const lap = new Lap(start, car.s, crossing?.overshoot)
-  for (const [n, steer, throttle, brake, flags] of controls) {
-    const input = { steer, throttle, brake, handbrake: !!(flags & 1), nitro: !!(flags & 2) }
-    for (let i = 0; i < n; i++) {
-      lap.advance(car, drive(car, input))
-      if (lap.finished) {
-        if (lap.ticks !== ticks) return
-        return { run: lap.result, crossing: { car, start, overshoot: lap.progress - circuit } }
-      }
-    }
   }
 }

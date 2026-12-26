@@ -11,9 +11,3 @@ function assinar(avisar: () => void) {
 export function useSoToque(): boolean {
   return useSyncExternalStore(assinar, () => matchMedia(SO_TOQUE).matches, () => false);
 }
-
-const nada = () => () => {};
-/** Falso na página gerada e no primeiro desenho; verdadeiro depois que o React assume. */
-export function useMontado(): boolean {
-  return useSyncExternalStore(nada, () => true, () => false);
-}

@@ -5,7 +5,7 @@ node_modules/
 .dev.vars
 jogos/*/dev.html
 /jogos/brasa/rubik.woff2
-jogos/brasa/tools/shots/
+ferramentas/fotos/
 *.log
 .DS_Store
 Thumbs.db
