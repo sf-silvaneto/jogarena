@@ -137,6 +137,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
 - [x] Resgate no Temporal mais leve para o processador do celular, e nitidez que volta quando sobra folga
 - [x] Toque no celular sem efeito de mouse preso, e dados estruturados para o Google
+- [x] Informações do jogo mais claras abaixo do botão Jogar (#179)
 - [x] E-mail de contato próprio da Jogarena (#177)
 - [x] Pasta da identidade visual, com logo, ícone, mascote, cores e letras (#175)
 - [x] Artes grandes com cenas de partida e Dúvidas em cor (#173)
