@@ -2,12 +2,12 @@
  * No GitHub, sem placa de video, o Chrome as vezes nao entrega a foto, sem nada errado na pagina.
  * Tenta de novo so nesse erro; qualquer outro, ou a terceira falha seguida, derruba o teste.
  */
-export async function comNovaTentativa(tirar, esperar = 1000) {
+export async function comNovaTentativa(tirar, esperar = 1000, onde = '') {
   for (let vez = 1; ; vez++) {
     try { return await tirar(); }
     catch (e) {
       if (vez === 3 || !String(e.message).includes('Unable to capture screenshot')) throw e;
-      console.log(`--  o Chrome nao entregou a foto; tentando de novo (${vez})`);
+      console.log(`--  o Chrome nao entregou a foto; tentando de novo (${vez})${onde && ' em ' + onde}`);
       await new Promise(ok => setTimeout(ok, esperar));
     }
   }
@@ -23,7 +23,7 @@ export function comTutorialVisto(nav) {
   nav.newContext = async ({ primeiraVez, ...opcoes } = {}) => {
     const c = await novo(opcoes);
     if (!primeiraVez) await c.addInitScript(() => { try { for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) localStorage.setItem(j + '.tutorial', '1'); } catch { /* pagina em branco */ } });
-    c.on('page', p => { const foto = p.screenshot.bind(p); p.screenshot = o => naFila(() => comNovaTentativa(() => foto(o))); });
+    c.on('page', p => { const foto = p.screenshot.bind(p); p.screenshot = o => naFila(() => comNovaTentativa(() => foto(o), 1000, `${p.url()} ${Object.values(p.viewportSize() ?? {}).join('x')}`)); });
     return c;
   };
   nav.newPage = async opcoes => (await nav.newContext(opcoes)).newPage();
