@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #177 | E-mail de contato próprio da Jogarena em todas as páginas e no aviso de segurança |
 | 2026-12-26 | #175 | Pasta [marca/](marca/README.md): logo para fundo escuro, claro e em uma cor, símbolo, ícone e mascote em SVG e PNG, com cores, letras e regras de uso |
 | 2026-12-26 | #173 | Artes grandes refeitas em 2560 px, com cenas de partida, na página inicial e na de cada jogo; Dúvidas e outros títulos de uma palavra em cor |
 | 2026-12-26 | #171 | Página inicial: coração em cada miniatura e trailer de uma partida de verdade ao passar o mouse; rodapé só com os direitos e o autor, que abre em outra aba; revisão de nomes antigos e cores |
