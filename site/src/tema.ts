@@ -1,4 +1,4 @@
-// Tema claro ou escuro. Segue o aparelho até a pessoa escolher; public/tema.js aplica na abertura.
+// Tema escuro, o dos menus dos jogos, até a pessoa escolher o claro; public/tema.js aplica na abertura.
 import { useSyncExternalStore } from 'react';
 
 export type Tema = 'claro' | 'escuro';
@@ -28,21 +28,17 @@ export function escolherTema(tema: Tema) {
   aplicar(tema);
 }
 function assinar(avisar: () => void) {
-  const aparelho = matchMedia('(prefers-color-scheme: dark)');
-  const seguir = () => aplicar(salvo() ?? (aparelho.matches ? 'escuro' : 'claro'));
+  const seguir = () => aplicar(salvo() ?? 'escuro');
   const outraAba = (e: StorageEvent) => { if (e.key === CHAVE) seguir(); };
   ouvintes.add(avisar);
-  // iPhone anterior ao iOS 14 não tem addEventListener aqui: fica sem seguir a troca ao vivo.
-  aparelho.addEventListener?.('change', seguir);
   window.addEventListener('pageshow', seguir); // volta pelo botão do navegador, sem recarregar
   window.addEventListener('storage', outraAba);
   return () => {
     ouvintes.delete(avisar);
-    aparelho.removeEventListener?.('change', seguir);
     window.removeEventListener('pageshow', seguir);
     window.removeEventListener('storage', outraAba);
   };
 }
 export function useTema(): Tema {
-  return useSyncExternalStore<Tema>(assinar, () => (document.documentElement.dataset.tema === 'escuro' ? 'escuro' : 'claro'), () => 'claro');
+  return useSyncExternalStore<Tema>(assinar, () => (document.documentElement.dataset.tema === 'claro' ? 'claro' : 'escuro'), () => 'escuro');
 }

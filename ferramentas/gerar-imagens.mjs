@@ -1,4 +1,4 @@
-// Refaz os icones (a partir de public/icone.svg) e as imagens de link compartilhado. Rode so quando a marca mudar.
+// Refaz os icones (a partir de public/icone.svg), o logo dos links (public/img/logo.svg) e as imagens de link compartilhado. Rode so quando a marca mudar.
 //   node ferramentas/gerar-imagens.mjs     (precisa do Chrome)
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -17,17 +17,17 @@ async function foto(html, w, h, path, extra = {}) {
 }
 const icone = readFileSync(join(raiz, 'public', 'icone.svg'), 'utf8'), quadrado = icone.replace('rx="15" ', '');
 const largura = (svg, w) => svg.replace('<svg', `<svg width="${w}"`);
-const fonte = b64(join(raiz, 'node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2'), 'font/woff2');
+const fonte = b64(join(raiz, 'node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2'), 'font/woff2');
 await Promise.all([
   foto(largura(quadrado, 180), 180, 180, img('icone-180.png')),
   foto(largura(icone, 192), 192, 192, img('icone-192.png'), { omitBackground: true }),
   foto(largura(icone, 512), 512, 512, img('icone-512.png'), { omitBackground: true }),
   // Android corta as bordas deste: o desenho fica menor, no centro.
   foto(largura(quadrado.replace(/<g transform="[^"]*">/, '<g transform="translate(8.6 9.3) scale(.73)">'), 512), 512, 512, img('icone-inteiro-512.png')),
-  foto(`<style>@font-face{font-family:L;src:url(${fonte})}body{width:1200px;height:630px;overflow:hidden;background:#ffc933;color:#2b0f3a;font-family:L;position:relative}
-.m{position:absolute;left:70px;top:62px;display:flex;align-items:center;gap:20px;font-size:76px}.t{position:absolute;left:70px;top:208px;font-size:98px;line-height:.96}.c{position:absolute;left:112px;bottom:0;width:206px}
+  foto(`<style>@font-face{font-family:L;src:url(${fonte});font-weight:300 900}body{width:1200px;height:630px;overflow:hidden;background:linear-gradient(100deg,#1c0b28 30%,#5b2a82);color:#fff;font-family:L;font-weight:800;letter-spacing:-.03em;position:relative}
+.m{position:absolute;left:70px;top:62px;width:400px}.t{position:absolute;left:70px;top:206px;font-size:78px;line-height:1.02}.c{position:absolute;left:112px;bottom:0;width:206px}
 .f{position:absolute;right:56px;top:88px;width:560px;height:454px;border:12px solid #fff;border-radius:22px;box-shadow:0 14px 34px -8px #2b0f3a99;transform:rotate(2deg);object-fit:cover;object-position:42% 12%}</style>
-<p class="m">${largura(icone, 92)}jogarena</p><p class="t">Desafie<br>seus amigos</p><img class="c" src="${b64(img('caramelo.svg'), 'image/svg+xml')}"><img class="f" src="${b64(img('brasa-figurinha.webp'), 'image/webp')}">`, 1200, 630, img('capa-jogarena.jpg'), { type: 'jpeg', quality: 84 }),
+<p class="m">${largura(readFileSync(img('logo.svg'), 'utf8'), 400)}</p><p class="t">Desafie<br>seus amigos</p><img class="c" src="${b64(img('caramelo.svg'), 'image/svg+xml')}"><img class="f" src="${b64(img('brasa-figurinha.webp'), 'image/webp')}">`, 1200, 630, img('capa-jogarena-2.jpg'), { type: 'jpeg', quality: 84 }),
   foto(`<img src="${b64(join(raiz, 'public/capa-brasa.jpg'), 'image/jpeg')}" style="width:1200px;height:630px;object-fit:cover;object-position:50% 20%">`, 1200, 630, img('capa-brasa-link.jpg'), { type: 'jpeg', quality: 80 }),
 ]);
 await nav.close();

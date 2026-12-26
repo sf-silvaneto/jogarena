@@ -1,30 +1,35 @@
 # Marca da Jogarena
 
-**Ideia:** um álbum de figurinhas. Cada jogo é uma figurinha colada na página, com a legenda ao lado; o que ainda não existe é um espaço tracejado, com desenho de uma cor só e "Em breve". O desafio do dia não é figurinha: é um convite com canhoto, acima do álbum, e é o destaque da página inicial.
+**Ideia:** o site é a continuação dos menus dos jogos. A página inicial é um palco: um jogo por vez, com a arte grande, o painel na cor dele e a ação principal em amarelo. As miniaturas trocam o jogo.
 
-As cartas de bichos são o prêmio do desafio do dia e das conquistas, na página Minhas cartas. Figurinha é jogo; carta é o que a pessoa ganha.
+As cartas de bichos são o prêmio do desafio do dia e das conquistas, na página Minhas cartas.
 
 Não use pacotes surpresa, figurinhas sorteadas nem raridade: lembram caixa de recompensa, que o ECA Digital proíbe em jogos para menores.
 
 ## Mascote e logo
 
-- O mascote é um vira-lata caramelo recortado em papel, em `public/img/caramelo.svg`: pelo de uma cor só, uma orelha em pé e mordida, outra caída, e lenço goiaba. A borda branca é o corte da figurinha. Ele se apoia no convite do dia e aparece quando algo dá errado.
-- O logo (`public/icone.svg`) é uma figurinha com o canto descolado, que também é a cara do cachorro. Fica ao lado de "jogarena", em minúsculas, na letra Londrina Solid. Precisa continuar legível em 16 px.
+- O mascote é um vira-lata caramelo recortado em papel, em `public/img/caramelo.svg`: pelo de uma cor só, uma orelha em pé e mordida, outra caída, e lenço goiaba. A borda branca é o corte da figurinha. Ele se apoia no cartão da carta do dia e aparece quando algo dá errado.
+- O logo (`site/src/Logo.tsx` e, em branco, `public/img/logo.svg`) é "jogarena" desenhado letra por letra, com cantos quadrados e macios. O "o" é o rosto do Caramelo, e o pingo do "j" é goiaba. Não escreva o nome com uma letra pronta no lugar do logo.
+- O ícone (`public/icone.svg`) é o mesmo rosto, sozinho, para a aba do navegador e o celular. Precisa continuar legível em 16 px.
 - Mudou o ícone ou o mascote? Rode `node ferramentas/gerar-imagens.mjs` para refazer os ícones do celular e as imagens de link.
 
 ## Cores
 
 | Nome | Cor | Uso |
 | --- | --- | --- |
-| Ipê | `#ffc933` | Fundo do tema claro, títulos sobre escuro |
-| Jabuticaba | `#2b0f3a` | Texto no claro; `#1c0b28` é o fundo do tema escuro |
-| Goiaba | `#d41f4c` | Botão principal, lenço do mascote e chamada final |
+| Jabuticaba | `#1c0b28` | Fundo do site; `#351a47` nos cartões |
+| Ipê | `#ffc933` | Botão principal, item escolhido e títulos pequenos. No tema claro, é o fundo |
+| Goiaba | `#d41f4c` | Lenço do mascote e, no tema claro, o botão principal |
+| Uva | `#7a3fa6` | Alto das páginas de dentro e fundo da carta ganha |
+| Cor do jogo | `[data-jogo]` | Palco e fim da página, igual ao menu de cada jogo |
+
+O site nasce escuro. O claro é uma escolha da pessoa, no botão do topo.
 
 As cores ficam no começo de `site/src/site.css`. O teste do site mede o contraste dos textos nos dois temas.
 
 ## Letra
 
-Londrina Solid nos títulos, nome e números. Ela vem do desenho de letras das ruas de São Paulo. No resto, a letra do próprio aparelho.
+Rubik em todo o portal: 800 nos títulos, 600 em botões e links, 400 no texto. Texto branco sobre escuro, nunca creme. Os jogos usam a Londrina Solid nos títulos das telas.
 
 ## Voz
 

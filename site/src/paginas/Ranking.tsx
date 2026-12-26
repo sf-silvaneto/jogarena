@@ -1,13 +1,14 @@
-import { Moldura } from '../Moldura';
+import { Cabeca, Moldura } from '../Moldura';
 import { RankingCompleto } from '../Ranking';
 
 export function Ranking() {
   return (
     <Moldura atual="ranking">
-      <main className="texto" id="conteudo" tabIndex={-1}>
-        <h1>Ranking geral</h1>
-        <p>A soma dos quatro jogos. Veja quem foi melhor hoje, na semana, no mês ou desde o começo.</p>
-        <RankingCompleto />
+      <main className="faixa pagina" id="conteudo" tabIndex={-1}>
+        <Cabeca titulo="Ranking geral" texto="A soma dos quatro jogos. Veja quem foi melhor hoje, na semana, no mês ou desde o começo." arte={<div className="podio"><span><img src="/img/cartas/capivara.svg" alt="" width={200} height={200} /><b>2</b></span><span><img src="/img/cartas/onca.svg" alt="" width={200} height={200} /><b>1</b></span><span><img src="/img/cartas/tucano.svg" alt="" width={200} height={200} /><b>3</b></span></div>} />
+        <div className="dupla">
+        <div className="texto"><RankingCompleto /></div>
+        <div className="texto">
         <h2>Como funciona</h2>
         <ul>
           <li><strong>Na lista de cada jogo,</strong> que fica na página dele, vale o seu melhor resultado do período nos desafios do dia. Conta a onda em Defenda o Fogo, os pontos em Drift na Serra e em Drift no Lago e os pescadores em Resgate no Temporal.</li>
@@ -19,6 +20,8 @@ export function Ranking() {
           <li>Pontuação rápida demais para ser possível fica escondida até uma pessoa conferir.</li>
         </ul>
         <p>Viu uma pontuação falsa ou um nome que ofende? <a href="/sobre/#denuncias">Faça uma denúncia</a>.</p>
+        </div>
+        </div>
       </main>
     </Moldura>
   );

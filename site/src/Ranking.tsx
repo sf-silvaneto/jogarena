@@ -116,7 +116,7 @@ function useAberto(estado: Estado) {
  */
 export function RankingGeral() {
   const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 5);
-  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLParagraphElement>(null), titulo = useRef<HTMLHeadingElement>(null);
+  const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLDivElement>(null), titulo = useRef<HTMLHeadingElement>(null);
   const [tentou, setTentou] = useState(false), pediu = useRef(false);
   const { dia, faltam, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
   const ligado = estado.fase !== 'pronto' || estado.dados.ligado, vazio = ligado && semNinguem(estado);
@@ -129,11 +129,13 @@ export function RankingGeral() {
   const vago = faltam.length ? 'O 1º lugar de hoje está vago.' : 'O 1º lugar de hoje está vago. Jogue de novo e, no fim, toque em “Entrar no ranking”.';
   const jogar = <a {...abrirDesafio(proximo, dia)}>{faltam.length ? 'Jogar' : 'Tentar de novo'} o desafio de {proximo.nome}</a>;
   if (!aberta) return (
-    <p className="ranking-vago" ref={linha}>
-      {primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}
+    <div className="ranking-vago" ref={linha}>
+      <h2>Ranking de hoje</h2>
+      <p className="regra">Cada meta batida vale 100 pontos. O dobro da meta vale 200.</p>
+      <p>{primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}</p>
       {primeiro ? <button type="button" className="simples" onClick={() => { pediu.current = true; abrir(true); }}>Ver os primeiros</button> : hojeVago ? jogar : (estado.fase === 'falhou' || tentou) && <button type="button" className="simples" onClick={() => { setTentou(true); atualizar(); }}>Tentar de novo</button>}
       <a href="/ranking/">Ver o ranking</a>
-    </p>
+    </div>
   );
   return (
     <section className="ranking" aria-labelledby="ranking">

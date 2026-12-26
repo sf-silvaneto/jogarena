@@ -1,8 +1,9 @@
-import { Album, Continuar } from '../Album';
-import { Caramelo, ChamadaFinal, DesafioDoDia } from '../DesafioDoDia';
+import { Album } from '../Album';
+import { CartaDoDia, ChamadaFinal } from '../DesafioDoDia';
 import { muitosJogos } from '../jogos';
 import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
+import { Palco } from '../Palco';
 import { RankingGeral } from '../Ranking';
 
 const perguntas: { p: string; r: string | string[] }[] = [
@@ -18,16 +19,11 @@ export function Inicio() {
   return (
     <Moldura atual="jogos">
       <main id="conteudo" tabIndex={-1}>
+        <Palco />
         <div className="faixa vitrine">
-          <div className="abertura">
-            <h1>Jogue e desafie seus amigos</h1>
-            <p className="intro">Jogue e mande sua marca no WhatsApp para um amigo passar. Grátis, sem cadastro nem instalação.</p>
-            <Continuar />
-            <Caramelo />
-          </div>
-          <DesafioDoDia />
-          <Album />
+          <CartaDoDia />
           <RankingGeral />
+          {muitosJogos && <Album />}
           {muitosJogos && <MaisJogados />}
         </div>
         <section className="faixa" aria-labelledby="combinado">

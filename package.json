@@ -23,6 +23,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@fontsource-variable/rubik": "^6.0.0",
     "@fontsource/londrina-solid": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
