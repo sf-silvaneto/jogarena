@@ -1,6 +1,6 @@
 // Three non-commensurate, directional, deep water wave bands. The CPU and renderer
 // share the same Lagrangian displacement grids, including horizontal chop.
-import { clamp, randomStream, smooth, TAU } from '../simulation/math.ts'
+import { randomStream, smooth, TAU } from '../simulation/math.ts'
 
 export const N = 128
 const MASK = N - 1
@@ -15,29 +15,49 @@ for (let i = 0; i < N; i++) {
 
 // Two complex transforms in parallel. The input is already bit reversed on
 // both axes. Omit inverse normalization because the spectrum is in metres.
-function inverseFFT(a: Float32Array, stride: number, step: number) {
-  for (let half = 1; half < N; half *= 2) {
-    const width = half * stride
+// Radix 4: junta duas etapas em uma e passa metade das vezes pela memoria, que e o que pesa no celular.
+// step separa os vizinhos da transformada; de start a end, de 4 em 4, ficam as linhas feitas juntas.
+function inverseFFT(a: Float32Array, step: number, start: number, end: number) {
+  let half = 1
+  for (; half * 4 <= N; half *= 4) {
+    const width = half * step
     for (let j = 0; j < half; j++) {
-      const cos = twiddle[(j * N) / half]
-      const sin = twiddle[(j * N) / half + 1]
-      for (let block = j * stride; block < N * stride; block += width * 2) {
-        for (let i = block; i < block + step * N; i += step) {
-          const k = i + width
-          const r = a[k] * cos - a[k + 1] * sin
-          const q = a[k] * sin + a[k + 1] * cos
-          const u = a[k + 2] * cos - a[k + 3] * sin
-          const v = a[k + 2] * sin + a[k + 3] * cos
-          a[k] = a[i] - r
-          a[k + 1] = a[i + 1] - q
-          a[k + 2] = a[i + 2] - u
-          a[k + 3] = a[i + 3] - v
-          a[i] += r
-          a[i + 1] += q
-          a[i + 2] += u
-          a[i + 3] += v
+      const t = (j * N) / (half * 2)
+      const c1 = twiddle[t * 2], s1 = twiddle[t * 2 + 1]
+      const c2 = twiddle[t], s2 = twiddle[t + 1]
+      const c3 = c1 * c2 - s1 * s2, s3 = c1 * s2 + s1 * c2
+      for (let block = j * step; block < N * step; block += width * 4) {
+        for (let i = block + start, last = block + end; i < last; i += 2) {
+          const p = i + width, q = p + width, r = q + width
+          const ar = a[i], ai = a[i + 1]
+          const br = a[p] * c1 - a[p + 1] * s1, bi = a[p] * s1 + a[p + 1] * c1
+          const cr = a[q] * c2 - a[q + 1] * s2, ci = a[q] * s2 + a[q + 1] * c2
+          const dr = a[r] * c3 - a[r + 1] * s3, di = a[r] * s3 + a[r + 1] * c3
+          const er = ar + br, ei = ai + bi, fr = ar - br, fi = ai - bi
+          const gr = cr + dr, gi = ci + di, hr = cr - dr, hi = ci - di
+          a[i] = er + gr
+          a[i + 1] = ei + gi
+          a[p] = fr - hi
+          a[p + 1] = fi + hr
+          a[q] = er - gr
+          a[q + 1] = ei - gi
+          a[r] = fr + hi
+          a[r + 1] = fi - hr
         }
       }
+    }
+  }
+  // N = 128 e impar em potencias de 2: sobra uma etapa simples.
+  const width = half * step
+  for (let j = 0; j < half; j++) {
+    const cos = twiddle[(j * N) / half], sin = twiddle[(j * N) / half + 1]
+    for (let i = j * step + start, last = j * step + end; i < last; i += 2) {
+      const k = i + width
+      const r = a[k] * cos - a[k + 1] * sin, q = a[k] * sin + a[k + 1] * cos
+      a[k] = a[i] - r
+      a[k + 1] = a[i + 1] - q
+      a[i] += r
+      a[i + 1] += q
     }
   }
 }
@@ -117,10 +137,15 @@ export class WaveBand {
   dirty = true
   private owed = 0
   private readonly modes: Float32Array
+  /** Linhas do espectro que tem alguma onda. As outras sao zero e nao precisam de conta. */
+  private readonly rows: number[]
   private readonly weights = new Float64Array(8)
   constructor(band: Band) {
     this.band = band
     this.modes = modesFor(band)
+    const rows = new Set<number>()
+    for (let q = 0; q < this.modes.length; q += 10) for (const p of [this.modes[q], this.modes[q + 1]]) rows.add(Math.floor(p / (N * 4)))
+    this.rows = [...rows].sort((a, b) => a - b)
   }
 
   update(time: number, dt: number, scale: number) {
@@ -153,15 +178,16 @@ export class WaveBand {
       a[n + 2] = -hi * (z - compress)
       a[n + 3] = -hr * (z - compress)
     }
-    inverseFFT(a, 4, N * 4)
-    inverseFFT(a, N * 4, 4)
+    // Uma linha por vez cabe na memoria rapida do aparelho.
+    for (const row of this.rows) inverseFFT(a, 4, row * N * 4, row * N * 4 + 4)
+    inverseFFT(a, N * 4, 0, N * 4)
     const decay = Math.exp(-dt / this.band.life)
     const threshold = this.band.breaking
-    for (let i = 0; i < CELLS; i++) {
-      const k = i * 4 + 3
-      const live = clamp((a[k] - threshold) * 3.6, 0, 1)
-      this.white[i] = Math.max(this.white[i] * decay, live)
-      a[k] = this.white[i]
+    const white = this.white
+    for (let i = 0, k = 3; i < CELLS; i++, k += 4) {
+      const old = white[i] * decay
+      const live = (a[k] - threshold) * 3.6
+      a[k] = white[i] = live > old ? (live < 1 ? live : 1) : old
     }
   }
 

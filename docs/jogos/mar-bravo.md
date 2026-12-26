@@ -50,7 +50,7 @@
 - **Placas** que apontam os três botes mais próximos e o farol, mesmo fora da tela
 - **Toque:** o barco anda sozinho; a pessoa vira e freia. Teclado e controle também funcionam.
 - **Conforto:** um clarão lento e fraco por relâmpago, que dá para desligar, e a opção "Mar mais calmo". As duas começam no modo tranquilo em quem pede menos movimento no aparelho.
-- **Qualidade automática:** em aparelho lento, a imagem perde pontos, as ondas miúdas são calculadas em menos quadros e a chuva some
+- **Qualidade automática:** em aparelho lento, a imagem perde pontos, as ondas miúdas são calculadas em menos quadros e a chuva some. Se o limite é o processador, o jogo poupa as contas primeiro e a nitidez não cai de 50%. Ela volta aos poucos quando sobra folga (`jogos/nitidez.ts`)
 - Pausa, tutorial, recorde, limite diário e convite pelo WhatsApp
 
 ### Por que resgate
@@ -85,6 +85,15 @@ No Chrome do computador do dono, em 2026-12-24, com o processador freado de prop
 | Tamanho de celular, processador 8 vezes mais lento | 46 ms |
 
 O litoral (#49) somou cerca de 0,2 ms por quadro no tamanho de celular com o processador 4 vezes mais lento.
+
+Em 2026-12-26 (#119), a conta das ondas e do rastro ficou mais leve, com o mesmo resultado. No mesmo computador, em tamanho de celular com o processador 6 vezes mais lento:
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Quadros por segundo | 29 | 35 a 39 |
+| Trabalho do processador por quadro | 23 ms | 19 ms |
+| Nitidez em que o jogo parou | 27% | 50% |
+| Conta das ondas sozinha, sem frear | 2,3 ms | 1,4 ms |
 
 O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até 350 m.
 
@@ -140,3 +149,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Encerrar sempre à mão; setinha do mouse escondida no resgate |
 | 2026-12-25 | #115 | Metal do barco e espuma redesenhados em código: vidros claros, pintura limpa e espuma sem cara de teia. Abre cerca de 0,1 s mais devagar na primeira vez, no computador do dono |
 | 2026-12-26 | #117 | Céu redesenhado em código, com nuvens e raios de luz. Na primeira vez, abre cerca de 0,2 s mais devagar no computador do dono |
+| 2026-12-26 | #119 | Conta das ondas e do rastro mais leve, com a mesma imagem; em aparelho lento, a nitidez cai menos e volta quando sobra folga |

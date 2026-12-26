@@ -25,6 +25,7 @@ import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
+import { criarSubida, LISO } from '../../nitidez.ts';
 import { comecaMudo, guardarMudo, ligarBotoesDeSom, proximoSom, volumeGeral } from '../../som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
 
@@ -70,10 +71,16 @@ function comecar() {
     lente.resize(Math.round(l * k), Math.round(a * k)); olho.resize(l / a);
   }
   addEventListener('resize', () => { medir(); if (pausado) desenhar(0); }); medir();
-  function cuidarDoQuadro(ms: number) {
-    media += (Math.min(ms, 120) - media) * .04; folga -= ms; if (folga > 0) return;
-    if (media > 23 && escala > .2) { escala = Math.max(.2, escala * (media > 40 ? .5 : .72)); mar.thrift = 2; if (escala < .5) chuva.visible = false; medir(); folga = 1600; media = 18; }
-    else if (media < 13.5 && escala < 1) { escala = Math.min(1, escala * 1.2); chuva.visible = escala >= .5; medir(); folga = 12000; }
+  const subida = criarSubida(); let conta = 0;
+  /** ms: o quadro inteiro. trabalho: a parte que o processador levou. */
+  function cuidarDoQuadro(ms: number, trabalho: number) {
+    media += (Math.min(ms, 120) - media) * .04; conta += (Math.min(trabalho, 120) - conta) * .04; folga -= ms; if (folga > 0) return;
+    if (media > 23) {
+      // Com o processador no limite, tirar nitidez quase nao ajuda: poupa as contas do mar primeiro e nao borra tanto.
+      const processador = conta > media * .6, piso = processador ? .5 : .2, poupar = processador && mar.thrift < 2; mar.thrift = 2;
+      if (!poupar && escala > piso) { escala = Math.max(piso, escala * (media > 40 ? .5 : .72)); if (escala < .5) chuva.visible = false; medir(); subida.caiu(); }
+      folga = 1600; media = 18;
+    } else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala * 1.2); chuva.visible = escala >= .5; medir(); folga = 1600; }
   }
 
   // --- recados e placas que apontam o caminho
@@ -244,7 +251,7 @@ function comecar() {
 
   let ultimo = 0;
   // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela.
-  const quadro = (agora: number) => { const menu = fase !== 'jogo'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms); };
+  const quadro = (agora: number) => { const menu = fase !== 'jogo'; if (menu && agora - ultimo < 30) return; const inicio = performance.now(), real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms, performance.now() - inicio); };
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.${cartaNoConvite('mar-bravo', DIA)}`;
   else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
@@ -256,7 +263,7 @@ function comecar() {
     /** Joga sozinho, pelo mesmo caminho de quem joga, sem desenhar. */
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) mover(1 / 30); olho.update(navio, mar, 1 / 30); },
     solo() { robo = false; },
-    estado: () => ({ fase, pausado, x: navio.position.x, z: navio.position.z, rumo: navio.heading, v: navio.speed, salvos: partida?.salvos ?? 0, aBordo: partida?.aBordo ?? 0, resta: partida?.resta ?? DURACAO, viagem: partida?.viagem ?? 0, botes: partida?.botes.length ?? 0, toque: cmd.toque, media, escala, suave, raios: raio.enabled }),
+    estado: () => ({ fase, pausado, x: navio.position.x, z: navio.position.z, rumo: navio.heading, v: navio.speed, salvos: partida?.salvos ?? 0, aBordo: partida?.aBordo ?? 0, resta: partida?.resta ?? DURACAO, viagem: partida?.viagem ?? 0, botes: partida?.botes.length ?? 0, toque: cmd.toque, media, escala, conta, poupa: mar.thrift, suave, raios: raio.enabled }),
     foto(giro: number, dist: number, alt: number, x = navio.position.x, z = navio.position.z, mira = 3, naOnda = false) { desenhar(1 / 60); const c = olho.camera, h = naOnda ? mar.height(x, z) : 0; c.position.set(x + Math.sin(giro) * dist, alt + h, z + Math.cos(giro) * dist); c.lookAt(x, mira + h, z); c.updateMatrixWorld(); lente.render(cena, c, 1 / 60); },
     botes: () => partida?.botes.map(b => ({ ...b })) ?? [],
   } });

@@ -95,6 +95,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Comparar lado a lado Defenda o Fogo com o Cinderwatch e Resgate no Temporal com o Storm Passage
 - [x] Metal do barco e espuma de Resgate no Temporal redesenhados em código
 - [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
+- [x] Resgate no Temporal mais leve para o processador do celular, e nitidez que volta quando sobra folga
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal, depois que mais gente jogar
 - [ ] Conferir no INPI os nomes novos dos quatro jogos
 - [ ] Surfe original
