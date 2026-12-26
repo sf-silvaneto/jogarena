@@ -17,7 +17,7 @@ export const PARTES = {
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
     { id: 'chama', nome: 'Chama', carta: 'defenda-o-fogo-10' }, { id: 'oculos', nome: 'Óculos escuros', carta: 'drift-na-serra-prata' }, { id: 'marinheiro', nome: 'Boné de marinheiro', carta: 'resgate-no-temporal-prata' },
-    { id: 'flor', nome: 'Flor de cerejeira', carta: 'drift-no-lago-prata', ou: 20 }, { id: 'faixa', nome: 'Faixa de ninja', carta: 'dias-7' }, { id: 'arqueiro', nome: 'Chapéu de arqueiro', carta: 'defenda-o-fogo-abates' }, { id: 'laco', nome: 'Laço', carta: 'reencontro' },
+    { id: 'flor', nome: 'Flor do lago', carta: 'drift-no-lago-prata', ou: 20 }, { id: 'faixa', nome: 'Faixa de ninja', carta: 'dias-7' }, { id: 'arqueiro', nome: 'Chapéu de arqueiro', carta: 'defenda-o-fogo-abates' }, { id: 'laco', nome: 'Laço', carta: 'reencontro' },
     { id: 'coroa', nome: 'Coroa', carta: 'mes-20' }, { id: 'mago', nome: 'Chapéu de mago', carta: 'defenda-o-fogo-chefes' }, { id: 'floral', nome: 'Coroa de flores', carta: 'drift-no-lago-limpa', ou: 30 }, { id: 'fone', nome: 'Fone de ouvido', carta: 'dias-30' },
     { id: 'elmo', nome: 'Elmo', carta: 'defenda-o-fogo-30' }, { id: 'capacete', nome: 'Capacete de piloto', carta: 'drift-na-serra-mestre' }, { id: 'quepe', nome: 'Quepe de capitão', carta: 'resgate-no-temporal-lenda' },
   ] as Peca[],

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: trailer ao passar o mouse e favorito na miniatura (#171)
+- **Decisão:** a miniatura da página inicial mostra 6 segundos de uma partida de verdade quando o mouse para nela, e tem um coração próprio. O rodapé perde "Feito no Brasil", e o nome do autor abre em outra aba.
+- **Motivo:** pedido do dono. O vídeo mostra como é o jogo antes de abrir.
+- **Consequência:** quatro vídeos de 200 a 460 KB em `public/img/<id>-trailer.mp4`, sem som, que só baixam quando o mouse para. Não aparecem no toque, com menos movimento nem com economia de dados. `ferramentas/imagens/trailers.mjs` grava com o piloto dos testes. Substitui o rodapé da decisão sobre a licença própria.
+
 ## 2026-12-26: tema claro em lilás, cores por papel e letra de leitura (#169)
 - **Decisão:** o tema claro deixa de ser amarelo e passa a lilás claro com cartões brancos. Títulos, textos, destaques, links, erros e confirmações têm cada um a sua cor nos dois temas. Os textos corridos do portal usam a Atkinson Hyperlegible Next; a Rubik continua em títulos, botões, menus e jogos.
 - **Motivo:** o dono achou os textos feios em uma cor só e tudo em negrito, e o rosto do logo, que é amarelo, sumia no fundo amarelo. Um fundo tão forte também cansa em textos longos.

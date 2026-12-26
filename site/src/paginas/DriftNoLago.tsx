@@ -9,9 +9,9 @@ import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
-  { arquivo: 'drift-no-lago-vila', nome: 'Vila', alt: 'Carro azul na rua da vila, entre casas de madeira e uma cerejeira' },
+  { arquivo: 'drift-no-lago-vila', nome: 'Vila', alt: 'Carro azul na rua da vila, entre casas de madeira e uma árvore florida' },
   { arquivo: 'drift-no-lago-mata', nome: 'Subida na mata', alt: 'Carro azul derrapando em uma curva de terra molhada, entre árvores altas' },
-  { arquivo: 'drift-no-lago-cerejeiras', nome: 'Beira do lago', alt: 'Carro azul na estrada de terra, com o lago, uma casa de madeira e cerejeiras ao fundo' },
+  { arquivo: 'drift-no-lago-beira', nome: 'Beira do lago', alt: 'Carro azul na estrada de terra, com o lago, uma casa de madeira e árvores floridas ao fundo' },
 ];
 
 const regras = [

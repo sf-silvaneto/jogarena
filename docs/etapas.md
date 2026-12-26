@@ -137,6 +137,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
 - [x] Resgate no Temporal mais leve para o processador do celular, e nitidez que volta quando sobra folga
 - [x] Toque no celular sem efeito de mouse preso, e dados estruturados para o Google
+- [x] Favoritar na miniatura, trailer ao passar o mouse e rodapé mais curto (#171)
 - [x] Cores nos textos, aviso de erro em vermelho e tema claro lilás (#169)
 - [x] Ranking cabe na tela com a letra do navegador em dobro (#167)
 - [x] Ajustes da crítica de design na página inicial e nas páginas dos jogos (#165)

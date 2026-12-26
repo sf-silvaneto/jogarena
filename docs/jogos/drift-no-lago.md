@@ -37,7 +37,7 @@
 - Emblemas, placa, nomes de marca, ranking, cookie, link externo, voltas de pilotos automáticos e pontos de vista
 
 **Entrou**
-- Nome próprio, porque "Fuji" confundiria com o original: foi Drift no Lago até 2026-12-25
+- Nome próprio, porque "Fuji" confundiria com o original: foi Cerejeira Drift até 2026-12-25
 - Telas em português, pausa, medalhas, recorde e convite pelo WhatsApp
 - Desafio do dia, cartas, tutorial e limite de tempo
 

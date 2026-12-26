@@ -10,7 +10,7 @@ const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, trecho da pista, giro da camera, altura, quanto aproxima
 const fotos = [
   ['drift-no-lago-figurinha.webp', 1000, 750, 3245, -.5, -.02, 10], ['drift-no-lago-capa.webp', 1600, 900, 3245, -.42, -.03, 4], ['drift-no-lago-capa-celular.webp', 800, 1200, 3245, -.42, -.03, 0],
-  ['drift-no-lago-cerejeiras.webp', 960, 640, 3435, -.5, .01, 8], ['drift-no-lago-mata.webp', 960, 640, 1345, -.4, .01, 8], ['drift-no-lago-vila.webp', 960, 640, 4005, -.5, .01, 8], ['capa-drift-no-lago-link-2.jpg', 1200, 630, 3245, -.42, -.03, 4],
+  ['drift-no-lago-beira.webp', 960, 640, 3435, -.5, .01, 8], ['drift-no-lago-mata.webp', 960, 640, 1345, -.4, .01, 8], ['drift-no-lago-vila.webp', 960, 640, 4005, -.5, .01, 8], ['capa-drift-no-lago-link-2.jpg', 1200, 630, 3245, -.42, -.03, 4],
 ].filter(([nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {
   const p = await nav.newPage({ viewport: { width: 960, height: 640 } });

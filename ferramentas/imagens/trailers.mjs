@@ -1,0 +1,63 @@
+// Grava o trecho de partida que aparece ao passar o mouse na miniatura: public/img/<id>-trailer.mp4. Precisa de placa de video.
+// Quem joga e o piloto dos testes, com a fisica de quem joga, um quadro por vez: sai liso em qualquer computador.
+//   npm run construir:teste && node ferramentas/imagens/trailers.mjs        (com um pedaco do nome no fim, refaz so esses)
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
+
+const RITMO = 30, SEGUNDOS = 6, TELA = { width: 800, height: 450 }, SAIDA = [640, 360], TAXA = 620_000;
+/** Onde o piloto mais derrapa: uma volta sem desenhar, e o ponto da pista 9 segundos antes do melhor trecho, para o placar ja ter pontos. */
+const acharDerrapagem = ([nome, andar, seg]) => {
+  const j = window[nome], a = []; j.ir(200);
+  for (let i = 0; i < 225; i++) { j[andar](.5, true); const e = j.estado(); if (e.fase !== 'corrida') break; a.push({ s: e.s, n: Math.min(40, Math.abs(e.angulo)) * Math.min(1, e.v / 12) }); }
+  let melhor = 18, soma = 0; for (let i = 18; i + seg * 2 < a.length; i++) { const n = a.slice(i, i + seg * 2).reduce((t, x) => t + x.n, 0); if (n > soma) { soma = n; melhor = i; } }
+  j.ir(a[melhor - 18].s); j[andar](8, true); return `trecho ${Math.round(a[melhor].s)}, angulo medio ${Math.round(soma / seg / 2)}`;
+};
+const jogos = {
+  'defenda-o-fogo': { hash: '#seed=4&manual=1&noscale=1', async abrir(p) {
+    await p.waitForFunction(() => window.__cw, null, { timeout: 60000 }); await p.click('#jogar');
+    await p.evaluate(() => { const c = window.__cw; for (let i = 0; i < 330; i++) c.step(1 / 30); [['archer', 1], ['bombard', 1], ['guard', 1], ['spire', 1], ['archer', 2], ['spire', 1]].forEach(([k, n], i) => { if (c.G.B.pads[i]) { try { c.build(i, k, n); } catch { c.build(i, 'archer', n); } } }); c.G.gold = 240; });
+    await p.evaluate(() => { const c = window.__cw; let melhor = 0; for (let i = 0; i < 9000 && c.G.phase === 'play'; i++) { c.step(1 / 30); melhor = c.G.mons.length; if (i > 1500 && melhor >= 12) break; } c.lock = [0, 0, 1.55]; for (let i = 0; i < 100; i++) c.tick(1 / 30, true); });
+  }, quadro: () => { window.__cw.tick(1 / 30, true); } },
+  'drift-na-serra': { hash: '#manual=1', async abrir(p) {
+    await p.waitForFunction(() => window.__serra, null, { timeout: 60000 }); await p.click('#jogar');
+    await p.evaluate(() => { const j = window.__serra; for (let i = 0; i < 95; i++) j.avancar(1 / 30); });
+    console.log('drift-na-serra', await p.evaluate(acharDerrapagem, ['__serra', 'robo', SEGUNDOS]));
+    await p.evaluate(() => { const j = window.__serra; j.ligarGuia(true); for (let i = 0; i < 30; i++) { j.avancar(1 / 30); j.desenhar(1 / 30); } });
+  }, quadro: () => { window.__serra.avancar(1 / 30); window.__serra.desenhar(1 / 30); } },
+  'resgate-no-temporal': { hash: '#manual', async abrir(p) {
+    await p.locator('#jogar').click({ timeout: 60000 });
+    await p.evaluate(() => { const j = window.__mar; for (let i = 0; i < 90; i++) j.avancar(1 / 30); const ir = () => { j.robo(1 / 30); j.desenhar(1 / 30); }; for (let i = 0; i < 1500 && j.estado().aBordo < 1; i++) j.robo(1 / 30); for (let i = 0; i < 60; i++) ir(); });
+  }, quadro: () => { window.__mar.robo(1 / 30); window.__mar.desenhar(1 / 30); } },
+  'drift-no-lago': { hash: '#direto=1', async abrir(p) {
+    await p.waitForFunction(() => window.__lago && document.getElementById('loading').hidden, null, { timeout: 90000 });
+    // O laco do jogo passa a andar so quando mandamos, sempre 1/30 de segundo.
+    await p.evaluate(async () => { const fila = []; let t = performance.now(); window.requestAnimationFrame = f => fila.push(f); await new Promise(ok => setTimeout(ok, 200)); window.__passo = () => { t += 1000 / 30; for (const f of fila.splice(0)) f(t); }; });
+    console.log('drift-no-lago', await p.evaluate(acharDerrapagem, ['__lago', 'correr', SEGUNDOS]));
+    await p.evaluate(() => { window.__lago.ligarRobo(true); for (let i = 0; i < 30; i++) window.__passo(); });
+  }, quadro: () => { window.__passo(); } },
+};
+
+for (const [id, { hash, abrir, quadro }] of Object.entries(jogos).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {
+  const { nav, base, fechar } = await abrirTeste(id);
+  try {
+    const p = await nav.newPage({ viewport: TELA });
+    await p.goto((id === 'defenda-o-fogo' ? pathToFileURL(join(raiz, 'jogos', id, 'dev.html')).href : base) + hash);
+    await p.addStyleTag({ content: '#toque,#pausar,header{visibility:hidden!important}' }); await abrir(p);
+    const quadros = [];
+    for (let i = 0; i < RITMO * SEGUNDOS; i++) { await p.evaluate(quadro); quadros.push((await p.screenshot({ type: 'jpeg', quality: 92 })).toString('base64')); }
+    await p.close();
+    // O proprio Chrome junta os quadros em um MP4 (H.264), que todo navegador abre.
+    const g = await nav.newPage(); await g.goto('about:blank'); await g.evaluate(() => { window.q = []; });
+    for (let i = 0; i < quadros.length; i += 30) await g.evaluate(async l => { window.q.push(...await Promise.all(l.map(async b => createImageBitmap(await (await fetch('data:image/jpeg;base64,' + b)).blob())))); }, quadros.slice(i, i + 30));
+    const mp4 = await g.evaluate(async ([ritmo, [w, h], taxa]) => {
+      const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(window.q[0], 0, 0, w, h);
+      const r = new MediaRecorder(c.captureStream(ritmo), { mimeType: 'video/mp4;codecs=avc1.4d401f', videoBitsPerSecond: taxa }), partes = []; r.ondataavailable = e => partes.push(e.data);
+      const fim = new Promise(ok => { r.onstop = ok; }); r.start(); const t0 = performance.now(), total = window.q.length;
+      await new Promise(ok => { const pinta = () => { const i = Math.floor((performance.now() - t0) / 1000 * ritmo); if (i >= total) return ok(); x.drawImage(window.q[i], 0, 0, w, h); requestAnimationFrame(pinta); }; pinta(); });
+      r.stop(); await fim; const b = new Uint8Array(await new Blob(partes).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s);
+    }, [RITMO, SAIDA, TAXA]);
+    const dados = Buffer.from(mp4, 'base64'); writeFileSync(join(raiz, 'public', 'img', `${id}-trailer.mp4`), dados); console.log(id, Math.round(dados.length / 1024) + ' KB');
+  } finally { await fechar(); }
+}

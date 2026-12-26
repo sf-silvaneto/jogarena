@@ -73,7 +73,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'drift-no-lago': {
     categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60,
-    resumo: 'Derrape entre o lago, a mata e uma vila com cerejeiras. O carro roda fácil, e quem segura a curva pontua mais.',
+    resumo: 'Derrape entre o lago, a mata e uma vila florida. O carro roda fácil, e quem segura a curva pontua mais.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     descricao: `Comandos e requisitos de ${LAGO}, jogo grátis de derrapagem em 3D para computador.`,

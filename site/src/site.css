@@ -27,11 +27,11 @@ h3{font-size:1.25rem;line-height:1.25}
 @media(hover:hover){a.botao:hover,a:hover .botao{background:var(--botao-vivo)}}
 a.botao:active{transform:translateY(2px)}
 a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio do clique */
-.botao.claro{background:#ffe9b8;color:#2b0f3a}
+.botao.claro{background:#fff;color:#2b0f3a}
 @media(hover:hover){a.botao.claro:hover{background:#fff}}
 .botao.ipe{background:#ffc933;color:#2b0f3a}
 @media(hover:hover){a.botao.ipe:hover{background:#ffe08a}}
-.botao.contorno{background:none;box-shadow:inset 0 0 0 2px currentColor;color:#ffe9b8}
+.botao.contorno{background:none;box-shadow:inset 0 0 0 2px currentColor;color:#fff}
 @media(hover:hover){a.botao.contorno:hover{background:#ffffff1f}}
 .botao.escuro{background:var(--tinta);color:var(--fundo)}
 @media(hover:hover){a.botao.escuro:hover{background:var(--suave)}}
@@ -52,15 +52,15 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 [data-tema=escuro] .tema .sol{display:block}
 .rodape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,6vw,88px);padding-block:clamp(36px,5vw,60px) 20px;background:#2b0f3a;color:#fff}
 [data-tema=escuro] .rodape{background:#12061b}
-.rodape a:focus-visible{outline-color:#ffe9b8}
+.rodape a:focus-visible{outline-color:#fff}
 .rodape .assina p:last-child{max-width:24em;font-size:1.0625rem;text-wrap:pretty}
 .rodape nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:24px}
 .rodape h2{margin-bottom:4px;font-size:1.0625rem;letter-spacing:0}
 .rodape ul{padding:0;list-style:none}
-.rodape a{color:#e2d6ea;text-decoration:none;overflow-wrap:anywhere}
+.rodape a{color:var(--texto);text-decoration:none;overflow-wrap:anywhere}
 .creditos{padding-block:14px 20px;color:var(--suave);font-size:.875rem}
 .creditos a{color:inherit;text-underline-offset:3px}
-.fim-do-rodape{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:12px;border-top:1px solid #ffffff2b;color:#e2d6ea;font-size:.9375rem}
+.fim-do-rodape{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:12px;border-top:1px solid #ffffff2b;color:var(--texto);font-size:.9375rem}
 .fim-do-rodape p{padding-block:8px;line-height:1.6}
 .fim-do-rodape p a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .fim-do-rodape ul{display:flex;flex-wrap:wrap;gap:0 24px}
@@ -152,7 +152,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .mes progress::-moz-progress-bar{border-radius:9px;background:var(--acao)}
 .mes .carta{position:relative}
 .mes .carta img{aspect-ratio:1;padding:6px}
-.numero-do-dia{position:absolute;top:6px;left:6px;z-index:1;display:grid;place-items:center;min-width:1.75rem;height:1.75rem;border-radius:8px;background:#2b0f3a;color:#ffe9b8;font-size:0.9375rem;font-weight:700}
+.numero-do-dia{position:absolute;top:6px;left:6px;z-index:1;display:grid;place-items:center;min-width:1.75rem;height:1.75rem;border-radius:8px;background:#2b0f3a;color:#fff;font-size:0.9375rem;font-weight:700}
 .mes .hoje{border:3px solid var(--acao)}
 .mes .prata img{background:linear-gradient(135deg,#8793a6,#eef2f7 45%,#9aa6b8)!important}
 .mes .ouro img{background:linear-gradient(135deg,#d08a10,#ffe88f 45%,#e09a1c)!important}
@@ -228,7 +228,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .pecas [aria-pressed=true]{border-color:var(--acao)}
 .pecas .presa .avatar{opacity:.72}
 .tranca{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2b0f3a}
-.tranca svg{width:16px;height:16px;fill:none;stroke:#ffe9b8;stroke-width:2.6}
+.tranca svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6}
 .carta img[src$="caramelo.svg"]{padding:8px;object-fit:contain}
 
 /* álbum: figurinha colada na página, espaço vazio tracejado */
@@ -249,7 +249,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .figurinha .legenda p{max-width:26em;margin-top:10px;font-size:1.125rem}
 .figurinha .legenda .recorde{font-weight:700}
 .figurinha .legenda .tipo{display:none} /* no celular, troca de lugar com o resumo */
-.recado-favorito span{position:absolute;inset:auto 8px 8px;padding:6px 10px;border-radius:8px;background:#2b0f3a;color:#ffe9b8;font-size:0.9375rem;font-weight:700;line-height:1.25;text-align:center;animation:sumir .3s 4s forwards}
+.recado-favorito span{position:absolute;inset:auto 8px 8px;padding:6px 10px;border-radius:8px;background:#2b0f3a;color:#fff;font-size:0.9375rem;font-weight:700;line-height:1.25;text-align:center;animation:sumir .3s 4s forwards}
 @keyframes sumir{to{opacity:0;visibility:hidden}}
 .figurinha .acoes{align-items:center;gap:8px 20px;margin-top:auto;padding-top:20px}
 .figurinha .botao{min-width:170px}
@@ -267,10 +267,10 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .procurar input:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 .nada{margin-top:22px}
 .nada .botao{margin-top:14px}
-.favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff6e0;color:#d41f4c;cursor:pointer;touch-action:manipulation}
+.favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#d41f4c;cursor:pointer;touch-action:manipulation}
 .favorito svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 .favorito[data-ligado] svg{fill:currentColor}
-.favorito:focus-visible{outline:3px solid #2b0f3a;outline-offset:0;box-shadow:0 0 0 6px #fff6e0} /* duas cores: aparece sobre qualquer foto */
+.favorito:focus-visible{outline:3px solid #2b0f3a;outline-offset:0;box-shadow:0 0 0 6px #fff} /* duas cores: aparece sobre qualquer foto */
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .filtros button{min-height:44px;padding:0 16px;border:2px solid var(--suave);border-radius:12px;background:none;color:var(--tinta);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;cursor:pointer}
 .filtros [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--folha)}
@@ -712,11 +712,22 @@ details p+p{margin-top:10px}
 
 /* lembretes dos comandos, avisos e favoritos na lista */
 .lembretes{display:grid;gap:8px;margin-top:28px;max-width:46rem;padding-left:1.2em}
-.torres .nota,.elenco .coracao+*{margin-top:8px}
+.torres .nota{margin-top:8px}
 .torres .nota{color:var(--suave);font-size:.9375rem}
 .intervalo{margin:2px 0 12px;color:var(--suave)}
 .sem-memoria{padding-block:14px;font-weight:600}
-.elenco .coracao{position:absolute;left:8px;top:8px;width:32px;height:32px;padding:6px;border-radius:50%;background:#1c0b28d9;fill:#ff8fae}
+.elenco li{position:relative}
+.elenco .coracao{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
+.elenco .coracao svg{box-sizing:border-box;width:36px;height:36px;padding:7px;border-radius:50%;background:#1c0b28d9;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.elenco .coracao[data-ligado]{color:#ff8fae}
+.elenco .coracao[data-ligado] svg{fill:currentColor}
+@media(hover:hover){.elenco .coracao:hover svg{background:#1c0b28;color:#ff8fae}}
+/* o trailer entra por cima da foto quando começa a andar */
+.elenco .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;opacity:0;pointer-events:none}
+.elenco .trailer.rodando{opacity:1;transition:opacity .25s}
+@media(hover:hover){.elenco button:hover .trailer{transform:translateY(-3px)}}
+.elenco .recado-da-lista{color:var(--certo);font-weight:600}
+.elenco .recado-da-lista:empty{display:none}
 .atalhos small{display:block;font-size:.875rem;font-weight:500}
 .bicho-de-hoje{margin:4px 0 12px}
 .curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}

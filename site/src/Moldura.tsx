@@ -81,7 +81,7 @@ export function Rodape() {
         ))}
       </nav>
       <div className="fim-do-rodape">
-        <p>© 2026 Jogarena. Todos os direitos reservados.<br />Feito no Brasil. Desenvolvido por <a href="https://github.com/sf-silvaneto" rel="author">Silva Neto</a>.</p>
+        <p>© 2026 Jogarena. Todos os direitos reservados.<br />Desenvolvido por <a href="https://github.com/sf-silvaneto" target="_blank" rel="author noopener">Silva Neto<span className="so-leitor"> (abre em outra aba)</span></a>.</p>
         <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}<li><a href="#conteudo">Voltar ao topo</a></li></ul>
       </div>
     </footer>

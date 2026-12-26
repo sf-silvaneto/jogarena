@@ -7,6 +7,9 @@ import { useSementeDoDia } from '../desafio';
 import { useDesafiosDeHoje } from '../hoje';
 import { Cabeca, Moldura } from '../Moldura';
 
+/** Os bichos de nome feminino, para dizer "a vez da Sucuri" e "a vez do Sagui". */
+const FEMININOS = new Set(['capivara', 'onca', 'arara', 'coruja', 'perereca', 'baleia', 'tartaruga', 'jaguatirica', 'borboleta', 'anta', 'sucuri', 'cutia', 'harpia', 'ariranha']);
+
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const CLASSES = { '': '', prata: ' prata', ouro: ' ouro', 'lendária': ' lendaria' };
 
@@ -28,7 +31,7 @@ export function Cartas() {
         <section className="mes" aria-labelledby="mes">
           <h2 id="mes">Álbum de <span className="destaque-do-titulo">{data ? MESES[data.mes - 1] : 'hoje'}</span></h2>
           <p className="conta-do-mes"><strong>{tem} de {tamanho}</strong> bichos neste mês</p>
-          {deHoje && amanha && <p className="bicho-de-hoje"><a href={`#bicho-${deHoje.id}`}>{deHoje.nome}</a> é o bicho de hoje. {CURIOSIDADES[deHoje.id]} Amanhã é a vez de {amanha.nome}.</p>}
+          {deHoje && amanha && <p className="bicho-de-hoje"><a href={`#bicho-${deHoje.id}`}>{deHoje.nome}</a> é o bicho de hoje. {CURIOSIDADES[deHoje.id]} Amanhã é a vez {FEMININOS.has(amanha.id) ? 'da' : 'do'} {amanha.nome}.</p>}
           <progress value={tem} max={tamanho} aria-label="Bichos deste mês" />
           <p className="intro">{perdidos > 0 && recupera ? <>Ficaram {perdidos === 1 ? '1 bicho' : `${perdidos} bichos`} para trás. Sem problema: depois da carta do dia, cada outro desafio vencido no mesmo dia recupera um deles. O próximo é <strong>{recupera.nome}</strong>. {chances ? `Hoje ainda dá para recuperar ${chances === 1 ? 'um' : `até ${chances}`}.` : 'Amanhã dá para recuperar mais.'} No dia 1º começa um álbum novo, e os bichos voltam todo mês.</> : 'Perdeu um dia? Depois da carta do dia, cada outro desafio vencido no mesmo dia recupera um bicho que ficou para trás.'} O número em cada carta é o dia. Em mês mais curto, os últimos bichos esperam o próximo.</p>
           <p className="acoes"><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>
