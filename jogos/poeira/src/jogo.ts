@@ -21,6 +21,7 @@ import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
+import { criarSubida, LISO } from '../../nitidez.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -75,14 +76,15 @@ function comecar() {
     fx.altura(a * limite * escala, vfov);
   }
   addEventListener('resize', () => { medir(); if (pausado) desenhar(0); }); medir();
+  const subida = criarSubida();
   function cuidarDoQuadro(ms: number) {
     media += (Math.min(ms, 100) - media) * .03; folga -= ms;
     if (folga > 0) return;
     if (media > 24 && (escala > .6 || alcance > 280 || sombras)) {
       if (sombras && media > 30) { sombras = false; mundo.sol.castShadow = false; }
       else if (escala > .6) { escala = Math.max(.6, escala - .15); medir(); } else alcance = 280;
-      folga = 2500; media = 18;
-    } else if (media < 14 && escala < 1) { escala = Math.min(1, escala + .1); medir(); folga = 9000; }
+      folga = 2500; media = 18; subida.caiu();
+    } else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala + .1); medir(); folga = 2500; }
   }
 
   // --- recados e painel

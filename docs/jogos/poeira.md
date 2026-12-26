@@ -78,7 +78,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 - Do original só vieram as partes de `nucleo/`. O cenário completo está em Drift no Lago.
 - A partida é uma volta de 3,56 km. Os pontos valem o recorde (`poeira.recorde`); quem encerra antes mantém os pontos feitos.
 - `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos; o ranking só vale no desafio do dia.
-- No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores.
+- No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores. A resolução volta aos poucos quando o jogo anda liso (`jogos/nitidez.ts`).
 - As fotos do portal saem de `ferramentas/fotos-poeira.mjs`.
 - Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.
 
@@ -104,3 +104,4 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Encerrar sempre à mão; setinha do mouse escondida na corrida |
 | 2026-12-25 | #98 | Correção de tela preta trazida do original ([lado a lado](../originais/fuji-drift.md)) |
+| 2026-12-26 | #119 | A nitidez volta a subir também em tela de 60 Hz |

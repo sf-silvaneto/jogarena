@@ -36,22 +36,27 @@ export class Wash {
   }
 
   private stamp(x: number, z: number, radius: number, amount: number, channel: number) {
+    // Fraca demais para mudar algum ponto da imagem, que so guarda numeros inteiros.
+    if (amount * 255 < 1) return
     const cx = (x - this.origin.x) * SCALE - 0.5
     const cz = (z - this.origin.y) * SCALE - 0.5
     const r = radius * SCALE
     const r2 = 1 / (r * r)
     const z0 = Math.max(0, Math.ceil(cz - r)),
       z1 = Math.min(RES - 1, Math.floor(cz + r))
-    const x0 = Math.max(0, Math.ceil(cx - r)),
-      x1 = Math.min(RES - 1, Math.floor(cx + r))
+    const pixels = this.pixels
     for (let j = z0; j <= z1; j++) {
-      const dj = (j - cz) ** 2 * r2
+      const dj = (j - cz) * (j - cz) * r2
+      // So a parte da linha que fica dentro do circulo.
+      const w = r * Math.sqrt(Math.max(0, 1 - dj))
+      const x0 = Math.max(0, Math.ceil(cx - w)),
+        x1 = Math.min(RES - 1, Math.floor(cx + w))
       for (let i = x0; i <= x1; i++) {
-        const f = 1 - dj - (i - cx) ** 2 * r2
+        const f = 1 - dj - (i - cx) * (i - cx) * r2
         if (f > 0) {
           const k = (j * RES + i) * 4 + channel
           const b = f * f * (3 - 2 * f) * amount * 255
-          if (b > this.pixels[k]) this.pixels[k] = b
+          if (b > pixels[k]) pixels[k] = b
         }
       }
     }

@@ -18,6 +18,7 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
 | `menu-de-pausa.ts` | Setas no menu de pausa, "Encerrar mesmo?" e setinha do mouse escondida na partida | Drift na Serra, Drift no Lago e Resgate no Temporal; Defenda o Fogo faz o mesmo menu no código dele |
 | `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
+| `nitidez.ts` | Quando devolver a nitidez tirada para o jogo andar liso | Drift na Serra e Resgate no Temporal; Defenda o Fogo faz algo parecido no código dele |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `../ferramentas/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Drift na Serra, Drift no Lago e Resgate no Temporal |
 

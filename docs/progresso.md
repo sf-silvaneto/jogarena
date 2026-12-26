@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #119 | Resgate no Temporal mais leve para o processador, com a mesma imagem. Nele e no Drift na Serra, a nitidez que caiu para o jogo andar liso agora volta também em tela de 60 Hz |
 | 2026-12-26 | #117 | Resgate no Temporal: céu com nuvens de temporal e raios de luz no lugar das manchas claras, sem baixar nada a mais. Fotos do jogo no portal refeitas |
 | 2026-12-25 | #115 | Resgate no Temporal: barco limpo, com vidros claros, e espuma que parece água batida, sem baixar nada a mais. Fotos do jogo no portal refeitas |
 | 2026-12-25 | #113 | Defenda o Fogo e Resgate no Temporal comparados com os originais: o primeiro não perdeu qualidade; o segundo perdeu no céu do lado claro, nos vidros e na pintura do barco e na espuma. Nenhum jogo mudou |
