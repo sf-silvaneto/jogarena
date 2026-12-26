@@ -9,7 +9,7 @@ const { nav, base, fechar } = await abrirTeste();
 const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, trecho da pista, giro, distancia, altura da camera, mira, lado
 const fotos = [
-  ['drift-na-serra-figurinha.webp', 1000, 750, 2560, .62, 7, 1.9, .7, 0], ['drift-na-serra-capa.webp', 1600, 900, 2560, .62, 9.5, 2.1, 1.2, -2.6], ['drift-na-serra-capa-celular.webp', 800, 1200, 2560, .62, 9.5, 2.4, -.6, 0],
+  ['drift-na-serra-figurinha.webp', 1000, 750, 2560, .62, 7, 1.9, .7, 0],
   ['drift-na-serra-serra.webp', 960, 640, 1000, 2.5, 9.5, 2.6, .8, 0], ['drift-na-serra-ipes.webp', 960, 640, 3420, -.75, 8.6, 1.5, .8, 0], ['drift-na-serra-vila.webp', 960, 640, 20, 2.7, 11, 3.2, 1.5, 0], ['capa-drift-na-serra-link-2.jpg', 1200, 630, 2560, .62, 8.4, 1.9, .9, -1.6],
 ].filter(([nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {

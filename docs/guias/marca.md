@@ -39,7 +39,7 @@ Cada texto tem a cor do papel que cumpre, nos dois temas:
 
 Para nenhuma área ficar em uma cor só (`site/src/Realce.tsx`):
 
-- **Título de seção:** sem dois-pontos, com a parte principal em cor: "Tempo de jogo *em família*". Palavra sozinha, como "Dúvidas", fica como está.
+- **Título de seção:** sem dois-pontos, com a parte principal em cor: "Tempo de jogo *em família*". Palavra sozinha, como "*Dúvidas*", vai toda em cor.
 - **Nome e valor:** o nome em branco forte e, depois dos dois-pontos, um branco mais apagado, como em "Desafio de hoje: chegue à onda 6". O dono escolheu assim, no lugar do azul. Nos jogos, `colorir` (`jogos/comum/album.ts`) faz o mesmo com o rótulo do desafio e o nome da carta.
 - **Parágrafo:** no máximo um trecho em negrito.
 

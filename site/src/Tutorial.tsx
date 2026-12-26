@@ -18,7 +18,7 @@ export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; chi
         </ol>
       </section>
       <section className="faixa comandos" id="comandos">
-        <h2>Comandos</h2>
+        <h2><Realce texto="*Comandos*" /></h2>
         <div className="modos">
           {modos.map(([m, nome]) => comandos[m] && (
             <div key={m}>

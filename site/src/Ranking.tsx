@@ -226,7 +226,7 @@ export function RankingCompleto() {
       {estado.fase === 'pronto' && estado.dados.mais && <p>Aparecem os {estado.dados.lista.length} primeiros.</p>}
       {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
-      <h2>Ranking de cada jogo</h2>
+      <h2><Realce texto="Ranking *de cada jogo*" /></h2>
       <ul>{prontos.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
     </>
   );

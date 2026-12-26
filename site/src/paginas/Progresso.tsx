@@ -41,7 +41,7 @@ function Resumo({ p }: { p: Dados | null }) {
       <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a></p>
       <h2><Realce texto="Próximas *conquistas*" /></h2>
       <MaisPerto />
-      <h2>Recordes</h2>
+      <h2><Realce texto="*Recordes*" /></h2>
       <p className="miudo">Vale a sua melhor partida, livre ou do desafio.</p>
       <ul className="recordes" role="list">
         {prontos.map(j => (
@@ -263,7 +263,7 @@ function Apagar() {
   }
   return (
     <section className="cartao" aria-labelledby="apagar">
-      <h2 id="apagar">Apagar o que é deste perfil</h2>
+      <h2 id="apagar"><Realce texto="Apagar *o que é deste perfil*" /></h2>
       <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {lago.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
       <p className="miudo">Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. Quem usa este navegador pode ver e apagar tudo, porque não há senha. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>

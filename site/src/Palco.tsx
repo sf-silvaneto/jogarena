@@ -8,12 +8,12 @@ import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
-import { jogos, type JogoPronto } from './jogos';
+import { jogos, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Avisos, lerAparelhos } from './Selos';
 
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
-const capaDe = (j: JogoPronto) => `/img/${j.id}-capa`;
+const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
 /** A carta que uma vitória neste desafio dá agora, ou a que ela já deu. */
@@ -78,7 +78,7 @@ function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; di
   const { venceu } = useHoje(jogo, dia), favoritos = useFavoritos(), favorito = favoritos.includes(jogo.id);
   const [trailer, setTrailer] = useState(false), [rodando, setRodando] = useState(false), espera = useRef(0);
   // A arte grande começa a baixar quando o dedo ou o mouse chega perto.
-  const adiantar = () => { new Image().src = `${capaDe(jogo)}${matchMedia('(max-width:40em)').matches ? '-celular' : ''}.webp`; };
+  const adiantar = () => { const i = new Image(), capa = capaDe(jogo); if (matchMedia('(max-width:40em)').matches) i.src = `${capa}-celular.webp`; else { i.sizes = '100vw'; i.srcset = tamanhosDaArte(capa); } };
   // O trailer só baixa se o mouse parar na miniatura: quem passa direto não gasta nada.
   const mostrar = () => { clearTimeout(espera.current); if (!semTrailer()) espera.current = window.setTimeout(() => setTrailer(true), 220); };
   const parar = () => { clearTimeout(espera.current); setTrailer(false); setRodando(false); };
@@ -127,7 +127,7 @@ export function Palco() {
       <section className="palco" id="desafio" data-jogo={jogo.id} aria-label="Desafio do dia" ref={palco}>
         <picture>
           <source media="(max-width:40em)" srcSet={`${capa}-celular.webp`} />
-          <img src={`${capa}.webp`} alt="" width={1600} height={900} fetchPriority="high" />
+          <img src={`${capa}.webp`} srcSet={tamanhosDaArte(capa)} sizes="100vw" alt="" width={1600} height={900} fetchPriority="high" />
         </picture>
         <p className="so-leitor" role="status">{escolhido ? `${jogo.nome} escolhido. ${metaDoDia(jogo.id as Jogo, dia)}` : ''}</p>
         <Painel key={jogo.id} jogo={jogo} dia={dia} />

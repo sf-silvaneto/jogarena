@@ -45,7 +45,7 @@ export function Inicio() {
         </section>
         <section className="faixa duvidas" aria-labelledby="duvidas">
           <div className="duvidas-ao-lado">
-            <h2 id="duvidas">Dúvidas</h2>
+            <h2 id="duvidas"><Realce texto="*Dúvidas*" /></h2>
             <p>Não achou a sua? Escreva para a gente.</p>
             <a className="botao contorno" href="/contato/">Falar com a Jogarena</a>
           </div>

@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { useEffect } from 'react';
 import { BICHOS, brilho, conferirRecordes, contarMes, dataDe, temNoMes, vezes } from '../../../jogos/comum/album';
 import { CURIOSIDADES } from '../bichos';
@@ -49,7 +50,7 @@ export function Cartas() {
             })}
           </ol>
         </section>
-        <h2>Coleção</h2>
+        <h2><Realce texto="*Coleção*" /></h2>
         <p className="intro">Você já conheceu <strong>{colecao} de {BICHOS.length}</strong> bichos. Quem volta em outro mês brilha: prata no segundo mês em que você ganha o mesmo, ouro no terceiro e lendária no sexto.</p>
         {conhecidos.length > 0 && <details className="curiosidades"><summary>Curiosidades dos seus bichos</summary><ul>{conhecidos.map(b => <li key={b.id}><strong>{b.nome}:</strong> {CURIOSIDADES[b.id]}</li>)}</ul></details>}
         {antes.length > 0 && <ul className="meses" role="list">{antes.map(([m, n]) => <li key={m}><strong>{MESES[Number(m.slice(4)) - 1]} de {m.slice(0, 4)}</strong> {contarMes(n)} de {new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(4)), 0)).getUTCDate()}</li>)}</ul>}

@@ -12,7 +12,7 @@ const { nav, base, fechar } = await abrirTeste('molde-id'), img = 'public/img', 
 // pasta, nome, largura, altura, segundos de jogo antes da foto
 const fotos = [
   [jogo, 'carga.webp', 1600, 900, 12], [jogo, 'carga-celular.webp', 800, 1200, 12],
-  [img, 'molde-id-figurinha.webp', 1000, 750, 20], [img, 'molde-id-capa.webp', 1600, 900, 20], [img, 'molde-id-capa-celular.webp', 800, 1200, 20],
+  [img, 'molde-id-figurinha.webp', 1000, 750, 20], [img, 'molde-id-arte.webp', 1600, 900, 20], [img, 'molde-id-arte-grande.webp', 2560, 1440, 20], [img, 'molde-id-arte-celular.webp', 1200, 1200, 20],
   [img, 'capa-molde-id-link-2.jpg', 1200, 630, 20],
 ].filter(([, nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {

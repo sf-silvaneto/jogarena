@@ -171,13 +171,15 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 | `public/img/<id>-figurinha.webp` | 1000x750 | Miniaturas |
 | `public/img/<id>-figurinha-480.webp` | 480x360 | As mesmas, na lista da página inicial. Sai de `node ferramentas/imagens/miniaturas.mjs <id>` |
 | `public/img/<id>-trailer.mp4` | 640x360, 6 s, sem som | Miniatura da página inicial, ao passar o mouse. Sai de `node ferramentas/imagens/trailers.mjs <id>` |
-| `public/img/<id>-capa.webp` | 1600x900 | Página inicial e do jogo |
-| `public/img/<id>-capa-celular.webp` | em pé | As mesmas, no celular |
+| `public/img/<id>-arte.webp` | 1600x900 | Página inicial e do jogo. O assunto fica à direita, porque o texto cobre a esquerda |
+| `public/img/<id>-arte-grande.webp` | 2560x1440 | As mesmas, em tela grande ou muito nítida |
+| `public/img/<id>-arte-celular.webp` | 1200x1200 | As mesmas, no celular, com o assunto no meio |
 | `public/img/capa-<id>-link-2.jpg` | 1200x630 | Link no WhatsApp |
 | Cenas da página, em `public/img/` | 960x640 | Página do jogo |
 | `carga.webp`, `carga-celular.webp` | deitada e em pé | Carregamento |
 
 - São cenas do jogo de verdade, tiradas por `ferramentas/imagens/fotos-<id>.mjs`, para refazer tudo quando o visual mudar.
+- As artes grandes saem de `node ferramentas/imagens/artes.mjs <id>`; acrescente a cena do jogo novo lá.
 - O texto da imagem de link vem de `ferramentas/imagens/capa-de-link.mjs`.
 - Trocou uma imagem já publicada? **Mude o nome do arquivo**: o navegador guarda a antiga.
 

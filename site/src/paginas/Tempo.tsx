@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { useState } from 'react';
 import { Cabeca, Moldura } from '../Moldura';
 import { Recado } from '../Recado';
@@ -35,7 +36,7 @@ export function Tempo() {
 
         <div className="dupla">
         <div className="texto">
-        <h2>Quando o limite acaba</h2>
+        <h2><Realce texto="Quando *o limite acaba*" /></h2>
         <ul>
           <li><strong>O jogo avisa antes.</strong> O aviso aparece na tela quando faltam cinco minutos e quando falta um. Depois, o jogo para.</li>
           <li><strong>Dá para pedir mais cinco minutos,</strong> uma vez por dia e sem senha, na tela de pausa. Combinem antes se isso pode.</li>
@@ -47,7 +48,7 @@ export function Tempo() {
         </div>
 
         <div className="texto">
-        <h2 id="responsaveis">Para pais e responsáveis</h2>
+        <h2 id="responsaveis"><Realce texto="Para *pais e responsáveis*" /></h2>
         <p><strong>Escolham o limite junto com a criança,</strong> no aparelho que ela usa. É um combinado, não um cadeado: quem mexer nesta página, limpar os dados do navegador ou abrir uma janela anônima escapa dele.</p>
         <p><strong>Para um bloqueio com senha</strong> ou para escolher horários, usem as ferramentas do próprio aparelho: o Family Link no Android e o Tempo de Uso no iPhone e no iPad.</p>
         <p><strong>O tempo e o limite ficam só neste navegador.</strong> A Jogarena não recebe esses dados. Veja também como cuidamos de <a href="/privacidade/#menores">crianças e adolescentes</a>.</p>

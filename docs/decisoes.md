@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: artes grandes tiradas de momentos do jogo (#173)
+- **Decisão:** as artes da página inicial e do alto de cada jogo são cenas de partida gravadas em 2560x1440, com o assunto à direita. O navegador escolhe entre 1600 e 2560 px; o celular tem uma própria, quadrada.
+- **Motivo:** as antigas eram esticadas em telas grandes, escuras ou cortadas, e o jogo é mais bonito do que elas mostravam.
+- **Consequência:** `ferramentas/imagens/artes.mjs` refaz todas. Tela comum continua baixando a de 1600 px.
+
 ## 2026-12-26: trailer ao passar o mouse e favorito na miniatura (#171)
 - **Decisão:** a miniatura da página inicial mostra 6 segundos de uma partida de verdade quando o mouse para nela, e tem um coração próprio. O rodapé perde "Feito no Brasil", e o nome do autor abre em outra aba.
 - **Motivo:** pedido do dono. O vídeo mostra como é o jogo antes de abrir.

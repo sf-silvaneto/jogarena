@@ -336,12 +336,13 @@ details{border-radius:16px;background:var(--folha)}
 details+details{margin-top:10px}
 summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;text-wrap:balance;font-size:1.125rem;font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid var(--titulo);border-width:0 3px 3px 0;transform:rotate(45deg)}
 details[open] summary::after{margin-top:5px;transform:rotate(225deg)}
+details[open]>summary{color:var(--titulo)}
 details>div{max-width:40em;padding:0 20px 20px}
 details p+p{margin-top:10px}
 .duvidas-ao-lado{align-self:start}
-.duvidas-ao-lado a.botao.contorno{color:var(--tinta)}
+.duvidas-ao-lado a.botao.contorno{color:var(--link)}
 .duvidas-ao-lado p{margin:12px 0 18px;color:var(--suave);font-size:1.0625rem}
 
 /* capa do jogo: é noite nos dois temas */
@@ -356,7 +357,7 @@ details p+p{margin-top:10px}
 .de-drift-no-lago{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
 .de-resgate-no-temporal{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
-.chamada h1{color:#fff;font-size:clamp(min(3.5rem,14vw),8.6vw,7rem);line-height:.96;letter-spacing:-.035em}
+.chamada h1{color:#fff;max-width:6em;font-size:clamp(min(3.5rem,14vw),6.4vw,6rem);line-height:.96;letter-spacing:-.035em}
 .chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}
 /* o escuro começa logo acima do título, seja qual for a altura do texto */
 .letreiro{position:relative}
@@ -459,13 +460,15 @@ details p+p{margin-top:10px}
   .rodape{grid-template-columns:minmax(0,1fr)}
   .lista,.modos{grid-template-columns:minmax(0,1fr);gap:26px}
   .terras figure,.terras:not(.tres) figure:nth-child(-n+2),.terras.tres figure{grid-column:1/-1}
-  .capa picture img{object-position:100% 0}
   .chamada .acoes,.chamada .botao,.final .botao{width:100%}
   .texto{margin-inline:12px}
 }
 /* em pé: nome e botão mais perto do topo, e o começo do tutorial já aparece */
 @media(orientation:portrait){
   .capa{min-height:0}
+  .capa picture{bottom:auto;height:min(120vw,62svh)}
+  .capa picture::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(#1c0b2800,#1c0b28)}
+  .capa picture img{object-position:62% 50%}
   .chamada{padding-block:clamp(120px,32svh,420px) 32px}
 }
 /* celular deitado: o botão do desafio cabe na primeira tela */

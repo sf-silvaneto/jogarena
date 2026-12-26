@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #173 | Artes grandes refeitas em 2560 px, com cenas de partida, na página inicial e na de cada jogo; Dúvidas e outros títulos de uma palavra em cor |
 | 2026-12-26 | #171 | Página inicial: coração em cada miniatura e trailer de uma partida de verdade ao passar o mouse; rodapé só com os direitos e o autor, que abre em outra aba; revisão de nomes antigos e cores |
 | 2026-12-26 | #169 | Aviso de erro em vermelho e confirmação em verde; textos com cores por papel e letra feita para leitura; títulos com a parte principal em cor; nas frases "nome: valor", o nome em branco forte e o resto apagado, também na abertura dos jogos; tema claro lilás, com o rosto do logo visível; Tempo de jogo mais fácil de ler |
 | 2026-12-26 | #167 | Com a letra do navegador em dobro, a linha de pontos do ranking não passa mais da tela em celular estreito |

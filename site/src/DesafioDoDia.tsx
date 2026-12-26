@@ -11,7 +11,7 @@ export function ChamadaFinal() {
   const arte = falta ? proximo.id : melhor?.jogo.id ?? proximo.id; // a cena é a do jogo de que o texto fala
   return (
     <section className="faixa final com-arte" data-jogo={arte}>
-      <img src={`/img/${arte}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
+      <img src={`/img/${arte}-arte.webp`} alt="" width={1600} height={900} loading="lazy" />
       <div>
         <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
         {!falta && melhor && <p><Par nome="Sua melhor marca de hoje">{lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</Par></p>}

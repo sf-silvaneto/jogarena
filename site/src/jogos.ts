@@ -64,3 +64,6 @@ export function montarAlbum(todos: Jogo[], favoritos: string[], naFrente: string
   const vagas = numerados.flatMap(({ jogo, numero }) => (jogo.situacao === 'em-breve' && !aparelho && !tipo && achou(jogo.nome, jogo.genero) ? [{ jogo, numero }] : []));
   return { prontos, vagas };
 }
+
+/** A arte em dois tamanhos: o navegador baixa a grande (2560 px) só em tela grande ou muito nítida. */
+export const tamanhosDaArte = (arte: string) => `${arte}.webp 1600w, ${arte}-grande.webp 2560w`;
