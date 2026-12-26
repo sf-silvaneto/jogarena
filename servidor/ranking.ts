@@ -25,12 +25,15 @@ export interface RespostaRanking { ligado: boolean; mais: boolean; lista: Linha[
 /** Conta sem uso e pessoa do ranking sem enviar pontos por um ano são apagadas. */
 const DIAS_DE_CONTA = 365;
 const TAMANHO_DA_LISTA = 50;
+/** No geral, a partir daqui o resultado é alto: uma vez e meia a meta do dia. */
+const VALOR_ALTO = 150;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600, entrar: 300, salvar: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 100, trocas: 5 };
-/** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma escola, mas não uma lista inventada.
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, entrar: 300, salvar: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 40, trocas: 5, altas: 15, jogadas: 60 };
+/** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma turma, mas não a lista inteira.
+ * "altas" são pessoas com resultado alto: as que passarem disso esperam uma pessoa conferir. "jogadas" é quanto uma conexão soma em cada jogo; o resto não conta.
  * "trocas" é de cada pessoa, e não da conexão: quantas vezes o nome muda no ranking em um dia. Os Termos citam o número. */
-const POR_DIA = new Set<keyof typeof LIMITES>(['nomes', 'trocas']);
+const POR_DIA = new Set<keyof typeof LIMITES>(['nomes', 'trocas', 'altas', 'jogadas']);
 const CHEIO: Partial<Record<keyof typeof LIMITES, string>> = {
   nomes: 'Muita gente já entrou hoje no ranking por esta conexão. Tente amanhã ou por outra internet.',
   trocas: 'Você já trocou de nome 5 vezes hoje no ranking. Use o nome que está na lista ou tente amanhã.',
@@ -115,8 +118,8 @@ export function rede(ip: string): string {
   return grupos.slice(0, 4).map(g => g.replace(/^0+(?=.)/, '')).join(':');
 }
 
-/** Conta os envios da conexão sem guardar o IP: só um resumo que perde o sentido quando o sal do dia some. */
-export async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number, quem?: string): Promise<void> {
+/** De quem é a conta, sem guardar o IP: só um resumo que perde o sentido quando o sal do dia some. */
+async function chaveDoLimite(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number, quem?: string, detalhe = ''): Promise<string> {
   const dia = diaDeHoje(agora);
   let sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   if (!sal) {
@@ -137,9 +140,23 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
     sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   }
   const hora = POR_DIA.has(tipo) ? 0 : Math.floor(agora / 3_600_000), ip = quem ?? rede(request.headers.get('cf-connecting-ip') ?? 'local');
-  const chave = (await resumo(`${sal?.sal}|${ip}|${tipo}|${hora}`)).slice(0, 32);
-  const r = await banco.prepare('INSERT INTO limites (dia, chave, vezes) VALUES (?, ?, 1) ON CONFLICT (dia, chave) DO UPDATE SET vezes = vezes + 1 RETURNING vezes').bind(dia, chave).first<{ vezes: number }>();
-  if ((r?.vezes ?? 0) > LIMITES[tipo]) throw new Falha(429, 'limite', CHEIO[tipo] ?? 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
+  return (await resumo(`${sal?.sal}|${ip}|${tipo}|${hora}|${detalhe}`)).slice(0, 32);
+}
+/** Conta mais um, se ainda couber. Cheio, não grava nada: insistir não gasta o que o banco aceita gravar por dia. */
+async function contar(banco: Banco, chave: string, tipo: keyof typeof LIMITES, agora: number): Promise<boolean> {
+  return !!(await banco.prepare(`INSERT INTO limites (dia, chave, vezes) VALUES (?, ?, 1) ON CONFLICT (dia, chave) DO UPDATE SET vezes = vezes + 1 WHERE vezes < ${LIMITES[tipo]} RETURNING vezes`).bind(diaDeHoje(agora), chave).first());
+}
+/** Falso quando a conexão já chegou ao teto. `detalhe` separa as contas, como uma por jogo. */
+export const cabe = async (banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number, detalhe?: string): Promise<boolean> =>
+  contar(banco, await chaveDoLimite(banco, request, tipo, agora, undefined, detalhe), tipo, agora);
+/** Se este resultado alto entra direto. Conta pessoas, e não envios: quem já entrou hoje continua melhorando. */
+async function altaEntra(banco: Banco, request: Request, agora: number, quem: string): Promise<boolean> {
+  const minha = await chaveDoLimite(banco, request, 'altas', agora, undefined, quem);
+  if (await banco.prepare('SELECT 1 AS ja FROM limites WHERE dia = ? AND chave = ?').bind(diaDeHoje(agora), minha).first()) return true;
+  return (await cabe(banco, request, 'altas', agora)) && contar(banco, minha, 'altas', agora);
+}
+export async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number, quem?: string): Promise<void> {
+  if (!(await contar(banco, await chaveDoLimite(banco, request, tipo, agora, quem), tipo, agora))) throw new Falha(429, 'limite', CHEIO[tipo] ?? 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
 }
 
 /** Os períodos do ranking em que o dia cai, com o primeiro e o último dia de cada um. */
@@ -201,7 +218,8 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   else if (antes.apelido !== apelido) await limitar(banco, request, 'trocas', agora, quem);
 
   await aceitarConferidas(banco);
-  const situacao = suspeita(p.jogo, pontos, segundos) ? 'suspeita' : 'valida';
+  const valor = valorNoGeral(p.jogo, p.dia, pontos);
+  const situacao = suspeita(p.jogo, pontos, segundos) || (valor >= VALOR_ALTO && !(await altaEntra(banco, request, agora, quem))) ? 'suspeita' : 'valida';
   let marcada: { results: unknown[] } | undefined;
   try {
     // Junto: gravar os pontos e gastar a partida. Fica o melhor resultado do dia em cada jogo; o que a moderação removeu não volta.
@@ -213,7 +231,7 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
         SELECT dia, jogo, ?, ?, ?, ?, ?, ? FROM rodadas WHERE id = ? AND usada = 0
         ON CONFLICT (jogador, dia, jogo) DO UPDATE SET pontos = excluded.pontos, valor = excluded.valor, segundos = excluded.segundos, quando = excluded.quando, situacao = excluded.situacao
         WHERE (excluded.situacao = 'valida' AND resultados.situacao = 'suspeita') OR (excluded.situacao = resultados.situacao AND excluded.pontos > resultados.pontos)`)
-        .bind(quem, pontos, valorNoGeral(p.jogo, p.dia, pontos), segundos, agora, situacao, partida),
+        .bind(quem, pontos, valor, segundos, agora, situacao, partida),
       banco.prepare('UPDATE rodadas SET usada = 1 WHERE id = ? AND usada = 0 RETURNING id').bind(partida),
       ...refazer(banco, quem, p.dia),
     ]);

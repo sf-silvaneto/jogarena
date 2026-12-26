@@ -1,7 +1,7 @@
 // Mais jogados: quantas partidas de cada jogo começaram, por período. Nada aqui diz quem jogou.
 import { IDS } from '../jogos/cadastro.ts';
 import { chaves, PERIODOS, type Periodo } from './periodos.ts';
-import { atender, diaDeHoje, Falha, lerCorpo, limitar, responder } from './ranking.ts';
+import { atender, cabe, diaDeHoje, Falha, lerCorpo, responder } from './ranking.ts';
 
 export { chaves, type Periodo };
 export interface Jogadas { jogo: string; vezes: number }
@@ -12,7 +12,8 @@ const vazio = (): Record<Periodo, Jogadas[]> => ({ hoje: [], semana: [], mes: []
 export const contarJogada = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), { jogo } = await lerCorpo(request);
   if (!IDS.some(j => j === jogo)) throw new Falha(400, 'jogo', 'Jogo desconhecido.');
-  await limitar(banco, request, 'jogadas', agora);
+  // Uma conexão soma até um tanto por dia em cada jogo. Passou disso, a partida segue igual e só não entra na conta.
+  if (!(await cabe(banco, request, 'jogadas', agora, jogo as string))) return responder({ ligado: true });
   const dia = diaDeHoje(agora);
   await banco.batch([
     ...Object.values(chaves(dia)).map(p => banco.prepare('INSERT INTO jogadas (periodo, jogo, vezes) VALUES (?, ?, 1) ON CONFLICT (periodo, jogo) DO UPDATE SET vezes = vezes + 1').bind(p, jogo as string)),

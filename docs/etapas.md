@@ -99,6 +99,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Revisão geral: sobras de código removidas (#150)
 - [x] Avisos antes de jogar, conforto para todos os jogos, anúncios para leitor de tela e nomes atuais nos endereços (#156)
 - [x] Pontos médios e pequenos da análise do site: textos, regras, navegação e avisos (#156)
+- [x] Limites do servidor revistos no ranking e na contagem (#159)
 - [x] Perfis no mesmo aparelho, nomes atuais também por dentro e prazos nos termos (#158)
 - [x] Telas dos quatro jogos em um lugar só (#152)
 - [x] Nome, cor e textos de cada jogo em um arquivo só (#153)
