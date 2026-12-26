@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useSincronia, useTemConta } from './conta';
+import { Logo } from './Logo';
 import { escolherTema, useTema } from './tema';
 
 function BotaoTema() {
@@ -20,12 +21,9 @@ export function Topo({ atual }: { atual?: Atual }) {
   const tem = useTemConta(), avatar = useMeuAvatar();
   useSincronia();
   return (
-    <header className="topo">
+    <header className={`topo${atual === 'jogos' ? ' sobre-arte' : ''}`}>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
-      <a className="marca" href="/" translate="no">
-        <img src="/icone.svg" alt="" width={40} height={40} />
-        jogarena
-      </a>
+      <a className="marca" href="/" translate="no"><Logo /></a>
       <nav aria-label="Principal">
         <a className="so-largo so-amplo" href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
         <a className="so-largo" href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
@@ -62,7 +60,7 @@ export function Rodape() {
   return (
     <footer className="faixa rodape">
       <div>
-        <p className="assina" translate="no">jogarena</p>
+        <p className="assina"><Logo /></p>
         <p>Jogos grátis de navegador, feitos no Brasil.</p>
       </div>
       <nav aria-label="Rodapé">
@@ -74,5 +72,18 @@ export function Rodape() {
         ))}
       </nav>
     </footer>
+  );
+}
+
+/** O alto das páginas de dentro: título, uma frase e um desenho. */
+export function Cabeca({ titulo, texto, arte }: { titulo: string; texto: ReactNode; arte: ReactNode }) {
+  return (
+    <div className="cabeca">
+      <div>
+        <h1>{titulo}</h1>
+        <p>{texto}</p>
+      </div>
+      <div className="cabeca-arte" aria-hidden="true">{arte}</div>
+    </div>
   );
 }

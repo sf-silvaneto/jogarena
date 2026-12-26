@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useMontado } from './aparelho';
 import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { useGuardado } from './desafio';
 import { useJogar } from './hoje';
@@ -94,23 +93,5 @@ export function Album() {
         {vagas.map(({ jogo, numero }) => <Vaga key={jogo.id} jogo={jogo} numero={numero} />)}
       </ul>
     </section>
-  );
-}
-
-/** O último jogo aberto neste aparelho. */
-export function Continuar() {
-  const ultimo = useGuardado('jogarena.ultimo'), montado = useMontado(), jogar = useJogar();
-  const jogo = jogos.find((j): j is JogoPronto => j.situacao === 'pronto' && j.id === ultimo);
-  const recorde = Number(useGuardado(jogo?.chaveRecorde ?? '')) || 0;
-  // Até o React assumir, guarda o lugar para quem já jogou (public/tema.js marca a página), e o convite não pula.
-  if (!montado) return <div className="espera-continuar" />;
-  if (!jogo) return null;
-  const { desafio, link } = jogar(jogo);
-  return (
-    <a className={jogo.onde.celular ? 'continuar' : 'continuar so-computador'} {...link}>
-      <img src={jogo.imagem} alt="" width={72} height={54} />
-      <span>{desafio ? 'Desafio de hoje em' : 'Partida livre em'} <strong translate="no">{jogo.nome}</strong>{recorde > 0 && <small>Seu recorde: {jogo.lerRecorde(recorde)}</small>}</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-    </a>
   );
 }

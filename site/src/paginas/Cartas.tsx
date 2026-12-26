@@ -4,7 +4,7 @@ import { premioDe } from '../../../jogos/avatar';
 import { useAlbum } from '../guardados';
 import { useSementeDoDia } from '../desafio';
 import { jogos } from '../jogos';
-import { Moldura } from '../Moldura';
+import { Cabeca, Moldura } from '../Moldura';
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const CLASSES = { '': '', prata: ' prata', ouro: ' ouro', 'lendária': ' lendaria' };
@@ -19,8 +19,7 @@ export function Cartas() {
   return (
     <Moldura atual="cartas">
       <main className="faixa cartas" id="conteudo" tabIndex={-1}>
-        <h1>Minhas cartas</h1>
-        <p className="intro">Cada dia do mês tem um bicho brasileiro. Vença um desafio do dia e ele entra no seu álbum. Carta ganha não se perde, e dá para <a href="/progresso/">levar para outro aparelho</a>.</p>
+        <Cabeca titulo="Minhas cartas" texto={<>Cada dia do mês tem um bicho brasileiro. Vença um desafio do dia e ele entra no seu álbum. Carta ganha não se perde, e dá para <a href="/progresso/">levar para outro aparelho</a>.</>} arte={<div className="leque"><img src="/img/cartas/arara.svg" alt="" width={200} height={200} /><img src="/img/cartas/onca.svg" alt="" width={200} height={200} /><img src="/img/cartas/tucano.svg" alt="" width={200} height={200} /></div>} />
         <section className="mes" aria-labelledby="mes">
           <h2 id="mes">Álbum de {data ? MESES[data.mes - 1] : 'hoje'}</h2>
           <p className="conta-do-mes"><strong>{tem} de {tamanho}</strong> bichos neste mês</p>

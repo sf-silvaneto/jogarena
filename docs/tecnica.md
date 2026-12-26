@@ -54,9 +54,12 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 | `jogos.ts` | Cadastro dos jogos. Jogo novo entra aqui e vira um quadradinho |
 | `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
 | `paginas/` | O conteúdo de cada página |
-| `Moldura.tsx`, `site.css` | Topo, rodapé e estilo |
+| `Moldura.tsx`, `site.css` | Topo, rodapé, alto das páginas de dentro e estilo |
+| `Palco.tsx` | O jogo em tela cheia da página inicial e as miniaturas que o trocam |
+| `DesafioDoDia.tsx` | A carta de hoje, os próximos bichos e o fim da página |
+| `Logo.tsx` | O logo desenhado |
 | `public/aviso.js` | Faixa com "Tentar de novo" quando o programa ou o estilo do site não chega. `cliente.tsx` avisa que abriu |
-| `tema.ts` e `public/tema.js` | Tema claro e escuro. O segundo roda antes de a página aparecer, para não piscar |
+| `tema.ts` e `public/tema.js` | Tema escuro, até a pessoa escolher o claro. O segundo roda antes de a página aparecer, para não piscar |
 | `desafio.ts`, `terras.ts` | Desafio do dia e o que fica guardado no aparelho |
 | `cliente.tsx`, `gerar.tsx` | Entrada no navegador e geração do HTML. O segundo também escreve os dados que o Google lê (schema.org), tirados de `jogos.ts`: só o que a página mostra, sem nota nem número de jogadores |
 

@@ -3,10 +3,11 @@ import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../.
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
+import { Avatar, useMeuAvatar } from '../Avatar';
 import { useSementeDoDia } from '../desafio';
 import { EditorAvatar } from '../EditorAvatar';
 import { jogos, type JogoPronto } from '../jogos';
-import { Moldura } from '../Moldura';
+import { Cabeca, Moldura } from '../Moldura';
 
 const prontos = jogos.filter((j): j is JogoPronto => j.situacao === 'pronto');
 const TOTAL = BICHOS.length + CONQUISTAS.length;
@@ -267,12 +268,12 @@ function Apagar() {
 }
 
 export function Progresso() {
-  const p = useProgresso();
+  const p = useProgresso(), avatar = useMeuAvatar();
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
-        <h1>Meu progresso</h1>
+        <Cabeca titulo="Meu progresso" texto="Seus recordes, suas cartas e o seu avatar, neste aparelho." arte={<Avatar valor={avatar} tamanho={150} />} />
         <Resumo p={p} />
         <EditorAvatar />
         <Conta />

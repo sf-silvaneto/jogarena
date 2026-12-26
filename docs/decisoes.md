@@ -11,6 +11,12 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: visual novo do portal, com um jogo por vez em tela cheia (#128)
+- **Decisão:** entre três desenhos (Palco, Álbum e Vitrine), o dono escolheu ver o Palco. A página inicial mostra um jogo por vez, com a arte grande e o painel no desenho dos menus dos jogos; as miniaturas trocam o jogo. O desafio do dia e o álbum viraram uma coisa só. Cartas, Ranking, Tempo de jogo e Meu progresso ganharam um alto com título e desenho.
+- **Letra e logo:** o dono achou as letras feias e o logo com cara de texto digitado. O portal usa a Rubik em tudo, e o logo é desenhado letra por letra, com o rosto do Caramelo no lugar do "o". Substitui a Londrina Solid no portal; os jogos continuam com ela.
+- **Tema:** o site nasce escuro, como os menus dos jogos, e não segue mais o aparelho. Quem prefere o amarelo escolhe no botão do topo.
+- **Consequência:** o cartão "Jogar de novo" saiu da página inicial, porque o palco já abre no próximo desafio. As cartas que faltam aparecem coloridas, e não mais em cinza; a ganha tem borda amarela. A lista de figurinhas (`Album.tsx`) volta com 10 jogos prontos.
+
 ## 2026-12-26: crédito do original só na página do jogo (#126)
 - **Decisão:** o dono pediu para o rodapé, a página Sobre e os outros textos não citarem os projetos originais. O crédito de cada jogo fica no fim da página dele (`site/src/Creditos.tsx`).
 - **Motivo:** os jogos são separados, e quem lê sobre um não precisa das informações dos outros.

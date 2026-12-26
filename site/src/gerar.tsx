@@ -38,7 +38,7 @@ export function gerar(js: string, css: string[], fontes: string[]): { arquivo: s
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.titulo)}</title>
 <meta name="description" content="${esc(p.descricao)}">
-<meta name="theme-color" content="#ffc933">
+<meta name="theme-color" content="#1c0b28">
 <script src="/tema.js"></script>
 <script src="/aviso.js"></script>
 ${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">

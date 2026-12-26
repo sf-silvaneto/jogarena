@@ -26,7 +26,7 @@ export interface Pagina {
   capaTexto?: string;
 }
 
-const capaDoSite = { capa: 'img/capa-jogarena.jpg', capaTexto: 'Jogarena: um vira-lata caramelo ao lado de uma cena do jogo Defenda o Fogo' };
+const capaDoSite = { capa: 'img/capa-jogarena-2.jpg', capaTexto: 'Jogarena: um vira-lata caramelo ao lado de uma cena do jogo Defenda o Fogo' };
 
 export const paginas: Record<string, Pagina> = {
   inicio: {

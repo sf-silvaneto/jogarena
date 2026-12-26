@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #128 | Visual novo do portal: a página inicial mostra um jogo por vez em tela cheia, no desenho dos menus dos jogos; Cartas, Ranking, Tempo de jogo e Meu progresso ganharam um alto com desenho. Letra Rubik, logo desenhado e site escuro até a pessoa escolher o claro |
 | 2026-12-26 | #126 | O crédito do projeto original de cada jogo saiu do rodapé e da página Sobre e fica no fim da página do próprio jogo |
 | 2026-12-26 | #125 | Abertura, tutorial curto, "Como jogar" e resultado dos quatro jogos no mesmo desenho do menu de pausa, com as telas de carregamento, os avisos de erro e a barra do replay. No computador, o resultado com ranking fica em duas colunas e cabe sem rolar |
 | 2026-12-26 | #123 | Menu de pausa redesenhado nos quatro jogos: fica ao lado da partida, com a cor de cada jogo, ícones, como está a partida e a meta. O volume agora vai de 0 a 100% |
