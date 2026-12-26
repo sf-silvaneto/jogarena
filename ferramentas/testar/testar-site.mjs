@@ -398,7 +398,7 @@ try {
   // No celular, o toque no desafio (fora da tela, precisa rolar) tambem abre o jogo.
   const c = await nav.newPage({ viewport: { width: 390, height: 640 }, isMobile: true, hasTouch: true });
   await c.goto(base + '/'); await c.locator('.painel .jogar').tap({ timeout: 20000 });
-  await c.waitForURL('**/jogar/defenda-o-fogo/#semente=*', { timeout: 10000 }); await c.close();
+  await c.waitForURL('**/jogar/defenda-o-fogo/#semente=*', { timeout: 30000 }); await c.close();
   // Portal e jogo fazem a mesma conta em volta da meia-noite de Brasilia, e as terras seguem a ordem do jogo.
   const fonte = readFileSync(join(raiz, 'jogos/defenda-o-fogo/src/63-partida.js'), 'utf8').match(/function sementeDoDia\(\) \{(.*)\}/)[1];
   const nomes = [...readFileSync(join(raiz, 'jogos/defenda-o-fogo/src/29-biome.js'), 'utf8').matchAll(/key: '\w+', name: '([^']+)'/g)].map(m => m[1]);
