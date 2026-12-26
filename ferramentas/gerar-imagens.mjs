@@ -4,14 +4,16 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { escreverCapa } from './capa-de-link.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), img = n => join(raiz, 'public', 'img', n);
 const b64 = (f, t) => `data:${t};base64,${readFileSync(f).toString('base64')}`;
 const nav = await chromium.launch({ channel: 'chrome' });
-async function foto(html, w, h, path, extra = {}) {
+async function foto(html, w, h, path, extra = {}, capa) {
   const p = await nav.newPage({ viewport: { width: w, height: h } });
   await p.setContent(`<style>*{margin:0;box-sizing:border-box}svg{display:block}</style>${html}`);
   await p.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); });
+  if (capa) await escreverCapa(p, capa);
   await p.screenshot({ path, ...extra });
   await p.close();
 }
@@ -28,6 +30,6 @@ await Promise.all([
 .m{position:absolute;left:70px;top:62px;width:400px}.t{position:absolute;left:70px;top:206px;font-size:78px;line-height:1.02}.c{position:absolute;left:112px;bottom:0;width:206px}
 .f{position:absolute;right:56px;top:88px;width:560px;height:454px;border:12px solid #fff;border-radius:22px;box-shadow:0 14px 34px -8px #2b0f3a99;transform:rotate(2deg);object-fit:cover;object-position:42% 12%}</style>
 <p class="m">${largura(readFileSync(img('logo.svg'), 'utf8'), 400)}</p><p class="t">Desafie<br>seus amigos</p><img class="c" src="${b64(img('caramelo.svg'), 'image/svg+xml')}"><img class="f" src="${b64(img('brasa-figurinha.webp'), 'image/webp')}">`, 1200, 630, img('capa-jogarena-2.jpg'), { type: 'jpeg', quality: 84 }),
-  foto(`<img src="${b64(join(raiz, 'public/capa-brasa.jpg'), 'image/jpeg')}" style="width:1200px;height:630px;object-fit:cover;object-position:50% 20%">`, 1200, 630, img('capa-brasa-link.jpg'), { type: 'jpeg', quality: 80 }),
+  foto(`<style>body{background:#1c0b28}</style><img src="${b64(join(raiz, 'public/capa-brasa.jpg'), 'image/jpeg')}" style="width:1200px;height:630px;object-fit:cover;object-position:50% 20%;transform:translateX(200px);mask-image:linear-gradient(90deg,#0000,#000 30%)">`, 1200, 630, img('capa-brasa-link-2.jpg'), { type: 'jpeg', quality: 80 }, { nome: 'Defenda<br>o Fogo', frase: 'Construa torres e passe a onda dos amigos', cor: '#1c0b28' }),
 ]);
 await nav.close();
