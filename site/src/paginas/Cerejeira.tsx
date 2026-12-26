@@ -3,7 +3,7 @@ import { cerejeira } from '../jogos';
 import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { RankingDoJogo } from '../Ranking';
-import { Peso, Selos } from '../Selos';
+import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -64,6 +64,7 @@ export function Cerejeira() {
         <h2>Quanto você consegue derrapar?</h2>
         <a className="botao" href="/jogar/cerejeira/#direto=1">Jogar Drift no Lago</a>
       </section>
+      <ParaPais jogo={cerejeira} />
       <Creditos jogo="cerejeira" />
       <Rodape />
     </>

@@ -3,7 +3,7 @@ import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { brasa } from '../jogos';
 import { RankingDoJogo } from '../Ranking';
-import { Peso, Selos } from '../Selos';
+import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 import { terras } from '../terras';
 
@@ -89,6 +89,7 @@ export function Brasa() {
         <h2>Até que onda você segura?</h2>
         <a className="botao" href="/jogar/brasa/#direto=1">Jogar Defenda o Fogo</a>
       </section>
+      <ParaPais jogo={brasa} />
       <Creditos jogo="brasa" />
       <Rodape />
     </>

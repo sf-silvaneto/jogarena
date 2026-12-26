@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Album } from '../Album';
 import { CartaDoDia, ChamadaFinal } from '../DesafioDoDia';
 import { muitosJogos } from '../jogos';
@@ -6,13 +7,16 @@ import { Moldura } from '../Moldura';
 import { Palco } from '../Palco';
 import { RankingGeral } from '../Ranking';
 
-const perguntas: { p: string; r: string | string[] }[] = [
-  { p: 'É grátis mesmo?', r: 'É. Não precisa de cadastro, e não há compra nem propaganda.' },
-  { p: 'Meu filho pode jogar?', r: ['Não há chat, contato com estranhos nem caixa de recompensa.', 'O ranking é opcional: quem entra mostra o apelido, o avatar e os pontos para todos, e pode apagar quando quiser.', 'Defenda o Fogo tem monstros e combate de fantasia.', 'Drift na Serra e Drift no Lago são corridas de carro sem ninguém na pista.', 'Resgate no Temporal tem relâmpagos fracos, que dá para desligar, e ninguém se fere.', 'Vale jogar uma partida antes e decidir.'] },
-  { p: 'Preciso instalar alguma coisa?', r: 'Não precisa instalar nada: os jogos abrem no navegador. Drift no Lago é só para computador; os outros também funcionam no celular. O peso na página de cada jogo é o que ele usa de internet na primeira vez.' },
-  { p: 'Como desafio um amigo?', r: 'Jogue uma partida e toque em “Desafiar no WhatsApp”. Em Defenda o Fogo, quem receber joga no mesmo mapa e vê a onda a passar. Em Drift na Serra e Drift no Lago, vê os pontos a passar na mesma pista. Em Resgate no Temporal, vê quantos pescadores precisa resgatar.' },
-  { p: 'Como ganho cartas?', r: 'Cada dia do mês tem um bicho brasileiro. Vença um desafio do dia para ganhar o de hoje; cada outro desafio vencido no mesmo dia recupera um que ficou para trás. Conquistas também dão carta e liberam peças para o seu avatar. Nada é sorteado nem vendido.' },
-  { p: 'Meu recorde e minhas cartas ficam salvos?', r: 'Ficam neste navegador. Se você limpar os dados do site, eles somem, então guarde uma cópia: em “Meu progresso”, o boneco no topo, você leva tudo para outro aparelho.' },
+// Valem para qualquer jogo: o que é de um jogo só fica na página dele.
+const perguntas: { p: string; r: ReactNode }[] = [
+  { p: 'Preciso pagar ou me cadastrar?', r: <p>Não. Todos os jogos são grátis, sem compra, assinatura nem propaganda. É só abrir e jogar.</p> },
+  { p: 'Funciona no meu celular?', r: <p>A maioria dos jogos abre no celular e no computador, direto no navegador. A página de cada um, em “Como jogar”, mostra onde ele funciona, os comandos e quanto ele baixa de internet.</p> },
+  { p: 'Como funciona o desafio do dia?', r: <p>Todo dia cada jogo ganha uma meta nova, igual para todo mundo. Você pode tentar quantas vezes quiser até a meia-noite de Brasília. Quem vence ganha uma carta.</p> },
+  { p: 'Como desafio um amigo?', r: <p>Jogue o desafio do dia e toque em “Desafiar no WhatsApp”. A mensagem já vai pronta, com a sua marca. Quem abrir o link joga o mesmo desafio e tenta passar você.</p> },
+  { p: 'Para que servem as cartas?', r: <p>Cada dia do mês tem um bicho brasileiro. O primeiro desafio que você vence no dia dá a carta de hoje, e cada outro recupera uma que ficou para trás. Conquistas também dão carta e liberam peças para o seu avatar. Nada é sorteado nem vendido.</p> },
+  { p: 'Meu nome aparece para os outros?', r: <p>Só se você tocar em “Entrar no ranking”. Nesse caso, todos veem o apelido, o avatar e os pontos. Use um apelido que não diga quem você é. Dá para <a href="/ranking/">apagar tudo</a> quando quiser.</p> },
+  { p: 'Meu filho pode jogar?', r: <><p>O site foi pensado também para menores: não há chat, contato com estranhos nem caixa de recompensa, e o ranking é opcional.</p><p>A página de cada jogo conta, para os pais, o que aparece nele. Jogue uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>.</p></> },
+  { p: 'Troquei de aparelho. Perco tudo?', r: <p>Recordes e cartas ficam no navegador em que você joga. Antes de trocar ou de limpar os dados, abra <a href="/progresso/">Meu progresso</a> e crie um código para levar tudo ao outro aparelho.</p> },
 ];
 
 export function Inicio() {
@@ -36,14 +40,13 @@ export function Inicio() {
           </div>
         </section>
         <section className="faixa duvidas" aria-labelledby="duvidas">
-          <h2 id="duvidas">Dúvidas</h2>
+          <div className="duvidas-ao-lado">
+            <h2 id="duvidas">Dúvidas</h2>
+            <p>Não achou a sua? Escreva para a gente.</p>
+            <a className="botao contorno" href="/contato/">Falar com a Jogarena</a>
+          </div>
           <div>
-            {perguntas.map(({ p, r }) => (
-              <details key={p}>
-                <summary>{p}</summary>
-                {typeof r === 'string' ? <p>{r}</p> : <ul>{r.map(f => <li key={f}>{f}</li>)}</ul>}
-              </details>
-            ))}
+            {perguntas.map(({ p, r }) => <details key={p}><summary>{p}</summary><div>{r}</div></details>)}
           </div>
         </section>
         <ChamadaFinal />

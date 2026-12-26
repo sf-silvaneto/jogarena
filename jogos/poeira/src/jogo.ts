@@ -36,8 +36,8 @@ const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0
 
 document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs
 function semJogo(motivo: string) {
-  const c = $('carga'); c.hidden = false; c.replaceChildren(motivo, document.createElement('br'));
-  const a = document.createElement('a'); a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.append(a);
+  const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 function comecar() {

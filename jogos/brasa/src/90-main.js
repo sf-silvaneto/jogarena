@@ -148,7 +148,7 @@ function quadro(now) {
   _desenho = now;
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
-  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.className = 'saiu'; setTimeout(() => ld.remove(), 400); }
+  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
   if (document.hidden || raw > .25 || G.paused || (G.demo && raw < .04)) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
@@ -202,6 +202,6 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.className = 'falhou', ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.classList.add('falhou'), ld.querySelector('div').innerHTML = '<h2>O jogo não abriu</h2><p>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</p><a href="/">Voltar à Jogarena</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));

@@ -19,6 +19,8 @@ export interface JogoPronto extends Base {
   /** Duas frases: o que se faz e o que faz pontuar ou dá graça. Só sobre o jogo; aparelho e peso ficam na página dele. */
   resumo: string;
   onde: Compatibilidade;
+  /** O que aparece no jogo, para os pais decidirem. Uma ou duas frases. */
+  paraPais: string;
   /** Quanto baixa na primeira visita, em MB. O teste compara com os arquivos montados. */
   peso: number;
   /** Chave do localStorage em que o jogo guarda o melhor resultado, e como ele se le. */
@@ -41,7 +43,8 @@ export const brasa: JogoPronto = {
   detalhes: '/jogos/brasa/',
   resumo: 'Construa torres e não deixe os monstros apagarem o fogo. O desafio traz um mapa novo todo dia.',
   onde: { celular: 'sim', computador: 'sim', controle: 'sim' },
-  peso: 0.3,
+  peso: 0.5,
+  paraPais: 'Tem monstros e combate de fantasia, sem sangue. Os clarões podem ser suavizados no menu de pausa.',
   chaveRecorde: 'brasa.recorde',
   lerRecorde: n => `onda\u00a0${n}`,
 };
@@ -58,6 +61,7 @@ export const poeira: JogoPronto = {
   resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Quanto mais o carro anda de lado, mais pontos.',
   onde: { celular: 'sim', computador: 'sim', controle: 'sim' },
   peso: 0.2,
+  paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista.',
   chaveRecorde: 'poeira.recorde',
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
@@ -74,6 +78,7 @@ export const cerejeira: JogoPronto = {
   resumo: 'Derrape entre o lago, a mata e uma vila com cerejeiras. O carro roda fácil, e quem segura a curva pontua mais.',
   onde: { computador: 'sim', controle: 'sim' },
   peso: 60,
+  paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista.',
   chaveRecorde: 'cerejeira.recorde',
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
@@ -90,6 +95,7 @@ export const marBravo: JogoPronto = {
   resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
   onde: { celular: 'sim', computador: 'sim', controle: 'sim' },
   peso: 0.2,
+  paraPais: 'É um salvamento no mar, e ninguém se fere. Os relâmpagos são fracos e podem ser desligados no menu de pausa.',
   chaveRecorde: 'mar-bravo.recorde',
   lerRecorde: n => `${n} ${n === 1 ? 'pescador' : 'pescadores'}`,
 };

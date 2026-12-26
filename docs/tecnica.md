@@ -55,6 +55,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 | `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
 | `paginas/` | O conteúdo de cada página |
 | `Moldura.tsx`, `site.css` | Topo, rodapé, alto das páginas de dentro e estilo |
+| `Regras.tsx` | Desenho comum de Sobre, Contato, Denúncias, Termos e Privacidade |
 | `Palco.tsx` | O jogo em tela cheia da página inicial e as miniaturas que o trocam |
 | `DesafioDoDia.tsx` | A carta de hoje, os próximos bichos e o fim da página |
 | `Logo.tsx` | O logo desenhado |

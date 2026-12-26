@@ -101,7 +101,7 @@ async function pagina(caminho, nome, viewport) {
       await escolher(n); exigir(await p.locator('.palco h2').textContent() === n && await abre() === `/jogar/${id}/#dia=${hoje}&direto=1` && await p.locator('.elenco [aria-pressed=true]').count() === 1 && await p.locator('.elenco button', { hasText: n }).getAttribute('aria-pressed') === 'true', `${onde}: a miniatura de ${n} nao trocou o palco`);
       await p.waitForFunction(c => { const i = document.querySelector('.palco picture img'); return i.currentSrc.includes(c) && i.complete && i.naturalWidth > 0; }, capa, { timeout: 25000, polling: 100 }).catch(async () => { throw new Error(`${onde}: a arte de ${n} nao apareceu: ${await p.evaluate(() => { const i = document.querySelector('.palco picture img'); return `${i.currentSrc} ${i.complete} ${i.naturalWidth}`; })}`); });
       if (id === 'poeira') await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 5000 });
-      if (id === 'cerejeira') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.painel .peso').filter({ hasText: 'baixa 60 MB' }).count() === 1, `${onde}: Drift no Lago oferecido no aparelho errado, ou sem avisar o peso`);
+      if (id === 'cerejeira') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.palco').getByText(/ MB/).count() === 0, `${onde}: Drift no Lago oferecido no aparelho errado, ou peso fora da pagina do jogo`);
     }
     await escolher('Defenda o Fogo');
   }
@@ -175,7 +175,7 @@ try {
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
   ]);
   nav = comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }));
-  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/brasa/', 'brasa'], ['/jogos/poeira/', 'poeira'], ['/jogos/cerejeira/', 'cerejeira'], ['/jogos/mar-bravo/', 'mar-bravo'], ['/sobre/', 'sobre'], ['/contato/', 'contato'], ['/denuncias/', 'denuncias'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Dois tamanhos por vez: mais rapido, sem sobrecarregar o computador.
   // Pelo total: o de hoje zera se o teste passar pela meia-noite de Brasilia.

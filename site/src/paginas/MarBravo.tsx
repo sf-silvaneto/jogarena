@@ -3,7 +3,7 @@ import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { marBravo } from '../jogos';
 import { RankingDoJogo } from '../Ranking';
-import { Peso, Selos } from '../Selos';
+import { ParaPais, Peso, Selos } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -55,6 +55,7 @@ export function MarBravo() {
         <h2>Quantos pescadores você resgata?</h2>
         <a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar Resgate no Temporal</a>
       </section>
+      <ParaPais jogo={marBravo} />
       <Creditos jogo="mar-bravo" />
       <Rodape />
     </>

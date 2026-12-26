@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: textos do portal sem citar jogos (#136)
+- **Decisão:** rodapé, dúvidas, Sobre, Termos e Privacidade falam do site e não citam nenhum jogo pelo nome. O que é de um jogo só, como peso, aparelho, conteúdo para os pais e créditos, fica na página dele. Contato e Denúncias ganharam página própria.
+- **Motivo:** o portal terá muitos jogos, e cada lista precisaria ser refeita a cada estreia.
+- **Consequência:** jogo novo não mexe mais no rodapé, mas precisa de `paraPais` em `jogos.ts` e das imagens `carga.webp` e `carga-celular.webp`. As regras dos termos e da privacidade não mudaram.
+
 ## 2026-12-26: Drift no Lago em AVIF e modelos em gzip (#134)
 - **Decisão:** as 143 imagens do cenário foram refeitas a partir das originais, em AVIF, cada uma com a menor qualidade que ainda fica tão fiel à original quanto a anterior em cor e textura. Os modelos vão ao ar em gzip, e o jogo abre.
 - **Motivo:** a primeira visita baixava 89 MB. A Cloudflare não comprime modelos 3D.
