@@ -4,7 +4,7 @@ import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, 
 import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
 import { Avatar, useMeuAvatar } from '../Avatar';
-import { useSementeDoDia } from '../desafio';
+import { useGuardado, useSementeDoDia } from '../desafio';
 import { EditorAvatar } from '../EditorAvatar';
 import { jogos, type JogoPronto } from '../jogos';
 import { Cabeca, Moldura } from '../Moldura';
@@ -268,15 +268,15 @@ function Apagar() {
 }
 
 export function Progresso() {
-  const p = useProgresso(), avatar = useMeuAvatar();
+  const p = useProgresso(), avatar = useMeuAvatar(), nome = useGuardado('jogarena.nome');
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
-        <Cabeca titulo="Meu progresso" texto="Seus recordes, suas cartas e o seu avatar, neste aparelho." arte={<Avatar valor={avatar} tamanho={150} />} />
-        <Resumo p={p} />
+        <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu perfil, seus recordes e suas cartas.</> : 'Aqui ficam seu perfil, seus recordes e suas cartas.'} arte={<Avatar valor={avatar} tamanho={150} />} />
         <EditorAvatar />
         <Conta />
+        <Resumo p={p} />
         <Codigo p={p} />
         <Apagar />
       </main>

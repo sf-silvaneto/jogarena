@@ -1,6 +1,6 @@
 // Testa o servidor do ranking sem navegador: regras, trapaca, limites e apagar.
 import { abrirBanco } from './banco-local.mjs';
-import { conferirNome, sortearApelidos } from '../servidor/apelidos.ts';
+import { conferirNome, sortearApelidos } from '../jogos/apelidos.ts';
 import { abrirCodigo, criarCodigo } from '../servidor/codigos.ts';
 import { chaves, contarJogada, JOGOS, verJogadas } from '../servidor/jogadas.ts';
 import { jogos } from '../site/src/jogos.ts';
@@ -23,8 +23,8 @@ try {
   // Sem banco: tudo responde "desligado", sem erro.
   for (const [f, m] of [[verRanking, 'GET'], [comecarPartida, 'POST'], [enviarPontos, 'POST'], [apagarJogador, 'DELETE'], [verJogadas, 'GET'], [contarJogada, 'POST']]) { const r = await pedir(f, {}, { method: m, env: {} }); exigir(r.status === 200 && r.ligado === false, 'sem banco deveria estar desligado'); }
   exigir(sortearApelidos(3000).every(a => conferirNome(a).nome === a), 'apelido sorteado foi recusado');
-  for (const [a, n] of [['  Rei   do Drift ', 'Rei do Drift'], ['João 7', 'João 7'], ['Aviador', 'Aviador'], ['Temporada 7', 'Temporada 7'], ['Culinária', 'Culinária'], ['Computador', 'Computador'], ['Tatu Veloz 24', 'Tatu Veloz 24']]) exigir(conferirNome(a).nome === n, `recusou o nome ${a}`);
-  for (const a of ['Zé', 'x'.repeat(21), 'p0rra', 'caraaalho', 'C-u', 'm e r d a', 'v1ado', 'Admin 1', 'Jogarena', '<b>oi', 'oi@x.com', 'Ana 2010', 'A 11987654321', '12 34', 'Rei 88', 'Р\u0430ulo', 'a\u202eb c', '', null, 7, ['Tatu']]) exigir(conferirNome(a).motivo, `aceitou o nome ${a}`);
+  for (const [a, n] of [['  Rei   do Drift ', 'Rei do Drift'], ['João 7', 'João 7'], ['Aviador', 'Aviador'], ['Temporada 7', 'Temporada 7'], ['Culinária', 'Culinária'], ['Computador', 'Computador'], ['Tatu Veloz 24', 'Tatu Veloz 24'], ...['Pica-Pau 7', 'Pikachu', 'Rei da Pista', 'Analista', 'Enviado', 'Macaco Louco', 'Duda', 'Kaká', 'Yasmin', 'Barbosa', 'Peru Frito', 'Anna Bia', 'Dona Cutia', 'Escolhido', 'Zapeador', 'Picanha', 'Bombeiro', 'Dragão Negro', 'Lula Gigante', 'Cumbuca', 'Sextou', 'Paulo', 'Rolando', 'Bundesliga'].map(x => [x, x])]) exigir(conferirNome(a).nome === n, `recusou o nome ${a}`);
+  for (const a of ['Zé', 'x'.repeat(21), 'p0rra', 'caraaalho', 'C-u', 'm e r d a', 'eu p u t a', 'Karalho', 'V1ad0', 'puuuta', 'B0c3ta', 'mata viado', 'Nazista 7', 'Maconheiro', 'Kuzao', 'Pika 10', 'Fuuuck', 'Staff', 'Ana Silva', 'João Pedro Santos', 'Insta da Bia', 'Zap Zap', 'Escola do Bairro', 'Rei do pcc', 'v1ado', 'Admin 1', 'Jogarena', '<b>oi', 'oi@x.com', 'Ana 2010', 'A 11987654321', '12 34', 'Rei 88', 'Р\u0430ulo', 'a\u202eb c', '', null, 7, ['Tatu']]) exigir(conferirNome(a).motivo, `aceitou o nome ${a}`);
   const tempos = { 5: 24, 10: 86, 15: 155, 20: 240 }; for (const [o, t] of Object.entries(tempos)) exigir(tempoMinimo(+o) < t * .75, `tempo minimo apertado na onda ${o}`);
 
   // Ordem: onda maior primeiro; no empate, quem chegou antes. Vale a melhor do dia.

@@ -33,7 +33,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 | `POST /api/codigo/abrir` | Entrega a cópia a quem tem o código |
 | `DELETE /api/jogador` | Apaga os pontos de quem tem o código do aparelho |
 
-- As regras ficam em `servidor/ranking.ts`, os nomes em `servidor/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
+- As regras ficam em `servidor/ranking.ts`, os nomes em `jogos/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.
 - **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
 - **Onde aparece:** a geral, na página inicial, depois do álbum, e em `/ranking/`, com link no topo, no rodapé e no desafio do dia. Na inicial, dia vazio mostra a semana; sem ninguém na semana, ou se o servidor falhar, fica um aviso com link; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
 - **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
@@ -43,7 +43,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 - **Nos jogos:** `jogos/ranking.ts` e `ranking.css` fazem a tela em Drift na Serra, em Drift no Lago e em Resgate no Temporal; Defenda o Fogo usa `64-ranking.js`. Jogo novo entra em `JOGOS_DO_RANKING` e em `suspeita`.
 - **Tabelas antigas:** `partidas`, `pontos` e `aparencias` eram do ranking só de Defenda o Fogo. O que houver nelas passa sozinho para as novas; podem sair do código em 2027.
 - **Mais jogados:** as regras ficam em `servidor/jogadas.ts`. Cada jogo avisa ao começar a partida (`jogos/contar.ts` e `64-*.js` de Defenda o Fogo), no máximo uma vez por minuto. Jogo novo entra em `JOGOS`; o teste cobra. Começou a contar quando o banco foi ligado.
-- **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, telefone, ano e nome que finge ser do site. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
+- **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, inclusive disfarçada com número, letra repetida ou espaço, telefone, ano, contato, rede social, escola, nome completo e nome que finge ser do site. O perfil usa a mesma regra antes de salvar, e o servidor confere de novo. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
 - **Avatar:** vai junto com a pontuação, fica na tabela `perfis` e some com ela. O servidor só aceita peças que existem em `jogos/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
 - **Limite por conexão:** até 100 pessoas novas por dia, com folga para uma escola. Quem já entrou continua melhorando a marca. Em IPv6, vale a casa inteira (/64).
 - **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Resultado rápido ou alto demais para ser possível (`suspeita`) fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
