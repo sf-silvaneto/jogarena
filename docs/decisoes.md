@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: Cloudflare continua, mesmo pensando em multijogador (#138)
+- **Decisão:** site, login, ranking e banco seguem na Cloudflare por enquanto. Azure e AWS foram comparadas de novo.
+- **Motivo:** os arquivos do site não têm limite de visitas. O plano grátis da Azure para sites para em 100 GB por mês, e o crédito da AWS acaba em até 6 meses.
+- **Consequência:** a Cloudflare ainda não roda partidas ao vivo (Durable Objects) na América do Sul. Placar ao vivo, turnos ou corrida contra fantasma cabem nela; corrida ao vivo, carro contra carro, pede rever e talvez pôr só essa parte em São Paulo, com custo aprovado antes.
+
 ## 2026-12-26: textos do portal sem citar jogos (#136)
 - **Decisão:** rodapé, dúvidas, Sobre, Termos e Privacidade falam do site e não citam nenhum jogo pelo nome. O que é de um jogo só, como peso, aparelho, conteúdo para os pais e créditos, fica na página dele. Contato e Denúncias ganharam página própria.
 - **Motivo:** o portal terá muitos jogos, e cada lista precisaria ser refeita a cada estreia.
