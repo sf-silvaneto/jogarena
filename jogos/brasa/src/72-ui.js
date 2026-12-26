@@ -97,7 +97,7 @@ const UI = (() => {
       if (e.repeat) return; audioGesture(); U.keepAwake(); U.touch = false;
       const k = e.key, jogando = !G.paused && G.phase === 'play' && G.B, marcada = U.gp.active && U.gp.sel >= 0 && G.B ? G.B.pads[U.gp.sel].tower : null;
       if (k >= '1' && k <= '4') { pickKind(TOWER_KINDS[+k - 1]); e.preventDefault(); }
-      else if (SETAS[e.code]) { e.preventDefault(); if (G.paused && !G.demo && SETAS[e.code][1]) MENU.andar(document.getElementById('pausa'), e.code === 'ArrowDown' ? 1 : -1); else if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
+      else if (SETAS[e.code]) { e.preventDefault(); if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
       // Com o menu aberto pelo mouse, o primeiro Enter so mostra qual torre esta marcada.
       else if (k === 'Enter') { e.preventDefault(); if (jogando) { if (U.menu && !U.gp.active) { U.gp.active = true; U.inside = false; } else confirmar(); } }
       else if (k === ' ') { callWave(); e.preventDefault(); }

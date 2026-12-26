@@ -45,15 +45,12 @@ const TELA = (() => {
   const $ = id => document.getElementById(id);
   const T = { aberta: true };
   T.init = () => {
-    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { primeira(); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
-    const primeira = () => TUTORIAL.primeira(jogar, ALBUM.metaDaPartida('brasa', META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0));
+    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto) { primeira(); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const primeira = () => TUTORIAL.primeira(jogar, META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0);
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
-    for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener('keydown', e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && MENU.andar(c, e.key === 'ArrowDown' ? 1 : -1)) { e.preventDefault(); e.stopPropagation(); } });
     $('pausa').addEventListener('keydown', e => { if (!/^(p|m|escape)$/i.test(e.key)) e.stopPropagation(); });
-    let onde = ''; // so o mouse andando escolhe: parado, um menu que muda de altura nao troca o item
-    for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener('pointermove', e => { const antes = onde; onde = e.screenX + ',' + e.screenY; const b = e.pointerType === 'mouse' && antes && antes !== onde && e.target.closest('.p-lista > button, .p-lista > a'); if (b) b.focus({ preventScroll: true }); });
-    RANK.init(); TEMPO.init(); TUTORIAL.init();
+    RANK.init(); TEMPO.init(); setasNasTelas();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
@@ -61,7 +58,7 @@ const TELA = (() => {
     else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('brasa', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
-    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { primeira(); return; }
+    if (HASH.direto && !semTempo && !TUTORIAL.visto) { primeira(); return; }
     if (HASH.direto && !semTempo) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $(semTempo ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };

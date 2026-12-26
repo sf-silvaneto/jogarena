@@ -49,70 +49,9 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <canvas id="hud"></canvas>
 <div id="safe"></div>
 <!--CARGA-->
-<main id="tela" hidden><div>
-  <div class="p-topo">
-    <h1 id="tela-titulo">Defenda o Fogo</h1>
-    <p id="tela-texto">Construa torres, segure as ondas de monstros e não deixe o fogo apagar.</p>
-    <p id="recorde" hidden></p>
-    <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
-<section id="ranking" aria-label="Ranking" hidden>
-<div id="rk-escolha">
-<label for="rk-nome">Seu nome no ranking</label>
-<input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
-<button id="rk-trocar" type="button">Sugerir outro</button>
-<button id="rk-entrar" type="button">Entrar no ranking</button>
-<p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p>
-</div>
-<p id="rk-aviso" role="status"></p>
-<a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a>
-<a id="rk-ver" href="/jogos/brasa/#ranking" hidden>Ver o ranking</a>
-</section>
-  </div>
-  <div class="p-acoes">
-    <div class="p-lista">
-      <button id="jogar" class="p-um" type="button">Jogar</button>
-      <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
-      <button id="como-jogar" type="button">Como jogar</button>
-      <a id="voltar" href="/">Voltar à Jogarena</a>
-    </div>
-    <div class="p-ajustes">
-      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>
-      <div class="p-pe"><p id="tela-tempo" hidden></p></div>
-    </div>
-  </div>
-</div></main>
-<section id="pausa" aria-label="Jogo pausado" hidden><div>
-  <div class="p-lista">
-    <h2>Pausa</h2>
-    <p id="pausa-estado" hidden></p>
-    <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-    <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-    <p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
-    <button id="continuar" class="p-um" type="button">Continuar</button>
-    <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
-    <button id="recomecar" type="button">Recomeçar</button>
-    <button id="encerrar" type="button">Encerrar partida</button>
-    <button id="como-pausa" type="button">Como jogar</button>
-    <a id="sair" href="/">Sair para a Jogarena</a>
-  </div>
-  <div class="p-ajustes" role="group" aria-label="Opções">
-    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
-    <button id="claroes" class="p-chave" type="button" aria-pressed="false"><span>Clarões mais fracos</span></button>
-    <button id="vibra" class="p-chave" type="button" aria-pressed="true" hidden><span>Vibração</span></button>
-    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="sair-aviso">Se você sair, esta partida termina.</p><p id="pausa-tempo"></p></div>
-  </div>
-</div></section>
-<section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
-  <div class="p-topo">
-    <h2 id="tt-titulo">Como jogar</h2>
-    <p id="tt-meta" hidden></p>
-    <p id="tt-resumo"></p>
-    <ol id="tt-passos"></ol>
-    <dl id="tt-comandos" aria-label="Comandos"></dl>
-    <p id="tt-mais">Na pausa há mais dicas.</p>
-  </div>
-  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
-</div></section>
+<!--ABERTURA-->
+<!--PAUSA-->
+<!--TUTORIAL-->
 <script>/*__THREE__*/</script>
 <script>/*__GAME__*/</script>
 <p id="aviso-tempo" role="status" hidden style="position:fixed;left:50%;top:27%;z-index:8;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 16px;border-radius:12px;background:#1c1226e6;color:#fff;font:600 17px/1.3 Rubik,system-ui,sans-serif;text-align:center;transform:translateX(-50%);pointer-events:none"></p>

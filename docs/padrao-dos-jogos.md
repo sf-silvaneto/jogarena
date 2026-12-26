@@ -35,7 +35,7 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 
 ## 2. Telas
 
-Todas usam `jogos/telas.css`. No computador, o painel fica de um lado e o jogo aparece do outro; no celular em pé, ele sobe de baixo; deitado, vira duas colunas. O jogo só escolhe a cor, em `--pausa` e `--pausa-meio`.
+O conteúdo delas fica em `ferramentas/telas.mjs`, e o desenho, em `jogos/telas.css`: uma mudança ali vale para todos os jogos. A página do jogo só tem as marcas `<!--ABERTURA-->`, `<!--PAUSA-->` e `<!--TUTORIAL-->`, mais `<!--FIM-->` se o resultado tiver tela própria, e a montagem usa `comTelas('<id>')`. No computador, o painel fica de um lado e o jogo aparece do outro; no celular em pé, ele sobe de baixo; deitado, vira duas colunas. O jogo só escolhe a cor, em `--pausa` e `--pausa-meio`.
 
 ### Carregamento
 
@@ -239,7 +239,7 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 
 ## Onde cadastrar
 
-`npm run testar` lê esta tabela e reclama do arquivo que não cita algum jogo pronto. Mudou o lugar de um cadastro? Mude aqui. Defenda o Fogo tem duas exceções, anotadas no teste.
+`npm run testar` lê esta tabela e reclama do arquivo que não cita algum jogo pronto. Mudou o lugar de um cadastro? Mude aqui. Defenda o Fogo tem uma exceção, anotada no teste.
 
 <!-- cadastro: ferramentas/testar-docs.mjs lê as linhas até o fim da tabela -->
 
@@ -255,6 +255,7 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 | `ferramentas/partes.mjs` | O teste em uma das partes que o GitHub roda |
 | `ferramentas/testar.mjs` | O teste na lista completa |
 | `ferramentas/tela-de-carga.mjs` | Nome, cor e quatro dicas |
+| `ferramentas/telas.mjs` | Textos da abertura, da pausa e do resultado, e as opções do jogo |
 | `ferramentas/tutorial-visto.mjs` | Tutorial já visto, para os outros testes |
 | `ferramentas/testar-tutorial.mjs` | Conferência do tutorial |
 | `ferramentas/testar-album.mjs` | Regras do desafio e das conquistas |
@@ -262,7 +263,6 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 | `ferramentas/testar-api.mjs` | Ranking e contagem no servidor |
 | `ferramentas/testar-site.mjs` | Página, aviso de licença e contagens |
 | `jogos/tutoriais.json` | Textos do tutorial |
-| `jogos/tutorial.ts` | O jogo no tipo aceito |
 | `jogos/album.ts` | `Jogo`, `METAS`, `CONQUISTAS`, `desafioDe`, `lerValor`, `metaDaPartida`, convites e `fraseDoResultado` |
 | `jogos/progresso.ts` | Maior recorde que faz sentido, em `TETOS` |
 | `servidor/jogadas.ts` | Contagem de partidas |
@@ -309,7 +309,6 @@ Também precisam de atenção, mas o teste não cobra um por um:
 | --- | --- | --- | --- |
 | 1 | Um cadastro só: `jogos/<id>/jogo.json` com nome, cor, unidade, metas e tetos, lido por todos os arquivos | Hoje são mais de 25 lugares, e nomes repetidos em vários | Grande |
 | 2 | `npm run novo-jogo <id>`: cria pasta, telas, montagem, teste e ficha a partir de um modelo vazio | O começo de todo jogo é copiar e apagar | Médio, melhor depois da 1 |
-| 3 | HTML das telas em um arquivo comum, como já é o CSS | Mudança na pausa é feita em quatro lugares | Médio |
 | 4 | Tirar `tempo.ts` de `jogos/poeira/src/` e pôr em `jogos/` | Dois jogos dependem da pasta de outro | Pequeno |
 | 5 | Testar só o jogo alterado em cada PR, e todos na `main` | O teste cresce a cada jogo | Médio, com uns 8 jogos |
 | 6 | Esperas maiores nos testes do GitHub (as fotos já foram resolvidas na #144) | Falhas sem defeito atrasam a publicação | Pequeno |
