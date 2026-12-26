@@ -27,9 +27,14 @@ const DIAS_DE_CONTA = 365;
 const TAMANHO_DA_LISTA = 50;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600, entrar: 300, salvar: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 100 };
-/** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma escola, mas não uma lista inventada. */
-const POR_DIA = new Set<keyof typeof LIMITES>(['nomes']);
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, jogadas: 600, entrar: 300, salvar: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 100, trocas: 5 };
+/** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma escola, mas não uma lista inventada.
+ * "trocas" é de cada pessoa, e não da conexão: quantas vezes o nome muda no ranking em um dia. Os Termos citam o número. */
+const POR_DIA = new Set<keyof typeof LIMITES>(['nomes', 'trocas']);
+const CHEIO: Partial<Record<keyof typeof LIMITES, string>> = {
+  nomes: 'Muita gente já entrou hoje no ranking por esta conexão. Tente amanhã ou por outra internet.',
+  trocas: 'Você já trocou de nome 5 vezes hoje no ranking. Use o nome que está na lista ou tente amanhã.',
+};
 
 /** A mesma conta existe em site/src/desafio.ts e em jogos/brasa/src/63-partida.js. */
 export const diaDeHoje = (agora: number) => Math.floor((agora - 3 * 3_600_000) / 86_400_000);
@@ -111,7 +116,7 @@ export function rede(ip: string): string {
 }
 
 /** Conta os envios da conexão sem guardar o IP: só um resumo que perde o sentido quando o sal do dia some. */
-export async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number): Promise<void> {
+export async function limitar(banco: Banco, request: Request, tipo: keyof typeof LIMITES, agora: number, quem?: string): Promise<void> {
   const dia = diaDeHoje(agora);
   let sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   if (!sal) {
@@ -131,10 +136,10 @@ export async function limitar(banco: Banco, request: Request, tipo: keyof typeof
     ]);
     sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   }
-  const hora = POR_DIA.has(tipo) ? 0 : Math.floor(agora / 3_600_000), ip = rede(request.headers.get('cf-connecting-ip') ?? 'local');
+  const hora = POR_DIA.has(tipo) ? 0 : Math.floor(agora / 3_600_000), ip = quem ?? rede(request.headers.get('cf-connecting-ip') ?? 'local');
   const chave = (await resumo(`${sal?.sal}|${ip}|${tipo}|${hora}`)).slice(0, 32);
   const r = await banco.prepare('INSERT INTO limites (dia, chave, vezes) VALUES (?, ?, 1) ON CONFLICT (dia, chave) DO UPDATE SET vezes = vezes + 1 RETURNING vezes').bind(dia, chave).first<{ vezes: number }>();
-  if ((r?.vezes ?? 0) > LIMITES[tipo]) throw new Falha(429, 'limite', POR_DIA.has(tipo) ? 'Muita gente já entrou hoje no ranking por esta conexão. Tente amanhã ou por outra internet.' : 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
+  if ((r?.vezes ?? 0) > LIMITES[tipo]) throw new Falha(429, 'limite', CHEIO[tipo] ?? 'Muitos envios desta conexão. Tente de novo daqui a uma hora.');
 }
 
 /** Os períodos do ranking em que o dia cai, com o primeiro e o último dia de cada um. */
@@ -191,7 +196,9 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   const dono = await banco.prepare('SELECT 1 AS ja FROM perfis WHERE apelido = ? AND jogador <> ?').bind(apelido, quem).first();
   const nomeOcupado = () => new Falha(409, 'apelido-ocupado', 'Esse nome já é de alguém no ranking. Escolha outro.');
   if (dono) throw nomeOcupado();
-  if (!(await banco.prepare('SELECT 1 AS ja FROM perfis WHERE jogador = ?').bind(quem).first())) await limitar(banco, request, 'nomes', agora);
+  const antes = await banco.prepare('SELECT apelido FROM perfis WHERE jogador = ?').bind(quem).first<{ apelido: string }>();
+  if (!antes) await limitar(banco, request, 'nomes', agora);
+  else if (antes.apelido !== apelido) await limitar(banco, request, 'trocas', agora, quem);
 
   await aceitarConferidas(banco);
   const situacao = suspeita(p.jogo, pontos, segundos) ? 'suspeita' : 'valida';

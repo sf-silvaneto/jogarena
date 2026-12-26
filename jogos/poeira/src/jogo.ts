@@ -112,7 +112,7 @@ function comecar() {
   }
 
   // --- partida
-  function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
+  function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
     zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira'); ranking.comecar(DIA);
@@ -120,14 +120,14 @@ function comecar() {
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   const ranking = criarRanking('poeira', $('ganhou'));
-  let ultimoNumero = 0, vale = false;
+  let ultimoNumero = 0, vale = false, maiorCombo = 1;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [];
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio da volta. */
   function guardarPontos() {
     const r = volta.result, novo = r.points > recorde; if (novo) { recorde = r.points; gravar('poeira.recorde', String(recorde)); }
-    const premio = registrar('poeira', r.points, vale ? DIA : null); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
+    const premio = registrar('poeira', r.points, vale ? DIA : null, { volta: Number(volta.finished), combo: maiorCombo, metros: r.distance }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'corrida' && volta.result.points > 0) guardarPontos(); };
   function terminar() {
@@ -228,7 +228,7 @@ function comecar() {
   function passo() {
     anterior = { ...car };
     if (fase === 'corrida') {
-      const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i); volta.advance(car, bateu); comentar();
+      const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i); volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); comentar();
       if (car.recovered) recado('Era para o outro lado', 1.6);
       mostrarAvisoDoTempo(avisoDoTeto(volta.ticks * step));
       if (volta.finished || volta.ticks * step >= TETO) terminar();

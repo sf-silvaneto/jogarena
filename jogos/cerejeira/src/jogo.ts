@@ -86,10 +86,14 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   addEventListener('resize', () => { resize(); if (pausado) desenhar(0) })
 
   // --- corrida
+  /** Para as conquistas: o maior multiplicador e se o carro encostou ou voltou para a pista. */
+  let maiorCombo = 1, bateu = false
   function zerar(s = largada) {
     car = spawn(s)
     previous = { ...car }
     lap = new Lap(s)
+    maiorCombo = 1
+    bateu = false
     gravacao = new Gravacao()
     elapsed = giro = 0
     keys.clear()
@@ -115,6 +119,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     car = Object.assign(spawn(car.s), { mudLeft, mudRight, recovered: true })
     if (lap.ticks) gravacao.saltar(car)
     lap.advance(car, true)
+    bateu = true
     previous = { ...car }
     dust.clear()
   }
@@ -126,6 +131,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     if (!robo && !lap.ticks && !input.throttle && !input.brake && !input.nitro) return
     const antes = previous = { ...car }, hit = drive(car, input)
     lap.advance(car, hit)
+    maiorCombo = Math.max(maiorCombo, lap.combo)
+    bateu ||= hit || !!car.recovered
     gravacao.gravar(antes, input, placar)
     if (car.recovered) { previous = { ...car }; dust.clear() }
     mostrarAvisoDoTempo(avisoDoTeto(lap.ticks * step))
@@ -153,7 +160,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   function guardarPontos() {
     const r = lap.result, novo = r.points > recorde
     if (novo) { recorde = r.points; gravar('cerejeira.recorde', String(recorde)) }
-    const premio = registrar('cerejeira', r.points, vale ? DIA : null)
+    const premio = registrar('cerejeira', r.points, vale ? DIA : null, { volta: Number(lap.finished), combo: maiorCombo, limpa: lap.finished && !bateu ? r.points : 0 })
     ganhas = premio.novas = [...ganhas, ...premio.novas]
     return { r, novo, premio }
   }

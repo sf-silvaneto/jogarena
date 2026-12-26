@@ -107,3 +107,4 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | 2026-12-26 | #119 | A nitidez volta a subir também em tela de 60 Hz |
 | 2026-12-26 | #123 | Menu de pausa redesenhado ao lado da corrida, com os pontos, a meta e volume de 0 a 100% |
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
+| 2026-12-26 | #142 | Sete conquistas com níveis: volta completa, x3 e metros derrapando passam a contar |

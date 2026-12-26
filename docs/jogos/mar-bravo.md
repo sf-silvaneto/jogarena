@@ -152,3 +152,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-26 | #119 | Conta das ondas e do rastro mais leve, com a mesma imagem; em aparelho lento, a nitidez cai menos e volta quando sobra folga |
 | 2026-12-26 | #123 | Menu de pausa redesenhado ao lado do mar, com os pescadores, a meta e volume de 0 a 100% |
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
+| 2026-12-26 | #142 | Sete conquistas com níveis: barco cheio e entrega nos últimos 10 segundos passam a contar |

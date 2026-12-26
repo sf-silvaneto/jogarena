@@ -9,16 +9,18 @@ export const PARTES = {
   fundo: [
     { id: 'uva', nome: 'Uva' }, { id: 'goiaba', nome: 'Goiaba' }, { id: 'ceu', nome: 'Céu' }, { id: 'folha', nome: 'Folha' },
     { id: 'fogueira', nome: 'Fogueira', carta: 'brasa-5' }, { id: 'serra', nome: 'Serra', carta: 'poeira-bronze' }, { id: 'mar', nome: 'Mar', carta: 'mar-bronze' },
-    { id: 'petalas', nome: 'Pétalas', carta: 'cerejeira-bronze' }, { id: 'noite', nome: 'Noite estrelada', carta: 'desafio-10' }, { id: 'mata', nome: 'Mata', carta: 'mes-10' },
+    { id: 'petalas', nome: 'Pétalas', carta: 'cerejeira-bronze' }, { id: 'noite', nome: 'Noite estrelada', carta: 'desafio-10' }, { id: 'mata', nome: 'Mata', carta: 'mes-10' }, { id: 'confete', nome: 'Confete', carta: 'desafio-50' }, { id: 'pista', nome: 'Pista', carta: 'poeira-metros' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' },
     { id: 'chama', nome: 'Chama', carta: 'brasa-10' }, { id: 'oculos', nome: 'Óculos escuros', carta: 'poeira-prata' }, { id: 'marinheiro', nome: 'Boné de marinheiro', carta: 'mar-prata' },
     { id: 'flor', nome: 'Flor de cerejeira', carta: 'cerejeira-prata' }, { id: 'faixa', nome: 'Faixa de ninja', carta: 'dias-7' }, { id: 'coroa', nome: 'Coroa', carta: 'mes-20' },
+    { id: 'elmo', nome: 'Elmo', carta: 'brasa-30' }, { id: 'capacete', nome: 'Capacete de piloto', carta: 'poeira-mestre' }, { id: 'quepe', nome: 'Quepe de capitão', carta: 'mar-lenda' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'tracos', nome: 'Costura', carta: 'tripla' }, { id: 'brasas', nome: 'Brasas', carta: 'brasa-20' }, { id: 'ouro', nome: 'Ouro', carta: 'poeira-ouro' },
     { id: 'ondas', nome: 'Ondas', carta: 'mar-ouro' }, { id: 'rosa', nome: 'Cerejeira', carta: 'cerejeira-ouro' }, { id: 'arco', nome: 'Arco-íris', carta: 'mes-cheio' },
+    { id: 'jardim', nome: 'Jardim', carta: 'cerejeira-mestre' }, { id: 'estrelas', nome: 'Estrelas', carta: 'dono' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

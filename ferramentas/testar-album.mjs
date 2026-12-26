@@ -49,8 +49,27 @@ try {
   // Avatar: cada peca aponta para uma carta que existe, toda conquista libera algo ou e de jogo, e lixo volta ao comeco.
   { const V = await import('../jogos/avatar.ts'), ids = new Set([...A.BICHOS, ...A.CONQUISTAS].map(c => c.id));
     for (const p of Object.values(V.PARTES)) { exigir(!p[0].carta && new Set(p.map(x => x.id)).size === p.length, 'peca inicial presa ou repetida'); for (const x of p) exigir(!x.carta || ids.has(x.carta), `peca sem carta: ${x.id}`); }
-    for (const c of A.CONQUISTAS) exigir(V.premioDe(c.id), `a conquista ${c.id} nao libera nada`);
+    for (const [parte, p] of Object.entries(V.PARTES)) if (parte !== 'bicho') for (const x of p) exigir(!x.carta || V.premioDe(x.carta), `a carta de ${x.id} nao diz o que libera`);
     for (const x of ['', null, 7, 'x.y.z', '<b>', 'a'.repeat(500)]) exigir(V.limparAvatar(x) === 'caramelo.uva.nada.papel', `avatar estranho: ${x}`); exigir(V.limparAvatar('onca.mar.coroa.ouro') === 'onca.mar.coroa.ouro', 'avatar bom mudou'); }
+
+  // Conquistas: cada uma com desenho e nivel, todo jogo do facil ao lendario, e um valor maior nunca em nivel mais facil.
+  { const doJogo = j => A.CONQUISTAS.filter(c => c.jogo === j);
+    for (const c of A.CONQUISTAS) exigir(existsSync(join(raiz, 'public/img/conquistas', c.id + '.svg')) && A.NIVEIS[c.nivel] && c.valor > 0 && (c.jogo || c.mede), `conquista sem desenho, nivel ou alvo: ${c.id}`);
+    for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo', undefined]) { const l = doJogo(j); exigir(l.length >= 7 && [1, 2, 3, 4].every(n => l.some(c => c.nivel === n)), `faltam niveis em ${j}`);
+      for (const a of l) for (const b of l) exigir(!(a.mede === b.mede && a.valor < b.valor && a.nivel > b.nivel), `${a.id} e mais facil que ${b.id}, mas tem nivel maior`); }
+    // Os feitos so contam para o jogo da partida, e o andamento nao inventa numero.
+    guardado.clear(); guardado.set('jogarena.album', '{}'); r = A.registrar('poeira', 500, null, { volta: 1, combo: 2.5, metros: 999 }); exigir(r.novas.join() === 'Bandeirada', `feitos da serra: ${r.novas}`);
+    r = A.registrar('poeira', 500, null, { volta: 1, combo: 3, metros: 1000, limpa: 9999, chefes: 9 }); exigir(r.novas.join() === 'Zigue-zague,Pneu fumegante', `feitos trocados de jogo: ${r.novas}`);
+    r = A.registrar('cerejeira', 5000, null, { volta: 1, combo: 1, limpa: 3999 }); exigir(!r.novas.includes('Sem um arranhão') && r.novas.includes('Passeio no lago'), `lago: ${r.novas}`);
+    r = A.registrar('brasa', 6, null, { chefes: 1, abates: 149, limpas: 5 }); exigir(r.novas.join() === 'Fogo aceso,Tombo de chefe,Lampião inteiro', `feitos do fogo: ${r.novas}`);
+    exigir(!album().cartas.explorador, 'sem recorde guardado, tres jogos nao contam'); for (const [j, n] of [['poeira', 18000], ['mar-bravo', 16], ['brasa', 20]]) guardado.set(`${j}.recorde`, String(n));
+    exigir(A.conferirRecordes() && ['explorador', 'dono', 'poeira-ouro', 'mar-ouro', 'brasa-20'].every(c => album().cartas[c]) && !album().cartas['mar-lenda'] && !album().cartas['mar-cheio'], 'os recordes nao deram as cartas de tres jogos');
+    const g = { cartas: { 'desafio-1': 1 }, dias: [1, 2], vencidos: 9, hoje: { dia: 0, jogos: [] }, meses: {} }, perto = A.maisPerto(g, { brasa: 4, cerejeira: 3999 }, 3).map(x => x.c.id); exigir(perto.join() === 'cerejeira-bronze,desafio-10,brasa-5' && !A.maisPerto(g, { cerejeira: 3999 }, 45, 'cerejeira').some(x => x.c.jogo === 'cerejeira'), `as mais perto: ${perto}`);
+    exigir(A.andamento(A.CONQUISTAS.find(c => c.id === 'poeira-combo'), g, {}) === null && A.maisPerto({ ...g, cartas: Object.fromEntries(A.CONQUISTAS.map(c => [c.id, 1])) }, {}, 3).length === 0, 'andamento inventado');
+    exigir(A.fraseDoResultado('brasa', { novas: ['a', 'b', 'c', 'd', 'e'], meta: 0, venceu: false }) === 'Cartas novas: a, b, c e mais 2.', 'a lista de cartas novas ficou comprida');
+    // No mar: barco cheio e entrega no fim do tempo, medidos pela propria regra do jogo.
+    const { Resgate, LUGARES } = await import('../jogos/mar-bravo/src/resgate.ts'), m = new Resgate(7); m.aBordo = LUGARES; m.passo(.1, 0, 0); m.resta = 9; m.aBordo = 1; m.passo(.1, 0, 0); m.aBordo = 2; m.resta = 60; m.passo(.1, 0, 0); exigir(m.cheias === 1 && m.noFim === 1 && m.salvos === LUGARES + 3, `mar: ${m.cheias} ${m.noFim} ${m.salvos}`);
+    guardado.clear(); }
 
   // Recorde antigo vira carta; texto guardado estragado nao quebra; sem acesso ao aparelho, segue na memoria.
   guardado.set('cerejeira.recorde', '12000'); exigir(A.conferirRecordes() && album().cartas['cerejeira-prata'] && !album().cartas['cerejeira-ouro'] && !A.conferirRecordes(), 'o recorde antigo nao virou carta');

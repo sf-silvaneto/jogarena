@@ -19,28 +19,59 @@ export const BICHOS = [
   { id: 'peixe-boi', nome: 'Peixe-boi' }, { id: 'sagui', nome: 'Sagui' }, { id: 'sucuri', nome: 'Sucuri' }, { id: 'cutia', nome: 'Cutia' },
   { id: 'harpia', nome: 'Harpia' }, { id: 'ariranha', nome: 'Ariranha' }, { id: 'urubu-rei', nome: 'Urubu-rei' },
 ]
-export const CONQUISTAS: { id: string; nome: string; como: string; jogo?: Jogo; valor?: number }[] = [
-  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Defenda o Fogo', jogo: 'brasa', valor: 5 },
-  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Defenda o Fogo', jogo: 'brasa', valor: 10 },
-  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Defenda o Fogo', jogo: 'brasa', valor: 20 },
-  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Drift na Serra', jogo: 'poeira', valor: 4000 },
-  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Drift na Serra', jogo: 'poeira', valor: 10000 },
-  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Drift na Serra', jogo: 'poeira', valor: 18000 },
-  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 4000 },
-  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 10000 },
-  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 18000 },
-  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Leve 5 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 5 },
-  { id: 'mar-prata', nome: 'Porto seguro', como: 'Leve 10 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 10 },
-  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Leve 16 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 16 },
-  { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
-  { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
-  { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
-  { id: 'tripla', nome: 'Tarde de jogos', como: 'Vença três desafios no mesmo dia' },
-  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não' },
-  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não' },
-  { id: 'mes-10', nome: 'Bando reunido', como: 'Junte 10 bichos no mesmo mês' },
-  { id: 'mes-20', nome: 'Mata viva', como: 'Junte 20 bichos no mesmo mês' },
-  { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês' },
+/** Do mais facil ao mais dificil. O nivel aparece escrito na carta. */
+export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
+/** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
+ * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
+export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim. */
+export type Feitos = Record<string, number>
+export const CONQUISTAS: Conquista[] = [
+  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Defenda o Fogo', nivel: 1, valor: 5, jogo: 'brasa' },
+  { id: 'brasa-chefe', nome: 'Tombo de chefe', como: 'Derrote um chefe em Defenda o Fogo', nivel: 1, valor: 1, jogo: 'brasa', mede: 'chefes' },
+  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Defenda o Fogo', nivel: 2, valor: 10, jogo: 'brasa' },
+  { id: 'brasa-abates', nome: 'Chuva de flechas', como: 'Derrote 150 monstros em uma partida de Defenda o Fogo', nivel: 2, valor: 150, jogo: 'brasa', mede: 'abates' },
+  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Defenda o Fogo', nivel: 3, valor: 20, jogo: 'brasa' },
+  { id: 'brasa-intacto', nome: 'Lampião inteiro', como: 'Passe as 5 primeiras ondas de Defenda o Fogo sem deixar nenhum monstro chegar ao fogo', nivel: 3, valor: 5, jogo: 'brasa', mede: 'limpas' },
+  { id: 'brasa-chefes', nome: 'Três cabeças', como: 'Derrote 3 chefes na mesma partida de Defenda o Fogo', nivel: 3, valor: 3, jogo: 'brasa', mede: 'chefes' },
+  { id: 'brasa-30', nome: 'Rei da fogueira', como: 'Chegue à onda 30 em Defenda o Fogo', nivel: 4, valor: 30, jogo: 'brasa' },
+  { id: 'poeira-volta', nome: 'Bandeirada', como: 'Complete uma volta em Drift na Serra', nivel: 1, valor: 1, jogo: 'poeira', mede: 'volta' },
+  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Drift na Serra', nivel: 1, valor: 4000, jogo: 'poeira' },
+  { id: 'poeira-combo', nome: 'Zigue-zague', como: 'Emende derrapadas até o x3 em Drift na Serra', nivel: 2, valor: 3, jogo: 'poeira', mede: 'combo' },
+  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Drift na Serra', nivel: 2, valor: 10000, jogo: 'poeira' },
+  { id: 'poeira-metros', nome: 'Pneu fumegante', como: 'Derrape mil metros em uma volta de Drift na Serra', nivel: 3, valor: 1000, jogo: 'poeira', mede: 'metros' },
+  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Drift na Serra', nivel: 3, valor: 18000, jogo: 'poeira' },
+  { id: 'poeira-mestre', nome: 'Volante de ouro', como: 'Faça 28 mil pontos em Drift na Serra', nivel: 4, valor: 28000, jogo: 'poeira' },
+  { id: 'cerejeira-volta', nome: 'Passeio no lago', como: 'Complete uma volta em Drift no Lago', nivel: 1, valor: 1, jogo: 'cerejeira', mede: 'volta' },
+  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Drift no Lago', nivel: 1, valor: 4000, jogo: 'cerejeira' },
+  { id: 'cerejeira-combo', nome: 'Dança das pétalas', como: 'Emende derrapadas até o x3 em Drift no Lago', nivel: 2, valor: 3, jogo: 'cerejeira', mede: 'combo' },
+  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Drift no Lago', nivel: 2, valor: 10000, jogo: 'cerejeira' },
+  { id: 'cerejeira-limpa', nome: 'Sem um arranhão', como: 'Complete a volta de Drift no Lago com 4 mil pontos, sem bater nem voltar para a pista', nivel: 3, valor: 4000, jogo: 'cerejeira', mede: 'limpa' },
+  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Drift no Lago', nivel: 3, valor: 18000, jogo: 'cerejeira' },
+  { id: 'cerejeira-mestre', nome: 'Taça da cerejeira', como: 'Faça 28 mil pontos em Drift no Lago', nivel: 4, valor: 28000, jogo: 'cerejeira' },
+  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Leve 5 pescadores ao farol em Resgate no Temporal', nivel: 1, valor: 5, jogo: 'mar-bravo' },
+  { id: 'mar-cheio', nome: 'Barco cheio', como: 'Leve 4 pescadores de uma só vez em Resgate no Temporal', nivel: 1, valor: 1, jogo: 'mar-bravo', mede: 'cheias' },
+  { id: 'mar-prata', nome: 'Porto seguro', como: 'Leve 10 pescadores ao farol em Resgate no Temporal', nivel: 2, valor: 10, jogo: 'mar-bravo' },
+  { id: 'mar-tarde', nome: 'Em cima da hora', como: 'Entregue alguém no farol com menos de 10 segundos no relógio em Resgate no Temporal', nivel: 2, valor: 1, jogo: 'mar-bravo', mede: 'noFim' },
+  { id: 'mar-frota', nome: 'Lotação total', como: 'Encha o barco e volte ao farol 3 vezes na mesma partida de Resgate no Temporal', nivel: 3, valor: 3, jogo: 'mar-bravo', mede: 'cheias' },
+  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Leve 16 pescadores ao farol em Resgate no Temporal', nivel: 3, valor: 16, jogo: 'mar-bravo' },
+  { id: 'mar-lenda', nome: 'Lenda do farol', como: 'Leve 20 pescadores ao farol em Resgate no Temporal', nivel: 4, valor: 20, jogo: 'mar-bravo' },
+  { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
+  { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
+  { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
+  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não', nivel: 1, valor: 3, mede: 'dias' },
+  { id: 'tripla', nome: 'Tarde de jogos', como: 'Vença três desafios no mesmo dia', nivel: 2, valor: 3, mede: 'noDia' },
+  { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia', nivel: 2, valor: 10, mede: 'vencidos' },
+  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não', nivel: 2, valor: 7, mede: 'dias' },
+  { id: 'mes-10', nome: 'Bando reunido', como: 'Junte 10 bichos no mesmo mês', nivel: 2, valor: 10, mede: 'noMes' },
+  { id: 'reencontro', nome: 'Velho amigo', como: 'Ganhe o mesmo bicho em dois meses diferentes', nivel: 2, valor: 2, mede: 'repetido' },
+  { id: 'quatro', nome: 'Trevo da sorte', como: 'Vença os quatro desafios no mesmo dia. Um deles precisa de computador', nivel: 3, valor: 4, mede: 'noDia' },
+  { id: 'mes-20', nome: 'Mata viva', como: 'Junte 20 bichos no mesmo mês', nivel: 3, valor: 20, mede: 'noMes' },
+  { id: 'dias-30', nome: 'Trinta dias', como: 'Vença desafios em trinta dias, seguidos ou não', nivel: 3, valor: 30, mede: 'dias' },
+  { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
+  { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
+  { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos ou 16 pescadores', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -124,19 +155,39 @@ export function abrirGuardado(texto: string): Guardado {
 const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
-function conquistar(g: Guardado, hoje: number, valores: Partial<Record<Jogo, number>>): string[] {
-  const novas: string[] = [], noMes = (n: number) => Object.values(g.meses).some(m => contarMes(m) >= n)
-  const regras: Record<string, boolean> = { 'desafio-1': g.vencidos >= 1, 'desafio-10': g.vencidos >= 10, dupla: g.hoje.jogos.length >= 2, 'dias-3': g.dias.length >= 3, 'dias-7': g.dias.length >= 7, tripla: g.hoje.jogos.length >= 3,
-    'mes-10': noMes(10), 'mes-20': noMes(20), 'mes-cheio': Object.entries(g.meses).some(([m, n]) => { const t = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(4)), 0)).getUTCDate(); return contarMes(n, t) >= t }) }
+type Marcas = Partial<Record<Jogo, number>>
+const TODOS: Jogo[] = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'], OUROS = ['brasa-20', 'poeira-ouro', 'cerejeira-ouro', 'mar-ouro']
+const recordes = (): Marcas => Object.fromEntries(TODOS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
+/** Os numeros das conquistas que nao sao de um jogo so. */
+function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {
+  const meses = Object.entries(g.meses), cheio = ([m, n]: [string, number]) => { const t = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(4)), 0)).getUTCDate(); return contarMes(n, t) >= t }
+  return { vencidos: g.vencidos, dias: g.dias.length, noDia: g.hoje.jogos.length, noMes: Math.max(0, ...meses.map(([, n]) => contarMes(n))), mesCheio: Number(meses.some(cheio)), colecao: BICHOS.filter(b => g.cartas[b.id]).length,
+    repetido: Math.max(...BICHOS.map((_, i) => vezes(g, i))), jogos: TODOS.filter(j => (r[j] ?? 0) > 0).length, ouros: OUROS.filter(c => g.cartas[c]).length }
+}
+function conquistar(g: Guardado, hoje: number, marcas: Marcas, jogo?: Jogo, feitos: Feitos = {}): string[] {
+  const novas: string[] = [], todas = recordes(); for (const j of TODOS) todas[j] = Math.max(todas[j]!, marcas[j] ?? 0)
   for (const c of CONQUISTAS) {
-    if (g.cartas[c.id] || !(c.jogo ? (valores[c.jogo] ?? 0) >= c.valor! : regras[c.id])) continue
+    if (g.cartas[c.id]) continue
+    // As contas sao refeitas a cada carta geral: "dono" depende das que acabaram de entrar.
+    const tem = !c.jogo ? contas(g, todas)[c.mede!] : !c.mede ? marcas[c.jogo] : c.jogo === jogo ? feitos[c.mede] : 0
+    if (!((tem ?? 0) >= c.valor)) continue
     g.cartas[c.id] = hoje
     novas.push(c.nome)
   }
   return novas
 }
-/** Fim da partida (ou de uma onda). dia: o do desafio, ou null em partida livre. Devolve o que a pessoa acabou de ganhar. */
-export function registrar(jogo: Jogo, valor: number, dia: number | null): Resultado {
+/** Quanto a pessoa ja tem de uma conquista. Nulo quando so da para saber dentro da partida. */
+export function andamento(c: Conquista, g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): number | null {
+  if (g.cartas[c.id]) return c.valor
+  return c.jogo ? (c.mede ? null : Math.min(c.valor, r[c.jogo] ?? 0)) : c.mede === 'noDia' || c.mede === 'mesCheio' ? null : Math.min(c.valor, contas(g, r)[c.mede!] ?? 0)
+}
+/** As que faltam e ja estao mais adiantadas; no comeco, as mais faceis. */
+export function maisPerto(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas, quantas: number, semJogo?: Jogo): { c: Conquista; tem: number }[] {
+  return CONQUISTAS.flatMap((c, i) => { const tem = g.cartas[c.id] || c.jogo === semJogo && semJogo ? null : andamento(c, g, r); return tem === null ? [] : [{ c, tem, i }] })
+    .sort((a, b) => b.tem / b.c.valor - a.tem / a.c.valor || a.c.nivel - b.c.nivel || a.i - b.i).slice(0, quantas).map(({ c, tem }) => ({ c, tem }))
+}
+/** Fim da partida (ou de uma onda). dia: o do desafio, ou null em partida livre. feitos: o que mais aconteceu na partida. Devolve o que a pessoa acabou de ganhar. */
+export function registrar(jogo: Jogo, valor: number, dia: number | null, feitos: Feitos = {}): Resultado {
   const g = carregar(), novas: string[] = [], meta = dia ? desafioDe(jogo, dia).meta : 0, venceu = meta > 0 && valor >= meta
   if (dia) {
     const [d, melhor] = ler(`${jogo}.desafio`).split(':').map(Number)
@@ -155,13 +206,13 @@ export function registrar(jogo: Jogo, valor: number, dia: number | null): Result
       }
     }
   }
-  novas.push(...conquistar(g, dia ?? diaDeHoje(), { [jogo]: valor }))
+  novas.push(...conquistar(g, dia ?? diaDeHoje(), { [jogo]: valor }, jogo, feitos))
   if (novas.length || venceu) salvar(g)
   return { novas, meta, venceu }
 }
 /** Para quem ja tinha recorde antes das cartas. Devolve verdadeiro se algo mudou. */
 export function conferirRecordes(): boolean {
-  const g = carregar(), novas = conquistar(g, diaDeHoje(), { brasa: Number(ler('brasa.recorde')), poeira: Number(ler('poeira.recorde')), cerejeira: Number(ler('cerejeira.recorde')), 'mar-bravo': Number(ler('mar-bravo.recorde')) })
+  const g = carregar(), novas = conquistar(g, diaDeHoje(), recordes())
   if (novas.length) salvar(g)
   return novas.length > 0
 }
@@ -172,6 +223,6 @@ export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
 export function fraseDoResultado(jogo: Jogo, r: Resultado): string {
   const partes: string[] = []
   if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'brasa' ? `chegue à onda ${r.meta}` : jogo === 'mar-bravo' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
-  if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.join(', ')}.`)
+  if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.length > 4 ? `${r.novas.slice(0, 3).join(', ')} e mais ${r.novas.length - 3}` : r.novas.join(', ')}.`)
   return partes.join(' ')
 }

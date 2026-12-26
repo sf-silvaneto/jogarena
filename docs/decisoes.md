@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: conquistas com níveis e esperas entre ações (#142)
+- **Decisão:** 45 conquistas, em quatro níveis: fácil, média, difícil e lendária. Cada jogo tem de 7 a 8, com pelo menos uma de cada nível, e parte delas mede habilidade, e não só pontos. Nenhuma das 21 antigas saiu nem mudou de valor. Só algumas liberam peça de avatar. Salvar o apelido de novo espera 1 minuto, sortear espera 2 segundos, e no ranking cada pessoa troca de nome até 5 vezes por dia.
+- **Motivo:** havia três conquistas por jogo, todas de pontos, com a mesma foto. As esperas evitam toque repetido e troca de nome para confundir o ranking.
+- **Consequência:** os níveis lendários (onda 30, 28 mil pontos e 20 pescadores) são estimativa: o melhor resultado real até agora foi 17.395 pontos na serra. Reveja quando houver mais partidas. As metas do desafio do dia ficaram iguais, porque valem pontos no ranking geral.
+
 ## 2026-12-26: o apelido passa pelo filtro já no perfil (#140)
 - **Decisão:** o apelido só é guardado com o botão Salvar, depois do mesmo filtro do servidor, que ficou em `jogos/apelidos.ts`. Nome terminado em sobrenome comum é recusado.
 - **Motivo:** o perfil guardava qualquer coisa enquanto a pessoa digitava, e menores escrevem o próprio nome.

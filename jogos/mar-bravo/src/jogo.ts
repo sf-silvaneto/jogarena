@@ -149,7 +149,7 @@ function comecar() {
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
   function guardarSalvos() {
     const n = partida!.salvos, novo = n > recorde; if (novo) { recorde = n; gravar('mar-bravo.recorde', String(n)); }
-    const premio = registrar('mar-bravo', n, vale ? DIA : null); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+    const premio = registrar('mar-bravo', n, vale ? DIA : null, { cheias: partida!.cheias, noFim: partida!.noFim }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'jogo' && partida?.salvos) guardarSalvos(); };
   function terminar() {

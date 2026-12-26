@@ -5,7 +5,9 @@ import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
 import { Avatar, useMeuAvatar } from '../Avatar';
 import { useGuardado, useSementeDoDia } from '../desafio';
+import { MaisPerto } from '../Conquistas';
 import { EditorAvatar } from '../EditorAvatar';
+import { useEspera } from '../espera';
 import { jogos, type JogoPronto } from '../jogos';
 import { Cabeca, Moldura } from '../Moldura';
 
@@ -32,6 +34,8 @@ function Resumo({ p }: { p: Dados | null }) {
         <div><dt>Bichos no mês</dt><dd>{doMes}<small> de {data?.tamanho ?? 31}</small></dd></div>
       </dl>
       <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a></p>
+      <h2>Próximas conquistas</h2>
+      <MaisPerto />
       <h2>Recordes</h2>
       <ul className="recordes" role="list">
         {prontos.map(j => (
@@ -146,12 +150,13 @@ async function pedirCodigo(endereco: string, corpo: unknown): Promise<RespostaCo
 const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) ? e.message : SEM_REDE);
 
 function LevarDaqui({ p }: { p: Dados }) {
-  const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [ocupado, setOcupado] = useState(false);
+  const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
   // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
   const reserva = paraCodigo(p), vale = feito && feito.de === reserva ? feito : null;
   async function criar() {
+    if (segura) return;
     setOcupado(true); setRecado('');
-    try { const d = await pedirCodigo('/api/codigo', { progresso: p }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: reserva }); } catch (e) { setRecado(motivo(e)); }
+    try { const d = await pedirCodigo('/api/codigo', { progresso: p }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: reserva }); segurar(); } catch (e) { setRecado(motivo(e)); }
     setOcupado(false);
   }
   async function copiar(texto: string, ok: string) {
@@ -174,7 +179,7 @@ function LevarDaqui({ p }: { p: Dados }) {
             <a className="botao" href={`https://wa.me/?text=${encodeURIComponent(`Meu código da Jogarena: ${vale.codigo}. Abra no outro aparelho: ${location.origin}/progresso/#codigo=${vale.codigo}`)}`} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
             <button type="button" className="simples" onClick={() => void copiar(vale.codigo, 'Código copiado.')}>Copiar</button>
           </>
-        ) : <button type="button" className="botao" disabled={ocupado} onClick={() => void criar()}>{ocupado ? 'Criando…' : 'Criar código'}</button>}
+        ) : <button type="button" className="botao" disabled={ocupado} aria-disabled={segura > 0} onClick={() => void criar()}>{ocupado ? 'Criando…' : segura ? `Novo código em ${segura} s` : 'Criar código'}</button>}
       </p>
       <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu.')}>Copiar reserva que não vence</button></p>
       <p className="recado" role="status">{recado}</p>

@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #142 | 45 conquistas com nível de dificuldade e arte própria, quanto falta para as mais próximas, filtro por jogo em Minhas cartas, espera para sortear e salvar apelido, e até 5 trocas de nome por dia no ranking |
 | 2026-12-26 | #140 | Perfil com Salvar e Sortear no apelido, sorteio do avatar, filtro de nomes mais forte e o login mais perto do topo |
 | 2026-12-26 | #138 | Login opcional com Google aberto, para o progresso valer em todos os aparelhos |
 | 2026-12-26 | #136 | Tela de carregamento com a arte e uma dica de cada jogo; peso só na página do jogo; dúvidas refeitas; rodapé sem lista de jogos; páginas novas de Contato e Denúncias, no mesmo desenho de Sobre, Termos e Privacidade |

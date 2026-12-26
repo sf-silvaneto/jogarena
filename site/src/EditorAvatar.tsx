@@ -3,6 +3,7 @@ import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/apelidos';
 import { abrirAvatar, comoLiberar, fecharAvatar, liberada, PARTES, type Parte } from '../../jogos/avatar';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useGuardado } from './desafio';
+import { useEspera } from './espera';
 import { useAlbum } from './guardados';
 
 const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
@@ -18,14 +19,17 @@ const Dado = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="
 
 function Apelido() {
   const guardado = useGuardado('jogarena.nome'), [rascunho, setRascunho] = useState<string | null>(null), [recado, setRecado] = useState({ texto: '', erro: false });
+  const [segura, segurar] = useEspera('apelido'), [sorteando, sorteou] = useEspera('sortear');
   const escrito = rascunho ?? guardado, mudou = rascunho !== null && rascunho.trim() !== guardado;
   const salvar = (e: FormEvent) => {
     e.preventDefault();
+    if (!mudou) return;
+    if (segura) return setRecado({ texto: 'Você acabou de trocar de apelido. Espere um pouquinho para trocar de novo.', erro: false });
     const r = conferirNome(escrito);
     if ('motivo' in r) { document.getElementById('meu-nome')?.focus(); return setRecado({ texto: r.motivo, erro: true }); }
     if (!guardar({ 'jogarena.nome': r.nome })) return setRecado({ texto: SEM_GUARDAR, erro: true });
-    setRascunho(null);
-    setRecado({ texto: localStorage.getItem('jogarena.jogador') ? 'Apelido salvo. No ranking, ele muda na próxima pontuação que você enviar.' : 'Apelido salvo.', erro: false });
+    setRascunho(null); segurar();
+    setRecado({ texto: localStorage.getItem('jogarena.jogador') ? 'Apelido salvo. No ranking, ele muda na próxima pontuação que você enviar.' : 'Apelido salvo. Dá para trocar de novo daqui a 1 minuto.', erro: false });
   };
   return (
     <form className="apelido" onSubmit={salvar} noValidate>
@@ -33,8 +37,8 @@ function Apelido() {
       <input id="meu-nome" type="text" maxLength={NOME_MAX} autoComplete="off" spellCheck={false} translate="no" placeholder="Escolha um apelido" aria-invalid={recado.erro} aria-describedby="apelido-recado apelido-ajuda"
         value={escrito} onChange={e => { setRascunho(e.target.value); setRecado({ texto: '', erro: false }); }} />
       <div className="acoes">
-        <button type="submit" className="botao" aria-disabled={!mudou}>Salvar</button>
-        <button type="button" className="botao sortear" onClick={() => { const novo = sortearApelido(); setRascunho(novo); setRecado({ texto: `${novo}: gostou? Toque em Salvar.`, erro: false }); }}><Dado />Sortear</button>
+        <button type="submit" className="botao" aria-disabled={!mudou || segura > 0}>{mudou && segura ? `Salvar em ${segura} s` : 'Salvar'}</button>
+        <button type="button" className="botao sortear" aria-disabled={sorteando > 0} onClick={() => { if (sorteando) return; sorteou(); const novo = sortearApelido(); setRascunho(novo); setRecado({ texto: `${novo}: gostou? Toque em Salvar.`, erro: false }); }}><Dado />Sortear</button>
       </div>
       <p id="apelido-recado" className={`recado${recado.erro ? ' erro' : ''}`} role="status">{recado.texto}</p>
       <p id="apelido-ajuda" className="miudo">Só aparece para os outros se você entrar no ranking, junto do avatar. Não use nome completo, escola nem telefone.</p>
@@ -43,13 +47,15 @@ function Apelido() {
 }
 
 export function EditorAvatar() {
-  const valor = useMeuAvatar(), { cartas } = useAlbum(), [parte, setParte] = useState<Parte>('bicho'), [recado, setRecado] = useState('');
+  const valor = useMeuAvatar(), { cartas } = useAlbum(), [parte, setParte] = useState<Parte>('bicho'), [recado, setRecado] = useState(''), [girando, girou] = useEspera('avatar');
   const avatar = abrirAvatar(valor), pecas = PARTES[parte], livres = (p: Parte) => PARTES[p].filter(x => liberada(x, cartas)).length;
   // Primeiro o que já dá para usar; o resto fica à vista, dizendo como ganhar.
   const ordem = [...pecas].sort((a, b) => Number(liberada(b, cartas)) - Number(liberada(a, cartas)));
   const vestir = (novo: string) => setRecado(guardar({ 'jogarena.avatar': novo, 'jogarena.avatar-em': String(Math.floor(Date.now() / 1000)) }) ? '' : SEM_GUARDAR);
   /** Só com o que a pessoa já ganhou, e sempre diferente do atual quando dá. */
   const sortear = () => {
+    if (girando) return;
+    girou();
     let novo = valor;
     for (let i = 0; i < 12 && novo === valor; i++) {
       const uma = (p: Parte) => { const l = PARTES[p].filter(x => liberada(x, cartas)); return l[Math.floor(Math.random() * l.length)]!.id; };
@@ -63,7 +69,7 @@ export function EditorAvatar() {
       <div className="retrato">
         <div className="foto">
           <Avatar valor={valor} tamanho={184} />
-          <button type="button" className="botao sortear" onClick={sortear}><Dado />Sortear avatar</button>
+          <button type="button" className="botao sortear" aria-disabled={girando > 0} onClick={sortear}><Dado />Sortear avatar</button>
         </div>
         <Apelido />
       </div>

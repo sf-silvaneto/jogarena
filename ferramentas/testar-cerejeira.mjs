@@ -75,7 +75,7 @@ async function corrida() { // teclado e controle, uma volta inteira
   await p.keyboard.press('p'); await p.click('#encerrar'); await p.click('#encerrar'); const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
   e = await estado(p); exigir(e.fase === 'fim' && e.pontos >= pontos && convite.endsWith(`/jogar/cerejeira/#meta=${e.pontos}`), 'encerrar perdeu os pontos ou o convite: ' + convite);
   exigir(await p.evaluate(() => localStorage.getItem('cerejeira.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
-  await p.click('#de-novo'); await p.evaluate(() => __cerejeira.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e));
+  await p.click('#de-novo'); await p.evaluate(() => __cerejeira.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e)); exigir(await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('jogarena.album')).cartas; return 'cerejeira-volta' in c && !('cerejeira-limpa' in c); }), 'a volta completa nao deu a conquista certa');
   await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-fim.png') });
   // Replay: abre pelo resultado, para, pula, troca a camera e volta para o mesmo resultado, com teclado e controle.
   const rp = () => p.evaluate(() => __cerejeira.replay()), pts = (await p.textContent('#titulo')).split(' ')[0], volta = e.ticks, onde = await rp();
