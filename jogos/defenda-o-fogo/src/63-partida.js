@@ -53,6 +53,7 @@ const TELA = (() => {
     if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.' + ALBUM.cartaNoConvite('defenda-o-fogo', +HASH.seed);
     else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('defenda-o-fogo', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     else if (deOutroDia()) $('tela-texto').textContent = 'Desafio de outro dia: o mapa é o mesmo, mas não dá mais carta.';
+    ALBUM.colorir($('tela-texto'));
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
     if (HASH.direto && !semTempo && !TUTORIAL.visto) { primeira(); return; }

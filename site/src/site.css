@@ -3,10 +3,10 @@
 
 /* letras em rem e cortes de tela em em: os dois acompanham o tamanho de letra escolhido no navegador */
 /* jabuticaba, ipê e goiaba. tinta: títulos e botões; texto: o que se lê; suave: ajuda; titulo e link: destaques */
-:root{color-scheme:light;--fundo:#f1e8f7;--tinta:#2b0f3a;--texto:#46334f;--suave:#644f70;--titulo:#7a2a94;--link:#1b55a0;--erro:#b01238;--erro-fundo:#fde6ea;--certo:#17653c;--certo-fundo:#e0f4e8;--folha:#fff;--vaga:#eaddf2;--convite:#2b0f3a;--linha:#9a7bad;--ladrilho:#f1e8f7;--acao:#d41f4c;--risco:#cdb6da;--sombra:#4a256666;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440;--pelo:#f2a233}
+:root{color-scheme:light;--fundo:#f1e8f7;--tinta:#2b0f3a;--texto:#46334f;--depois:#6a5676;--suave:#644f70;--titulo:#7a2a94;--link:#1b55a0;--erro:#b01238;--erro-fundo:#fde6ea;--certo:#17653c;--certo-fundo:#e0f4e8;--folha:#fff;--vaga:#eaddf2;--convite:#2b0f3a;--linha:#9a7bad;--ladrilho:#f1e8f7;--acao:#d41f4c;--risco:#cdb6da;--sombra:#4a256666;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440;--pelo:#f2a233}
 :root[data-tema=escuro]{color-scheme:dark;--fundo:#1c0b28;--tinta:#fff;--suave:#cbbbd7;--folha:#351a47;--vaga:#26102f;--convite:#4a2566;--linha:#80598f;--ladrilho:#432457;--acao:#ffc933;--risco:#80598f;--sombra:#0a031099;--botao:#ffc933;--botao-letra:#1c0b28;--botao-vivo:#ffe08a}
 /* as cores de leitura do escuro valem também sobre a arte dos jogos, que é noite nos dois temas */
-:root[data-tema=escuro],.capa,.palco,.sobre-arte,.rodape,.cabeca,.final{--texto:#e6dcee;--titulo:#ffd25c;--link:#9ad6ff;--erro:#ffa3b1;--erro-fundo:#5c1230;--certo:#8fe6b4;--certo-fundo:#143f2c;--pelo:#ffc933}
+:root[data-tema=escuro],.capa,.palco,.sobre-arte,.rodape,.cabeca,.final{--texto:#e6dcee;--depois:#c4b5d0;--titulo:#ffd25c;--link:#9ad6ff;--erro:#ffa3b1;--erro-fundo:#5c1230;--certo:#8fe6b4;--certo-fundo:#143f2c;--pelo:#ffc933}
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -741,11 +741,14 @@ details p+p{margin-top:10px}
 :is(.texto,.cartao,.pagina) :is(li,p) button{font-family:Rubik,system-ui,sans-serif}
 .texto :is(p:not([class]),:is(ul,ol):not(.placar)>li),details>div{font-size:1.125rem;line-height:1.55}
 .texto h2,.resumo-da-pagina h3{color:var(--titulo)}
-:is(.texto,.lembretes) strong{color:var(--tinta);font-weight:700}
+:is(.texto,.lembretes,.combinado,.cartao,.ranking-vago,.sobre-a-carta) p strong,:is(.texto,.lembretes) li strong{color:var(--tinta);font-weight:700}
+.nota-do-desafio strong{font-weight:700}
 .texto :is(ul,ol):not(.placar)>li+li{margin-top:12px}
 .texto li::marker{color:var(--titulo)}
 :is(.texto,.cartao,.combinado,.para-pais,.intro,.sobre-a-carta,.ranking-vago,details>div) a:not(.botao,.google,.cobre){color:var(--link)}
-.rotulo{color:var(--link)}
+/* "Nome: valor": o nome em branco forte, e o que vem depois dos dois-pontos mais apagado */
+.rotulo{color:var(--tinta);font-weight:700}
+:root p:has(>.rotulo),:is(.texto,.lembretes) li:has(>strong:first-child){color:var(--depois)}
 .meta-de-hoje{color:var(--tinta)}
 .destaque-do-titulo,.lista .custo{color:var(--titulo)}
 .modos dt{color:var(--titulo)}

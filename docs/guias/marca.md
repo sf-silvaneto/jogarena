@@ -32,9 +32,16 @@ Cada texto tem a cor do papel que cumpre, nos dois temas:
 | Texto corrido | `--texto` | lavanda clara | roxo acinzentado |
 | Ajuda e detalhe | `--suave` | lavanda | lilás escuro |
 | Título de seção, número e nome em destaque | `--titulo` | amarelo | uva |
-| Link e rótulo como "Desafio de hoje:" | `--link` | azul-claro | azul |
+| Link | `--link` | azul-claro | azul |
+| Depois dos dois-pontos | `--depois` | branco apagado | roxo apagado |
 | Não deu certo | `--erro` | rosa sobre vinho | vermelho sobre rosa |
 | Deu certo | `--certo` | verde-claro | verde |
+
+Para nenhuma área ficar em uma cor só (`site/src/Realce.tsx`):
+
+- **Título de seção:** sem dois-pontos, com a parte principal em cor: "Tempo de jogo *em família*". Palavra sozinha, como "Dúvidas", fica como está.
+- **Nome e valor:** o nome em branco forte e, depois dos dois-pontos, um branco mais apagado, como em "Desafio de hoje: chegue à onda 6". O dono escolheu assim, no lugar do azul. Nos jogos, `colorir` (`jogos/comum/album.ts`) faz o mesmo com o rótulo do desafio e o nome da carta.
+- **Parágrafo:** no máximo um trecho em negrito.
 
 Erro e confirmação usam a peça `Recado.tsx`, sempre com desenho e texto junto da cor. Em uma lista longa, comece cada item com poucas palavras em negrito.
 

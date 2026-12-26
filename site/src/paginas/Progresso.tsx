@@ -1,3 +1,4 @@
+import { Par, Realce } from '../Realce';
 import { useEffect, useRef, useState } from 'react';
 import { useJogar } from '../hoje';
 import { Recado } from '../Recado';
@@ -38,7 +39,7 @@ function Resumo({ p }: { p: Dados | null }) {
         <div><dt>Bichos no mês</dt><dd>{doMes}<small> de {data?.tamanho ?? 31}</small></dd></div>
       </dl>
       <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a></p>
-      <h2>Próximas conquistas</h2>
+      <h2><Realce texto="Próximas *conquistas*" /></h2>
       <MaisPerto />
       <h2>Recordes</h2>
       <p className="miudo">Vale a sua melhor partida, livre ou do desafio.</p>
@@ -97,10 +98,10 @@ function Conta() {
   }
   return (
     <section className="cartao" aria-labelledby="conta">
-      <h2 id="conta">{entrou ? 'Sua conta' : 'Salve em todos os aparelhos'}</h2>
+      <h2 id="conta"><Realce texto={entrou ? 'Sua *conta*' : 'Salve em *todos os aparelhos*'} /></h2>
       {entrou ? (
         <>
-          <p>Entre com o mesmo Google no celular e no computador: recordes, cartas e favoritos ficam iguais nos dois.</p>
+          <p><strong>Entre com o mesmo Google</strong> no celular e no computador. Recordes, cartas e favoritos ficam iguais nos dois.</p>
           <Recado texto={avisos[situacao]} tom={situacao === 'falhou' || situacao === 'saiu' ? 'erro' : situacao === 'salvo' ? 'certo' : 'neutro'} />
           {passo === '' && (
             <div className="acoes">
@@ -216,7 +217,7 @@ function Codigo({ p }: { p: Dados | null }) {
   }, [pequeno]);
   return (
     <section className="cartao" aria-labelledby="codigo">
-      <h2 id="codigo">Leve por código, sem conta</h2>
+      <h2 id="codigo"><Realce texto="Leve por código, *sem conta*" /></h2>
       <div className="lados">
         <div>
           <h3>Deste aparelho para outro</h3>
@@ -230,7 +231,7 @@ function Codigo({ p }: { p: Dados | null }) {
           <div role="status">
             {pequeno && !busca && <p>Procurando…</p>}
             {busca?.erro && <Recado texto={busca.erro} tom="erro" />}
-            {chegou && !vazio(chegou) && <p>Este código traz: {descrever(chegou)}. Dos dois, fica o melhor resultado.</p>}
+            {chegou && !vazio(chegou) && <p><Par nome="Este código traz">{descrever(chegou)}.</Par> Dos dois, fica o melhor resultado.</p>}
             {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números. A cópia de reserva precisa estar inteira.</p>}
             {aviso && <Recado texto={aviso} />}
           </div>

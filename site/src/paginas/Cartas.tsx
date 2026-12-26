@@ -26,7 +26,7 @@ export function Cartas() {
       <main className="faixa cartas" id="conteudo" tabIndex={-1}>
         <Cabeca titulo="Minhas cartas" texto={<>Cada dia do mês tem um bicho brasileiro. Vença um desafio do dia e ele entra no seu álbum. As cartas ficam neste navegador, e dá para <a href="/progresso/">levar para outro aparelho</a>.</>} arte={<div className="leque"><img src="/img/cartas/arara.svg" alt="" width={200} height={200} /><img src="/img/cartas/onca.svg" alt="" width={200} height={200} /><img src="/img/cartas/tucano.svg" alt="" width={200} height={200} /></div>} />
         <section className="mes" aria-labelledby="mes">
-          <h2 id="mes">Álbum de {data ? MESES[data.mes - 1] : 'hoje'}</h2>
+          <h2 id="mes">Álbum de <span className="destaque-do-titulo">{data ? MESES[data.mes - 1] : 'hoje'}</span></h2>
           <p className="conta-do-mes"><strong>{tem} de {tamanho}</strong> bichos neste mês</p>
           {deHoje && amanha && <p className="bicho-de-hoje"><a href={`#bicho-${deHoje.id}`}>{deHoje.nome}</a> é o bicho de hoje. {CURIOSIDADES[deHoje.id]} Amanhã é a vez de {amanha.nome}.</p>}
           <progress value={tem} max={tamanho} aria-label="Bichos deste mês" />

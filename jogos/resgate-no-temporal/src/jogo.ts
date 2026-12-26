@@ -21,7 +21,7 @@ import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
-import { cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
@@ -262,6 +262,7 @@ function comecar() {
   const quadro = (agora: number) => { const menu = fase !== 'jogo'; if (menu && agora - ultimo < 30) return; const inicio = performance.now(), real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms, performance.now() - inicio); };
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.${cartaNoConvite('resgate-no-temporal', DIA)}`;
   else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
+  colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = false; }
   porNaAgua(20, 105, 1.4); avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();

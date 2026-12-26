@@ -112,12 +112,19 @@ export function cartaNoConvite(jogo: Jogo, dia: number): string {
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
   return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
 }
+/** Nas telas dos jogos: o rotulo do desafio e o nome da carta ganham cor propria (telas.css). O texto nao muda. */
+export function colorir(el: Element) {
+  const texto = el.textContent ?? '', rotulo = /^(Desafio (de hoje|do dia|de outro dia)[:.]|Você foi desafiado!)/.exec(texto)?.[0] ?? '', resto = texto.slice(rotulo.length)
+  const nome = BICHOS.map(b => b.nome).filter(n => resto.endsWith(` ${n}.`)).sort((a, b) => b.length - a.length)[0] ?? ''
+  const cor = (classe: string, t: string) => Object.assign(document.createElement('span'), { className: classe, textContent: t })
+  if (rotulo) el.replaceChildren(cor('rotulo', rotulo), nome ? resto.slice(0, -nome.length - 1) : resto, ...(nome ? [cor('carta', nome), '.'] : []))
+}
 /** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
 export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo: string; texto: string } | null {
   const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
   if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${REGRAS[jogo].verbo[0]} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
   if (!dia) return null
-  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje: vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
 }
 const paraWhatsApp = (texto: string): string => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */

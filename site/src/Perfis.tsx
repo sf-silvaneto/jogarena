@@ -1,3 +1,4 @@
+import { Realce } from './Realce';
 import { Recado } from './Recado';
 import { useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX } from '../../jogos/comum/apelidos';
@@ -35,7 +36,7 @@ export function Perfis() {
   }
   return (
     <section className="cartao perfis" aria-labelledby="perfis">
-      <h2 id="perfis">Quem está jogando?</h2>
+      <h2 id="perfis"><Realce texto="Quem está *jogando?*" /></h2>
       <p>Mais gente usa este aparelho? Cada pessoa pode ter o seu perfil, com recordes, cartas, avatar e escolhas de som e movimento separados.</p>
       <ul role="list">
         <li><Avatar valor={avatar} tamanho={56} /><p><strong translate="no">{nome || 'Sem apelido'}</strong><span>Jogando agora</span></p></li>

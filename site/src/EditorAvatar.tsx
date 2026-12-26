@@ -1,3 +1,4 @@
+import { Par, Realce } from './Realce';
 import { useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/comum/apelidos';
 import { NIVEIS } from '../../jogos/comum/album';
@@ -57,7 +58,7 @@ function Provando({ peca, valor, fechar }: { peca: Peca; valor: string; fechar: 
       <Avatar valor={valor} tamanho={104} />
       <div>
         <h3>{peca.nome} {c && <span className={`nivel nivel-${c.nivel}`}>{NIVEIS[c.nivel]}</span>}</h3>
-        <p role="status">Para ganhar: {minuscula(comoLiberar(peca))}.</p>
+        <p role="status"><Par nome="Para ganhar">{minuscula(comoLiberar(peca))}.</Par></p>
         {falta && falta.tem > 0 && <><progress value={falta.tem} max={falta.de} aria-label={`Quanto falta para ${peca.nome}`} /><p className="conta">{falta.tem.toLocaleString('pt-BR')} de {falta.de.toLocaleString('pt-BR')}{falta.desafios ? ' desafios vencidos' : ''}</p></>}
         <button type="button" className="botao sortear" onClick={fechar}>Fechar</button>
       </div>
@@ -98,7 +99,7 @@ export function EditorAvatar() {
   };
   return (
     <section className="cartao perfil" aria-labelledby="avatar">
-      <h2 id="avatar">Seu perfil</h2>
+      <h2 id="avatar"><Realce texto="Seu *perfil*" /></h2>
       <div className="retrato">
         <div className="foto">
           <Avatar valor={valor} tamanho={184} />
@@ -106,7 +107,7 @@ export function EditorAvatar() {
         </div>
         <Apelido />
       </div>
-      <h3 className="titulo-pecas">Peças do avatar</h3>
+      <h3 className="titulo-pecas"><Realce texto="Peças *do avatar*" /></h3>
       <div className="total">
         <p className="conta"><strong>{ganhas} de {total}</strong> são suas</p>
         <progress value={ganhas} max={total} aria-label="Peças do avatar que você já tem" />

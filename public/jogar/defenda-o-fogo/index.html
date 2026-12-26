@@ -77,6 +77,9 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo{flex:none;margin-bottom:clamp(8px,2.2vh,20px)}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo>p{margin-top:8px;text-wrap:pretty}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo :is(#recorde,#convite,#tt-meta,#ganhou){color:#ffd76b;font-weight:650}
+:is(#tela,#tutorial) .p-topo :is(#tt-meta,p:has(>.rotulo)){color:#ffffffb8}
+:is(#tela,#tutorial) .p-topo .rotulo{color:#fff;font-weight:750}
+:is(#tela,#tutorial) .p-topo .carta{color:#ffd76b;font-weight:750}
 #ganhou a{display:block;width:max-content;padding:11px 0;font-size:17px;color:inherit;text-underline-offset:3px}
 #numeros{display:flex;gap:26px;margin:14px 0 0}
 #numeros dt{font-size:14px;opacity:.85}
@@ -3756,12 +3759,19 @@ function cartaNoConvite(jogo      , dia        )         {
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
   return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
 }
+/** Nas telas dos jogos: o rotulo do desafio e o nome da carta ganham cor propria (telas.css). O texto nao muda. */
+function colorir(el         ) {
+  const texto = el.textContent ?? '', rotulo = /^(Desafio (de hoje|do dia|de outro dia)[:.]|Você foi desafiado!)/.exec(texto)?.[0] ?? '', resto = texto.slice(rotulo.length)
+  const nome = BICHOS.map(b => b.nome).filter(n => resto.endsWith(` ${n}.`)).sort((a, b) => b.length - a.length)[0] ?? ''
+  const cor = (classe        , t        ) => Object.assign(document.createElement('span'), { className: classe, textContent: t })
+  if (rotulo) el.replaceChildren(cor('rotulo', rotulo), nome ? resto.slice(0, -nome.length - 1) : resto, ...(nome ? [cor('carta', nome), '.'] : []))
+}
 /** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
 function metaDaPartida(jogo      , amigo        , dia        )                                           {
   const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
   if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${REGRAS[jogo].verbo[0]} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
   if (!dia) return null
-  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje: vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
 }
 const paraWhatsApp = (texto        )         => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */
@@ -3872,7 +3882,7 @@ function fraseDoResultado(jogo      , r           )         {
   return partes.join(' ')
 }
 
-return { diaDeHoje, BICHOS, NIVEIS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, metaDaPartida, conviteDoFogo, conviteDaPartida, conviteDoRanking, abrirGuardado, andamento, maisPerto, registrar, conferirRecordes, comecou, fraseDoResultado };
+return { diaDeHoje, BICHOS, NIVEIS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, colorir, metaDaPartida, conviteDoFogo, conviteDaPartida, conviteDoRanking, abrirGuardado, andamento, maisPerto, registrar, conferirRecordes, comecou, fraseDoResultado };
 })();
 
 
@@ -4543,6 +4553,7 @@ const TELA = (() => {
     if (META) $('tela-texto').textContent = 'Você foi desafiado! Passe da onda ' + META + ' neste mesmo mapa.' + ALBUM.cartaNoConvite('defenda-o-fogo', +HASH.seed);
     else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('defenda-o-fogo', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     else if (deOutroDia()) $('tela-texto').textContent = 'Desafio de outro dia: o mapa é o mesmo, mas não dá mais carta.';
+    ALBUM.colorir($('tela-texto'));
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
     if (HASH.direto && !semTempo && !TUTORIAL.visto) { primeira(); return; }
@@ -4775,7 +4786,7 @@ const MENU = (() => {
 const TUTORIAL = (() => {
   const $ = id => document.getElementById(id), modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
   const T = (() => {
-const { metaDaPartida } = ALBUM, tutoriais = {"defenda-o-fogo":{"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga. O jogo não tem fim: depois da quinta terra, elas voltam mais difíceis.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três, ou para vender. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Toque na torre","Melhora ou vende"],["Placa da onda","Chama a próxima"],["Botão 1x","Velocidade"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"],["Botão de pausa","Pausa e ajusta o som"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Roda, + e −","Aproxima e afasta"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["V","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}};
+const { colorir, metaDaPartida } = ALBUM, tutoriais = {"defenda-o-fogo":{"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga. O jogo não tem fim: depois da quinta terra, elas voltam mais difíceis.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três, ou para vender. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Toque na torre","Melhora ou vende"],["Placa da onda","Chama a próxima"],["Botão 1x","Velocidade"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"],["Botão de pausa","Pausa e ajusta o som"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Roda, + e −","Aproxima e afasta"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["V","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}};
 // Tutorial dentro dos quatro jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
 // O texto completo abre em "Como jogar", no inicio e na pausa.
 // Os textos ficam em tutoriais.json, que o site tambem usa.
@@ -4814,6 +4825,7 @@ function criarTutorial(jogo      , modo            ) {
     $('tt-titulo').textContent = meta?.titulo ?? 'Como jogar'
     $('tt-meta').textContent = meta?.texto ?? ''
     $('tt-meta').hidden = !meta
+    colorir($('tt-meta'))
     $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo
     $('tt-passos').hidden = curto
     $('tt-mais').hidden = $('tt-sair').hidden = !curto

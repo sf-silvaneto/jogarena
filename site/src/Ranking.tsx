@@ -1,3 +1,4 @@
+import { Realce } from './Realce';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { lerValor, type Jogo } from '../../jogos/comum/album';
 import { REGRAS } from '../../jogos/cadastro';
@@ -143,17 +144,17 @@ export function RankingGeral() {
   const jogar = <a {...abrirDesafio(proximo, dia)}>{faltam.length ? 'Jogar' : 'Tentar de novo'} o desafio de {proximo.nome}</a>;
   if (!aberta) return (
     <section className="ranking-vago" ref={linha} aria-labelledby="ranking-vago">
-      <h2 id="ranking-vago">Ranking geral</h2>
+      <h2 id="ranking-vago"><Realce texto="Ranking *geral*" /></h2>
       <p>{primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora. Confira a internet ou tente daqui a pouco. Jogar continua funcionando.' : 'Quem está na frente hoje?'}</p>
       {primeiro ? <button type="button" className="simples" onClick={() => { pediu.current = true; abrir(true); }}>Ver os primeiros</button> : hojeVago ? jogar : (estado.fase === 'falhou' || tentou) && <button type="button" className="simples" onClick={() => { setTentou(true); atualizar(); }}>Tentar de novo</button>}
       <a href="/ranking/">Ver o ranking</a>
-      {estado.fase !== 'falhou' && <p className="regra">Entrar é opcional: no fim do desafio, toque em “Entrar no ranking”.</p>}
+      {estado.fase !== 'falhou' && <p className="regra"><strong>Entrar é opcional.</strong> No fim do desafio, toque em “Entrar no ranking”.</p>}
     </section>
   );
   return (
     <section className="ranking" aria-labelledby="ranking">
       <div>
-        <h2 id="ranking" ref={titulo} tabIndex={-1}>Ranking geral</h2>
+        <h2 id="ranking" ref={titulo} tabIndex={-1}><Realce texto="Ranking *geral*" /></h2>
         <p className="regra">{REGRA}</p>
         {hojeVago && <p className="regra">{vago} {jogar}</p>}
       </div>
@@ -175,7 +176,7 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
       {aberto && (
         <section className="faixa" aria-labelledby="ranking-do-jogo">
           <div className="ranking">
-            <h2 id="ranking-do-jogo">Ranking de {jogo.nome}</h2>
+            <h2 id="ranking-do-jogo">Ranking de <span className="destaque-do-titulo">{jogo.nome}</span></h2>
             <MetaDeHoje jogo={id} />
             <Quadro qual={id} {...{ estado, periodo, mudar, atualizar }} />
             <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>

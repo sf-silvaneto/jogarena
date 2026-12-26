@@ -1,3 +1,4 @@
+import { Realce } from './Realce';
 import type { ReactNode } from 'react';
 import type { Compatibilidade, Entrada, JogoPronto } from './jogos';
 
@@ -37,7 +38,7 @@ export function Peso({ mb }: { mb: number }) {
 /** O que os pais precisam saber do conteúdo. Fica na página do jogo. */
 export const ParaPais = ({ jogo }: { jogo: JogoPronto }) => (
   <section className="faixa para-pais" aria-labelledby="para-pais">
-    <h2 id="para-pais">Para pais e responsáveis</h2>
+    <h2 id="para-pais"><Realce texto="Para *pais e responsáveis*" /></h2>
     <p>{jogo.paraPais} Não há chat, compra nem propaganda. Combinem um <a href="/tempo/">limite de tempo</a>.</p>
   </section>
 );

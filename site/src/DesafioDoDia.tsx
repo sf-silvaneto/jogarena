@@ -1,3 +1,4 @@
+import { Par, Realce } from './Realce';
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria } from './hoje';
@@ -13,7 +14,7 @@ export function ChamadaFinal() {
       <img src={`/img/${arte}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
       <div>
         <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
-        {!falta && melhor && <p>Sua melhor marca de hoje: {lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</p>}
+        {!falta && melhor && <p><Par nome="Sua melhor marca de hoje">{lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</Par></p>}
       </div>
       {dia !== null && falta
         ? <a className="botao" {...abrirDesafio(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>
@@ -52,7 +53,7 @@ export function CartaDoDia() {
       </div>
       <Caramelo festa={completo} />
       <div className="proximos">
-        <h3>Os próximos bichos</h3>
+        <h3><Realce texto="Os próximos *bichos*" /></h3>
         <ul role="list">{PROXIMOS.map(n => { const c = dia === null ? null : cartaDoDia(dia + n); return <li key={n}>{c && <><img src={`/img/cartas/${c.id}.svg`} alt="" width={200} height={200} loading="lazy" /><span>{c.nome}</span></>}</li>; })}</ul>
       </div>
     </section>

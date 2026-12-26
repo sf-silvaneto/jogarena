@@ -1,3 +1,4 @@
+import { Par } from './Realce';
 import { useState } from 'react';
 import { andamento, CONQUISTAS, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/comum/album';
 import { premioDe } from '../../jogos/comum/avatar';
@@ -64,7 +65,7 @@ export function Conquistas() {
               <span className={`nivel nivel-${c.nivel}`}>{NIVEIS[c.nivel]}</span>
               <h4>{c.nome}</h4>
               <p>{ganha && <strong className="ja-e-sua">Ganha. </strong>}{semNome(c.como, grupo.nome)}</p>
-              {premio && <p className="premio">{ganha ? 'Liberou' : 'Libera'}: {premio}</p>}
+              {premio && <p className="premio"><Par nome={ganha ? 'Liberou' : 'Libera'}>{premio}</Par></p>}
               {!ganha && !!tem && <div className="andou"><progress value={tem} max={c.valor} aria-label={`Quanto você já tem de ${c.nome}`} /><span>{conta(tem, c)}</span></div>}
             </li>
           );

@@ -1,3 +1,4 @@
+import { Realce } from './Realce';
 import type { ReactNode } from 'react';
 import tutoriais from '../../jogos/tutoriais.json';
 
@@ -9,9 +10,9 @@ export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; chi
   return (
     <>
       <section className="faixa comandos" id="como-jogar">
-        <h2>O jogo em resumo</h2>
+        <h2><Realce texto="O jogo *em resumo*" /></h2>
         <p className="intro">{resumo}</p>
-        <h2>Como jogar</h2>
+        <h2><Realce texto="Como *jogar*" /></h2>
         <ol className="passos" role="list">
           {passos.map(([titulo, texto]) => <li key={titulo}><h3>{titulo}</h3><p>{texto}</p></li>)}
         </ol>

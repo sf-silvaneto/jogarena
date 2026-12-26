@@ -1,5 +1,6 @@
 // O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/comum/telas.css).
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
+import { Par } from './Realce';
 import { useEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
 import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
@@ -53,7 +54,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       </div>
       {venceu
         ? <p className="nota-do-desafio">Criança? Peça a um responsável para mandar.</p>
-        : <p className={`nota-do-desafio${abre}`}>{vale ? `Vale a carta ${vale.nome}. ` : ''}{feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
+        : <p className={`nota-do-desafio${abre}`}>{vale && <>Vale a carta <strong className="destaque-do-titulo">{vale.nome}</strong>. </>}{feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
       <div className="outras">
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Partida livre<span className="so-leitor"> de {jogo.nome}</span></a>
@@ -63,7 +64,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         </button>
         <span className="recado-favorito" role="status">{recado}</span>
       </div>
-      {recorde > 0 && <p className="recorde">Seu recorde: {jogo.lerRecorde(recorde)}</p>}
+      {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
       <Avisos jogo={jogo} />
     </div>
   );
@@ -122,7 +123,7 @@ export function Palco() {
       </section>
       <section className="elenco" id="jogos" aria-label="Escolher o jogo">
         <ul role="list" ref={tira}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} />)}</ul>
-        <p>Sem cadastro nem instalação. Em breve: {listar.format(emBreve)}.</p>
+        <p>Sem cadastro nem instalação. <Par nome="Em breve">{listar.format(emBreve)}.</Par></p>
         <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um: {provas.map(j => <a key={j.id} href={j.detalhes}>{j.nome}</a>)}</p></noscript>
       </section>
     </>
