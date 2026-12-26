@@ -1,0 +1,40 @@
+Jogarena
+Copyright (c) 2026 Silva Neto (https://github.com/sf-silvaneto)
+Todos os direitos reservados.
+
+O código, os textos, o nome Jogarena, o logo, o mascote, os desenhos e os demais
+materiais próprios deste repositório pertencem a Silva Neto.
+
+Este repositório é público apenas para consulta. Sem autorização por escrito do
+autor, não é permitido copiar, modificar, publicar, distribuir, vender,
+sublicenciar nem usar estes materiais em outro produto ou serviço, no todo ou em
+parte. Ficam garantidos os usos que a lei permite e os que os Termos de Serviço
+do GitHub dão a quem usa a plataforma, como ver e bifurcar (fork) o repositório
+dentro do próprio GitHub.
+
+Partes de terceiros
+-------------------
+Esta licença não vale para o que é de outras pessoas. Cada parte abaixo continua
+com o autor e com a licença original, e os textos completos estão em
+public/licencas.txt:
+
+- Cinderwatch, de kevintngo (MIT), base de Defenda o Fogo;
+- Fuji Drift, de Diffusion Studio Inc. (MIT), base de Drift no Lago e usado em
+  parte em Drift na Serra;
+- Storm Passage, de Heldeneye (MIT), base de Resgate no Temporal;
+- as cópias desses três projetos em docs/originais/;
+- three.js, React e as demais bibliotecas, letras e imagens listadas em
+  public/licencas.txt.
+
+As mudanças e os acréscimos feitos para a Jogarena sobre esses projetos são de
+Silva Neto e seguem a reserva de direitos acima.
+
+Para pedir autorização: https://jogarena.pages.dev/contato/
+
+----------------------------------------------------------------------------
+
+Summary in English: Copyright (c) 2026 Silva Neto. All rights reserved. This
+repository is public for viewing only; no license to use, copy, modify or
+distribute the author's own work is granted beyond what applicable law and
+GitHub's Terms of Service provide. Third-party components keep their original
+licenses, listed in public/licencas.txt. The Portuguese text prevails.

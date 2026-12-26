@@ -37,6 +37,7 @@ export function gerar(js: string, css: string[], fontes: string[]): { arquivo: s
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.titulo)}</title>
+<!-- (c) 2026 Silva Neto. Todos os direitos reservados. Avisos de terceiros: /licencas.txt -->
 <meta name="description" content="${esc(p.descricao)}">
 <meta name="theme-color" content="#1c0b28">
 <script src="/tema.js"></script>

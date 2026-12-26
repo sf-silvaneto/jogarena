@@ -169,6 +169,11 @@ async function pagina(caminho, nome, viewport) {
 }
 
 try {
+  // O site nao tem link para as licencas, mas a MIT dos originais exige o aviso no ar e apontado no HTML de cada jogo.
+  { const { readFileSync } = await import('node:fs'), ler = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8'), avisos = ler('public/licencas.txt');
+    for (const dono of ['kevintngo', 'Heldeneye', 'Diffusion Studio Inc.', 'three.js authors', 'Meta Platforms']) exigir(avisos.includes(dono), `o aviso de ${dono} saiu de licencas.txt`);
+    for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) exigir(/<!--[^>]*Copyright[^>]*licencas\.txt/.test(ler(`public/jogar/${j}/index.html`)), `${j}: o HTML perdeu o aviso do original`);
+    for (const p of ['index.html', 'sobre/index.html', 'termos/index.html']) { const h = ler('public/' + p); exigir(!h.includes('href="/licencas.txt"') && h.includes('Todos os direitos reservados') && h.includes('href="https://github.com/sf-silvaneto"'), `${p}: rodape sem direitos ou com o link antigo`); } }
   album(); semToquePreso(); dadosDoGoogle();
   await Promise.race([
     Promise.all([servidor, semBanco].map(s => new Promise(ok => s.stdout.once('data', ok)))),

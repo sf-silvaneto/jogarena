@@ -56,6 +56,8 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .rodape ul{padding:0;list-style:none}
 .rodape a{color:#e2d6ea;text-decoration:none;overflow-wrap:anywhere}
 .fim-do-rodape{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:12px;border-top:1px solid #ffffff2b;color:#e2d6ea;font-size:.9375rem}
+.fim-do-rodape p{padding-block:8px;line-height:1.6}
+.fim-do-rodape p a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .fim-do-rodape ul{display:flex;flex-wrap:wrap;gap:0 24px}
 .topo .eu{position:relative;display:grid;place-items:center;flex:none;min-width:44px;height:44px;border-radius:22px;font-weight:600;text-decoration:none}
 @media(hover:hover){.topo .eu:hover{box-shadow:inset 0 0 0 2px var(--tinta)}}

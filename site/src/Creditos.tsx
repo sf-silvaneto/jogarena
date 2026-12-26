@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 // De onde vem cada jogo. Aparece so na pagina dele; o rodape e as outras paginas nao citam os originais.
-// Os avisos completos, que a licenca MIT exige, ficam em public/licencas.txt.
+// Os avisos completos, que a licenca MIT exige, vao ao ar em public/licencas.txt, sem link no site; o comeco do HTML de cada jogo aponta para la.
 const creditos: Record<'brasa' | 'poeira' | 'cerejeira' | 'mar-bravo', ReactNode> = {
   brasa: <>Defenda o Fogo é uma versão modificada de <a href="https://github.com/kevintngo/cinderwatch">Cinderwatch</a>, de kevintngo.</>,
   poeira: <>Drift na Serra usa a direção, o traçado, a pontuação e o som do motor do <a href="https://github.com/diffusionstudio/fuji-drift">Fuji Drift</a>, da Diffusion Studio. O carro e o cenário são nossos.</>,
@@ -13,7 +13,7 @@ export function Creditos({ jogo }: { jogo: keyof typeof creditos }) {
   return (
     <section className="faixa creditos" id="creditos">
       <h2>Créditos</h2>
-      <p>{creditos[jogo]} O jogo usa a biblioteca <a href="https://threejs.org">three.js</a>. Tudo com licença que permite modificar e publicar: leia os <a href="/licencas.txt">textos completos</a>.</p>
+      <p>{creditos[jogo]} O jogo usa a biblioteca <a href="https://threejs.org">three.js</a>.</p>
     </section>
   );
 }
