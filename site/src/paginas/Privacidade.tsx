@@ -9,6 +9,7 @@ export function Privacidade() {
         { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.' },
         { titulo: 'Entrar no ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
         { titulo: 'Criar um código', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
+        { titulo: 'Entrar com Google', texto: 'É opcional. Guardamos o seu progresso, sem nome, e-mail nem foto. Você apaga a conta quando quiser.' },
         { titulo: 'Escrever para nós', texto: 'A mensagem é apagada até seis meses depois de resolver o assunto.' },
       ]}
       secoes={[
@@ -28,7 +29,7 @@ export function Privacidade() {
         <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
         </> },
         { id: 'conta', titulo: 'Se você entrar com Google', corpo: <>
-        <p>O login está fechado por enquanto. Quando abrir, será opcional e aparecerá em <a href="/progresso/">Meu progresso</a>. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
+        <p>Entrar é opcional e fica em <a href="/progresso/">Meu progresso</a>. Você joga tudo sem conta. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
         <ul>
           <li>esse número, embaralhado, para reconhecer você na próxima vez;</li>
           <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos e avatar;</li>

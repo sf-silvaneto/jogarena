@@ -16,7 +16,7 @@ const perguntas: { p: string; r: ReactNode }[] = [
   { p: 'Para que servem as cartas?', r: <p>Cada dia do mês tem um bicho brasileiro. O primeiro desafio que você vence no dia dá a carta de hoje, e cada outro recupera uma que ficou para trás. Conquistas também dão carta e liberam peças para o seu avatar. Nada é sorteado nem vendido.</p> },
   { p: 'Meu nome aparece para os outros?', r: <p>Só se você tocar em “Entrar no ranking”. Nesse caso, todos veem o apelido, o avatar e os pontos. Use um apelido que não diga quem você é. Dá para <a href="/ranking/">apagar tudo</a> quando quiser.</p> },
   { p: 'Meu filho pode jogar?', r: <><p>O site foi pensado também para menores: não há chat, contato com estranhos nem caixa de recompensa, e o ranking é opcional.</p><p>A página de cada jogo conta, para os pais, o que aparece nele. Jogue uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>.</p></> },
-  { p: 'Troquei de aparelho. Perco tudo?', r: <p>Recordes e cartas ficam no navegador em que você joga. Antes de trocar ou de limpar os dados, abra <a href="/progresso/">Meu progresso</a> e crie um código para levar tudo ao outro aparelho.</p> },
+  { p: 'Troquei de aparelho. Perco tudo?', r: <p>Recordes e cartas ficam no navegador em que você joga. Antes de trocar ou de limpar os dados, abra <a href="/progresso/">Meu progresso</a> e entre com Google, se quiser salvar tudo em uma conta, ou crie um código para levar ao outro aparelho.</p> },
 ];
 
 export function Inicio() {

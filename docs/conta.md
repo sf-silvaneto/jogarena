@@ -19,7 +19,7 @@ Primeiro só em **Preview**. Em **Production**, só depois da revisão jurídica
 2. Em **Google Auth Platform**, preencha o nome do aplicativo (Jogarena), o e-mail de suporte e o de contato. Em **Audience**, escolha **External**.
 3. Em **Clients**, crie um cliente do tipo **Web application**. Em **Authorized redirect URIs**, ponha os dois endereços, sem barra no fim:
    - `https://jogarena.pages.dev/api/conta/volta`
-   - o da prévia em que for testar, como `https://funcionalidade-44-levar-o-pr.jogarena.pages.dev/api/conta/volta`
+   - o da prévia em que for testar, como `https://funcionalidade-138-login.jogarena.pages.dev/api/conta/volta`
 4. Guarde o **Client ID** e o **Client secret**. O segredo não pode ir para o GitHub nem para conversa nenhuma.
 5. Em **Audience**, enquanto o aplicativo estiver em **Testing**, só entram os e-mails da lista de teste. Para abrir a todos, use **Publish app**. Não peça outras permissões além de `openid`.
 
