@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #117 | Resgate no Temporal: céu com nuvens de temporal e raios de luz no lugar das manchas claras, sem baixar nada a mais. Fotos do jogo no portal refeitas |
 | 2026-12-25 | #115 | Resgate no Temporal: barco limpo, com vidros claros, e espuma que parece água batida, sem baixar nada a mais. Fotos do jogo no portal refeitas |
 | 2026-12-25 | #113 | Defenda o Fogo e Resgate no Temporal comparados com os originais: o primeiro não perdeu qualidade; o segundo perdeu no céu do lado claro, nos vidros e na pintura do barco e na espuma. Nenhum jogo mudou |
 | 2026-12-25 | #110 | Nomes que dizem o jogo: Brasa virou Defenda o Fogo; Poeira, Drift na Serra; Cerejeira Drift, Drift no Lago; e Mar Bravo, Resgate no Temporal. Endereços e progresso não mudam |

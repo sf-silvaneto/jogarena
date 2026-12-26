@@ -49,20 +49,31 @@ const respingo = `void main() {
 }`;
 // O vao de luz fica em (0,74; 0,36), onde o jogo espera a luz do horizonte.
 const ceu = `
-float denso(vec2 p) {
-  vec2 w = vec2(nuvem(p*vec2(5.,3.),vec2(900.)),nuvem(p*vec2(5.,3.)+41.,vec2(900.)));
-  float n = nuvem(p*vec2(7.,6.)+1.5*w,vec2(900.)), f = 1.-abs(2.*nuvem(p*vec2(15.,12.)+2.2*w+8.,vec2(900.))-1.);
-  return .72*n+.28*f;
+// Quanto ha de nuvem em cada ponto: massas grandes com gomos cada vez menores, mais achatadas perto do horizonte.
+float massa(vec2 p) {
+  vec2 q = vec2(p.x*1.1+.35*p.y,2.0*log(p.y+.62)), z; q += .30*(vec2(nuvem(q*2.3+5.,vec2(900.)),nuvem(q*2.3+47.,vec2(900.)))-.5);
+  float gomo = 0., a = .5; z = q*vec2(4.2,5.6)+60.;
+  for (int i = 0; i < 6; i++) { float g = 2.*ruido(z,vec2(900.))-1.; gomo += a*sqrt(g*g+.004); z = mat2(.8,.6,-.6,.8)*z*2.03+11.; a *= .55; }
+  return 1.25*nuvem(q*vec2(1.5,2.6)+251.,vec2(900.))-.29+.58*gomo;
 }
 void main() {
-  vec2 p = vec2(vUv.x*3.,vUv.y), sol = vec2(.74*3.,.36), r = sol-p; float longe = length(r*vec2(.62,1.25));
-  float d = denso(p+20.), perto = denso(p+20.+normalize(r+.0001)*.045);
-  float borda = clamp((d-perto)*3.4,0.,1.), vao = exp(-longe*longe*7.), brecha = smoothstep(.62,.44,d);
-  float v = .045 + .30*smoothstep(.34,.80,d)*(.5+.5*vUv.y) + borda*(.16+.95*vao) + brecha*(.05+.95*vao) + .16*vao;
-  float chuva = nuvem(vec2(p.x*16.+p.y*2.2,p.y*1.3),vec2(900.));
-  float baixo = 1.-smoothstep(.02,.30,vUv.y+.12*(d-.5));
-  v = mix(v,.13+.17*chuva*chuva*2.+.36*exp(-pow((p.x-sol.x)*1.5,2.))*(.5+chuva),baixo*.8);
-  vec3 cor = mix(vec3(.62,.86,1.),vec3(1.,.98,.92),clamp(v*1.1,0.,1.))*v;
+  vec2 p = vec2(vUv.x*3.,vUv.y), sol = vec2(.74*3.,.36), r = sol-p, rumo = normalize(r+.0001);
+  float longe = length(r*vec2(.75,1.25)), brilho = exp(-longe*longe*55.), halo = exp(-longe*2.3);
+  // A luz atravessa as nuvens ate aqui: quanto mais nuvem no caminho, mais escuro.
+  float d = massa(p), sombra = 0., perto = 0.;
+  for (int i = 1; i < 7; i++) { float s = float(i), m = massa(p+rumo*min(length(r),.005*s*s)); if (i == 2) perto = m; sombra += max(0.,m-.40); }
+  float luz = exp(-3.4*sombra), relevo = clamp((d-perto)*3.2,-.7,1.), cobre = smoothstep(.24,.46,d)*(1.-.55*brilho);
+  // Atras da camada da frente ha outra, mais clara e mais lisa.
+  float fundo = massa(p*vec2(.8,1.)+vec2(7.3,.12)), aberta = smoothstep(.62,.20,fundo);
+  float vazio = .13+.13*aberta+.12*smoothstep(.2,.7,fundo)*smoothstep(.75,.45,fundo) + halo*(.16+.26*aberta) + brilho*(.75+.35*aberta);
+  float nuv = .072+.150*(.42+relevo)*(.75+.7*halo) + luz*(.24+.62*halo+.55*brilho);
+  float v = mix(vazio,max(.02,nuv),cobre);
+  // Raios de luz e cortinas de chuva abaixo das nuvens, e o clarao baixo do horizonte.
+  float ang = atan(r.x,max(.001,r.y+.03)), raio = .65*nuvem(vec2(ang*4.5+34.,3.),vec2(900.))+.35*nuvem(vec2(ang*13.+70.,p.y*2.),vec2(900.));
+  float base = vUv.y+.26*(d-.45), baixo = 1.-smoothstep(.12,.34,base+.05*halo), chuva = .6*nuvem(vec2(p.x*7.+p.y*1.6+20.,p.y*.9),vec2(900.))+.4*nuvem(vec2(p.x*31.+p.y*7.,p.y*1.4),vec2(900.));
+  float veu = .12+.21*smoothstep(.36,.68,chuva)*smoothstep(-.05,.25,vUv.y)*(1.-.6*halo) + (.14+.95*smoothstep(.28,.84,raio))*halo*smoothstep(-.18,.18,vUv.y) + .09*smoothstep(.12,.0,vUv.y);
+  v = mix(v,veu,baixo*.92);
+  vec3 cor = mix(vec3(.55,.88,1.),vec3(.95,1.,1.),smoothstep(.1,.75,v))*v;
   gl_FragColor = vec4(clamp(cor,0.,1.),1.);
 }`;
 
