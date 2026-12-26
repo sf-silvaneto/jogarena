@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 
 export type Tema = 'claro' | 'escuro';
 const CHAVE = 'jogarena.tema';
-const FUNDO: Record<Tema, string> = { claro: '#ffc933', escuro: '#1c0b28' };
+const FUNDO: Record<Tema, string> = { claro: '#f1e8f7', escuro: '#1c0b28' };
 const ouvintes = new Set<() => void>();
 
 function salvo(): Tema | null {

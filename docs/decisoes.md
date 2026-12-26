@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: tema claro em lilás, cores por papel e letra de leitura (#169)
+- **Decisão:** o tema claro deixa de ser amarelo e passa a lilás claro com cartões brancos. Títulos, textos, destaques, links, erros e confirmações têm cada um a sua cor nos dois temas. Os textos corridos do portal usam a Atkinson Hyperlegible Next; a Rubik continua em títulos, botões, menus e jogos.
+- **Motivo:** o dono achou os textos feios em uma cor só e tudo em negrito, e o rosto do logo, que é amarelo, sumia no fundo amarelo. Um fundo tão forte também cansa em textos longos.
+- **Consequência:** substitui o amarelo do tema claro e a Rubik em tudo no portal (#128). A letra nova soma 36 KB à primeira visita, tem licença livre (OFL) e aviso em `public/licencas.txt`.
+
 ## 2026-12-26: o botão amarelo é sempre o desafio, e Cartas volta ao topo do celular (#165)
 
 - **Decisão:** o dono escolheu, depois de uma crítica da página: na página do jogo, "Jogar o desafio" é o botão cheio e "Partida livre" fica ao lado; no celular, Drift no Lago oferece um jogo parecido e um botão que copia o link; e Cartas ocupa o único link do topo do celular. O ranking fica no quadro da página inicial, no rodapé e no topo do computador. Isto substitui o que foi decidido sobre o topo do celular em "Consequência" da entrada que trocou Cartas por Ranking.

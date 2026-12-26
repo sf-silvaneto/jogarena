@@ -1,3 +1,4 @@
+import { Recado } from './Recado';
 import { useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX } from '../../jogos/comum/apelidos';
 import { Avatar, useMeuAvatar } from './Avatar';
@@ -67,7 +68,7 @@ export function Perfis() {
             <button type="submit" className="botao" aria-disabled={!novo.trim()}>Criar e trocar</button>
           </form>
         )}
-      <p id="perfis-recado" className="recado" role="status">{recado}</p>
+      <Recado id="perfis-recado" texto={recado} tom={recado === 'Perfil removido.' ? 'certo' : 'erro'} />
       <p id="perfis-ajuda" className="miudo">Antes de trocar, feche os jogos abertos em outras abas. Os perfis ficam só neste navegador e não têm senha. O <a href="/tempo/">tempo de jogo e o limite</a> valem para todos juntos.</p>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useJogar } from '../hoje';
+import { Recado } from '../Recado';
 import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/comum/album';
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/comum/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
@@ -100,7 +101,7 @@ function Conta() {
       {entrou ? (
         <>
           <p>Entre com o mesmo Google no celular e no computador: recordes, cartas e favoritos ficam iguais nos dois.</p>
-          <p className="situacao" role="status">{avisos[situacao]}</p>
+          <Recado texto={avisos[situacao]} tom={situacao === 'falhou' || situacao === 'saiu' ? 'erro' : situacao === 'salvo' ? 'certo' : 'neutro'} />
           {passo === '' && (
             <div className="acoes">
               <button type="button" className="botao escuro" onClick={() => { setRecado(''); setPasso('sair'); }}>Sair</button>
@@ -139,7 +140,7 @@ function Conta() {
           <p className="miudo">O Google só nos diz que é você: não recebemos seu nome, e-mail nem foto. Tem menos de 16 anos? Entre junto com um responsável. <a href="/privacidade/#conta">O que fica guardado</a></p>
         </>
       )}
-      <p className="recado" role="status">{recado}</p>
+      <Recado texto={recado} tom={recado === chegadas.nao ? 'neutro' : undefined} />
     </section>
   );
 }
@@ -155,17 +156,17 @@ async function pedirCodigo(endereco: string, corpo: unknown): Promise<RespostaCo
 const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) ? e.message : SEM_REDE);
 
 function LevarDaqui({ p }: { p: Dados }) {
-  const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
+  const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
   // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
   const reserva = paraCodigo(p), vale = feito && feito.de === reserva ? feito : null;
   async function criar() {
     if (segura) return;
     setOcupado(true); setRecado('');
-    try { const d = await pedirCodigo('/api/codigo', { progresso: p }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: reserva }); segurar(); } catch (e) { setRecado(motivo(e)); }
+    try { const d = await pedirCodigo('/api/codigo', { progresso: p }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: reserva }); segurar(); } catch (e) { setFalhou(true); setRecado(motivo(e)); }
     setOcupado(false);
   }
   async function copiar(texto: string, ok: string) {
-    try { await navigator.clipboard.writeText(texto); setRecado(ok); } catch { setRecado('O navegador não deixou copiar.'); }
+    try { await navigator.clipboard.writeText(texto); setFalhou(false); setRecado(ok); } catch { setFalhou(true); setRecado('O navegador não deixou copiar.'); }
   }
   return (
     <>
@@ -187,7 +188,7 @@ function LevarDaqui({ p }: { p: Dados }) {
         ) : <button type="button" className="botao" disabled={ocupado} aria-disabled={segura > 0} onClick={() => void criar()}>{ocupado ? 'Criando…' : segura ? `Novo código em ${segura} s` : 'Criar código'}</button>}
       </p>
       <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu.')}>Copiar reserva que não vence</button></p>
-      <p className="recado" role="status">{recado}</p>
+      <Recado texto={recado} tom={falhou ? 'erro' : 'certo'} />
     </>
   );
 }
@@ -228,10 +229,10 @@ function Codigo({ p }: { p: Dados | null }) {
           <p className="miudo" id="colar-ajuda">São 6 letras e números, e a busca começa sozinha. A cópia de reserva também entra aqui, inteira.</p>
           <div role="status">
             {pequeno && !busca && <p>Procurando…</p>}
-            {busca?.erro && <p>{busca.erro}</p>}
+            {busca?.erro && <Recado texto={busca.erro} tom="erro" />}
             {chegou && !vazio(chegou) && <p>Este código traz: {descrever(chegou)}. Dos dois, fica o melhor resultado.</p>}
             {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números. A cópia de reserva precisa estar inteira.</p>}
-            {aviso && <p className="recado">{aviso}</p>}
+            {aviso && <Recado texto={aviso} />}
           </div>
           {chegou && !vazio(chegou) && <p className="acoes"><button type="button" className="botao" onClick={() => { const ok = receber(chegou); if (ok) setTexto(''); setAviso(ok ? 'Pronto! O progresso já está neste aparelho.' : SEM_GUARDAR); }}>Juntar com o meu</button></p>}
         </div>
@@ -274,7 +275,7 @@ function Apagar() {
             </div>
           </div>
         ) : <p className="acoes"><button type="button" className="botao escuro" onClick={() => { setRecado(''); setPerguntar(true); }}>Apagar tudo</button></p>}
-      <p className="recado" role="status">{recado}</p>
+      <Recado texto={recado} tom={recado.includes('não saíram agora') ? 'erro' : undefined} />
     </section>
   );
 }

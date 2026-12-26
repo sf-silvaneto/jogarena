@@ -7,6 +7,7 @@ import { useProgresso } from './conta';
 import { useGuardado } from './desafio';
 import { useEspera } from './espera';
 import { useAlbum } from './guardados';
+import { Recado, type Tom } from './Recado';
 
 const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const SEM_GUARDAR = 'Este navegador não deixou guardar. Saia do modo anônimo e tente de novo.';
@@ -20,29 +21,29 @@ function guardar(pares: Record<string, string>): boolean {
 const Dado = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" /></svg>;
 
 function Apelido() {
-  const guardado = useGuardado('jogarena.nome'), [rascunho, setRascunho] = useState<string | null>(null), [recado, setRecado] = useState({ texto: '', erro: false });
+  const guardado = useGuardado('jogarena.nome'), [rascunho, setRascunho] = useState<string | null>(null), [recado, setRecado] = useState<{ texto: string; tom: Tom }>({ texto: '', tom: 'neutro' });
   const [segura, segurar] = useEspera('apelido'), [sorteando, sorteou] = useEspera('sortear');
   const escrito = rascunho ?? guardado, mudou = rascunho !== null && rascunho.trim() !== guardado;
   const salvar = (e: FormEvent) => {
     e.preventDefault();
     if (!mudou) return;
-    if (segura) return setRecado({ texto: 'Você acabou de trocar de apelido. Espere um pouquinho para trocar de novo.', erro: false });
+    if (segura) return setRecado({ texto: 'Você acabou de trocar de apelido. Espere um pouquinho para trocar de novo.', tom: 'neutro' });
     const r = conferirNome(escrito);
-    if ('motivo' in r) { document.getElementById('meu-nome')?.focus(); return setRecado({ texto: r.motivo, erro: true }); }
-    if (!guardar({ 'jogarena.nome': r.nome })) return setRecado({ texto: SEM_GUARDAR, erro: true });
+    if ('motivo' in r) { document.getElementById('meu-nome')?.focus(); return setRecado({ texto: r.motivo, tom: 'erro' }); }
+    if (!guardar({ 'jogarena.nome': r.nome })) return setRecado({ texto: SEM_GUARDAR, tom: 'erro' });
     setRascunho(null); segurar();
-    setRecado({ texto: localStorage.getItem('jogarena.jogador') ? 'Apelido salvo. No ranking, ele muda na próxima pontuação que você enviar.' : 'Apelido salvo. Dá para trocar de novo daqui a 1 minuto.', erro: false });
+    setRecado({ texto: localStorage.getItem('jogarena.jogador') ? 'Apelido salvo. No ranking, ele muda na próxima pontuação que você enviar.' : 'Apelido salvo. Dá para trocar de novo daqui a 1 minuto.', tom: 'certo' });
   };
   return (
     <form className="apelido" onSubmit={salvar} noValidate>
       <label htmlFor="meu-nome">Seu apelido</label>
-      <input id="meu-nome" type="text" maxLength={NOME_MAX} autoComplete="off" spellCheck={false} translate="no" placeholder="Escolha um apelido" aria-invalid={recado.erro} aria-describedby="apelido-recado apelido-ajuda"
-        value={escrito} onChange={e => { setRascunho(e.target.value); setRecado({ texto: '', erro: false }); }} />
+      <input id="meu-nome" type="text" maxLength={NOME_MAX} autoComplete="off" spellCheck={false} translate="no" placeholder="Escolha um apelido" aria-invalid={recado.tom === 'erro'} aria-describedby="apelido-recado apelido-ajuda"
+        value={escrito} onChange={e => { setRascunho(e.target.value); setRecado({ texto: '', tom: 'neutro' }); }} />
       <div className="acoes">
         <button type="submit" className="botao" aria-disabled={!mudou || segura > 0}>{mudou && segura ? `Salvar em ${segura} s` : 'Salvar'}</button>
-        <button type="button" className="botao sortear" aria-disabled={sorteando > 0} onClick={() => { if (sorteando) return; sorteou(); const novo = sortearApelido(); setRascunho(novo); setRecado({ texto: `${novo}: gostou? Toque em Salvar.`, erro: false }); }}><Dado />Sortear</button>
+        <button type="button" className="botao sortear" aria-disabled={sorteando > 0} onClick={() => { if (sorteando) return; sorteou(); const novo = sortearApelido(); setRascunho(novo); setRecado({ texto: `${novo}: gostou? Toque em Salvar.`, tom: 'neutro' }); }}><Dado />Sortear</button>
       </div>
-      <p id="apelido-recado" className={`recado${recado.erro ? ' erro' : ''}`} role="status">{recado.texto}</p>
+      <Recado id="apelido-recado" {...recado} />
       <p id="apelido-ajuda" className="miudo">Só aparece para os outros se você entrar no ranking, junto do avatar. Não use nome completo, escola nem telefone.</p>
     </form>
   );
@@ -113,7 +114,7 @@ export function EditorAvatar() {
       <div className="partes" role="group" aria-label="O que mudar">
         {partes.map(p => <button key={p} type="button" aria-pressed={p === parte} onClick={() => { setParte(p); setProva(null); setRecado(''); }}>{TITULOS[p]} <small>{minhas(p).length}/{PARTES[p].length}</small></button>)}
       </div>
-      {recado && <p className="recado erro" role="alert">{recado}</p>}
+      {recado && <Recado texto={recado} tom="erro" papel="alert" />}
       <div className="caixa-pecas">
         <h4>Suas</h4>
         <ul className="pecas" role="list">{minhas(parte).map(x => botao(x, false))}</ul>

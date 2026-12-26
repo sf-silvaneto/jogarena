@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #169 | Aviso de erro em vermelho e confirmação em verde; textos com cores por papel e letra feita para leitura; tema claro lilás, com o rosto do logo visível; Tempo de jogo mais fácil de ler |
 | 2026-12-26 | #167 | Com a letra do navegador em dobro, a linha de pontos do ranking não passa mais da tela em celular estreito |
 | 2026-12-26 | #165 | 37 ajustes da crítica de design: na página do jogo, o botão amarelo abre o desafio que vale a carta; no celular, favorito e jogo escolhido sempre à vista, saída no Drift no Lago e Cartas no topo; texto mais legível sobre a arte; e miniaturas de 382 KB para 90 KB |
 | 2026-12-26 | #163 | Molde de jogo novo: `npm run novo-jogo` cria um jogo que já roda no padrão, com telas, menu do Esc, som, desafio, ranking, teste e ficha. Jogo em construção aparece na prévia e nunca no site principal. Um texto do link do Drift na Serra foi corrigido |

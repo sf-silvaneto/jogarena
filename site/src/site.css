@@ -1,9 +1,12 @@
 @font-face{font-family:Rubik;src:url('../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Atkinson;src:url('../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
 
 /* letras em rem e cortes de tela em em: os dois acompanham o tamanho de letra escolhido no navegador */
-/* ipê, goiaba e jabuticaba */
-:root{color-scheme:light;--fundo:#ffc933;--tinta:#2b0f3a;--suave:#5b3350;--folha:#fff6e0;--vaga:#f3e9f7;--convite:#2b0f3a;--linha:#9a6fb0;--ladrilho:#e3d0ee;--acao:#d41f4c;--risco:#c08a00;--sombra:#8a5a0066;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440}
-:root[data-tema=escuro]{color-scheme:dark;--fundo:#1c0b28;--tinta:#fff;--suave:#d3c5de;--folha:#351a47;--vaga:#26102f;--convite:#4a2566;--linha:#80598f;--ladrilho:#432457;--acao:#ffc933;--risco:#80598f;--sombra:#0a031099;--botao:#ffc933;--botao-letra:#1c0b28;--botao-vivo:#ffe08a}
+/* jabuticaba, ipê e goiaba. tinta: títulos e botões; texto: o que se lê; suave: ajuda; titulo e link: destaques */
+:root{color-scheme:light;--fundo:#f1e8f7;--tinta:#2b0f3a;--texto:#46334f;--suave:#644f70;--titulo:#7a2a94;--link:#1b55a0;--erro:#b01238;--erro-fundo:#fde6ea;--certo:#17653c;--certo-fundo:#e0f4e8;--folha:#fff;--vaga:#eaddf2;--convite:#2b0f3a;--linha:#9a7bad;--ladrilho:#f1e8f7;--acao:#d41f4c;--risco:#cdb6da;--sombra:#4a256666;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440;--pelo:#f2a233}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#1c0b28;--tinta:#fff;--suave:#cbbbd7;--folha:#351a47;--vaga:#26102f;--convite:#4a2566;--linha:#80598f;--ladrilho:#432457;--acao:#ffc933;--risco:#80598f;--sombra:#0a031099;--botao:#ffc933;--botao-letra:#1c0b28;--botao-vivo:#ffe08a}
+/* as cores de leitura do escuro valem também sobre a arte dos jogos, que é noite nos dois temas */
+:root[data-tema=escuro],.capa,.palco,.sobre-arte,.rodape,.cabeca,.final{--texto:#e6dcee;--titulo:#ffd25c;--link:#9ad6ff;--erro:#ffa3b1;--erro-fundo:#5c1230;--certo:#8fe6b4;--certo-fundo:#143f2c;--pelo:#ffc933}
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -104,8 +107,13 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 @media(forced-colors:active){.chave::after{forced-color-adjust:none;border-color:CanvasText;background:Canvas}.chave[aria-pressed=true]::after{background:Highlight}}
 .simples{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .miudo{color:var(--suave);font-size:1rem}
-.recado:empty,.situacao:empty{display:none}
-.recado,.situacao{font-weight:700}
+.recado:empty{display:none}
+.recado{display:flex;align-items:flex-start;gap:10px;width:fit-content;font-weight:600;line-height:1.4}
+.recado svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.recado.erro:not(:empty),.recado.certo:not(:empty){padding:12px 16px;border-radius:12px}
+.recado.erro{background:var(--erro-fundo);box-shadow:inset 0 0 0 2px var(--erro);color:var(--erro)}
+.recado.certo{background:var(--certo-fundo);color:var(--certo)}
+.cartao input[aria-invalid=true]{border-color:var(--erro)}
 .pergunta{margin-top:16px;padding-top:4px;border-top:2px solid var(--linha)}
 
 .vitrine{display:grid;gap:clamp(18px,2.4vw,28px);padding-block:clamp(28px,4vw,56px)}
@@ -518,6 +526,7 @@ details p+p{margin-top:10px}
 .painel .resumo{max-width:27em;font-size:1.1875rem;line-height:1.45;text-wrap:pretty}
 .painel .meta{margin-top:14px;font-size:1.25rem;font-weight:600;line-height:1.35;text-wrap:balance}
 .painel .marca-do-dia{margin-top:6px;color:#ffc933;font-weight:600}
+.painel .marca-do-dia.venceu{color:var(--certo)}
 .painel .aviso-computador{margin-top:10px;font-weight:600}
 .painel .acoes{margin-top:22px}
 .painel .botao{flex:1 1 15rem;max-width:24rem;justify-content:flex-start;gap:10px;padding-inline:24px;font-size:1.25rem;text-align:left;text-shadow:none}
@@ -725,3 +734,21 @@ details p+p{margin-top:10px}
 /* telas baixas: o botão da página do jogo cabe na primeira tela */
 @media(orientation:portrait) and (max-height:42em){.chamada{padding-top:72px}.chamada h1.longo{font-size:min(2.5rem,11.5vw)}.chamada p{margin-top:12px;font-size:1.0625rem;line-height:1.4}.chamada .meta-de-hoje{margin-top:8px}.chamada .acoes{margin-top:14px}}
 @media(orientation:landscape) and (max-height:50em) and (min-height:30.0625em){.chamada{padding-top:12vh}.chamada h1.longo{font-size:min(6.4vw,4.75rem)}.chamada p{margin-top:14px}}
+
+/* leitura: a letra Atkinson, feita para quem tem dificuldade de ler, só nos textos corridos; títulos, botões e menus são Rubik */
+:where(.texto,.cartao,.lista,.lembretes,.passos,.resumo-da-pagina,.sobre-a-carta,.ranking-vago,.combinado,.para-pais,.duvidas,.modos,.letreiro,.painel,.cabeca,.final) :where(p,li,dd),.intro,.miudo,details>div{font-family:Atkinson,Rubik,system-ui,sans-serif}
+:where(.texto,.cartao,.lista,.lembretes,.passos,.resumo-da-pagina,.sobre-a-carta,.ranking-vago,.combinado,.para-pais,.modos,.letreiro,.painel) :where(p,li,dd):not([class]),details>div,.painel .resumo{color:var(--texto)}
+:is(.texto,.cartao,.pagina) :is(li,p) button{font-family:Rubik,system-ui,sans-serif}
+.texto :is(p:not([class]),:is(ul,ol):not(.placar)>li),details>div{font-size:1.125rem;line-height:1.55}
+.texto h2,.resumo-da-pagina h3{color:var(--titulo)}
+:is(.texto,.lembretes) strong{color:var(--tinta);font-weight:700}
+.texto :is(ul,ol):not(.placar)>li+li{margin-top:12px}
+.texto li::marker{color:var(--titulo)}
+:is(.texto,.cartao,.combinado,.para-pais,.intro,.sobre-a-carta,.ranking-vago,details>div) a:not(.botao,.google,.cobre){color:var(--link)}
+.rotulo{color:var(--link)}
+.meta-de-hoje{color:var(--tinta)}
+.destaque-do-titulo,.lista .custo{color:var(--titulo)}
+.modos dt{color:var(--titulo)}
+.pelo{fill:var(--pelo)}
+.texto .tempo-hoje strong{color:var(--titulo);font-weight:800}
+.texto .tempo-hoje{font-family:Rubik,system-ui,sans-serif}
