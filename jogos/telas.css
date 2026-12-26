@@ -1,5 +1,5 @@
 /* As telas dos quatro jogos, com o mesmo desenho: abertura (#tela), tutorial, pausa e resultado (#tela ou #fim). O painel fica de um lado e o jogo aparece do outro.
-   Cada jogo escolhe a cor de fundo em --pausa e --pausa-meio (a mesma, meio transparente). Defenda o Fogo recebe este arquivo na montagem.
+   A cor de fundo, --pausa e --pausa-meio, vem de jogos/cadastro.ts, na montagem. Defenda o Fogo recebe este arquivo na montagem.
    .p-topo: titulo e textos. .p-lista: as acoes, com a principal em .p-um. .p-ajustes: som e opcoes. .p-pe: letra pequena. Os icones sao mascaras: pegam a cor do texto. */
 :is(#pausa,#tela,#tutorial,#fim,#aviso){position:fixed;inset:0;display:flex;margin:0;padding:0;overflow:hidden;background:linear-gradient(90deg,var(--pausa) 0,var(--pausa) 430px,var(--pausa-meio) 560px,transparent 880px);color:#fff;font:500 17px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
 :is(#pausa,#tela,#tutorial,#fim,#aviso)[hidden],:is(#pausa,#tela,#tutorial,#fim,#aviso) [hidden]{display:none!important}

@@ -2,7 +2,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { LimiteDeErro } from './LimiteDeErro';
-import { jogos } from './jogos';
+import { jogos, prontos } from './jogos';
 import { paginas } from './paginas';
 
 const SITE = 'https://jogarena.pages.dev';
@@ -67,6 +67,7 @@ ${css.map(c => `<link rel="stylesheet" href="/${c}">`).join('\n')}
 </html>
 `,
   }));
+  for (const j of prontos) if (!Object.values(paginas).some(p => p.endereco === j.detalhes)) throw new Error(`falta a página de ${j.nome} em site/src/paginas.ts`);
   const enderecos = [...Object.values(paginas).flatMap(p => p.endereco ?? []), ...jogos.flatMap(j => (j.situacao === 'pronto' ? j.endereco : []))];
   saida.push({
     arquivo: 'sitemap.xml',

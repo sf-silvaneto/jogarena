@@ -2,15 +2,16 @@
 // O limite de tempo e o tempo jogado ficam de fora de propósito: são um combinado do aparelho.
 import { abrirGuardado, BICHOS, CONQUISTAS, diaDeHoje } from './album.ts'
 import { limparAvatar } from './avatar.ts'
+import { IDS, REGRAS } from './cadastro.ts'
 
 export interface Progresso {
   recordes: Record<string, number>; cartas: Record<string, number>; dias: number[]; vencidos: number
   hoje: { dia: number; jogos: string[] }; desafios: Record<string, { dia: number; valor: number }>
   favoritos: string[]; favoritosEm: number; meses: Record<string, number>; /** Vazio enquanto a pessoa não montar um. */ avatar: string; avatarEm: number
 }
-/** Os mesmos ids de site/src/jogos.ts, e até quanto um recorde faz sentido. O teste confere a lista. */
-export const TETOS: Record<string, number> = { brasa: 999, poeira: 999999, cerejeira: 999999, 'mar-bravo': 999 }
-const JOGOS = Object.keys(TETOS), CARTAS = [...BICHOS, ...CONQUISTAS].map(c => c.id), PRIMEIRO_DIA = 20000
+/** Até quanto um recorde faz sentido, em cada jogo. */
+export const TETOS: Record<string, number> = Object.fromEntries(IDS.map(j => [j, REGRAS[j].teto]))
+const JOGOS: string[] = IDS, CARTAS = [...BICHOS, ...CONQUISTAS].map(c => c.id), PRIMEIRO_DIA = 20000
 
 const objeto = (v: unknown): Record<string, unknown> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {}
 const inteiro = (v: unknown, de: number, ate: number): number => typeof v === 'number' && Number.isInteger(v) && v >= de && v <= ate ? v : 0

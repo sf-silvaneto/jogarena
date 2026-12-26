@@ -3,10 +3,17 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
+import { IDS, MONTAGEM } from '../jogos/cadastro.ts';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const publico = join(raiz, 'public'), temp = join(raiz, 'node_modules', '.jogarena');
-const comum = { root: join(raiz, 'site'), configFile: false, publicDir: false, logLevel: 'warn' };
+// O portal nao aceita estilo dentro da pagina (public/_headers): a cor de cada jogo entra no arquivo de estilo.
+const cores = { name: 'cores-dos-jogos', enforce: 'pre', transform(css, id) {
+  if (!id.split('?')[0].endsWith('/site.css')) return;
+  if (css.split('/*CORES-DOS-JOGOS').length !== 2) throw new Error('site.css: falta a marca CORES-DOS-JOGOS');
+  return css.replace(/\/\*CORES-DOS-JOGOS[^*]*\*\//, () => IDS.map(j => `[data-jogo=${j}]{--cor:${MONTAGEM[j].cor}}`).join('\n'));
+} };
+const comum = { root: join(raiz, 'site'), configFile: false, plugins: [cores], publicDir: false, logLevel: 'warn' };
 const target = 'safari14'; // iPhone mais antigo que o portal atende
 
 rmSync(join(publico, 'assets'), { recursive: true, force: true }); // so arquivos gerados aqui

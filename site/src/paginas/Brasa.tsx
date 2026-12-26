@@ -31,7 +31,7 @@ export function Brasa() {
         </picture>
         <Topo />
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">Defenda o Fogo</h1>
+          <h1 className="longo" translate="no">{brasa.nome}</h1>
           <p>{brasa.resumo}</p>
           <Selos onde={brasa.onde} />
           <Peso mb={brasa.peso} />
@@ -87,7 +87,7 @@ export function Brasa() {
 
       <section className="faixa final">
         <h2>Até que onda você segura?</h2>
-        <a className="botao" href="/jogar/brasa/#direto=1">Jogar Defenda o Fogo</a>
+        <a className="botao" href="/jogar/brasa/#direto=1">Jogar {brasa.nome}</a>
       </section>
       <ParaPais jogo={brasa} />
       <Creditos jogo="brasa" />

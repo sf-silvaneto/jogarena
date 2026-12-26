@@ -121,17 +121,17 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Começa direto com `#direto=1`, sem outro botão "Jogar"
 - [ ] Recorde em `<id>.recorde`
 - [ ] Ao começar: `contarJogada('<id>')` e `comecou('<id>')`. Ao terminar: `registrar(...)` e a frase de carta nova
-- [ ] `JOGOS` em `servidor/jogadas.ts`, e `JOGOS_DO_RANKING` e `suspeita` em `servidor/ranking.ts`
-- [ ] Resumo em `site/src/jogos.ts`, usado no quadradinho e na página: duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que faz pontuar ou dá graça. Só sobre o jogo: aparelho e peso aparecem sozinhos, e na página inicial só quando fogem do comum
-- [ ] `peso` em `site/src/jogos.ts`: quantos MB baixa na primeira visita. Aparece só na página do jogo. O teste compara com os arquivos montados
-- [ ] Cadastro em `site/src/jogos.ts`: categoria e onde funciona. O que ninguém testou de verdade fica `em-teste`
+- [ ] Resultado impossível em `suspeita`, em `servidor/ranking.ts`. A lista de jogos do servidor sai de `jogos/cadastro.ts`
+- [ ] Resumo em `jogos/cadastro.ts`, usado no quadradinho e na página: duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que faz pontuar ou dá graça. Só sobre o jogo: aparelho e peso aparecem sozinhos, e na página inicial só quando fogem do comum
+- [ ] `peso` em `jogos/cadastro.ts`: quantos MB baixa na primeira visita. Aparece só na página do jogo. O teste compara com os arquivos montados
+- [ ] Cadastro em `jogos/cadastro.ts`: nome, cor, categoria, metas, textos e onde funciona. O que ninguém testou de verdade fica `em-teste`
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts`. O rodapé não lista jogos
-- [ ] `paraPais` em `site/src/jogos.ts`: uma ou duas frases sobre o que aparece no jogo, para os pais decidirem
-- [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e o jogo em `ferramentas/tela-de-carga.mjs`
+- [ ] `paraPais` em `jogos/cadastro.ts`: uma ou duas frases sobre o que aparece no jogo, para os pais decidirem
+- [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e as dicas em `jogos/cadastro.ts`
 - [ ] Desafio do dia: meta e conquistas em `jogos/album.ts`, com os quatro níveis e o desenho de cada uma em `ferramentas/desenhar-conquistas.mjs`
 - [ ] Uma peça de avatar nova por conquista, em `jogos/avatar.ts` e `site/src/pecas.tsx`
-- [ ] Convite em `site/src/hoje.ts` e, se a pontuação não for em pontos, a frase em `Palco.tsx` e a unidade em `Ranking.tsx`
-- [ ] `TETOS` em `jogos/progresso.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
+- [ ] Convite em `site/src/hoje.ts` e, se a pontuação não for em pontos, a frase em `Palco.tsx`
+- [ ] `teto` em `jogos/cadastro.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630
 - [ ] Crédito do original em `site/src/Creditos.tsx`, em uma linha, que aparece só na página do jogo. Privacidade, se guardar algo novo
 - [ ] Regra em `public/_headers`, só se precisar de algo além do padrão

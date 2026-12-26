@@ -2,11 +2,14 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MONTAGEM } from '../jogos/cadastro.ts';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fonte = readFileSync(join(raiz, 'node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2')).toString('base64');
 const logo = readFileSync(join(raiz, 'public/img/logo.svg'), 'utf8').replace('<svg', '<svg width="250" style="display:block"');
 
+/** O que a capa de um jogo diz, de jogos/cadastro.ts. */
+export const capaDe = id => ({ cor: MONTAGEM[id].cor, ...MONTAGEM[id].capa });
 /** `cor`: a cor escura do jogo, em seis letras hexadecimais. */
 export const escreverCapa = (pagina, { nome, frase, cor }) => pagina.evaluate(async ({ nome, frase, cor, fonte, logo }) => {
   document.fonts.add(await new FontFace('Capa', `url(data:font/woff2;base64,${fonte})`, { weight: '300 900' }).load());

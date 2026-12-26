@@ -1,3 +1,5 @@
+import { IDS } from '../jogos/cadastro.ts';
+
 /**
  * No GitHub, sem placa de video, o Chrome as vezes nao entrega a foto, sem nada errado na pagina.
  * Tenta de novo so nesse erro; qualquer outro, ou a terceira falha seguida, derruba o teste.
@@ -22,7 +24,7 @@ export function comTutorialVisto(nav) {
   const novo = nav.newContext.bind(nav);
   nav.newContext = async ({ primeiraVez, ...opcoes } = {}) => {
     const c = await novo(opcoes);
-    if (!primeiraVez) await c.addInitScript(() => { try { for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) localStorage.setItem(j + '.tutorial', '1'); } catch { /* pagina em branco */ } });
+    if (!primeiraVez) await c.addInitScript(ids => { try { for (const j of ids) localStorage.setItem(j + '.tutorial', '1'); } catch { /* pagina em branco */ } }, IDS);
     c.on('page', p => { const foto = p.screenshot.bind(p); p.screenshot = o => naFila(() => comNovaTentativa(() => foto(o), 1000, `${p.url()} ${Object.values(p.viewportSize() ?? {}).join('x')}`)); });
     return c;
   };

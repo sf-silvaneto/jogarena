@@ -23,7 +23,7 @@ export function Poeira() {
         </picture>
         <Topo />
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">Drift na Serra</h1>
+          <h1 className="longo" translate="no">{poeira.nome}</h1>
           <p>{poeira.resumo}</p>
           <Selos onde={poeira.onde} />
           <Peso mb={poeira.peso} />
@@ -53,7 +53,7 @@ export function Poeira() {
 
       <section className="faixa final">
         <h2>Quanta poeira você levanta?</h2>
-        <a className="botao" href="/jogar/poeira/#direto=1">Jogar Drift na Serra</a>
+        <a className="botao" href="/jogar/poeira/#direto=1">Jogar {poeira.nome}</a>
       </section>
       <ParaPais jogo={poeira} />
       <Creditos jogo="poeira" />

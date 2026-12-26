@@ -1,5 +1,5 @@
 @font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
-:root{--pausa:#06263d;--pausa-meio:#06263db8;--mar:#06263d;--ipe:#ffc933;--goiaba:#c62a35;--papel:#fff6e0;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+:root{--mar:var(--pausa);--ipe:#ffc933;--goiaba:#c62a35;--papel:#fff6e0;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box}
 html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#06263d;color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

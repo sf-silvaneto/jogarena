@@ -23,7 +23,7 @@ export function MarBravo() {
         </picture>
         <Topo />
         <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">Resgate no Temporal</h1>
+          <h1 className="longo" translate="no">{marBravo.nome}</h1>
           <p>{marBravo.resumo}</p>
           <Selos onde={marBravo.onde} />
           <Peso mb={marBravo.peso} />
@@ -53,7 +53,7 @@ export function MarBravo() {
 
       <section className="faixa final">
         <h2>Quantos pescadores você resgata?</h2>
-        <a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar Resgate no Temporal</a>
+        <a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar {marBravo.nome}</a>
       </section>
       <ParaPais jogo={marBravo} />
       <Creditos jogo="mar-bravo" />

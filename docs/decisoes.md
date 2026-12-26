@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: cadastro único dos jogos (#153)
+- **Decisão:** nome, cor, textos, metas e peso de cada jogo ficam só em `jogos/cadastro.ts`, e as telas comuns, em `ferramentas/telas.mjs`.
+- **Motivo:** o nome se repetia em 9 a 12 arquivos, e cada mudança de tela era feita em quatro lugares.
+- **Consequência:** jogo novo começa pelo cadastro. Avisos de licença, documentação e imagens de link ainda têm o nome escrito e mudam à parte.
+
 ## 2026-12-26: padrão escrito para todo jogo novo (#148)
 - **Decisão:** `docs/padrao-dos-jogos.md` reúne como toda tela, comando, som, conquista e imagem deve ser, e a tabela dos arquivos em que um jogo precisa ser cadastrado. `testar-docs.mjs` lê essa tabela e reclama do que faltar.
 - **Motivo:** pedido do dono. O padrão existia no código e em várias tarefas, e um jogo novo teria que redescobrir tudo.

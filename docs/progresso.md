@@ -30,6 +30,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
 | 2026-12-26 | #142 | 45 conquistas com nível de dificuldade e arte própria, quanto falta para as mais próximas, filtro por jogo em Minhas cartas, espera para sortear e salvar apelido, e até 5 trocas de nome por dia no ranking |
+| 2026-12-26 | #153 | Nome, cor, textos e metas de cada jogo ficam em `jogos/cadastro.ts`. Nada muda na tela |
 | 2026-12-26 | #152 | Abertura, tutorial, menu do Esc e resultado dos quatro jogos saem de um arquivo só. Nada muda na tela |
 | 2026-12-26 | #150 | Revisão geral do código: ferramentas e trechos sem uso removidos, e fotos dos testes em `ferramentas/fotos/` |
 | 2026-12-26 | #148 | Padrão completo para jogos novos em `docs/padrao-dos-jogos.md`, com teste que lista onde falta cadastrar e seis jogos candidatos |

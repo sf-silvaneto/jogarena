@@ -15,12 +15,6 @@ function guardarDesafio(r) {
   const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
-// O mesmo texto existe em site/src/desafio.ts.
-function linkDoConvite(r) {
-  const texto = 'Cheguei à onda ' + r.onda + ' no jogo Defenda o Fogo. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=' + r.semente + '&meta=' + r.onda;
-  return 'https://wa.me/?text=' + encodeURIComponent(texto);
-}
-
 function iniciarPartida() {
   if (G.phase !== 'crumble' && G.phase !== 'rise') startCrumble();
   G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false; G.chefes = G.limpas = 0; G.vazou = false;
@@ -71,7 +65,7 @@ const TELA = (() => {
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : G.encerrou ? 'Você parou na onda ' + r.onda + '. Para vencer o desafio, passe da onda ' + META + '.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
     const frase = ALBUM.fraseDoResultado('brasa', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
-    $('desafiar').href = linkDoConvite(r); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
+    $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
   return T;

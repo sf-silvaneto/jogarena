@@ -8,10 +8,9 @@ import { useGuardado, useSementeDoDia } from '../desafio';
 import { MaisPerto } from '../Conquistas';
 import { EditorAvatar } from '../EditorAvatar';
 import { useEspera } from '../espera';
-import { jogos, type JogoPronto } from '../jogos';
+import { cerejeira, prontos } from '../jogos';
 import { Cabeca, Moldura } from '../Moldura';
 
-const prontos = jogos.filter((j): j is JogoPronto => j.situacao === 'pronto');
 const TOTAL = BICHOS.length + CONQUISTAS.length;
 const SEM_GUARDAR = 'Este navegador não deixou guardar. Saia do modo anônimo e tente de novo.';
 const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
@@ -256,7 +255,7 @@ function Apagar() {
   return (
     <section className="cartao" aria-labelledby="apagar">
       <h2 id="apagar">Apagar deste navegador</h2>
-      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som e de tema e os arquivos de Drift no Lago. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som e de tema e os arquivos de {cerejeira.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
           <div className="pergunta" role="group" aria-label="Apagar deste navegador">
