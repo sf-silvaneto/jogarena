@@ -26,7 +26,7 @@ O dono já jogou Brasa, Cerejeira Drift e Mar Bravo com controle de verdade; no 
 | Recurso | Situação | Onde está |
 | --- | --- | --- |
 | Desafio do dia, cartas e conquistas | No ar | `jogos/album.ts`, `/cartas/` |
-| "Jogar" abre o desafio de hoje até a pessoa vencer; depois, partida livre | No ar | `site/src/hoje.ts`, `public/tema.js` |
+| "Jogar o desafio" abre o desafio de hoje até a pessoa vencer; depois, o botão vira "Partida livre" | No ar | `site/src/hoje.ts`, `public/tema.js` |
 | Jogar de novo o último jogo e favoritos | No ar | `site/src/Album.tsx` |
 | Busca, categorias e aparelho no álbum | Escondidos até haver 10 jogos prontos (`JOGOS_PARA_FILTRAR`) | `site/src/Album.tsx`, `site/src/jogos.ts` |
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |

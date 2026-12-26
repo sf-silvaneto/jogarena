@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: dois nomes para "Jogar" e álbum compacto (#95)
+- **Decisão:** o dono escolheu, depois da terceira crítica: no álbum e no cartão do último jogo, o botão diz "Jogar o desafio" até a pessoa vencer e "Partida livre" depois. No celular, o álbum fica em duas colunas, sem o resumo, e o Cerejeira Drift vai para o fim. Completa o #91, que tinha um nome só para as duas partidas.
+- **Motivo:** quem vencia não sabia que a partida seguinte não valia mais a carta, e o álbum repetia os jogos do desafio em umas três telas de celular.
+- **Consequência:** no topo do celular, o link de Cartas deu lugar ao do ranking; as cartas continuam no convite do desafio e no rodapé.
+
 ## 2026-12-25: tutorial curto na primeira partida (#93)
 - **Decisão:** o dono escolheu, depois da terceira crítica: a primeira tela de cada jogo traz só a meta, uma frase, os comandos principais e a saída. O texto completo fica em "Como jogar". Substitui, na abertura automática, o tutorial inteiro do #17.
 - **Motivo:** quem tocava em "Jogar" encontrava uma tela cheia de texto, com um "Voltar à Jogarena" que não respondia, e no Brasa a meta do dia sumia durante a partida.
