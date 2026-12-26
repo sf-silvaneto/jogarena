@@ -288,8 +288,6 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .selos svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* barras cheias = mais pesado */
 .peso,.album .peso{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:1rem;font-weight:600;line-height:1.3}
-.chamada .selos{margin-top:20px}
-.chamada .peso{margin-top:8px}
 .peso svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ranking */
@@ -367,10 +365,17 @@ details p+p{margin-top:10px}
 .chamada .acoes{margin-top:20px}
 .chamada .botao{color:#2b0f3a}.chamada .botao.contorno{color:#fff;background:#0004}
 .chamada .recado-do-link,.painel .recado-do-link{flex-basis:100%;margin:0;font-size:1rem}
-.ir-aos-pais{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.etiquetas .selos{display:contents}
+.etiquetas :is(li,.peso){min-height:36px;margin:0;padding:4px 14px 4px 10px;border-radius:99px;background:#ffffff1f;color:#fff;font:600 1rem/1.3 Rubik,system-ui,sans-serif}
+.etiquetas svg,.antes-de-jogar svg{color:var(--titulo)}
+.antes-de-jogar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:39rem;margin-top:14px}
+.antes-de-jogar a{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:14px;background:#ffffff14;color:#fff;text-decoration:none}
+.antes-de-jogar svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.antes-de-jogar strong{display:block;font-weight:600;line-height:1.25}
+.antes-de-jogar small{display:block;margin-top:3px;color:var(--texto);font:400 .9375rem/1.35 Atkinson,Rubik,system-ui,sans-serif}
+@media(hover:hover){.antes-de-jogar a:hover{background:#ffffff29}.antes-de-jogar a:hover strong{text-decoration:underline;text-underline-offset:3px}}
 .chamada .meta-de-hoje{margin-top:14px;font-weight:700}
-.chamada .aviso-de-conforto{margin-top:14px;font-size:1rem}
-.aviso-de-conforto a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
 
 .torres{background:var(--folha)}
 .lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
@@ -461,6 +466,8 @@ details p+p{margin-top:10px}
   .lista,.modos{grid-template-columns:minmax(0,1fr);gap:26px}
   .terras figure,.terras:not(.tres) figure:nth-child(-n+2),.terras.tres figure{grid-column:1/-1}
   .chamada .acoes,.chamada .botao,.final .botao{width:100%}
+  .antes-de-jogar{grid-template-columns:minmax(0,1fr)}
+  .etiquetas :is(li,.peso){padding:4px 11px 4px 8px;font-size:.9375rem}
   .texto{margin-inline:12px}
 }
 /* em pé: nome e botão mais perto do topo, e o começo do tutorial já aparece */

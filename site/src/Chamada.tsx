@@ -1,7 +1,7 @@
 // O alto e o fim da página de cada jogo. Os quatro e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
 import { useState } from 'react';
 import type { Jogo } from '../../jogos/cadastro';
-import { AvisoDeConforto } from './Conforto';
+import { AntesDeJogar } from './Conforto';
 import { useSementeDoDia } from './desafio';
 import { abrirDesafio } from './hoje';
 import { prontos, tamanhosDaArte, type JogoPronto } from './jogos';
@@ -49,10 +49,8 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
             <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Partida livre</a>
             <OutroCaminho jogo={jogo} dia={dia} />
           </div>
-          <Selos onde={jogo.onde} />
-          <Peso mb={jogo.peso} />
-          <AvisoDeConforto jogo={jogo} />
-          <a className="ir-aos-pais" href="#para-pais">Para pais e responsáveis</a>
+          <div className="etiquetas"><Selos onde={jogo.onde} /><Peso mb={jogo.peso} /></div>
+          <AntesDeJogar jogo={jogo} />
         </div>
       </main>
     </div>
