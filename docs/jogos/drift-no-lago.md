@@ -89,6 +89,7 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-26 | #156 | Aviso antes de baixar sem placa de vídeo, Cancelar e o peso na tela de carga, menos movimento pelo site. Pasta e endereço com o nome atual |
+| 2026-12-26 | #156 | Aviso em desafio de outro dia, regras da volta e computadores que podem não abrir na página |
 | 2026-12-26 | #134 | Primeira visita baixa cerca de 60 MB, e não 90 |
 | 2026-12-24 | #29 | Pausa quando o controle desconecta |
 | 2026-12-24 | #21 | Desafio do dia, com sete largadas, e cartas |

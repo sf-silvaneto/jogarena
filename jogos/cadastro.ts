@@ -70,7 +70,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   poeira: {
     categoria: 'Corrida', genero: 'Derrapagem na terra', peso: 0.2,
     resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Quanto mais o carro anda de lado, mais pontos.',
-    paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista.',
+    paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${SERRA}, jogo grátis de corrida na terra em 3D no navegador.`,
     capaTexto: `Cena do jogo ${SERRA}: um carro verde derrapa em uma estrada de terra vermelha`,
@@ -78,7 +78,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   cerejeira: {
     categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60,
     resumo: 'Derrape entre o lago, a mata e uma vila com cerejeiras. O carro roda fácil, e quem segura a curva pontua mais.',
-    paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista.',
+    paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     descricao: `Comandos e requisitos de ${LAGO}, jogo grátis de derrapagem em 3D para computador.`,
     capaTexto: `Cena do jogo ${LAGO}: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo`,

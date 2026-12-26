@@ -98,6 +98,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Conquistas com níveis e arte própria, e espera entre trocas de apelido (#142)
 - [x] Revisão geral: sobras de código removidas (#150)
 - [x] Avisos antes de jogar, conforto para todos os jogos, anúncios para leitor de tela e nomes atuais nos endereços (#156)
+- [x] Pontos médios e pequenos da análise do site: textos, regras, navegação e avisos (#156)
 - [x] Telas dos quatro jogos em um lugar só (#152)
 - [x] Nome, cor e textos de cada jogo em um arquivo só (#153)
 - [ ] Juntar o resto do que está repetido: ranking e tempo do Defenda o Fogo e direção dos drifts

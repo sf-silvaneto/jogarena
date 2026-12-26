@@ -70,15 +70,25 @@ function Convite({ qual, periodo }: { qual: Qual; periodo: PeriodoDoRanking }) {
   );
 }
 
+const curta = (dia: number) => new Date(dia * 86_400_000).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** De quando a quando vai a lista. A semana começa na segunda, como em servidor/ranking.ts. */
+export function intervalo(p: PeriodoDoRanking, dia: number): string {
+  if (p === 'hoje') return `${curta(dia)}, até a meia-noite de Brasília`;
+  if (p === 'tudo') return 'Desde 25 de dezembro de 2026';
+  const d = new Date(dia * 86_400_000), de = p === 'semana' ? dia - (d.getUTCDay() + 6) % 7 : dia - d.getUTCDate() + 1;
+  return `De ${curta(de)} a ${curta(p === 'semana' ? de + 6 : Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) / 86_400_000)}`;
+}
+
 /** Os botões de período e a lista. */
 function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
   // Guardado como "dia:nome" quando a pessoa entra no ranking. O nome é de uma pessoa só.
-  const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1);
+  const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1), dia = useSementeDoDia();
   return (
     <div>
       <div className="filtros" role="group" aria-label="Período do ranking">
         {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => mudar(p)}>{nome}</button>)}
       </div>
+      {dia !== null && <p className="intervalo">{intervalo(periodo, dia)}</p>}
       {estado.fase === 'carregando' && <p className="vazio" role="status">Buscando o ranking...</p>}
       {estado.fase === 'falhou' && (
         <div role="alert">
@@ -203,7 +213,11 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
 }
 
 export function RankingCompleto() {
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 50);
+  const [periodo, escolher] = useState<PeriodoDoRanking>('hoje');
+  // O período fica no endereço, para recarregar ou mandar o link sem voltar para hoje.
+  useEffect(() => { const p = periodos.find(([p]) => location.hash === `#${p}`); if (p) escolher(p[0]); }, []);
+  const mudar = (p: PeriodoDoRanking) => { escolher(p); history.replaceState(history.state, '', `#${p}`); };
+  const { estado, atualizar } = useRanking('geral', periodo, 50);
   if (estado.fase === 'pronto' && !estado.dados.ligado) return <p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p>;
   return (
     <>

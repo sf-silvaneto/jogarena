@@ -31,6 +31,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | --- | --- | --- |
 | 2026-12-26 | #142 | 45 conquistas com nível de dificuldade e arte própria, quanto falta para as mais próximas, filtro por jogo em Minhas cartas, espera para sortear e salvar apelido, e até 5 trocas de nome por dia no ranking |
 | 2026-12-26 | #156 | A página de cada jogo diz a meta do dia e avisa de luz, movimento e som. "Menos movimento" e "sem som" valem para todos os jogos. Drift no Lago avisa antes de baixar em computador sem placa de vídeo e tem Cancelar. Defenda o Fogo e Resgate no Temporal dizem em texto o que antes era só desenho. Endereços e pastas usam os nomes atuais, e os antigos continuam abrindo |
+| 2026-12-26 | #156 | Pontos médios e pequenos da análise do site: comandos com cada tecla explicada, regras nas páginas dos quatro jogos, ranking com as datas de cada período, jogo escolhido guardado no endereço, curiosidade de cada bicho, aviso quando o navegador não guarda nada, sugestão de jogo na página de erro e uma seção de acessibilidade. Defenda o Fogo dá 8 segundos antes da primeira onda |
 | 2026-12-26 | #153 | Nome, cor, textos e metas de cada jogo ficam em `jogos/cadastro.ts`. Nada muda na tela |
 | 2026-12-26 | #152 | Abertura, tutorial, menu do Esc e resultado dos quatro jogos saem de um arquivo só. Nada muda na tela |
 | 2026-12-26 | #150 | Revisão geral do código: ferramentas e trechos sem uso removidos, e fotos dos testes em `ferramentas/fotos/` |

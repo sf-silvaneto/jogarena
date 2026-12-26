@@ -24,7 +24,7 @@ import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
 import { $, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
-import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts'
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../aviso-de-tempo.ts'
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts'
 import { menosMovimento } from '../../conforto.ts'
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts'
@@ -105,6 +105,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     if (tempoAcabou()) return mostrarTempoNoFim()
     zerar()
     vale = DIA === diaDeHoje()
+    if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA)
     comecou('cerejeira')
     fase = 'corrida'
     pausado = false

@@ -6,7 +6,7 @@ export function Privacidade() {
     <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="26 de dezembro de 2026"
       texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
       resumo={[
-        { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.' },
+        { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Recebemos só que uma partida começou, sem saber de quem. No desafio do dia, guardamos também a hora, por cerca de dois dias.' },
         { titulo: 'Entrar no ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
         { titulo: 'Criar um código', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
         { titulo: 'Entrar com Google', texto: 'É opcional. Guardamos o seu progresso, sem nome, e-mail nem foto. Você apaga a conta quando quiser.' },
@@ -35,7 +35,7 @@ export function Privacidade() {
           <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos e avatar;</li>
           <li>o último dia em que a conta foi usada.</li>
         </ul>
-        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e não há perfil público.</p>
+        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e a conta não cria perfil público. O que aparece para todos é só o ranking, se você entrar nele.</p>
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
         </> },
         { id: 'codigo', titulo: 'Código para outro aparelho', corpo: <>
@@ -67,14 +67,14 @@ export function Privacidade() {
         { id: 'menores', titulo: 'Crianças e adolescentes', corpo: <>
         <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
         <ul>
-          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil público, comentário nem mensagem entre jogadores.</li>
-          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas nenhum filtro é perfeito: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/denuncias/">avisem</a> se virem algo errado.</li>
+          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, comentário nem mensagem entre jogadores.</li>
+          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas não reconhece todo nome, escola ou endereço: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/denuncias/">avisem</a> se virem algo errado.</li>
           <li><strong>Conta:</strong> não é preciso ter. Quem entra com Google não nos passa nome, e-mail nem idade; com menos de 16 anos, entre junto com um responsável.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
           <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e nenhum prêmio exige jogar dias seguidos: os dias em que você vence somam no seu ritmo. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
-          <li><strong>Conteúdo:</strong> a página de cada jogo diz, para os pais, o que aparece nele.</li>
+          <li><strong>Conteúdo:</strong> a página de cada jogo diz, para os responsáveis, o que aparece nele.</li>
         </ul>
-        <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
+        <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de uma criança, usem o botão do ranking no aparelho dela ou escrevam para nós.</p>
         </> },
         { id: 'direitos', titulo: 'Seus direitos', corpo: <>
         <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>

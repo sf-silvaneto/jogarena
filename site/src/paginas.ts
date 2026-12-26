@@ -22,6 +22,8 @@ export interface Pagina {
   arquivo: string;
   /** Endereço oficial. Sem ele, a página fica fora dos buscadores e do sitemap. */
   endereco?: string;
+  /** Só mostra o que é de quem abriu: fora dos buscadores e do sitemap. */
+  pessoal?: boolean;
   titulo: string;
   descricao: string;
   /** Imagem do link compartilhado, em 1200x630. */
@@ -52,7 +54,7 @@ export const paginas: Record<string, Pagina> = {
     descricao: 'Vença desafios do dia nos jogos da Jogarena e junte cartas de bichos do Brasil. Grátis e sem sorteio.',
   },
   progresso: {
-    Componente: Progresso, arquivo: 'progresso/index.html', endereco: '/progresso/', ...capaDoSite,
+    Componente: Progresso, arquivo: 'progresso/index.html', endereco: '/progresso/', pessoal: true, ...capaDoSite,
     titulo: 'Meu progresso | Jogarena',
     descricao: 'Seus recordes e cartas na Jogarena, e como levar tudo para outro aparelho.',
   },

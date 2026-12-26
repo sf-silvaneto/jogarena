@@ -143,6 +143,7 @@ Hoje a página inicial leva direto a `/jogar/defenda-o-fogo/`, sem `iframe`, ent
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-26 | #156 | Aviso de clarões antes de jogar, menos movimento pelo site, velocidade no V e onda, ouro, vida e escolha ditos a leitores de tela. Pasta e endereço com o nome atual |
+| 2026-12-26 | #156 | 8 segundos de preparo antes da primeira onda, bônus escrito ao chamar a onda, aviso em desafio de outro dia e página com alcance, melhorias, quem voa e quem é pesado |
 | 2026-12-24 | #31 | Velocidade e zoom pelo controle |
 | 2026-12-24 | #29 | Pausa quando o controle desconecta |
 | 2026-12-24 | #27 | Mapa inteiro em pé, encerrar com confirmação e aviso de carregamento |

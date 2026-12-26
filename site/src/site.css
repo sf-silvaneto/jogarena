@@ -261,7 +261,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .nada .botao{margin-top:14px}
 .favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff6e0;color:#d41f4c;cursor:pointer;touch-action:manipulation}
 .favorito svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
-.favorito[aria-pressed=true] svg{fill:currentColor}
+.favorito[data-ligado] svg{fill:currentColor}
 .favorito:focus-visible{outline:3px solid #2b0f3a;outline-offset:0;box-shadow:0 0 0 6px #fff6e0} /* duas cores: aparece sobre qualquer foto */
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .filtros button{min-height:44px;padding:0 16px;border:2px solid var(--suave);border-radius:12px;background:none;color:var(--tinta);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;cursor:pointer}
@@ -519,7 +519,7 @@ details p+p{margin-top:10px}
 .outras a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .outras a.so-computador{display:inline-flex}
 .outras .favorito{position:static;width:44px;height:44px;background:none;color:#fff}
-.outras .favorito[aria-pressed=true]{color:#ff5a7d}
+.outras .favorito[data-ligado]{color:#ff5a7d}
 .outras .favorito:focus-visible{outline-color:#fff;box-shadow:none}
 .outras .recado-favorito{font-size:.9375rem;font-weight:600}
 .painel .recorde{margin-top:6px;font-weight:600}
@@ -678,3 +678,14 @@ details p+p{margin-top:10px}
 @media(hover:hover){.rodape a:hover,.indice a:hover{color:inherit;text-decoration:underline}.rodape a:hover{color:#fff}}
 @media(max-width:56em){.com-indice{grid-template-columns:minmax(0,1fr)}.indice{position:static}.indice ul{columns:2;column-gap:24px}}
 @media(max-width:30em){.indice ul{columns:1}}
+
+/* lembretes dos comandos, avisos e favoritos na lista */
+.lembretes{display:grid;gap:8px;margin-top:28px;max-width:46rem;padding-left:1.2em}
+.torres .nota,.elenco .coracao+*{margin-top:8px}
+.torres .nota{color:var(--suave);font-size:.9375rem}
+.intervalo{margin:2px 0 12px;color:var(--suave)}
+.sem-memoria{padding-block:14px;font-weight:600}
+.elenco .coracao{position:absolute;left:8px;top:8px;width:32px;height:32px;padding:6px;border-radius:50%;background:#1c0b28d9;fill:#ff8fae}
+.atalhos small{display:block;font-size:.875rem;font-weight:500}
+.bicho-de-hoje{margin:4px 0 12px}
+.curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}

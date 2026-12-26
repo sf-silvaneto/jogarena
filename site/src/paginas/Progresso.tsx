@@ -37,6 +37,7 @@ function Resumo({ p }: { p: Dados | null }) {
       <h2>Próximas conquistas</h2>
       <MaisPerto />
       <h2>Recordes</h2>
+      <p className="miudo">Vale a sua melhor partida, livre ou do desafio.</p>
       <ul className="recordes" role="list">
         {prontos.map(j => (
           <li key={j.id}>
@@ -44,6 +45,7 @@ function Resumo({ p }: { p: Dados | null }) {
             <div>
               <h3 translate="no">{j.nome}</h3>
               <p>{p?.recordes[j.id] ? j.lerRecorde(p.recordes[j.id]!) : 'Ainda sem recorde'}</p>
+              {!j.onde.celular && <p className="miudo">Só no computador</p>}
             </div>
             <a className="cobre" href={`${j.endereco}#direto=1`}>Jogar<span className="so-leitor"> {j.nome}</span></a>
           </li>
@@ -164,7 +166,7 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e digite no outro aparelho. Ele vale por um dia.</p>
+      <p>Crie um código de 6 letras e digite no outro aparelho. Ele vale por um dia pode ser usado mais de uma vez nesse prazo e serve também para trocar de navegador. É para você mudar de aparelho, e não para dar a outra pessoa: ele leva tudo o que está aqui. O limite de tempo, o som e o tema não vão junto.</p>
       <div role="status">
         {vale && (
           <>
@@ -219,7 +221,8 @@ function Codigo({ p }: { p: Dados | null }) {
         <div>
           <h3 ref={titulo} tabIndex={-1}>De outro aparelho para este</h3>
           <label htmlFor="colar">Digite o código</label>
-          <input id="colar" type="text" placeholder="K7M 4P9" spellCheck={false} autoComplete="off" autoCapitalize="characters" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
+          <input id="colar" type="text" placeholder="K7M 4P9" spellCheck={false} autoComplete="off" autoCapitalize="characters" aria-describedby="colar-ajuda" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
+          <p className="miudo" id="colar-ajuda">São 6 letras e números, e a busca começa sozinha. A cópia de reserva também entra aqui, inteira.</p>
           <div role="status">
             {pequeno && !busca && <p>Procurando…</p>}
             {busca?.erro && <p>{busca.erro}</p>}
@@ -256,7 +259,8 @@ function Apagar() {
   return (
     <section className="cartao" aria-labelledby="apagar">
       <h2 id="apagar">Apagar deste navegador</h2>
-      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {lago.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {lago.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      <p className="miudo">Tudo aqui é deste navegador, e não de uma pessoa: quem divide o aparelho divide recordes e cartas, e pode apagar. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
           <div className="pergunta" role="group" aria-label="Apagar deste navegador">

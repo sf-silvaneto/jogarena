@@ -46,6 +46,7 @@ if (pesados !== prontos.length) erros.push(`${prontos.length - pesados} jogo(s) 
 // O endereco antigo de cada jogo continua abrindo, e nenhum documento volta a chamar um jogo pelo nome antigo.
 const desvios = ler('public/_redirects');
 for (const id of prontos) if (id !== pastaDe(id)) for (const d of ['jogar', 'jogos']) if (!desvios.includes(`/${d}/${id}/* /${d}/${pastaDe(id)}/:splat 301`)) erros.push(`public/_redirects: falta desviar /${d}/${id}/`);
+for (const d of ['/jogos/', '/jogar/']) if (!desvios.includes(`\n${d} /#jogos 302`)) erros.push(`public/_redirects: ${d} deveria levar a lista de jogos`);
 // So o que esta no Git: rascunho local nao conta. Documento novo entra depois do git add.
 const arquivos = ['README.md', ...execFileSync('git', ['ls-files', 'docs'], { cwd: raiz, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.md'))];
 for (const f of arquivos) for (const [, alvo] of ler(f).matchAll(/\]\(([^)\s]+)\)/g)) {

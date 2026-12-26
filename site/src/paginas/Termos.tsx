@@ -16,10 +16,10 @@ export function Termos() {
         <p>Um site de jogos grátis que rodam no navegador. Não há compras, assinatura, anúncios nem prêmio em dinheiro. Quem responde pelo site é {RESPONSAVEL}, e o contato é <Email assunto="Termos da Jogarena" />.</p>
         </> },
         { id: 'menores', titulo: 'Se você tem menos de 18 anos', corpo: <>
-        <p>Leia esta página com um responsável e combinem juntos o que jogar e por quanto tempo. A página <a href="/tempo/">Tempo de jogo</a> ajuda a escolher um limite. Os pais e responsáveis podem pedir para apagar os dados de um filho a qualquer momento.</p>
+        <p>Leia esta página com um responsável e combinem juntos o que jogar e por quanto tempo. A página <a href="/tempo/">Tempo de jogo</a> ajuda a escolher um limite. Os responsáveis podem pedir para apagar os dados da criança a qualquer momento.</p>
         </> },
         { id: 'ranking', titulo: 'Ranking, apelido e avatar', corpo: <>
-        <p>Entrar no ranking é uma escolha. Se você entrar, seu apelido, seu avatar e seus resultados aparecem para todos nas listas de hoje, da semana, do mês e desde o começo. Você pode sair e apagar tudo quando quiser. Então:</p>
+        <p>Entrar no ranking é uma escolha. Se você entrar, seu apelido, seu avatar e seus resultados aparecem para todos nas listas de hoje, da semana, do mês e desde o começo. Você pode sair e apagar tudo quando quiser, no mesmo aparelho em que entrou ou escrevendo para nós. Então:</p>
         <ul>
           <li>não use nome completo, telefone, escola, endereço nem dados de outra pessoa;</li>
           <li>não use nome que ofenda, ameace, discrimine ou tenha conteúdo sexual;</li>
@@ -50,7 +50,7 @@ export function Termos() {
         <p>Achou uma falha de segurança? Avise por e-mail antes de contar a outras pessoas.</p>
         </> },
         { id: 'autores', titulo: 'De quem são os jogos', corpo: <>
-        <p>A Jogarena é de Silva Neto, com todos os direitos reservados. Alguns jogos partem de projetos de outras pessoas, que permitem modificar e publicar: a parte delas continua delas, e os autores estão nos créditos, no fim da página de cada jogo. O nome Jogarena, o mascote e os desenhos feitos para o site não podem ser usados como se fossem de outro produto. Você pode gravar e publicar vídeos jogando.</p>
+        <p>A Jogarena é de Silva Neto, com todos os direitos reservados. Alguns jogos partem de projetos de outras pessoas, que permitem modificar e publicar: a parte delas continua delas, e os autores estão nos créditos, no fim da página de cada jogo. O nome Jogarena, o mascote e os desenhos feitos para o site não podem ser usados como se fossem de outro produto. Você pode gravar e publicar vídeos jogando. Se tem menos de 18 anos, combine antes com um responsável: o vídeo pode mostrar voz, rosto e nome, e recebe comentários de quem você não conhece.</p>
         </> },
         { id: 'falhas', titulo: 'Se algo falhar', corpo: <>
         <p>Cuidamos para o site funcionar bem, mas ele é grátis e pode ficar fora do ar, mudar ou deixar de ter um jogo. O desempenho depende do seu aparelho e da sua internet. Os jogos têm movimento e luzes: se sentir enjoo, tontura ou mal-estar, pare. Os jogos com clarões têm opções para suavizá-los. Nada aqui tira direitos que a lei brasileira garante a você, como os do Código de Defesa do Consumidor e do Estatuto da Criança e do Adolescente.</p>

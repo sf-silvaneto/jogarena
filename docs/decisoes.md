@@ -11,6 +11,12 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: 8 segundos antes da primeira onda (#156)
+
+- **Decisão:** em Defenda o Fogo, a primeira onda da primeira terra espera 8 segundos. Antes, ela vinha quase na hora.
+- **Motivo:** quem joga pela primeira vez precisa ler a tela e escolher uma torre.
+- **Consequência:** chamar a onda na hora rende até 24 de ouro. Vale igual para todos no desafio do dia.
+
 ## 2026-12-26: endereços e pastas com os nomes atuais (#156)
 - **Decisão:** endereços, pastas, imagens, testes e documentos passam a usar os nomes de hoje: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago` e `resgate-no-temporal`. Substitui a parte da #110 que mantinha os endereços.
 - **Motivo:** pedido do dono, que não quer mais os nomes antigos.

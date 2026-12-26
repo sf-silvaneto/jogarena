@@ -154,3 +154,4 @@ O teste é `ferramentas/testar-resgate-no-temporal.mjs`. Na versão de teste, `_
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
 | 2026-12-26 | #142 | Sete conquistas com níveis: barco cheio e entrega nos últimos 10 segundos passam a contar |
 | 2026-12-26 | #156 | Encerrar antes do fim tem mensagem própria, direção e distância do bote mais perto ditas a leitores de tela, menos movimento pelo site. Pasta e endereço com o nome atual |
+| 2026-12-26 | #156 | Aviso em desafio de outro dia e regras do resgate na página, com o 193 para o mar de verdade |

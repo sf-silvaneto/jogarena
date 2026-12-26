@@ -11,7 +11,7 @@ export function ChamadaFinal() {
     <section className="faixa final com-arte" data-jogo={proximo.id}>
       <img src={`/img/${proximo.pasta}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
       <div>
-        <h2>{falta ? <>Duvido você vencer <span translate="no">{proximo.nome}</span> hoje</> : 'Você venceu todos. E seus amigos?'}</h2>
+        <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
         {!falta && melhor && <p>Sua melhor marca de hoje: {lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</p>}
       </div>
       {dia !== null && falta

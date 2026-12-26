@@ -5,7 +5,7 @@ import { arteDaConquista } from '../../jogos/cadastro';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
 import { useAlbum } from './guardados';
-import { jogos } from './jogos';
+import { jogos, prontos } from './jogos';
 
 const arte = (c: Conquista) => `/img/conquistas/${arteDaConquista(c.id, c.jogo)}`;
 const conta = (tem: number, c: Conquista) => `${tem.toLocaleString('pt-BR')} de ${c.valor.toLocaleString('pt-BR')}`;
@@ -41,7 +41,7 @@ export function MaisPerto() {
 
 export function Conquistas() {
   const album = useAlbum(), recordes = useProgresso()?.recordes ?? {}, [aberto, setAberto] = useState<string>(GRUPOS[0]!.id);
-  const ganhas = (l: Conquista[]) => l.filter(c => album.cartas[c.id]).length, grupo = GRUPOS.find(x => x.id === aberto)!;
+  const ganhas = (l: Conquista[]) => l.filter(c => album.cartas[c.id]).length, grupo = GRUPOS.find(x => x.id === aberto)!, pronto = prontos.find(j => j.id === aberto);
   return (
     <>
       <h2 id="conquistas">Conquistas</h2>
@@ -49,12 +49,13 @@ export function Conquistas() {
         <p className="conta-do-mes"><strong>{ganhas(CONQUISTAS)} de {CONQUISTAS.length}</strong> conquistas</p>
         <progress value={ganhas(CONQUISTAS)} max={CONQUISTAS.length} aria-label="Conquistas ganhas" />
       </div>
-      <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. Cada uma libera uma peça para o <a href="/progresso/#avatar">seu avatar</a>.</p>
+      <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. As de cada jogo valem em qualquer partida, livre ou do desafio. Cada uma libera uma peça para o <a href="/progresso/#avatar">seu avatar</a>.</p>
       <MaisPerto />
       <div className="filtro" role="group" aria-label="De qual jogo">
         {GRUPOS.map(x => <button key={x.id} type="button" aria-pressed={x.id === aberto} onClick={() => setAberto(x.id)}>{x.nome} <small>{ganhas(x.lista)}/{x.lista.length}</small></button>)}
       </div>
       <h3 className="grupo"><span className="so-leitor">{grupo.nome}</span></h3>
+      {pronto && <p className="intro">{!pronto.onde.celular && <>Este jogo só abre no computador, mas as peças dele também saem vencendo desafios do dia em qualquer aparelho. </>}<a href={pronto.detalhes}>Ver {pronto.nome}</a></p>}
       <ul className="conquistas" role="list">
         {grupo.lista.map(c => {
           const ganha = !!album.cartas[c.id], tem = andamento(c, album, recordes), premio = premioDe(c.id);
@@ -63,7 +64,7 @@ export function Conquistas() {
               <img src={arte(c)} alt="" width={200} height={200} loading="lazy" />
               <span className={`nivel nivel-${c.nivel}`}>{NIVEIS[c.nivel]}</span>
               <h4>{c.nome}</h4>
-              <p>{ganha && <span className="so-leitor">Ganha. </span>}{semNome(c.como, grupo.nome)}</p>
+              <p>{ganha && <strong className="ja-e-sua">Ganha. </strong>}{semNome(c.como, grupo.nome)}</p>
               {premio && <p className="premio">{ganha ? 'Liberou' : 'Libera'}: {premio}</p>}
               {!ganha && !!tem && <div className="andou"><progress value={tem} max={c.valor} aria-label={`Quanto você já tem de ${c.nome}`} /><span>{conta(tem, c)}</span></div>}
             </li>

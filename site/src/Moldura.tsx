@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useSemMemoria } from './guardados';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useSincronia, useTemConta } from './conta';
 import { Logo } from './Logo';
@@ -25,7 +26,7 @@ export function Topo({ atual }: { atual?: Atual }) {
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <a className="marca" href="/" translate="no"><Logo /></a>
       <nav aria-label="Principal">
-        <a className="so-largo so-amplo" href="/" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
+        <a className="so-largo so-amplo" href="/#jogos" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
         <a className="so-largo" href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
         <a href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
         <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
@@ -40,10 +41,16 @@ export function Topo({ atual }: { atual?: Atual }) {
   );
 }
 
+/** Navegador que não guarda nada: avisa antes de a pessoa ganhar o que vai se perder. */
+function SemMemoria() {
+  return useSemMemoria() ? <p className="faixa sem-memoria" role="status">Este navegador não está guardando nada. Você pode jogar, mas recordes e cartas se perdem ao fechar.</p> : null;
+}
+
 export function Moldura({ atual, children }: { atual?: Atual; children: ReactNode }) {
   return (
     <>
       <Topo atual={atual} />
+      <SemMemoria />
       {children}
       <Rodape />
     </>
@@ -52,9 +59,9 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
 
 // Os jogos não entram aqui, porque a lista vai crescer: quem procura um jogo vai à página inicial.
 const grupos: [string, [string, string][]][] = [
-  ['Jogar', [['/#desafio', 'Todos os jogos'], ['/ranking/', 'Ranking'], ['/cartas/', 'Minhas cartas'], ['/progresso/', 'Meu progresso'], ['/progresso/#conforto', 'Luzes, movimento e som']]],
-  ['Pais e segurança', [['/tempo/', 'Limite de tempo'], ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia']]],
-  ['Jogarena', [['/sobre/', 'Sobre'], ['/contato/', 'Contato']]],
+  ['Jogar', [['/#jogos', 'Todos os jogos'], ['/ranking/', 'Ranking'], ['/cartas/', 'Minhas cartas'], ['/progresso/', 'Meu progresso'], ['/progresso/#conforto', 'Luzes, movimento e som']]],
+  ['Famílias e segurança', [['/tempo/', 'Limite de tempo'], ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia']]],
+  ['Jogarena', [['/sobre/', 'Sobre'], ['/#duvidas', 'Dúvidas'], ['/sobre/#acessibilidade', 'Acessibilidade'], ['/contato/', 'Contato']]],
 ];
 const regras: [string, string][] = [['/termos/', 'Termos de uso'], ['/privacidade/', 'Privacidade']];
 
@@ -75,7 +82,7 @@ export function Rodape() {
       </nav>
       <div className="fim-do-rodape">
         <p>© 2026 Jogarena. Todos os direitos reservados.<br />Feito no Brasil. Desenvolvido por <a href="https://github.com/sf-silvaneto" rel="author">Silva Neto</a>.</p>
-        <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul>
+        <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}<li><a href="#conteudo">Voltar ao topo</a></li></ul>
       </div>
     </footer>
   );

@@ -13,9 +13,20 @@ export function Sobre() {
           <li><strong>É grátis.</strong> Não há compra, assinatura nem propaganda.</li>
           <li><strong>É em português,</strong> feito no Brasil.</li>
           <li><strong>Você não precisa se cadastrar.</strong> Entrar no ranking é uma escolha.</li>
+          <li><strong>O endereço é um só:</strong> jogarena.pages.dev. Desconfie de cópias que peçam senha, telefone ou dinheiro.</li>
           <li><strong>Ganha quem joga.</strong> Nada é sorteado nem vendido.</li>
           <li><strong>Menores também jogam.</strong> Por isso não há chat nem contato com estranhos, e dá para combinar um <a href="/tempo/">limite de tempo</a>.</li>
         </ul> },
+        { id: 'acessibilidade', titulo: 'Acessibilidade', corpo: <>
+          <p>Queremos que mais gente consiga jogar. Hoje funciona assim:</p>
+          <ul>
+            <li>o site inteiro e os menus dos jogos funcionam com teclado e têm textos para leitores de tela;</li>
+            <li>em <a href="/progresso/#conforto">Luzes, movimento e som</a>, você reduz clarões e balanço em todos os jogos de uma vez;</li>
+            <li>nenhum jogo depende de som, e todos podem ser pausados;</li>
+            <li>as partidas ainda são muito visuais, têm tempo correndo e pedem mais de um botão junto nos jogos de dirigir.</li>
+          </ul>
+          <p>Algo impede você de jogar? Conte em <a href="/contato/">Contato</a> qual é o jogo e o que atrapalha.</p>
+        </> },
         { id: 'contato', titulo: 'Fale com a gente', corpo: <p>Tem uma ideia ou achou um erro? Veja como escrever em <a href="/contato/">Contato</a>.</p> },
         { id: 'denuncias', titulo: 'Viu algo errado?', corpo: <p>Pontuação falsa, nome que ofende ou risco para uma criança: conte em <a href="/denuncias/">Denúncias</a>. Uma pessoa lê cada uma.</p> },
         { id: 'creditos', titulo: 'Créditos', corpo: <>

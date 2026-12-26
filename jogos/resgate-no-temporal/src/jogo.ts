@@ -24,7 +24,7 @@ import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
-import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../aviso-de-tempo.ts';
 import { menosMovimento } from '../../conforto.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { criarSubida, LISO } from '../../nitidez.ts';
@@ -132,6 +132,7 @@ function comecar() {
   function iniciar() {
     if (naTela()) return;
     partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); rumo.comecar(); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo'); ranking.comecar(DIA);
+    if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     recado(ALVO ? `Resgate ${pescadores(ALVO)}!` : 'Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }

@@ -110,17 +110,23 @@ async function pagina(caminho, nome, viewport) {
   }
   if (nome === 'inicio') exigir(await p.locator('.mais-jogados').count() === (muitosJogos ? 1 : 0), `${onde}: mais jogados aparece na hora errada`);
   if (nome === 'erro') { // quem errou o endereco ja escolhe um jogo; no celular, so os que funcionam nele
-    const l = p.locator('.atalhos a:visible'); exigir(await l.count() === (celular ? 3 : 4) && (await l.first().getAttribute('href')) === '/jogar/defenda-o-fogo/#direto=1', `${onde}: atalhos de jogos errados`);
+    const l = p.locator('.atalhos a:visible'); exigir(await l.count() === (celular ? 3 : 4) && (await l.first().getAttribute('href')) === '/jogos/defenda-o-fogo/', `${onde}: atalhos de jogos errados`);
+  }
+  if (nome === 'erro') { // endereco quase certo sugere o jogo, e o que nao parece com nada nao sugere
+    exigir(await p.getByText('Você procurava').count() === 0, `${onde}: sugeriu jogo sem motivo`);
+    const q = await p.context().newPage(); await q.goto(base + '/jogos/drift-serra/').catch(() => {}); await q.locator('[role=status] a[href="/jogos/drift-na-serra/"]').waitFor({ timeout: 20000 }); await q.close();
   }
   if (nome === 'inicio') exigir(await p.locator('.combinado a[href="/tempo/"]').isVisible() && await p.locator('.topo a[href="/tempo/"]').isVisible() === viewport.width > 640, `${onde}: Tempo de jogo dificil de achar`);
   if (nome === 'inicio') {
     exigir(await p.locator('.procurar').count() === (muitosJogos ? 1 : 0), `${onde}: a busca aparece na hora errada`);
     exigir(await p.getByText('Em breve: Surfe e Ladeira').isVisible(), `${onde}: faltam os jogos que virao`);
     // O favorito fica parado ao toque, para nao fugir da tela, e passa para a frente na proxima visita.
-    const nomes = async () => (await p.locator('.elenco .nome').allTextContents()).join(), serra = pressed => p.getByRole('button', { name: `${SERRA} nos favoritos`, pressed });
-    await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Vem primeiro na próxima visita' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === `${FOGO},${SERRA},${LAGO},${TEMPORAL}` && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
+    const nomes = async () => (await p.locator('.elenco .nome').allTextContents()).join(), serra = ligado => p.getByRole('button', { name: ligado ? `Tirar ${SERRA} dos favoritos` : `Pôr ${SERRA} nos favoritos` });
+    await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Agora vem primeiro na lista de jogos' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === `${FOGO},${SERRA},${LAGO},${TEMPORAL}` && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
     await p.reload(); await p.waitForFunction(nome => document.querySelector('.elenco .nome').textContent === nome, SERRA, { timeout: 25000, polling: 100 }).catch(() => { throw new Error(`${onde}: o favorito nao veio para a frente depois de recarregar`); }); await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(true).click(); exigir(await serra(false).count() === 1 && await p.evaluate(() => localStorage.getItem('jogarena.favoritos')) === '', `${onde}: o favorito nao saiu`);
-    await p.reload(); await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 20000 });
+    // O jogo escolhido fica no endereco: recarregar volta nele, e o endereco limpo volta ao do dia.
+    exigir(p.url().endsWith('/#jogo=drift-na-serra'), `${onde}: a escolha nao foi para o endereco`); await p.reload(); await p.locator('.palco h2', { hasText: SERRA }).waitFor({ timeout: 20000 });
+    await p.goto(base + '/'); await p.getByText('Seu recorde: onda 7').waitFor({ timeout: 20000 });
     // Todos os jogos a vista: em linha no computador; no celular, uma tira que corre, com o que nao abre nele por ultimo.
     const tira = await p.evaluate(() => { const c = [...document.querySelectorAll('.elenco li')].map(e => e.getBoundingClientRect()), u = document.querySelector('.elenco ul'), pc = document.querySelector('.elenco .so-no-computador').getBoundingClientRect(); return { linhas: new Set(c.map(r => Math.round(r.top))).size, corre: u.scrollWidth > u.clientWidth + 1, ultimo: c.every(r => r.left <= pc.left) }; });
     exigir(tira.linhas === 1 && tira.corre === celular && tira.ultimo === celular, `${onde}: as miniaturas sairam do lugar: ${JSON.stringify(tira)}`);
@@ -133,7 +139,7 @@ async function pagina(caminho, nome, viewport) {
     h1: document.querySelectorAll('h1').length,
     baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .outras a, .elenco button, .filtros button, .favorito, .procurar input')].filter(a => a.checkVisibility()).filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
     cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
-    links: [...document.querySelectorAll('a:not(.pular)')].map(a => a.href),
+    links: [...document.querySelectorAll('a:not([href="#conteudo"])')].map(a => a.href),
   }), viewport.width);
   exigir(d.sobra <= 0, `${onde}: passa ${d.sobra}px da largura da tela`);
   exigir(!d.cortados.length, `${onde}: texto cortado em ${d.cortados.join(', ')}`);
@@ -337,7 +343,7 @@ try {
   await a1.reload(); await a1.getByText('5.000 pontos').waitFor({ timeout: 20000 }); await a1.screenshot({ path: join(fotos, 'site-progresso-conta.png'), fullPage: true });
   // Um favorito mudado na pagina inicial chega ao outro aparelho.
   const salvou = a1.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('/api/conta') && (r.request().postData() ?? '').includes('cerejeira"]'), { timeout: 20000 });
-  await a1.goto(base + '/'); exigir(await a1.locator('.eu.entrou').count() === 1, 'o topo nao mostra que a pessoa entrou'); await a1.locator('.elenco button', { hasText: LAGO }).click(); await a1.getByRole('button', { name: `${LAGO} nos favoritos` }).click(); await salvou;
+  await a1.goto(base + '/'); exigir(await a1.locator('.eu.entrou').count() === 1, 'o topo nao mostra que a pessoa entrou'); await a1.locator('.elenco button', { hasText: LAGO }).click(); await a1.getByRole('button', { name: `Pôr ${LAGO} nos favoritos` }).click(); await salvou;
   await a2.reload(); await a2.waitForFunction(() => localStorage.getItem('jogarena.favoritos') === 'poeira,cerejeira', null, { timeout: 20000 });
   await a2.getByRole('button', { name: 'Sair' }).click(); await a2.getByRole('button', { name: 'É de outro' }).click(); await a2.getByText('este aparelho ficou limpo').waitFor({ timeout: 20000 }); exigir(await a2.evaluate(() => !localStorage.getItem('brasa.recorde') && !localStorage.getItem('jogarena.conta')), 'o aparelho nao ficou limpo');
   await a1.goto(base + '/progresso/'); await a1.getByRole('button', { name: 'Apagar minha conta' }).click(); await a1.getByRole('button', { name: 'Apagar minha conta' }).click(); await a1.getByText('Conta apagada').waitFor({ timeout: 20000 }); exigir(await a1.evaluate(() => localStorage.getItem('brasa.recorde')) === '12', 'apagar a conta tirou o progresso do aparelho');

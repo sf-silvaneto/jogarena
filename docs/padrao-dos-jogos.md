@@ -21,6 +21,7 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 | Som | De 0 a 100%, com o mesmo volume em todos os jogos |
 | Conquistas | 7 ou 8, nos quatro níveis, cada uma com desenho e peça de avatar |
 | Nome | Em português, dizendo o que se faz, sem o nome do original |
+| Página do jogo | "Regras" com o que acontece em cada caso (fim da partida, erro, bônus), em `ListaDeRegras`. Cada tecla dos comandos diz o que faz; os números saem do código |
 | Crédito | Uma linha pequena no fim da página do jogo |
 | Menores | Sem chat, sorteio, prêmio em dinheiro, compra ou pressão |
 

@@ -18,7 +18,7 @@ import { contarJogada } from '../../contar.ts';
 import { criarRanking } from '../../ranking.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { vigiarQueda } from '../../controle-caiu.ts';
-import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../aviso-de-tempo.ts';
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts';
 import { menosMovimento } from '../../conforto.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
@@ -116,12 +116,12 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira'); ranking.comecar(DIA);
+    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira'); ranking.comecar(DIA); parado = 0; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   const ranking = criarRanking('poeira', $('ganhou'));
-  let ultimoNumero = 0, vale = false, maiorCombo = 1;
+  let parado = 0, ultimoNumero = 0, vale = false, maiorCombo = 1;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [];
@@ -230,6 +230,8 @@ function comecar() {
     anterior = { ...car };
     if (fase === 'corrida') {
       const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i); volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); comentar();
+      // Quem nao sabe como andar ve a tecla, e nao so o relogio correndo.
+      parado = Math.abs(car.forward) < .5 && !Number(i.throttle) ? parado + step : 0; if (parado > 4) { parado = -6; recado(cmd.temControle ? 'Aperte o gatilho direito para acelerar' : 'Segure ↑ ou W para acelerar', 3); }
       if (car.recovered) recado('Era para o outro lado', 1.6);
       mostrarAvisoDoTempo(avisoDoTeto(volta.ticks * step));
       if (volta.finished || volta.ticks * step >= TETO) terminar();

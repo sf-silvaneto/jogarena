@@ -20,3 +20,8 @@
 /img/capa-cerejeira-link-2.jpg /img/capa-drift-no-lago-link-2.jpg 301
 /img/capa-mar-bravo-link-2.jpg /img/capa-resgate-no-temporal-link-2.jpg 301
 /capa-brasa.jpg /capa-defenda-o-fogo.jpg 301
+# Quem encurta o endereço de um jogo cai na lista de jogos.
+/jogos /#jogos 302
+/jogos/ /#jogos 302
+/jogar /#jogos 302
+/jogar/ /#jogos 302

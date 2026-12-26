@@ -11,11 +11,16 @@ export function Contato() {
         { id: 'erro', titulo: 'Achou um erro em um jogo?', corpo: <>
           <p>Com estes três pontos, conseguimos repetir o problema e corrigir mais rápido:</p>
           <ul>
-            <li>qual é o jogo e o que aconteceu;</li>
+            <li>qual é o jogo, o dia e o que aconteceu;</li>
             <li>em que aparelho e navegador, como “celular Android, no Chrome”;</li>
             <li>uma foto da tela, se der, sem nada pessoal nela.</li>
           </ul>
         </> },
+        { id: 'nao-abre', titulo: 'O site ou um jogo não abre?', corpo: <ul>
+          <li>Abra outro site. Se ele também falhar, o problema é a internet.</li>
+          <li>Atualize a página e o navegador, ou tente em outro aparelho.</li>
+          <li>Ainda não foi? Pode ser aqui: escreva para a gente.</li>
+        </ul> },
         { id: 'outros', titulo: 'Outros assuntos', corpo: <ul>
           <li>Nome que ofende, pontuação falsa ou risco para uma criança: use <a href="/denuncias/">Denúncias</a>.</li>
           <li>Ver, corrigir ou apagar seus dados: veja <a href="/privacidade/#direitos">seus direitos</a>.</li>
