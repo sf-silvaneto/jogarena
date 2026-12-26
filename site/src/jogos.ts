@@ -1,6 +1,6 @@
 // A lista do portal, montada a partir de jogos/cadastro.ts, onde ficam o nome, os textos e os números de cada jogo.
 import { FICHAS, IDS, REGRAS, type Categoria, type Compatibilidade, type Entrada, type Ficha, type Jogo as Id } from '../../jogos/cadastro.ts';
-import { lerValor } from '../../jogos/album.ts';
+import { lerValor } from '../../jogos/comum/album.ts';
 export { categorias, type Categoria, type Compatibilidade, type Entrada } from '../../jogos/cadastro.ts';
 
 interface Base {

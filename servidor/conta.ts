@@ -1,6 +1,6 @@
 // Entrar com Google, para o progresso valer em todos os aparelhos. O Google confirma quem é, e pedimos só o "openid":
 // chega um número de identificação, sem nome, e-mail nem foto. Guardamos o número embaralhado.
-import { juntar, limpar, type Progresso } from '../jogos/progresso.ts';
+import { juntar, limpar, type Progresso } from '../jogos/comum/progresso.ts';
 import type { Banco } from './banco.ts';
 import { atender, codigoNovo, diaDeHoje, Falha, lerCorpo, limitar, responder, resumo, type Contexto } from './ranking.ts';
 

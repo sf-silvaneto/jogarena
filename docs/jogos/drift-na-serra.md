@@ -64,7 +64,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 
 ## Como funciona por dentro
 
-`ferramentas/construir-drift-na-serra.mjs` monta `jogos/drift-na-serra/` (TypeScript e three.js do npm) com o Vite, em `public/jogar/drift-na-serra/`, fora do Git. Com `--dev`, sai em `jogos/drift-na-serra/teste/`, com os atalhos `__serra` usados nos testes.
+`ferramentas/montar/construir-drift-na-serra.mjs` monta `jogos/drift-na-serra/` (TypeScript e three.js do npm) com o Vite, em `public/jogar/drift-na-serra/`, fora do Git. Com `--dev`, sai em `jogos/drift-na-serra/teste/`, com os atalhos `__serra` usados nos testes.
 
 | Arquivo em `jogos/drift-na-serra/src/` | Cuida de |
 | --- | --- |
@@ -73,13 +73,13 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | `carro.ts`, `efeitos.ts` | Carro sem marca, caramelo de copiloto, poeira e marcas no chão |
 | `comandos.ts`, `ajuda.ts` | Teclado, toque e controle; ajuda que freia antes da curva e não deixa rodar |
 | `jogo.ts` | Largada, volta, resultado, pausa, câmera e ajuste de qualidade |
-| `som.ts`, `tempo.ts` | Som e tempo de jogo do dia |
+| `som.ts` | Som |
 
 - Do original só vieram as partes de `nucleo/`. O cenário completo está em Drift no Lago.
 - A partida é uma volta de 3,56 km. Os pontos valem o recorde (`drift-na-serra.recorde`); quem encerra antes mantém os pontos feitos.
 - `#direto=1` pula a abertura. `#meta=N` mostra os pontos a passar; é brincadeira entre amigos; o ranking só vale no desafio do dia.
-- No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores. A resolução volta aos poucos quando o jogo anda liso (`jogos/nitidez.ts`).
-- As fotos do portal saem de `ferramentas/fotos-drift-na-serra.mjs`.
+- No toque, o carro acelera sozinho. A qualidade cai aos poucos se a tela passar de 24 ms por quadro: sombras, depois resolução, depois distância das árvores. A resolução volta aos poucos quando o jogo anda liso (`jogos/comum/nitidez.ts`).
+- As fotos do portal saem de `ferramentas/imagens/fotos-drift-na-serra.mjs`.
 - Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.
 
 ## Histórico

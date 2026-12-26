@@ -1,6 +1,6 @@
-// O que a página mostra das cartas e das preferências. As regras ficam em jogos/album.ts.
+// O que a página mostra das cartas e das preferências. As regras ficam em jogos/comum/album.ts.
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { abrirGuardado, type Guardado } from '../../jogos/album';
+import { abrirGuardado, type Guardado } from '../../jogos/comum/album';
 import { ler, useGuardado } from './desafio';
 
 export function useAlbum(): Guardado {

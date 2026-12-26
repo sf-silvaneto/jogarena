@@ -10,20 +10,20 @@ import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
-import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../menu-de-pausa.ts';
-import { ligarSom, passoNoVolume } from '../../som-geral.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
+import { ligarSom, passoNoVolume } from '../../comum/som-geral.ts';
 import { criarSom } from './som.ts';
-import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
-import { contarJogada } from '../../contar.ts';
-import { criarRanking } from '../../ranking.ts';
-import { criarTutorial } from '../../tutorial.ts';
-import { vigiarQueda } from '../../controle-caiu.ts';
-import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../aviso-de-tempo.ts';
-import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../volta.ts';
-import { menosMovimento } from '../../conforto.ts';
-import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
-import { criarSubida, LISO } from '../../nitidez.ts';
-import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from './tempo.ts';
+import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { contarJogada } from '../../comum/contar.ts';
+import { criarRanking } from '../../comum/ranking.ts';
+import { criarTutorial } from '../../comum/tutorial.ts';
+import { vigiarQueda } from '../../comum/controle-caiu.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
+import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../comum/volta.ts';
+import { menosMovimento } from '../../comum/conforto.ts';
+import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
+import { criarSubida, LISO } from '../../comum/nitidez.ts';
+import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
@@ -35,7 +35,7 @@ const relogio = (ms: number) => { const s = Math.floor(ms / 1000); return `${Mat
 /** Dia do desafio que veio no endereco, ou zero. O link de ontem ainda larga no mesmo lugar, mas nao vale carta. */
 const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0)), DESAFIO = desafioDe('drift-na-serra', DIA);
 
-document.documentElement.dataset.abriu = '1'; // ver ferramentas/aviso-de-carga.mjs
+document.documentElement.dataset.abriu = '1'; // ver ferramentas/montar/aviso-de-carga.mjs
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
   h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);

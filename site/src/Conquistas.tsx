@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { andamento, CONQUISTAS, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/album';
-import { premioDe } from '../../jogos/avatar';
+import { andamento, CONQUISTAS, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/comum/album';
+import { premioDe } from '../../jogos/comum/avatar';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
 import { useAlbum } from './guardados';

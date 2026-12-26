@@ -1,6 +1,6 @@
 import { useState, useSyncExternalStore } from 'react';
-import { escolherMovimento, menosMovimento } from '../../jogos/conforto';
-import { comecaMudo } from '../../jogos/som-geral';
+import { escolherMovimento, menosMovimento } from '../../jogos/comum/conforto';
+import { comecaMudo } from '../../jogos/comum/som-geral';
 import { assinar } from './desafio';
 import type { JogoPronto } from './jogos';
 

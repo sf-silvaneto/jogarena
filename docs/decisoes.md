@@ -11,11 +11,17 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: uma pasta para cada assunto (#161)
+
+- **Decisão:** o código usado por mais de um jogo fica em `jogos/comum/`; as ferramentas se dividem em `montar/`, `testar/` e `imagens/`; e os documentos, em `guias/` (como fazer), `sistema/` (como funciona) e `arquivo/` (história, que não se atualiza).
+- **Motivo:** havia 41 ferramentas soltas em uma pasta, código comum misturado com as pastas dos jogos e documentos velhos ao lado dos atuais.
+- **Consequência:** entradas antigas deste registro já citam os caminhos novos. O que é só do computador do dono fica em `docs/so-neste-computador/` e `CLAUDE.local.md`, fora do Git.
+
 ## 2026-12-26: limites do tamanho de uma turma (#159)
 
 - **Decisão:** por conexão e por dia, até 40 pessoas novas no ranking, 15 pessoas com resultado alto entrando direto e 60 partidas somadas em cada jogo.
 - **Motivo:** nenhuma conexão deve poder decidir sozinha o ranking ou os mais jogados. O teto cabe em uma turma de escola.
-- **Consequência:** em uma turma muito boa, alguns resultados esperam conferência, com aviso na tela. Vale olhar as pontuações escondidas de vez em quando ([ranking.md](ranking.md)).
+- **Consequência:** em uma turma muito boa, alguns resultados esperam conferência, com aviso na tela. Vale olhar as pontuações escondidas de vez em quando ([ranking.md](sistema/ranking.md)).
 
 ## 2026-12-26: um só nome por jogo, também por dentro (#158)
 
@@ -52,12 +58,12 @@ Modelo:
 - **Consequência:** ligar ou desligar no site apaga a escolha antiga de cada jogo; mexer depois na pausa decide só aquele jogo. Em Defenda o Fogo, a velocidade passou do Tab para o V, para o teclado nunca ficar preso.
 
 ## 2026-12-26: cadastro único dos jogos (#153)
-- **Decisão:** nome, cor, textos, metas e peso de cada jogo ficam só em `jogos/cadastro.ts`, e as telas comuns, em `ferramentas/telas.mjs`.
+- **Decisão:** nome, cor, textos, metas e peso de cada jogo ficam só em `jogos/cadastro.ts`, e as telas comuns, em `ferramentas/montar/telas.mjs`.
 - **Motivo:** o nome se repetia em 9 a 12 arquivos, e cada mudança de tela era feita em quatro lugares.
 - **Consequência:** jogo novo começa pelo cadastro. Avisos de licença, documentação e imagens de link ainda têm o nome escrito e mudam à parte.
 
 ## 2026-12-26: padrão escrito para todo jogo novo (#148)
-- **Decisão:** `docs/padrao-dos-jogos.md` reúne como toda tela, comando, som, conquista e imagem deve ser, e a tabela dos arquivos em que um jogo precisa ser cadastrado. `testar-docs.mjs` lê essa tabela e reclama do que faltar.
+- **Decisão:** `docs/guias/padrao-dos-jogos.md` reúne como toda tela, comando, som, conquista e imagem deve ser, e a tabela dos arquivos em que um jogo precisa ser cadastrado. `testar-docs.mjs` lê essa tabela e reclama do que faltar.
 - **Motivo:** pedido do dono. O padrão existia no código e em várias tarefas, e um jogo novo teria que redescobrir tudo.
 - **Consequência:** mudou uma tela comum ou um lugar de cadastro, muda o documento. As sugestões e os jogos candidatos ali não são decisões aprovadas.
 
@@ -77,7 +83,7 @@ Modelo:
 - **Consequência:** os níveis lendários (onda 30, 28 mil pontos e 20 pescadores) são estimativa: o melhor resultado real até agora foi 17.395 pontos na serra. Reveja quando houver mais partidas. As metas do desafio do dia ficaram iguais, porque valem pontos no ranking geral.
 
 ## 2026-12-26: o apelido passa pelo filtro já no perfil (#140)
-- **Decisão:** o apelido só é guardado com o botão Salvar, depois do mesmo filtro do servidor, que ficou em `jogos/apelidos.ts`. Nome terminado em sobrenome comum é recusado.
+- **Decisão:** o apelido só é guardado com o botão Salvar, depois do mesmo filtro do servidor, que ficou em `jogos/comum/apelidos.ts`. Nome terminado em sobrenome comum é recusado.
 - **Motivo:** o perfil guardava qualquer coisa enquanto a pessoa digitava, e menores escrevem o próprio nome.
 - **Consequência:** a lista de palavras vai junto no código do site, que já é público. Quem estava no ranking com um nome agora proibido precisa trocar na próxima pontuação.
 
@@ -104,7 +110,7 @@ Modelo:
 ## 2026-12-26: Rubik também dentro dos jogos (#130)
 - **Decisão:** abertura, tutoriais, pausa, resultado, placar e avisos dos quatro jogos usam a Rubik, como o portal. A Londrina Solid saiu do projeto.
 - **Motivo:** com o portal novo, os menus eram o único lugar com a letra antiga.
-- **Consequência:** os títulos ficaram menores, porque a Rubik é mais larga. As imagens de link de cada jogo foram refeitas na #132, com o mesmo desenho nos quatro (`ferramentas/capa-de-link.mjs`).
+- **Consequência:** os títulos ficaram menores, porque a Rubik é mais larga. As imagens de link de cada jogo foram refeitas na #132, com o mesmo desenho nos quatro (`ferramentas/imagens/capa-de-link.mjs`).
 
 ## 2026-12-26: visual novo do portal, com um jogo por vez em tela cheia (#128)
 - **Decisão:** entre três desenhos (Palco, Álbum e Vitrine), o dono escolheu ver o Palco. A página inicial mostra um jogo por vez, com a arte grande e o painel no desenho dos menus dos jogos; as miniaturas trocam o jogo. O desafio do dia e o álbum viraram uma coisa só. Cartas, Ranking, Tempo de jogo e Meu progresso ganharam um alto com título e desenho.
@@ -118,14 +124,14 @@ Modelo:
 - **Consequência:** os avisos completos continuam em `public/licencas.txt`, com link no rodapé, porque a licença MIT exige. Sobre só aponta para a página de cada jogo.
 
 ## 2026-12-26: um só desenho para todas as telas dos jogos (#125)
-- **Decisão:** abertura, tutorial curto, "Como jogar" e resultado seguem o menu de pausa: painel de um lado, jogo do outro, ação principal em amarelo e a cor de cada jogo. O estilo fica em `jogos/telas.css`. Carregamento, avisos de erro e a barra do replay usam as mesmas cores e letras.
+- **Decisão:** abertura, tutorial curto, "Como jogar" e resultado seguem o menu de pausa: painel de um lado, jogo do outro, ação principal em amarelo e a cor de cada jogo. O estilo fica em `jogos/comum/telas.css`. Carregamento, avisos de erro e a barra do replay usam as mesmas cores e letras.
 - **Motivo:** o dono pediu um padrão. Cada jogo tinha a própria versão dessas telas.
 - **Consequência:** em Drift no Lago, os comandos saíram da lateral do mapa e ficam em "Como jogar". Mudou o desenho, muda nos quatro.
 
 ## 2026-12-26: menu de pausa ao lado do jogo, com volume de 0 a 100% (#123)
 - **Decisão:** o menu do Esc fica de um lado, com a cor de cada jogo, e a partida parada aparece do outro. Uma faixa amarela marca o item escolhido, as opções viram chaves de liga e desliga, e o volume vai de 0 a 100%. O dono escolheu entre três desenhos: este, um cartão no meio e um painel duplo.
 - **Motivo:** no menu antigo os botões tinham quase o mesmo peso, opções pareciam ações e nada dizia como estava a partida. O dono pediu para ajustar o volume de 0 a 100%.
-- **Consequência:** substitui os níveis alto, médio e baixo; quem já tinha escolhido um deles continua com quase o mesmo volume, agora em 100%, 65% ou 40%. Em 0% o som fica desligado, e a tecla M volta ao volume de antes. Jogo novo usa o mesmo desenho, hoje em `jogos/telas.css`.
+- **Consequência:** substitui os níveis alto, médio e baixo; quem já tinha escolhido um deles continua com quase o mesmo volume, agora em 100%, 65% ou 40%. Em 0% o som fica desligado, e a tecla M volta ao volume de antes. Jogo novo usa o mesmo desenho, hoje em `jogos/comum/telas.css`.
 
 ## 2026-12-25: nomes que dizem o que é cada jogo (#110)
 - **Decisão:** o dono escolheu Defenda o Fogo (era Brasa), Drift na Serra (era Poeira), Drift no Lago (era Cerejeira Drift) e Resgate no Temporal (era Mar Bravo). Substitui os nomes das decisões anteriores.
@@ -212,7 +218,7 @@ Modelo:
 - **Motivo:** perder os pontos castigaria quem é mais lento ou precisa parar.
 
 ## 2026-12-25: erro passageiro não para a partida
-- **Decisão:** um erro solto em um quadro é ignorado. Dez, com menos de 2 segundos entre um e outro, guardam o resultado, param o jogo e mostram "Abrir de novo" e "Voltar à Jogarena". O mesmo aviso aparece quando a placa de vídeo para. Vale para os quatro jogos (`jogos/erro-no-meio.ts`).
+- **Decisão:** um erro solto em um quadro é ignorado. Dez, com menos de 2 segundos entre um e outro, guardam o resultado, param o jogo e mostram "Abrir de novo" e "Voltar à Jogarena". O mesmo aviso aparece quando a placa de vídeo para. Vale para os quatro jogos (`jogos/comum/erro-no-meio.ts`).
 - **Motivo:** antes, a imagem congelava sem explicação e a pessoa podia perder o recorde.
 - **Consequência:** o Defenda o Fogo não recarrega mais sozinho quando a placa de vídeo volta; a pessoa escolhe.
 

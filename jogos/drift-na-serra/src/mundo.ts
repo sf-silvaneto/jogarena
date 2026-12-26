@@ -1,5 +1,5 @@
 // A serra: terreno, estrada de terra, pontes, represa, mata, casas e ceu. Tudo gerado em codigo.
-import '../../normal-plana.ts';
+import '../../comum/normal-plana.ts';
 import * as T from 'three';
 import { bridges, clamp, frame, gravelFade, ground, length, moisture, nearby, rails, retainingWalls, river, roadProfile, shore, smooth, surface, vergeFade, water, width, wrap } from './nucleo/map.ts';
 import { trafficLine } from './nucleo/ruts.ts';

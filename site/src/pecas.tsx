@@ -1,4 +1,4 @@
-// Os desenhos das peças do avatar. Quais existem e como se ganham fica em jogos/avatar.ts.
+// Os desenhos das peças do avatar. Quais existem e como se ganham fica em jogos/comum/avatar.ts.
 import type { ReactNode } from 'react';
 
 /**

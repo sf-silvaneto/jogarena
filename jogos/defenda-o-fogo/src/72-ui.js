@@ -1,5 +1,5 @@
 
-// Volume e som desligado, iguais em todos os jogos: jogos/som-geral.ts entra aqui na montagem.
+// Volume e som desligado, iguais em todos os jogos: jogos/comum/som-geral.ts entra aqui na montagem.
 const SOM = /*__SOM__*/null;
 const CONFORTO = /*__CONFORTO__*/null;
 const UI = (() => {
@@ -200,7 +200,7 @@ const UI = (() => {
     for (let i = 0; i <= n; i++) { const t = i / n * TAU, c = Math.cos(t), s = Math.sin(t); for (let k = 0; k < 2; k++) { const r = radius + (k ? width : 0), x = cx + c * r, z = cz + s * r, o = (i * 2 + k) * 3; a[o] = x; a[o + 1] = H(x, z) + .1; a[o + 2] = z; } }
     P.needsUpdate = true; mesh.visible = true;
   }
-  // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/controle-caiu.ts. Mude nos dois.
+  // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/comum/controle-caiu.ts. Mude nos dois.
   for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { U.gp.uso = -1; U.gp.perto = false; }, true);
   function vigiarQueda(pads) {
     const st = U.gp, ligado = i => !!(pads[i] && pads[i].connected);

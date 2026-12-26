@@ -3639,7 +3639,7 @@ function explodeAt(x, y, z, dmg, splash, tower) {
   for (let i = 0; i < 5; i++) { _tm.compose(_tv.set(x + rr(-.3, .3), y + .2, z + rr(-.3, .3)), _tq.set(rr(-1, 1), rr(-1, 1), rr(-1, 1), 1).normalize(), _ts.set(.6, .6, .6)); addDebris(KIT.rubble, _tm, [.5, .45, .4], rr(-3, 3), rr(3, 6), rr(-3, 3), rr(4, 10), rr(1.6, 2.6)); }
 }
 
-// Cartas e desafios do dia. O codigo vem de jogos/album.ts, posto aqui na montagem.
+// Cartas e desafios do dia. O codigo vem de jogos/comum/album.ts, posto aqui na montagem.
 const ALBUM = (() => {
 const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"metas":[4,5,6,7],"passo":2,"teto":999}}, IDS = Object.keys(REGRAS);
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
@@ -4584,7 +4584,7 @@ const RANK = (() => {
   const enviar = (rota, corpo) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, corpo: await r.json() }));
   const T = {};
   let ultima = -Infinity;
-  /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/contar.ts. */
+  /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/comum/contar.ts. */
   T.contar = () => {
     if (!location.protocol.startsWith('http') || performance.now() - ultima < 60000) return;
     ultima = performance.now(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
@@ -4634,7 +4634,7 @@ const RANK = (() => {
 })();
 
 // Tempo jogado no dia e limite opcional, escolhido em /tempo/. Fica so no aparelho.
-// As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/drift-na-serra/src/tempo.ts. Mude nos tres.
+// As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/comum/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
   let marca = 9, soma = 0, aviso = false, certeza = '', memoria = '';
@@ -4646,7 +4646,7 @@ const TEMPO = (() => {
   const limite = () => { const m = Math.floor(+ler('jogarena.limite')); return m > 0 && m <= 1440 ? m : 0; };
   function guardar() { if (soma < 1) return; const h = hoje(); gravar(h.s + soma, h.x); soma = 0; }
   const acabou = () => { const m = limite(), h = hoje(); return m > 0 && h.s + soma >= (m + h.x) * 60; };
-  // Uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. A mesma conta e o mesmo recado de drift-na-serra/src/tempo.ts e jogos/aviso-de-tempo.ts.
+  // Uma vez a 5 minutos e outra a 1 minuto do fim. Com limite de 5, so a de 1 minuto. A mesma conta e o mesmo recado de jogos/comum/tempo.ts e jogos/comum/aviso-de-tempo.ts.
   function avisarPerto() {
     const m = limite(); if (!m) return;
     const h = hoje(), resta = (m + h.x) * 60 - h.s - soma, agora = resta <= 0 ? 0 : resta <= 60 ? 1 : resta <= 300 && m + h.x > 5 ? 5 : 9, novo = agora < marca; marca = agora;
@@ -4695,10 +4695,10 @@ const TEMPO = (() => {
 })();
 
 // Controle nas telas de inicio, pausa e resultado. A leitura dos botoes fica em pollGamepad, em 72-ui.js.
-// As setas do teclado e a faixa sob o mouse vem de jogos/menu-de-pausa.ts, posto aqui na montagem.
+// As setas do teclado e a faixa sob o mouse vem de jogos/comum/menu-de-pausa.ts, posto aqui na montagem.
 const { setasNasTelas } = (() => {
 
-// O que os menus dos jogos fazem em comum. O que aparece neles fica em ferramentas/telas.mjs. Defenda o Fogo recebe este arquivo na montagem
+// O que os menus dos jogos fazem em comum. O que aparece neles fica em ferramentas/montar/telas.mjs. Defenda o Fogo recebe este arquivo na montagem
 // e usa as setas; o estado e a pergunta antes de encerrar dele ficam em 65-tempo.js.
 // Os quatro mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho, comum à abertura, ao tutorial e ao resultado, fica em telas.css.
 
@@ -4775,7 +4775,7 @@ const MENU = (() => {
   return T;
 })();
 
-// Tutorial. O codigo e os textos vem de jogos/tutorial.ts e jogos/tutoriais.json, postos aqui na montagem.
+// Tutorial. O codigo e os textos vem de jogos/comum/tutorial.ts e jogos/tutoriais.json, postos aqui na montagem.
 const TUTORIAL = (() => {
   const $ = id => document.getElementById(id), modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
   const T = (() => {
@@ -5317,7 +5317,7 @@ const PX = (() => {
 })();
 
 
-// Volume e som desligado, iguais em todos os jogos: jogos/som-geral.ts entra aqui na montagem.
+// Volume e som desligado, iguais em todos os jogos: jogos/comum/som-geral.ts entra aqui na montagem.
 const SOM = (() => {
 
 // Som desligado e volume de 0 a 100% escolhidos em um jogo valem para todos. Defenda o Fogo recebe este arquivo na montagem.
@@ -5598,7 +5598,7 @@ const UI = (() => {
     for (let i = 0; i <= n; i++) { const t = i / n * TAU, c = Math.cos(t), s = Math.sin(t); for (let k = 0; k < 2; k++) { const r = radius + (k ? width : 0), x = cx + c * r, z = cz + s * r, o = (i * 2 + k) * 3; a[o] = x; a[o + 1] = H(x, z) + .1; a[o + 2] = z; } }
     P.needsUpdate = true; mesh.visible = true;
   }
-  // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/controle-caiu.ts. Mude nos dois.
+  // Se o controle que fez a ultima jogada some, a partida pausa e avisa. A mesma conta existe em jogos/comum/controle-caiu.ts. Mude nos dois.
   for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { U.gp.uso = -1; U.gp.perto = false; }, true);
   function vigiarQueda(pads) {
     const st = U.gp, ligado = i => !!(pads[i] && pads[i].connected);

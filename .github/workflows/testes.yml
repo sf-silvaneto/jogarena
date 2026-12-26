@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # As mesmas de ferramentas/partes.mjs; o teste do fluxo confere.
+        # As mesmas de ferramentas/testar/partes.mjs; o teste do fluxo confere.
         parte: [fogo-e-serra, lago-e-site, temporal-1, temporal-2]
     steps:
       - uses: actions/checkout@v7

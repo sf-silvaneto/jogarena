@@ -2,7 +2,7 @@
 
 Resumo para começar rápido, para pessoas e para IAs. O porquê de cada escolha está em `decisoes.md`; os detalhes de código, em `tecnica.md` e na ficha de cada jogo, em `jogos/`. O andamento está em `progresso.md`. Atualize ao mudar jogo, recurso, serviço ou pasta.
 
-Última atualização: 2026-12-25
+Última atualização: 2026-12-26
 
 ## O que é
 
@@ -19,7 +19,7 @@ No ar em https://jogarena.pages.dev.
 | Drift no Lago | Derrapagem com cenário realista, cerca de 60 MB | Computador, controle | TypeScript, `jogos/drift-no-lago/` |
 | Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/resgate-no-temporal/` |
 
-Os nomes mudaram em 2026-12-25: antes eram Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal. **As pastas, os endereços e as chaves guardadas no aparelho continuam com os nomes antigos**, para não quebrar convites já enviados nem apagar recordes. Os comentários do código também usam os antigos.
+Até 2026-12-25 eles se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
 O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com controle de verdade; em Drift na Serra, o controle só foi testado imitado. Defenda o Fogo e Resgate no Temporal funcionaram no celular dele. iPhone ainda não foi testado.
 
@@ -27,17 +27,35 @@ O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com control
 
 | Recurso | Situação | Onde está |
 | --- | --- | --- |
-| Desafio do dia, cartas e conquistas | No ar | `jogos/album.ts`, `/cartas/` |
+| Desafio do dia, cartas e conquistas | No ar | `jogos/comum/album.ts`, `/cartas/` |
 | "Jogar o desafio" abre o desafio de hoje até a pessoa vencer; depois, o botão vira "Partida livre" | No ar | `site/src/hoje.ts`, `public/tema.js` |
 | Jogar de novo o último jogo e favoritos | No ar | `site/src/Album.tsx` |
 | Busca, categorias e aparelho no álbum | Escondidos até haver 10 jogos prontos (`JOGOS_PARA_FILTRAR`) | `site/src/Album.tsx`, `site/src/jogos.ts` |
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
 | Mais jogados | Conta desde 2026-12-25; a lista fica escondida até haver 10 jogos prontos | `servidor/jogadas.ts` |
-| Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/ranking.ts` |
+| Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/comum/ranking.ts` |
 | Progresso em outro aparelho, por código, e avatar | No ar | `/progresso/` |
 | Login com Google | No ar, opcional | `servidor/conta.ts` |
+| Até quatro perfis no mesmo navegador | No ar | `site/src/Perfis.tsx`, `site/src/outros-perfis.ts` |
+| Menos movimento e começar sem som, para todos os jogos | No ar | `site/src/Conforto.tsx`, `jogos/comum/conforto.ts` |
 | Termos de uso e privacidade | No ar | `/termos/`, `/privacidade/` |
+
+## Onde fica cada coisa
+
+| Pasta | O que tem |
+| --- | --- |
+| `jogos/<jogo>/` | Um jogo: código em `src/`, imagens e página |
+| `jogos/cadastro.ts`, `jogos/tutoriais.json` | Nome, cor, metas e todos os textos dos jogos |
+| `jogos/comum/` | O que mais de um jogo usa: cartas, ranking, som, pausa, tutorial e tempo |
+| `site/src/` | O portal; cada página em `paginas/` |
+| `servidor/` e `functions/api/` | As regras do servidor e os endereços que as chamam |
+| `public/` | O que vai ao ar. Imagens e textos fixos ficam no Git; as páginas são geradas |
+| `ferramentas/montar/` | Transforma o código no site |
+| `ferramentas/testar/` | Testes automáticos |
+| `ferramentas/imagens/` | Refaz fotos, ícones, cartas e imagens de link |
+| `ferramentas/` | Servidor local, conferência dos originais e do fluxo no Git |
+| `docs/` | Esta documentação |
 
 ## Como as peças se ligam
 
@@ -49,7 +67,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 
 - As páginas saem prontas em HTML e o React assume no navegador.
 - Cada jogo é uma página própria. Jogo e portal conversam pelo que fica guardado no aparelho.
-- O servidor só conta partidas, guarda o ranking e, para quem entrar com Google ou criar um código curto, o progresso ([conta.md](conta.md)). Sem ele, tudo o mais funciona.
+- O servidor só conta partidas, guarda o ranking e, para quem entrar com Google ou criar um código curto, o progresso ([conta.md](sistema/conta.md)). Sem ele, tudo o mais funciona.
 - Tudo cabe no plano gratuito da Cloudflare.
 
 ## O que fica guardado no aparelho
@@ -75,4 +93,4 @@ Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova 
 
 ## O que falta
 
-A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: gente jogando, teste em mais aparelhos de verdade (#7) e revisão jurídica (#6), recomendada já e necessária antes de abrir o login.
+A lista está em `etapas.md` e nas tarefas do GitHub. O mais importante: gente jogando, teste em mais aparelhos de verdade (#7) e revisão jurídica (#6).

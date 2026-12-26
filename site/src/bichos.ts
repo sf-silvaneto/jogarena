@@ -1,4 +1,4 @@
-// Uma curiosidade por bicho, na mesma chave de BICHOS (jogos/album.ts). Só fatos conhecidos, em uma frase curta.
+// Uma curiosidade por bicho, na mesma chave de BICHOS (jogos/comum/album.ts). Só fatos conhecidos, em uma frase curta.
 export const CURIOSIDADES: Record<string, string> = {
   capivara: 'É o maior roedor do mundo e vive em bando perto da água.',
   onca: 'É o maior felino das Américas e nada muito bem.',

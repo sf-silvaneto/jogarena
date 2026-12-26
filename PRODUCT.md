@@ -47,6 +47,8 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 - Desafio do dia nos quatro jogos, cartas do mês, conquistas e avatar.
 - Ranking por jogo e geral, por dia, semana, mês e desde o começo.
 - Convite pelo WhatsApp, limite de tempo por dia, progresso em outro aparelho por código e modo claro e escuro.
+- Login opcional com Google, só para guardar o progresso, e até quatro perfis no mesmo navegador.
+- Menos movimento e começar sem som, para todos os jogos.
 - Página de cada jogo, Sobre, Termos e Privacidade.
 
 **Limites**
@@ -56,26 +58,25 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 - Jogo, código ou arte de terceiros só entra com licença conferida e aviso em `public/licencas.txt`.
 - Cada jogo tem o próprio visual; o tema claro ou escuro vale só no portal.
 
-**Termos:** figurinha (cada jogo), álbum (a lista de jogos), Em breve (jogo que ainda não existe), desafio do dia, partida livre (a que não vale carta nem ranking), carta (prêmio por vencer o desafio do dia ou uma conquista), onda (etapa da partida em Defenda o Fogo).
+**Termos:** desafio do dia, partida livre (a que não vale carta nem ranking), carta (prêmio por vencer o desafio do dia ou uma conquista), onda (etapa da partida em Defenda o Fogo).
 
 **Em aberto**
 
 - Faixa de público prioritária.
 - Nome Jogarena: falta conferir a marca no INPI, o domínio jogarena.com.br e o @ nas redes.
 - Meta de sucesso: há só uma sugestão no escopo, de 100 jogadores na primeira semana e 20 voltando em outro dia.
-- Mascote e logo: existem, mas não foram confirmados como definitivos.
-- Login com Google: opcional, só para guardar o progresso.
-- Revisão jurídica da privacidade, dos termos e do ECA Digital: ainda não foi feita. É recomendada já, com o ranking aberto, e necessária antes do login.
+- Revisão jurídica da privacidade, dos termos e do ECA Digital: ainda não foi feita. É recomendada, porque o ranking e o login já estão abertos.
 
 ## Brand Commitments
 
 **Aprovado, não mudar sem perguntar**
 
 - Nome: Jogarena.
-- Ideia do álbum de figurinhas: cada jogo é uma figurinha, e os que virão são espaços vazios. Sem pacote surpresa, sorteio ou raridade.
+- Página inicial como palco: um jogo por vez, com a arte grande, e miniaturas que trocam o jogo.
+- Cartas de bichos como prêmio, sem pacote surpresa, sorteio ou raridade.
 - Jeito de falar: como amigo, direto, sem gíria forçada, urgência falsa ou culpa por não voltar. Privacidade e regras são sempre sérias e claras.
 
-O mascote caramelo e o logo atuais podem ser revistos. O visual de hoje está descrito em `docs/marca.md`.
+O visual de hoje está descrito em `docs/guias/marca.md`.
 
 ## Evidence on Hand
 
@@ -91,7 +92,7 @@ O mascote caramelo e o logo atuais podem ser revistos. O visual de hoje está de
 2. **Toda partida pode virar um desafio.** Competir com alguém conhecido é o motivo para voltar.
 3. **Serve para qualquer pessoa.** Se exige explicação, experiência ou aparelho bom, precisa ser simplificado.
 4. **Seguro para menores por padrão.** O recurso que exige expor alguém não entra.
-5. **Só prometer o que existe.** O que falta aparece como "Em breve".
+5. **Só prometer o que existe.** O que ainda não existe não aparece como pronto.
 
 ## Accessibility & Inclusion
 

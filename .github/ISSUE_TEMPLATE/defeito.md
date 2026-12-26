@@ -10,4 +10,4 @@ labels: correção
 
 **Aparelho e navegador**
 
-<!-- Não coloque dados pessoais. Denúncias e falhas de segurança vão por e-mail, em https://jogarena.pages.dev/sobre/ -->
+<!-- Não coloque dados pessoais. Denúncia: https://jogarena.pages.dev/denuncias/. Falha de segurança: veja SECURITY.md -->

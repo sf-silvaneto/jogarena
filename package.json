@@ -7,11 +7,11 @@
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {
-    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/drift-na-serra && tsc -p jogos/drift-no-lago && tsc -p jogos/resgate-no-temporal && node ferramentas/construir-defenda-o-fogo.mjs && node ferramentas/construir-drift-na-serra.mjs && node ferramentas/construir-drift-no-lago.mjs && node ferramentas/construir-resgate-no-temporal.mjs && node ferramentas/construir-site.mjs",
-    "construir:teste": "node ferramentas/construir-defenda-o-fogo.mjs --dev && node ferramentas/construir-drift-na-serra.mjs --dev && node ferramentas/construir-drift-no-lago.mjs --dev && node ferramentas/construir-resgate-no-temporal.mjs --dev",
-    "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
-    "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
-    "testar:api": "node ferramentas/testar-api.mjs",
+    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/drift-na-serra && tsc -p jogos/drift-no-lago && tsc -p jogos/resgate-no-temporal && node ferramentas/montar/construir-defenda-o-fogo.mjs && node ferramentas/montar/construir-drift-na-serra.mjs && node ferramentas/montar/construir-drift-no-lago.mjs && node ferramentas/montar/construir-resgate-no-temporal.mjs && node ferramentas/montar/construir-site.mjs",
+    "construir:teste": "node ferramentas/montar/construir-defenda-o-fogo.mjs --dev && node ferramentas/montar/construir-drift-na-serra.mjs --dev && node ferramentas/montar/construir-drift-no-lago.mjs --dev && node ferramentas/montar/construir-resgate-no-temporal.mjs --dev",
+    "testar": "npm run construir && npm run construir:teste && node ferramentas/testar/testar.mjs",
+    "testar:site": "node ferramentas/montar/construir-site.mjs && node ferramentas/testar/testar-site.mjs",
+    "testar:api": "node ferramentas/testar/testar-api.mjs",
     "originais": "node ferramentas/originais.mjs",
     "abrir": "npm run construir && node ferramentas/servidor.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0"

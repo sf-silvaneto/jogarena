@@ -69,7 +69,7 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 
 ### Montagem
 
-`ferramentas/construir-defenda-o-fogo.mjs` junta `jogos/defenda-o-fogo/src/*.js`, em ordem alfabética, com o three.js e a página `shell.html`. O resultado é um arquivo único, sem dependências externas. Tudo no jogo (modelos, texturas, sons) é gerado em código.
+`ferramentas/montar/construir-defenda-o-fogo.mjs` junta `jogos/defenda-o-fogo/src/*.js`, em ordem alfabética, com o three.js e a página `shell.html`. O resultado é um arquivo único, sem dependências externas. Tudo no jogo (modelos, texturas, sons) é gerado em código.
 
 | Arquivo | Cuida de |
 | --- | --- |
@@ -80,14 +80,14 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 | `50-rig.js`, `51-bestiary.js` | Corpos e animação dos monstros |
 | `60-towers.js`, `61-monsters.js` | Torres e monstros: nomes, custos, vida, dano |
 | `62-game.js` | Ondas, dificuldade, fases da partida |
-| `61-album.js` | Desafio, cartas e convites; preenchido na montagem com `jogos/album.ts` |
+| `61-album.js` | Desafio, cartas e convites; preenchido na montagem com `jogos/comum/album.ts` |
 | `63-partida.js` | Abertura, início, fim, recorde e aviso ao portal |
 | `64-ranking.js` | Ranking do desafio do dia |
 | `65-tempo.js` | Tempo de jogo e limite do dia |
-| `66-controle.js` | Controle nas telas de início, pausa e resultado; as setas do teclado vêm de `jogos/menu-de-pausa.ts` |
-| `67-tutorial.js` | Tutorial: o código vem de `jogos/tutorial.ts`, na montagem |
+| `66-controle.js` | Controle nas telas de início, pausa e resultado; as setas do teclado vêm de `jogos/comum/menu-de-pausa.ts` |
+| `67-tutorial.js` | Tutorial: o código vem de `jogos/comum/tutorial.ts`, na montagem |
 | `70-pixelfont.js` | Letras (com acentos) e ícones |
-| `72-ui.js` | Painéis, menus, toque, teclado e controle. Pausa se o controle em uso some (nas corridas, `jogos/controle-caiu.ts`) |
+| `72-ui.js` | Painéis, menus, toque, teclado e controle. Pausa se o controle em uso some (nas corridas, `jogos/comum/controle-caiu.ts`) |
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
 

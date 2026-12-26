@@ -496,7 +496,7 @@ details p+p{margin-top:10px}
 
 /* palco: um jogo por vez, no desenho dos menus dos jogos. A cor é a do menu de cada um. */
 [data-jogo]{--cor:#1c0b28}
-/*CORES-DOS-JOGOS: ferramentas/construir-site.mjs põe aqui a cor de cada jogo, de jogos/cadastro.ts*/
+/*CORES-DOS-JOGOS: ferramentas/montar/construir-site.mjs põe aqui a cor de cada jogo, de jogos/cadastro.ts*/
 .palco{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(27rem,calc(84svh - 4.5rem),42rem);padding:16px max(20px,5vw,calc((100% - 1240px)/2)) 40px;isolation:isolate;--tinta:#fff;--fundo:var(--cor);background:var(--cor);color:#fff}
 .palco::before{content:"";position:absolute;inset:-9rem 0 0;z-index:-3;background:var(--cor)}
 .palco picture{position:absolute;inset:-4.5rem 0 0;z-index:-2;animation:surgir .45s cubic-bezier(.16,1,.3,1)}

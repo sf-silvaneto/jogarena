@@ -1,0 +1,73 @@
+// Primeira vez em cada jogo: o tutorial curto abre antes da partida, com a meta e a saida, cabe na tela e nao volta sozinho. O completo reabre pelos botoes.
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { abrirTeste, raiz } from './jogo-de-teste.mjs';
+import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../../jogos/comum/album.ts';
+
+const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
+const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
+const p1 = await abrirTeste(), p2 = await abrirTeste('drift-no-lago'), p3 = await abrirTeste('resgate-no-temporal');
+const JOGOS = {
+  'defenda-o-fogo': { url: pathToFileURL(join(raiz, 'jogos/defenda-o-fogo/dev.html')).href + '#manual=1&noscale=1&direto=1', pronto: () => window.__cw, jogando: () => !__cw.G.demo, andar: () => { for (let i = 0; i < 20; i++) __cw.avancar(1 / 30, 1 / 30); } },
+  'resgate-no-temporal': { url: p3.base + '#manual=1&direto=1', pronto: () => window.__mar, jogando: () => __mar.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __mar.avancar(1 / 30); } },
+  'drift-na-serra': { url: p1.base + '#manual=1&direto=1', pronto: () => window.__serra, jogando: () => ['largada', 'corrida'].includes(__serra.estado().fase), andar: () => { for (let i = 0; i < 20; i++) __serra.avancar(1 / 30); } },
+};
+async function caber(p, onde, curto) {
+  const r = await p.evaluate(() => {
+    const t = document.getElementById('tutorial'), b = document.getElementById('tt-ok').getBoundingClientRect(), fora = [...t.querySelectorAll('h2,p,li,dt,dd,button,a')].filter(e => { const q = e.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth || e.scrollWidth > e.clientWidth + 1; }).map(e => e.textContent);
+    return { fora, botao: b.top >= 0 && b.bottom <= innerHeight + 1 && b.height >= 44, itens: [...t.querySelectorAll('li')].filter(e => e.checkVisibility()).length, inteiro: [t, t.firstElementChild].every(e => e.scrollHeight <= e.clientHeight + 1), sair: (() => { const e = document.getElementById('tt-sair'), q = e.getBoundingClientRect(); return e.checkVisibility() && q.height >= 44 && q.bottom <= innerHeight + 1 && document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) === e && e.getAttribute('href') === '/'; })(), atras: ['tela', 'pausa'].some(i => { const e = document.getElementById(i); return e && e.checkVisibility({ visibilityProperty: true }); }), comandos: t.querySelectorAll('dt').length, frente: t.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
+  });
+  exigir(!r.fora.length && r.botao && r.frente && !r.atras && r.sair === !!curto && r.itens === (curto ? 0 : 4) && (!curto || r.inteiro) && r.comandos >= 2, `${onde}: ${JSON.stringify(r)}`);
+}
+async function primeira(jogo, viewport, celular) {
+  const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
+  p.on('pageerror', e => erros.push(e.message)); const tocar = s => celular ? p.tap(s) : p.click(s), carregar = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.evaluate(andar); };
+  await carregar(); exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
+  exigir((await p.textContent('#tt-comandos')).includes(celular ? { 'defenda-o-fogo': 'Move o mapa', 'drift-na-serra': 'acelera sozinho', 'resgate-no-temporal': 'anda sozinho' }[jogo] : 'Espaço'), `${onde}: comandos de outro aparelho`);
+  await caber(p, onde, true); exigir(await p.textContent('#tt-titulo') === 'Como jogar' && await p.isHidden('#tt-meta'), `${onde}: partida livre com meta`); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}.png`) });
+  await p.locator('#tutorial').press('p'); exigir(await p.isVisible('#tutorial'), `${onde}: uma tecla fechou o tutorial`);
+  const foco = () => p.evaluate(() => document.activeElement.id); await p.focus('#tt-ok'); await p.keyboard.press('ArrowDown'); exigir(await foco() === 'tt-sair', `${onde}: a seta nao anda no tutorial: ${await foco()}`); await p.keyboard.press('ArrowUp'); exigir(await foco() === 'tt-ok', `${onde}: a seta nao volta no tutorial`);
+  await tocar('#tt-ok'); await p.waitForFunction(jogando, null, { timeout: 8000 }); exigir(await p.isHidden('#tutorial'), `${onde}: o tutorial nao fechou`);
+  await p.evaluate(andar); await p.evaluate(j => { if (j === 'defenda-o-fogo') __cw.G.paused = true; }, jogo); if (jogo !== 'defenda-o-fogo') await p.keyboard.press('p'); await p.evaluate(andar);
+  await tocar('#como-pausa'); await p.locator('#tutorial').waitFor(); await caber(p, onde + ' completo'); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}-completo.png`) }); await p.keyboard.press('Escape'); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), `${onde}: fechar o tutorial saiu da pausa`);
+  await carregar(); exigir(await p.isHidden('#tutorial') && await p.evaluate(jogando), `${onde}: o tutorial voltou na segunda vez`);
+  exigir(!erros.length, `${onde}: ${erros.join(' | ')}`); await ctx.close();
+}
+/** Quem chega pelo desafio ou pelo convite de um amigo ve a meta antes de comecar. */
+async function comMeta(jogo) {
+  const dia = diaDeHoje(), alvo = lerValor(jogo, desafioDe(jogo, dia).meta), { url, pronto } = JOGOS[jogo], carta = BICHOS[dataDe(dia).diaDoMes - 1].nome, chave = jogo === 'defenda-o-fogo' ? 'semente' : 'dia';
+  const p = await (await p1.nav.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true, primeiraVez: true })).newPage();
+  for (const [fim, titulo, texto] of [[`&${chave}=${dia}`, alvo, `Vale a carta ${carta}.`], [`&${chave}=${dia}&meta=9`, lerValor(jogo, 9), 'Você foi desafiado!']]) {
+    await p.goto('about:blank'); await p.goto(url + fim); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.locator('#tutorial').waitFor();
+    const t = await p.textContent('#tt-titulo'), m = await p.textContent('#tt-meta'); exigir(t.includes(titulo) && m.includes(texto), `${jogo}: meta errada no tutorial: ${t} / ${m}`); await caber(p, `${jogo} com meta`, true);
+    await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${fim.includes('meta') ? 'amigo' : 'desafio'}.png`) });
+  }
+  await p.context().close();
+}
+async function lago() {
+  const p = await (await p2.nav.newContext({ viewport: { width: 1280, height: 720 }, primeiraVez: true })).newPage(); await p.goto(p2.base);
+  await p.click('#como-jogar'); await p.locator('#tutorial').waitFor(); await caber(p, 'drift-no-lago'); await p.screenshot({ path: join(fotos, 'tutorial-drift-no-lago-1280.png') });
+  await p.keyboard.press('Enter'); exigir(await p.isHidden('#tutorial') && await p.isVisible('#jogar') && await p.isHidden('#loading'), 'drift-no-lago: voltar do tutorial comecou o jogo');
+  if (process.env.SEM_GPU) return;
+  await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(p2.base + '#direto=1'); await p.locator('#tutorial').waitFor(); exigir(await p.isVisible('#loading'), 'drift-no-lago: a pista nao abre durante o tutorial'); await caber(p, 'drift-no-lago direto', true);
+  await p.waitForFunction(() => window.__lago && document.getElementById('loading').hidden, null, { timeout: 90000 }); await p.locator('#tutorial').press('ArrowUp', { delay: 400 });
+  exigir(await p.isVisible('#tutorial') && !(await p.evaluate(() => __lago.estado().ticks)), 'drift-no-lago: a corrida comecou atras do tutorial');
+  await p.click('#tt-ok'); await p.keyboard.down('ArrowUp'); await p.waitForFunction(() => __lago.estado().v > 3, null, { timeout: 8000 }); await p.keyboard.up('ArrowUp');
+}
+/** O programa do jogo nao chega: aparece o aviso com as duas saidas, e tentar de novo abre o jogo. */
+async function semArquivo() {
+  await Promise.all([['drift-na-serra', p1], ['drift-no-lago', p2], ['resgate-no-temporal', p3]].map(async ([jogo, s]) => {
+    const p = await (await s.nav.newContext({ viewport: { width: 320, height: 568 } })).newPage(); await p.route('**/assets/*.js', r => r.abort()); await p.goto(s.base + '#manual=1');
+    await p.getByText('O jogo não abriu').waitFor({ timeout: 8000 }).catch(() => { throw new Error(jogo + ': sem o arquivo do jogo, nada avisa'); });
+    exigir(await p.evaluate(() => [...document.querySelectorAll('#sem-abrir button, #sem-abrir a')].every(e => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })), jogo + ': o aviso nao cabe');
+    if (jogo === 'drift-na-serra') await p.screenshot({ path: join(fotos, 'sem-abrir.png') });
+    await p.unroute('**/assets/*.js'); await p.click('#sem-abrir button'); await p.waitForFunction(() => document.documentElement.hasAttribute('data-abriu'), null, { timeout: 30000 }); exigir(await p.locator('#sem-abrir').count() === 0, jogo + ': o aviso ficou depois de abrir');
+  }));
+}
+try {
+  const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); console.log(`ok  tutorial: ${j}`); });
+  provas.push(async () => { await lago(); console.log('ok  tutorial: drift-no-lago'); });
+  provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
+  if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
+} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar()]); }

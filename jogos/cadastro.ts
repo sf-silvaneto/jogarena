@@ -101,7 +101,7 @@ export interface Montagem {
   capa: { nome: string; frase: string; cor?: string }
   /** Quatro dicas do carregamento. Repetem o que tutoriais.json ensina: mudou a regra lá, confira aqui. */
   dicas: string[]
-  /** Ver ferramentas/telas.mjs. `ids`: o começo do nome do título e do texto. `fim`: o resultado tem tela própria. */
+  /** Ver ferramentas/montar/telas.mjs. `ids`: o começo do nome do título e do texto. `fim`: o resultado tem tela própria. */
   telas: {
     texto: string; ids?: string; fim?: boolean; ranking?: boolean; numeros?: string[]
     pe: string; recomecar: string; encerrar: string; certeza?: string; aviso?: string; opcoes?: Opcao[]

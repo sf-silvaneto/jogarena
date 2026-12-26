@@ -64,16 +64,16 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 
 ## Como funciona por dentro
 
-É o Fuji Drift (MIT, commit `aca04c3`) com telas novas. `ferramentas/construir-drift-no-lago.mjs` monta `jogos/drift-no-lago/` em `public/jogar/drift-no-lago/`, fora do Git. Com `--dev`, sai em `jogos/drift-no-lago/teste/`, com os atalhos `__lago`.
+É o Fuji Drift (MIT, commit `aca04c3`) com telas novas. `ferramentas/montar/construir-drift-no-lago.mjs` monta `jogos/drift-no-lago/` em `public/jogar/drift-no-lago/`, fora do Git. Com `--dev`, sai em `jogos/drift-no-lago/teste/`, com os atalhos `__lago`.
 
 | Arquivo em `jogos/drift-no-lago/` | Cuida de |
 | --- | --- |
 | `src/inicio.ts` | Aviso no celular, mapa, download da pista e erros |
 | `src/jogo.ts` | Corrida, pausa, resultado, câmera e ajuste de resolução |
 | `src/replay.ts` | Grava a volta em comandos, refaz a física para mostrar qualquer instante, e a câmera da pista |
-| `src/controle.ts`, `src/telas.ts`, `src/tempo.ts` | Controle nas telas, peças comuns e tempo de jogo do dia |
+| `src/controle.ts`, `src/telas.ts` | Controle nas telas e peças usadas por mais de um arquivo do jogo |
 | `src/` (o resto) | Mundo, física e efeitos do original |
-| `assets/` | Modelos e texturas do original. O cenário está em AVIF, refeito das originais por `ferramentas/comprimir-imagens-drift-no-lago.py`, e os modelos vão ao ar em gzip |
+| `assets/` | Modelos e texturas do original. O cenário está em AVIF, refeito das originais por `ferramentas/imagens/comprimir-imagens-drift-no-lago.py`, e os modelos vão ao ar em gzip |
 
 - **Saíram do original:** emblemas, placa e nomes de marca do carro, ranking automático, cookie, link externo, voltas de pilotos automáticos e pontos de vista.
 - O formato do carro ainda lembra um modelo real.
@@ -81,7 +81,7 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 - Modelos e texturas passam por endereços `blob:`, liberados em `public/_headers` só para `/jogar/drift-no-lago/`.
 - `#direto=1` pula o mapa, `#meta=N` mostra os pontos a passar e o recorde fica em `drift-no-lago.recorde`.
 - **Testes:** a corrida em 3D só roda em computador com placa de vídeo. No GitHub, o teste confere o aviso, o mapa, os arquivos e a ausência de marcas. Rode `npm run testar` no computador antes de publicar mudança em Drift no Lago.
-- As fotos do portal saem de `ferramentas/fotos-drift-no-lago.mjs`.
+- As fotos do portal saem de `ferramentas/imagens/fotos-drift-no-lago.mjs`.
 - Medalhas: bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.
 
 ## Histórico

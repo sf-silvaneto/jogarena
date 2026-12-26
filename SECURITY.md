@@ -23,4 +23,4 @@ Respondemos em até 15 dias, dizendo se a falha procede e o que vamos fazer. Avi
 - Não sobrecarregue o site nem envie pontuações falsas em quantidade.
 - Dê um tempo razoável para a correção antes de divulgar.
 
-Ofensa, conteúdo impróprio ou pedido sobre dados pessoais: veja a [página Sobre](https://jogarena.pages.dev/sobre/#denuncias).
+Ofensa, conteúdo impróprio ou pedido sobre dados pessoais: veja a [página de denúncias](https://jogarena.pages.dev/denuncias/).

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { lerValor, type Jogo } from '../../jogos/album';
+import { lerValor, type Jogo } from '../../jogos/comum/album';
 import { REGRAS } from '../../jogos/cadastro';
 import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ranking';
 import { Avatar } from './Avatar';

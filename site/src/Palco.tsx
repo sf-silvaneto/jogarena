@@ -1,7 +1,7 @@
-// O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/telas.css).
+// O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/comum/telas.css).
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
 import { useEffect, useRef, useState } from 'react';
-import { desafioDe, type Jogo } from '../../jogos/album';
+import { desafioDe, type Jogo } from '../../jogos/comum/album';
 import { useGuardado } from './desafio';
 import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';

@@ -16,7 +16,7 @@ import { skylight } from './daylight.ts'
 import { carSpace, chassisToShadow, exhaustLight, rearLight, shadowProjection, silhouette } from './vehicleLighting.ts'
 import { canopyShade, shadeGLSL } from './light.ts'
 import {yardMap,surveyUV} from './homesteads.ts'
-import '../../normal-plana.ts'
+import '../../comum/normal-plana.ts'
 import * as T from 'three'
 
 type Tile = T.Texture<ImageBitmap | HTMLImageElement>

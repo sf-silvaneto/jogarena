@@ -1,4 +1,4 @@
-import { desafioDe, lerValor, type Jogo } from '../../jogos/album';
+import { desafioDe, lerValor, type Jogo } from '../../jogos/comum/album';
 import { terraDaSemente, useSementeDoDia } from './desafio';
 
 /** O valor não se separa da unidade no fim da linha. */

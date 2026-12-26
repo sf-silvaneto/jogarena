@@ -1,5 +1,5 @@
 // Controle nas telas de inicio, pausa e resultado. A leitura dos botoes fica em pollGamepad, em 72-ui.js.
-// As setas do teclado e a faixa sob o mouse vem de jogos/menu-de-pausa.ts, posto aqui na montagem.
+// As setas do teclado e a faixa sob o mouse vem de jogos/comum/menu-de-pausa.ts, posto aqui na montagem.
 const { setasNasTelas } = /*__MENU__*/null;
 const MENU = (() => {
   const $ = id => document.getElementById(id), ESPERA = .5;

@@ -1,5 +1,5 @@
 // Pecas comuns da abertura e do jogo.
-import { desafioDe } from '../../album.ts'
+import { desafioDe } from '../../comum/album.ts'
 
 export const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
 export const HASH = new URLSearchParams(location.hash.slice(1))

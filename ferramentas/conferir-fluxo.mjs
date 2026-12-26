@@ -1,4 +1,4 @@
-// Regras de docs/fluxo-git.md. Uso: "commit <arquivo da mensagem>" (.githooks) ou "pr" (GitHub).
+// Regras de docs/guias/fluxo-git.md. Uso: "commit <arquivo da mensagem>" (.githooks) ou "pr" (GitHub).
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -44,7 +44,7 @@ function principal([modo, arquivo]) {
   else erros = ['Uso: conferir-fluxo.mjs commit <arquivo> | pr'];
   if (!erros.length) return;
   for (const e of erros) console.error('Fluxo: ' + e);
-  console.error('Regras em docs/fluxo-git.md.');
+  console.error('Regras em docs/guias/fluxo-git.md.');
   process.exitCode = 1;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) principal(process.argv.slice(2));

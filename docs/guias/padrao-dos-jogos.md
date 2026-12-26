@@ -1,0 +1,312 @@
+# Padrão dos jogos
+
+Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, imagens e cadastro. Nasceu do que fizemos e consertamos nos quatro primeiros.
+
+- **Este documento** diz *como* cada parte deve ficar e *onde* cadastrar.
+- [novo-jogo.md](novo-jogo.md) diz *em que ordem* fazer, em oito fases.
+- [tecnica.md](../sistema/tecnica.md) explica as peças comuns por dentro.
+
+**Modelo para copiar:** [Resgate no Temporal](../jogos/resgate-no-temporal.md), em `jogos/resgate-no-temporal/`. É em TypeScript, usa quase todas as peças comuns e tem o código mais direto. Defenda o Fogo **não** serve de modelo: não usa módulos e repete no código dele o que os outros importam.
+
+## O padrão em uma página
+
+| Parte | Regra |
+| --- | --- |
+| Partida | Curta, com fim e uma pontuação que um amigo entenda |
+| Aparelhos | Celular primeiro; teclado e controle em tudo, até nos menus |
+| Telas | Carregamento, abertura, tutorial, pausa e resultado, com o desenho de `jogos/comum/telas.css` |
+| Botão amarelo | Um só por tela: a ação principal |
+| Meta do dia | À vista na abertura, no tutorial, na partida e na pausa |
+| Esc | Abre e fecha a pausa, sempre com a mesma ordem de itens |
+| Som | De 0 a 100%, com o mesmo volume em todos os jogos |
+| Conquistas | 7 ou 8, nos quatro níveis, cada uma com desenho e peça de avatar |
+| Nome | Em português, dizendo o que se faz, sem o nome do original |
+| Página do jogo | "Regras" com o que acontece em cada caso (fim da partida, erro, bônus), em `ListaDeRegras`. Cada tecla dos comandos diz o que faz; os números saem do código |
+| Crédito | Uma linha pequena no fim da página do jogo |
+| Menores | Sem chat, sorteio, prêmio em dinheiro, compra ou pressão |
+
+## 1. Partida
+
+- Dura de 1 a 5 minutos e tem fim. Jogo sem fim precisa ganhar um relógio, uma volta ou uma derrota.
+- A pontuação é um número inteiro e maior é melhor. Para tempo, em que menor é melhor, converta em pontos: recorde, ranking e metas só entendem "maior".
+- A mesma semente dá a mesma partida. Use um sorteio com semente no que muda o resultado, nunca `Math.random()`: é isso que torna o desafio do dia igual para todos.
+- A conta do jogo usa o tempo passado, e não o número de quadros. Uma tela de 120 Hz não pode render mais pontos que uma de 60.
+- Encerrar por vontade própria guarda o resultado e não aparece como derrota.
+- O resultado diz o motivo do fim e o que faltou.
+
+## 2. Telas
+
+O conteúdo delas fica em `ferramentas/montar/telas.mjs`, e o desenho, em `jogos/comum/telas.css`: uma mudança ali vale para todos os jogos. A página do jogo só tem as marcas `<!--ABERTURA-->`, `<!--PAUSA-->` e `<!--TUTORIAL-->`, mais `<!--FIM-->` se o resultado tiver tela própria, e a montagem usa `comTelas('<id>')`. No computador, o painel fica de um lado e o jogo aparece do outro; no celular em pé, ele sobe de baixo; deitado, vira duas colunas. A cor, os textos e as opções de cada jogo ficam em `jogos/cadastro.ts`; a marca `<!--CABECALHO-->` traz a cor, o título e os dados do link.
+
+### Carregamento
+
+- `carga.webp` e `carga-celular.webp` na pasta do jogo, com uma cena de verdade.
+- Nome, cor e quatro dicas em `jogos/cadastro.ts`. As dicas repetem regras do tutorial, nunca prometem algo diferente.
+- As marcas `<!--CABECALHO-->` e `<!--CARGA-->` no `index.html`, e a montagem com `comCabecalho('<id>')`, `comTelaDeCarga('<id>')` e `avisoDeCarga`.
+- O jogo marca `data-abriu` no `<html>` ao começar a rodar. Sem isso, o aviso "Está demorando para abrir" aparece por cima.
+
+### Abertura (`#tela`)
+
+Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 0". Botões, nesta ordem: **Jogar**, Desafiar no WhatsApp (só com resultado), Como jogar, Voltar à Jogarena. O som pode ser mudado ali.
+
+### Tutorial (`#tutorial`)
+
+- Abre sozinho só na primeira vez, na versão curta: meta do dia, frase `primeira`, comandos de `essenciais` e a saída para o site.
+- "Como jogar" abre a versão completa, com resumo, quatro passos e todos os comandos.
+- Mostra os comandos do aparelho em uso: toque, teclado ou controle.
+- Os textos ficam em `jogos/tutoriais.json`, que o jogo e a página dele leem.
+
+### Partida (`#hud`)
+
+- Placar, tempo ou progresso, e a meta do dia quando houver.
+- Botão de pausa com 44 px ou mais, longe das bordas e sem encostar no placar em 320 px.
+- Setinha do mouse escondida (`esconderSeta`), menos em jogo que usa o mouse para escolher.
+- Aviso importante em `role="status"`.
+
+### Pausa (`#pausa`)
+
+| Ordem | Item | `id` | Detalhe |
+| --- | --- | --- | --- |
+| 1 | Continuar | `continuar` | Amarelo, já escolhido ao abrir |
+| 2 | Recomeçar | `recomecar` | |
+| 3 | Encerrar | `encerrar` | Troca para "Encerrar mesmo?" e só encerra no segundo toque |
+| 4 | Como jogar | `como-pausa` | Volta para a pausa ao fechar |
+| 5 | Sair para a Jogarena | `sair` | |
+| 6 | Som de 0 a 100% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
+| 7 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
+
+- Abre com Esc, P, Start, botão na tela, troca de aba e controle que desconecta. Esc de novo fecha.
+- Mostra a situação da partida e a meta (`mostrarEstado`, `linhaDaMeta`).
+- No rodapé, em letra pequena, o que acontece com os pontos se a pessoa sair.
+- Setas, mouse e controle andam pelos itens (`setasNasTelas`).
+- `conferirMenu` e `conferirVolume`, em `ferramentas/testar/menu-de-pausa.mjs`, testam tudo isso. Chame os dois no teste do jogo.
+
+### Resultado (`#tela` ou `#fim`)
+
+Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Voltar à Jogarena do outro. O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
+
+### Quando algo dá errado
+
+| Situação | O que fazer | Peça |
+| --- | --- | --- |
+| O programa não baixou | "O jogo não abriu", com Tentar de novo | `avisoDeCarga` |
+| Aparelho não consegue abrir o 3D | Mensagem clara e saída para o site | tela do jogo |
+| O jogo quebrou no meio | Guardar o resultado e avisar | `protegerQuadro`, `pararComAviso` |
+| A placa de vídeo caiu | O mesmo, no evento `webglcontextlost` | `pararComAviso('video')` |
+| Tempo do dia acabou | Terminar com aviso, com direito a pedir mais uma vez | `jogos/comum/tempo.ts` |
+
+## 3. Comandos
+
+| | Regra |
+| --- | --- |
+| Toque | Alvos de 44 px ou mais; dois polegares, sem gesto escondido; nada debaixo da câmera ou da barra do celular (`env(safe-area-inset-*)`) |
+| Teclado | Setas **e** WASD; P ou Esc pausa; M liga e desliga o som |
+| Controle | Analógico e botões na partida, setas e A nos menus, Start pausa |
+| Mouse | Só entra na partida se o jogo precisa dele |
+
+Solte todos os comandos ao pausar ou trocar de aba, para nada continuar apertado. Vibração, quando houver, pode ser desligada.
+
+## 4. Som
+
+- Use `ligarSom`, `comecaMudo`, `volumeGeral` e `passoNoVolume`, de `jogos/comum/som-geral.ts`. O volume vale para todos os jogos.
+- O som só começa depois do primeiro toque, por regra dos navegadores, e para na pausa e ao trocar de aba.
+- Nada pode depender só do som: todo aviso sonoro tem um aviso na tela.
+
+## 5. Desafio do dia, conquistas e avatar
+
+**Desafio**
+- Quatro metas em `METAS`, uma por dia, em rodízio. Comece no que uma pessoa comum faz na segunda ou terceira tentativa. O piloto automático do teste mostra o teto, não o normal.
+- Vencer dá a carta do dia. Partida livre não dá carta do dia nem entra no ranking, e o botão diz qual das duas é: "Jogar o desafio" ou "Partida livre".
+
+**Conquistas**, em `CONQUISTAS` (`jogos/comum/album.ts`)
+
+| Nível | Quantas | Referência |
+| --- | --- | --- |
+| Fácil | 1 ou 2 | Sai no primeiro dia |
+| Média | 2 | Alguns dias jogando |
+| Difícil | 2 ou 3 | Pede treino |
+| Lendária | 1 | Poucos conseguem, mas alguém já chegou perto |
+
+- Cerca de metade, e nunca menos de três, mede **habilidade**, e não só pontos: "uma volta sem bater", "três chefes". O jogo conta o feito e passa a `registrar('<id>', valor, dia, { feito: n })`.
+- O texto diz exatamente o que fazer e nunca muda de regra depois de publicado.
+- Cada conquista ganha um desenho em `ferramentas/imagens/desenhar-conquistas.mjs` e **uma peça nova** em `jogos/comum/avatar.ts`, desenhada em `site/src/pecas.tsx`. Peça difícil vem de conquista difícil.
+- Jogo que não abre no celular: a peça também sai vencendo desafios do dia (`ou`), para ninguém depender de computador.
+- Nunca troque um `id` publicado: ele está guardado nos aparelhos.
+
+## 6. Ranking
+
+- `criarRanking('<id>', elemento)` cuida do apelido, do envio e do convite. Chame `comecar(dia)` no começo e `oferecer(pontos)` no fim.
+- Em `servidor/ranking.ts`, `suspeita` recebe um teto de pontos e de pontos por segundo com folga sobre o piloto automático. Sem isso, qualquer número passa.
+- O apelido vai pelo filtro de `jogos/comum/apelidos.ts`, no aparelho e no servidor. Não crie outro campo de texto livre.
+
+## 7. Endereço e dados guardados
+
+| No endereço | Efeito |
+| --- | --- |
+| `#direto=1` | Começa sem passar pela abertura |
+| `#dia=N` | Partida daquele dia. Só o dia de hoje vale carta |
+| `#meta=N` | Marca do amigo que desafiou |
+
+| No aparelho | Conteúdo |
+| --- | --- |
+| `<id>.recorde` | Melhor resultado |
+| `<id>.desafio` | Resultado do dia |
+| `<id>.tutorial` | Tutorial já visto |
+
+Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar pode falhar. Chave nova aparece em [contexto.md](../contexto.md) e, se disser algo sobre a pessoa, na Privacidade.
+
+## 8. Textos
+
+- **Nome:** duas ou três palavras que dizem o que se faz, como "Defenda o Fogo". Sem o nome do original e conferido em busca e no INPI.
+- **`<id>`:** curto, sem acento e **definitivo**: é com ele que recordes, cartas e ranking ficam guardados. É também o nome da pasta, do endereço, das imagens e da ficha.
+- **Resumo:** duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que pontua ou dá graça. Sem falar de aparelho ou peso. O teste confere.
+- **Para os pais:** uma ou duas frases sobre o que aparece no jogo, inclusive o que pode preocupar.
+- **Voz:** a de [marca.md](marca.md). Botão começa com verbo; erro diz o que fazer.
+- Outros jogos e originais só são citados na página do próprio jogo.
+
+## 9. Imagens
+
+| Arquivo | Tamanho | Onde aparece |
+| --- | --- | --- |
+| `public/img/<id>-figurinha.webp` | 1000x750 | Miniaturas |
+| `public/img/<id>-capa.webp` | 1600x900 | Página inicial e do jogo |
+| `public/img/<id>-capa-celular.webp` | em pé | As mesmas, no celular |
+| `public/img/capa-<id>-link-2.jpg` | 1200x630 | Link no WhatsApp |
+| Cenas da página, em `public/img/` | 960x640 | Página do jogo |
+| `carga.webp`, `carga-celular.webp` | deitada e em pé | Carregamento |
+
+- São cenas do jogo de verdade, tiradas por `ferramentas/imagens/fotos-<id>.mjs`, para refazer tudo quando o visual mudar.
+- O texto da imagem de link vem de `ferramentas/imagens/capa-de-link.mjs`.
+- Trocou uma imagem já publicada? **Mude o nome do arquivo**: o navegador guarda a antiga.
+
+## 10. Peso e desempenho
+
+| Item | Alvo | Limite |
+| --- | --- | --- |
+| Primeira visita, jogo de celular | até 5 MB | 20 MB, com motivo na ficha |
+| Primeira visita, só computador | até 60 MB | o que o dono aprovar |
+| Um arquivo | | menos de 25 MiB, regra da Cloudflare |
+| Celular simples | 30 quadros por segundo | |
+
+Os alvos de peso e de quadros são nossa referência; os quatro jogos atuais cabem neles, mas os 30 quadros ainda não foram medidos em um Android simples de verdade.
+
+- Meça com o processador 6 vezes mais lento, em 390x844, antes e depois de cada melhoria.
+- A nitidez cai sozinha quando o jogo pesa e volta quando sobra folga (`criarSubida`, em `jogos/comum/nitidez.ts`).
+- Prefira cenário, textura e som gerados em código. Imagem pesada: AVIF ou WebP; modelo 3D: comprimido sem perda.
+- Pare de desenhar na pausa e com a aba escondida.
+
+## 11. Acessibilidade e segurança de quem joga
+
+- Texto com contraste de 4,5 ou mais, sem depender só da cor para informar.
+- Leia "menos movimento" com `menosMovimento()`, de `jogos/comum/conforto.ts`: vale a escolha do site e, sem ela, a do aparelho.
+- Em `sentidos`, no cadastro, diga em uma frase o que o jogo tem de luz, movimento e som. Ela aparece junto do botão Jogar.
+- O que só existe desenhado e muda a decisão da pessoa (vida, onda, direção) também é dito em um `role="status"` fora da tela, com pausa entre as frases. O Tab fica sempre com o navegador. Balanço forte e clarões têm chave na pausa; nada pisca mais de três vezes por segundo.
+- Foco do teclado visível, e telas que funcionam com a letra do navegador em dobro.
+- Nada sai para outro site: sem cookie, métrica, letra ou script de fora.
+
+## 12. Licença e crédito
+
+1. Licença do código, das imagens, dos sons, das letras e dos modelos conferida **no repositório do original**, com o commit anotado.
+2. Aviso completo em `public/licencas.txt` e um comentário no começo do `index.html` apontando para ele. O site não tem link para esse arquivo.
+3. Crédito em `site/src/Creditos.tsx`: uma linha pequena, como "Baseado em Cinderwatch, de kevintngo."
+4. Original guardado em `docs/originais/`, com uma linha em `originais.json`. A rotina semanal avisa se o dono mudar algo, e **nada é aplicado sem conversar antes**.
+5. Marca, logotipo ou personagem de terceiros sai, mesmo que a licença do código seja livre.
+
+A MIT deixa mudar, renomear e ganhar dinheiro com o jogo. Só não deixa apagar o aviso do autor.
+
+## Esqueleto do código
+
+Ordem em que o jogo chama as peças comuns:
+
+```ts
+// ao abrir
+const tutorial = criarTutorial('<id>', modo);
+const ranking = criarRanking('<id>', elemento);
+ligarSom(som); setasNasTelas(); const queda = vigiarQueda();
+encerrarComCerteza(podeSemPerguntar, encerrar);
+document.documentElement.dataset.abriu = '1';
+if (HASH.has('direto') && !tempoAcabou()) jogar();
+
+// ao começar cada partida
+contarJogada('<id>'); comecou('<id>'); ranking.comecar(DIA); esconderSeta(true);
+
+// a cada quadro, dentro de protegerQuadro(quadro, falhar)
+contarTempo(segundos);
+
+// ao terminar
+const premio = registrar('<id>', valor, valeHoje ? DIA : null, { feito: n });
+texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(false);
+```
+
+É um resumo. O código completo está em `jogos/resgate-no-temporal/src/jogo.ts`.
+
+## Onde cadastrar
+
+`npm run testar` lê esta tabela e reclama do arquivo que não cita algum jogo pronto. Mudou o lugar de um cadastro? Mude aqui. Defenda o Fogo tem uma exceção, anotada no teste.
+
+<!-- cadastro: ferramentas/testar/testar-docs.mjs lê as linhas até o fim da tabela -->
+
+| Arquivo | O que pôr |
+| --- | --- |
+| `package.json` | Montagem em `construir` e `construir:teste` |
+| `README.md` | O jogo na lista |
+| `docs/jogos/README.md` | Linha no painel |
+| `docs/contexto.md` | Linha do jogo e o que guarda |
+| `ferramentas/montar/construir-<id>.mjs` | Montagem |
+| `ferramentas/imagens/fotos-<id>.mjs` | Fotos do portal |
+| `ferramentas/testar/testar-<id>.mjs` | Partida até o fim, no computador e no celular |
+| `ferramentas/testar/partes.mjs` | O teste em uma das partes que o GitHub roda |
+| `ferramentas/testar/testar.mjs` | O teste na lista completa |
+| `ferramentas/testar/testar-tutorial.mjs` | Conferência do tutorial |
+| `ferramentas/testar/testar-album.mjs` | Regras do desafio e das conquistas |
+| `ferramentas/testar/testar-progresso.mjs` | Recorde indo a outro aparelho |
+| `ferramentas/testar/testar-api.mjs` | Ranking e contagem no servidor |
+| `ferramentas/testar/testar-site.mjs` | Página, aviso de licença e contagens |
+| `jogos/cadastro.ts` | **Comece aqui.** Nome, cor, onde funciona, unidade, metas, teto do recorde, peso, dicas e todos os textos do site e das telas |
+| `jogos/tutoriais.json` | Textos do tutorial |
+| `jogos/comum/album.ts` | `CONQUISTAS`, `lerValor`, `metaDaPartida`, convites e `fraseDoResultado` |
+| `site/src/Creditos.tsx` | Crédito, se vier de outro jogo |
+
+Também precisam de atenção, mas o teste não cobra um por um:
+
+- `site/src/paginas/<Nome>.tsx`: a página, no molde de `ResgateNoTemporal.tsx`, com uma linha em `site/src/jogos.ts` e outra em `site/src/paginas.ts` (sem ela, a montagem para)
+- `site/src/hoje.ts`: o convite do desafio, se não for de corrida
+- `servidor/ranking.ts`: o resultado impossível, em `suspeita`
+- `site/src/Palco.tsx` e `site/src/Ranking.tsx`: a frase da meta, se não for "faça tantos pontos"
+- `jogos/comum/avatar.ts`, `site/src/pecas.tsx` e `ferramentas/imagens/desenhar-conquistas.mjs`: uma peça e um desenho por conquista (`testar-album.mjs` cobra)
+- `.gitignore`: as duas pastas geradas
+- `.github/workflows/testes.yml`: só se criar uma parte nova em `partes.mjs`
+- `public/licencas.txt` e `docs/originais/`
+- `CLAUDE.md`: o jogo e a regra de onde editar
+
+## O que já deu errado
+
+| O que aconteceu | Como evitar |
+| --- | --- |
+| O visual do original foi trocado sem mostrar ao dono, e o jogo virou outro | Mostrar antes e depois, na prévia |
+| Nome do original ficou em uma placa da pista e nas imagens de link | Procurar o nome antigo em textos, texturas e imagens |
+| "Voltar à Jogarena" aparecia atrás do tutorial, sem funcionar | Testar a saída em toda tela |
+| O painel novo cobriu a estrada, e não dava mais para clicar nela | Testar o clique no cenário depois de mexer em telas |
+| O placar encostou no botão de pausa em celular estreito | Conferir em 320 px sempre que mudar letra ou nome |
+| A meta do dia sumia quando a partida começava | Meta também no placar e na pausa |
+| "Jogar" abria partida que não valia carta, sem avisar | Botão que diz qual partida é |
+| Tela preta em objetos de faces retas | `jogos/comum/normal-plana.ts`, em jogo com three.js |
+| Celular fraco baixava a nitidez e ela nunca voltava | `criarSubida` |
+| Enfeite do avatar fora do lugar em alguns bichos | Posição por bicho em `CORPOS`, conferida em todos |
+| Logo depois de publicar, um jogo não achou um arquivo | Pode ser a troca de versão: recarregar e repetir a conferência antes de culpar o código |
+| O teste passou no computador e falhou no GitHub, que é mais lento | Esperar pelo que aparece na tela, e não por um tempo curto e fixo |
+| O teste achou dois elementos com o mesmo texto | Procurar pelo `id` ou pelo texto exato |
+
+## Sugestões
+
+**Nada daqui foi aprovado.** São ideias para o próximo jogo custar menos, na ordem em que eu faria.
+
+| # | Ideia | O que resolve | Tamanho |
+| --- | --- | --- | --- |
+| 2 | `npm run novo-jogo <id>`: cria pasta, telas, montagem, teste e ficha a partir de um modelo vazio | O começo de todo jogo é copiar e apagar | Médio |
+| 5 | Testar só o jogo alterado em cada PR, e todos na `main` | O teste cresce a cada jogo | Médio, com uns 8 jogos |
+| 6 | Esperas maiores nos testes do GitHub (as fotos já foram resolvidas na #144) | Falhas sem defeito atrasam a publicação | Pequeno |
+| 7 | Painel do dono com média, metade e melhor resultado por jogo, sem dado pessoal | Metas e conquistas lendárias ainda são estimativa | Médio |
+| 8 | Rodada com cinco pessoas que nunca viram o jogo, antes de publicar | Mostra o que nenhum teste vê | Pequeno |
+| 9 | Página inicial para muitos jogos: por categoria, novidade e "continue jogando" | O palco mostra um jogo por vez | Médio, perto de 10 jogos |
+| 10 | Selo "Novo" por duas semanas, sem contagem | Quem volta não percebe jogo novo | Pequeno |
