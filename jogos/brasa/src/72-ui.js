@@ -33,7 +33,7 @@ const UI = (() => {
   const tw = str => PX.measure(str) * U.s, num = v => v.toFixed(1).replace('.', ',');
 
   function initUI() {
-    if (document.fonts) document.fonts.load('900 40px Londrina').catch(() => {}); // o titulo da pausa
+    if (document.fonts) document.fonts.load('800 40px Rubik').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
     mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('brasa.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;

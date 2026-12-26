@@ -21,7 +21,7 @@ try {
       j.ir(s); for (let i = 0; i < 700; i++) { j.robo(1 / 60, true); j.desenhar(1 / 60); const e = j.estado(); if (i > (s < 100 ? 90 : 20) && (s < 100 || (Math.abs(e.angulo) > 27 && e.v > 11))) break; }
       const g = Math.sign(j.estado().angulo || 1); j.foto(foto[0] * g, foto[1], foto[2], foto[3], foto[4]);
     }, [s, foto]);
-    if (nome.endsWith('.jpg')) await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;padding:44px 56px;background:linear-gradient(90deg,#2b0f3ae6,#2b0f3a00 62%);color:#fff;font:600 38px/1.25 system-ui'; d.innerHTML = '<b style="font:900 150px/.88 Londrina;color:#ffc933">Drift<br>na Serra</b><p style="margin:22px 0 0;width:11em">Derrape nas curvas e passe a pontuação dos amigos</p><p style="position:absolute;bottom:40px;margin:0;font:900 44px/1 Londrina;color:#ffc933">jogarena</p>'; document.body.append(d); });
+    if (nome.endsWith('.jpg')) await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;padding:44px 56px;background:linear-gradient(90deg,#2b0f3ae6,#2b0f3a00 62%);color:#fff;font:600 36px/1.3 Rubik'; d.innerHTML = '<b style="font:800 112px/.96 Rubik;letter-spacing:-.035em;color:#ffc933">Drift<br>na Serra</b><p style="margin:22px 0 0;width:11em">Derrape nas curvas e passe a pontuação dos amigos</p><p style="position:absolute;bottom:40px;margin:0;font:800 34px/1 Rubik;color:#ffc933">jogarena</p>'; document.body.append(d); });
     if (nome.endsWith('.jpg')) { await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 }); }
     else {
       const png = (await p.screenshot()).toString('base64');

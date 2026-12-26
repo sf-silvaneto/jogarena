@@ -29,7 +29,7 @@ As cores ficam no começo de `site/src/site.css`. O teste do site mede o contras
 
 ## Letra
 
-Rubik em todo o portal: 800 nos títulos, 600 em botões e links, 400 no texto. Texto branco sobre escuro, nunca creme. Os jogos usam a Londrina Solid nos títulos das telas.
+Rubik no portal e nas telas dos jogos: 800 nos títulos, 600 em botões e links, 400 no texto. Texto branco sobre escuro, nunca creme. Só o placar de Defenda o Fogo usa a letra de pixel do próprio jogo.
 
 ## Voz
 

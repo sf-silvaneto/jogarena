@@ -24,7 +24,6 @@
   },
   "devDependencies": {
     "@fontsource-variable/rubik": "^6.0.0",
-    "@fontsource/londrina-solid": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

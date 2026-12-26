@@ -27,7 +27,7 @@ export function Sobre() {
 
         <h2 id="creditos">Créditos</h2>
         <p>Alguns jogos partem de projetos de outras pessoas. Os créditos de cada um ficam no fim da página do próprio jogo: <a href="/jogos/brasa/#creditos">Defenda o Fogo</a>, <a href="/jogos/poeira/#creditos">Drift na Serra</a>, <a href="/jogos/cerejeira/#creditos">Drift no Lago</a> e <a href="/jogos/mar-bravo/#creditos">Resgate no Temporal</a>.</p>
-        <p>O site usa <a href="https://react.dev">React</a>, com licença MIT. As letras são a Rubik, no site, e a Londrina Solid, de Marcelo Magalhães, nos jogos, as duas com licença OFL. Leia os <a href="/licencas.txt">textos completos das licenças</a>.</p>
+        <p>O site usa <a href="https://react.dev">React</a>, com licença MIT. A letra é a Rubik, com licença OFL. Leia os <a href="/licencas.txt">textos completos das licenças</a>.</p>
       </main>
     </Moldura>
   );

@@ -7,7 +7,7 @@ export function mostrarAvisoDoTempo(texto: string): void {
   let e = document.getElementById('aviso-tempo')
   if (!e) {
     e = document.createElement('p'); e.id = 'aviso-tempo'; e.setAttribute('role', 'status')
-    e.style.cssText = 'position:fixed;left:50%;top:21%;z-index:8;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 16px;border-radius:12px;background:#1c1226e6;color:#fff;font:600 17px/1.3 system-ui,sans-serif;text-align:center;transform:translateX(-50%);pointer-events:none'
+    e.style.cssText = 'position:fixed;left:50%;top:21%;z-index:8;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 16px;border-radius:12px;background:#1c1226e6;color:#fff;font:600 17px/1.3 Rubik,system-ui,sans-serif;text-align:center;transform:translateX(-50%);pointer-events:none'
     document.body.append(e)
   }
   e.hidden = false; e.textContent = texto

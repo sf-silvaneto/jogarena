@@ -37,7 +37,7 @@ export function criarCarro() {
   corpo.add(new T.Mesh(quad([[-.68, 1.04, -.955], [.68, 1.04, -.955], [.56, 1.42, -.5], [-.56, 1.42, -.5]]), vid), new T.Mesh(quad([[-.66, 1.06, 1.87], [.66, 1.06, 1.87], [.55, 1.43, 1.47], [-.55, 1.43, 1.47]]), vid));
   for (const l of [-1, 1]) corpo.add(new T.Mesh(quad([[l * .765, 1.05, -.72], [l * .765, 1.05, 1.5], [l * .65, 1.4, 1.2], [l * .65, 1.4, -.3]]), vid));
   // Numero na porta.
-  const numero = new T.MeshLambertMaterial({ map: tela(128, 128, c => { c.fillStyle = '#fff6e0'; c.beginPath(); c.arc(64, 64, 62, 0, 7); c.fill(); c.fillStyle = '#2b0f3a'; c.font = '900 96px Londrina, Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('7', 64, 70); }), transparent: true });
+  const numero = new T.MeshLambertMaterial({ map: tela(128, 128, c => { c.fillStyle = '#fff6e0'; c.beginPath(); c.arc(64, 64, 62, 0, 7); c.fill(); c.fillStyle = '#2b0f3a'; c.font = '900 96px Rubik,system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('7', 64, 70); }), transparent: true });
   for (const l of [-1, 1]) { const o = new T.Mesh(new T.CircleGeometry(.3, 20), numero); o.position.set(l * .89, .66, .05); o.rotation.y = l * Math.PI / 2; corpo.add(o); }
   // Lanternas: acendem no freio.
   const lanterna = new T.MeshBasicMaterial({ color: 0x8c1420 });

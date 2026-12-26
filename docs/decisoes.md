@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: Rubik também dentro dos jogos (#130)
+- **Decisão:** abertura, tutoriais, pausa, resultado, placar e avisos dos quatro jogos usam a Rubik, como o portal. A Londrina Solid saiu do projeto.
+- **Motivo:** com o portal novo, os menus eram o único lugar com a letra antiga.
+- **Consequência:** os títulos ficaram menores, porque a Rubik é mais larga. As imagens de link de cada jogo ainda têm o título na letra antiga, até serem refeitas.
+
 ## 2026-12-26: visual novo do portal, com um jogo por vez em tela cheia (#128)
 - **Decisão:** entre três desenhos (Palco, Álbum e Vitrine), o dono escolheu ver o Palco. A página inicial mostra um jogo por vez, com a arte grande e o painel no desenho dos menus dos jogos; as miniaturas trocam o jogo. O desafio do dia e o álbum viraram uma coisa só. Cartas, Ranking, Tempo de jogo e Meu progresso ganharam um alto com título e desenho.
 - **Letra e logo:** o dono achou as letras feias e o logo com cara de texto digitado. O portal usa a Rubik em tudo, e o logo é desenhado letra por letra, com o rosto do Caramelo no lugar do "o". Substitui a Londrina Solid no portal; os jogos continuam com ela.
