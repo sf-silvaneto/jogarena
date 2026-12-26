@@ -21,7 +21,7 @@ export function Inicio() {
         <div className="faixa vitrine">
           <div className="abertura">
             <h1>Jogue e desafie seus amigos</h1>
-            <p className="intro">Jogue uma partida e mande sua marca no WhatsApp para um amigo passar. Grátis, sem cadastro e sem instalar nada.</p>
+            <p className="intro">Jogue e mande sua marca no WhatsApp para um amigo passar. Grátis, sem cadastro nem instalação.</p>
             <Continuar />
             <Caramelo />
           </div>
