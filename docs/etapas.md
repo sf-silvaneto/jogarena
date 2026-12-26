@@ -88,6 +88,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Tutorial curto na primeira partida, com a meta e a saída, e meta do dia à vista no Brasa
 - [x] Página inicial: "Jogar o desafio" e "Partida livre", álbum compacto no celular, festa e convite para quem vence tudo
 - [x] Mesmo menu de pausa nos quatro jogos, com Esc no computador, e setinha do mouse escondida na partida
+- [x] Pasta dos jogos originais, com aviso de novidades e comparação do Fuji Drift
+- [ ] Comparar lado a lado o Brasa com o Cinderwatch e o Mar Bravo com o Storm Passage
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade do Mar Bravo, depois que mais gente jogar
 - [ ] Mar Bravo: conferir o nome no INPI
 - [ ] Surfe original

@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #98 | Pasta [originais](originais/README.md), com cada jogo ao lado do jogo de onde partiu, e `npm run originais`, que avisa quando o dono muda algo; correção de tela preta do Fuji Drift trazida para o Cerejeira Drift e o Poeira |
 | 2026-12-25 | #97 | O mesmo menu de pausa nos quatro jogos: Esc abre e fecha, as setas andam e Encerrar pergunta antes; o Brasa ganhou Recomeçar e o Cerejeira Drift, um botão de pausa e o menu já durante a carga; a setinha do mouse some na partida, menos no Brasa |
 | 2026-12-25 | #95 | Página inicial mais clara: o botão diz "Jogar o desafio" ou "Partida livre"; álbum em duas colunas no celular; ranking e "Eu" no topo; quem vence tudo é festejado e manda a melhor marca no WhatsApp; rodapé em grupos; mais fácil com teclado, letra grande e alto contraste |
 | 2026-12-25 | #93 | Tutorial da primeira partida curto nos quatro jogos, com a meta e uma saída que funciona; o Brasa mostra a meta do dia durante a partida |

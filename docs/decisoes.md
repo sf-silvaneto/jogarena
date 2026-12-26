@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: originais em `docs/originais/`, sem copiar o código para o Git (#98)
+- **Decisão:** o dono pediu uma pasta com o nosso jogo e o de referência, para ver se o original mudou e se perdemos qualidade. A pasta guarda a comparação, e um comando baixa o código do original só para o computador.
+- **Motivo:** o Fuji Drift ocupa perto de 700 MB e usa marca de carro, e o nosso repositório é público.
+- **Consequência:** jogo novo que parte de outro precisa entrar em `docs/originais/`; o teste cobra.
+
 ## 2026-12-25: um só menu de pausa, com Esc, e partida sem a setinha do mouse (#97)
 - **Decisão:** o dono pediu o mesmo menu nos quatro jogos ao apertar Esc: Continuar, Recomeçar, Encerrar, Como jogar, opções e Sair para a Jogarena. Pediu também para a setinha do mouse aparecer só no menu. Ela fica no Brasa, porque ali o mouse escolhe as bases e as torres.
 - **Motivo:** cada jogo tinha um menu diferente, e a setinha ficava parada em cima da corrida.
