@@ -14,7 +14,7 @@ Modelo:
 ## 2026-12-26: direitos reservados e licenças fora da navegação (#145)
 - **Decisão:** o projeto passa a ter `LICENSE` própria, com todos os direitos reservados para Silva Neto. O site não mostra mais o link "Licenças"; o rodapé traz os direitos, "Feito no Brasil" e o nome do autor, com link para o GitHub. Substitui a parte da #126 que mantinha o link no rodapé.
 - **Motivo:** pedido do dono, que não quer licença aberta no que é dele.
-- **Consequência:** a MIT dos originais exige que o aviso acompanhe as cópias, não que haja link. `public/licencas.txt` continua no ar, e o HTML de cada jogo aponta para ele. O teste do site confere os dois. A licença própria não cobre as partes de terceiros.
+- **Consequência:** a MIT dos originais exige que o aviso acompanhe as cópias, não que haja link. `public/licencas.txt` continua no ar, e o HTML de cada jogo aponta para ele. O teste do site confere os dois. A licença própria não cobre as partes de terceiros. O crédito na página de cada jogo continua, a pedido do dono, em uma linha pequena e discreta.
 
 ## 2026-12-26: cada conquista dá uma peça, e ninguém depende de computador (#144)
 - **Decisão:** o avatar passou de 66 para 85 peças. Cada uma das 45 conquistas libera exatamente uma, então a peça difícil é sempre a da conquista difícil. As oito ligadas ao Drift no Lago, que só abre no computador, também saem vencendo de 3 a 100 desafios do dia em qualquer aparelho. Gato e Galinha são de todos desde o começo. Substitui a parte da #142 que dizia que só algumas conquistas liberam peça.
