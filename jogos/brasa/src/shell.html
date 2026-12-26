@@ -70,6 +70,12 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-passos strong{display:block;color:#ffd9a8;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#0a0c14}
+#tutorial [hidden]{display:none}
+#tutorial #tt-meta{margin-top:6px;color:#ffd9a8;font-weight:650}
+#tutorial #tt-mais{font-size:15px;opacity:.85}
+#tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
+/* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
+body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 #tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
@@ -122,10 +128,12 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
   <h2 id="tt-titulo">Como jogar</h2>
+  <p id="tt-meta" hidden></p>
   <p id="tt-resumo"></p>
   <ol id="tt-passos"></ol>
   <dl id="tt-comandos" aria-label="Comandos"></dl>
-  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Entendi, jogar</button></div>
+  <p id="tt-mais">Na pausa há mais dicas.</p>
+  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
 </div></section>
 <script>/*__THREE__*/</script>
 <script>/*__GAME__*/</script>

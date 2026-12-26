@@ -70,6 +70,12 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-passos strong{display:block;color:#ffd9a8;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#0a0c14}
+#tutorial [hidden]{display:none}
+#tutorial #tt-meta{margin-top:6px;color:#ffd9a8;font-weight:650}
+#tutorial #tt-mais{font-size:15px;opacity:.85}
+#tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
+/* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
+body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 #tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
@@ -122,10 +128,12 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 </section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
   <h2 id="tt-titulo">Como jogar</h2>
+  <p id="tt-meta" hidden></p>
   <p id="tt-resumo"></p>
   <ol id="tt-passos"></ol>
   <dl id="tt-comandos" aria-label="Comandos"></dl>
-  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Entendi, jogar</button></div>
+  <p id="tt-mais">Na pausa há mais dicas.</p>
+  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
 </div></section>
 <script>var THREE=(function(){/**
  * @license
@@ -3550,6 +3558,13 @@ function cartaNoConvite(jogo      , dia        )         {
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
   return ` ${jogo === 'brasa' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
 }
+/** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
+function metaDaPartida(jogo      , amigo        , dia        )                                           {
+  const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
+  if (amigo) return { titulo: jogo === 'brasa' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'mar-bravo' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'brasa' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (!dia) return null
+  return { titulo: jogo === 'brasa' ? `Chegue à ${alvo}` : jogo === 'mar-bravo' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+}
 /** Convite das corridas. O do Brasa fica em 63-partida.js e site/src/desafio.ts. */
 function conviteDaCorrida(jogo                        , pontos        , dia               )         {
   const nome = jogo === 'poeira' ? 'no Poeira' : 'no Cerejeira Drift', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''
@@ -3639,7 +3654,7 @@ function fraseDoResultado(jogo      , r           )         {
   return partes.join(' ')
 }
 
-return { diaDeHoje, BICHOS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, conviteDaCorrida, conviteDoMar, conviteDoRanking, abrirGuardado, registrar, conferirRecordes, comecou, fraseDoResultado };
+return { diaDeHoje, BICHOS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, metaDaPartida, conviteDaCorrida, conviteDoMar, conviteDoRanking, abrirGuardado, registrar, conferirRecordes, comecou, fraseDoResultado };
 })();
 
 
@@ -4255,7 +4270,7 @@ function updatePhase(dt) {
 }
 
 // Partida da Jogarena: abertura com demonstracao, inicio, fim e aviso para o portal.
-Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null, encerrou: false });
+Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null, encerrou: false, alvo: 0 });
 
 function avisarPortal(msg) {
   if (window.parent === window) return;
@@ -4283,6 +4298,7 @@ function iniciarPartida() {
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
+  G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('brasa', G.semente).meta : 0; // a onda que o painel mostra como meta
   RANK.comecar(); RANK.contar(); ALBUM.comecou('brasa');
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
@@ -4298,7 +4314,8 @@ const TELA = (() => {
   const $ = id => document.getElementById(id);
   const T = { aberta: true };
   T.init = () => {
-    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { primeira(); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const primeira = () => TUTORIAL.primeira(jogar, ALBUM.metaDaPartida('brasa', META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0));
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P' && e.key !== 'Escape') e.stopPropagation(); });
@@ -4310,7 +4327,7 @@ const TELA = (() => {
     else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('brasa', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
-    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; }
+    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { primeira(); return; }
     if (HASH.direto && !semTempo) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $(semTempo ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
@@ -4476,9 +4493,9 @@ const MENU = (() => {
   return T;
 })();
 
-// Resumo e tutorial. Abre sozinho so na primeira vez. Os textos vem de jogos/tutoriais.json, postos aqui na montagem.
+// Tutorial. Abre sozinho so na primeira vez, curto; o completo fica em "Como jogar" (o mesmo de jogos/tutorial.ts). Os textos vem de jogos/tutoriais.json, postos aqui na montagem.
 const TUTORIAL = (() => {
-  const dados = {"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
+  const dados = {"primeira":"Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.","essenciais":["Toque na base","Arraste","Clique","Espaço","Direcional","A ou ✕","Y ou △"],"resumo":"Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.","passos":[["Construa","Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],["Junte ouro","Cada monstro derrubado vale ouro. Chamar a próxima onda antes da hora dá um bônus."],["Melhore","Escolha uma torre pronta para subir o nível dela, até três. Vender devolve 60% do gasto."],["Misture as torres","O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam."]],"comandos":{"toque":[["Toque na base","Abre as torres"],["Arraste","Move o mapa"],["Dois dedos","Aproxima e afasta"]],"teclado":[["Clique","Abre as torres da base"],["Setas e Enter","Escolhem sem o mouse"],["1 a 4","Constrói direto"],["WASD","Move o mapa"],["Espaço","Chama a próxima onda"],["U","Melhora a torre"],["X duas vezes","Vende a torre"],["P ou Esc","Pausa"],["M","Liga ou desliga o som"],["Tab","Muda a velocidade"]],"controle":[["Direcional","Escolhe a base ou o botão"],["A ou ✕","Começa, abre e confirma"],["B ou ○","Fecha"],["X ou □","Melhora a torre"],["Y ou △","Chama a próxima onda"],["LB ou L1","Aproxima e afasta"],["RB ou R1","Muda a velocidade"],["Start ou Options","Pausa"]]}}, $ = id => document.getElementById(id), T = {};
   let depois = null, visto = false;
   const criar = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
   const modo = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(p => p && p.connected) ? 'controle' : matchMedia('(hover:none) and (pointer:coarse)').matches ? 'toque' : 'teclado';
@@ -4488,19 +4505,23 @@ const TUTORIAL = (() => {
     $('tutorial').hidden = true; visto = true; try { localStorage.setItem('brasa.tutorial', '1'); } catch (e) {}
     const f = depois; depois = null; if (f) f();
   };
-  T.abrir = (botao, aoFechar) => {
+  const mostrar = (botao, aoFechar, curto, meta) => {
     depois = aoFechar; $('tt-ok').textContent = botao;
-    $('tt-comandos').replaceChildren(...dados.comandos[modo()].map(([t, a]) => { const d = document.createElement('div'); d.append(criar('dt', t), criar('dd', a)); return d; }));
+    $('tt-titulo').textContent = meta ? meta.titulo : 'Como jogar'; $('tt-meta').textContent = meta ? meta.texto : ''; $('tt-meta').hidden = !meta;
+    $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo; $('tt-passos').hidden = curto; $('tt-mais').hidden = $('tt-sair').hidden = !curto;
+    $('tt-comandos').replaceChildren(...dados.comandos[modo()].filter(([t]) => !curto || dados.essenciais.includes(t)).map(([t, a]) => { const d = document.createElement('div'); d.append(criar('dt', t), criar('dd', a)); return d; }));
     $('tutorial').hidden = false; $('tutorial').scrollTop = 0; $('tt-ok').focus({ preventScroll: true });
   };
+  /** Antes da primeira partida: a meta, o essencial e a saida. */
+  T.primeira = (comecar, meta) => mostrar('Começar', comecar, true, meta);
+  T.abrir = aoFechar => mostrar('Voltar', aoFechar, false, null);
   T.init = () => {
     try { visto = localStorage.getItem('brasa.tutorial') === '1'; } catch (e) {}
-    $('tt-resumo').textContent = dados.resumo;
     $('tt-passos').replaceChildren(...dados.passos.map(([t, x]) => { const li = document.createElement('li'); li.append(criar('strong', t), ' ', criar('span', x)); return li; }));
     $('tt-ok').addEventListener('click', T.fechar);
     $('tutorial').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); T.fechar(); } });
-    $('como-jogar').addEventListener('click', () => T.abrir('Voltar', () => $('como-jogar').focus({ preventScroll: true })));
-    $('como-pausa').addEventListener('click', () => T.abrir('Voltar', () => $('como-pausa').focus({ preventScroll: true })));
+    $('como-jogar').addEventListener('click', () => T.abrir(() => $('como-jogar').focus({ preventScroll: true })));
+    $('como-pausa').addEventListener('click', () => T.abrir(() => $('como-pausa').focus({ preventScroll: true })));
   };
   return T;
 })();
@@ -5297,8 +5318,9 @@ const UI = (() => {
     if (G.phase === 'play') { if (!G.spawning && !G.bossWave && G.nextIn > 0) { sub = callable && (tch || over(U.waveRect ? U.waveRect.x : -1, U.waveRect ? U.waveRect.y : -1, U.waveRect ? U.waveRect.w : 0, U.waveRect ? U.waveRect.h : 0)) ? (tch ? 'Toque e chame · +' : 'Chamar já · +') + Math.round(G.nextIn * 3) : 'Próxima em ' + Math.ceil(G.nextIn); frac = 1 - G.nextIn / 6.5; } else { const n = G.mons.length + G.queue.length; sub = n + ' na estrada'; } }
     else sub = G.phase === 'defeat' ? 'O fogo apagou' : G.phase === 'clear' ? (G.bossDown ? 'Chefe derrotado' : 'O chefe passou') : 'Nova passagem';
     const bw = PX.iconSize('banner')[0] * s, wW = Math.max(bw + 3 * s + tw(wn), tw(sub), tw('Próxima em 0'), tw('Toque e chame · +00')) + pad * 2 + 4 * s, hW = LH * 2 + pad * 2 + s;
-    const ct = 'Recorde', cs = 'onda ' + Math.max(1, G.best);
-    const ic = 'star', icw = PX.iconSize(ic)[0] * s, cW = Math.max(icw + 3 * s + tw(ct), tw(cs)) + pad * 2 + 2 * s, xc = Wr - cW - 5 * s, g3 = 3 * s;
+    // Com desafio, a placa do canto mostra a meta; sem ele, o recorde de quem ja tem um. Vazia, ela guarda o lugar.
+    const bateu = G.alvo > 0 && waveNumber() >= G.alvo, ct = G.alvo ? 'Meta' : 'Recorde', cs = bateu ? 'vencida' : 'onda ' + (G.alvo || Math.max(1, G.best)), temPlaca = G.alvo > 0 || G.best > 1; U.placa = temPlaca ? ct + ' ' + cs : '';
+    const ic = 'star', icw = PX.iconSize(ic)[0] * s, cW = Math.max(icw + 3 * s + tw(ct), tw(cs), G.alvo ? tw('vencida') : 0) + pad * 2 + 2 * s, xc = Wr - cW - 5 * s, g3 = 3 * s;
     const xw = Math.round(W / 2 - wW / 2);
     let yc = y0, yw = y0;
     if (xc < x0 + wS + g3) yc = y0 + hS + g3;
@@ -5311,8 +5333,10 @@ const UI = (() => {
     PX.icon(c, 'banner', tx0, yw + pad - s, s); text(wn, tx0 + bw + 3 * s, yw + pad, COLR.amber);
     text(sub, W / 2, yw + pad + LH + s, callable && (tch || hotW) ? COLR.tx : COLR.dim, { align: 'c' });
     if (frac >= 0) { c.fillStyle = '#2a2620'; c.fillRect(xw + 3 * s, yw + hW - 3 * s, wW - 6 * s, s); c.fillStyle = COLR.amber; c.fillRect(xw + 3 * s, yw + hW - 3 * s, Math.round((wW - 6 * s) * sat(frac)), s); }
-    const rec = G.novoRecorde; plate(xc, yc, cW, hW, rec ? { bd: COLR.bdHi } : {});
-    PX.icon(c, ic, xc + pad, yc + pad + s, s); text(ct, xc + pad + icw + 3 * s, yc + pad, rec ? COLR.amber : COLR.tx); text(cs, xc + pad, yc + pad + LH + s, COLR.dim);
+    if (temPlaca) {
+      const rec = G.alvo ? bateu : G.novoRecorde; plate(xc, yc, cW, hW, rec ? { bd: COLR.bdHi } : {});
+      PX.icon(c, ic, xc + pad, yc + pad + s, s); text(ct, xc + pad + icw + 3 * s, yc + pad, rec ? COLR.amber : COLR.tx); text(cs, xc + pad, yc + pad + LH + s, G.alvo ? COLR.tx : COLR.dim);
+    }
     const dpr = R.dpr || 1, hB = LH + pad * 2 - s, zb = tch ? Math.max(22 * s, Math.round(40 * dpr)) : hB, yB = Hb - zb - 5 * s; let tipB = null;
     const sq = (id, x, w, fn, tip, icon, on) => {
       const r = { id, x, y: yB, w, h: zb, fn, hud: true }, hot = over(x, yB, w, zb), down = U.press === id, dy = down ? s : 0; U.hud.push(r); if (hot) { U.hudHot = true; tipB = { x: x + w / 2, tip }; }

@@ -1,5 +1,7 @@
-// Resumo e tutorial dentro do Poeira e do Cerejeira Drift. Abre sozinho so na primeira vez.
+// Tutorial dentro do Poeira, do Cerejeira Drift e do Mar Bravo. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
+// O texto completo abre em "Como jogar", no inicio e na pausa.
 // Os textos ficam em tutoriais.json, que o site e o Brasa (67-tutorial.js) tambem usam.
+import { metaDaPartida } from './album.ts'
 import tutoriais from './tutoriais.json'
 
 export type Modo = 'toque' | 'teclado' | 'controle'
@@ -11,7 +13,6 @@ export function criarTutorial(jogo: 'poeira' | 'cerejeira' | 'mar-bravo', modo: 
   let depois: (() => void) | undefined, visto = false
   try { visto = localStorage.getItem(chave) === '1' } catch { /* aba anonima: mostra uma vez por visita */ }
   const criar = (tag: string, texto: string) => Object.assign(document.createElement(tag), { textContent: texto })
-  $('tt-resumo').textContent = dados.resumo
   $('tt-passos').replaceChildren(...dados.passos.map(([titulo, texto]) => {
     const li = document.createElement('li')
     li.append(criar('strong', titulo), ' ', criar('span', texto))
@@ -29,22 +30,31 @@ export function criarTutorial(jogo: 'poeira' | 'cerejeira' | 'mar-bravo', modo: 
   ok.addEventListener('click', fechar)
   // As teclas lidas aqui nao podem dirigir nem despausar o jogo que esta atras.
   el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); fechar() } })
+  function mostrar(botao: string, aoFechar: (() => void) | undefined, curto: boolean, meta: ReturnType<typeof metaDaPartida>) {
+    depois = aoFechar
+    ok.textContent = botao
+    $('tt-titulo').textContent = meta?.titulo ?? 'Como jogar'
+    $('tt-meta').textContent = meta?.texto ?? ''
+    $('tt-meta').hidden = !meta
+    $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo
+    $('tt-passos').hidden = curto
+    $('tt-mais').hidden = $('tt-sair').hidden = !curto
+    $('tt-comandos').replaceChildren(...(comandos[modo()] ?? comandos.teclado!).filter(([tecla]) => !curto || dados.essenciais.includes(tecla)).map(([tecla, acao]) => {
+      const d = document.createElement('div')
+      d.append(criar('dt', tecla), criar('dd', acao))
+      return d
+    }))
+    el.hidden = false
+    el.scrollTop = 0
+    ok.focus({ preventScroll: true })
+  }
   return {
     get aberto() { return !el.hidden },
     get visto() { return visto },
     fechar,
     focar() { ok.focus({ preventScroll: true }) },
-    abrir(botao: string, aoFechar?: () => void) {
-      depois = aoFechar
-      ok.textContent = botao
-      $('tt-comandos').replaceChildren(...(comandos[modo()] ?? comandos.teclado!).map(([tecla, acao]) => {
-        const d = document.createElement('div')
-        d.append(criar('dt', tecla), criar('dd', acao))
-        return d
-      }))
-      el.hidden = false
-      el.scrollTop = 0
-      ok.focus({ preventScroll: true })
-    }
+    /** Antes da primeira partida. amigo e dia: ver metaDaPartida. */
+    primeira(comecar: () => void, amigo: number, dia: number) { mostrar('Começar', comecar, true, metaDaPartida(jogo, amigo, dia)) },
+    abrir(aoFechar: () => void) { mostrar('Voltar', aoFechar, false, null) }
   }
 }

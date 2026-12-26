@@ -83,6 +83,12 @@ h1,#salvos,#resta,#recado{font-family:Londrina,Impact,"Arial Narrow Bold",sans-s
 #tt-passos strong{display:block;color:#ffc933;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#06263d}
+#tutorial [hidden]{display:none}
+#tutorial #tt-meta{margin-top:6px;color:#ffe9b8;font-weight:650}
+#tutorial #tt-mais{font-size:15px;opacity:.85}
+#tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffe9b8;text-underline-offset:3px;touch-action:manipulation}
+/* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
+body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 button.link{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
 #tutorial .forte{max-width:none;margin:0}
 

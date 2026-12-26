@@ -322,8 +322,9 @@ const UI = (() => {
     if (G.phase === 'play') { if (!G.spawning && !G.bossWave && G.nextIn > 0) { sub = callable && (tch || over(U.waveRect ? U.waveRect.x : -1, U.waveRect ? U.waveRect.y : -1, U.waveRect ? U.waveRect.w : 0, U.waveRect ? U.waveRect.h : 0)) ? (tch ? 'Toque e chame · +' : 'Chamar já · +') + Math.round(G.nextIn * 3) : 'Próxima em ' + Math.ceil(G.nextIn); frac = 1 - G.nextIn / 6.5; } else { const n = G.mons.length + G.queue.length; sub = n + ' na estrada'; } }
     else sub = G.phase === 'defeat' ? 'O fogo apagou' : G.phase === 'clear' ? (G.bossDown ? 'Chefe derrotado' : 'O chefe passou') : 'Nova passagem';
     const bw = PX.iconSize('banner')[0] * s, wW = Math.max(bw + 3 * s + tw(wn), tw(sub), tw('Próxima em 0'), tw('Toque e chame · +00')) + pad * 2 + 4 * s, hW = LH * 2 + pad * 2 + s;
-    const ct = 'Recorde', cs = 'onda ' + Math.max(1, G.best);
-    const ic = 'star', icw = PX.iconSize(ic)[0] * s, cW = Math.max(icw + 3 * s + tw(ct), tw(cs)) + pad * 2 + 2 * s, xc = Wr - cW - 5 * s, g3 = 3 * s;
+    // Com desafio, a placa do canto mostra a meta; sem ele, o recorde de quem ja tem um. Vazia, ela guarda o lugar.
+    const bateu = G.alvo > 0 && waveNumber() >= G.alvo, ct = G.alvo ? 'Meta' : 'Recorde', cs = bateu ? 'vencida' : 'onda ' + (G.alvo || Math.max(1, G.best)), temPlaca = G.alvo > 0 || G.best > 1; U.placa = temPlaca ? ct + ' ' + cs : '';
+    const ic = 'star', icw = PX.iconSize(ic)[0] * s, cW = Math.max(icw + 3 * s + tw(ct), tw(cs), G.alvo ? tw('vencida') : 0) + pad * 2 + 2 * s, xc = Wr - cW - 5 * s, g3 = 3 * s;
     const xw = Math.round(W / 2 - wW / 2);
     let yc = y0, yw = y0;
     if (xc < x0 + wS + g3) yc = y0 + hS + g3;
@@ -336,8 +337,10 @@ const UI = (() => {
     PX.icon(c, 'banner', tx0, yw + pad - s, s); text(wn, tx0 + bw + 3 * s, yw + pad, COLR.amber);
     text(sub, W / 2, yw + pad + LH + s, callable && (tch || hotW) ? COLR.tx : COLR.dim, { align: 'c' });
     if (frac >= 0) { c.fillStyle = '#2a2620'; c.fillRect(xw + 3 * s, yw + hW - 3 * s, wW - 6 * s, s); c.fillStyle = COLR.amber; c.fillRect(xw + 3 * s, yw + hW - 3 * s, Math.round((wW - 6 * s) * sat(frac)), s); }
-    const rec = G.novoRecorde; plate(xc, yc, cW, hW, rec ? { bd: COLR.bdHi } : {});
-    PX.icon(c, ic, xc + pad, yc + pad + s, s); text(ct, xc + pad + icw + 3 * s, yc + pad, rec ? COLR.amber : COLR.tx); text(cs, xc + pad, yc + pad + LH + s, COLR.dim);
+    if (temPlaca) {
+      const rec = G.alvo ? bateu : G.novoRecorde; plate(xc, yc, cW, hW, rec ? { bd: COLR.bdHi } : {});
+      PX.icon(c, ic, xc + pad, yc + pad + s, s); text(ct, xc + pad + icw + 3 * s, yc + pad, rec ? COLR.amber : COLR.tx); text(cs, xc + pad, yc + pad + LH + s, G.alvo ? COLR.tx : COLR.dim);
+    }
     const dpr = R.dpr || 1, hB = LH + pad * 2 - s, zb = tch ? Math.max(22 * s, Math.round(40 * dpr)) : hB, yB = Hb - zb - 5 * s; let tipB = null;
     const sq = (id, x, w, fn, tip, icon, on) => {
       const r = { id, x, y: yB, w, h: zb, fn, hud: true }, hot = over(x, yB, w, zb), down = U.press === id, dy = down ? s : 0; U.hud.push(r); if (hot) { U.hudHot = true; tipB = { x: x + w / 2, tip }; }

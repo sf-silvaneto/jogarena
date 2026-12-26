@@ -69,6 +69,9 @@ async function desafio() {
   await p.waitForFunction(() => window.__cw, null, { timeout: 90000 });
   exigir((await p.textContent('#tela-texto')).startsWith('Desafio do dia: chegue à onda'), 'a abertura nao diz a meta do dia');
   await p.click('#jogar');
+  // O painel mostra a meta durante a partida e avisa quando ela e batida; sem desafio, nao inventa recorde para quem nunca jogou.
+  const placas = await p.evaluate(() => { const { G, UI } = __cw, ler = () => { UI.draw(); return UI.placa; }, alvo = G.alvo, k = G.k, l = G.level, r = [ler()]; G.k = 5; G.level = 1; r.push(ler()); G.alvo = 0; G.k = k; G.level = l; const b = G.best; G.best = 0; r.push(ler()); G.best = 7; r.push(ler()); G.best = b; G.alvo = alvo; return [...r, alvo]; });
+  exigir(placas.join('|') === `Meta onda ${placas[4]}|Meta vencida||Recorde onda 7|${placas[4]}` && placas[4] >= 5, 'painel do Brasa errado: ' + placas.join('|'));
   // Atalho do navegador nao pausa, e mudar a velocidade nao tira da pausa.
   await p.keyboard.press('Control+p'); exigir(!(await p.evaluate(() => __cw.G.paused)), 'Ctrl+P pausou a partida');
   await p.keyboard.press('p'); await p.evaluate(() => { document.activeElement.blur(); }); await p.keyboard.press('Tab'); exigir(await p.evaluate(() => __cw.G.paused && __cw.G.speed === 2), 'mudar a velocidade tirou da pausa'); await p.evaluate(() => { __cw.G.paused = false; __cw.G.speed = 1; });

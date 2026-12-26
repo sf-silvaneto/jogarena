@@ -1,5 +1,5 @@
 // Partida da Jogarena: abertura com demonstracao, inicio, fim e aviso para o portal.
-Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null, encerrou: false });
+Object.assign(G, { demo: true, semente: 1, novoRecorde: false, inicioMs: 0, doDia: false, ultima: null, encerrou: false, alvo: 0 });
 
 function avisarPortal(msg) {
   if (window.parent === window) return;
@@ -27,6 +27,7 @@ function iniciarPartida() {
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
+  G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('brasa', G.semente).meta : 0; // a onda que o painel mostra como meta
   RANK.comecar(); RANK.contar(); ALBUM.comecou('brasa');
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
@@ -42,7 +43,8 @@ const TELA = (() => {
   const $ = id => document.getElementById(id);
   const T = { aberta: true };
   T.init = () => {
-    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const el = $('tela'), jogar = () => { if (!T.aberta || TEMPO.naTela()) return; if (!TUTORIAL.visto()) { primeira(); return; } T.aberta = false; el.hidden = true; if (!AU.ready) AU.unlock(); iniciarPartida(); };
+    const primeira = () => TUTORIAL.primeira(jogar, ALBUM.metaDaPartida('brasa', META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0));
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P' && e.key !== 'Escape') e.stopPropagation(); });
@@ -54,7 +56,7 @@ const TELA = (() => {
     else if (+HASH.seed === sementeDoDia()) $('tela-texto').textContent = 'Desafio do dia: chegue à onda ' + ALBUM.desafioDe('brasa', +HASH.seed).meta + ' neste mapa e ganhe a carta de hoje, ' + ALBUM.cartaDoDia(+HASH.seed).nome + '.';
     // Quem vem do portal ja escolheu jogar. O som liga no primeiro toque (audioGesture, em 72-ui.js).
     const semTempo = TEMPO.naTela();
-    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { TUTORIAL.abrir('Entendi, jogar', jogar); return; }
+    if (HASH.direto && !semTempo && !TUTORIAL.visto()) { primeira(); return; }
     if (HASH.direto && !semTempo) { T.aberta = false; iniciarPartida(); return; }
     el.hidden = false; $(semTempo ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
