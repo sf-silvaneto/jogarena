@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/apelidos';
-import { abrirAvatar, comoLiberar, fecharAvatar, liberada, PARTES, type Parte } from '../../jogos/avatar';
+import { NIVEIS } from '../../jogos/album';
+import { abrirAvatar, comoLiberar, conquistaDe, fecharAvatar, liberada, PARTES, quantoFalta, type Parte, type Peca } from '../../jogos/avatar';
 import { Avatar, useMeuAvatar } from './Avatar';
+import { useProgresso } from './conta';
 import { useGuardado } from './desafio';
 import { useEspera } from './espera';
 import { useAlbum } from './guardados';
@@ -46,22 +48,52 @@ function Apelido() {
   );
 }
 
+/** Uma peça ainda presa: como ela fica, como ganhar e quanto falta. */
+function Provando({ peca, valor, fechar }: { peca: Peca; valor: string; fechar: () => void }) {
+  const album = useAlbum(), recordes = useProgresso()?.recordes ?? {}, c = conquistaDe(peca), falta = quantoFalta(peca, album, recordes);
+  return (
+    <div className="provando">
+      <Avatar valor={valor} tamanho={104} />
+      <div>
+        <h3>{peca.nome} {c && <span className={`nivel nivel-${c.nivel}`}>{NIVEIS[c.nivel]}</span>}</h3>
+        <p role="status">Para ganhar: {minuscula(comoLiberar(peca))}.</p>
+        {falta && falta.tem > 0 && <><progress value={falta.tem} max={falta.de} aria-label={`Quanto falta para ${peca.nome}`} /><p className="conta">{falta.tem.toLocaleString('pt-BR')} de {falta.de.toLocaleString('pt-BR')}{falta.desafios ? ' desafios vencidos' : ''}</p></>}
+        <button type="button" className="botao sortear" onClick={fechar}>Fechar</button>
+      </div>
+    </div>
+  );
+}
+
 export function EditorAvatar() {
-  const valor = useMeuAvatar(), { cartas } = useAlbum(), [parte, setParte] = useState<Parte>('bicho'), [recado, setRecado] = useState(''), [girando, girou] = useEspera('avatar');
-  const avatar = abrirAvatar(valor), pecas = PARTES[parte], livres = (p: Parte) => PARTES[p].filter(x => liberada(x, cartas)).length;
-  // Primeiro o que já dá para usar; o resto fica à vista, dizendo como ganhar.
-  const ordem = [...pecas].sort((a, b) => Number(liberada(b, cartas)) - Number(liberada(a, cartas)));
-  const vestir = (novo: string) => setRecado(guardar({ 'jogarena.avatar': novo, 'jogarena.avatar-em': String(Math.floor(Date.now() / 1000)) }) ? '' : SEM_GUARDAR);
+  const valor = useMeuAvatar(), album = useAlbum(), [parte, setParte] = useState<Parte>('bicho'), [recado, setRecado] = useState(''), [girando, girou] = useEspera('avatar'), [prova, setProva] = useState<Peca | null>(null);
+  const avatar = abrirAvatar(valor), minhas = (p: Parte) => PARTES[p].filter(x => liberada(x, album)), partes = Object.keys(PARTES) as Parte[];
+  // As presas vão da mais fácil para a mais difícil. Os bichos ficam na ordem do mês.
+  const faltam = PARTES[parte].filter(x => !liberada(x, album)).sort((a, b) => (conquistaDe(a)?.nivel ?? 0) - (conquistaDe(b)?.nivel ?? 0));
+  const total = partes.reduce((n, p) => n + PARTES[p].length, 0), ganhas = partes.reduce((n, p) => n + minhas(p).length, 0);
+  const vestir = (novo: string) => { setProva(null); setRecado(guardar({ 'jogarena.avatar': novo, 'jogarena.avatar-em': String(Math.floor(Date.now() / 1000)) }) ? '' : SEM_GUARDAR); };
   /** Só com o que a pessoa já ganhou, e sempre diferente do atual quando dá. */
   const sortear = () => {
     if (girando) return;
     girou();
     let novo = valor;
     for (let i = 0; i < 12 && novo === valor; i++) {
-      const uma = (p: Parte) => { const l = PARTES[p].filter(x => liberada(x, cartas)); return l[Math.floor(Math.random() * l.length)]!.id; };
+      const uma = (p: Parte) => { const l = minhas(p); return l[Math.floor(Math.random() * l.length)]!.id; };
       novo = fecharAvatar({ ...avatar, bicho: uma('bicho'), fundo: uma('fundo'), enfeite: uma('enfeite'), moldura: uma('moldura') });
     }
     vestir(novo);
+  };
+  const botao = (x: Peca, presa: boolean) => {
+    const novo = fecharAvatar({ ...avatar, [parte]: x.id });
+    return (
+      <li key={x.id}>
+        <button type="button" className={presa ? 'presa' : undefined} aria-pressed={presa ? prova?.id === x.id : avatar[parte] === x.id} onClick={() => presa ? setProva(x) : vestir(novo)}>
+          <Avatar valor={novo} tamanho={84} />
+          <span>{x.nome}</span>
+          {presa && <span className="tranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg></span>}
+          {presa && <span className="so-leitor">Ainda não liberado. Ver como ganhar</span>}
+        </button>
+      </li>
+    );
   };
   return (
     <section className="cartao perfil" aria-labelledby="avatar">
@@ -73,29 +105,22 @@ export function EditorAvatar() {
         </div>
         <Apelido />
       </div>
-      <div className="partes" role="group" aria-label="O que mudar">
-        {(Object.keys(PARTES) as Parte[]).map(p => <button key={p} type="button" aria-pressed={p === parte} onClick={() => { setParte(p); setRecado(''); }}>{TITULOS[p]} <small>{livres(p)}/{PARTES[p].length}</small></button>)}
+      <h3 className="titulo-pecas">Peças do avatar</h3>
+      <div className="total">
+        <p className="conta"><strong>{ganhas} de {total}</strong> são suas</p>
+        <progress value={ganhas} max={total} aria-label="Peças do avatar que você já tem" />
       </div>
-      <p className="recado" role="status">{recado}</p>
-      <ul className="pecas" role="list">
-        {ordem.map(x => {
-          const pode = liberada(x, cartas), novo = fecharAvatar({ ...avatar, [parte]: x.id });
-          return (
-            <li key={x.id}>
-              <button type="button" aria-pressed={avatar[parte] === x.id} aria-disabled={!pode} onClick={() => {
-                if (!pode) return setRecado(`Para liberar ${x.nome}, ${minuscula(comoLiberar(x))}.`);
-                vestir(novo);
-              }}>
-                <Avatar valor={novo} tamanho={76} />
-                <span>{x.nome}</span>
-                {!pode && <span className="tranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg></span>}
-                {!pode && <span className="so-leitor">Ainda não liberado</span>}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="miudo">Bichos vêm do <a href="/cartas/">álbum do mês</a>, e o resto, das conquistas. Nenhuma peça é vendida, e o sorteio só usa as que você já ganhou. O avatar é salvo assim que muda.</p>
+      <div className="partes" role="group" aria-label="O que mudar">
+        {partes.map(p => <button key={p} type="button" aria-pressed={p === parte} onClick={() => { setParte(p); setProva(null); setRecado(''); }}>{TITULOS[p]} <small>{minhas(p).length}/{PARTES[p].length}</small></button>)}
+      </div>
+      {recado && <p className="recado erro" role="alert">{recado}</p>}
+      <div className="caixa-pecas">
+        <h4>Suas</h4>
+        <ul className="pecas" role="list">{minhas(parte).map(x => botao(x, false))}</ul>
+        {faltam.length > 0 && <><h4>Para ganhar</h4><p className="miudo">Toque em uma para ver como fica e como ganhar.</p><ul className="pecas" role="list">{faltam.map(x => botao(x, true))}</ul></>}
+      </div>
+      {prova && <Provando peca={prova} valor={fecharAvatar({ ...avatar, [parte]: prova.id })} fechar={() => setProva(null)} />}
+      <p className="miudo">Cada <a href="/cartas/#conquistas">conquista</a> dá uma peça, e cada desafio do dia, um bicho. Nenhuma peça é vendida nem sorteada, e a que você ganhou é sua para sempre. O avatar é salvo assim que muda.</p>
     </section>
   );
 }

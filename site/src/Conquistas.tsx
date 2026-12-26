@@ -48,7 +48,7 @@ export function Conquistas() {
         <p className="conta-do-mes"><strong>{ganhas(CONQUISTAS)} de {CONQUISTAS.length}</strong> conquistas</p>
         <progress value={ganhas(CONQUISTAS)} max={CONQUISTAS.length} aria-label="Conquistas ganhas" />
       </div>
-      <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. Muitas liberam uma peça para o <a href="/progresso/#avatar">seu avatar</a>.</p>
+      <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. Cada uma libera uma peça para o <a href="/progresso/#avatar">seu avatar</a>.</p>
       <MaisPerto />
       <div className="filtro" role="group" aria-label="De qual jogo">
         {GRUPOS.map(x => <button key={x.id} type="button" aria-pressed={x.id === aberto} onClick={() => setAberto(x.id)}>{x.nome} <small>{ganhas(x.lista)}/{x.lista.length}</small></button>)}
