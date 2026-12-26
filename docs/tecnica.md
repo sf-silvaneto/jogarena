@@ -57,7 +57,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 | `public/aviso.js` | Faixa com "Tentar de novo" quando o programa ou o estilo do site não chega. `cliente.tsx` avisa que abriu |
 | `tema.ts` e `public/tema.js` | Tema claro e escuro. O segundo roda antes de a página aparecer, para não piscar |
 | `desafio.ts`, `terras.ts` | Desafio do dia e o que fica guardado no aparelho |
-| `cliente.tsx`, `gerar.tsx` | Entrada no navegador e geração do HTML |
+| `cliente.tsx`, `gerar.tsx` | Entrada no navegador e geração do HTML. O segundo também escreve os dados que o Google lê (schema.org), tirados de `jogos.ts`: só o que a página mostra, sem nota nem número de jogadores |
 
 - O HTML gerado e `public/assets/` ficam fora do Git: a Cloudflare monta tudo a cada envio.
 - Sem `404.html`, a Cloudflare Pages responde a qualquer endereço errado com a página inicial.

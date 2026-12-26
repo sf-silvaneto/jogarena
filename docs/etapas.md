@@ -96,6 +96,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Metal do barco e espuma de Resgate no Temporal redesenhados em código
 - [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
 - [x] Resgate no Temporal mais leve para o processador do celular, e nitidez que volta quando sobra folga
+- [x] Toque no celular sem efeito de mouse preso, e dados estruturados para o Google
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal, depois que mais gente jogar
 - [ ] Conferir no INPI os nomes novos dos quatro jogos
 - [ ] Surfe original

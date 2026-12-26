@@ -2,7 +2,7 @@
 //   npm run testar:site     (precisa do Chrome)
 import { spawn } from 'node:child_process';
 import { comTutorialVisto } from './tutorial-visto.mjs';
-import { readdirSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { jogos, montarAlbum, muitosJogos, semProcura } from '../site/src/jogos.ts';
@@ -31,6 +31,34 @@ function album() {
   exigir(ver({ busca: ' ESTRATEGIA ' }) === 'Defenda o Fogo' && ver({ busca: 'defesa' }) === 'Defenda o Fogo', 'album: a busca nao ignora acentos ou nao olha o tipo do jogo');
   exigir(ver({ busca: 'xadrez' }) === '' && ver({ tipo: 'favoritos' }) === '', 'album: achou o que nao existe');
   exigir(ver({ tipo: 'favoritos' }, ['poeira']) === 'Drift na Serra' && ver({}, ['poeira']).startsWith('Drift na Serra,Defenda o Fogo'), 'album: favoritos errados');
+}
+
+// Efeito de passar o mouse fica preso depois do toque no celular: so pode existir em aparelho com mouse.
+function semToquePreso() {
+  for (const p of ['site/src/site.css', 'jogos/ranking.css', 'jogos/poeira/src/jogo.css', 'jogos/mar-bravo/src/jogo.css', 'jogos/brasa/src/shell.html']) {
+    let css = readFileSync(join(raiz, p), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); if (p.endsWith('.html')) css = css.match(/<style>([\s\S]*?)<\/style>/)[1];
+    const pilha = [];
+    for (const [, antes, sinal] of css.matchAll(/([^{}]*)([{}])/g)) {
+      if (sinal === '}') { pilha.pop(); continue; }
+      const regra = antes.split(';').pop().trim(); pilha.push(regra);
+      if (regra.includes(':hover') && !regra.startsWith('@')) exigir(pilha.some(r => /hover:hover|reduced-motion/.test(r)), `${p}: "${regra}" fica preso no toque; ponha em @media(hover:hover)`);
+    }
+  }
+}
+
+// O que o Google le (schema.org): so nas paginas certas, e igual ao que a pagina mostra.
+function dadosDoGoogle() {
+  const ler = p => [...readFileSync(join(raiz, 'public', p, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const inicio = ler(''); exigir(inicio.length === 1 && inicio[0]['@graph'][0]['@type'] === 'WebSite', 'inicio: dados do site errados');
+  for (const j of jogos.filter(j => j.situacao === 'pronto')) {
+    const d = ler(j.detalhes); exigir(d.length === 1, `${j.id}: faltam os dados do jogo`);
+    const [jogo, trilha] = d[0]['@graph'];
+    exigir(jogo.name === j.nome && jogo.url.endsWith(j.detalhes) && jogo.offers.price === 0 && !('aggregateRating' in jogo), `${j.id}: dados do jogo errados`);
+    exigir(jogo.gamePlatform.includes('Celular') === Boolean(j.onde.celular), `${j.id}: aparelhos errados nos dados`);
+    exigir(existsSync(join(raiz, 'public', new URL(jogo.image).pathname)), `${j.id}: a imagem dos dados nao existe`);
+    exigir(trilha.itemListElement.length === 2, `${j.id}: caminho da pagina errado`);
+  }
+  exigir(ler('termos').length === 0, 'termos: dados de jogo na pagina errada');
 }
 
 // Contraste de cada texto sobre cor lisa, nos dois temas (4,5 no texto comum e 3 no grande). Sobre foto, vale a cor de base do cartao.
@@ -135,7 +163,7 @@ async function pagina(caminho, nome, viewport) {
 }
 
 try {
-  album();
+  album(); semToquePreso(); dadosDoGoogle();
   await Promise.race([
     Promise.all([servidor, semBanco].map(s => new Promise(ok => s.stdout.once('data', ok)))),
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),

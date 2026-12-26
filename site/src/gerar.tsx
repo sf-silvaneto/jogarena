@@ -8,6 +8,26 @@ import { paginas } from './paginas';
 const SITE = 'https://jogarena.pages.dev';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/** O que o Google le sobre a pagina (schema.org). So o que ja esta escrito nela: nada de nota, avaliacao ou numero de jogadores. */
+function dados(endereco: string): object[] {
+  if (endereco === '/') return [{ '@type': 'WebSite', name: 'Jogarena', url: `${SITE}/`, inLanguage: 'pt-BR', description: paginas.inicio?.descricao }];
+  const jogo = jogos.find(j => j.situacao === 'pronto' && j.detalhes === endereco);
+  if (jogo?.situacao !== 'pronto') return [];
+  const plataformas = [jogo.onde.celular && 'Celular', jogo.onde.computador && 'Computador'].filter(Boolean);
+  return [
+    {
+      '@type': ['VideoGame', 'WebApplication'], name: jogo.nome, description: jogo.resumo, genre: jogo.genero, url: SITE + jogo.detalhes, image: SITE + jogo.imagem,
+      inLanguage: 'pt-BR', applicationCategory: 'GameApplication', operatingSystem: 'Navegador', gamePlatform: plataformas, playMode: 'SinglePlayer',
+      isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'BRL' },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Jogarena', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: jogo.nome, item: SITE + jogo.detalhes }] },
+  ];
+}
+const blocoDeDados = (endereco?: string) => {
+  const d = endereco ? dados(endereco) : [];
+  return d.length ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': d }).replace(/</g, '\\u003c')}</script>` : '';
+};
+
 export function gerar(js: string, css: string[], fontes: string[]): { arquivo: string; conteudo: string }[] {
   const saida = Object.entries(paginas).map(([id, p]) => ({
     arquivo: p.arquivo,
@@ -32,7 +52,7 @@ ${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(p.capaTexto ?? '')}">
-<meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
+<meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}${blocoDeDados(p.endereco)}
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icone-180.png">
 <link rel="manifest" href="/app.webmanifest">
