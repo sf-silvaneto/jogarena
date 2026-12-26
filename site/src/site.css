@@ -159,11 +159,11 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .filtro button{min-height:44px;padding:6px 16px;border:2px solid var(--linha);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
 .filtro [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
-.andou progress,.perto progress,.total progress{display:block;width:100%;height:10px;border:0;border-radius:5px;overflow:hidden;background:var(--ladrilho);appearance:none}
+:is(.andou,.perto,.total,.provando) progress{display:block;width:100%;height:10px;border:0;border-radius:5px;overflow:hidden;background:var(--ladrilho);appearance:none}
 .total progress{width:min(100%,520px);height:18px;margin-top:10px;border-radius:9px}
-:is(.andou,.perto,.total) progress::-webkit-progress-bar{background:var(--ladrilho)}
-:is(.andou,.perto,.total) progress::-webkit-progress-value{border-radius:9px;background:var(--acao)}
-:is(.andou,.perto,.total) progress::-moz-progress-bar{border-radius:9px;background:var(--acao)}
+:is(.andou,.perto,.total,.provando) progress::-webkit-progress-bar{background:var(--ladrilho)}
+:is(.andou,.perto,.total,.provando) progress::-webkit-progress-value{border-radius:9px;background:var(--acao)}
+:is(.andou,.perto,.total,.provando) progress::-moz-progress-bar{border-radius:9px;background:var(--acao)}
 .andou span{display:block;margin-top:4px;font-size:.9375rem}
 .perto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:18px;padding:0;list-style:none}
 .perto li{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:14px;padding:12px;border-radius:16px;background:var(--folha)}
@@ -173,6 +173,8 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .perto .conta{margin:4px 0 0;font-size:.9375rem;font-weight:700}
 .avatar{display:block;flex:none;max-width:100%}
 .redondo{border-radius:50%}
+.contorno *{fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:12;stroke-linejoin:round}
+.contorno [fill=none]{fill:none;stroke-width:20}
 .topo .eu .avatar{width:40px;height:40px}
 .perfil input{max-width:360px}
 .perfil input[type=text]{font-family:inherit;letter-spacing:0}
@@ -189,10 +191,24 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .partes{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .partes button{min-height:44px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
 .partes [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
-.pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-height:440px;margin-top:14px;padding:4px;overflow-y:auto;list-style:none}
+.titulo-pecas{margin-top:32px;font-size:1.375rem}
+.perfil .total{margin-top:10px}
+.caixa-pecas{max-height:480px;margin-top:16px;padding:4px 4px 12px;overflow-y:auto}
+.caixa-pecas h4{margin-top:4px;font-size:1.125rem}
+.pecas+h4{margin-top:24px}
+.caixa-pecas .miudo{margin-top:2px}
+.pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:8px;padding:0;list-style:none}
+.provando{position:sticky;bottom:10px;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:16px;padding:16px;border-radius:16px;background:var(--folha);box-shadow:inset 0 0 0 2px var(--linha),0 10px 28px -6px var(--sombra)}
+.provando h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.25rem;line-height:1.2}
+.provando .nivel{margin-top:0}
+.provando p{margin-top:6px;line-height:1.4;text-wrap:pretty}
+.provando progress{margin-top:10px}
+.provando .conta{margin-top:4px;font-size:.9375rem;font-weight:700}
+.provando .botao{margin-top:12px}
+@media(max-width:40em){.provando{gap:14px;padding:14px}.provando .avatar{width:80px;height:80px}}
 .pecas button{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;width:100%;height:100%;padding:10px 4px;border:3px solid transparent;border-radius:14px;background:none;color:inherit;font:inherit;font-size:0.9375rem;font-weight:600;line-height:1.2;cursor:pointer;touch-action:manipulation}
 .pecas [aria-pressed=true]{border-color:var(--acao)}
-.pecas [aria-disabled=true] .avatar{opacity:.62}
+.pecas .presa .avatar{opacity:.72}
 .tranca{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2b0f3a}
 .tranca svg{width:16px;height:16px;fill:none;stroke:#ffe9b8;stroke-width:2.6}
 .carta img[src$="caramelo.svg"]{padding:8px;object-fit:contain}

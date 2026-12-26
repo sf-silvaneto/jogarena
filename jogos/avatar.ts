@@ -1,26 +1,31 @@
 // O avatar: um bicho ganho, com fundo, enfeite e moldura liberados pelas conquistas. Nada se compra nem é sorteado.
 // O site e o servidor usam este arquivo. Guardado como texto: "onca.mar.coroa.ouro".
-import { BICHOS, CONQUISTAS } from './album.ts'
+import { andamento, BICHOS, CONQUISTAS, type Conquista, type Guardado, type Jogo } from './album.ts'
 
-/** Sem "carta", é de todo mundo desde o começo. */
-export interface Peca { id: string; nome: string; carta?: string }
+/** Sem "carta", é de todo mundo desde o começo. Com "ou", tantos desafios do dia vencidos também liberam: é a saída de quem só joga no celular.
+ * Cada conquista dá uma peça, e só uma, então a peça difícil é sempre a da conquista difícil. O teste confere. */
+export interface Peca { id: string; nome: string; carta?: string; ou?: number }
 export const PARTES = {
-  bicho: [{ id: 'caramelo', nome: 'Caramelo' }, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
+  bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
   fundo: [
     { id: 'uva', nome: 'Uva' }, { id: 'goiaba', nome: 'Goiaba' }, { id: 'ceu', nome: 'Céu' }, { id: 'folha', nome: 'Folha' },
-    { id: 'fogueira', nome: 'Fogueira', carta: 'brasa-5' }, { id: 'serra', nome: 'Serra', carta: 'poeira-bronze' }, { id: 'mar', nome: 'Mar', carta: 'mar-bronze' },
-    { id: 'petalas', nome: 'Pétalas', carta: 'cerejeira-bronze' }, { id: 'noite', nome: 'Noite estrelada', carta: 'desafio-10' }, { id: 'mata', nome: 'Mata', carta: 'mes-10' }, { id: 'confete', nome: 'Confete', carta: 'desafio-50' }, { id: 'pista', nome: 'Pista', carta: 'poeira-metros' },
+    { id: 'fogueira', nome: 'Fogueira', carta: 'brasa-5' }, { id: 'serra', nome: 'Serra', carta: 'poeira-bronze' }, { id: 'mar', nome: 'Mar', carta: 'mar-bronze' }, { id: 'petalas', nome: 'Pétalas', carta: 'cerejeira-bronze', ou: 5 },
+    { id: 'chegada', nome: 'Chegada', carta: 'poeira-volta' }, { id: 'lago', nome: 'Lago', carta: 'cerejeira-volta', ou: 3 },
+    { id: 'noite', nome: 'Noite estrelada', carta: 'desafio-10' }, { id: 'mata', nome: 'Mata', carta: 'mes-10' }, { id: 'neve', nome: 'Montanha nevada', carta: 'cerejeira-combo', ou: 12 },
+    { id: 'confete', nome: 'Confete', carta: 'desafio-50' }, { id: 'pista', nome: 'Pista', carta: 'poeira-metros' }, { id: 'castelo', nome: 'Castelo', carta: 'brasa-intacto' }, { id: 'farol', nome: 'Farol', carta: 'mar-frota' }, { id: 'pegadas', nome: 'Pegadas', carta: 'colecao' },
   ] as Peca[],
   enfeite: [
-    { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' },
+    { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'mar-cheio' },
     { id: 'chama', nome: 'Chama', carta: 'brasa-10' }, { id: 'oculos', nome: 'Óculos escuros', carta: 'poeira-prata' }, { id: 'marinheiro', nome: 'Boné de marinheiro', carta: 'mar-prata' },
-    { id: 'flor', nome: 'Flor de cerejeira', carta: 'cerejeira-prata' }, { id: 'faixa', nome: 'Faixa de ninja', carta: 'dias-7' }, { id: 'coroa', nome: 'Coroa', carta: 'mes-20' },
+    { id: 'flor', nome: 'Flor de cerejeira', carta: 'cerejeira-prata', ou: 20 }, { id: 'faixa', nome: 'Faixa de ninja', carta: 'dias-7' }, { id: 'arqueiro', nome: 'Chapéu de arqueiro', carta: 'brasa-abates' }, { id: 'laco', nome: 'Laço', carta: 'reencontro' },
+    { id: 'coroa', nome: 'Coroa', carta: 'mes-20' }, { id: 'mago', nome: 'Chapéu de mago', carta: 'brasa-chefes' }, { id: 'floral', nome: 'Coroa de flores', carta: 'cerejeira-limpa', ou: 30 }, { id: 'fone', nome: 'Fone de ouvido', carta: 'dias-30' },
     { id: 'elmo', nome: 'Elmo', carta: 'brasa-30' }, { id: 'capacete', nome: 'Capacete de piloto', carta: 'poeira-mestre' }, { id: 'quepe', nome: 'Quepe de capitão', carta: 'mar-lenda' },
   ] as Peca[],
   moldura: [
-    { id: 'papel', nome: 'Papel' }, { id: 'tracos', nome: 'Costura', carta: 'tripla' }, { id: 'brasas', nome: 'Brasas', carta: 'brasa-20' }, { id: 'ouro', nome: 'Ouro', carta: 'poeira-ouro' },
-    { id: 'ondas', nome: 'Ondas', carta: 'mar-ouro' }, { id: 'rosa', nome: 'Cerejeira', carta: 'cerejeira-ouro' }, { id: 'arco', nome: 'Arco-íris', carta: 'mes-cheio' },
-    { id: 'jardim', nome: 'Jardim', carta: 'cerejeira-mestre' }, { id: 'estrelas', nome: 'Estrelas', carta: 'dono' },
+    { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'brasa-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
+    { id: 'tracos', nome: 'Costura', carta: 'tripla' }, { id: 'pneu', nome: 'Pneu', carta: 'poeira-combo' }, { id: 'boia', nome: 'Boia', carta: 'mar-tarde' },
+    { id: 'brasas', nome: 'Brasas', carta: 'brasa-20' }, { id: 'ouro', nome: 'Ouro', carta: 'poeira-ouro' }, { id: 'ondas', nome: 'Ondas', carta: 'mar-ouro' }, { id: 'rosa', nome: 'Cerejeira', carta: 'cerejeira-ouro', ou: 40 }, { id: 'trevos', nome: 'Trevos', carta: 'quatro', ou: 60 },
+    { id: 'arco', nome: 'Arco-íris', carta: 'mes-cheio' }, { id: 'jardim', nome: 'Jardim', carta: 'cerejeira-mestre', ou: 100 }, { id: 'estrelas', nome: 'Estrelas', carta: 'dono' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES
@@ -34,8 +39,21 @@ export function abrirAvatar(v: unknown): Avatar {
 }
 export const fecharAvatar = (a: Avatar): string => ORDEM.map(p => a[p]).join('.')
 export const limparAvatar = (v: unknown): string => fecharAvatar(abrirAvatar(v))
-export const liberada = (p: Peca, cartas: Record<string, number>): boolean => !p.carta || !!cartas[p.carta]
-export const comoLiberar = (p: Peca): string => CONQUISTAS.find(c => c.id === p.carta)?.como ?? 'Vença o desafio do dia deste bicho'
+type Ganhos = Pick<Guardado, 'cartas' | 'vencidos'>
+export const liberada = (p: Peca, g: Ganhos): boolean => !p.carta || !!g.cartas[p.carta] || !!p.ou && g.vencidos >= p.ou
+export const conquistaDe = (p: Peca): Conquista | undefined => CONQUISTAS.find(c => c.id === p.carta)
+/** Como ganhar, em uma ou duas frases. O dia do bicho é o lugar dele na lista do mês. */
+export function comoLiberar(p: Peca): string {
+  const c = conquistaDe(p), dia = BICHOS.findIndex(b => b.id === p.carta) + 1
+  if (c) return p.ou ? `${c.como}. Ou, em qualquer aparelho, vença ${p.ou} desafios do dia` : c.como
+  return dia ? `Vença um desafio no dia ${dia} de qualquer mês. Se perder o dia, dá para buscar depois, no mesmo mês` : ''
+}
+/** O caminho em que a pessoa está mais adiantada. Nulo quando só dá para saber dentro da partida. */
+export function quantoFalta(p: Peca, g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, recordes: Partial<Record<Jogo, number>>): { tem: number; de: number; desafios?: boolean } | null {
+  const c = conquistaDe(p), tem = c ? andamento(c, g, recordes) : null
+  const jogo = c && tem !== null ? { tem, de: c.valor } : null, desafios = p.ou ? { tem: Math.min(p.ou, g.vencidos), de: p.ou, desafios: true } : null
+  return jogo && desafios ? (desafios.tem / desafios.de > jogo.tem / jogo.de ? desafios : jogo) : jogo ?? desafios
+}
 /** O que uma carta de conquista libera, para mostrar junto dela. */
 export function premioDe(carta: string): string {
   for (const p of ['fundo', 'enfeite', 'moldura'] as const) { const x = PARTES[p].find(y => y.carta === carta); if (x) return p === 'enfeite' ? x.nome : `${p === 'fundo' ? 'Fundo' : 'Moldura'} ${x.nome}` }

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: cada conquista dá uma peça, e ninguém depende de computador (#144)
+- **Decisão:** o avatar passou de 66 para 85 peças. Cada uma das 45 conquistas libera exatamente uma, então a peça difícil é sempre a da conquista difícil. As oito ligadas ao Drift no Lago, que só abre no computador, também saem vencendo de 3 a 100 desafios do dia em qualquer aparelho. Gato e Galinha são de todos desde o começo. Substitui a parte da #142 que dizia que só algumas conquistas liberam peça.
+- **Motivo:** o dono viu os óculos tortos no Caramelo e pediu regras justas. Dezessete conquistas não davam nada, não havia moldura fácil, e quem só tem celular não conseguia quatro peças.
+- **Consequência:** nenhuma peça antiga mudou de regra nem se perdeu. Conquista nova precisa de uma peça nova; `testar-album.mjs` confere.
+
 ## 2026-12-26: conquistas com níveis e esperas entre ações (#142)
 - **Decisão:** 45 conquistas, em quatro níveis: fácil, média, difícil e lendária. Cada jogo tem de 7 a 8, com pelo menos uma de cada nível, e parte delas mede habilidade, e não só pontos. Nenhuma das 21 antigas saiu nem mudou de valor. Só algumas liberam peça de avatar. Salvar o apelido de novo espera 1 minuto, sortear espera 2 segundos, e no ranking cada pessoa troca de nome até 5 vezes por dia.
 - **Motivo:** havia três conquistas por jogo, todas de pontos, com a mesma foto. As esperas evitam toque repetido e troca de nome para confundir o ranking.

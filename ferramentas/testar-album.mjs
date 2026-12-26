@@ -50,6 +50,9 @@ try {
   { const V = await import('../jogos/avatar.ts'), ids = new Set([...A.BICHOS, ...A.CONQUISTAS].map(c => c.id));
     for (const p of Object.values(V.PARTES)) { exigir(!p[0].carta && new Set(p.map(x => x.id)).size === p.length, 'peca inicial presa ou repetida'); for (const x of p) exigir(!x.carta || ids.has(x.carta), `peca sem carta: ${x.id}`); }
     for (const [parte, p] of Object.entries(V.PARTES)) if (parte !== 'bicho') for (const x of p) exigir(!x.carta || V.premioDe(x.carta), `a carta de ${x.id} nao diz o que libera`);
+    // Justica: toda conquista da uma peca, e so uma; e o que so sai no computador tem outro caminho, contado em desafios.
+    for (const c of A.CONQUISTAS) exigir(Object.values(V.PARTES).flat().filter(x => x.carta === c.id).length === 1, `a conquista ${c.id} nao da exatamente uma peca`);
+    for (const x of Object.values(V.PARTES).flat()) { const so = x.carta?.startsWith('cerejeira-') || x.carta === 'quatro', nada = { cartas: {}, vencidos: 0 }; exigir(!!x.ou === !!so, `${x.id}: falta ou sobra o caminho sem computador`); exigir(V.liberada(x, nada) === !x.carta && (!x.ou || V.liberada(x, { cartas: {}, vencidos: x.ou }) && !V.liberada(x, { cartas: {}, vencidos: x.ou - 1 })) && (!x.carta || V.comoLiberar(x).length > 20), `${x.id} libera errado`); }
     for (const x of ['', null, 7, 'x.y.z', '<b>', 'a'.repeat(500)]) exigir(V.limparAvatar(x) === 'caramelo.uva.nada.papel', `avatar estranho: ${x}`); exigir(V.limparAvatar('onca.mar.coroa.ouro') === 'onca.mar.coroa.ouro', 'avatar bom mudou'); }
 
   // Conquistas: cada uma com desenho e nivel, todo jogo do facil ao lendario, e um valor maior nunca em nivel mais facil.
