@@ -115,7 +115,7 @@ function comecar() {
     zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('poeira'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('poeira'); ranking.comecar(DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
-  function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
+  function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   const ranking = criarRanking('poeira', $('ganhou'));
   let ultimoNumero = 0, vale = false;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('poeira', META ? META + 1 : DESAFIO.meta)}`;
@@ -158,7 +158,7 @@ function comecar() {
   function voltarParaPista() { Object.assign(car, spawn(car.s)); car.recovered = true; volta.advance(car, true); anterior = { ...car }; recado('De volta à pista'); }
 
   $('jogar').addEventListener('click', jogar);
-  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })));
+  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })));
   // Pausa ja no toque: logo depois de soltar o volante, o navegador as vezes nao gera o clique.
   for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
   $('continuar').addEventListener('click', () => { som.ligar(); pausar(false); });

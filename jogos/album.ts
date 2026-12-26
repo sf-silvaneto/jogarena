@@ -80,6 +80,13 @@ export function cartaNoConvite(jogo: Jogo, dia: number): string {
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
   return ` ${jogo === 'brasa' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
 }
+/** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
+export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo: string; texto: string } | null {
+  const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
+  if (amigo) return { titulo: jogo === 'brasa' ? `Passe da ${lerValor(jogo, amigo)}` : `${jogo === 'mar-bravo' ? 'Resgate' : 'Faça'} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'brasa' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (!dia) return null
+  return { titulo: jogo === 'brasa' ? `Chegue à ${alvo}` : jogo === 'mar-bravo' ? `Resgate ${alvo}` : `Faça ${alvo} em uma volta`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje. Vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+}
 /** Convite das corridas. O do Brasa fica em 63-partida.js e site/src/desafio.ts. */
 export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, dia: number | null): string {
   const nome = jogo === 'poeira' ? 'no Poeira' : 'no Cerejeira Drift', onde = jogo === 'cerejeira' ? 'Abra no computador: ' : ''

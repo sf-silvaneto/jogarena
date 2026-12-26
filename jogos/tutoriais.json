@@ -1,5 +1,7 @@
 {
   "brasa": {
+    "primeira": "Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.",
+    "essenciais": ["Toque na base", "Arraste", "Clique", "Espaço", "Direcional", "A ou ✕", "Y ou △"],
     "resumo": "Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga.",
     "passos": [
       ["Construa", "Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],
@@ -14,6 +16,8 @@
     }
   },
   "poeira": {
+    "primeira": "Derrape nas curvas: quanto mais o carro anda de lado, mais pontos você faz.",
+    "essenciais": ["Setas", "Derrapar", "Setas ou WASD", "Espaço", "Analógico", "Gatilho direito", "A ou ✕"],
     "resumo": "Você corre sozinho uma volta de 3,56 km na serra. O que vale não é chegar rápido: é derrapar. Quanto mais o carro anda de lado, mais pontos você faz.",
     "passos": [
       ["Entre virando", "Na curva, vire para dentro e derrape com um toque curto."],
@@ -28,6 +32,8 @@
     }
   },
   "cerejeira": {
+    "primeira": "Derrape nas curvas: quanto mais o carro anda de lado, mais pontos você faz. Solte o acelerador antes das curvas fechadas.",
+    "essenciais": ["Setas ou WASD", "Espaço", "Analógico", "Gatilho direito", "A ou ✕"],
     "resumo": "Você corre sozinho uma volta de 3,56 km entre o lago, a mata e a vila. O que vale não é chegar rápido: é derrapar. Aqui não há ajuda na direção, então o carro roda mais fácil.",
     "passos": [
       ["Acelere", "O relógio só começa quando o carro anda. Solte o acelerador antes das curvas fechadas."],
@@ -41,6 +47,8 @@
     }
   },
   "mar-bravo": {
+    "primeira": "Siga as placas vermelhas até os botes. Passe perto para as pessoas subirem e leve todos ao farol. Cabem 4 no barco.",
+    "essenciais": ["Setas", "Freio", "Setas ou WASD", "S ou Espaço", "Analógico", "Gatilho direito ou A"],
     "resumo": "Um temporal pegou os pescadores de surpresa. Você tem 2 minutos e meio para achar os botes pela luz vermelha e levar todo mundo ao farol.",
     "passos": [
       ["Siga as setas", "As placas vermelhas mostram onde estão os botes e quantas pessoas há neles. Com borda branca, corra: outro barco vai buscar."],

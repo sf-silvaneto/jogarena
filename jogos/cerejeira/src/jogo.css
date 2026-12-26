@@ -602,6 +602,10 @@ canvas:focus-visible { outline: none; }
 #tt-passos strong{display:block;color:#ffbd38;font-weight:800}
 .tt-fim{position:sticky;bottom:-14px;padding:12px 0 16px;background:inherit}
 #tutorial>div>.tt-fim{background:#10272f}
+#tutorial [hidden]{display:none}
+#tutorial #tt-meta{margin-top:6px;color:#ffe9b8;font-weight:650}
+#tutorial #tt-mais{font-size:15px;opacity:.85}
+#tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffe9b8;text-underline-offset:3px;touch-action:manipulation}
 #tutorial .forte{margin:0}
 button.sair{display:inline-flex;background:none;font:inherit;font-size:16px;text-decoration:underline}
 #ganhou { color: #ffe9b8; }

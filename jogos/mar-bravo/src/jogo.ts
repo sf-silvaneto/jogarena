@@ -124,7 +124,7 @@ function comecar() {
     partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('mar-bravo'); contarJogada('mar-bravo'); ranking.comecar(DIA);
     recado(ALVO ? `Resgate ${pescadores(ALVO)}!` : 'Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
-  function jogar() { if (!naTela() && !tutorial.visto) tutorial.abrir('Entendi, jogar', iniciar); else iniciar(); }
+  function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   function avisar(a: Aviso) {
     if (a.tipo === 'subiu') { recado(partida!.aBordo === LUGARES ? 'Barco cheio! Leve ao farol' : a.n > 1 ? `${a.n} a bordo!` : 'Mais um a bordo!'); som.tone(620, .16); som.tone(830, .22, .12); }
     else if (a.tipo === 'cheio') recado('Barco cheio! Leve ao farol');
@@ -172,7 +172,7 @@ function comecar() {
   function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); som.pause(x); mostrarTelas(); }
 
   $('jogar').addEventListener('click', jogar);
-  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })));
+  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })));
   for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
   $('continuar').addEventListener('click', () => pausar(false));
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });

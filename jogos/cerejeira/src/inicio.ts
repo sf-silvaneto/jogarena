@@ -33,7 +33,7 @@ async function jogar() {
   mapa.hidden = true
   carga.hidden = false
   // Na primeira vez, da para ler enquanto a pista abre.
-  if (!tutorial.visto) tutorial.abrir('Entendi, jogar', () => { som.unlock(); document.querySelector('canvas')!.focus({ preventScroll: true }) })
+  if (!tutorial.visto) tutorial.primeira(() => { som.unlock(); document.querySelector('canvas')!.focus({ preventScroll: true }) }, META, DIA)
   try {
     await baixar().catch(() => { baixa = undefined })
     const { abrir } = await import('./jogo.ts')
@@ -89,7 +89,7 @@ function comecar() {
     if (comecou || e.key !== 'Enter' || e.repeat || (e.target instanceof Element && e.target.closest('a, button, summary'))) return
     void jogar()
   })
-  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir('Voltar', () => $(id).focus({ preventScroll: true })))
+  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })))
   ligarBotoesDeSom(som)
   naCorrida.fecharTutorial = tutorial.fechar
   vigiarControle()
