@@ -18,6 +18,7 @@ import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarRanking } from '../../ranking.ts';
+import { encerrarComCerteza, esconderSeta, setasNaPausa } from '../../menu-de-pausa.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
@@ -161,10 +162,10 @@ function comecar() {
   }
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela();
-    $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; $('hud').classList.toggle('alto', innerHeight > innerWidth);
+    $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; $('hud').classList.toggle('alto', innerHeight > innerWidth); esconderSeta(!menu && !pausado);
     $('dica').textContent = cmd.temControle ? 'Analógico vira o barco, gatilho direito acelera.' : cmd.toque ? 'O barco anda sozinho. Você só vira.' : 'Setas ou WASD levam o barco.';
     if (pausado) {
-      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou; $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, quem já chegou ao farol continua contando.'; opcoes();
+      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, quem já chegou ao farol continua contando.'; opcoes();
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -177,7 +178,8 @@ function comecar() {
   $('continuar').addEventListener('click', () => pausar(false));
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
-  $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
+  encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
+  setasNaPausa();
   ligarBotoesDeSom({ get mudo() { return som.silent; }, trocar() { som.set(proximoSom(som.silent), volumeGeral()); if (jogando()) som.unlock(); }, alternar() { som.set(!som.silent, volumeGeral()); guardarMudo(som.silent); if (jogando()) som.unlock(); } });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });

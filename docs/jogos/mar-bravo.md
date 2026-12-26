@@ -137,3 +137,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
 | 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |
+| 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Encerrar sempre à mão; setinha do mouse escondida no resgate |

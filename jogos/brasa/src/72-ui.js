@@ -95,7 +95,7 @@ const UI = (() => {
       if (e.repeat) return; audioGesture(); U.keepAwake(); U.touch = false;
       const k = e.key, jogando = !G.paused && G.phase === 'play' && G.B, marcada = U.gp.active && U.gp.sel >= 0 && G.B ? G.B.pads[U.gp.sel].tower : null;
       if (k >= '1' && k <= '4') { pickKind(TOWER_KINDS[+k - 1]); e.preventDefault(); }
-      else if (SETAS[e.code]) { e.preventDefault(); if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
+      else if (SETAS[e.code]) { e.preventDefault(); if (G.paused && !G.demo && SETAS[e.code][1]) MENU.andar(document.getElementById('pausa'), e.code === 'ArrowDown' ? 1 : -1); else if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
       // Com o menu aberto pelo mouse, o primeiro Enter so mostra qual torre esta marcada.
       else if (k === 'Enter') { e.preventDefault(); if (jogando) { if (U.menu && !U.gp.active) { U.gp.active = true; U.inside = false; } else confirmar(); } }
       else if (k === ' ') { callWave(); e.preventDefault(); }
@@ -140,8 +140,11 @@ const UI = (() => {
   }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  // Em tela cheia, o navegador gasta o Esc para sair dela e o jogo nao recebe a tecla: a pausa abre daqui.
+  let peloBotao = false;
+  document.addEventListener('fullscreenchange', () => { if (!isFull() && !peloBotao && !U.touch && !G.demo && !G.paused && G.phase !== 'defeat') togglePause(); peloBotao = false; });
   function toggleFull() {
-    const d = document, el = d.documentElement;
+    const d = document, el = d.documentElement; peloBotao = isFull();
     try { if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
   }
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);

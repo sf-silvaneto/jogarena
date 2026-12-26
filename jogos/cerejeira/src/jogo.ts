@@ -5,6 +5,7 @@ import { criarRanking } from '../../ranking.ts'
 import * as T from 'three'
 import { chaseCamera, drivingPose, renderCar } from './chase.ts'
 import { circuit, driftAngle, Lap, maxTicks } from './competition.ts'
+import { encerrarComCerteza, esconderSeta } from '../../menu-de-pausa.ts'
 import { lerControle, naCorrida } from './controle.ts'
 import { daylight, sunDirection, villageLight } from './daylight.ts'
 import { drive, slip, spawn, step, type Input } from './driving.ts'
@@ -184,12 +185,14 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   }
   function mostrar() {
     document.body.classList.toggle('driving', fase === 'corrida')
+    esconderSeta(fase === 'corrida' && !pausado)
     if (fase === 'fim') document.body.classList.remove('clean')
     $('fim').hidden = fase !== 'fim'
     $('pausa').hidden = !pausado
     if (pausado) {
       $('esgotou').hidden = !esgotou
       $('continuar').hidden = $('recomecar').hidden = $('como-pausa').hidden = esgotou
+      $('encerrar').hidden = false
       $('mais-tempo').hidden = !esgotou || !podePedirMais()
       $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.'
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
@@ -210,7 +213,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   $('continuar').addEventListener('click', () => pausar(false))
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); iniciar() })
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false) })
-  $('encerrar').addEventListener('click', () => { esgotou = pausado = false; terminar() })
+  $('pausar').addEventListener('click', () => pausar(true))
+  encerrarComCerteza(() => esgotou, () => { esgotou = pausado = false; terminar() })
   $('de-novo').addEventListener('click', iniciar)
   addEventListener('blur', () => keys.clear())
   addEventListener('keyup', e => keys.delete(e.code))
@@ -345,7 +349,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       }
     } })
   }
-  if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); terminar() } else iniciar()
+  const abriuMenu = !$('pausa').hidden // Esc enquanto a pista carregava: a corrida espera
+  if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); terminar() } else { iniciar(); if (abriuMenu) pausar(true) }
   last = performance.now()
   renderer.setAnimationLoop(protegerQuadro(quadro, () => pararJogo('erro')))
   await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)))

@@ -37,6 +37,7 @@
       <div id="subtitle">3,56 km ao pé da montanha</div>
       <div id="status" role="status"></div>
     </header>
+    <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
     <div id="lap-hud">
       <div class="drift-score"><strong id="points">0</strong> PONTOS <b id="combo"></b></div>
       <div class="lap-stats">
@@ -113,15 +114,16 @@
 
     <section id="pausa" class="folha" aria-label="Jogo pausado" hidden><div>
       <h2>Pausa</h2>
+      <p class="so-teclado">Esc volta ao jogo</p>
       <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
       <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
       <button id="continuar" class="forte" type="button">Continuar</button>
       <button id="mais-tempo" class="forte" type="button" hidden>Mais 5 minutos</button>
       <button id="recomecar" class="fraco" type="button">Recomeçar a volta</button>
-      <button id="como-pausa" class="fraco" type="button">Como jogar</button>
       <button id="encerrar" class="fraco" type="button">Encerrar corrida</button>
+      <button id="como-pausa" class="fraco" type="button">Como jogar</button>
       <button id="som" class="fraco" type="button" aria-pressed="true">Som</button>
-      <a class="sair" href="/">Sair para a Jogarena</a>
+      <a class="fraco" href="/">Sair para a Jogarena</a>
       <p id="pausa-tempo" class="miudo"></p>
     </div></section>
     <section id="fim" class="folha" aria-label="Resultado" hidden><div>

@@ -52,8 +52,8 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}#desafiar:hover{background:#ffd9a822}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 #jogar:hover{background:#ffa05c}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
-#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#encerrar{min-width:200px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#mais-tempo:hover,#encerrar:hover{background:#ffd9a822}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa p{margin:0;font-size:14px;color:#c9bda6}
-#continuar{min-width:200px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
+#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{box-sizing:border-box;min-width:220px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#mais-tempo:hover,#recomecar:hover,#encerrar:hover,#como-pausa:hover,#pausa #sair:hover{background:#ffd9a822}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa #sair{justify-content:center;text-decoration:none}#pausa h2{margin:0;color:#ffd9a8;font-size:26px;line-height:1.1}#pausa .par{margin:0}@media(hover:none){#pausa .so-teclado{display:none}}#pausa{max-height:calc(100% - 16px);overflow-y:auto}#pausa p{margin:0;font-size:14px;color:#c9bda6}
+#continuar{min-width:220px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}#continuar:hover{background:#ffa05c}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0;outline-offset:3px}
 #tutorial{position:fixed;inset:0;z-index:4;overflow-y:auto;display:flex;padding:14px;background:#020308b3;color:#fff;font:500 16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;touch-action:pan-y}
 #tutorial[hidden]{display:none}
@@ -76,8 +76,8 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 /* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
 body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
-#tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
-@media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#encerrar{min-height:48px;min-width:190px}#continuar,#mais-tempo,#encerrar{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
+#tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
+@media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{min-height:46px;min-width:200px}#pausa h2,#pausa .so-teclado{display:none}#continuar,#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -112,16 +112,21 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 </div>
 </main>
 <section id="pausa" aria-label="Jogo pausado" hidden>
+<h2>Pausa</h2>
+<p class="so-teclado">Esc volta ao jogo</p>
 <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
 <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
 <p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
 <button id="continuar" type="button">Continuar</button>
 <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+<button id="recomecar" type="button">Recomeçar</button>
+<button id="encerrar" type="button">Encerrar partida</button>
 <button id="como-pausa" type="button">Como jogar</button>
+<div class="par">
 <button id="vibra" type="button" aria-pressed="true" hidden>Vibração ligada</button>
 <button id="claroes" type="button" aria-pressed="false">Clarões normais</button>
-<button id="encerrar" type="button">Encerrar partida</button>
 <button id="som" type="button">Som</button>
+</div>
 <a id="sair" href="/">Sair para a Jogarena</a>
 <p id="sair-aviso">Se você sair, esta partida termina.</p>
 <p id="pausa-tempo"></p>
@@ -4308,6 +4313,8 @@ function encerrarPartida() {
   guardarDesafio(G.ultima);
   avisarPortal(Object.assign({ tipo: 'fim' }, G.ultima));
 }
+/** Da pausa: guarda a onda, como em Encerrar, e comeca outra. As cartas ganhas aparecem no proximo resultado. */
+function recomecarPartida() { encerrarPartida(); const novas = G.album.novas; iniciarPartida(); G.album.novas = novas; }
 function mostrarResultado() { G.demo = true; UI.novaPartida(); TELA.resultado(G.ultima); }
 
 const TELA = (() => {
@@ -4318,7 +4325,7 @@ const TELA = (() => {
     const primeira = () => TUTORIAL.primeira(jogar, ALBUM.metaDaPartida('brasa', META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0));
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
-    $('pausa').addEventListener('keydown', e => { if (e.key !== 'p' && e.key !== 'P' && e.key !== 'Escape') e.stopPropagation(); });
+    $('pausa').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); MENU.andar($('pausa'), e.key === 'ArrowDown' ? 1 : -1); } if (e.key !== 'p' && e.key !== 'P' && e.key !== 'Escape') e.stopPropagation(); });
     RANK.init(); TEMPO.init(); TUTORIAL.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
@@ -4415,7 +4422,7 @@ const RANK = (() => {
 // As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/poeira/src/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
-  let marca = 9, soma = 0, aviso = false, certeza = false, memoria = '';
+  let marca = 9, soma = 0, aviso = false, certeza = '', memoria = '';
   const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const T = {};
   // jogarena.tempo = dia:segundos:minutos a mais que a pessoa pediu hoje
@@ -4434,18 +4441,19 @@ const TEMPO = (() => {
   }
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
-    $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
-    $('som').hidden = $('claroes').hidden = certeza; $('vibra').hidden = certeza || !UI.podeVibrar();
-    $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida';
+    $('certeza').hidden = !certeza; $('certeza').textContent = (certeza === 'recomecar' ? 'Recomeçar do zero?' : 'Encerrar esta partida?') + ' A onda em que você está fica guardada.';
+    $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = !!certeza; $('recomecar').hidden = aviso || certeza === 'encerrar'; $('encerrar').hidden = certeza === 'recomecar';
+    $('som').hidden = $('claroes').hidden = !!certeza; $('vibra').hidden = !!certeza || !UI.podeVibrar();
+    $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida'; $('recomecar').textContent = certeza ? 'Sim, recomeçar' : 'Recomeçar';
   }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
   T.contar = seg => {
     if (G.demo) return;
     if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); avisarPerto(); }
-    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = false; guardar(); mostrar(); $('aviso-tempo').hidden = true; }
+    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = ''; guardar(); mostrar(); $('aviso-tempo').hidden = true; }
     if (aviso) G.paused = G.phase !== 'defeat'; // a tecla P e o botao de pausa nao furam o limite
   };
-  T.abrirPausa = () => { certeza = false; guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
+  T.abrirPausa = () => { certeza = ''; guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
   /** Na tela de inicio e na de resultado: mostra o tempo e esconde o Jogar se o limite acabou. */
   T.naTela = () => {
     guardar(); const fim = acabou(), h = hoje();
@@ -4456,10 +4464,14 @@ const TEMPO = (() => {
   T.acabou = acabou;
   T.init = () => {
     $('mais-tempo').addEventListener('click', () => { guardar(); const h = hoje(); gravar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); aviso = false; mostrar(); G.paused = false; });
+    $('recomecar').addEventListener('click', () => {
+      if (!certeza) { certeza = 'recomecar'; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
+      certeza = ''; mostrar(); recomecarPartida();
+    });
     // Guarda o resultado e oferece o ranking, como em uma derrota, mas pergunta antes. Com o limite do dia esgotado, vai direto.
     $('encerrar').addEventListener('click', () => {
-      if (!aviso && !certeza) { certeza = true; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
-      aviso = certeza = false; mostrar(); G.paused = false; if (G.phase !== 'defeat') { G.encerrou = true; setPhase('defeat'); }
+      if (!aviso && !certeza) { certeza = 'encerrar'; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
+      aviso = false; certeza = ''; mostrar(); G.paused = false; if (G.phase !== 'defeat') { G.encerrou = true; setPhase('defeat'); }
     });
     document.addEventListener('visibilitychange', guardar); window.addEventListener('pagehide', guardar);
   };
@@ -4488,6 +4500,8 @@ const MENU = (() => {
     else if (el.id === 'tutorial') TUTORIAL.fechar();
     else if (el.id === 'pausa' && lista.includes($('continuar'))) $('continuar').click();
   };
+  /** Setas do teclado. */
+  T.andar = (el, passo) => { const l = opcoes(el), i = l.indexOf(document.activeElement); (i < 0 ? principal(l) : l[(i + passo + l.length) % l.length]).focus(); };
   T.fechou = () => { aberta = null; };
   window.addEventListener('pointerdown', () => { delete document.body.dataset.controle; }, true);
   return T;
@@ -4508,7 +4522,7 @@ const TUTORIAL = (() => {
   const mostrar = (botao, aoFechar, curto, meta) => {
     depois = aoFechar; $('tt-ok').textContent = botao;
     $('tt-titulo').textContent = meta ? meta.titulo : 'Como jogar'; $('tt-meta').textContent = meta ? meta.texto : ''; $('tt-meta').hidden = !meta;
-    $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo; $('tt-passos').hidden = curto; $('tt-mais').hidden = $('tt-sair').hidden = !curto;
+    $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo; $('tt-passos').hidden = curto; $('tt-mais').hidden = $('tt-sair').hidden = !curto; $('tt-mais').textContent = modo() === 'teclado' ? 'Esc abre o menu, com mais dicas.' : 'Na pausa há mais dicas.';
     $('tt-comandos').replaceChildren(...dados.comandos[modo()].filter(([t]) => !curto || dados.essenciais.includes(t)).map(([t, a]) => { const d = document.createElement('div'); d.append(criar('dt', t), criar('dd', a)); return d; }));
     $('tutorial').hidden = false; $('tutorial').scrollTop = 0; $('tt-ok').focus({ preventScroll: true });
   };
@@ -5091,7 +5105,7 @@ const UI = (() => {
       if (e.repeat) return; audioGesture(); U.keepAwake(); U.touch = false;
       const k = e.key, jogando = !G.paused && G.phase === 'play' && G.B, marcada = U.gp.active && U.gp.sel >= 0 && G.B ? G.B.pads[U.gp.sel].tower : null;
       if (k >= '1' && k <= '4') { pickKind(TOWER_KINDS[+k - 1]); e.preventDefault(); }
-      else if (SETAS[e.code]) { e.preventDefault(); if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
+      else if (SETAS[e.code]) { e.preventDefault(); if (G.paused && !G.demo && SETAS[e.code][1]) MENU.andar(document.getElementById('pausa'), e.code === 'ArrowDown' ? 1 : -1); else if (jogando) { escolher(...SETAS[e.code]); U.gp.perto = CAM.man && camZoomNow() > 1.3; } }
       // Com o menu aberto pelo mouse, o primeiro Enter so mostra qual torre esta marcada.
       else if (k === 'Enter') { e.preventDefault(); if (jogando) { if (U.menu && !U.gp.active) { U.gp.active = true; U.inside = false; } else confirmar(); } }
       else if (k === ' ') { callWave(); e.preventDefault(); }
@@ -5136,8 +5150,11 @@ const UI = (() => {
   }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  // Em tela cheia, o navegador gasta o Esc para sair dela e o jogo nao recebe a tecla: a pausa abre daqui.
+  let peloBotao = false;
+  document.addEventListener('fullscreenchange', () => { if (!isFull() && !peloBotao && !U.touch && !G.demo && !G.paused && G.phase !== 'defeat') togglePause(); peloBotao = false; });
   function toggleFull() {
-    const d = document, el = d.documentElement;
+    const d = document, el = d.documentElement; peloBotao = isFull();
     try { if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
   }
   U.podeVibrar = () => !!(U.touch && navigator.vibrate);
@@ -6236,7 +6253,7 @@ function pararComAviso(motivo                  , guardar            )       {
   // Os jogos escutam a janela inteira; sem isto, eles pegariam o toque e as teclas destes botoes.
   for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'keydown', 'keyup', 'wheel']) caixa.addEventListener(ev, e => e.stopPropagation(), { passive: true });
   const botao = caixa.querySelector('button') ; botao.addEventListener('click', () => location.reload());
-  document.body.append(caixa); botao.focus();
+  document.body.classList.remove('sem-seta'); document.body.append(caixa); botao.focus();
 }
 
 return { protegerQuadro, pararComAviso };

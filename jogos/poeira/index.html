@@ -60,16 +60,18 @@
 </div></main>
 
 <section id="pausa" aria-label="Jogo pausado" hidden><div>
+  <h2>Pausa</h2>
+  <p class="so-teclado">Esc volta ao jogo</p>
   <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
   <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
   <button id="continuar" class="forte" type="button">Continuar</button>
   <button id="mais-tempo" class="forte" type="button" hidden>Mais 5 minutos</button>
   <button id="recomecar" class="fraco" type="button">Recomeçar a volta</button>
-  <button id="encerrar" class="fraco" type="button" hidden>Encerrar corrida</button>
+  <button id="encerrar" class="fraco" type="button">Encerrar corrida</button>
   <button id="como-pausa" class="fraco" type="button">Como jogar</button>
   <div class="opcoes"><button id="ajuda" type="button" aria-pressed="true">Ajuda na direção</button><button id="som" type="button" aria-pressed="true">Som</button></div>
   <p class="miudo">A ajuda freia antes das curvas e segura o carro para não rodar.</p>
-  <a class="link" href="/">Sair para a Jogarena</a>
+  <a class="fraco" href="/">Sair para a Jogarena</a>
   <p id="pausa-tempo" class="miudo"></p>
 </div></section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>

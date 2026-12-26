@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { comTutorialVisto } from './tutorial-visto.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
+import { lerMenu, ORDEM } from './menu-de-pausa.mjs';
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
@@ -151,7 +152,11 @@ async function teclado() {
   await tecla('Enter'); exigir((await e()).menu, 'teclado: Enter nao abriu as torres'); await p.screenshot({ path: join(fotos, 'teclado-torres.png') }); await tecla('ArrowRight'); await tecla('Enter'); a = await e(); exigir(a.torres === 1 && !a.menu, 'teclado: Enter nao construiu');
   await tecla('Enter'); await tecla('x'); await tecla('x'); exigir((await e()).torres === 0, 'teclado: X nao vendeu'); await tecla('1'); exigir((await e()).torres === 1, 'teclado: 1 nao construiu na base marcada');
   await tecla('Enter'); await tecla('Escape'); a = await e(); exigir(!a.menu && !a.pausado, 'teclado: Esc devia so fechar o menu'); await tecla('Escape'); exigir((await e()).pausado && await p.isVisible('#pausa'), 'teclado: Esc nao pausou');
-  const sel = (await e()).sel; await p.keyboard.press('ArrowRight'); exigir((await e()).sel === sel, 'teclado: a seta mexeu no jogo pausado'); await tecla('Escape'); exigir(!(await e()).pausado, 'teclado: Esc nao voltou'); await p.close(); console.log('ok  brasa: partida so com o teclado');
+  const sel = (await e()).sel; await p.keyboard.press('ArrowRight'); exigir((await e()).sel === sel, 'teclado: a seta mexeu no jogo pausado'); await tecla('Escape'); exigir(!(await e()).pausado, 'teclado: Esc nao voltou');
+  // O mesmo menu dos outros jogos. Sair da tela cheia com Esc tambem pausa, porque o navegador gasta a tecla.
+  await p.evaluate(() => document.dispatchEvent(new Event('fullscreenchange'))); await tecla('Shift'); const menu = await lerMenu(p); exigir((await e()).pausado && menu.ids === ORDEM && menu.saida === 'Sair para a Jogarena', 'teclado: menu de pausa diferente dos outros jogos: ' + JSON.stringify(menu));
+  await tecla('ArrowDown'); exigir((await lerMenu(p)).foco === 'recomecar', 'teclado: as setas nao andam no menu'); await p.click('#recomecar'); exigir(await p.isVisible('#certeza') && (await e()).torres > 0, 'teclado: recomecar nao perguntou antes');
+  await p.click('#recomecar'); await tecla('Shift'); a = await e(); exigir(!a.pausado && !a.demo && !a.torres && await p.isHidden('#pausa') && await p.isHidden('#tela'), 'teclado: recomecar nao abriu outra partida: ' + JSON.stringify(a)); await p.close(); console.log('ok  brasa: partida so com o teclado');
 }
 // Partida so com o controle, imitado: comecar, construir, pausar, continuar, perder e jogar de novo.
 async function controle() {
@@ -169,12 +174,12 @@ async function controle() {
   await apertar(0); exigir((await G()).menu, 'controle: A nao abriu as torres');
   await apertar(0); exigir((await G()).torres === 1, 'controle: A nao construiu');
   await apertar(9); exigir((await G()).pausado && await p.isVisible('#pausa'), 'controle: Start nao pausou');
-  await andar(1); await apertar(13); exigir((await G()).foco === 'como-pausa', 'controle: o direcional pulou Como jogar');
-  await apertar(13); await apertar(13); exigir((await G()).foco === 'encerrar', `controle: o direcional parou em ${(await G()).foco}`);
+  await andar(1); await apertar(13); exigir((await G()).foco === 'recomecar', 'controle: o direcional pulou Recomecar');
+  await apertar(13); await apertar(13); exigir((await G()).foco === 'como-pausa', `controle: o direcional parou em ${(await G()).foco}`);
   await p.screenshot({ path: join(fotos, 'controle-pausa.png') });
-  await apertar(12); await apertar(12); await apertar(0); exigir(await p.isVisible('#tutorial'), 'controle: A nao abriu Como jogar');
+  await apertar(0); exigir(await p.isVisible('#tutorial'), 'controle: A nao abriu Como jogar');
   await andar(1); await apertar(1); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), 'controle: B nao voltou do tutorial para a pausa');
-  await andar(1); await apertar(12); await apertar(0); e = await G();
+  await andar(1); await apertar(12); await apertar(12); await apertar(12); await apertar(0); e = await G();
   exigir(!e.pausado && !e.menu && e.torres === 1, 'controle: continuar tambem apertou algo no jogo');
   await apertar(9); await andar(1); await apertar(1); exigir(!(await G()).pausado, 'controle: B nao voltou da pausa');
   // RB muda a velocidade; LB aproxima, acompanha a base escolhida e volta. Com o menu aberto, X e Y nao agem.
@@ -193,7 +198,7 @@ async function controle() {
   await p.keyboard.press('Shift'); await p.evaluate(() => { __gp.connected = false; }); await andar(.2); exigir(!(await G()).pausado, 'controle: parou quem estava no teclado');
   await p.evaluate(() => { __gp.connected = true; }); await andar(.2);
   // Encerrar pergunta antes, com o foco em continuar; e quem escolhe parar nao ve uma derrota.
-  await apertar(9); await andar(1); await apertar(12); await apertar(12); exigir((await G()).foco === 'som', 'controle: o direcional nao chega ao som'); await apertar(12); await apertar(0); exigir(await p.isVisible('#certeza') && (await G()).foco === 'continuar' && (await G()).fase === 'play', `encerrar nao perguntou antes: ${(await G()).foco}`);
+  await apertar(9); await andar(1); await apertar(12); await apertar(12); exigir((await G()).foco === 'som', 'controle: o direcional nao chega ao som'); for (let i = 0; i < 3; i++) await apertar(12); await apertar(0); exigir(await p.isVisible('#certeza') && (await G()).foco === 'continuar' && (await G()).fase === 'play', `encerrar nao perguntou antes: ${(await G()).foco}`);
   await p.screenshot({ path: join(fotos, 'controle-certeza.png') });
   await apertar(0); exigir(!(await G()).pausado && (await G()).torres === 1, 'encerrar: desistir nao voltou para a partida');
   await apertar(9); exigir(await p.isHidden('#certeza'), 'encerrar: a pergunta ficou na pausa seguinte'); await p.click('#encerrar'); await p.click('#encerrar'); await andar(1);

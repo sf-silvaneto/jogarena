@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
+import { conferirMenu } from './menu-de-pausa.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
@@ -50,10 +51,14 @@ async function corrida() { // teclado e controle, uma volta inteira
   });
   const apertar = async (i, ms = 120) => { await p.evaluate(i => { __pad = true; __b[i] = { pressed: true, value: 1 }; }, i); await p.waitForTimeout(ms); await p.evaluate(i => { __b[i] = { pressed: false, value: 0 }; }, i); await p.waitForTimeout(120); };
   const espera = (f, msg) => p.waitForFunction(f, null, { timeout: 8000 }).catch(() => { throw new Error(msg); });
-  await pronto(); await p.waitForTimeout(500);
-  let e = await estado(p); exigir(e.fase === 'corrida' && !e.ticks && (await p.textContent('#status')).includes('Acelere'), 'o relogio nao esperou a primeira acelerada');
+  // Esc ja vale enquanto a pista carrega, e a corrida espera o menu fechar.
+  await p.locator('#loading').waitFor({ timeout: 8000 }); await p.keyboard.press('Escape'); exigir(await p.isVisible('#pausa') && await p.isHidden('#recomecar'), 'Esc nao abre o menu durante a carga');
+  await pronto(); await p.waitForTimeout(500); exigir((await estado(p)).pausado, 'a corrida comecou com o menu aberto'); await p.keyboard.press('Escape');
+  await espera(() => document.getElementById('status').textContent.includes('Acelere'), 'o relogio nao esperou a primeira acelerada');
+  let e = await estado(p); exigir(!e.pausado && e.fase === 'corrida' && !e.ticks && (await p.textContent('#status')).includes('Acelere'), 'o relogio nao esperou a primeira acelerada');
   await p.keyboard.down('ArrowUp'); await espera(() => __cerejeira.estado().v > 5, 'a seta para cima nao acelera'); const y0 = (await estado(p)).giro;
   await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await p.keyboard.up('ArrowRight'); await p.keyboard.up('ArrowUp'); exigir((await estado(p)).giro > y0, 'a seta para a direita nao vira');
+  await conferirMenu(p, async () => (await estado(p)).pausado, exigir);
   await p.keyboard.press('p'); exigir((await estado(p)).pausado && await p.isVisible('#continuar'), 'P nao pausa'); const parado = (await estado(p)).ticks;
   await p.waitForTimeout(700); exigir((await estado(p)).ticks === parado, 'o carro andou na pausa'); await p.screenshot({ path: join(fotos, 'cerejeira-pausa.png') });
   await apertar(13); exigir(await p.evaluate(() => document.activeElement.id) === 'recomecar', 'o direcional nao anda na pausa');
@@ -66,7 +71,7 @@ async function corrida() { // teclado e controle, uma volta inteira
   // Uma derrapada vale pontos; depois, a volta gravada vai ate o fim.
   await p.evaluate(() => { __cerejeira.ir(2105); __cerejeira.correr(9, true); }); e = await estado(p); exigir(e.pontos > 50, 'a derrapada nao pontuou: ' + JSON.stringify(e)); const pontos = e.pontos;
   await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-corrida.png') });
-  await p.keyboard.press('p'); await p.click('#encerrar'); const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
+  await p.keyboard.press('p'); await p.click('#encerrar'); await p.click('#encerrar'); const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
   e = await estado(p); exigir(e.fase === 'fim' && e.pontos >= pontos && convite.endsWith(`/jogar/cerejeira/#meta=${e.pontos}`), 'encerrar perdeu os pontos ou o convite: ' + convite);
   exigir(await p.evaluate(() => localStorage.getItem('cerejeira.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
   await p.click('#de-novo'); await p.evaluate(() => __cerejeira.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e));

@@ -13,7 +13,7 @@ const TUTORIAL = (() => {
   const mostrar = (botao, aoFechar, curto, meta) => {
     depois = aoFechar; $('tt-ok').textContent = botao;
     $('tt-titulo').textContent = meta ? meta.titulo : 'Como jogar'; $('tt-meta').textContent = meta ? meta.texto : ''; $('tt-meta').hidden = !meta;
-    $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo; $('tt-passos').hidden = curto; $('tt-mais').hidden = $('tt-sair').hidden = !curto;
+    $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo; $('tt-passos').hidden = curto; $('tt-mais').hidden = $('tt-sair').hidden = !curto; $('tt-mais').textContent = modo() === 'teclado' ? 'Esc abre o menu, com mais dicas.' : 'Na pausa há mais dicas.';
     $('tt-comandos').replaceChildren(...dados.comandos[modo()].filter(([t]) => !curto || dados.essenciais.includes(t)).map(([t, a]) => { const d = document.createElement('div'); d.append(criar('dt', t), criar('dd', a)); return d; }));
     $('tutorial').hidden = false; $('tutorial').scrollTop = 0; $('tt-ok').focus({ preventScroll: true });
   };

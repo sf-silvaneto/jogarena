@@ -148,9 +148,6 @@ body:not(.driving) #status,
   cursor: default;
   outline: none;
 }
-.driving.clean canvas {
-  cursor: none;
-}
 #status {
   color: #ffbe38;
   font-weight: 750;
@@ -580,8 +577,6 @@ body:not(.driving) #lap-hud, .clean #lap-hud { display: none; }
 .forte { background: #ffbd38; color: #0d2127; }
 .forte:is(:hover, :focus-visible) { background: #ffd269; }
 .fraco { border: 1px solid #ffffff70; color: #fff; }
-#som[aria-pressed='true']::after { content: ': ligado'; }
-#som[aria-pressed='false']::after { content: ': desligado'; }
 :focus-visible, body[data-controle] :focus { outline: 3px solid #fff; outline-offset: 3px; }
 canvas:focus-visible { outline: none; }
 @media (max-height: 640px) { .folha > div { padding: 16px 22px 8px; } .folha .fraco, .folha .forte { min-height: 44px; margin-top: 8px; } }
@@ -611,3 +606,13 @@ button.sair{display:inline-flex;background:none;font:inherit;font-size:16px;text
 #ganhou { color: #ffe9b8; }
 #ganhou a { display: block; width: max-content; margin: auto; padding: 11px 4px; color: inherit; }
 #meta { margin: 4px 0; font-size: 15px; font-weight: 700; }
+
+/* menu de pausa */
+#pausa { z-index: 4; } /* tambem abre por cima da carga da pista */
+#pausa .so-teclado { margin-top: 2px; color: #c1d5dc; font-size: 15px; }
+#pausar { position: absolute; top: 30px; right: 104px; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 8px; background: #0d212799; color: #fff; }
+#pausar:hover { background: #0d2127; }
+#pausar svg { width: 20px; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+body:not(.driving) #pausar, .clean #pausar { display: none; }
+/* na partida, a setinha do mouse some */
+.sem-seta, .sem-seta * { cursor: none !important; }

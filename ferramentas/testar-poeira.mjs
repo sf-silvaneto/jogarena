@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
+import { conferirMenu } from './menu-de-pausa.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
@@ -111,7 +112,7 @@ async function limite() { // desafio recebido, limite do dia, mais 5 minutos e e
 async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do dia conta o tempo de verdade
   const { p, fim } = await abrir({ width: 640, height: 360 }, false), guardado = () => p.evaluate(() => Number(localStorage.getItem('poeira.recorde')));
   await p.click('#jogar'); await passar(p, 3.2); await p.evaluate(() => __poeira.robo(40, true)); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos');
-  await p.keyboard.press('Control+p'); exigir(!(await estado(p)).pausado, 'Ctrl+P mexeu na corrida'); await p.keyboard.press('p'); await p.click('#recomecar'); exigir(Math.abs(await guardado() - a) <= 1 && (await estado(p)).pontos === 0, `recomecar perdeu os pontos: ${await guardado()} de ${a}`);
+  await p.keyboard.press('Control+p'); exigir(!(await estado(p)).pausado, 'Ctrl+P mexeu na corrida'); await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('p'); await p.click('#recomecar'); exigir(Math.abs(await guardado() - a) <= 1 && (await estado(p)).pontos === 0, `recomecar perdeu os pontos: ${await guardado()} de ${a}`);
   await passar(p, 3.2); await p.evaluate(() => { localStorage.setItem('poeira.recorde', '0'); __poeira.robo(60, true); }); await p.reload(); await p.waitForFunction(() => window.__poeira, null, { timeout: 90000 }); exigir(await guardado() >= a, 'sair no meio perdeu os pontos');
   const jogado = () => p.evaluate(() => { dispatchEvent(new Event('pagehide')); return Number((localStorage.getItem('jogarena.tempo') || '').split(':')[1]) || 0; });
   await p.click('#jogar'); const t = await jogado(); await p.evaluate(() => { for (let i = 0; i < 40; i++) __poeira.avancar(.1, .5); }); const d = await jogado() - t; exigir(d >= 19 && d <= 21, `aparelho lento contou ${d} de 20 segundos`); 

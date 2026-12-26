@@ -100,3 +100,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-25 | #79 | Ranking do desafio do dia, na tela de resultado |
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
 | 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |
+| 2026-12-25 | #97 | Menu de pausa igual ao dos outros, que abre até durante a carga; botão de pausa na tela; setinha do mouse escondida na corrida |

@@ -16,6 +16,7 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `contar.ts` | Avisar o servidor que uma partida começou | Poeira, Cerejeira Drift e Mar Bravo |
 | `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Poeira, Cerejeira Drift e Mar Bravo |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
+| `menu-de-pausa.ts` | Setas no menu de pausa, "Encerrar mesmo?" e setinha do mouse escondida na partida | Poeira, Cerejeira Drift e Mar Bravo; o Brasa faz o mesmo menu no código dele |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Poeira, Cerejeira Drift e Mar Bravo |
 | `../ferramentas/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Poeira, Cerejeira Drift e Mar Bravo |
 

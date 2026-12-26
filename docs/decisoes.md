@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: um só menu de pausa, com Esc, e partida sem a setinha do mouse (#97)
+- **Decisão:** o dono pediu o mesmo menu nos quatro jogos ao apertar Esc: Continuar, Recomeçar, Encerrar, Como jogar, opções e Sair para a Jogarena. Pediu também para a setinha do mouse aparecer só no menu. Ela fica no Brasa, porque ali o mouse escolhe as bases e as torres.
+- **Motivo:** cada jogo tinha um menu diferente, e a setinha ficava parada em cima da corrida.
+- **Consequência:** Encerrar pergunta antes de valer, para um toque errado não acabar com a partida. O botão de pausa mostra "Esc" no computador, porque sem a setinha é essa a saída.
+
 ## 2026-12-25: dois nomes para "Jogar" e álbum compacto (#95)
 - **Decisão:** o dono escolheu, depois da terceira crítica: no álbum e no cartão do último jogo, o botão diz "Jogar o desafio" até a pessoa vencer e "Partida livre" depois. No celular, o álbum fica em duas colunas, sem o resumo, e o Cerejeira Drift vai para o fim. Completa o #91, que tinha um nome só para as duas partidas.
 - **Motivo:** quem vencia não sabia que a partida seguinte não valia mais a carta, e o álbum repetia os jogos do desafio em umas três telas de celular.

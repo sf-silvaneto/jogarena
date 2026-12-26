@@ -163,3 +163,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #79 | Ranking próprio e geral, com os quatro jogos |
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
 | 2026-12-25 | #93 | Meta do dia no painel durante a partida, "Recorde" só para quem já tem um, e tutorial curto com saída na primeira partida |
+| 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Recomeçar; as setas andam nele, e sair da tela cheia com Esc também pausa |
