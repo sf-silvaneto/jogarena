@@ -8,7 +8,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 
 1. `docs/progresso.md`: onde o projeto está e o que cada entrega trouxe. `docs/etapas.md`: o que falta e o que já foi feito.
 2. `docs/jogos/<id>.md`: a ficha de cada jogo, com origem, mudanças, pendências e código. `docs/sistema/`: portal, peças comuns, servidor e login.
-3. `docs/guias/marca.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
+3. `docs/marca/README.md`: identidade, cores, mascote e voz. Leia antes de mexer em tela ou texto.
 4. `docs/guias/novo-jogo.md`: as oito fases de um jogo, do bruto ao ar; siga na ordem e não pule a pergunta do fim de cada uma. `docs/guias/padrao-dos-jogos.md`: como cada tela, comando, som e conquista deve ser, e onde cadastrar o jogo; leia antes de criar um jogo ou mexer em tela comum.
 5. `docs/decisoes.md`: o que foi decidido e por quê.
 

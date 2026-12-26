@@ -122,7 +122,7 @@ Escolha um caminho e registre em [decisoes.md](../decisoes.md):
 
 ## Fase 4: cara da Jogarena
 
-Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo lugar. O detalhe de cada tela está em [padrao-dos-jogos.md](padrao-dos-jogos.md); cores, letra e voz, em [marca.md](marca.md).
+Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo lugar. O detalhe de cada tela está em [padrao-dos-jogos.md](padrao-dos-jogos.md); cores, letra e voz, em [identidade visual](../marca/README.md).
 
 - [ ] Nome curto, que combine com os outros
 - [ ] Fala como amigo: direto, sem gíria forçada, sem pressão e sem culpa por parar

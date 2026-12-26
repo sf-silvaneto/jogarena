@@ -42,7 +42,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 ### Etapa 2: portal e ranking
 
 - [x] Portal em React e TypeScript, com os jogos em quadradinhos
-- [x] Logo, mascote, identidade e tema claro e escuro ([marca.md](guias/marca.md))
+- [x] Logo, mascote, identidade e tema claro e escuro ([marca.md](marca/README.md))
 - [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
 - [x] Tela do ranking ([ranking.md](sistema/ranking.md))
@@ -137,6 +137,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
 - [x] Resgate no Temporal mais leve para o processador do celular, e nitidez que volta quando sobra folga
 - [x] Toque no celular sem efeito de mouse preso, e dados estruturados para o Google
+- [x] Pasta da identidade visual, com logo, ícone, mascote, cores e letras (#175)
 - [x] Artes grandes com cenas de partida e Dúvidas em cor (#173)
 - [x] Favoritar na miniatura, trailer ao passar o mouse e rodapé mais curto (#171)
 - [x] Cores nos textos, aviso de erro em vermelho e tema claro lilás (#169)

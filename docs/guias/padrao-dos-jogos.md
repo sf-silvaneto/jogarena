@@ -161,7 +161,7 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 - **`<id>`:** curto, sem acento e **definitivo**: é com ele que recordes, cartas e ranking ficam guardados. É também o nome da pasta, do endereço, das imagens e da ficha.
 - **Resumo:** duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que pontua ou dá graça. Sem falar de aparelho ou peso. O teste confere.
 - **Para os pais:** uma ou duas frases sobre o que aparece no jogo, inclusive o que pode preocupar.
-- **Voz:** a de [marca.md](marca.md). Botão começa com verbo; erro diz o que fazer.
+- **Voz:** a de [identidade visual](../marca/README.md). Botão começa com verbo; erro diz o que fazer.
 - Outros jogos e originais só são citados na página do próprio jogo.
 
 ## 9. Imagens

@@ -1,6 +1,32 @@
-# Marca da Jogarena
+# Identidade visual da Jogarena
 
-**Ideia:** o site é a continuação dos menus dos jogos. A página inicial é um palco: um jogo por vez, com a arte grande, o painel na cor dele e a ação principal em amarelo. As miniaturas trocam o jogo.
+![Logo, mascote, ícone, cores e letras da Jogarena](previa.png)
+
+## Arquivos
+
+Cada arte existe em SVG, que aumenta sem perder qualidade, e em PNG, para onde o SVG não abre, como WhatsApp e Word.
+
+| Arte | Quando usar |
+| --- | --- |
+| `logo-fundo-escuro` ([SVG](logo-fundo-escuro.svg), [PNG](logo-fundo-escuro.png)) | A principal: sobre roxo, preto ou foto escura |
+| `logo-fundo-claro` ([SVG](logo-fundo-claro.svg), [PNG](logo-fundo-claro.png)) | Sobre branco, lilás ou papel |
+| `logo-uma-cor` ([SVG](logo-uma-cor.svg), [PNG](logo-uma-cor.png)) | Impressão em preto, carimbo, bordado |
+| `simbolo` ([SVG](simbolo.svg), [PNG](simbolo.png)) | Só o rosto, quando o nome já aparece perto |
+| `icone` ([SVG](icone.svg), [PNG](icone.png)) | Foto de perfil, ícone de aplicativo e aba do navegador |
+| `mascote` ([SVG](mascote.svg), [PNG](mascote.png)) | Cartaz, postagem e recado de erro |
+
+Ao usar o logo:
+
+- Deixe em volta um espaço livre do tamanho do rosto do Caramelo.
+- Não use com menos de 90 px de largura. Abaixo disso, use o ícone.
+- Não estique, incline, troque as cores nem coloque contorno ou sombra.
+- Sobre foto clara ou cheia de detalhe, ponha um fundo roxo atrás.
+
+Não edite esses arquivos à mão: eles saem do desenho que o site usa, com `node ferramentas/imagens/marca.mjs`, que refaz tudo, inclusive a prévia. O logo, o nome e o mascote são de uso exclusivo, conforme a [licença](../../LICENSE).
+
+## Ideia
+
+O site é a continuação dos menus dos jogos. A página inicial é um palco: um jogo por vez, com a arte grande, o painel na cor dele e a ação principal em amarelo. As miniaturas trocam o jogo.
 
 As cartas de bichos são o prêmio do desafio do dia e das conquistas, na página Minhas cartas.
 
@@ -11,7 +37,7 @@ Não use pacotes surpresa, figurinhas sorteadas nem raridade: lembram caixa de r
 - O mascote é um vira-lata caramelo recortado em papel, em `public/img/caramelo.svg`: pelo de uma cor só, uma orelha em pé e mordida, outra caída, e lenço goiaba. A borda branca é o corte da figurinha. Ele se apoia no cartão da carta do dia e aparece quando algo dá errado.
 - O logo (`site/src/Logo.tsx` e, em branco, `public/img/logo.svg`) é "jogarena" desenhado letra por letra, com cantos quadrados e macios. O "o" é o rosto do Caramelo, e o pingo do "j" é goiaba. Não escreva o nome com uma letra pronta no lugar do logo.
 - O ícone (`public/icone.svg`) é o mesmo rosto, sozinho, para a aba do navegador e o celular. Precisa continuar legível em 16 px.
-- Mudou o ícone ou o mascote? Rode `node ferramentas/imagens/gerar-imagens.mjs` para refazer os ícones do celular e as imagens de link.
+- Mudou o logo, o ícone ou o mascote? Rode `node ferramentas/imagens/gerar-imagens.mjs`, que refaz os ícones do celular e as imagens de link, e `node ferramentas/imagens/marca.mjs`, que refaz esta pasta.
 
 ## Cores
 
