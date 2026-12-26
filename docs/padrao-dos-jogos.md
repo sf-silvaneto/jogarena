@@ -6,7 +6,7 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 - [novo-jogo.md](novo-jogo.md) diz *em que ordem* fazer, em oito fases.
 - [tecnica.md](tecnica.md) explica as peças comuns por dentro.
 
-**Modelo para copiar:** [Resgate no Temporal](jogos/mar-bravo.md), em `jogos/mar-bravo/`. É em TypeScript, usa quase todas as peças comuns e tem o código mais direto. Defenda o Fogo **não** serve de modelo: não usa módulos e repete no código dele o que os outros importam.
+**Modelo para copiar:** [Resgate no Temporal](jogos/resgate-no-temporal.md), em `jogos/resgate-no-temporal/`. É em TypeScript, usa quase todas as peças comuns e tem o código mais direto. Defenda o Fogo **não** serve de modelo: não usa módulos e repete no código dele o que os outros importam.
 
 ## O padrão em uma página
 
@@ -92,7 +92,7 @@ Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado;
 | Aparelho não consegue abrir o 3D | Mensagem clara e saída para o site | tela do jogo |
 | O jogo quebrou no meio | Guardar o resultado e avisar | `protegerQuadro`, `pararComAviso` |
 | A placa de vídeo caiu | O mesmo, no evento `webglcontextlost` | `pararComAviso('video')` |
-| Tempo do dia acabou | Terminar com aviso, com direito a pedir mais uma vez | `jogos/poeira/src/tempo.ts` |
+| Tempo do dia acabou | Terminar com aviso, com direito a pedir mais uma vez | `jogos/drift-na-serra/src/tempo.ts` |
 
 ## 3. Comandos
 
@@ -157,7 +157,7 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 ## 8. Textos
 
 - **Nome:** duas ou três palavras que dizem o que se faz, como "Defenda o Fogo". Sem o nome do original e conferido em busca e no INPI.
-- **`<id>`:** curto, sem acento e **definitivo**. O nome pode mudar; o `id`, não: ele está nos convites enviados e nos recordes.
+- **`<id>`:** curto, sem acento e **definitivo**: é com ele que recordes, cartas e ranking ficam guardados. Em jogo novo, `pasta` é igual ao `id`. Nos quatro primeiros é diferente, e onde este documento diz `<id>` em pasta, arquivo ou imagem, vale a `pasta` do cadastro.
 - **Resumo:** duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que pontua ou dá graça. Sem falar de aparelho ou peso. O teste confere.
 - **Para os pais:** uma ou duas frases sobre o que aparece no jogo, inclusive o que pode preocupar.
 - **Voz:** a de [marca.md](marca.md). Botão começa com verbo; erro diz o que fazer.
@@ -197,7 +197,9 @@ Os alvos de peso e de quadros são nossa referência; os quatro jogos atuais cab
 ## 11. Acessibilidade e segurança de quem joga
 
 - Texto com contraste de 4,5 ou mais, sem depender só da cor para informar.
-- Respeite "menos movimento" do aparelho. Balanço forte e clarões têm chave na pausa; nada pisca mais de três vezes por segundo.
+- Leia "menos movimento" com `menosMovimento()`, de `jogos/conforto.ts`: vale a escolha do site e, sem ela, a do aparelho.
+- Em `sentidos`, no cadastro, diga em uma frase o que o jogo tem de luz, movimento e som. Ela aparece junto do botão Jogar.
+- O que só existe desenhado e muda a decisão da pessoa (vida, onda, direção) também é dito em um `role="status"` fora da tela, com pausa entre as frases. O Tab fica sempre com o navegador. Balanço forte e clarões têm chave na pausa; nada pisca mais de três vezes por segundo.
 - Foco do teclado visível, e telas que funcionam com a letra do navegador em dobro.
 - Nada sai para outro site: sem cookie, métrica, letra ou script de fora.
 
@@ -235,7 +237,7 @@ const premio = registrar('<id>', valor, valeHoje ? DIA : null, { feito: n });
 texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(false);
 ```
 
-É um resumo. O código completo está em `jogos/mar-bravo/src/jogo.ts`.
+É um resumo. O código completo está em `jogos/resgate-no-temporal/src/jogo.ts`.
 
 ## Onde cadastrar
 
@@ -301,7 +303,7 @@ Também precisam de atenção, mas o teste não cobra um por um:
 | # | Ideia | O que resolve | Tamanho |
 | --- | --- | --- | --- |
 | 2 | `npm run novo-jogo <id>`: cria pasta, telas, montagem, teste e ficha a partir de um modelo vazio | O começo de todo jogo é copiar e apagar | Médio |
-| 4 | Tirar `tempo.ts` de `jogos/poeira/src/` e pôr em `jogos/` | Dois jogos dependem da pasta de outro | Pequeno |
+| 4 | Tirar `tempo.ts` de `jogos/drift-na-serra/src/` e pôr em `jogos/` | Dois jogos dependem da pasta de outro | Pequeno |
 | 5 | Testar só o jogo alterado em cada PR, e todos na `main` | O teste cresce a cada jogo | Médio, com uns 8 jogos |
 | 6 | Esperas maiores nos testes do GitHub (as fotos já foram resolvidas na #144) | Falhas sem defeito atrasam a publicação | Pequeno |
 | 7 | Painel do dono com média, metade e melhor resultado por jogo, sem dado pessoal | Metas e conquistas lendárias ainda são estimativa | Médio |

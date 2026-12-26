@@ -1,0 +1,22 @@
+# Os jogos mudaram de endereço em 26/12/2026. Convites, favoritos e buscas antigos continuam abrindo; o navegador leva junto o que vem depois do #.
+/jogar/brasa /jogar/defenda-o-fogo/ 301
+/jogar/brasa/* /jogar/defenda-o-fogo/:splat 301
+/jogar/poeira /jogar/drift-na-serra/ 301
+/jogar/poeira/* /jogar/drift-na-serra/:splat 301
+/jogar/cerejeira /jogar/drift-no-lago/ 301
+/jogar/cerejeira/* /jogar/drift-no-lago/:splat 301
+/jogar/mar-bravo /jogar/resgate-no-temporal/ 301
+/jogar/mar-bravo/* /jogar/resgate-no-temporal/:splat 301
+/jogos/brasa /jogos/defenda-o-fogo/ 301
+/jogos/brasa/* /jogos/defenda-o-fogo/:splat 301
+/jogos/poeira /jogos/drift-na-serra/ 301
+/jogos/poeira/* /jogos/drift-na-serra/:splat 301
+/jogos/cerejeira /jogos/drift-no-lago/ 301
+/jogos/cerejeira/* /jogos/drift-no-lago/:splat 301
+/jogos/mar-bravo /jogos/resgate-no-temporal/ 301
+/jogos/mar-bravo/* /jogos/resgate-no-temporal/:splat 301
+/img/capa-brasa-link-2.jpg /img/capa-defenda-o-fogo-link-2.jpg 301
+/img/capa-poeira-link-2.jpg /img/capa-drift-na-serra-link-2.jpg 301
+/img/capa-cerejeira-link-2.jpg /img/capa-drift-no-lago-link-2.jpg 301
+/img/capa-mar-bravo-link-2.jpg /img/capa-resgate-no-temporal-link-2.jpg 301
+/capa-brasa.jpg /capa-defenda-o-fogo.jpg 301

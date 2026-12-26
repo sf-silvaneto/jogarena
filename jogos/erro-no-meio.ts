@@ -1,5 +1,5 @@
 // Rede de seguranca: um erro que se repete a cada quadro congelaria o jogo sem explicar nada.
-// O Brasa recebe este arquivo pela montagem (construir-brasa.mjs); por isso, sem import aqui.
+// O Defenda o Fogo recebe este arquivo pela montagem (construir-defenda-o-fogo.mjs); por isso, sem import aqui.
 
 /** Um erro solto passa, e o jogo segue. Dez, com menos de 2 segundos entre um e outro, param a partida. */
 export function protegerQuadro(quadro: (agora: number) => void, falhar: () => void): (agora: number) => void {

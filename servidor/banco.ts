@@ -24,7 +24,7 @@ const tabelas = [
   ) WITHOUT ROWID`,
   `CREATE UNIQUE INDEX IF NOT EXISTS perfis_apelido ON perfis (apelido)`,
   `CREATE INDEX IF NOT EXISTS perfis_visto ON perfis (visto)`,
-  // O melhor de cada pessoa em cada jogo e dia: onda no Brasa, pontos nas corridas e pescadores no Mar Bravo. "valor" é quanto vale no geral.
+  // O melhor de cada pessoa em cada jogo e dia: onda no Defenda o Fogo, pontos nas corridas e pescadores no Resgate no Temporal. "valor" é quanto vale no geral.
   // "aceita" é a suspeita que uma pessoa conferiu: na próxima consulta vira "valida" e entra nas listas.
   `CREATE TABLE IF NOT EXISTS resultados (
     dia INTEGER NOT NULL, jogo TEXT NOT NULL, jogador TEXT NOT NULL,
@@ -40,7 +40,7 @@ const tabelas = [
   ) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS recordes_ordem ON recordes (periodo, lista, pontos DESC, quando)`,
   `CREATE INDEX IF NOT EXISTS recordes_jogador ON recordes (jogador)`,
-  // Até 25/12/2026 o ranking era só do Brasa, nestas três tabelas. O que houver nelas passa para as novas e sai daqui.
+  // Até 25/12/2026 o ranking era só do Defenda o Fogo, nestas três tabelas. O que houver nelas passa para as novas e sai daqui.
   // Quem entrou naquela época leu que os pontos sairiam em sete dias: por isso o "visto" vai atrasado, e eles vencem no prazo prometido.
   `CREATE TABLE IF NOT EXISTS partidas (id TEXT PRIMARY KEY, dia INTEGER NOT NULL, inicio INTEGER NOT NULL, usada INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS pontos (

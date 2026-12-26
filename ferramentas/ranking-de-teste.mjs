@@ -1,5 +1,6 @@
-// Entra no ranking pela tela de resultado do Poeira, do Cerejeira Drift ou do Mar Bravo. O servidor de mentira fica em poeira-local.mjs.
+// Entra no ranking pela tela de resultado do Drift na Serra, do Drift no Lago ou do Resgate no Temporal. O servidor de mentira fica em jogo-de-teste.mjs.
 import { join } from 'node:path';
+import { REGRAS } from '../jogos/cadastro.ts';
 
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 export async function entrarNoRanking(p, jogo, pontos, envios, fotos) {
@@ -15,10 +16,10 @@ export async function entrarNoRanking(p, jogo, pontos, envios, fotos) {
   await p.locator('#rk-entrar').click(); await p.getByText('Você está em 2º lugar').waitFor({ timeout: 5000 });
   const e = envios.find(e => e.rota === 'pontos')?.corpo, c = envios.find(e => e.rota === 'partidas')?.corpo;
   exigir(c?.jogo === jogo && e?.pontos === pontos && e.apelido === 'Rapaz Mimado' && /^[0-9a-f]{32}$/.test(e.jogador), `envio errado: ${JSON.stringify([c, e])}, esperava ${pontos}`);
-  exigir(await p.isHidden('#rk-escolha') && await p.getAttribute('#rk-ver', 'href') === `/jogos/${jogo}/#ranking` && await p.evaluate(() => localStorage.getItem('jogarena.nome')) === 'Rapaz Mimado', 'depois de entrar, a tela ficou errada');
+  exigir(await p.isHidden('#rk-escolha') && await p.getAttribute('#rk-ver', 'href') === `/jogos/${REGRAS[jogo].pasta}/#ranking` && await p.evaluate(() => localStorage.getItem('jogarena.nome')) === 'Rapaz Mimado', 'depois de entrar, a tela ficou errada');
   // O convite novo diz o lugar, leva ao mesmo desafio e toma o lugar do antigo.
   const c2 = decodeURIComponent(await p.getAttribute('#rk-chamar', 'href')), caixa = await p.locator('#rk-chamar').boundingBox();
-  exigir(c2.startsWith('https://wa.me/?text=Estou em 2º lugar hoje no ranking do ') && c2.endsWith(`/jogar/${jogo}/#meta=${pontos}&dia=${c.semente}`) && !c2.includes('Rapaz'), 'convite do ranking errado: ' + c2);
+  exigir(c2.startsWith('https://wa.me/?text=Estou em 2º lugar hoje no ranking do ') && c2.endsWith(`/jogar/${REGRAS[jogo].pasta}/#meta=${pontos}&dia=${c.semente}`) && !c2.includes('Rapaz'), 'convite do ranking errado: ' + c2);
   exigir(caixa.height >= 44 && await p.isHidden('#desafiar') && await p.evaluate(() => document.activeElement.id) === 'rk-chamar', 'o botao de chamar amigos ficou errado');
   exigir(await p.evaluate(() => { const d = document.querySelector(':is(#fim, #tela):not([hidden]) > div'); return innerWidth < 1000 || innerHeight < 600 || d.scrollHeight <= d.clientHeight + 1; }), 'depois de entrar no ranking, o resultado nao cabe na tela');
   await p.locator('#rk-chamar').scrollIntoViewIfNeeded(); await p.screenshot({ path: join(fotos, `${jogo}-chamar.png`) });

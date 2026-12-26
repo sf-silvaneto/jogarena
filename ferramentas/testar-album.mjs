@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { arteDaConquista } from '../jogos/cadastro.ts';
 
 const guardado = new Map(); let quebrado = false;
 globalThis.localStorage = { getItem: k => { if (quebrado) throw new Error('bloqueado'); return guardado.get(k) ?? null; }, setItem: (k, v) => { if (quebrado) throw new Error('bloqueado'); guardado.set(k, String(v)); } };
@@ -59,7 +60,7 @@ try {
 
   // Conquistas: cada uma com desenho e nivel, todo jogo do facil ao lendario, e um valor maior nunca em nivel mais facil.
   { const doJogo = j => A.CONQUISTAS.filter(c => c.jogo === j);
-    for (const c of A.CONQUISTAS) exigir(existsSync(join(raiz, 'public/img/conquistas', c.id + '.svg')) && A.NIVEIS[c.nivel] && c.valor > 0 && (c.jogo || c.mede), `conquista sem desenho, nivel ou alvo: ${c.id}`);
+    for (const c of A.CONQUISTAS) exigir(existsSync(join(raiz, 'public/img/conquistas', arteDaConquista(c.id, c.jogo))) && A.NIVEIS[c.nivel] && c.valor > 0 && (c.jogo || c.mede), `conquista sem desenho, nivel ou alvo: ${c.id}`);
     for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo', undefined]) { const l = doJogo(j); exigir(l.length >= 7 && [1, 2, 3, 4].every(n => l.some(c => c.nivel === n)), `faltam niveis em ${j}`);
       for (const a of l) for (const b of l) exigir(!(a.mede === b.mede && a.valor < b.valor && a.nivel > b.nivel), `${a.id} e mais facil que ${b.id}, mas tem nivel maior`); }
     // Os feitos so contam para o jogo da partida, e o andamento nao inventa numero.
@@ -73,7 +74,7 @@ try {
     exigir(A.andamento(A.CONQUISTAS.find(c => c.id === 'poeira-combo'), g, {}) === null && A.maisPerto({ ...g, cartas: Object.fromEntries(A.CONQUISTAS.map(c => [c.id, 1])) }, {}, 3).length === 0, 'andamento inventado');
     exigir(A.fraseDoResultado('brasa', { novas: ['a', 'b', 'c', 'd', 'e'], meta: 0, venceu: false }) === 'Cartas novas: a, b, c e mais 2.', 'a lista de cartas novas ficou comprida');
     // No mar: barco cheio e entrega no fim do tempo, medidos pela propria regra do jogo.
-    const { Resgate, LUGARES } = await import('../jogos/mar-bravo/src/resgate.ts'), m = new Resgate(7); m.aBordo = LUGARES; m.passo(.1, 0, 0); m.resta = 9; m.aBordo = 1; m.passo(.1, 0, 0); m.aBordo = 2; m.resta = 60; m.passo(.1, 0, 0); exigir(m.cheias === 1 && m.noFim === 1 && m.salvos === LUGARES + 3, `mar: ${m.cheias} ${m.noFim} ${m.salvos}`);
+    const { Resgate, LUGARES } = await import('../jogos/resgate-no-temporal/src/resgate.ts'), m = new Resgate(7); m.aBordo = LUGARES; m.passo(.1, 0, 0); m.resta = 9; m.aBordo = 1; m.passo(.1, 0, 0); m.aBordo = 2; m.resta = 60; m.passo(.1, 0, 0); exigir(m.cheias === 1 && m.noFim === 1 && m.salvos === LUGARES + 3, `mar: ${m.cheias} ${m.noFim} ${m.salvos}`);
     guardado.clear(); }
 
   // Recorde antigo vira carta; texto guardado estragado nao quebra; sem acesso ao aparelho, segue na memoria.
@@ -81,11 +82,11 @@ try {
   for (const t of ['{', 'null', '[]', '7', '{"cartas":[],"dias":"x","hoje":3,"vencidos":"a"}', '{"hoje":{"dia":1}}']) { guardado.set('jogarena.album', t); exigir(A.registrar('brasa', 9, D).venceu, `quebrou com ${t}`); }
   quebrado = true; exigir(A.registrar('brasa', 9, D + 1).venceu, 'quebrou sem acesso ao aparelho'); quebrado = false;
   exigir(A.fraseDoResultado('brasa', { novas: [], meta: 0, venceu: false }) === '' && A.fraseDoResultado('poeira', { novas: [], meta: 4000, venceu: false }).includes('faça 4.000 pontos'), 'frase do resultado errada');
-  exigir(decodeURIComponent(A.conviteDaCorrida('poeira', 5000, D)).endsWith(`/jogar/poeira/#meta=5000&dia=${D}`), 'convite sem o dia');
+  exigir(decodeURIComponent(A.conviteDaCorrida('poeira', 5000, D)).endsWith(`/jogar/drift-na-serra/#meta=5000&dia=${D}`), 'convite sem o dia');
   for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) { const hoje = A.diaDeHoje(), t = A.cartaNoConvite(j, hoje); exigir(t.includes(A.lerValor(j, A.desafioDe(j, hoje).meta)) && t.includes(A.cartaDoDia(hoje).nome) && !A.cartaNoConvite(j, hoje - 1) && !A.cartaNoConvite(j, 0), 'a carta no convite esta errada: ' + j + t); }
-  exigir(A.fraseDoResultado('mar-bravo', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('mar-bravo', 1) === '1 pescador' && decodeURIComponent(A.conviteDoMar(5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Mar Bravo errados');
+  exigir(A.fraseDoResultado('mar-bravo', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('mar-bravo', 1) === '1 pescador' && decodeURIComponent(A.conviteDoMar(5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Resgate no Temporal errados');
   for (const [texto, nome] of [[A.conviteDaCorrida('poeira', 9, D), SERRA], [A.conviteDaCorrida('cerejeira', 9, D), LAGO], [A.conviteDoMar(5, D), TEMPORAL], [A.conviteDoRanking('brasa', 1, 9, D), FOGO]]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
-  // As frases da volta, iguais no Poeira e no Cerejeira Drift.
+  // As frases da volta, iguais no Drift na Serra e no Drift no Lago.
 {
   const v = await import('../jogos/volta.ts'), frase = o => v.fraseDaVolta({ pontos: 5000, meta: 0, novo: false, parte: 1, terminou: true, ...o });
   const bate = (a, b) => { if (a !== b) throw new Error(`volta: ${a} em vez de ${b}`); };

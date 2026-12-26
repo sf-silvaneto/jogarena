@@ -21,7 +21,7 @@ assert.equal(conferirPr('teste', '').length, 2);
 // Nenhum teste fica de fora do GitHub, e a rotina de la usa as mesmas partes.
 const nomes = Object.values(PARTES).flat(), arquivos = readdirSync('ferramentas').flatMap(f => f.match(/^testar-(.+)\.mjs$/)?.[1] ?? []);
 assert.deepEqual([...new Set(nomes.map(n => n.split(' ')[0]))].sort(), arquivos.sort(), 'teste fora de ferramentas/partes.mjs');
-assert.deepEqual(nomes.filter(n => n.startsWith('mar-bravo')).sort(), ['mar-bravo 1', 'mar-bravo 2']);
+assert.deepEqual(nomes.filter(n => n.startsWith('resgate-no-temporal')).sort(), ['resgate-no-temporal 1', 'resgate-no-temporal 2']);
 assert.deepEqual(readFileSync('.github/workflows/testes.yml', 'utf8').match(/parte: \[(.+)\]/)[1].split(', '), Object.keys(PARTES), 'as partes do GitHub nao batem');
 // A foto que o Chrome do GitHub nao entrega ganha outra chance; erro de verdade derruba na hora.
 const falhar = (vezes, msg) => { let n = 0; return { tirar: async () => { if (n++ < vezes) throw new Error(msg); return 'foto'; }, quantas: () => n }; };

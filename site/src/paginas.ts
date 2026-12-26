@@ -1,14 +1,14 @@
 import type { ComponentType } from 'react';
-import { brasa, cerejeira, marBravo, poeira, type JogoPronto } from './jogos';
-import { Brasa } from './paginas/Brasa';
+import { fogo, lago, temporal, serra, type JogoPronto } from './jogos';
+import { DefendaOFogo } from './paginas/DefendaOFogo';
 import { Cartas } from './paginas/Cartas';
-import { Cerejeira } from './paginas/Cerejeira';
+import { DriftNoLago } from './paginas/DriftNoLago';
 import { Contato } from './paginas/Contato';
 import { Denuncias } from './paginas/Denuncias';
 import { Inicio } from './paginas/Inicio';
-import { MarBravo } from './paginas/MarBravo';
+import { ResgateNoTemporal } from './paginas/ResgateNoTemporal';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
-import { Poeira } from './paginas/Poeira';
+import { DriftNaSerra } from './paginas/DriftNaSerra';
 import { Privacidade } from './paginas/Privacidade';
 import { Progresso } from './paginas/Progresso';
 import { Ranking } from './paginas/Ranking';
@@ -29,10 +29,10 @@ export interface Pagina {
   capaTexto?: string;
 }
 
-const capaDoSite = { capa: 'img/capa-jogarena-2.jpg', capaTexto: `Jogarena: um vira-lata caramelo ao lado de uma cena do jogo ${brasa.nome}` };
+const capaDoSite = { capa: 'img/capa-jogarena-2.jpg', capaTexto: `Jogarena: um vira-lata caramelo ao lado de uma cena do jogo ${fogo.nome}` };
 /** A página de um jogo. Os textos ficam em jogos/cadastro.ts. */
 const doJogo = (Componente: ComponentType, j: JogoPronto): Pagina => ({
-  Componente, arquivo: `jogos/${j.id}/index.html`, endereco: j.detalhes, capa: `img/capa-${j.id}-link-2.jpg`, capaTexto: j.capaTexto,
+  Componente, arquivo: `jogos/${j.pasta}/index.html`, endereco: j.detalhes, capa: `img/capa-${j.pasta}-link-2.jpg`, capaTexto: j.capaTexto,
   titulo: `${j.nome}: como jogar | Jogarena`, descricao: j.descricao,
 });
 
@@ -42,10 +42,10 @@ export const paginas: Record<string, Pagina> = {
     titulo: 'Jogarena: jogos grátis no navegador',
     descricao: 'Jogos grátis de corrida, estratégia e aventura em um só lugar. Escolha o seu e jogue direto no navegador, no celular ou no computador, sem instalar nada.',
   },
-  brasa: doJogo(Brasa, brasa),
-  poeira: doJogo(Poeira, poeira),
-  cerejeira: doJogo(Cerejeira, cerejeira),
-  marBravo: doJogo(MarBravo, marBravo),
+  fogo: doJogo(DefendaOFogo, fogo),
+  serra: doJogo(DriftNaSerra, serra),
+  lago: doJogo(DriftNoLago, lago),
+  temporal: doJogo(ResgateNoTemporal, temporal),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

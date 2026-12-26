@@ -1,5 +1,5 @@
 // Tempo jogado no dia e limite, guardados só neste aparelho.
-// As chaves e a conta também existem em jogos/brasa/src/65-tempo.js e jogos/{poeira,cerejeira}/src/tempo.ts. Mude nos quatro.
+// As chaves e a conta também existem em jogos/defenda-o-fogo/src/65-tempo.js e jogos/{drift-na-serra,drift-no-lago}/src/tempo.ts. Mude nos quatro.
 import { useGuardado, useSementeDoDia } from './desafio';
 
 const TEMPO = 'jogarena.tempo', LIMITE = 'jogarena.limite';

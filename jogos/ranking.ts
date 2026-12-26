@@ -1,6 +1,7 @@
-// Oferta de entrar no ranking do dia, na tela de resultado do Poeira, do Cerejeira Drift e do Mar Bravo. O Brasa tem a sua (64-ranking.js).
+// Oferta de entrar no ranking do dia, na tela de resultado do Drift na Serra, do Drift no Lago e do Resgate no Temporal. O Defenda o Fogo tem a sua (64-ranking.js).
 // So conversa com o servidor nas partidas do desafio de hoje, e so mostra a pontuacao de quem tocar em entrar.
 import { conviteDoRanking, diaDeHoje, lerValor, type Jogo } from './album.ts'
+import { REGRAS } from './cadastro.ts'
 import './ranking.css'
 
 interface Lugar { posicao: number; total: number; pontos: number }
@@ -28,7 +29,7 @@ export function criarRanking(jogo: Exclude<Jogo, 'brasa'>, depoisDe: HTMLElement
 <input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
 <button id="rk-trocar" type="button">Sugerir outro</button><button id="rk-entrar" type="button">Entrar no ranking</button>
 <p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p></div>
-<p id="rk-aviso" role="status"></p><a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a><a id="rk-ver" href="/jogos/${jogo}/#ranking" hidden>Ver o ranking</a>`
+<p id="rk-aviso" role="status"></p><a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a><a id="rk-ver" href="/jogos/${REGRAS[jogo].pasta}/#ranking" hidden>Ver o ranking</a>`
   depoisDe.after(el)
   const $ = <E extends HTMLElement>(id: string) => el.querySelector<E>('#' + id)!
   const nome = $<HTMLInputElement>('rk-nome'), entrar = $<HTMLButtonElement>('rk-entrar'), escolha = $('rk-escolha'), ver = $('rk-ver'), chamar = $<HTMLAnchorElement>('rk-chamar')

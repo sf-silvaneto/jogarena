@@ -14,7 +14,7 @@ export interface Contexto {
    */
   env: { BANCO?: Banco; RANKING?: string; CONTAS?: string; GOOGLE_ID?: string; GOOGLE_SEGREDO?: string };
 }
-/** "pontos" é a onda no Brasa, os pontos nas corridas e os pescadores no Mar Bravo; no geral, a soma dos dias e dos jogos. "jogos" diz em quantos jogos. */
+/** "pontos" é a onda no Defenda o Fogo, os pontos nas corridas e os pescadores no Resgate no Temporal; no geral, a soma dos dias e dos jogos. "jogos" diz em quantos jogos. */
 export interface Linha { posicao: number; apelido: string; pontos: number; avatar: string; jogos: number }
 /** Os do pedido do dono: sem o ano, que os mais jogados têm. */
 export const PERIODOS_DO_RANKING = ['hoje', 'semana', 'mes', 'tudo'] as const satisfies readonly Periodo[];
@@ -36,7 +36,7 @@ const CHEIO: Partial<Record<keyof typeof LIMITES, string>> = {
   trocas: 'Você já trocou de nome 5 vezes hoje no ranking. Use o nome que está na lista ou tente amanhã.',
 };
 
-/** A mesma conta existe em site/src/desafio.ts e em jogos/brasa/src/63-partida.js. */
+/** A mesma conta existe em site/src/desafio.ts e em jogos/defenda-o-fogo/src/63-partida.js. */
 export const diaDeHoje = (agora: number) => Math.floor((agora - 3 * 3_600_000) / 86_400_000);
 /**
  * Menor tempo real, em segundos, para alcançar a onda. Um robô invencível com o jogo a 3x levou
@@ -183,7 +183,7 @@ export const comecarPartida = atender({ ligado: false }, async ({ request }, ban
 
 export const enviarPontos = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), corpo = await lerCorpo(request);
-  // "onda" era o nome do campo quando só o Brasa tinha ranking; pode haver partida aberta com ele.
+  // "onda" era o nome do campo quando só o Defenda o Fogo tinha ranking; pode haver partida aberta com ele.
   const { partida, jogador } = corpo, pontos = corpo.pontos ?? corpo.onda, conferido = conferirNome(corpo.apelido);
   if (!codigoValido(partida) || !codigoValido(jogador) || typeof pontos !== 'number' || !Number.isInteger(pontos) || pontos < 1 || pontos > 999_999) throw new Falha(400, 'dados', 'Pontuação em formato errado.');
   if ('motivo' in conferido) throw new Falha(422, 'apelido', conferido.motivo);

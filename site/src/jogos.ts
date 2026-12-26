@@ -16,6 +16,7 @@ export interface JogoPronto extends Base, Ficha {
   onde: Compatibilidade;
   /** Chave do localStorage em que o jogo guarda o melhor resultado, e como ele se le. */
   chaveRecorde: string;
+  pasta: string;
   lerRecorde: (n: number) => string;
 }
 export interface JogoFuturo extends Base {
@@ -25,13 +26,13 @@ export interface JogoFuturo extends Base {
 export type Jogo = JogoPronto | JogoFuturo;
 
 const pronto = (id: Id): JogoPronto => ({
-  ...FICHAS[id], situacao: 'pronto', id, nome: REGRAS[id].nome, onde: REGRAS[id].onde,
-  imagem: `/img/${id}-figurinha.webp`, endereco: `/jogar/${id}/`, detalhes: `/jogos/${id}/`,
+  ...FICHAS[id], situacao: 'pronto', id, nome: REGRAS[id].nome, pasta: REGRAS[id].pasta, onde: REGRAS[id].onde,
+  imagem: `/img/${REGRAS[id].pasta}-figurinha.webp`, endereco: `/jogar/${REGRAS[id].pasta}/`, detalhes: `/jogos/${REGRAS[id].pasta}/`,
   chaveRecorde: `${id}.recorde`, lerRecorde: n => lerValor(id, n).replace(/^onda /, 'onda\u00a0'),
 });
 export const prontos = IDS.map(pronto);
 const jogo = (id: Id) => prontos.find(j => j.id === id)!;
-export const brasa = jogo('brasa'), poeira = jogo('poeira'), cerejeira = jogo('cerejeira'), marBravo = jogo('mar-bravo');
+export const fogo = jogo('brasa'), serra = jogo('poeira'), lago = jogo('cerejeira'), temporal = jogo('mar-bravo');
 
 export const jogos: Jogo[] = [
   ...prontos,

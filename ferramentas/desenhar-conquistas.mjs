@@ -4,6 +4,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONQUISTAS } from '../jogos/album.ts';
+import { arteDaConquista } from '../jogos/cadastro.ts';
 
 const p = (d, f, x = '') => `<path d="${d}" fill="${f}"${x}/>`, c = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, e = (x, y, a, b, f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
 const r = (x, y, w, h, k, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="${f}"/>`, g = (t, ...m) => `<g transform="${t}">${m.join('')}</g>`;
@@ -93,13 +94,13 @@ const DESENHOS = {
 
 const pasta = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'img', 'conquistas');
 mkdirSync(pasta, { recursive: true });
-const ids = CONQUISTAS.map(x => x.id), sobra = Object.keys(DESENHOS).filter(d => !ids.includes(d)), falta = ids.filter(i => !DESENHOS[i]);
+const ids = CONQUISTAS.map(x => x.id), arquivo = Object.fromEntries(CONQUISTAS.map(x => [x.id, arteDaConquista(x.id, x.jogo)])), sobra = Object.keys(DESENHOS).filter(d => !ids.includes(d)), falta = ids.filter(i => !DESENHOS[i]);
 if (sobra.length || falta.length) throw new Error(`desenhos a mais: ${sobra}; faltando: ${falta}`);
-for (const f of readdirSync(pasta)) if (f.endsWith('.svg') && !ids.includes(f.slice(0, -4))) rmSync(join(pasta, f));
+for (const f of readdirSync(pasta)) if (f.endsWith('.svg') && !Object.values(arquivo).includes(f)) rmSync(join(pasta, f));
 let peso = 0;
 for (const [id, [fundo, corpo, solto = '']] of Object.entries(DESENHOS)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200"><defs><g id="m">${corpo}</g></defs>${fundo}<g stroke="#fff" stroke-width="11" stroke-linejoin="round"><use xlink:href="#m"/></g><use xlink:href="#m"/>${solto}</svg>\n`;
   if (/NaN|undefined/.test(svg)) throw new Error(`numero quebrado em ${id}`);
-  peso += svg.length; writeFileSync(join(pasta, `${id}.svg`), svg);
+  peso += svg.length; writeFileSync(join(pasta, arquivo[id]), svg);
 }
 console.log(`ok  ${ids.length} cartas, ${Math.round(peso / 1024)} KB`);

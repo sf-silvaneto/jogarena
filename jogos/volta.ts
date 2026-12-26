@@ -1,4 +1,4 @@
-// O que o Poeira e o Cerejeira Drift dizem da volta: medalhas, quanto ja foi e o tempo maximo.
+// O que o Drift na Serra e o Drift no Lago dizem da volta: medalhas, quanto ja foi e o tempo maximo.
 const MEDALHAS: [number, string][] = [[18000, 'Ouro'], [10000, 'Prata'], [4000, 'Bronze']]
 const numero = (n: number) => n.toLocaleString('pt-BR')
 const pontos = (n: number) => `${numero(n)} ${n === 1 ? 'ponto' : 'pontos'}`

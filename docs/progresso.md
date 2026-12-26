@@ -20,8 +20,8 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 
 1. Chamar os primeiros amigos para jogar e entrar no ranking.
 2. Testar em iPhone e em Android simples de verdade (#7).
-3. Corrigir o que as pessoas não entenderem e ajustar as metas do desafio e a dificuldade de [Resgate no Temporal](jogos/mar-bravo.md).
-4. Decidir se o carro de [Drift no Lago](jogos/cerejeira.md) muda, e conferir no INPI os nomes dos quatro jogos.
+3. Corrigir o que as pessoas não entenderem e ajustar as metas do desafio e a dificuldade de [Resgate no Temporal](jogos/resgate-no-temporal.md).
+4. Decidir se o carro de [Drift no Lago](jogos/drift-no-lago.md) muda, e conferir no INPI os nomes dos quatro jogos.
 
 ## Entregas
 
@@ -30,6 +30,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
 | 2026-12-26 | #142 | 45 conquistas com nível de dificuldade e arte própria, quanto falta para as mais próximas, filtro por jogo em Minhas cartas, espera para sortear e salvar apelido, e até 5 trocas de nome por dia no ranking |
+| 2026-12-26 | #156 | A página de cada jogo diz a meta do dia e avisa de luz, movimento e som. "Menos movimento" e "sem som" valem para todos os jogos. Drift no Lago avisa antes de baixar em computador sem placa de vídeo e tem Cancelar. Defenda o Fogo e Resgate no Temporal dizem em texto o que antes era só desenho. Endereços e pastas usam os nomes atuais, e os antigos continuam abrindo |
 | 2026-12-26 | #153 | Nome, cor, textos e metas de cada jogo ficam em `jogos/cadastro.ts`. Nada muda na tela |
 | 2026-12-26 | #152 | Abertura, tutorial, menu do Esc e resultado dos quatro jogos saem de um arquivo só. Nada muda na tela |
 | 2026-12-26 | #150 | Revisão geral do código: ferramentas e trechos sem uso removidos, e fotos dos testes em `ferramentas/fotos/` |
@@ -55,59 +56,59 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | 2026-12-25 | #109 | As dúvidas dizem "Não precisa de cadastro", e o resumo do produto conta os quatro jogos e o ranking |
 | 2026-12-25 | #107 | O teste do site tenta de novo quando o Chrome do GitHub não entrega a foto da tela, em vez de falhar à toa |
 | 2026-12-25 | #105 | Análises de 24/12, levantamento de jogos de IA e resumo do produto guardados no repositório |
-| 2026-12-25 | #102 | O GitHub confere os jogos originais a cada 7 dias e abre uma tarefa quando há novidade, sem aplicar nada; Cerejeira Drift comparado com o original rodando, até em 4K, sem perda visível |
-| 2026-12-25 | #101 | Replay no Cerejeira Drift: depois do resultado, a pessoa revê a própria volta, com três câmeras, velocidade e pulo de 5 segundos |
-| 2026-12-25 | #98 | Pasta [originais](originais/README.md), com cada jogo ao lado do jogo de onde partiu, e `npm run originais`, que avisa quando o dono muda algo; correção de tela preta do Fuji Drift trazida para o Cerejeira Drift e o Poeira |
-| 2026-12-25 | #97 | O mesmo menu de pausa nos quatro jogos: Esc abre e fecha, as setas andam e Encerrar pergunta antes; o Brasa ganhou Recomeçar e o Cerejeira Drift, um botão de pausa e o menu já durante a carga; a setinha do mouse some na partida, menos no Brasa |
+| 2026-12-25 | #102 | O GitHub confere os jogos originais a cada 7 dias e abre uma tarefa quando há novidade, sem aplicar nada; Drift no Lago comparado com o original rodando, até em 4K, sem perda visível |
+| 2026-12-25 | #101 | Replay no Drift no Lago: depois do resultado, a pessoa revê a própria volta, com três câmeras, velocidade e pulo de 5 segundos |
+| 2026-12-25 | #98 | Pasta [originais](originais/README.md), com cada jogo ao lado do jogo de onde partiu, e `npm run originais`, que avisa quando o dono muda algo; correção de tela preta do Fuji Drift trazida para o Drift no Lago e o Drift na Serra |
+| 2026-12-25 | #97 | O mesmo menu de pausa nos quatro jogos: Esc abre e fecha, as setas andam e Encerrar pergunta antes; o Defenda o Fogo ganhou Recomeçar e o Drift no Lago, um botão de pausa e o menu já durante a carga; a setinha do mouse some na partida, menos no Defenda o Fogo |
 | 2026-12-25 | #95 | Página inicial mais clara: o botão diz "Jogar o desafio" ou "Partida livre"; álbum em duas colunas no celular; ranking e "Eu" no topo; quem vence tudo é festejado e manda a melhor marca no WhatsApp; rodapé em grupos; mais fácil com teclado, letra grande e alto contraste |
-| 2026-12-25 | #93 | Tutorial da primeira partida curto nos quatro jogos, com a meta e uma saída que funciona; o Brasa mostra a meta do dia durante a partida |
+| 2026-12-25 | #93 | Tutorial da primeira partida curto nos quatro jogos, com a meta e uma saída que funciona; o Defenda o Fogo mostra a meta do dia durante a partida |
 | 2026-12-25 | #91 | "Jogar" abre o desafio de hoje até a pessoa vencer, então toda partida vale a carta; ranking no menu, no rodapé e no desafio; todas as cartas ganhas no dia à vista; letras que seguem o tamanho escolhido no navegador |
-| 2026-12-25 | #89 | Página inicial mostra os jogos na primeira tela, com o ranking depois do álbum; no celular, não pede mais o Cerejeira Drift; quem vence desafia o amigo com um toque |
+| 2026-12-25 | #89 | Página inicial mostra os jogos na primeira tela, com o ranking depois do álbum; no celular, não pede mais o Drift no Lago; quem vence desafia o amigo com um toque |
 | 2026-12-25 | #87 | Documentação alinhada com o que está no ar |
 | 2026-12-25 | #85 | Quem entra no ranking ganha um botão para chamar amigos no WhatsApp, com o lugar e o mesmo desafio |
 | 2026-12-25 | #83 | Ranking vazio convida a pessoa a ser a primeira e abre o desafio do dia |
 | 2026-12-25 | #81 | Quem está fora dos primeiros do ranking vê a própria posição e quanto falta para passar a pessoa da frente |
 | 2026-12-25 | #79 | Ranking nos quatro jogos e geral, por dia, semana, mês e desde o começo; a privacidade não cita mais a região do banco |
-| 2026-12-25 | #76 | Termos de uso, privacidade atualizada e ranking do Brasa aberto |
+| 2026-12-25 | #76 | Termos de uso, privacidade atualizada e ranking do Defenda o Fogo aberto |
 | 2026-12-25 | #76 | Álbum do mês com 31 bichos brasileiros, cartas que brilham quando voltam, três conquistas de mês, avatar para montar e linha "você" do ranking que saía espremida |
-| 2026-12-25 | #75 | Nome escolhido no ranking, código de 6 letras para levar o progresso, clarões suaves no Brasa, cartas que contam dias sem precisar ser seguidos e limite de nomes por conexão |
-| 2026-12-25 | #73 | Tempo de jogo na página inicial, no menu e em Meu progresso; página de erro já oferece os jogos; Mar Bravo sai do "em teste" no controle |
+| 2026-12-25 | #75 | Nome escolhido no ranking, código de 6 letras para levar o progresso, clarões suaves no Defenda o Fogo, cartas que contam dias sem precisar ser seguidos e limite de nomes por conexão |
+| 2026-12-25 | #73 | Tempo de jogo na página inicial, no menu e em Meu progresso; página de erro já oferece os jogos; Resgate no Temporal sai do "em teste" no controle |
 | 2026-12-25 | #71 | Convite do dia mostra também a meta que dá a carta, Mais jogados abre direto o jogo e o site avisa quando um arquivo não carrega |
 | 2026-12-25 | #69 | Volume (alto, médio, baixo e desligado) que vale para os quatro jogos, tecla M em todos, desafio do dia nas páginas dos jogos e controle no celular sem acelerar sozinho |
-| 2026-12-25 | #67 | Girar o celular pausa a partida, botões do Poeira não se encostam em tela estreita e as corridas explicam quando a sequência acaba |
-| 2026-12-25 | #65 | Mar Bravo sai do "em teste" no celular; Mais jogados no ar |
-| 2026-12-25 | #63 | Tempo de jogo mostra quanto falta e aceita 5 e 10 minutos; Brasa deixa desligar a vibração e a tela apagar na pausa |
-| 2026-12-25 | #61 | Brasa só pelo teclado; Poeira e Cerejeira Drift mostram a porcentagem da volta, avisam antes do tempo máximo e dizem quanto falta para a próxima medalha |
-| 2026-12-25 | #59 | Erro no meio da partida guarda o resultado e explica o que fazer, Brasa volta pausado de outro aplicativo e Mar Bravo avisa quando outro barco busca o bote |
+| 2026-12-25 | #67 | Girar o celular pausa a partida, botões do Drift na Serra não se encostam em tela estreita e as corridas explicam quando a sequência acaba |
+| 2026-12-25 | #65 | Resgate no Temporal sai do "em teste" no celular; Mais jogados no ar |
+| 2026-12-25 | #63 | Tempo de jogo mostra quanto falta e aceita 5 e 10 minutos; Defenda o Fogo deixa desligar a vibração e a tela apagar na pausa |
+| 2026-12-25 | #61 | Defenda o Fogo só pelo teclado; Drift na Serra e Drift no Lago mostram a porcentagem da volta, avisam antes do tempo máximo e dizem quanto falta para a próxima medalha |
+| 2026-12-25 | #59 | Erro no meio da partida guarda o resultado e explica o que fazer, Defenda o Fogo volta pausado de outro aplicativo e Resgate no Temporal avisa quando outro barco busca o bote |
 | 2026-12-25 | #57 | Testes do GitHub em quatro partes, ao mesmo tempo |
-| 2026-12-25 | #55 | Celular descansa na pausa e na abertura, regras do Brasa explicadas e chefe que só libera a passagem quando cai ou chega ao fogo |
+| 2026-12-25 | #55 | Celular descansa na pausa e na abertura, regras do Defenda o Fogo explicadas e chefe que só libera a passagem quando cai ou chega ao fogo |
 | 2026-12-25 | #53 | Aviso antes de o limite de tempo acabar, som desligado valendo para todos os jogos e botão "Apagar tudo" em Meu progresso |
-| 2026-12-24 | #51 | Pontos guardados ao recomeçar ou sair, aviso quando o jogo não baixa, Cerejeira Drift só baixa ao tocar em Jogar, tempo de jogo certo em aparelho lento e bases visíveis na neve |
-| 2026-12-24 | #49 | Mar Bravo com litoral brasileiro: vila de pescadores, barcos ancorados e morros |
-| 2026-12-24 | #47 | Mar Bravo no desafio do dia, com três cartas novas (25 no total) |
+| 2026-12-24 | #51 | Pontos guardados ao recomeçar ou sair, aviso quando o jogo não baixa, Drift no Lago só baixa ao tocar em Jogar, tempo de jogo certo em aparelho lento e bases visíveis na neve |
+| 2026-12-24 | #49 | Resgate no Temporal com litoral brasileiro: vila de pescadores, barcos ancorados e morros |
+| 2026-12-24 | #47 | Resgate no Temporal no desafio do dia, com três cartas novas (25 no total) |
 | 2026-12-24 | #45 | Entrar com Google para salvar o progresso, fechado até ligar no painel |
 | 2026-12-24 | #44 | Página Meu progresso, com código para levar tudo a outro aparelho |
 | 2026-12-24 | #42 | Peso de cada jogo no álbum e na página dele |
 | 2026-12-24 | #39 | Controle sai do "em teste" e os resumos dos jogos seguem um padrão |
-| 2026-12-24 | #41 | **Quarto jogo: Mar Bravo**, na página inicial, com a categoria Aventura |
-| 2026-12-24 | #37 | Primeira versão jogável do Mar Bravo, só na prévia |
+| 2026-12-24 | #41 | **Quarto jogo: Resgate no Temporal**, na página inicial, com a categoria Aventura |
+| 2026-12-24 | #37 | Primeira versão jogável do Resgate no Temporal, só na prévia |
 | 2026-12-24 | #35 | Quarto jogo analisado, sem código ainda: Barco na tempestade |
 | 2026-12-24 | #32 | Índice da documentação, este progresso, uma ficha por jogo e o caminho de um jogo em oito fases |
-| 2026-12-24 | #31 | Brasa: velocidade e zoom pelo controle; X e Y não agem com o menu aberto |
+| 2026-12-24 | #31 | Defenda o Fogo: velocidade e zoom pelo controle; X e Y não agem com o menu aberto |
 | 2026-12-24 | #29 | A partida pausa quando o controle em uso desconecta |
-| 2026-12-24 | #27 | Celular: topo das páginas, mapa inteiro do Brasa em pé, encerrar com confirmação e aviso de carregamento |
+| 2026-12-24 | #27 | Celular: topo das páginas, mapa inteiro do Defenda o Fogo em pé, encerrar com confirmação e aviso de carregamento |
 | 2026-12-24 | #24 | Contexto, decisões, passo a passo de jogo novo, segurança e testes em aparelhos |
 | 2026-12-24 | #23 | Mais jogados separado do ranking do desafio |
 | 2026-12-24 | #21 | Desafio do dia nos três jogos, 22 cartas, favoritos, busca e "Continue jogando" |
 | 2026-12-24 | #19 | Lista de mais jogados, com filtro de período |
-| 2026-12-24 | #17 | **Terceiro jogo: Cerejeira Drift.** Resumo e tutorial em todos os jogos |
-| 2026-12-24 | #15 | **Segundo jogo: Poeira** |
+| 2026-12-24 | #17 | **Terceiro jogo: Drift no Lago.** Resumo e tutorial em todos os jogos |
+| 2026-12-24 | #15 | **Segundo jogo: Drift na Serra** |
 | 2026-12-24 | #13 | Selos de celular, computador e controle |
 | 2026-12-24 | #11 | Começar, pausar e jogar de novo pelo controle |
 | 2026-12-24 | #3 | Tempo de jogo do dia e limite opcional |
 | 2026-12-24 | #2 | Tarefas numeradas, testes no GitHub e `main` protegida |
 | 2026-12-24 | antes da numeração | Ranking do desafio, privacidade completa, identidade, tema claro e escuro e portal em React |
-| 2026-12-24 | antes da numeração | **Primeiro jogo: Brasa**, em português, no ar |
+| 2026-12-24 | antes da numeração | **Primeiro jogo: Defenda o Fogo**, em português, no ar |
 
 ## Como atualizar
 

@@ -1,5 +1,5 @@
 [
-  { "id": "fuji-drift", "repo": "diffusionstudio/fuji-drift", "jogos": ["cerejeira", "poeira"], "partida": "aca04c3", "conferido": "1423094", "em": "2026-12-25" },
-  { "id": "cinderwatch", "repo": "kevintngo/cinderwatch", "jogos": ["brasa"], "partida": "6640b81", "conferido": "6640b81", "em": "2026-12-25" },
-  { "id": "storm-passage", "repo": "heldeneye/storm-passage", "jogos": ["mar-bravo"], "partida": "d19e7d5", "conferido": "d19e7d5", "em": "2026-12-25" }
+  { "id": "fuji-drift", "repo": "diffusionstudio/fuji-drift", "jogos": ["drift-no-lago", "drift-na-serra"], "partida": "aca04c3", "conferido": "1423094", "em": "2026-12-25" },
+  { "id": "cinderwatch", "repo": "kevintngo/cinderwatch", "jogos": ["defenda-o-fogo"], "partida": "6640b81", "conferido": "6640b81", "em": "2026-12-25" },
+  { "id": "storm-passage", "repo": "heldeneye/storm-passage", "jogos": ["resgate-no-temporal"], "partida": "d19e7d5", "conferido": "d19e7d5", "em": "2026-12-25" }
 ]

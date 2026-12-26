@@ -10,7 +10,7 @@ import { lerJunto, metaDoDia } from './MetaDeHoje';
 import { Avisos, lerAparelhos } from './Selos';
 
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
-const capaDe = (id: string) => (id === 'brasa' ? '/img/capa' : `/img/${id}-capa`);
+const capaDe = (j: JogoPronto) => `/img/${j.pasta}-capa`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
 /** O que a pessoa já fez no desafio de hoje deste jogo. */
@@ -57,7 +57,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
 function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: number | null; ligada: boolean; escolher: () => void }) {
   const { venceu } = useHoje(jogo, dia);
   // A arte grande começa a baixar quando o dedo ou o mouse chega perto.
-  const adiantar = () => { new Image().src = `${capaDe(jogo.id)}${matchMedia('(max-width:40em)').matches ? '-celular' : ''}.webp`; };
+  const adiantar = () => { new Image().src = `${capaDe(jogo)}${matchMedia('(max-width:40em)').matches ? '-celular' : ''}.webp`; };
   return (
     <li className={jogo.onde.celular ? undefined : 'so-no-computador'}>
       <button type="button" aria-pressed={ligada} onClick={escolher} onPointerEnter={adiantar} onFocus={adiantar}>
@@ -75,7 +75,7 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
 
 export function Palco() {
   const { dia, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), palco = useRef<HTMLElement>(null);
-  const jogo = escolhido ?? proximo, capa = capaDe(jogo.id);
+  const jogo = escolhido ?? proximo, capa = capaDe(jogo);
   const elenco = [...provas].sort((a, b) => Number(naFrente.includes(b.id)) - Number(naFrente.includes(a.id)));
   const trocar = (j: JogoPronto) => {
     escolher(j);

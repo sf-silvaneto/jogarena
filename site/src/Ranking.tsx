@@ -212,7 +212,7 @@ export function RankingCompleto() {
       {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
       <h2>Ranking de cada jogo</h2>
-      <ul>{prontos.map(j => <li key={j.id}><a href={`/jogos/${j.id}/#ranking`} translate="no">{j.nome}</a></li>)}</ul>
+      <ul>{prontos.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
     </>
   );
 }

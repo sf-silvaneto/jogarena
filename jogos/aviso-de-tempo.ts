@@ -1,5 +1,5 @@
 // Recado pequeno de que o limite do dia esta perto. Fica acima do jogo, nao pega toque e some sozinho.
-// O Brasa tem a propria copia em 65-tempo.js.
+// O Defenda o Fogo tem a propria copia em 65-tempo.js.
 /** Quando o limite acaba, o recado antigo nao pode cobrir a pausa. */
 export function esconderAvisoDoTempo(): void { const e = document.getElementById('aviso-tempo'); if (e) e.hidden = true }
 export function mostrarAvisoDoTempo(texto: string): void {

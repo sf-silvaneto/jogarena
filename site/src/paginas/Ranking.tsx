@@ -1,6 +1,6 @@
 import { Cabeca, Moldura } from '../Moldura';
 import { RankingCompleto } from '../Ranking';
-import { brasa, cerejeira, marBravo, poeira } from '../jogos';
+import { fogo, lago, temporal, serra } from '../jogos';
 
 export function Ranking() {
   return (
@@ -12,7 +12,7 @@ export function Ranking() {
         <div className="texto">
         <h2>Como funciona</h2>
         <ul>
-          <li><strong>Na lista de cada jogo,</strong> que fica na página dele, vale o seu melhor resultado do período nos desafios do dia. Conta a onda em {brasa.nome}, os pontos em {poeira.nome} e em {cerejeira.nome} e os pescadores em {marBravo.nome}.</li>
+          <li><strong>Na lista de cada jogo,</strong> que fica na página dele, vale o seu melhor resultado do período nos desafios do dia. Conta a onda em {fogo.nome}, os pontos em {serra.nome} e em {lago.nome} e os pescadores em {temporal.nome}.</li>
           <li><strong>No geral:</strong> bater a meta do dia de um jogo vale 100 pontos. Quem não chega lá também pontua: metade da meta vale 50. O dobro da meta vale 200, o máximo por jogo em cada dia. A semana, o mês e a lista desde o começo somam os seus dias.</li>
           <li><strong>Quando recomeça:</strong> a lista de hoje, à meia-noite de Brasília; a da semana, na segunda-feira; a do mês, no dia 1º.</li>
           <li>Tente quantas vezes quiser. No empate, fica na frente quem chegou primeiro.</li>

@@ -1,6 +1,6 @@
 # Detalhes técnicos
 
-O que é comum ao site e aos jogos. Como um jogo novo deve usar cada peça está em [padrao-dos-jogos.md](padrao-dos-jogos.md). O código de cada jogo está na ficha dele: [Defenda o Fogo](jogos/brasa.md), [Drift na Serra](jogos/poeira.md), [Drift no Lago](jogos/cerejeira.md) e [Resgate no Temporal](jogos/mar-bravo.md).
+O que é comum ao site e aos jogos. Como um jogo novo deve usar cada peça está em [padrao-dos-jogos.md](padrao-dos-jogos.md). O código de cada jogo está na ficha dele: [Defenda o Fogo](jogos/defenda-o-fogo.md), [Drift na Serra](jogos/drift-na-serra.md), [Drift no Lago](jogos/drift-no-lago.md) e [Resgate no Temporal](jogos/resgate-no-temporal.md).
 
 ## Peças comuns dos jogos
 
@@ -73,7 +73,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 - Sem `404.html`, a Cloudflare Pages responde a qualquer endereço errado com a página inicial.
 - `public/_headers` define segurança (CSP) e cache; o servidor local aplica a parte de segurança. Serviço externo novo (fonte, métrica, script) precisa ser liberado ali. Ao trocar uma imagem de `/img/`, mude o nome dela.
 - `X-Frame-Options: SAMEORIGIN` deixa só o próprio site abrir o jogo em `iframe`.
-- Preços, comandos e nomes em `paginas/Brasa.tsx` são copiados do jogo. Se mudarem lá, mude aqui.
+- Preços, comandos e nomes em `paginas/Defenda o Fogo.tsx` são copiados do jogo. Se mudarem lá, mude aqui.
 - Os jogos são páginas separadas do portal. Defenda o Fogo é em JavaScript puro; os outros, em TypeScript.
 
 ## Ranking

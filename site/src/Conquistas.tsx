@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { andamento, CONQUISTAS, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/album';
 import { premioDe } from '../../jogos/avatar';
+import { arteDaConquista } from '../../jogos/cadastro';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
 import { useAlbum } from './guardados';
 import { jogos } from './jogos';
 
-const arte = (c: Conquista) => `/img/conquistas/${c.id}.svg`;
+const arte = (c: Conquista) => `/img/conquistas/${arteDaConquista(c.id, c.jogo)}`;
 const conta = (tem: number, c: Conquista) => `${tem.toLocaleString('pt-BR')} de ${c.valor.toLocaleString('pt-BR')}`;
 /** Dentro do grupo do jogo, o nome dele não precisa se repetir em cada carta. */
 const semNome = (texto: string, nome: string) => texto.replace(` em ${nome}`, '').replace(` de ${nome}`, '');

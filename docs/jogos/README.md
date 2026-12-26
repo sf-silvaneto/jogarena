@@ -6,10 +6,10 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 
 | Jogo | 0 a 2: base | 3: melhorias | 4: nossa cara | 5: portal | 6: testes | 7: publicação |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Defenda o Fogo](brasa.md) | Pronto | Pronto | Pronto | Pronto | Faltam iPhone e Android simples | No ar |
-| [Drift na Serra](poeira.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
-| [Drift no Lago](cerejeira.md) | Pronto | Pronto | Em parte: cenário e carro são do original | Pronto | Faltam outros computadores | No ar |
-| [Resgate no Temporal](mar-bravo.md) | Pronto | Pronto | Pronto | Pronto | Faltam iPhone e Android simples | No ar |
+| [Defenda o Fogo](defenda-o-fogo.md) | Pronto | Pronto | Pronto | Pronto | Faltam iPhone e Android simples | No ar |
+| [Drift na Serra](drift-na-serra.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Drift no Lago](drift-no-lago.md) | Pronto | Pronto | Em parte: cenário e carro são do original | Pronto | Faltam outros computadores | No ar |
+| [Resgate no Temporal](resgate-no-temporal.md) | Pronto | Pronto | Pronto | Pronto | Faltam iPhone e Android simples | No ar |
 
 ## Na fila
 

@@ -9,6 +9,8 @@ export type Categoria = (typeof categorias)[number]
 
 export interface Regra {
   nome: string
+  /** A pasta do jogo: endereços, imagens, código e ficha. Mudou depois de publicado, desvie o endereço antigo em public/_redirects. */
+  pasta: string
   onde: Compatibilidade
   /** O que a pontuação conta: um e vários. */
   unidade: [string, string]
@@ -23,15 +25,22 @@ export interface Regra {
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
 const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal'
 const regras = {
-  brasa: { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
-  poeira: { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
-  cerejeira: { nome: LAGO, onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
-  'mar-bravo': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
+  brasa: { nome: FOGO, pasta: 'defenda-o-fogo', onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
+  poeira: { nome: SERRA, pasta: 'drift-na-serra', onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
+  cerejeira: { nome: LAGO, pasta: 'drift-no-lago', onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
+  'mar-bravo': { nome: TEMPORAL, pasta: 'resgate-no-temporal', onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
-/** Na ordem em que aparecem no site. O id é o endereço e a chave do que fica guardado nos aparelhos: não muda depois de publicado. */
+/**
+ * Na ordem em que aparecem no site. O id é só o código com que recordes, cartas e ranking estão guardados, nos aparelhos e no banco:
+ * trocar apagaria o progresso de todo mundo. Por isso os quatro primeiros têm códigos de quando os jogos se chamavam de outro jeito.
+ * O que a pessoa vê e as pastas usam `nome` e `pasta`. Jogo novo: id igual à pasta.
+ */
 export const IDS = Object.keys(regras) as Jogo[]
+
+/** A arte de uma conquista leva a pasta do jogo no lugar do código. As que não são de um jogo ficam com o próprio id. */
+export const arteDaConquista = (id: string, jogo?: Jogo) => `${jogo ? REGRAS[jogo].pasta + id.slice(id.indexOf('-')) : id}.svg`
 
 export interface Ficha {
   categoria: Categoria

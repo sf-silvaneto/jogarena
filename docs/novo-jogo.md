@@ -15,7 +15,7 @@ Cada fase termina com uma pergunta: **só passe adiante se a resposta for sim.**
 | 6. Testes | Máquina e gente | Testes passando e aparelhos conferidos |
 | 7. Publicação e depois | Ir ao ar e acompanhar | Partida jogada no site no ar |
 
-**Anote tudo na ficha do jogo**, em `docs/jogos/<id>.md`, copiada de [jogos/_modelo.md](jogos/_modelo.md). Ela nasce na fase 0 e acompanha o jogo para sempre. Para comparar com o que já foi feito, veja [Defenda o Fogo](jogos/brasa.md), [Drift na Serra](jogos/poeira.md), [Drift no Lago](jogos/cerejeira.md) e [Resgate no Temporal](jogos/mar-bravo.md).
+**Anote tudo na ficha do jogo**, em `docs/jogos/<id>.md`, copiada de [jogos/_modelo.md](jogos/_modelo.md). Ela nasce na fase 0 e acompanha o jogo para sempre. Para comparar com o que já foi feito, veja [Defenda o Fogo](jogos/defenda-o-fogo.md), [Drift na Serra](jogos/drift-na-serra.md), [Drift no Lago](jogos/drift-no-lago.md) e [Resgate no Temporal](jogos/resgate-no-temporal.md).
 
 O tamanho de cada mudança e o número da tarefa seguem [fluxo-git.md](fluxo-git.md). Um jogo pode ocupar mais de um PR; o quadradinho só aparece no site quando a fase 5 termina.
 
@@ -62,7 +62,7 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 
 - [ ] Nome conferido: nenhum outro jogo com ele, curto, em português e dizendo o que se faz
 - [ ] `<id>` escolhido, curto e sem acento. É para sempre: trocar quebra os convites enviados e apaga recordes
-- [ ] `jogos/<id>/` com `index.html`, `src/` e `tsconfig.json`, em TypeScript, a partir de `jogos/mar-bravo/`
+- [ ] `jogos/<id>/` com `index.html`, `src/` e `tsconfig.json`, em TypeScript, a partir de `jogos/resgate-no-temporal/`
 - [ ] `ferramentas/construir-<id>.mjs`, chamado em `construir` e `construir:teste` no `package.json`
 - [ ] Pastas geradas no `.gitignore`
 - [ ] Aviso de licença em `public/licencas.txt` e no começo do `index.html`
@@ -109,7 +109,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Setinha do mouse escondida na partida, se o jogo não usa o mouse
 - [ ] Resumo e tutorial em `jogos/tutoriais.json`, que abre sozinho só na primeira vez, em versão curta (`primeira` e `essenciais`), e a meta do dia à vista durante a partida
 - [ ] Ranking do jogo na página dele (`RankingDoJogo`) e na tela de resultado (`ranking.md`)
-- [ ] Limite de tempo do dia respeitado (importe `jogos/poeira/src/tempo.ts`)
+- [ ] Limite de tempo do dia respeitado (importe `jogos/drift-na-serra/src/tempo.ts`)
 - [ ] Sem sorteio, raridade, contagem para apressar ou prêmio que se perde
 - [ ] Figurinha e capas mostram o jogo de verdade, com uma cena de ação
 

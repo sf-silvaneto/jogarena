@@ -1,7 +1,7 @@
 # Cinderwatch
 
 - **Original:** [kevintngo/cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo, licença MIT
-- **Nosso jogo:** [Defenda o Fogo](../jogos/brasa.md)
+- **Nosso jogo:** [Defenda o Fogo](../jogos/defenda-o-fogo.md)
 - **Partimos de:** `6640b81`, de 2026-11-24. O commit não tinha sido anotado; é o que menos difere da nossa primeira versão
 - **Última versão conferida:** `6640b81`, em 2026-12-25
 
@@ -41,4 +41,4 @@ Medido como no [Fuji Drift](fuji-drift.md): quanto cada linha da imagem difere d
 - O comandante automático no meio da partida. Ele só joga ao fundo da abertura
 - Os atalhos do endereço que mudam a partida, na versão publicada
 
-O resto está na [ficha de Defenda o Fogo](../jogos/brasa.md).
+O resto está na [ficha de Defenda o Fogo](../jogos/defenda-o-fogo.md).

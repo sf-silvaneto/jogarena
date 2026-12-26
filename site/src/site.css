@@ -342,10 +342,10 @@ details p+p{margin-top:10px}
 .capa picture img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
 .capa::before{content:"";background:linear-gradient(#1c0b28d9,#1c0b2800 26%,#1c0b2822 42%,#1c0b28e6 84%,#1c0b28)}
 /* cores da foto, para o topo não ficar vazio enquanto ela chega */
-.de-brasa{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
-.de-poeira{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
-.de-cerejeira{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
-.de-mar-bravo{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
+.de-defenda-o-fogo{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
+.de-drift-na-serra{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
+.de-drift-no-lago{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
+.de-resgate-no-temporal{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
 .chamada h1{color:#fff;font-size:clamp(min(3.5rem,14vw),8.6vw,7rem);line-height:.96;letter-spacing:-.035em}
 .chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}

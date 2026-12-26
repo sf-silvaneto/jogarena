@@ -9,7 +9,7 @@ import { Conforto } from '../Conforto';
 import { MaisPerto } from '../Conquistas';
 import { EditorAvatar } from '../EditorAvatar';
 import { useEspera } from '../espera';
-import { cerejeira, prontos } from '../jogos';
+import { lago, prontos } from '../jogos';
 import { Cabeca, Moldura } from '../Moldura';
 
 const TOTAL = BICHOS.length + CONQUISTAS.length;
@@ -256,7 +256,7 @@ function Apagar() {
   return (
     <section className="cartao" aria-labelledby="apagar">
       <h2 id="apagar">Apagar deste navegador</h2>
-      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {cerejeira.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      <p>Tira recordes, cartas, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {lago.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
           <div className="pergunta" role="group" aria-label="Apagar deste navegador">

@@ -1,5 +1,5 @@
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
-// (o Brasa recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
+// (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
 // a carta aparece antes de jogar, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
 import { IDS, REGRAS, type Jogo } from './cadastro.ts'
@@ -7,7 +7,7 @@ export type { Jogo }
 export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[]; /** Os bichos ganhos hoje, para mostrar todos. */ cartas?: string[] }; /** Por mes ("202612"), um bit para cada bicho ganho. */ meses: Record<string, number> }
 export interface Resultado { novas: string[]; meta: number; venceu: boolean }
 
-/** Dia no horario de Brasilia. A mesma conta existe em servidor/ranking.ts e no Brasa. */
+/** Dia no horario de Brasilia. A mesma conta existe em servidor/ranking.ts e no Defenda o Fogo. */
 export const diaDeHoje = (agora = Date.now()): number => Math.floor((agora - 3 * 3600000) / 86400000)
 
 export const BICHOS = [
@@ -122,21 +122,21 @@ export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo:
 const paraWhatsApp = (texto: string): string => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */
 const avisoDeAparelho = (jogo: Jogo): string => REGRAS[jogo].onde.celular ? '' : 'Abra no computador: '
-/** Convite do Brasa: a semente e o mapa. */
+/** Convite do Defenda o Fogo: a semente e o mapa. */
 export const conviteDoFogo = (onda: number, semente: number): string =>
-  paraWhatsApp(`Cheguei à onda ${onda} no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=${semente}&meta=${onda}`)
+  paraWhatsApp(`Cheguei à onda ${onda} no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/defenda-o-fogo/#semente=${semente}&meta=${onda}`)
 /** Convite das corridas. */
 export function conviteDaCorrida(jogo: 'poeira' | 'cerejeira', pontos: number, dia: number | null): string {
-  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
+  return paraWhatsApp(`Fiz ${pontos.toLocaleString('pt-BR')} pontos no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${REGRAS[jogo].pasta}/#meta=${pontos}${dia ? `&dia=${dia}` : ''}`)
 }
 
-/** Convite do Mar Bravo. Com o dia, quem recebe encontra os mesmos botes no comeco. */
+/** Convite do Resgate no Temporal. Com o dia, quem recebe encontra os mesmos botes no comeco. */
 export const conviteDoMar = (salvos: number, dia: number | null): string =>
-  paraWhatsApp(`Resgatei ${lerValor('mar-bravo', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/mar-bravo/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
+  paraWhatsApp(`Resgatei ${lerValor('mar-bravo', salvos)} no jogo ${TEMPORAL}. Duvido você passar! https://jogarena.pages.dev/jogar/resgate-no-temporal/#meta=${salvos}${dia ? `&dia=${dia}` : ''}`)
 
 /** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
 export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
-  const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
+  const link = `https://jogarena.pages.dev/jogar/${REGRAS[jogo].pasta}/#${jogo === 'brasa' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
   return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'brasa' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
 }
 

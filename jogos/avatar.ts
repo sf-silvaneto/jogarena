@@ -24,7 +24,7 @@ export const PARTES = {
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'brasa-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
     { id: 'tracos', nome: 'Costura', carta: 'tripla' }, { id: 'pneu', nome: 'Pneu', carta: 'poeira-combo' }, { id: 'boia', nome: 'Boia', carta: 'mar-tarde' },
-    { id: 'brasas', nome: 'Brasas', carta: 'brasa-20' }, { id: 'ouro', nome: 'Ouro', carta: 'poeira-ouro' }, { id: 'ondas', nome: 'Ondas', carta: 'mar-ouro' }, { id: 'rosa', nome: 'Cerejeira', carta: 'cerejeira-ouro', ou: 40 }, { id: 'trevos', nome: 'Trevos', carta: 'quatro', ou: 60 },
+    { id: 'brasas', nome: 'Brasas', carta: 'brasa-20' }, { id: 'ouro', nome: 'Ouro', carta: 'poeira-ouro' }, { id: 'ondas', nome: 'Ondas', carta: 'mar-ouro' }, { id: 'rosa', nome: 'Drift no Lago', carta: 'cerejeira-ouro', ou: 40 }, { id: 'trevos', nome: 'Trevos', carta: 'quatro', ou: 60 },
     { id: 'arco', nome: 'Arco-íris', carta: 'mes-cheio' }, { id: 'jardim', nome: 'Jardim', carta: 'cerejeira-mestre', ou: 100 }, { id: 'estrelas', nome: 'Estrelas', carta: 'dono' },
   ] as Peca[],
 }

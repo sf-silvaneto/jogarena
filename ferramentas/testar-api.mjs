@@ -112,7 +112,7 @@ try {
     exigir(diz(await eu(cod('7'))) === 'Sete,7,9,1' && diz(await eu(cod('6'))) === 'Seis,6,9,4', 'empate: ' + diz(await eu(cod('7'))) + ' ' + diz(await eu(cod('6'))));
     exigir((await eu(cod('8'), 5, 'geral')).eu?.posicao === 8, 'geral sem a minha posicao'); for (const q of [cod('5'), cod('9'), '', 'x', "' OR 1"]) exigir(!(await eu(q)).eu, `mostrou posicao para ${q}`); exigir(!(await eu(cod('8'), 10)).eu, 'repetiu quem ja esta na lista');
     await banco.prepare("UPDATE perfis SET removida = 1 WHERE apelido IN ('Dois', 'Oito')").run(); exigir(!(await eu(cod('8'))).eu && diz(await eu(cod('7'))) === 'Sete,6,9,1', 'contou quem foi retirado'); banco = antes; }
-  // O banco que ja existia, so com o Brasa: os pontos e as partidas abertas passam para o formato novo, uma vez so.
+  // O banco que ja existia, so com o Defenda o Fogo: os pontos e as partidas abertas passam para o formato novo, uma vez so.
   { const antes = banco; banco = abrirBanco(); const d = diaDeHoje(agora), eu = await resumo('jogarena|' + cod('a'));
     for (const q of [`CREATE TABLE partidas (id TEXT PRIMARY KEY, dia INTEGER NOT NULL, inicio INTEGER NOT NULL, usada INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`, `CREATE TABLE pontos (dia INTEGER NOT NULL, jogador TEXT NOT NULL, apelido TEXT NOT NULL, onda INTEGER NOT NULL CHECK (onda BETWEEN 1 AND 999), segundos INTEGER NOT NULL, quando INTEGER NOT NULL, situacao TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
       `CREATE UNIQUE INDEX pontos_apelido ON pontos (dia, apelido)`, `CREATE TABLE aparencias (dia INTEGER NOT NULL, jogador TEXT NOT NULL, avatar TEXT NOT NULL, PRIMARY KEY (dia, jogador)) WITHOUT ROWID`,
