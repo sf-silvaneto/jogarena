@@ -19,22 +19,20 @@ float renda(vec2 p, vec2 per) {
 }`;
 
 const espuma = `void main() {
-  vec2 p = vUv + .035*vec2(nuvem(vUv*6.,vec2(6.)),nuvem(vUv*6.+3.7,vec2(6.)));
-  vec2 g = vec2(p.x*3.+p.y*3., p.y*7.-p.x*2.);
-  float veio = 1.-abs(2.*nuvem(vUv*4.+.5*vec2(nuvem(vUv*5.,vec2(5.))),vec2(4.))-1.);
-  float corpo = smoothstep(.80,.99,veio);
-  float perto = smoothstep(.52,.95,veio);
-  float r1 = 1.-smoothstep(.0,.16,renda(p*13.,vec2(13.)));
-  float r2 = 1.-smoothstep(.0,.20,renda(p*31.+.4*r1,vec2(31.)));
-  float r3 = 1.-smoothstep(.0,.26,renda(p*67.,vec2(67.)));
-  float fio = max(r1*.75,max(r2*.62*(.3+perto),r3*.55*perto));
-  float v = fio*(.12+.88*perto) + corpo*(.45+.3*nuvem(p*40.,vec2(40.)));
-  gl_FragColor = vec4(vec3(clamp(v,0.,.95)),1.);
+  // Veios na diagonal, como rastro de vento, feitos de bolhas de quatro tamanhos. A torcida e pouca: muita rasga as bolhas em fiapos.
+  vec2 dobra = vec2(nuvem(vUv*4.,vec2(4.)),nuvem(vUv*4.+9.3,vec2(4.)))-.5, miuda = vec2(nuvem(vUv*19.,vec2(19.)),nuvem(vUv*19.+5.1,vec2(19.)))-.5, fina = vec2(nuvem(vUv*67.,vec2(67.)),nuvem(vUv*67.+2.7,vec2(67.)))-.5;
+  vec2 p = vUv + .12*dobra + .034*miuda + .009*fina, d = vec2(p.x+p.y,p.x-p.y);
+  float veio = 1.-abs(2.*nuvem(d*vec2(2.,4.)+1.7,vec2(2.,4.))-1.), perto = smoothstep(.62,.94,veio), cheio = smoothstep(.88,1.,veio), falha = smoothstep(.36,.60,nuvem(vUv*11.+2.,vec2(11.)));
+  float r1 = exp(-renda(p*12.,vec2(12.))*(22.-12.*cheio)), r2 = exp(-renda(p*27.+1.3,vec2(27.))*(15.-8.*cheio)), r3 = exp(-renda(p*58.+4.1,vec2(58.))*(9.-4.*cheio)), r4 = exp(-renda(p*121.+2.2,vec2(121.))*5.);
+  float v = r1*(.30*falha+.62*perto) + r2*(.26*falha*(.3+perto)+.50*perto) + r3*(.08*falha+.34*perto) + r4*.12*perto + .20*cheio;
+  gl_FragColor = vec4(vec3(clamp(1.3*v*(.72+.56*nuvem(vUv*23.+6.,vec2(23.)))-.05,0.,.95)),1.);
 }`;
 const metal = `void main() {
-  float m = nuvem(vUv*5.,vec2(5.)), n = nuvem(vUv*23.+4.,vec2(23.)), g = ruido(vUv*340.,vec2(340.));
-  float r = 1.-smoothstep(0.,.05,abs(nuvem(vUv*9.+m,vec2(9.))-.5));
-  gl_FragColor = vec4(vec3(.64+.22*(m-.5)+.13*(n-.5)+.05*(g-.5)-.045*r),1.);
+  // Tinta velha: escorridos finos de cima para baixo e lascas miudas. Mancha larga nao entra, porque no barco ela vira sujeira.
+  vec2 p = vec2(vUv.x+.010*(nuvem(vUv*vec2(7.,5.),vec2(7.,5.))-.5),vUv.y);
+  float largo = nuvem(p*vec2(36.,3.),vec2(36.,3.))-.5, fio = smoothstep(.46,.86,nuvem(p*vec2(150.,7.)+3.,vec2(150.,7.)))*smoothstep(.40,.66,nuvem(p*vec2(23.,4.)+8.,vec2(23.,4.)));
+  float casca = nuvem(vUv*88.+11.,vec2(88.))-.5, lasca = nuvem(vUv*67.+6.,vec2(67.)), grao = ruido(vUv*340.,vec2(340.))-.5;
+  gl_FragColor = vec4(vec3(.654+.045*largo-.085*fio+.095*casca+.045*grao-.085*smoothstep(.70,.78,lasca)),1.);
 }`;
 const respingo = `void main() {
   vec2 p = vUv-.5; float d = length(p*vec2(1.,1.25));
