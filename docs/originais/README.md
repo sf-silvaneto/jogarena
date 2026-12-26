@@ -7,7 +7,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Drift no Lago](../jogos/cerejeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | Sim: uma correção, já trazida | Não se nota na tela |
 | [Drift na Serra](../jogos/poeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | A mesma correção, já trazida | Não se compara: o visual é outro, de propósito |
 | [Defenda o Fogo](../jogos/brasa.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Não; no celular em pé ficou melhor |
-| [Resgate no Temporal](../jogos/mar-bravo.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Sim: no céu, do lado claro. Barco e espuma já foram refeitos |
+| [Resgate no Temporal](../jogos/mar-bravo.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Pouco: céu, barco e espuma foram refeitos e chegam perto |
 
 ## Conferência a cada 7 dias
 

@@ -94,7 +94,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Conferência dos originais a cada 7 dias, só com aviso
 - [x] Comparar lado a lado Defenda o Fogo com o Cinderwatch e Resgate no Temporal com o Storm Passage
 - [x] Metal do barco e espuma de Resgate no Temporal redesenhados em código
-- [ ] Decidir se refazemos o céu de Resgate no Temporal ([comparação](originais/storm-passage.md))
+- [x] Céu de Resgate no Temporal redesenhado em código ([comparação](originais/storm-passage.md))
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal, depois que mais gente jogar
 - [ ] Conferir no INPI os nomes novos dos quatro jogos
 - [ ] Surfe original
