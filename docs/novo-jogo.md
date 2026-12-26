@@ -120,9 +120,11 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Ao começar: `contarJogada('<id>')` e `comecou('<id>')`. Ao terminar: `registrar(...)` e a frase de carta nova
 - [ ] `JOGOS` em `servidor/jogadas.ts`, e `JOGOS_DO_RANKING` e `suspeita` em `servidor/ranking.ts`
 - [ ] Resumo em `site/src/jogos.ts`, usado no quadradinho e na página: duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que faz pontuar ou dá graça. Só sobre o jogo: aparelho e peso aparecem sozinhos, e na página inicial só quando fogem do comum
-- [ ] `peso` em `site/src/jogos.ts`: quantos MB baixa na primeira visita. Até 5 é leve, até 30 é médio e acima disso é pesado. O teste compara com os arquivos montados
+- [ ] `peso` em `site/src/jogos.ts`: quantos MB baixa na primeira visita. Aparece só na página do jogo. O teste compara com os arquivos montados
 - [ ] Cadastro em `site/src/jogos.ts`: categoria e onde funciona. O que ninguém testou de verdade fica `em-teste`
-- [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts` e no rodapé (`site/src/Moldura.tsx`)
+- [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts`. O rodapé não lista jogos
+- [ ] `paraPais` em `site/src/jogos.ts`: uma ou duas frases sobre o que aparece no jogo, para os pais decidirem
+- [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e o jogo em `ferramentas/tela-de-carga.mjs`
 - [ ] Desafio do dia: meta e conquistas em `jogos/album.ts` e a linha em `site/src/DesafioDoDia.tsx`
 - [ ] `TETOS` em `jogos/progresso.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630

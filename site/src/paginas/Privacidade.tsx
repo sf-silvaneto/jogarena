@@ -1,23 +1,18 @@
-import { Moldura } from '../Moldura';
+import { Email, Regras } from '../Regras';
 import { RESPONSAVEL } from '../responsavel';
 
 export function Privacidade() {
   return (
-    <Moldura>
-      <main className="texto" id="conteudo" tabIndex={-1}>
-        <h1>Privacidade</h1>
-        <p>Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites.</p>
-        <p>Atualizada em 25 de dezembro de 2026.</p>
-
-        <h2>Em resumo</h2>
-        <ul>
-          <li><strong>Só jogar:</strong> recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.</li>
-          <li><strong>Entrar no ranking:</strong> apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.</li>
-          <li><strong>Criar um código:</strong> uma cópia do progresso fica conosco e deixa de valer em 24 horas.</li>
-          <li><strong>Escrever para nós:</strong> a mensagem é apagada até seis meses depois de resolver o assunto.</li>
-        </ul>
-
-        <h2>Se você só joga</h2>
+    <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="26 de dezembro de 2026"
+      texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
+      resumo={[
+        { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.' },
+        { titulo: 'Entrar no ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
+        { titulo: 'Criar um código', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
+        { titulo: 'Escrever para nós', texto: 'A mensagem é apagada até seis meses depois de resolver o assunto.' },
+      ]}
+      secoes={[
+        { id: 'so-jogar', titulo: 'Se você só joga', corpo: <>
         <p>Estas coisas ficam guardadas só no seu aparelho. A Jogarena só recebe alguma se você <a href="#ranking">entrar no ranking</a>, <a href="#codigo">criar um código</a> ou <a href="#conta">entrar com Google</a>:</p>
         <ul>
           <li>seu recorde e até onde você chegou nos desafios do dia;</li>
@@ -26,13 +21,13 @@ export function Privacidade() {
           <li>o avatar que você montou e o apelido que escolheu;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
-          <li>o volume do som, se ele está desligado e as opções de conforto de Defenda o Fogo e de Resgate no Temporal;</li>
+          <li>o volume do som, se ele está desligado e as opções de conforto de cada jogo;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
-          <li>os arquivos do jogo Drift no Lago, para ele abrir mais rápido na próxima vez.</li>
+          <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>
         <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
-
-        <h2 id="conta">Se você entrar com Google</h2>
+        </> },
+        { id: 'conta', titulo: 'Se você entrar com Google', corpo: <>
         <p>O login está fechado por enquanto. Quando abrir, será opcional e aparecerá em <a href="/progresso/">Meu progresso</a>. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
         <ul>
           <li>esse número, embaralhado, para reconhecer você na próxima vez;</li>
@@ -41,14 +36,14 @@ export function Privacidade() {
         </ul>
         <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e não há perfil público.</p>
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
-
-        <h2 id="codigo">Código para outro aparelho</h2>
+        </> },
+        { id: 'codigo', titulo: 'Código para outro aparelho', corpo: <>
         <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos e avatar, para o outro aparelho buscar. Não vai nome nem nada que diga quem é você. Quem tiver o código consegue ver essa cópia. Ele deixa de valer em 24 horas, e a cópia é apagada quando alguém volta a usar o serviço depois disso.</p>
-
-        <h2>Contagem de partidas</h2>
+        </> },
+        { id: 'contagem', titulo: 'Contagem de partidas', corpo: <>
         <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>
-
-        <h2 id="ranking">Se você entrar no ranking</h2>
+        </> },
+        { id: 'ranking', titulo: 'Se você entrar no ranking', corpo: <>
         <p>Ao começar um desafio do dia, o jogo avisa o servidor. Guardamos um número sorteado para a partida, qual é o jogo e a hora em que ela começou. Isso serve para conferir pontuações falsas, não mostra quem é você e é apagado por volta de dois dias depois.</p>
         <p>Você só aparece na lista se tocar em “Entrar no ranking”. Nesse caso, guardamos:</p>
         <ul>
@@ -59,32 +54,32 @@ export function Privacidade() {
         <p>Como há uma lista desde o começo, guardamos isso enquanto você continuar enviando pontos. Depois de um ano sem enviar, apagamos tudo. Quem entrou até 25 de dezembro de 2026 e não enviar mais nada sai em sete dias, como dizia esta página. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
         <p>Para barrar abusos no ranking, nos códigos e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
-
-        <h2>Por que podemos usar esses dados</h2>
+        </> },
+        { id: 'motivos', titulo: 'Por que podemos usar esses dados', corpo: <>
         <p>Usamos o mínimo para mostrar o ranking em que você escolheu entrar, para guardar a cópia que você pediu e para manter a disputa justa e o site seguro. Na lei, isso é o legítimo interesse (LGPD, art. 7º, IX). Como crianças e adolescentes também jogam, o interesse deles vem primeiro (art. 14): por isso ninguém precisa dizer quem é, entrar é uma escolha e dá para apagar tudo com um toque. Não vendemos dados, não montamos perfil e não usamos nada disso para propaganda.</p>
-
-        <h2>Quem mais participa</h2>
+        </> },
+        { id: 'quem', titulo: 'Quem mais participa', corpo: <>
         <p>O site e o banco de dados ficam na Cloudflare, que recebe dados técnicos da conexão, como o endereço IP, para entregar as páginas e proteger o serviço. Se você escolher entrar, o Google sabe que você usou a conta dele aqui. As páginas são entregues pelo servidor da Cloudflare mais perto de você, e os dados podem ser guardados ou tratados fora do Brasil. Veja a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
         <p>Os botões “Desafiar no WhatsApp” e “Chamar amigos no WhatsApp” abrem o WhatsApp com uma mensagem pronta. Você escolhe para quem enviar, e a Jogarena não vê seus contatos.</p>
         <p>Se você nos escrever, a mensagem fica no Gmail, do Google, que também pode guardá-la fora do Brasil. Usamos só para responder e apagamos até seis meses depois de resolver o assunto, a não ser que a lei ou uma autoridade mande guardar por mais tempo.</p>
-
-        <h2 id="menores">Crianças e adolescentes</h2>
+        </> },
+        { id: 'menores', titulo: 'Crianças e adolescentes', corpo: <>
         <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
         <ul>
           <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil público, comentário nem mensagem entre jogadores.</li>
-          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas nenhum filtro é perfeito: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/sobre/#denuncias">avisem</a> se virem algo errado.</li>
+          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas nenhum filtro é perfeito: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/denuncias/">avisem</a> se virem algo errado.</li>
           <li><strong>Conta:</strong> não é preciso ter. Quem entra com Google não nos passa nome, e-mail nem idade; com menos de 16 anos, entre junto com um responsável.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
           <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e nenhum prêmio exige jogar dias seguidos: os dias em que você vence somam no seu ritmo. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
-          <li><strong>Conteúdo:</strong> Defenda o Fogo tem monstros e combate de fantasia. Drift na Serra e Drift no Lago são corridas de carro, sem outras pessoas na pista. Resgate no Temporal é um salvamento no mar, e ninguém se fere.</li>
+          <li><strong>Conteúdo:</strong> a página de cada jogo diz, para os pais, o que aparece nele.</li>
         </ul>
         <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
-
-        <h2 id="direitos">Seus direitos</h2>
+        </> },
+        { id: 'direitos', titulo: 'Seus direitos', corpo: <>
         <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
-        <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <a href="mailto:silvaneto.cc@gmail.com?subject=Privacidade%20na%20Jogarena">silvaneto.cc@gmail.com</a>. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
+        <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <Email assunto="Privacidade na Jogarena" />. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
         <p>As regras para usar o site estão nos <a href="/termos/">termos de uso</a>. Se esta página mudar, trocamos a data do começo.</p>
-      </main>
-    </Moldura>
+        </> },
+      ]} />
   );
 }

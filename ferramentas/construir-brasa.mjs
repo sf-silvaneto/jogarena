@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
 
+import { telaDeCarga } from './tela-de-carga.mjs';
+
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const jogo = join(raiz, 'jogos', 'brasa');
 const dev = process.argv.includes('--dev');
@@ -44,10 +46,11 @@ exigir(!a.includes('</script') && !b.includes('</script'), 'o codigo nao pode co
 // Confere a sintaxe: sem isto, um erro de digitacao iria ao ar sem aviso.
 new Script(a, { filename: 'three' }); new Script(b, { filename: 'brasa' });
 const pagina = ler(join(jogo, 'src', 'shell.html'));
-for (const m of ['/*__THREE__*/', '/*__GAME__*/', '/*__TELAS__*/']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
-const html = pagina.replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'telas.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
+for (const m of ['/*__THREE__*/', '/*__GAME__*/', '/*__TELAS__*/', '<!--CARGA-->']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
+const html = pagina.replace('<!--CARGA-->', () => telaDeCarga('brasa', { id: 'load' })).replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'telas.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
 const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'brasa', 'index.html');
 mkdirSync(dirname(saida), { recursive: true });
 writeFileSync(saida, html);
+if (!dev) for (const f of ['carga.webp', 'carga-celular.webp']) copyFileSync(join(jogo, f), join(dirname(saida), f));
 copyFileSync(join(raiz, 'node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2'), join(dirname(saida), 'rubik.woff2'));
 console.log(`${(html.length / 1024).toFixed(0)} KB -> ${saida}`);

@@ -17,7 +17,7 @@ const mapa = $('map'), aerea = $('aerial'), marca = $('marker'), carga = $('load
 const som = sound()
 const tutorial = criarTutorial('cerejeira', () => lerControle() ? 'controle' : 'teclado')
 const parar = new AbortController()
-const fracao = (f: number) => carga.style.setProperty('--ready', String(f))
+const fracao = (f: number) => { carga.style.setProperty('--ready', String(f)); carga.querySelector('.c-parte')!.textContent = Math.round(f * 100) + '%' }
 
 document.documentElement.dataset.abriu = '1' // ver ferramentas/aviso-de-carga.mjs
 let largada = DIA ? DESAFIO.largada * length : 0, comecou = false, baixa: Promise<void> | undefined

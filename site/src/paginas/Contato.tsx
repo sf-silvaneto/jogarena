@@ -1,0 +1,27 @@
+import { Email, Regras } from '../Regras';
+
+export function Contato() {
+  return (
+    <Regras endereco="/contato/" titulo="Contato" bicho="arara" texto="Ideia, dúvida ou erro em um jogo: escreva. Uma pessoa lê cada mensagem."
+      secoes={[
+        { id: 'email', titulo: 'Escreva para a gente', corpo: <>
+          <p className="destaque"><Email assunto="Contato pela Jogarena" /></p>
+          <p>Se você tem menos de 18 anos, peça a um responsável para escrever.</p>
+        </> },
+        { id: 'erro', titulo: 'Achou um erro em um jogo?', corpo: <>
+          <p>Com estes três pontos, conseguimos repetir o problema e corrigir mais rápido:</p>
+          <ul>
+            <li>qual é o jogo e o que aconteceu;</li>
+            <li>em que aparelho e navegador, como “celular Android, no Chrome”;</li>
+            <li>uma foto da tela, se der, sem nada pessoal nela.</li>
+          </ul>
+        </> },
+        { id: 'outros', titulo: 'Outros assuntos', corpo: <ul>
+          <li>Nome que ofende, pontuação falsa ou risco para uma criança: use <a href="/denuncias/">Denúncias</a>.</li>
+          <li>Ver, corrigir ou apagar seus dados: veja <a href="/privacidade/#direitos">seus direitos</a>.</li>
+          <li>Falha de segurança no site: avise por e-mail antes de contar a outras pessoas.</li>
+        </ul> },
+        { id: 'mensagem', titulo: 'O que fazemos com a sua mensagem', corpo: <p>Usamos o seu e-mail só para responder e apagamos a conversa até seis meses depois de resolver o assunto. Se a lei ou uma autoridade mandar, guardamos por mais tempo.</p> },
+      ]} />
+  );
+}

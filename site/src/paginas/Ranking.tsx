@@ -19,7 +19,7 @@ export function Ranking() {
           <li>Você escolhe o apelido ou usa um sugerido, e ele vale para todos os jogos. Enquanto você estiver no ranking, ninguém mais usa o seu. Não coloque nome completo, escola nem telefone.</li>
           <li>Pontuação rápida demais para ser possível fica escondida até uma pessoa conferir.</li>
         </ul>
-        <p>Viu uma pontuação falsa ou um nome que ofende? <a href="/sobre/#denuncias">Faça uma denúncia</a>.</p>
+        <p>Viu uma pontuação falsa ou um nome que ofende? <a href="/denuncias/">Faça uma denúncia</a>.</p>
         </div>
         </div>
       </main>

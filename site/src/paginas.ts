@@ -2,6 +2,8 @@ import type { ComponentType } from 'react';
 import { Brasa } from './paginas/Brasa';
 import { Cartas } from './paginas/Cartas';
 import { Cerejeira } from './paginas/Cerejeira';
+import { Contato } from './paginas/Contato';
+import { Denuncias } from './paginas/Denuncias';
 import { Inicio } from './paginas/Inicio';
 import { MarBravo } from './paginas/MarBravo';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
@@ -32,7 +34,7 @@ export const paginas: Record<string, Pagina> = {
   inicio: {
     Componente: Inicio, arquivo: 'index.html', endereco: '/', ...capaDoSite,
     titulo: 'Jogarena: jogos grátis no navegador',
-    descricao: 'Jogue grátis no navegador e desafie seus amigos no mesmo mapa. Em português, sem cadastro e sem instalar nada.',
+    descricao: 'Abra, jogue e desafie os amigos. Um desafio novo por dia, de graça, em português, sem cadastro e sem instalar nada.',
   },
   brasa: {
     Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link-2.jpg', capaTexto: 'Cena do jogo Defenda o Fogo: torres acesas ao longo de uma estrada de pedra, à noite',
@@ -66,8 +68,18 @@ export const paginas: Record<string, Pagina> = {
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,
-    titulo: 'Sobre, contato e denúncias | Jogarena',
-    descricao: 'O que é a Jogarena, como falar com a gente, como fazer uma denúncia e quem criou os jogos.',
+    titulo: 'Sobre | Jogarena',
+    descricao: 'O que é a Jogarena, por que ela existe e o que você encontra e não encontra aqui.',
+  },
+  contato: {
+    Componente: Contato, arquivo: 'contato/index.html', endereco: '/contato/', ...capaDoSite,
+    titulo: 'Contato | Jogarena',
+    descricao: 'Como mandar uma ideia, tirar uma dúvida ou avisar de um erro na Jogarena.',
+  },
+  denuncias: {
+    Componente: Denuncias, arquivo: 'denuncias/index.html', endereco: '/denuncias/', ...capaDoSite,
+    titulo: 'Denúncias | Jogarena',
+    descricao: 'Como denunciar apelido que ofende, pontuação falsa ou risco para menores, e o que acontece depois.',
   },
   privacidade: {
     Componente: Privacidade, arquivo: 'privacidade/index.html', endereco: '/privacidade/', ...capaDoSite,
@@ -87,7 +99,7 @@ export const paginas: Record<string, Pagina> = {
   ranking: {
     Componente: Ranking, arquivo: 'ranking/index.html', endereco: '/ranking/', ...capaDoSite,
     titulo: 'Ranking geral | Jogarena',
-    descricao: 'Quem foi mais longe hoje, na semana, no mês e desde o começo em Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, e a lista geral.',
+    descricao: 'Quem foi mais longe hoje, na semana, no mês e desde o começo, em cada jogo e na lista geral.',
   },
   erro: {
     Componente: NaoEncontrada, arquivo: '404.html',

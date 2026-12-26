@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #136 | Tela de carregamento com a arte e uma dica de cada jogo; peso só na página do jogo; dúvidas refeitas; rodapé sem lista de jogos; páginas novas de Contato e Denúncias, no mesmo desenho de Sobre, Termos e Privacidade |
 | 2026-12-26 | #134 | Drift no Lago baixa cerca de 60 MB na primeira visita, e não 90, com a mesma imagem |
 | 2026-12-26 | #132 | Placa da largada do Drift na Serra com o nome atual e imagens de link dos quatro jogos com o logo e a letra novos |
 | 2026-12-26 | #130 | Menus, tutoriais, placares e avisos dos quatro jogos com a mesma letra do site |

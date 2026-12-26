@@ -50,18 +50,20 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
   );
 }
 
+// Os jogos não entram aqui, porque a lista vai crescer: quem procura um jogo vai à página inicial.
 const grupos: [string, [string, string][]][] = [
-  ['Como jogar', [['/jogos/brasa/', 'Defenda o Fogo'], ['/jogos/poeira/', 'Drift na Serra'], ['/jogos/cerejeira/', 'Drift no Lago'], ['/jogos/mar-bravo/', 'Resgate no Temporal']]],
-  ['Você', [['/progresso/', 'Meu progresso'], ['/cartas/', 'Minhas cartas'], ['/ranking/', 'Ranking'], ['/tempo/', 'Tempo de jogo']]],
-  ['O site', [['/sobre/', 'Sobre'], ['/privacidade/', 'Privacidade'], ['/termos/', 'Termos de uso'], ['/sobre/#denuncias', 'Denúncias'], ['/sobre/#contato', 'Contato'], ['/licencas.txt', 'Licenças']]],
+  ['Jogar', [['/#desafio', 'Todos os jogos'], ['/ranking/', 'Ranking'], ['/cartas/', 'Minhas cartas'], ['/progresso/', 'Meu progresso']]],
+  ['Pais e segurança', [['/tempo/', 'Limite de tempo'], ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia']]],
+  ['Jogarena', [['/sobre/', 'Sobre'], ['/contato/', 'Contato']]],
 ];
+const regras: [string, string][] = [['/termos/', 'Termos de uso'], ['/privacidade/', 'Privacidade'], ['/licencas.txt', 'Licenças']];
 
 export function Rodape() {
   return (
     <footer className="faixa rodape">
-      <div>
-        <p className="assina"><Logo /></p>
-        <p>Jogos grátis de navegador, feitos no Brasil.</p>
+      <div className="assina">
+        <p><Logo /></p>
+        <p>Abra, jogue e desafie os amigos. Um desafio novo por dia, de graça, em português e sem instalar nada.</p>
       </div>
       <nav aria-label="Rodapé">
         {grupos.map(([titulo, links]) => (
@@ -71,6 +73,10 @@ export function Rodape() {
           </div>
         ))}
       </nav>
+      <div className="fim-do-rodape">
+        <p>Feita no Brasil.</p>
+        <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul>
+      </div>
     </footer>
   );
 }

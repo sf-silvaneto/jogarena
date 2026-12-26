@@ -41,8 +41,8 @@ const pescadores = (n: number) => lerValor('mar-bravo', n);
 const relogio = (s: number) => { const t = Math.ceil(s); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
 function semJogo(motivo: string) {
-  const c = $('carga'); c.hidden = false; c.replaceChildren(motivo, document.createElement('br'));
-  const a = document.createElement('a'); a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.append(a);
+  const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 function comecar() {

@@ -84,23 +84,6 @@ button:is(:hover, :focus-visible) {
 #north svg {
   width: 30px;
 }
-#loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: var(--pausa);
-  color: #ffc933;
-}
-#loading::after {
-  content: '';
-  position: absolute;
-  top: calc(50% + 24px);
-  width: 200px;
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #ffc933 calc(var(--ready, .05) * 100%), #ffffff2e 0);
-}
 body.clean :is(header, #north) {
   display: none;
 }
@@ -340,10 +323,10 @@ body:not(.driving) #lap-hud, .clean #lap-hud { display: none; }
 [hidden] { display: none !important; }
 #marker { pointer-events: none; }
 #map { cursor: crosshair; }
-#loading { z-index: 3; font: 800 28px/1.2 Rubik,system-ui,sans-serif; letter-spacing: 0; text-align: center; }
 /* enquanto o tutorial abre por cima, o aviso fica na parte livre */
-body:has(#tutorial:not([hidden])) #loading { left: 440px; box-shadow: -440px 0 0 var(--pausa); }
-#loading p { margin: 0 20px 24px; }
+body:has(#tutorial:not([hidden])) #loading > div { left: auto; right: 48px; width: min(20rem, calc(100% - 560px)); }
+body:has(#tutorial:not([hidden])) #loading :is(strong, .c-dica) { display: none; }
+body:has(#tutorial:not([hidden])) #loading { --cor-meio: transparent; }
 :focus-visible, body[data-controle] :focus { outline: 3px solid #fff; outline-offset: 3px; }
 canvas:focus-visible { outline: none; }
 #meta { margin: 4px 0; font-size: 15px; font-weight: 700; }

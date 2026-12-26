@@ -31,10 +31,6 @@ html,body{position:fixed;left:0;top:0;right:0;bottom:0;margin:0;width:100%;heigh
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #hud{pointer-events:none}
-#load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--pausa);color:#ffc933;font:800 28px/1.2 Rubik,system-ui,sans-serif;pointer-events:none;transition:opacity .35s}
-#load small{max-width:22em;color:#fff;font:500 17px/1.4 Rubik,system-ui,sans-serif}#load.saiu{opacity:0}#load.falhou{z-index:5}
-#load i{position:relative;width:200px;height:8px;margin:18px 0;border-radius:4px;background:#ffffff2e;overflow:hidden}#load i::before{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#ffc933;animation:carga 1.1s ease-in-out infinite alternate}@keyframes carga{to{transform:translateX(122%)}}@media(prefers-reduced-motion:reduce){#load i::before{animation-duration:4s}}
-#load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#fff;font:650 17px/1 Rubik,system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #ranking{margin-top:18px;padding:14px 16px;border-radius:8px;background:#0a0c14d9}#tela #ranking p{margin:0}#rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#rk-escolha>:is(p,label){flex:1 1 100%}#tela #rk-nome{box-sizing:border-box;flex:1 1 210px;min-width:0;min-height:48px;padding:0 12px;border:2px solid #ffd9a880;border-radius:6px;background:#05060c;color:#ffd9a8;font:700 18px/1.2 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:text;user-select:text}
 #rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}#rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffd9a8;color:#1a0d05;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}@media(hover:hover){#rk-entrar:hover{background:#fff0dc}}#rk-entrar:disabled{opacity:.6;cursor:default}
@@ -42,6 +38,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 /* as telas; na pausa, o lado do mapa continua livre para arrastar e aproximar */
 @font-face{font-family:Rubik;src:url(rubik.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--pausa:#0a0c14;--pausa-meio:#0a0c14b8}
+#load{transition:opacity .35s;pointer-events:none}#load.saiu{opacity:0}#load.falhou{z-index:5}
 /* As telas dos quatro jogos, com o mesmo desenho: abertura (#tela), tutorial, pausa e resultado (#tela ou #fim). O painel fica de um lado e o jogo aparece do outro.
    Cada jogo escolhe a cor de fundo em --pausa e --pausa-meio (a mesma, meio transparente). Defenda o Fogo recebe este arquivo na montagem.
    .p-topo: titulo e textos. .p-lista: as acoes, com a principal em .p-um. .p-ajustes: som e opcoes. .p-pe: letra pequena. Os icones sao mascaras: pegam a cor do texto. */
@@ -212,7 +209,30 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
 <div id="safe"></div>
-<div id="load" role="status">Carregando Defenda o Fogo…<i></i><small>Construa as torres perto da estrada, onde os monstros passam.</small></div>
+<style>.carga{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--cor);color:#fff;font:500 18px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+.carga[hidden]{display:none}
+.carga img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carga::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cor) 0,var(--cor-meio) 34%,transparent 72%),linear-gradient(0deg,var(--cor) 0,transparent 58%)}
+.carga>div{position:absolute;z-index:1;left:max(64px,env(safe-area-inset-left,0px));bottom:clamp(24px,9vh,84px);width:min(31rem,calc(100% - 128px));box-sizing:border-box}
+.carga p{margin:0}
+.carga strong{display:block;font-size:clamp(40px,8.4vh,72px);font-weight:800;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.c-linha{display:flex;align-items:center;gap:14px;margin:clamp(14px,3vh,26px) 0 clamp(12px,2.4vh,20px)}
+.c-barra{position:relative;flex:1;height:10px;border-radius:5px;background:#ffffff38;overflow:hidden}
+.c-barra i{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;border-radius:5px;background:#ffc933;transform-origin:0 50%}
+.c-barra:not(.certa) i{width:38%;animation:c-vai 1.2s ease-in-out infinite alternate}
+.c-barra.certa i{transform:scaleX(var(--ready,.05));transition:transform .3s}
+.c-parte{min-width:3.2ch;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+@keyframes c-vai{to{transform:translateX(164%)}}
+@media(prefers-reduced-motion:reduce){.c-barra i{animation-duration:5s!important;transition:none!important}}
+.c-dica b{margin-right:.4em;color:#ffc933;font-weight:700}
+.carga h2{margin:0;font-size:clamp(28px,5vh,40px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.carga h2+p{margin-top:12px}
+.carga a{display:inline-flex;align-items:center;min-height:50px;margin-top:20px;padding:0 22px;border-radius:12px;background:#ffc933;color:#1c0b28;font-weight:700;text-decoration:none;pointer-events:auto}
+.carga a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px) and (orientation:portrait){.carga::after{background:linear-gradient(0deg,var(--cor) 14%,var(--cor-meio) 38%,transparent 66%)}.carga>div{left:24px;width:calc(100% - 48px);bottom:max(36px,env(safe-area-inset-bottom,0px))}.carga strong{font-size:clamp(38px,12vw,52px)}}
+@media(max-height:430px){.carga strong{font-size:34px}.carga{font-size:16px}}</style>
+<section id="load" class="carga" style="--cor:#0a0c14;--cor-meio:#0a0c14c0"><picture><source media="(max-width:640px) and (orientation:portrait)" srcset="./carga-celular.webp"><img src="./carga.webp" alt="" fetchpriority="high"></picture><div><p role="status">Carregando</p><strong translate="no">Defenda o Fogo</strong><div class="c-linha" aria-hidden="true"><div class="c-barra"><i></i></div></div><p class="c-dica"><b>Dica</b><span>O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam.</span></p></div></section>
+<script>(function(d){document.querySelector('#load .c-dica span').textContent=d[Math.floor(Math.random()*d.length)]})(["O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam.","Chamar a próxima onda antes da hora dá um bônus de ouro.","Cada torre sobe até o nível três.","Vender uma torre devolve 60% do que você gastou nela."])</script>
 <main id="tela" hidden><div>
   <div class="p-topo">
     <h1 id="tela-titulo">Defenda o Fogo</h1>
@@ -6464,7 +6484,7 @@ function quadro(now) {
   _desenho = now;
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
-  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.className = 'saiu'; setTimeout(() => ld.remove(), 400); }
+  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
   if (document.hidden || raw > .25 || G.paused || (G.demo && raw < .04)) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
@@ -6518,7 +6538,7 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.className = 'falhou', ld.innerHTML = 'O jogo não abriu<br><small>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</small><a href="/">Voltar à Jogarena</a>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.classList.add('falhou'), ld.querySelector('div').innerHTML = '<h2>O jogo não abriu</h2><p>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</p><a href="/">Voltar à Jogarena</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
 
