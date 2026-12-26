@@ -96,6 +96,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Placa da largada e imagens de link com o visual novo (#132)
 - [x] Drift no Lago com um terço a menos para baixar (#134)
 - [x] Conquistas com níveis e arte própria, e espera entre trocas de apelido (#142)
+- [x] Padrão escrito para jogos novos, com conferência automática do cadastro (#148)
 - [x] Licença do projeto, rodapé assinado e descrição nova (#145)
 - [x] Avatar com peças redesenhadas, uma por conquista, e caminho sem computador (#144)
 - [x] Perfil com salvar, sortear e filtro de apelidos mais forte (#140)

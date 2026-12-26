@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: padrão escrito para todo jogo novo (#148)
+- **Decisão:** `docs/padrao-dos-jogos.md` reúne como toda tela, comando, som, conquista e imagem deve ser, e a tabela dos arquivos em que um jogo precisa ser cadastrado. `testar-docs.mjs` lê essa tabela e reclama do que faltar.
+- **Motivo:** pedido do dono. O padrão existia no código e em várias tarefas, e um jogo novo teria que redescobrir tudo.
+- **Consequência:** mudou uma tela comum ou um lugar de cadastro, muda o documento. As sugestões e os jogos candidatos ali não são decisões aprovadas.
+
 ## 2026-12-26: direitos reservados e licenças fora da navegação (#145)
 - **Decisão:** o projeto passa a ter `LICENSE` própria, com todos os direitos reservados para Silva Neto. O site não mostra mais o link "Licenças"; o rodapé traz os direitos, "Feito no Brasil" e o nome do autor, com link para o GitHub. Substitui a parte da #126 que mantinha o link no rodapé.
 - **Motivo:** pedido do dono, que não quer licença aberta no que é dele.

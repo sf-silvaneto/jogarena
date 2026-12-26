@@ -30,6 +30,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
 | 2026-12-26 | #142 | 45 conquistas com nível de dificuldade e arte própria, quanto falta para as mais próximas, filtro por jogo em Minhas cartas, espera para sortear e salvar apelido, e até 5 trocas de nome por dia no ranking |
+| 2026-12-26 | #148 | Padrão completo para jogos novos em `docs/padrao-dos-jogos.md`, com teste que lista onde falta cadastrar e seis jogos candidatos |
 | 2026-12-26 | #145 | Licença própria no GitHub, rodapé com direitos e autor, descrição nova do site e licenças fora da navegação |
 | 2026-12-26 | #144 | Avatar com 85 peças redesenhadas e no lugar certo em cada bicho, uma por conquista, caminho sem computador e prova da peça antes de ganhar |
 | 2026-12-26 | #140 | Perfil com Salvar e Sortear no apelido, sorteio do avatar, filtro de nomes mais forte e o login mais perto do topo |

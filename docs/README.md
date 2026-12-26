@@ -10,6 +10,7 @@ Comece por aqui. Cada assunto mora em um lugar só; os outros documentos apontam
 | Saber em que pé estamos e o que já foi feito | [progresso.md](progresso.md) |
 | Ver o plano e o que falta | [etapas.md](etapas.md) |
 | Colocar um jogo novo no site | [novo-jogo.md](novo-jogo.md) |
+| Saber como toda tela, som e conquista deve ser, e onde cadastrar o jogo | [padrao-dos-jogos.md](padrao-dos-jogos.md) |
 | Saber tudo sobre um jogo que já existe | [jogos/](jogos/README.md) |
 | Entender por que algo é como é | [decisoes.md](decisoes.md) |
 
@@ -23,6 +24,7 @@ Comece por aqui. Cada assunto mora em um lugar só; os outros documentos apontam
 | [decisoes.md](decisoes.md) | O que foi decidido e por quê | Houver uma escolha entre caminhos |
 | [escopo.md](escopo.md) | Plano original e o que não entra | Só se o rumo do projeto mudar |
 | [novo-jogo.md](novo-jogo.md) | As oito fases de um jogo, do bruto ao ar | Aprendermos algo que valha para o próximo |
+| [padrao-dos-jogos.md](padrao-dos-jogos.md) | O padrão de telas, comandos, som, conquistas, imagens e peso; a tabela de cadastro, o que já deu errado e sugestões | Mudar uma tela comum ou um lugar de cadastro |
 | [jogos/](jogos/README.md) | Uma ficha por jogo: origem, mudanças, fases e código | Mudar qualquer coisa em um jogo |
 | [originais/](originais/README.md) | Cada jogo ao lado do original: o que o dono mudou e se perdemos qualidade | Um original mudar, ou entrar jogo que parte de outro |
 | [tecnica.md](tecnica.md) | O que é comum: portal, tutorial, cartas, montagem | Mudar uma peça usada por mais de um jogo |
