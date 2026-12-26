@@ -26,12 +26,10 @@ Thumbs.db
 /public/termos/
 /public/jogos/
 /public/assets/
-/public/jogar/drift-na-serra/
-/jogos/drift-na-serra/teste/
-/public/jogar/drift-no-lago/
-/jogos/drift-no-lago/teste/
-/public/jogar/resgate-no-temporal/
-/jogos/resgate-no-temporal/teste/
+# os jogos montados; so o Defenda o Fogo vai para o Git
+/public/jogar/*/
+!/public/jogar/defenda-o-fogo/
+/jogos/*/teste/
 # documentos e instrucoes que ficam so neste computador
 /docs/so-neste-computador/
 /CLAUDE.local.md

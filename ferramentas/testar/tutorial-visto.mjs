@@ -1,4 +1,5 @@
 import { IDS } from '../../jogos/cadastro.ts';
+import { RASCUNHOS } from '../rascunhos.mjs';
 
 /**
  * No GitHub, sem placa de video, o Chrome as vezes nao entrega a foto, sem nada errado na pagina.
@@ -24,7 +25,7 @@ export function comTutorialVisto(nav) {
   const novo = nav.newContext.bind(nav);
   nav.newContext = async ({ primeiraVez, ...opcoes } = {}) => {
     const c = await novo(opcoes);
-    if (!primeiraVez) await c.addInitScript(ids => { try { for (const j of ids) localStorage.setItem(j + '.tutorial', '1'); } catch { /* pagina em branco */ } }, IDS);
+    if (!primeiraVez) await c.addInitScript(ids => { try { for (const j of ids) localStorage.setItem(j + '.tutorial', '1'); } catch { /* pagina em branco */ } }, [...IDS, ...RASCUNHOS]);
     c.on('page', p => { const foto = p.screenshot.bind(p); p.screenshot = o => naFila(() => comNovaTentativa(() => foto(o), 1000, `${p.url()} ${Object.values(p.viewportSize() ?? {}).join('x')}`)); });
     return c;
   };

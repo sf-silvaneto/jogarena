@@ -12,6 +12,8 @@ export interface Regra {
   onde: Compatibilidade
   /** O que a pontuação conta: um e vários. */
   unidade: [string, string]
+  /** O que se faz com a pontuação, nas frases de meta e de convite: "Resgate 5 pescadores", "Ana resgatou 5", "Resgatei 5". */
+  verbo: [string, string, string]
   /** As metas do desafio do dia, que se revezam. `passo` faz cada jogo começar em uma diferente. */
   metas: [number, number, number, number]
   passo: number
@@ -23,10 +25,10 @@ export interface Regra {
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
 const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal'
 const regras = {
-  'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
-  'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
-  'drift-no-lago': { nome: LAGO, onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
-  'resgate-no-temporal': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
+  'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
+  'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
+  'drift-no-lago': { nome: LAGO, onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
+  'resgate-no-temporal': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], verbo: ['Resgate', 'resgatou', 'Resgatei'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -128,7 +130,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
     titulo: 'corrida na terra',
     busca: `${SERRA} é um jogo grátis de corrida na terra, direto no navegador. Dê uma volta na serra, derrape nas curvas e passe a pontuação dos amigos.`,
     link: 'Dê uma volta na serra e derrape o máximo que puder. Grátis, no celular ou no computador.',
-    linkTexto: 'Carro verde levantando drift-na-serra em uma estrada de terra na serra',
+    linkTexto: 'Carro verde levantando poeira em uma estrada de terra na serra',
     capa: { nome: 'Drift<br>na Serra', frase: 'Derrape nas curvas e passe a pontuação dos amigos' },
     dicas: ['Quanto mais o carro anda de lado, mais pontos você faz.', 'Emende as curvas: os pontos chegam a valer o triplo.', 'Vire para o outro lado no meio da derrapagem, para o carro não rodar.', 'A sequência acaba se você bater ou ficar 2 segundos sem derrapar.'],
     telas: {

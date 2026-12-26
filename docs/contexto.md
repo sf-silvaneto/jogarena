@@ -54,7 +54,8 @@ O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com control
 | `ferramentas/montar/` | Transforma o código no site |
 | `ferramentas/testar/` | Testes automáticos |
 | `ferramentas/imagens/` | Refaz fotos, ícones, cartas e imagens de link |
-| `ferramentas/` | Servidor local, conferência dos originais e do fluxo no Git |
+| `ferramentas/molde/` | O modelo que `npm run novo-jogo` usa para começar um jogo |
+| `ferramentas/` | Servidor local, criação de jogo novo, conferência dos originais e do fluxo no Git |
 | `docs/` | Esta documentação |
 
 ## Como as peças se ligam

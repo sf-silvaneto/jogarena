@@ -11,6 +11,12 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: jogo novo nasce de um molde, como rascunho (#163)
+
+- **Decisão:** todo jogo começa por `npm run novo-jogo`, que copia `ferramentas/molde/`. Até a fase 5, o cadastro dele fica em `jogos/<id>/rascunho.ts`, fora de `jogos/cadastro.ts`, e a publicação da `main` não o monta. As frases de meta e convite usam o `verbo` de cada jogo no cadastro.
+- **Motivo:** copiar um jogo pronto e apagar o que não serve é onde mais se erra. E um jogo pela metade no cadastro apareceria no site e quebraria os testes dos outros.
+- **Consequência:** peça comum nova, ou mudança em uma que os jogos usam, precisa funcionar também no molde: `testar-molde.mjs` cria um jogo, joga e apaga a cada PR.
+
 ## 2026-12-26: uma pasta para cada assunto (#161)
 
 - **Decisão:** o código usado por mais de um jogo fica em `jogos/comum/`; as ferramentas se dividem em `montar/`, `testar/` e `imagens/`; e os documentos, em `guias/` (como fazer), `sistema/` (como funciona) e `arquivo/` (história, que não se atualiza).

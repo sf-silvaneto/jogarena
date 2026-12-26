@@ -6,7 +6,7 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 - [novo-jogo.md](novo-jogo.md) diz *em que ordem* fazer, em oito fases.
 - [tecnica.md](../sistema/tecnica.md) explica as peças comuns por dentro.
 
-**Modelo para copiar:** [Resgate no Temporal](../jogos/resgate-no-temporal.md), em `jogos/resgate-no-temporal/`. É em TypeScript, usa quase todas as peças comuns e tem o código mais direto. Defenda o Fogo **não** serve de modelo: não usa módulos e repete no código dele o que os outros importam.
+**Não copie outro jogo:** `npm run novo-jogo <id> "Nome"` já cria um com tudo daqui ligado ([o molde](novo-jogo.md#o-molde)). Para ver um jogo de verdade em 3D, olhe o [Resgate no Temporal](../jogos/resgate-no-temporal.md). Defenda o Fogo **não** serve de modelo: não usa módulos e repete no código dele o que os outros importam.
 
 ## O padrão em uma página
 
@@ -216,7 +216,7 @@ A MIT deixa mudar, renomear e ganhar dinheiro com o jogo. Só não deixa apagar 
 
 ## Esqueleto do código
 
-Ordem em que o jogo chama as peças comuns:
+Ordem em que o jogo chama as peças comuns. O molde já vem com tudo isto ligado, em `src/jogo.ts`:
 
 ```ts
 // ao abrir
@@ -238,7 +238,7 @@ const premio = registrar('<id>', valor, valeHoje ? DIA : null, { feito: n });
 texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(false);
 ```
 
-É um resumo. O código completo está em `jogos/resgate-no-temporal/src/jogo.ts`.
+É um resumo. O código completo está em `ferramentas/molde/jogo/src/jogo.ts`.
 
 ## Onde cadastrar
 
@@ -264,17 +264,15 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 | `ferramentas/testar/testar-site.mjs` | Página, aviso de licença e contagens |
 | `jogos/cadastro.ts` | **Comece aqui.** Nome, cor, onde funciona, unidade, metas, teto do recorde, peso, dicas e todos os textos do site e das telas |
 | `jogos/tutoriais.json` | Textos do tutorial |
-| `jogos/comum/album.ts` | `CONQUISTAS`, `lerValor`, `metaDaPartida`, convites e `fraseDoResultado` |
+| `jogos/comum/album.ts` | `CONQUISTAS`. As frases de meta e de convite saem do `verbo` e da `unidade` do cadastro |
 | `site/src/Creditos.tsx` | Crédito, se vier de outro jogo |
 
 Também precisam de atenção, mas o teste não cobra um por um:
 
-- `site/src/paginas/<Nome>.tsx`: a página, no molde de `ResgateNoTemporal.tsx`, com uma linha em `site/src/jogos.ts` e outra em `site/src/paginas.ts` (sem ela, a montagem para)
-- `site/src/hoje.ts`: o convite do desafio, se não for de corrida
+- `site/src/paginas/<Nome>.tsx`: a página, que o molde deixa em `jogos/<id>/Pagina.tsx`, com uma linha em `site/src/paginas.ts` (sem ela, a montagem para)
 - `servidor/ranking.ts`: o resultado impossível, em `suspeita`
-- `site/src/Palco.tsx` e `site/src/Ranking.tsx`: a frase da meta, se não for "faça tantos pontos"
+- `jogos/comum/conforto.ts`: a opção da pausa que mexe com luz ou movimento, em `DOS_JOGOS`
 - `jogos/comum/avatar.ts`, `site/src/pecas.tsx` e `ferramentas/imagens/desenhar-conquistas.mjs`: uma peça e um desenho por conquista (`testar-album.mjs` cobra)
-- `.gitignore`: as duas pastas geradas
 - `.github/workflows/testes.yml`: só se criar uma parte nova em `partes.mjs`
 - `public/licencas.txt` e `docs/originais/`
 - `CLAUDE.md`: o jogo e a regra de onde editar
@@ -303,7 +301,6 @@ Também precisam de atenção, mas o teste não cobra um por um:
 
 | # | Ideia | O que resolve | Tamanho |
 | --- | --- | --- | --- |
-| 2 | `npm run novo-jogo <id>`: cria pasta, telas, montagem, teste e ficha a partir de um modelo vazio | O começo de todo jogo é copiar e apagar | Médio |
 | 5 | Testar só o jogo alterado em cada PR, e todos na `main` | O teste cresce a cada jogo | Médio, com uns 8 jogos |
 | 6 | Esperas maiores nos testes do GitHub (as fotos já foram resolvidas na #144) | Falhas sem defeito atrasam a publicação | Pequeno |
 | 7 | Painel do dono com média, metade e melhor resultado por jogo, sem dado pessoal | Metas e conquistas lendárias ainda são estimativa | Médio |

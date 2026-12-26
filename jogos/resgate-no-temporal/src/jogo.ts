@@ -21,7 +21,7 @@ import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
-import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
@@ -164,7 +164,7 @@ function comecar() {
     if (encerrou && !META && !novo) $('texto').textContent = `Você encerrou antes do fim.${r.aBordo ? ` Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo.` : ' Quando quiser, tente de novo!'}`;
     $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo;
     const frase = fraseDoResultado('resgate-no-temporal', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
-    $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDoMar(n, DIA || null);
+    $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida('resgate-no-temporal', n, DIA || null);
     ranking.oferecer(n); mostrarTelas(); som.tone(784, .5); som.tone(1047, .7, .18);
   }
   function naTela() {
