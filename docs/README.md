@@ -32,6 +32,10 @@ Comece por aqui. Cada assunto mora em um lugar só; os outros documentos apontam
 | [fluxo-git.md](fluxo-git.md) | Tarefa, branch, commit, PR e versões | Mudar o processo |
 | [publicar.md](publicar.md) | Como o site vai ao ar | Mudar a hospedagem |
 | [testes-em-aparelhos.md](testes-em-aparelhos.md) | O que conferir em celular, computador e controle | Testar em um aparelho ou criar um recurso |
+| [analise-2026-12-24.md](analise-2026-12-24.md) | Decisões do dono sobre jogos e aparelhos, e teste do Blue Velocity e do Fuji Drift. Retrato daquele dia | Não atualizar |
+| [analise-site-2026-12-24.md](analise-site-2026-12-24.md) | Erros e sugestões do site em 24/12. Retrato daquele dia; boa parte já foi corrigida | Não atualizar |
+| [Jogos-de-IA-para-a-Jogarena.docx](Jogos-de-IA-para-a-Jogarena.docx) | Jogos abertos feitos com IA que poderiam entrar no site | Pesquisar jogos novos |
+| [PRODUCT.md](../PRODUCT.md) | Resumo do produto usado pela skill de design. É de 24/12, anterior ao ranking e aos outros jogos | Mudar o rumo do produto |
 | [analise-de-mercado.md](analise-de-mercado.md) | Concorrentes, licenças e regras no Brasil | Pesquisar algo novo |
 
 ## Regras
