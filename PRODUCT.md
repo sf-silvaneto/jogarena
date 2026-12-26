@@ -16,28 +16,38 @@ Todos os públicos, no Brasil. O dono do projeto não definiu uma faixa principa
 
 ## Product Purpose
 
-Portal de jogos grátis de navegador, em português. A primeira versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
+Portal de jogos grátis de navegador, em português, com quatro jogos no ar. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
 
 ## Positioning
 
-Competir com amigos, em português: todo mundo joga o mesmo mapa no desafio do dia, e o convite pelo WhatsApp leva o amigo ao mesmo mapa, com a onda que ele precisa passar.
+Competir com amigos, em português: todo mundo recebe o mesmo desafio do dia em cada jogo, e o convite pelo WhatsApp leva o amigo à mesma partida, com a marca que ele precisa passar.
 
-O ranking completa essa proposta, mas ainda não existe. Não o anuncie como pronto.
+O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ainda tem pouca gente: nenhum texto deve sugerir uma lista cheia.
 
 ## Operating Context
 
-- A pessoa pode chegar pela página inicial ou por um convite do WhatsApp, que abre direto no jogo.
+- A pessoa pode chegar pela página inicial, pela página de um jogo ou por um convite do WhatsApp, que abre direto no jogo.
 - O desafio do dia muda à meia-noite de Brasília e pode ser tentado quantas vezes a pessoa quiser.
-- Recorde, desafio do dia e tema ficam guardados só no aparelho.
+- Recordes, cartas, favoritos e escolhas ficam guardados no aparelho. Só vai para o servidor o que a pessoa manda: apelido, avatar e pontos, ao entrar no ranking, e uma cópia do progresso por 24 horas, ao criar um código para outro aparelho. A contagem de partidas não diz de quem são.
 - Site no ar: https://jogarena.pages.dev. Enviar para `main` publica na hora.
 
 ## Capabilities and Constraints
 
 **Existe hoje**
 
-- Um jogo pronto: Brasa, defesa de torre em 3D, com toque, teclado, mouse e controle. No controle, ainda é preciso clicar em Jogar para começar, por isso o site não anuncia controle. A pontuação é a onda alcançada.
-- Página inicial, página do Brasa, Sobre e página de erro.
-- Desafio do dia, convite pelo WhatsApp e modo claro e escuro.
+- Quatro jogos em 3D:
+
+| Jogo | O que é | O que pontua | Onde funciona |
+| --- | --- | --- | --- |
+| Brasa | Defesa de torre | Onda alcançada | Celular, computador e controle |
+| Poeira | Derrapagem na estrada de terra da serra | Pontos em uma volta | Celular, computador e controle |
+| Cerejeira Drift | Derrapagem em volta de um lago, com cenário realista | Pontos em uma volta | Computador e controle; baixa cerca de 90 MB |
+| Mar Bravo | Resgate de pescadores em um temporal | Pescadores levados ao farol | Celular, computador e controle |
+
+- Desafio do dia nos quatro jogos, cartas do mês, conquistas e avatar.
+- Ranking por jogo e geral, por dia, semana, mês e desde o começo.
+- Convite pelo WhatsApp, limite de tempo por dia, progresso em outro aparelho por código e modo claro e escuro.
+- Página de cada jogo, Sobre, Termos e Privacidade.
 
 **Limites**
 
@@ -46,7 +56,7 @@ O ranking completa essa proposta, mas ainda não existe. Não o anuncie como pro
 - Jogo, código ou arte de terceiros só entra com licença conferida e aviso em `public/licencas.txt`.
 - Cada jogo tem o próprio visual; o tema claro ou escuro vale só no portal.
 
-**Termos:** figurinha (cada jogo), álbum (a lista de jogos), Em breve (jogo que ainda não existe), desafio do dia, onda (etapa da partida no Brasa).
+**Termos:** figurinha (cada jogo), álbum (a lista de jogos), Em breve (jogo que ainda não existe), desafio do dia, partida livre (a que não vale carta nem ranking), carta (prêmio por vencer o desafio do dia ou uma conquista), onda (etapa da partida no Brasa).
 
 **Em aberto**
 
@@ -54,8 +64,8 @@ O ranking completa essa proposta, mas ainda não existe. Não o anuncie como pro
 - Nome Jogarena: falta conferir a marca no INPI, o domínio jogarena.com.br e o @ nas redes.
 - Meta de sucesso: há só uma sugestão no escopo, de 100 jogadores na primeira semana e 20 voltando em outro dia.
 - Mascote e logo: existem, mas não foram confirmados como definitivos.
-- Ranking, apelido e servidor: planejados, sem data.
-- Avaliação do ECA Digital e revisão jurídica da privacidade, antes de abrir o ranking.
+- Login com Google: pronto, mas pausado pelo dono.
+- Revisão jurídica da privacidade, dos termos e do ECA Digital: ainda não foi feita. É recomendada já, com o ranking aberto, e necessária antes do login.
 
 ## Brand Commitments
 
@@ -69,10 +79,11 @@ O mascote caramelo e o logo atuais podem ser revistos. O visual de hoje está de
 
 ## Evidence on Hand
 
-- Imagens do próprio Brasa em `public/img/`: capas e as cinco terras.
+- Imagens dos quatro jogos em `public/img/`, tiradas deles mesmos.
 - Créditos e licenças em `public/licencas.txt`.
 - **Não existem:** depoimentos, número de jogadores, notas, prêmios ou imprensa. Não invente.
-- **Ainda não testado:** celular de verdade, Safari e controle físico. Não prometa compatibilidade além do que foi conferido.
+- **Já testado pelo dono:** Brasa e Mar Bravo no celular dele; Brasa, Cerejeira Drift e Mar Bravo com controle.
+- **Ainda não testado:** iPhone, Safari, Android simples e Poeira com controle de verdade. Não prometa compatibilidade além do que foi conferido.
 
 ## Product Principles
 

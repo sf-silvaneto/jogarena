@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-25 | #109 | As dúvidas dizem "Não precisa de cadastro", e o resumo do produto conta os quatro jogos e o ranking |
 | 2026-12-25 | #107 | O teste do site tenta de novo quando o Chrome do GitHub não entrega a foto da tela, em vez de falhar à toa |
 | 2026-12-25 | #105 | Análises de 24/12, levantamento de jogos de IA e resumo do produto guardados no repositório |
 | 2026-12-25 | #102 | O GitHub confere os jogos originais a cada 7 dias e abre uma tarefa quando há novidade, sem aplicar nada; Cerejeira Drift comparado com o original rodando, até em 4K, sem perda visível |
