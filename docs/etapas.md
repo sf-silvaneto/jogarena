@@ -87,6 +87,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] "Jogar" abre o desafio até a pessoa vencer, ranking no menu e no desafio, e letras que seguem o navegador
 - [x] Tutorial curto na primeira partida, com a meta e a saída, e meta do dia à vista no Brasa
 - [x] Página inicial: "Jogar o desafio" e "Partida livre", álbum compacto no celular, festa e convite para quem vence tudo
+- [x] Mesmo menu de pausa nos quatro jogos, com Esc no computador, e setinha do mouse escondida na partida
 - [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade do Mar Bravo, depois que mais gente jogar
 - [ ] Mar Bravo: conferir o nome no INPI
 - [ ] Surfe original
