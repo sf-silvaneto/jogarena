@@ -198,7 +198,7 @@ try {
   ]);
   // Sem placa de video, as paginas do site usam um Chrome sem graficos, e os jogos, outro que imita a placa.
   // Em um so, a imitacao cai depois de muitas paginas: as fotos param de sair e os jogos nao abrem mais.
-  const abrirChrome = async (...graficos) => comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', ...graficos] : [] }));
+  const abrirChrome = async (...opcoes) => comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', ...opcoes] : opcoes.filter(o => o.startsWith('--blink')) }));
   nav = await abrirChrome('--disable-gpu');
   const paginas = [['/', 'inicio'], ['/jogos/defenda-o-fogo/', 'defenda-o-fogo'], ['/jogos/drift-na-serra/', 'drift-na-serra'], ['/jogos/drift-no-lago/', 'drift-no-lago'], ['/jogos/resgate-no-temporal/', 'resgate-no-temporal'], ['/sobre/', 'sobre'], ['/contato/', 'contato'], ['/denuncias/', 'denuncias'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
@@ -425,6 +425,8 @@ try {
   { const r = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); await r.route('**/assets/*.js', x => x.abort()); await r.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await r.locator('.painel .jogar').click(); await r.waitForURL(`**/jogar/defenda-o-fogo/#semente=${dia}&direto=1`, { timeout: 20000 }); await r.unroute('**/assets/*.js');
     await r.goto(base + '/ranking/'); exigir(await r.evaluate(() => { const t = () => parseFloat(getComputedStyle(document.body).fontSize), antes = t(); document.documentElement.style.fontSize = '32px'; return antes === 17 && t() === 34 && document.documentElement.scrollWidth <= innerWidth; }), 'a letra nao acompanha o tamanho escolhido no navegador'); await r.close(); }
+  // Letra em dobro nas opcoes do navegador, na tela mais estreita. So assim os cortes em em tambem mudam.
+  { const g = await abrirChrome('--disable-gpu', '--blink-settings=defaultFontSize=32'); try { for (const c of ['/', ...Object.keys(REGRAS).map(j => `/jogos/${j}/`)]) { const q = await g.newPage({ viewport: { width: 320, height: 640 } }); await q.goto(base + c); const [letra, largura] = await q.evaluate(() => [getComputedStyle(document.documentElement).fontSize, document.documentElement.scrollWidth]); exigir(letra === '32px' && largura <= 320, `${c}: com letra em dobro (${letra}), a pagina tem ${largura}px`); await q.close(); } } finally { await g.close(); } }
   // Quem ja jogou: comeca no proximo desafio, ve o vencido, os dias seguidos e as cartas, inclusive as de recordes antigos.
   const v = await nav.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   await v.addInitScript(d => { const l = localStorage; l['jogarena.ultimo'] = 'drift-na-serra'; l['defenda-o-fogo.recorde'] = '11'; l['drift-na-serra.desafio'] = `${d}:8123`; l['jogarena.album'] ??= JSON.stringify({ cartas: { onca: d }, dias: [d - 1, d], vencidos: 2, hoje: { dia: d, jogos: ['drift-na-serra'] }, meses: { [new Date(d * 86400000).toISOString().slice(0, 7).replace('-', '')]: 1 << new Date(d * 86400000).getUTCDate() - 1 } }); }, dia);
