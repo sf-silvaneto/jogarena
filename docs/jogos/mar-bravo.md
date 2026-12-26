@@ -92,7 +92,7 @@ O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até
 
 - Testar em um Android simples e em um iPhone. Se ficar lento, simplificar o mar (#7)
 - Ajustar duração, distância dos botes e velocidade depois que mais gente jogar
-- Céu do lado claro, vidros, pintura do barco e espuma ficaram piores que no original, por causa das imagens refeitas. Falta o dono decidir se refazemos ([comparação](../originais/storm-passage.md))
+- O céu, do lado da claridade, ficou pior que o do original. Falta o dono decidir se refazemos ([comparação](../originais/storm-passage.md))
 - Conferir o nome no INPI
 - Ajustar as metas do dia (4 a 7 pescadores) e das cartas (5, 10 e 16), que são estimativas. O piloto automático faz de 13 a 17
 
@@ -139,3 +139,4 @@ O teste é `ferramentas/testar-mar-bravo.mjs`. Na versão de teste, `__mar.robo(
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
 | 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Encerrar sempre à mão; setinha do mouse escondida no resgate |
+| 2026-12-25 | #115 | Metal do barco e espuma redesenhados em código: vidros claros, pintura limpa e espuma sem cara de teia. Abre cerca de 0,1 s mais devagar na primeira vez, no computador do dono |
