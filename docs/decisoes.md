@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: menu de pausa ao lado do jogo, com volume de 0 a 100% (#123)
+- **Decisão:** o menu do Esc fica de um lado, com a cor de cada jogo, e a partida parada aparece do outro. Uma faixa amarela marca o item escolhido, as opções viram chaves de liga e desliga, e o volume vai de 0 a 100%. O dono escolheu entre três desenhos: este, um cartão no meio e um painel duplo.
+- **Motivo:** no menu antigo os botões tinham quase o mesmo peso, opções pareciam ações e nada dizia como estava a partida. O dono pediu para ajustar o volume de 0 a 100%.
+- **Consequência:** substitui os níveis alto, médio e baixo; quem já tinha escolhido um deles continua com quase o mesmo volume, agora em 100%, 65% ou 40%. Em 0% o som fica desligado, e a tecla M volta ao volume de antes. Jogo novo usa `jogos/pausa.css`.
+
 ## 2026-12-25: nomes que dizem o que é cada jogo (#110)
 - **Decisão:** o dono escolheu Defenda o Fogo (era Brasa), Drift na Serra (era Poeira), Drift no Lago (era Cerejeira Drift) e Resgate no Temporal (era Mar Bravo). Substitui os nomes das decisões anteriores.
 - **Motivo:** quem chega precisa entender o jogo pelo nome.

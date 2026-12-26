@@ -104,3 +104,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, que abre até durante a carga; botão de pausa na tela; setinha do mouse escondida na corrida |
 | 2026-12-25 | #98 | Correção de tela preta trazida do original ([lado a lado](../originais/fuji-drift.md)) |
 | 2026-12-25 | #101 | Replay da própria volta depois do resultado, com câmera atrás, em volta e da pista |
+| 2026-12-26 | #123 | Menu de pausa redesenhado ao lado da corrida, com os pontos, a meta e volume de 0 a 100% |

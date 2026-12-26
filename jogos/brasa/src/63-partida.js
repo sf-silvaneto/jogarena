@@ -49,7 +49,9 @@ const TELA = (() => {
     const primeira = () => TUTORIAL.primeira(jogar, ALBUM.metaDaPartida('brasa', META, +HASH.seed === sementeDoDia() ? +HASH.seed : 0));
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
-    $('pausa').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); MENU.andar($('pausa'), e.key === 'ArrowDown' ? 1 : -1); } if (e.key !== 'p' && e.key !== 'P' && e.key !== 'Escape') e.stopPropagation(); });
+    $('pausa').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); MENU.andar($('pausa'), e.key === 'ArrowDown' ? 1 : -1); } if (!/^(p|m|escape)$/i.test(e.key)) e.stopPropagation(); });
+    let onde = ''; // so o mouse andando escolhe: parado, um menu que muda de altura nao troca o item
+    $('pausa').addEventListener('pointermove', e => { const antes = onde; onde = e.screenX + ',' + e.screenY; const b = e.pointerType === 'mouse' && antes && antes !== onde && e.target.closest('.p-lista > button, .p-lista > a'); if (b) b.focus({ preventScroll: true }); });
     RANK.init(); TEMPO.init(); TUTORIAL.init();
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);

@@ -34,7 +34,6 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#2c1209,#020308 65%);color:#ffd9a8;font:800 30px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;transition:opacity .35s}
 #load small{max-width:22em;color:#d8c9b4;font-weight:500;font-size:16px}#load.saiu{opacity:0}#load.falhou{z-index:5}
 #load i{position:relative;width:200px;height:8px;margin:18px 0;border-radius:4px;background:#3a2413;overflow:hidden}#load i::before{content:"";position:absolute;inset:0;width:45%;border-radius:4px;background:#ff8a3c;animation:carga 1.1s ease-in-out infinite alternate}@keyframes carga{to{transform:translateX(122%)}}@media(prefers-reduced-motion:reduce){#load i::before{animation-duration:4s}}
-#pausa #certeza,#pausa #sem-controle{max-width:16em;margin-bottom:6px;font-size:18px;font-weight:650;color:#ffd9a8}
 #load a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;color:#ffd9a8;font:650 17px/1 system-ui,sans-serif;letter-spacing:0;pointer-events:auto}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #tela{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(8vh + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#efe4cd;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:linear-gradient(#02030800 25%,#020308d9 78%)}
@@ -52,8 +51,13 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{display:flex;align-items:center;justify-content:center;width:max-content;min-width:200px;min-height:48px;margin:12px auto 0;padding:0 24px;border:2px solid #ffd9a8;border-radius:6px;color:#ffd9a8;font-size:17px;font-weight:650;text-decoration:none;touch-action:manipulation}@media(hover:hover){#desafiar:hover{background:#ffd9a822}}#desafiar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 #voltar{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:8px auto 0;padding:0 12px;color:#d8c9b4;font-size:16px;text-underline-offset:3px;touch-action:manipulation}#voltar:focus-visible{outline:3px solid #ffe2a0}
 @media(hover:hover){#jogar:hover{background:#ffa05c}}#jogar:active{background:#e8762b}#jogar:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
-#pausa{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:20px 24px 12px;border-radius:8px;background:#0a0c14f2;color:#efe4cd;font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#pausa[hidden],#pausa [hidden]{display:none!important}#pausa #esgotou{margin-bottom:6px;font-size:20px;font-weight:700;color:#ffd9a8}#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{box-sizing:border-box;min-width:220px;min-height:48px;padding:0 20px;border:2px solid #ffd9a8;border-radius:6px;background:none;color:#ffd9a8;font:650 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}@media(hover:hover){#mais-tempo:hover,#recomecar:hover,#encerrar:hover,#como-pausa:hover,#pausa #sair:hover{background:#ffd9a822}}#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}#pausa #sair{justify-content:center;text-decoration:none}#pausa h2{margin:0;color:#ffd9a8;font-size:26px;line-height:1.1}#pausa .par{margin:0}@media(hover:none){#pausa .so-teclado{display:none}}#pausa{max-height:calc(100% - 16px);overflow-y:auto}#pausa p{margin:0;font-size:14px;color:#c9bda6}
-#continuar{min-width:220px;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}@media(hover:hover){#continuar:hover{background:#ffa05c}}#continuar:active,#desafiar:active,#rk-entrar:active,#mais-tempo:active,#recomecar:active,#encerrar:active{transform:translateY(2px)}#pausa :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#pausa a{display:flex;align-items:center;min-height:44px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
+/* na pausa, o lado do mapa continua livre para arrastar e aproximar */
+@font-face{font-family:Londrina;src:url(londrina.woff2) format('woff2');font-weight:900;font-display:swap}
+:root{--pausa:#0a0c14;--pausa-meio:#0a0c14b8}
+/*__PAUSA__*/
+#pausa{pointer-events:none}#pausa>div{pointer-events:auto}
+#tela #tela-tempo{margin-top:4px;font-size:15px;color:#d8c9b4}
+#desafiar:active,#rk-entrar:active{transform:translateY(2px)}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0;outline-offset:3px}
 #tutorial{position:fixed;inset:0;z-index:4;overflow-y:auto;display:flex;padding:14px;background:#020308b3;color:#fff;font:500 16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;touch-action:pan-y}
 #tutorial[hidden]{display:none}
@@ -76,8 +80,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffe2a0
 #tt-sair{display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:4px auto -10px;padding:0 12px;color:#ffd9a8;text-underline-offset:3px;touch-action:manipulation}
 /* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
 body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
-#tutorial .forte,#como-jogar,#como-pausa,#vibra,#claroes,#som,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#vibra,#claroes,#som,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
-@media (max-height:470px){#pausa{flex-flow:row wrap;justify-content:center;gap:6px 14px;width:460px;padding:14px 18px 8px}#pausa p,#pausa #certeza,#pausa #sem-controle{flex:0 0 100%;max-width:none}#continuar,#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{min-height:46px;min-width:200px}#pausa h2,#pausa .so-teclado{display:none}#continuar,#mais-tempo,#recomecar,#encerrar,#como-pausa,#pausa #sair{order:-1}#pausa #esgotou,#pausa #certeza,#pausa #sem-controle{order:-2}}
+#tutorial .forte,#como-jogar,#som-inicio{touch-action:manipulation;cursor:pointer}#tutorial .forte{width:100%;min-height:52px;border:0;border-radius:6px;background:#ff8a3c;color:#1a0d05;font:750 19px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#tutorial .forte:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}#como-jogar,#som-inicio{min-height:44px;padding:0 12px;border:0;background:none;color:#ffd9a8;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px}.par{display:flex;justify-content:center;gap:4px;margin-top:8px}.par button:focus-visible{outline:3px solid #ffe2a0}
 @media (max-height:480px){#tela{padding-bottom:20px}#tela h1{font-size:56px}#tela p{margin-top:8px}#jogar{margin-top:12px;min-height:48px}#voltar{margin-top:2px}}
 </style>
 </head>
@@ -111,26 +114,27 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 <p id="tela-tempo" hidden></p>
 </div>
 </main>
-<section id="pausa" aria-label="Jogo pausado" hidden>
-<h2>Pausa</h2>
-<p class="so-teclado">Esc volta ao jogo</p>
-<p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-<p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-<p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
-<button id="continuar" type="button">Continuar</button>
-<button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
-<button id="recomecar" type="button">Recomeçar</button>
-<button id="encerrar" type="button">Encerrar partida</button>
-<button id="como-pausa" type="button">Como jogar</button>
-<div class="par">
-<button id="vibra" type="button" aria-pressed="true" hidden>Vibração ligada</button>
-<button id="claroes" type="button" aria-pressed="false">Clarões normais</button>
-<button id="som" type="button">Som</button>
-</div>
-<a id="sair" href="/">Sair para a Jogarena</a>
-<p id="sair-aviso">Se você sair, esta partida termina.</p>
-<p id="pausa-tempo"></p>
-</section>
+<section id="pausa" aria-label="Jogo pausado" hidden><div>
+  <div class="p-lista">
+    <h2>Pausa</h2>
+    <p id="pausa-estado" hidden></p>
+    <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+    <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
+    <p id="certeza" role="status" hidden>Encerrar esta partida? A onda em que você está fica guardada.</p>
+    <button id="continuar" type="button">Continuar</button>
+    <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+    <button id="recomecar" type="button">Recomeçar</button>
+    <button id="encerrar" type="button">Encerrar partida</button>
+    <button id="como-pausa" type="button">Como jogar</button>
+    <a id="sair" href="/">Sair para a Jogarena</a>
+  </div>
+  <div class="p-ajustes" role="group" aria-label="Opções">
+    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
+    <button id="claroes" class="p-chave" type="button" aria-pressed="false"><span>Clarões mais fracos</span></button>
+    <button id="vibra" class="p-chave" type="button" aria-pressed="true" hidden><span>Vibração</span></button>
+    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="sair-aviso">Se você sair, esta partida termina.</p><p id="pausa-tempo"></p></div>
+  </div>
+</div></section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
   <h2 id="tt-titulo">Como jogar</h2>
   <p id="tt-meta" hidden></p>

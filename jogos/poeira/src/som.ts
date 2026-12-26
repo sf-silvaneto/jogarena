@@ -2,7 +2,7 @@
 import { type Car, slip } from './nucleo/driving.ts';
 import { clamp, moisture, smooth, surface } from './nucleo/map.ts';
 import { afterfire } from './nucleo/powertrain.ts';
-import { comecaMudo, guardarMudo, proximoSom, volumeGeral } from '../../som-geral.ts';
+import { comecaMudo, volumeGeral } from '../../som-geral.ts';
 
 function voz(car: Car) {
   const veloz = Math.hypot(car.forward, car.sideways), rola = smooth(veloz, .8, 11), terra = surface(car.s) === 'Gravel';
@@ -42,9 +42,8 @@ export function criarSom() {
   return {
     ligar, apito,
     get mudo() { return mudo; },
-    /** Alto, medio, baixo e desligado, em roda. */
-    trocar() { mudo = proximoSom(mudo); if (ganho && ctx) ganho.gain.setTargetAtTime(.75 * volumeGeral(), ctx.currentTime, .03); if (!mudo) ligar(); },
-    alternar() { mudo = !mudo; guardarMudo(mudo); if (!mudo) ligar(); },
+    /** Mudou o volume ou o som desligado: o volume vem de volumeGeral. */
+    ajustar(sem: boolean) { mudo = sem; if (ganho && ctx) ganho.gain.setTargetAtTime(.75 * volumeGeral(), ctx.currentTime, .03); if (!mudo) ligar(); },
     atualizar(car: Car, ouvir: boolean) {
       if (!no) return;
       const agora = ouvir && !mudo && !document.hidden;

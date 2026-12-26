@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
-import { conferirMenu } from './menu-de-pausa.mjs';
+import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 
 const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
@@ -74,7 +74,7 @@ async function telas() { // aparelhos pequenos, em pe e deitados
     const { p, fim } = await abrir({ width: l, height: a }, true, '&direto=1'); await passar(p, 3.2);
     exigir((await estado(p)).fase === 'corrida', 'direto=1 nao comecou'); await p.evaluate(() => { __poeira.robo(26, true); }); await passar(p, .2);
     await conferirTela(p, `${l}x${a}`, PAINEL); await p.screenshot({ path: join(fotos, `poeira-tela-${l}.png`) });
-    await tocar(p, '#pausar'); await passar(p, .1); await p.locator('#pausa .miudo').last().scrollIntoViewIfNeeded(); await p.locator('#continuar').scrollIntoViewIfNeeded(); await fim();
+    await tocar(p, '#pausar'); await passar(p, .1); await p.locator('#pausa-tempo').scrollIntoViewIfNeeded(); await p.locator('#continuar').scrollIntoViewIfNeeded(); await fim();
   }
   // Girar no meio da corrida pausa, e o desenho acompanha o novo tamanho.
   const { p, fim } = await abrir({ width: 390, height: 844 }, true, '&direto=1'); await passar(p, 3.2); await p.setViewportSize({ width: 390, height: 780 }); await p.waitForTimeout(200); exigir(!(await estado(p)).pausado, 'a barra do navegador pausou a corrida');
@@ -120,8 +120,7 @@ async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do d
   const faltando = (s, limite = 15) => p.evaluate(([s, limite]) => { localStorage.setItem('jogarena.limite', limite); localStorage.setItem('jogarena.tempo', `${Math.floor((Date.now() - 3 * 3600000) / 86400000)}:${limite * 60 - s}:0`); __poeira.avancar(1 / 30); const e = document.getElementById('aviso-tempo'); return e && !e.hidden ? e.textContent : ''; }, [s, limite]);
   exigir(await faltando(600) === '', 'avisou cedo demais'); exigir(await faltando(299, 5) === '', 'limite de 5 avisou logo no comeco'); exigir(await faltando(299) === 'Faltam 5 minutos para o limite de hoje', 'nao avisou a 5 minutos'); await p.screenshot({ path: join(fotos, 'aviso-tempo.png') }); exigir(await faltando(55) === 'Falta 1 minuto para o limite de hoje', 'nao avisou a 1 minuto');
   // O som desligado aqui vale para os outros jogos.
-  await p.keyboard.press('p'); for (const t of ['médio', 'baixo', 'desligado']) { await p.click('#som'); exigir(await p.textContent('#som') === 'Som: ' + t, `volume: esperava ${t}, veio ${await p.textContent('#som')}`); } exigir(await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'o som desligado nao ficou guardado');
-  await p.keyboard.press('m'); exigir(await p.textContent('#som') === 'Som: baixo', 'a tecla M nao voltou ao volume de antes'); await p.keyboard.press('Control+m'); await p.keyboard.press('m'); exigir(await p.textContent('#som') === 'Som: desligado', 'a tecla M nao desligou'); await p.reload(); await p.waitForFunction(() => window.__poeira); await p.click('#jogar'); await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som voltou sozinho');
+  await p.keyboard.press('p'); await conferirVolume(p, exigir); await p.keyboard.press('Control+m'); await p.keyboard.press('m'); exigir(await p.textContent('#volume-valor') === '0%' && await p.evaluate(() => localStorage.getItem('jogarena.mudo')) === '1', 'a tecla M nao desligou'); await p.reload(); await p.waitForFunction(() => window.__poeira); await p.click('#jogar'); await p.keyboard.press('p'); exigir(await p.getAttribute('#som', 'aria-pressed') === 'false', 'o som voltou sozinho');
   await fim(); console.log('ok  poeira: recomecar, sair, tempo de verdade, avisos e som');
 }
 async function erro() { // erro no meio da volta guarda os pontos e explica

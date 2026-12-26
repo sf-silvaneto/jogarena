@@ -1,14 +1,28 @@
 // O que o menu de pausa do Poeira, do Cerejeira Drift e do Mar Bravo tem em comum. O do Brasa fica em 65-tempo.js e 66-controle.js.
-// Os quatro mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, as opções e Sair para a Jogarena.
+// Os quatro mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho fica em pausa.css.
+import './pausa.css'
+
 const $ = (id: string) => document.getElementById(id)!
 
-/** Setas para cima e para baixo andam pelos botões da pausa. O Enter já é do navegador. */
+/** Como está a partida e o que falta: o número em destaque, o que ele conta e a meta do dia, a do amigo ou o recorde. */
+export function mostrarEstado(numero: string, conta: string, meta: string): void {
+  const p = $('pausa-estado'), b = document.createElement('b'), s = document.createElement('span')
+  b.textContent = numero; s.textContent = meta
+  p.replaceChildren(b, ` ${conta}`, s); p.hidden = false
+}
+/** A segunda linha do estado. deHoje: a meta é a do desafio de hoje. */
+export const linhaDaMeta = (meta: string, deHoje: boolean, recorde: string): string => meta ? `${deHoje ? 'Meta de hoje' : 'Meta'}: ${meta}` : recorde && `Seu recorde: ${recorde}`
+
+/** Setas para cima e para baixo andam pelos botões da pausa. O Enter já é do navegador, e as setas para os lados mudam o volume. */
 export function setasNaPausa() {
+  // O item embaixo do mouse ganha a faixa, como no teclado. Só com o mouse andando: parado, um menu que muda de altura não troca a escolha.
+  let onde = ''
+  $('pausa').addEventListener('pointermove', e => { const antes = onde; onde = `${e.screenX},${e.screenY}`; if (e.pointerType === 'mouse' && antes && antes !== onde) (e.target as HTMLElement).closest<HTMLElement>('.p-lista > button, .p-lista > a')?.focus({ preventScroll: true }) })
   addEventListener('keydown', e => {
     const passo = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, tutorial = document.getElementById('tutorial')
     if (!passo || $('pausa').hidden || (tutorial && !tutorial.hidden)) return
     e.preventDefault()
-    const l = [...$('pausa').querySelectorAll<HTMLElement>('button, a[href]')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement as HTMLElement)
+    const l = [...$('pausa').querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement as HTMLElement)
     l[i < 0 ? 0 : (i + passo + l.length) % l.length]?.focus()
   })
 }

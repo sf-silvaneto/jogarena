@@ -608,8 +608,11 @@ button.sair{display:inline-flex;background:none;font:inherit;font-size:16px;text
 #meta { margin: 4px 0; font-size: 15px; font-weight: 700; }
 
 /* menu de pausa */
-#pausa { z-index: 4; } /* tambem abre por cima da carga da pista */
-#pausa .so-teclado { margin-top: 2px; color: #c1d5dc; font-size: 15px; }
+@font-face { font-family: Londrina; src: url('../../../node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+:root { --pausa: #0d2127; --pausa-meio: #0d2127b8; }
+#pausa { z-index: 4; }
+/* na pausa, o menu ja diz os pontos e a meta */
+body:has(#pausa:not([hidden])) :is(#pausar, #lap-hud, #speedometer, #north) { visibility: hidden; } /* tambem abre por cima da carga da pista */
 #pausar { position: absolute; top: 30px; right: 104px; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 8px; background: #0d212799; color: #fff; }
 #pausar:hover { background: #0d2127; }
 #pausar svg { width: 20px; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }

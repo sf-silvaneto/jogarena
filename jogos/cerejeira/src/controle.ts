@@ -1,5 +1,6 @@
 // Controle nas telas: direcional escolhe, A confirma, B volta e Start pausa.
 import { vigiarQueda } from '../../controle-caiu.ts'
+import { passoNoVolume } from '../../som-geral.ts'
 import { $ } from './telas.ts'
 
 export const naCorrida = { pausar() {}, continuar() {}, pista() {}, fecharTutorial() {}, sairDoReplay() {}, pular(_segundos: number) {} }
@@ -39,13 +40,14 @@ export function vigiarControle() {
       if (novo14 || novo15) return naCorrida.pular(novo15 ? 5 : -5)
       if (fecha) return naCorrida.sairDoReplay()
     }
+    if (passoNoVolume(Number(novo15) - Number(novo14))) return
     if (!passo && !confirma && !fecha && !pausa) return
     document.body.dataset.controle = ''
     if (agora - desde < 500) return // ninguem pula o resultado sem querer
     if (tela.id === 'tutorial' && fecha) return naCorrida.fecharTutorial()
     if (tela.id === 'pausa' && (pausa || fecha)) return naCorrida.continuar()
     // O navegador pode barrar a abertura do WhatsApp pelo controle.
-    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href]')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank')
+    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank')
     const i = l.indexOf(document.activeElement as HTMLElement)
     if (passo) l[(Math.max(0, i) + passo + l.length) % l.length]?.focus()
     else if (confirma) (l[i] ?? l[0])?.click()

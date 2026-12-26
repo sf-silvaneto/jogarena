@@ -112,19 +112,23 @@
     <div id="north" aria-hidden="true"><b>N</b><svg viewBox="0 0 32 32"><path d="M16 1 5 29 16 22Z" fill="#fff" /><path d="M16 1 27 29 16 22Z" fill="#ffb632" /></svg></div>
     <div id="loading" role="status" hidden><p>Preparando a pista…</p></div>
 
-    <section id="pausa" class="folha" aria-label="Jogo pausado" hidden><div>
-      <h2>Pausa</h2>
-      <p class="so-teclado">Esc volta ao jogo</p>
-      <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-      <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-      <button id="continuar" class="forte" type="button">Continuar</button>
-      <button id="mais-tempo" class="forte" type="button" hidden>Mais 5 minutos</button>
-      <button id="recomecar" class="fraco" type="button">Recomeçar a volta</button>
-      <button id="encerrar" class="fraco" type="button">Encerrar corrida</button>
-      <button id="como-pausa" class="fraco" type="button">Como jogar</button>
-      <button id="som" class="fraco" type="button" aria-pressed="true">Som</button>
-      <a class="fraco" href="/">Sair para a Jogarena</a>
-      <p id="pausa-tempo" class="miudo"></p>
+    <section id="pausa" aria-label="Jogo pausado" hidden><div>
+      <div class="p-lista">
+        <h2>Pausa</h2>
+        <p id="pausa-estado" hidden></p>
+        <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
+        <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
+        <button id="continuar" type="button">Continuar</button>
+        <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
+        <button id="recomecar" type="button">Recomeçar a volta</button>
+        <button id="encerrar" type="button">Encerrar corrida</button>
+        <button id="como-pausa" type="button">Como jogar</button>
+        <a id="sair" href="/">Sair para a Jogarena</a>
+      </div>
+      <div class="p-ajustes" role="group" aria-label="Opções">
+        <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
+        <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="pausa-tempo"></p></div>
+      </div>
     </div></section>
     <section id="fim" class="folha" aria-label="Resultado" hidden><div>
       <h2 id="titulo"></h2>

@@ -35,7 +35,7 @@ function album() {
 
 // Efeito de passar o mouse fica preso depois do toque no celular: so pode existir em aparelho com mouse.
 function semToquePreso() {
-  for (const p of ['site/src/site.css', 'jogos/ranking.css', 'jogos/poeira/src/jogo.css', 'jogos/mar-bravo/src/jogo.css', 'jogos/brasa/src/shell.html']) {
+  for (const p of ['site/src/site.css', 'jogos/ranking.css', 'jogos/pausa.css', 'jogos/poeira/src/jogo.css', 'jogos/mar-bravo/src/jogo.css', 'jogos/brasa/src/shell.html']) {
     let css = readFileSync(join(raiz, p), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); if (p.endsWith('.html')) css = css.match(/<style>([\s\S]*?)<\/style>/)[1];
     const pilha = [];
     for (const [, antes, sinal] of css.matchAll(/([^{}]*)([{}])/g)) {

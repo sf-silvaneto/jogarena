@@ -5,7 +5,7 @@ import { criarRanking } from '../../ranking.ts'
 import * as T from 'three'
 import { chaseCamera, drivingPose, renderCar } from './chase.ts'
 import { circuit, driftAngle, Lap, maxTicks } from './competition.ts'
-import { encerrarComCerteza, esconderSeta } from '../../menu-de-pausa.ts'
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado } from '../../menu-de-pausa.ts'
 import { lerControle, naCorrida } from './controle.ts'
 import { daylight, sunDirection, villageLight } from './daylight.ts'
 import { drive, slip, spawn, step, type Input } from './driving.ts'
@@ -202,6 +202,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       $('encerrar').hidden = false
       $('mais-tempo').hidden = !esgotou || !podePedirMais()
       $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.'
+      mostrarEstado(numero(lap.points), 'pontos nesta volta', linhaDaMeta(META || DIA ? lerValor('cerejeira', META ? META + 1 : DESAFIO.meta) : '', !META && DIA === diaDeHoje(), recorde > 0 ? lerValor('cerejeira', recorde) : ''))
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
     } else if (fase === 'fim') $($('de-novo').hidden ? 'fim-sair' : 'de-novo').focus({ preventScroll: true })
   }

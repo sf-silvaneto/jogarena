@@ -18,7 +18,7 @@ import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarRanking } from '../../ranking.ts';
-import { encerrarComCerteza, esconderSeta, setasNaPausa } from '../../menu-de-pausa.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNaPausa } from '../../menu-de-pausa.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
@@ -26,7 +26,7 @@ import { vigiarQueda } from '../../controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo } from '../../aviso-de-tempo.ts';
 import { pararComAviso, protegerQuadro } from '../../erro-no-meio.ts';
 import { criarSubida, LISO } from '../../nitidez.ts';
-import { comecaMudo, guardarMudo, ligarBotoesDeSom, proximoSom, volumeGeral } from '../../som-geral.ts';
+import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../poeira/src/tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -173,6 +173,7 @@ function comecar() {
     $('dica').textContent = cmd.temControle ? 'Analógico vira o barco, gatilho direito acelera.' : cmd.toque ? 'O barco anda sozinho. Você só vira.' : 'Setas ou WASD levam o barco.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, quem já chegou ao farol continua contando.'; opcoes();
+      const salvos = partida?.salvos ?? 0; mostrarEstado(String(salvos), salvos === 1 ? 'pescador no farol' : 'pescadores no farol', linhaDaMeta(ALVO ? pescadores(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? pescadores(recorde) : ''));
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
@@ -187,7 +188,7 @@ function comecar() {
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
   setasNaPausa();
-  ligarBotoesDeSom({ get mudo() { return som.silent; }, trocar() { som.set(proximoSom(som.silent), volumeGeral()); if (jogando()) som.unlock(); }, alternar() { som.set(!som.silent, volumeGeral()); guardarMudo(som.silent); if (jogando()) som.unlock(); } });
+  ligarSom({ get mudo() { return som.silent; }, ajustar(mudo) { som.set(mudo, volumeGeral()); if (jogando()) som.unlock(); } });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
@@ -207,11 +208,12 @@ function comecar() {
     const b = cmd.botoes(dt), el = tutorial.aberto ? $('tutorial') : !$('pausa').hidden ? $('pausa') : !$('tela').hidden ? $('tela') : null;
     if (el !== telaAberta) { telaAberta = el; desde = 0; } desde += dt;
     if (!el) { if (b.pausa) pausar(true); return; }
+    if (passoNoVolume(b.lado)) return;
     if (!b.passo && !b.confirma && !b.fecha && !b.pausa) return;
     document.body.dataset.controle = ''; if (desde < .5) return;
     if (el.id === 'tutorial' && b.fecha) { tutorial.fechar(); return; }
     if (el.id === 'pausa' && (b.pausa || b.fecha)) { pausar(false); return; }
-    const l = [...el.querySelectorAll<HTMLElement>('button, a[href]')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
+    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
     if (b.passo) l[(Math.max(0, i) + b.passo + l.length) % l.length].focus(); else if (b.confirma) (l[i] ?? l[0]).click();
   }
   addEventListener('pointerdown', () => { delete document.body.dataset.controle; if (jogando()) $('toque').hidden = !cmd.toque; }, true);

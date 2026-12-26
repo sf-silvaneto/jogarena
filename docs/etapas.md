@@ -88,6 +88,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Tutorial curto na primeira partida, com a meta e a saída, e meta do dia à vista no Brasa
 - [x] Página inicial: "Jogar o desafio" e "Partida livre", álbum compacto no celular, festa e convite para quem vence tudo
 - [x] Mesmo menu de pausa nos quatro jogos, com Esc no computador, e setinha do mouse escondida na partida
+- [x] Menu de pausa redesenhado ao lado da partida, com a meta, e volume de 0 a 100% (#123)
 - [x] Pasta dos jogos originais, com aviso de novidades e comparação do Fuji Drift
 - [x] Replay da própria volta no Cerejeira Drift
 - [x] Nomes que dizem o jogo: Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, no lugar de Brasa, Poeira, Cerejeira Drift e Mar Bravo

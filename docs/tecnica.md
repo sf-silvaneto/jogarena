@@ -10,13 +10,14 @@ O que é comum ao site e aos jogos. O código de cada jogo está na ficha dele: 
 | `album.ts` | Desafio do dia, cartas e conquistas | Os jogos e o site |
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
 | `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Drift na Serra, Drift no Lago e Resgate no Temporal |
-| `som-geral.ts` | Volume, som desligado e tecla M, iguais em todos | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `som-geral.ts` | Volume de 0 a 100%, som desligado e tecla M, iguais em todos | Os quatro |
 | `volta.ts` | Medalhas, porcentagem da volta e aviso do tempo máximo | Drift na Serra e Drift no Lago |
 | `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Os quatro; Defenda o Fogo recebe pela montagem |
 | `contar.ts` | Avisar o servidor que uma partida começou | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
 | `menu-de-pausa.ts` | Setas no menu de pausa, "Encerrar mesmo?" e setinha do mouse escondida na partida | Drift na Serra, Drift no Lago e Resgate no Temporal; Defenda o Fogo faz o mesmo menu no código dele |
+| `pausa.css` | O desenho do menu de pausa: lista, volume, chaves e telas de celular. Cada jogo só escolhe a cor, em `--pausa` | Os quatro; em Defenda o Fogo entra na montagem |
 | `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
 | `nitidez.ts` | Quando devolver a nitidez tirada para o jogo andar liso | Drift na Serra e Resgate no Temporal; Defenda o Fogo faz algo parecido no código dele |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Drift na Serra, Drift no Lago e Resgate no Temporal |

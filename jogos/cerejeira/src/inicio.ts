@@ -7,7 +7,7 @@ import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
 import { setasNaPausa } from '../../menu-de-pausa.ts'
-import { ligarBotoesDeSom } from '../../som-geral.ts'
+import { ligarSom } from '../../som-geral.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
 import { $, avisar, DESAFIO, DIA, HASH, META, numero } from './telas.ts'
 
@@ -91,7 +91,7 @@ function comecar() {
     void jogar()
   })
   for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })))
-  ligarBotoesDeSom(som)
+  ligarSom(som)
   setasNaPausa()
   // Enquanto a pista carrega, o Esc ja abre o menu, com o que da para fazer sem a corrida. Depois, quem cuida e o jogo.ts.
   const carregando = (): boolean => comecou && !carga.hidden && !tutorial.aberto

@@ -22,8 +22,9 @@ const TEMPO = (() => {
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
     $('certeza').hidden = !certeza; $('certeza').textContent = (certeza === 'recomecar' ? 'Recomeçar do zero?' : 'Encerrar esta partida?') + ' A onda em que você está fica guardada.';
+    const e = $('pausa-estado'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = 'Onda ' + waveNumber(); s.textContent = G.alvo ? (META ? 'Meta' : 'Meta de hoje') + ': onda ' + G.alvo : G.best > 1 ? 'Seu recorde: onda ' + G.best : ''; e.replaceChildren(b, s); e.hidden = !!certeza;
     $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = !!certeza; $('recomecar').hidden = aviso || certeza === 'encerrar'; $('encerrar').hidden = certeza === 'recomecar';
-    $('som').hidden = $('claroes').hidden = !!certeza; $('vibra').hidden = !!certeza || !UI.podeVibrar();
+    document.querySelector('#pausa .p-ajustes').hidden = !!certeza; $('vibra').hidden = !UI.podeVibrar();
     $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida'; $('recomecar').textContent = certeza ? 'Sim, recomeçar' : 'Recomeçar';
   }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.

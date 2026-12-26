@@ -165,3 +165,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #93 | Meta do dia no painel durante a partida, "Recorde" só para quem já tem um, e tutorial curto com saída na primeira partida |
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Recomeçar; as setas andam nele, e sair da tela cheia com Esc também pausa |
 | 2026-12-25 | #98 | Commit de partida do original identificado |
+| 2026-12-26 | #123 | Menu de pausa redesenhado ao lado do mapa, com a onda, a meta e volume de 0 a 100% |

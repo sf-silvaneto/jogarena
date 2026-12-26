@@ -1,5 +1,5 @@
 @font-face{font-family:Londrina;src:url('../../../node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2') format('woff2');font-weight:900;font-display:swap}
-:root{--roxo:#2b0f3a;--ipe:#ffc933;--goiaba:#d41f4c;--papel:#fff6e0;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+:root{--pausa:#2b0f3a;--pausa-meio:#2b0f3ab8;--roxo:#2b0f3a;--ipe:#ffc933;--goiaba:#d41f4c;--papel:#fff6e0;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box}
 html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#e9b98f;color:#fff;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -48,18 +48,12 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 .pedais .gasto{opacity:.45}
 
 /* telas */
-#tela,#pausa{position:fixed;inset:0;display:flex;overflow-y:auto;padding:var(--c) var(--d) var(--b) var(--e);text-align:center}
+#tela{position:fixed;inset:0;display:flex;overflow-y:auto;padding:var(--c) var(--d) var(--b) var(--e);text-align:center}
 #tela{background:linear-gradient(#2b0f3a00 12%,#2b0f3aeb 74%)}
-#pausa{background:#2b0f3ab3}
 #tela>div{width:100%;max-width:27em;margin:auto auto 2vh}
-#pausa>div{width:min(100%,23em);margin:auto;padding:22px 22px 14px;border-radius:20px;background:var(--roxo)}
 #tela h1{margin:0;color:var(--ipe);text-wrap:balance;font-size:clamp(66px,16vmin,130px);line-height:.85;text-shadow:0 4px 0 #2b0f3a}
 #tela h1.fim{font-size:clamp(50px,13vmin,72px)}
-#tela p,#pausa p{margin:12px 0 0;text-wrap:balance}
-#pausa #esgotou,#pausa #sem-controle{font-weight:700}
-#pausa h2{margin:0;font-size:30px;line-height:1.1}
-#pausa .so-teclado{margin-top:2px;font-size:15px;opacity:.85}
-@media(hover:none){#pausa .so-teclado{display:none}}
+#tela p{margin:12px 0 0;text-wrap:balance}
 #recorde{color:var(--ipe);font-weight:700}
 #proxima{margin-top:8px}
 .miudo,#dica,#tela-tempo{color:#e9d6ee;font-size:15px}
@@ -73,12 +67,6 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
 @media(hover:hover){.fraco:hover{background:#ffe9b822}}
 .forte:active,.fraco:active{transform:translateY(2px)}
 #tela .forte{margin-top:18px}
-.opcoes{display:flex;gap:10px;margin-top:16px}
-.opcoes button{flex:1;min-height:48px;padding:4px 8px;border:0;border-radius:12px;background:#4a2566;color:#fff;font:650 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer;touch-action:manipulation}
-.opcoes button::after{content:": não"}
-.opcoes [aria-pressed=true]{background:#ffe9b8;color:var(--roxo)}
-.opcoes [aria-pressed=true]::after{content:": sim"}
-.opcoes #som::after{content:none}
 .link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 12px;color:#ffe9b8;text-underline-offset:3px;touch-action:manipulation}
 :focus{outline:none}
 :focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
@@ -101,7 +89,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-family:Londrina,Impact,"Ari
   #tela h1{font-size:50px}#tela h1.fim{font-size:48px}
   #tela p{margin-top:6px}#tela .forte{margin-top:10px;min-height:50px}.fraco{margin-top:8px;min-height:46px}
   #tela #dica{display:none}
-  #pausa>div{padding:12px 16px 6px}.forte,#pausa .fraco{min-height:46px;margin-top:6px}.opcoes{margin-top:8px}#pausa .miudo{margin-top:4px;font-size:14px}
+  .forte,.fraco{min-height:46px;margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){#recado{transition:none}}
 
@@ -134,14 +122,8 @@ button.link{border:0;background:none;font:inherit;text-decoration:underline;curs
 #meta{position:absolute;left:var(--e);top:calc(var(--c) + 50px);margin:0;font-size:15px;font-weight:700;text-shadow:0 1px 3px #2b0f3a}
 .com-toque #meta{top:calc(var(--c) + 94px)}
 
-/* pausa em tela baixa: dois botoes por linha, e as opcoes no fim. Estreita, para nao ficar embaixo do dedo que tocou em Pausar */
-@media(max-height:480px) and (min-width:560px){
-  #pausa>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;width:min(100%,26em)}
-  #pausa>div>*{grid-column:1/-1;max-width:none;margin:0!important}
-  #pausa>div>.fraco{grid-column:auto}
-  #pausa :is(.opcoes,.miudo){order:1}
-  #pausa h2,#pausa .so-teclado{display:none}
-}
 /* na partida, a setinha do mouse some; o botao de pausa lembra a tecla */
 .sem-seta,.sem-seta *{cursor:none!important}
 @media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+/* na pausa, o menu ja diz os pontos e a meta */
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}

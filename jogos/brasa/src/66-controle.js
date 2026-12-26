@@ -6,7 +6,7 @@ const MENU = (() => {
   /** A tela que esta na frente do jogo, ou null. */
   T.tela = () => ['tutorial', 'tela', 'pausa'].map($).find(e => !e.hidden) || null;
   // Links que abrem outra aba ficam de fora: sem toque ou clique, o navegador bloqueia.
-  const opcoes = el => [...el.querySelectorAll('button, a[href]')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
+  const opcoes = el => [...el.querySelectorAll('button, a[href], #volume')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
   const principal = lista => ['tt-ok', 'jogar', 'continuar', 'mais-tempo', 'encerrar', 'voltar'].map($).find(e => lista.includes(e)) || lista[0];
   /** passo: -1, 0 ou 1. Quem aperta botoes sem parar no fim da partida nao pula o resultado: a tela espera meio segundo. */
   T.usar = (el, dt, { passo, confirma, fecha }) => {

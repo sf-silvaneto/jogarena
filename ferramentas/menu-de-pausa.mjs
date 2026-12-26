@@ -1,8 +1,19 @@
 // O mesmo menu em todos os jogos: Esc abre e fecha, as setas andam, Encerrar pergunta antes. O Brasa confere o dele em testar-brasa.mjs.
 export const ORDEM = 'continuar,recomecar,encerrar,como-pausa';
 /** Os botoes a vista, na ordem da tela, e o nome da saida. */
-export const lerMenu = p => p.evaluate(() => { const l = [...document.querySelectorAll('#pausa button, #pausa a')].filter(e => e.checkVisibility()); return { ids: l.slice(0, 4).map(e => e.id).join(), saida: l.at(-1)?.textContent, foco: document.activeElement.id }; });
+export const lerMenu = p => p.evaluate(() => { const l = [...document.querySelectorAll('#pausa button, #pausa a')].filter(e => e.checkVisibility()); return { ids: l.slice(0, 4).map(e => e.id).join(), saida: l[4]?.textContent, foco: document.activeElement.id }; });
 const seta = p => p.evaluate(() => ['body', 'canvas', '#pausar', '#continuar'].map(s => getComputedStyle(document.querySelector(s)).cursor));
+/** O volume vai de 0 a 100%, pelo teclado e pelo toque; o zero desliga, e a tecla M volta ao de antes. Com a pausa aberta. */
+export async function conferirVolume(p, exigir) {
+  const ler = () => p.evaluate(() => [document.getElementById('volume').value, document.getElementById('volume-valor').textContent, document.getElementById('som').getAttribute('aria-pressed'), document.getElementById('som-inicio').textContent, localStorage.getItem('jogarena.volume'), localStorage.getItem('jogarena.mudo')].join());
+  const ver = async (certo, quando) => { const v = await ler(); exigir(v === certo, `volume ${quando}: esperava ${certo}, veio ${v}`); };
+  await p.focus('#volume'); await p.keyboard.press('Home'); await p.keyboard.press('End'); await ver('100,100%,true,Som: 100%,100,0', 'no fim'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await ver('90,90%,true,Som: 90%,90,0', 'com a seta');
+  await p.keyboard.press('Home'); await ver('0,0%,false,Som: desligado,90,1', 'no zero'); await p.keyboard.press('m'); await ver('90,90%,true,Som: 90%,90,0', 'com M'); await p.click('#som'); await ver('0,0%,false,Som: desligado,90,1', 'no botao');
+  // O mouse andando escolhe; parado, um aviso que empurra a lista nao troca a escolha.
+  const r = await p.locator('#sair').boundingBox(), x = r.x + 60; await p.mouse.move(x, r.y + 5); await p.mouse.move(x, r.y + 9); const foco = () => p.evaluate(() => document.activeElement.id); exigir(await foco() === 'sair', 'o mouse nao escolhe o item: ' + await foco());
+  await p.focus('#continuar'); await p.evaluate(() => { document.getElementById('pausa-estado').style.marginTop = '60px'; }); await p.waitForTimeout(250); const ficou = await foco(); await p.evaluate(() => { document.getElementById('pausa-estado').style.marginTop = ''; }); exigir(ficou === 'continuar', 'o menu mudou de altura e a escolha pulou para ' + ficou);
+  const b = await p.locator('#volume').boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await ver('50,50%,true,Som: 50%,50,0', 'no meio da barra');
+}
 export async function conferirMenu(p, pausado, exigir) {
   exigir((await seta(p)).every(c => c === 'none'), 'a setinha do mouse aparece durante a partida');
   await p.keyboard.press('Escape'); await p.locator('#pausa').waitFor({ timeout: 5000 }).catch(() => { throw new Error('Esc nao abre o menu de pausa'); });

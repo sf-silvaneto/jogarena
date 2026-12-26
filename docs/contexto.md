@@ -59,7 +59,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 | `<jogo>.recorde`, `<jogo>.desafio`, `<jogo>.tutorial` | Melhor resultado, resultado do dia, tutorial já visto |
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
-| `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado e volume, para todos os jogos, e tema |
+| `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado, volume (número de 5 a 100) e tema, para todos os jogos |
 | `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
 | `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
