@@ -6,14 +6,14 @@ import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
-import { setasNaPausa } from '../../menu-de-pausa.ts'
+import { setasNasTelas } from '../../menu-de-pausa.ts'
 import { ligarSom } from '../../som-geral.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
 import { $, avisar, DESAFIO, DIA, HASH, META, numero } from './telas.ts'
 
 // O iPad pode se apresentar como Mac.
 const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-const mapa = $('map'), aerea = $('aerial'), marca = $('marker'), carga = $('loading'), comandos = $<HTMLDetailsElement>('comandos')
+const mapa = $('map'), aerea = $('aerial'), marca = $('marker'), carga = $('loading')
 const som = sound()
 const tutorial = criarTutorial('cerejeira', () => lerControle() ? 'controle' : 'teclado')
 const parar = new AbortController()
@@ -57,9 +57,9 @@ function mostrarMapa() {
   foto.src = new URL('../assets/mapa.webp', import.meta.url).href
   traco.setAttribute('viewBox', `0 0 ${mapWidth} ${mapHeight}`)
   traco.querySelector('polyline')!.setAttribute('points', course.map(p => p.x + ',' + p.y).join(' '))
-  comandos.open = innerWidth > 900 && innerHeight > 580
   document.body.classList.add('mapping')
   mapa.hidden = false
+  $('jogar').focus({ preventScroll: true })
   escolher(largada)
   let escala = 1
   new ResizeObserver(() => {
@@ -87,12 +87,12 @@ function comecar() {
   if (fim) { $('jogar').hidden = true; $('peso').textContent = `${fraseDoTempo()} O limite de hoje acabou. Até amanhã!` }
   $('jogar').addEventListener('click', jogar)
   addEventListener('keydown', e => {
-    if (comecou || e.key !== 'Enter' || e.repeat || (e.target instanceof Element && e.target.closest('a, button, summary'))) return
+    if (comecou || e.key !== 'Enter' || e.repeat || (e.target instanceof Element && e.target.closest('a, button'))) return
     void jogar()
   })
   for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })))
   ligarSom(som)
-  setasNaPausa()
+  setasNasTelas()
   // Enquanto a pista carrega, o Esc ja abre o menu, com o que da para fazer sem a corrida. Depois, quem cuida e o jogo.ts.
   const carregando = (): boolean => comecou && !carga.hidden && !tutorial.aberto
   const menu = (abrir: boolean) => {

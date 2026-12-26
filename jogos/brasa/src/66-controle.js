@@ -21,7 +21,7 @@ const MENU = (() => {
     else if (el.id === 'pausa' && lista.includes($('continuar'))) $('continuar').click();
   };
   /** Setas do teclado. */
-  T.andar = (el, passo) => { const l = opcoes(el), i = l.indexOf(document.activeElement); (i < 0 ? principal(l) : l[(i + passo + l.length) % l.length]).focus(); };
+  T.andar = (el, passo) => { const l = [...el.querySelectorAll('button, a[href], #volume, #rk-nome')].filter(e => e.offsetParent !== null), i = l.indexOf(document.activeElement); if (l.length < 2) return false; (i < 0 ? principal(l) : l[(i + passo + l.length) % l.length]).focus(); return true; };
   T.fechou = () => { aberta = null; };
   window.addEventListener('pointerdown', () => { delete document.body.dataset.controle; }, true);
   return T;

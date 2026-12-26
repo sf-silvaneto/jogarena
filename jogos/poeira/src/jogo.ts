@@ -10,7 +10,7 @@ import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
-import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNaPausa } from '../../menu-de-pausa.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../menu-de-pausa.ts';
 import { ligarSom, passoNoVolume } from '../../som-geral.ts';
 import { criarSom } from './som.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
@@ -169,7 +169,7 @@ function comecar() {
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(); });
-  setasNaPausa();
+  setasNasTelas();
   $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('poeira.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
   ligarSom(som);
   addEventListener('keydown', e => {

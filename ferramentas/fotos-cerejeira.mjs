@@ -14,7 +14,7 @@ const fotos = [
 try {
   const p = await nav.newPage({ viewport: { width: 960, height: 640 } });
   await p.goto(base + '#direto=1'); await p.waitForFunction(() => window.__cerejeira && document.getElementById('loading').hidden, null, { timeout: 90000 });
-  await p.addStyleTag({ content: 'header,#lap-hud,#speedometer,#north,#pausar,.folha{display:none!important}' });
+  await p.addStyleTag({ content: 'header,#lap-hud,#speedometer,#north,#pausar,#tela,#fim,#aviso{display:none!important}' });
   for (const [nome, width, height, s, ...foto] of fotos) {
     await p.setViewportSize({ width, height });
     await p.evaluate(([s, giro, alt, perto]) => {

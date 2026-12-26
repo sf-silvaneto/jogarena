@@ -44,8 +44,8 @@ exigir(!a.includes('</script') && !b.includes('</script'), 'o codigo nao pode co
 // Confere a sintaxe: sem isto, um erro de digitacao iria ao ar sem aviso.
 new Script(a, { filename: 'three' }); new Script(b, { filename: 'brasa' });
 const pagina = ler(join(jogo, 'src', 'shell.html'));
-for (const m of ['/*__THREE__*/', '/*__GAME__*/', '/*__PAUSA__*/']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
-const html = pagina.replace('/*__PAUSA__*/', () => ler(join(raiz, 'jogos', 'pausa.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
+for (const m of ['/*__THREE__*/', '/*__GAME__*/', '/*__TELAS__*/']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
+const html = pagina.replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'telas.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
 const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'brasa', 'index.html');
 mkdirSync(dirname(saida), { recursive: true });
 writeFileSync(saida, html);

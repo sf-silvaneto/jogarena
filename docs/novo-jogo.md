@@ -102,7 +102,8 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Fala como amigo: direto, sem gíria forçada, sem pressão e sem culpa por parar
 - [ ] Algo de próprio: cenário, humor ou personagem que não seja o do original
 - [ ] Tela de início, pausa e resultado com os mesmos botões dos outros: Jogar, Continuar, Como jogar, Desafiar no WhatsApp e Voltar à Jogarena
-- [ ] Menu de pausa igual ao dos outros (`jogos/menu-de-pausa.ts`): Esc abre e fecha, na ordem Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e opções, com o desenho de `jogos/pausa.css`, conferido por `ferramentas/menu-de-pausa.mjs`
+- [ ] Menu de pausa igual ao dos outros (`jogos/menu-de-pausa.ts`): Esc abre e fecha, na ordem Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e opções, conferido por `ferramentas/menu-de-pausa.mjs`
+- [ ] Abertura, tutorial, pausa e resultado com o desenho de `jogos/telas.css`: o jogo só escolhe a cor
 - [ ] Setinha do mouse escondida na partida, se o jogo não usa o mouse
 - [ ] Resumo e tutorial em `jogos/tutoriais.json`, que abre sozinho só na primeira vez, em versão curta (`primeira` e `essenciais`), e a meta do dia à vista durante a partida
 - [ ] Ranking do jogo na página dele (`RankingDoJogo`) e na tela de resultado (`ranking.md`)
@@ -125,7 +126,7 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Desafio do dia: meta e conquistas em `jogos/album.ts` e a linha em `site/src/DesafioDoDia.tsx`
 - [ ] `TETOS` em `jogos/progresso.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630
-- [ ] Crédito em Sobre; privacidade, se guardar algo novo
+- [ ] Crédito do original em `site/src/Creditos.tsx`, que aparece só na página do jogo, e o link em Sobre; privacidade, se guardar algo novo
 - [ ] Regra em `public/_headers`, só se precisar de algo além do padrão
 
 **Passa se:** na prévia, dá para chegar pela página inicial, jogar, ganhar a carta, desafiar um amigo e voltar.

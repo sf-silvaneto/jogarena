@@ -11,10 +11,20 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: crédito do original só na página do jogo (#126)
+- **Decisão:** o dono pediu para o rodapé, a página Sobre e os outros textos não citarem os projetos originais. O crédito de cada jogo fica no fim da página dele (`site/src/Creditos.tsx`).
+- **Motivo:** os jogos são separados, e quem lê sobre um não precisa das informações dos outros.
+- **Consequência:** os avisos completos continuam em `public/licencas.txt`, com link no rodapé, porque a licença MIT exige. Sobre só aponta para a página de cada jogo.
+
+## 2026-12-26: um só desenho para todas as telas dos jogos (#125)
+- **Decisão:** abertura, tutorial curto, "Como jogar" e resultado seguem o menu de pausa: painel de um lado, jogo do outro, ação principal em amarelo e a cor de cada jogo. O estilo fica em `jogos/telas.css`. Carregamento, avisos de erro e a barra do replay usam as mesmas cores e letras.
+- **Motivo:** o dono pediu um padrão. Cada jogo tinha a própria versão dessas telas.
+- **Consequência:** em Drift no Lago, os comandos saíram da lateral do mapa e ficam em "Como jogar". Mudou o desenho, muda nos quatro.
+
 ## 2026-12-26: menu de pausa ao lado do jogo, com volume de 0 a 100% (#123)
 - **Decisão:** o menu do Esc fica de um lado, com a cor de cada jogo, e a partida parada aparece do outro. Uma faixa amarela marca o item escolhido, as opções viram chaves de liga e desliga, e o volume vai de 0 a 100%. O dono escolheu entre três desenhos: este, um cartão no meio e um painel duplo.
 - **Motivo:** no menu antigo os botões tinham quase o mesmo peso, opções pareciam ações e nada dizia como estava a partida. O dono pediu para ajustar o volume de 0 a 100%.
-- **Consequência:** substitui os níveis alto, médio e baixo; quem já tinha escolhido um deles continua com quase o mesmo volume, agora em 100%, 65% ou 40%. Em 0% o som fica desligado, e a tecla M volta ao volume de antes. Jogo novo usa `jogos/pausa.css`.
+- **Consequência:** substitui os níveis alto, médio e baixo; quem já tinha escolhido um deles continua com quase o mesmo volume, agora em 100%, 65% ou 40%. Em 0% o som fica desligado, e a tecla M volta ao volume de antes. Jogo novo usa o mesmo desenho, hoje em `jogos/telas.css`.
 
 ## 2026-12-25: nomes que dizem o que é cada jogo (#110)
 - **Decisão:** o dono escolheu Defenda o Fogo (era Brasa), Drift na Serra (era Poeira), Drift no Lago (era Cerejeira Drift) e Resgate no Temporal (era Mar Bravo). Substitui os nomes das decisões anteriores.

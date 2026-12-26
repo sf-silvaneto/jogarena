@@ -6,8 +6,8 @@ const codigo = `(function () {
     if (raiz.hasAttribute('data-abriu')) return;
     if (!caixa) {
       caixa = d.createElement('section'); caixa.id = 'sem-abrir'; caixa.setAttribute('role', 'alert');
-      caixa.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;background:#1c1226;color:#fff;font:400 18px/1.45 system-ui,sans-serif';
-      caixa.innerHTML = '<h2 style="margin:0;font-size:26px;line-height:1.2"></h2><p style="margin:12px 0 20px;max-width:24em"></p><button type="button" style="min-height:48px;padding:0 26px;border:0;border-radius:12px;background:#ffc933;color:#241433;font:700 18px system-ui,sans-serif;cursor:pointer">Tentar de novo</button><a href="/" style="display:inline-flex;align-items:center;min-height:48px;margin-top:8px;color:#fff">Voltar à Jogarena</a>';
+      caixa.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px max(24px,min(64px,6vw));box-sizing:border-box;overflow-y:auto;text-align:left;background:var(--pausa,#1c1226);color:#fff;font:500 17px/1.4 system-ui,sans-serif';
+      caixa.innerHTML = '<h2 style="margin:0;max-width:11em;color:#fff;font:900 44px/1 Londrina,Impact,sans-serif"></h2><p style="margin:10px 0 18px;max-width:24em"></p><button type="button" style="width:min(100%,380px);min-height:50px;padding:0 20px;border:0;border-radius:12px;background:#ffc933;color:#1c0b28;font:650 21px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer">Tentar de novo</button><a href="/" style="display:flex;align-items:center;box-sizing:border-box;width:min(100%,380px);min-height:50px;margin-top:2px;padding:0 20px;color:#fff;font:650 21px/1.2 system-ui,sans-serif;text-decoration:none">Voltar à Jogarena</a>';
       caixa.querySelector('button').onclick = function () { location.reload(); };
       d.body.appendChild(caixa);
       var espera = setInterval(function () { if (raiz.hasAttribute('data-abriu')) { clearInterval(espera); caixa.remove(); } }, 300);

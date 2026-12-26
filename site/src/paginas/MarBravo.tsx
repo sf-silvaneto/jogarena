@@ -1,4 +1,5 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
+import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { marBravo } from '../jogos';
 import { RankingDoJogo } from '../Ranking';
@@ -54,6 +55,7 @@ export function MarBravo() {
         <h2>Quantos pescadores você resgata?</h2>
         <a className="botao" href="/jogar/mar-bravo/#direto=1">Jogar Resgate no Temporal</a>
       </section>
+      <Creditos jogo="mar-bravo" />
       <Rodape />
     </>
   );

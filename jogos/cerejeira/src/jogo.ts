@@ -219,6 +219,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     input = q.comando
     painel(q.placar)
     $<HTMLInputElement>('rp-tempo').value = String(instante)
+    $('rp-tempo').style.setProperty('--v', String(instante / (gravacao.segundos || 1) * 100))
     const texto = `${relogio(instante * 1000)} / ${relogio(gravacao.segundos * 1000)}`
     readout($('rp-relogio'), texto)
     $('rp-tempo').setAttribute('aria-valuetext', texto)

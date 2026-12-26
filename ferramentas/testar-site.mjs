@@ -35,7 +35,7 @@ function album() {
 
 // Efeito de passar o mouse fica preso depois do toque no celular: so pode existir em aparelho com mouse.
 function semToquePreso() {
-  for (const p of ['site/src/site.css', 'jogos/ranking.css', 'jogos/pausa.css', 'jogos/poeira/src/jogo.css', 'jogos/mar-bravo/src/jogo.css', 'jogos/brasa/src/shell.html']) {
+  for (const p of ['site/src/site.css', 'jogos/ranking.css', 'jogos/telas.css', 'jogos/poeira/src/jogo.css', 'jogos/mar-bravo/src/jogo.css', 'jogos/brasa/src/shell.html']) {
     let css = readFileSync(join(raiz, p), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); if (p.endsWith('.html')) css = css.match(/<style>([\s\S]*?)<\/style>/)[1];
     const pilha = [];
     for (const [, antes, sinal] of css.matchAll(/([^{}]*)([{}])/g)) {
@@ -182,6 +182,9 @@ try {
     exigir(r.ok, `link quebrado: ${l}`);
     exigir(!ancora || ancora.includes('=') || corpo.includes(`id="${ancora}"`), `ancora nao encontrada: ${l}`);
   }
+  // O credito do projeto original fica so na pagina do proprio jogo.
+  const original = { brasa: ['Cinderwatch'], poeira: ['Fuji Drift'], cerejeira: ['Fuji Drift'], 'mar-bravo': ['Storm Passage'] };
+  for (const [c, nome] of paginas) { const h = await (await fetch(base + c)).text(); for (const o of ['Cinderwatch', 'Fuji Drift', 'Storm Passage']) exigir(h.includes(o) === !!original[nome]?.includes(o), `${c}: ${original[nome]?.includes(o) ? 'falta o credito de' : 'cita'} ${o}`); }
   // O jogo publicado precisa abrir com a politica de seguranca ligada.
   const p = await nav.newPage(), erros = [];
   p.on('pageerror', e => erros.push(e.message));

@@ -9,7 +9,7 @@ export const lerControle = () => (navigator.getGamepads ? [...navigator.getGamep
 function telaAberta(): HTMLElement | null {
   if (!$('tutorial').hidden) return $('tutorial')
   if (!$('loading').hidden) return null
-  return ['aviso', 'pausa', 'fim', 'replay'].map(id => $(id)).find(e => !e.hidden) ?? (document.body.classList.contains('mapping') ? $('actions') : null)
+  return ['aviso', 'pausa', 'fim', 'replay'].map(id => $(id)).find(e => !e.hidden) ?? (document.body.classList.contains('mapping') ? $('tela') : null)
 }
 
 export function vigiarControle() {

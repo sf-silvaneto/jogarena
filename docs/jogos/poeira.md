@@ -106,3 +106,4 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | 2026-12-25 | #98 | Correção de tela preta trazida do original ([lado a lado](../originais/fuji-drift.md)) |
 | 2026-12-26 | #119 | A nitidez volta a subir também em tela de 60 Hz |
 | 2026-12-26 | #123 | Menu de pausa redesenhado ao lado da corrida, com os pontos, a meta e volume de 0 a 100% |
+| 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
