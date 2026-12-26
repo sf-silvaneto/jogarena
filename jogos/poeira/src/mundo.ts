@@ -147,7 +147,7 @@ export function criarMundo(): Mundo {
   // --- portal de largada
   const letreiro = tela(1024, 192, c => {
     c.fillStyle = '#d41f4c'; c.fillRect(0, 0, 1024, 192); c.fillStyle = '#ffc933'; c.fillRect(0, 0, 1024, 14); c.fillRect(0, 178, 1024, 14);
-    c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 150px Rubik,system-ui,sans-serif'; c.fillText('POEIRA', 512, 102);
+    c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 122px Rubik,system-ui,sans-serif'; c.fillText('Drift na Serra', 512, 100);
   });
   const largada = new T.Group(); { const { p, dir } = frame(3); largada.position.copy(p); largada.rotation.y = -Math.atan2(dir.x, -dir.z); }
   largada.add(new T.Mesh(juntar([caixa(.6, 8.4, .6, -9.4, 3.6, 0, 0x2b0f3a), caixa(.6, 8.4, .6, 9.4, 3.6, 0, 0x2b0f3a), caixa(19.4, .4, .5, 0, 7.8, 0, 0x2b0f3a)]), fosco));

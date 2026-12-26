@@ -1,7 +1,8 @@
-// Refaz as imagens do Cerejeira Drift usadas no portal, tiradas do proprio jogo. Precisa de placa de video.
+// Refaz as imagens do Drift no Lago usadas no portal, tiradas do proprio jogo. Precisa de placa de video.
 //   npm run construir:teste && node ferramentas/fotos-cerejeira.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { escreverCapa } from './capa-de-link.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 
 const { nav, base, fechar } = await abrirPoeira('cerejeira');
@@ -9,7 +10,7 @@ const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, trecho da pista, giro da camera, altura, quanto aproxima
 const fotos = [
   ['cerejeira-figurinha.webp', 1000, 750, 3245, -.5, -.02, 10], ['cerejeira-capa.webp', 1600, 900, 3245, -.42, -.03, 4], ['cerejeira-capa-celular.webp', 800, 1200, 3245, -.42, -.03, 0],
-  ['cerejeira-cerejeiras.webp', 960, 640, 3435, -.5, .01, 8], ['cerejeira-mata.webp', 960, 640, 1345, -.4, .01, 8], ['cerejeira-vila.webp', 960, 640, 4005, -.5, .01, 8], ['capa-cerejeira-link.jpg', 1200, 630, 3245, -.42, -.03, 4],
+  ['cerejeira-cerejeiras.webp', 960, 640, 3435, -.5, .01, 8], ['cerejeira-mata.webp', 960, 640, 1345, -.4, .01, 8], ['cerejeira-vila.webp', 960, 640, 4005, -.5, .01, 8], ['capa-cerejeira-link-2.jpg', 1200, 630, 3245, -.42, -.03, 4],
 ].filter(([nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {
   const p = await nav.newPage({ viewport: { width: 960, height: 640 } });
@@ -23,7 +24,7 @@ try {
       j.foto(giro * Math.sign(e.angulo || 1), alt, perto);
     }, [s, ...foto]);
     if (nome.endsWith('.jpg')) {
-      await p.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:9;padding:44px 56px;background:linear-gradient(90deg,#071c26e6,#071c2600 62%);color:#fff;font:600 38px/1.25 system-ui'; d.innerHTML = '<b style="display:block;font:italic 950 104px/.95 system-ui;letter-spacing:-.05em;color:#ffbd38">DRIFT<br>NO LAGO</b><p style="margin:18px 0 0;width:11em">Derrape ao pé da montanha e passe a pontuação dos amigos</p><p style="position:absolute;bottom:40px;margin:0;font:700 36px/1 system-ui;color:#ffbd38">jogarena</p>'; document.body.append(d); });
+      await escreverCapa(p, { nome: 'Drift<br>no Lago', frase: 'Derrape ao pé da montanha e passe a pontuação dos amigos', cor: '#071c26' });
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #132 | Placa da largada do Drift na Serra com o nome atual e imagens de link dos quatro jogos com o logo e a letra novos |
 | 2026-12-26 | #130 | Menus, tutoriais, placares e avisos dos quatro jogos com a mesma letra do site |
 | 2026-12-26 | #128 | Visual novo do portal: a página inicial mostra um jogo por vez em tela cheia, no desenho dos menus dos jogos; Cartas, Ranking, Tempo de jogo e Meu progresso ganharam um alto com desenho. Letra Rubik, logo desenhado e site escuro até a pessoa escolher o claro |
 | 2026-12-26 | #126 | O crédito do projeto original de cada jogo saiu do rodapé e da página Sobre e fica no fim da página do próprio jogo |
