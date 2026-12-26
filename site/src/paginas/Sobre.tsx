@@ -6,7 +6,7 @@ export function Sobre() {
       <main className="texto" id="conteudo" tabIndex={-1}>
         <h1>Sobre a Jogarena</h1>
         <p>A Jogarena é um site brasileiro de jogos grátis, em português, que rodam direto no navegador. Já dá para jogar Brasa, uma defesa de torre, Mar Bravo, um resgate no mar, e duas corridas de derrapagem: Poeira e Cerejeira Drift, este só para computador.</p>
-        <p>Não há cadastro, chat, compras nem anúncios.</p>
+        <p>Não precisa de cadastro, e não há chat, compras nem anúncios.</p>
 
         <h2 id="contato">Contato</h2>
         <p>Achou um problema ou tem uma sugestão? Escreva para <a href="mailto:silvaneto.cc@gmail.com">silvaneto.cc@gmail.com</a>. Seu e-mail será usado só para responder. Se você tem menos de 18 anos, peça a um responsável para escrever.</p>
