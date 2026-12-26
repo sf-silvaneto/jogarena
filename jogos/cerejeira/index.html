@@ -33,8 +33,6 @@
     </div>
     <header>
       <div class="brand"><i></i><span translate="no">Drift no Lago</span></div>
-      <h1>Volta do lago</h1>
-      <div id="subtitle">3,56 km ao pé da montanha</div>
       <div id="status" role="status"></div>
     </header>
     <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
@@ -73,42 +71,24 @@
       </g>
       <text id="rpm" y="94">RPM × 1000</text>
     </svg>
-    <main id="actions">
-      <p id="convite" hidden></p>
-      <button id="jogar" type="button">
-        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.87l12 7a1 1 0 0 1 0 1.74l-12 7A1 1 0 0 1 4 17Z"/></svg>
-        Jogar <kbd aria-hidden="true">Enter</kbd>
-      </button>
-      <button id="como-jogar" class="sair" type="button">Como jogar</button>
-      <button id="som-inicio" class="sair" type="button">Som</button>
-      <a class="sair" href="/">Voltar à Jogarena</a>
-      <p id="peso">Baixa cerca de 90 MB na primeira vez. Clique na estrada para mudar a largada.</p>
-    </main>
-    <details id="comandos">
-      <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg><span>Comandos</span></summary>
-      <h2>Teclado</h2>
-      <dl>
-        <dt>Acelerar</dt><dd><kbd>W</kbd> / <kbd>↑</kbd></dd>
-        <dt>Virar</dt><dd><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></dd>
-        <dt>Frear e dar ré</dt><dd><kbd>S</kbd> / <kbd>↓</kbd></dd>
-        <dt>Derrapar</dt><dd><kbd>Espaço</kbd></dd>
-        <dt>Nitro</dt><dd><kbd>Shift</kbd></dd>
-        <dt>Voltar para a pista</dt><dd><kbd>R</kbd></dd>
-        <dt>Pausar</dt><dd><kbd>P</kbd> / <kbd>Esc</kbd></dd>
-        <dt>Ligar ou desligar o som</dt><dd><kbd>M</kbd></dd>
-        <dt>Esconder o painel</dt><dd><kbd>H</kbd></dd>
-      </dl>
-      <h2>Controle</h2>
-      <dl>
-        <dt>Acelerar</dt><dd><kbd>RT</kbd> / <kbd>R2</kbd></dd>
-        <dt>Virar</dt><dd><kbd>Analógico</kbd></dd>
-        <dt>Frear e dar ré</dt><dd><kbd>LT</kbd> / <kbd>L2</kbd></dd>
-        <dt>Derrapar</dt><dd><kbd>A</kbd> / <kbd>✕</kbd></dd>
-        <dt>Nitro</dt><dd><kbd>RB</kbd> / <kbd>R1</kbd></dd>
-        <dt>Voltar para a pista</dt><dd><kbd>Y</kbd> / <kbd>△</kbd></dd>
-        <dt>Pausar</dt><dd><kbd>Start</kbd></dd>
-      </dl>
-    </details>
+    <main id="tela"><div>
+  <div class="p-topo">
+    <h1 id="inicio-titulo">Drift no Lago</h1>
+    <p id="inicio-texto">Uma volta de 3,56 km em torno do lago. Quanto mais você derrapa, mais pontos faz.</p>
+    <p id="convite" hidden></p>
+  </div>
+  <div class="p-acoes">
+    <div class="p-lista">
+      <button id="jogar" class="p-um" type="button">Jogar</button>
+      <button id="como-jogar" type="button">Como jogar</button>
+      <a id="voltar" href="/">Voltar à Jogarena</a>
+    </div>
+    <div class="p-ajustes">
+      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>
+      <div class="p-pe"><p id="peso">Baixa cerca de 90 MB na primeira vez. Clique na estrada para mudar a largada.</p></div>
+    </div>
+  </div>
+</div></main>
     <div id="north" aria-hidden="true"><b>N</b><svg viewBox="0 0 32 32"><path d="M16 1 5 29 16 22Z" fill="#fff" /><path d="M16 1 27 29 16 22Z" fill="#ffb632" /></svg></div>
     <div id="loading" role="status" hidden><p>Preparando a pista…</p></div>
 
@@ -118,7 +98,7 @@
         <p id="pausa-estado" hidden></p>
         <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
         <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-        <button id="continuar" type="button">Continuar</button>
+        <button id="continuar" class="p-um" type="button">Continuar</button>
         <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
         <button id="recomecar" type="button">Recomeçar a volta</button>
         <button id="encerrar" type="button">Encerrar corrida</button>
@@ -130,19 +110,25 @@
         <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="pausa-tempo"></p></div>
       </div>
     </div></section>
-    <section id="fim" class="folha" aria-label="Resultado" hidden><div>
-      <h2 id="titulo"></h2>
-      <p id="texto"></p>
-      <dl id="numeros"><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
-      <p id="proxima" hidden></p>
-      <p id="recorde" hidden></p>
-      <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
-      <button id="de-novo" class="forte" type="button">Jogar de novo</button>
-      <button id="ver-replay" class="fraco" type="button">Ver o replay</button>
-      <a id="desafiar" class="fraco" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
-      <a class="sair" id="fim-sair" href="/">Voltar à Jogarena</a>
-      <p id="fim-tempo" class="miudo" hidden></p>
-    </div></section>
+    <section id="fim" aria-label="Resultado" hidden><div>
+  <div class="p-topo">
+    <h2 id="titulo"></h2>
+    <p id="texto"></p>
+    <dl id="numeros"><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
+    <p id="proxima" hidden></p>
+    <p id="recorde" hidden></p>
+    <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
+  </div>
+  <div class="p-acoes">
+    <div class="p-lista">
+      <button id="de-novo" class="p-um" type="button">Jogar de novo</button>
+      <button id="ver-replay" type="button">Ver o replay</button>
+      <a id="desafiar" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
+      <a id="fim-sair" href="/">Voltar à Jogarena</a>
+    </div>
+    <div class="p-pe"><p id="fim-tempo" hidden></p></div>
+  </div>
+</div></section>
     <section id="replay" aria-label="Replay da sua volta" hidden>
       <div class="rp-linha">
         <button id="rp-tocar" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
@@ -156,20 +142,26 @@
       </div>
       <p class="so-teclado">← e → pulam 5 segundos. H esconde os botões.</p>
     </section>
-    <section id="aviso" class="folha" aria-label="Aviso" hidden><div>
-      <h2 id="aviso-titulo">Este jogo é só para computador</h2>
-      <p id="aviso-texto">Drift no Lago é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>
-      <a class="forte" id="aviso-acao" href="/jogar/poeira/">Jogar Drift na Serra no celular</a>
-      <a class="sair" href="/">Voltar à Jogarena</a>
-    </div></section>
+    <section id="aviso" aria-label="Aviso" hidden><div>
+  <div class="p-topo">
+    <h2 id="aviso-titulo">Este jogo é só para computador</h2>
+    <p id="aviso-texto">Drift no Lago é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>
+  </div>
+  <div class="p-lista">
+    <a id="aviso-acao" class="p-um" href="/jogar/poeira/">Jogar Drift na Serra no celular</a>
+    <a id="aviso-sair" href="/">Voltar à Jogarena</a>
+  </div>
+</div></section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
-  <h2 id="tt-titulo">Como jogar</h2>
-  <p id="tt-meta" hidden></p>
-  <p id="tt-resumo"></p>
-  <ol id="tt-passos"></ol>
-  <dl id="tt-comandos" aria-label="Comandos"></dl>
-  <p id="tt-mais">Na pausa há mais dicas.</p>
-  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
+  <div class="p-topo">
+    <h2 id="tt-titulo">Como jogar</h2>
+    <p id="tt-meta" hidden></p>
+    <p id="tt-resumo"></p>
+    <ol id="tt-passos"></ol>
+    <dl id="tt-comandos" aria-label="Comandos"></dl>
+    <p id="tt-mais">Na pausa há mais dicas.</p>
+  </div>
+  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
 </div></section>
   </body>
 </html>

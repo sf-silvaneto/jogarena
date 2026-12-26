@@ -18,7 +18,7 @@ import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
 import { criarRanking } from '../../ranking.ts';
-import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNaPausa } from '../../menu-de-pausa.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../menu-de-pausa.ts';
 import { criarTutorial } from '../../tutorial.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDoMar, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
 import { contarJogada } from '../../contar.ts';
@@ -187,7 +187,7 @@ function comecar() {
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; som.pause(false); terminar(); });
-  setasNaPausa();
+  setasNasTelas();
   ligarSom({ get mudo() { return som.silent; }, ajustar(mudo) { som.set(mudo, volumeGeral()); if (jogando()) som.unlock(); } });
   $('raios').addEventListener('click', () => { raio.enabled = !raio.enabled; gravar('mar-bravo.raios', raio.enabled ? 'sim' : 'nao'); opcoes(); });
   $('suave').addEventListener('click', () => { suave = !suave; gravar('mar-bravo.suave', suave ? 'sim' : 'nao'); opcoes(); });

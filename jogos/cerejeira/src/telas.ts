@@ -19,7 +19,7 @@ export const relogio = (ms: number) => {
 export function avisar(titulo?: string, texto?: string, acao?: string, destino?: string) {
   document.body.className = ''
   for (const id of ['loading', 'map', 'pausa', 'fim', 'tutorial']) $(id).hidden = true
-  for (const e of document.querySelectorAll<HTMLElement>('header, #actions, #comandos, #north')) e.hidden = true
+  for (const e of document.querySelectorAll<HTMLElement>('header, #tela, #north')) e.hidden = true
   if (titulo) {
     const a = $<HTMLAnchorElement>('aviso-acao')
     $('aviso-titulo').textContent = titulo

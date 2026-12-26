@@ -33,7 +33,8 @@ async function celular() {
 async function mapa() {
   const { p, fim } = await abrir('#meta=5000'), pesados = []; p.on('request', r => { if (/\.(glb|bin|webp)$/.test(r.url()) && !/mapa/.test(r.url())) pesados.push(r.url()); }); await p.locator('#jogar').waitFor({ timeout: 10000 });
   exigir((await p.textContent('#convite')).includes('mais de 5.000 pontos'), 'o desafio nao mostra a meta');
-  exigir(await p.evaluate(() => [...document.querySelectorAll('#jogar, #actions a, #comandos, header')].every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })), 'a abertura nao cabe na tela');
+  exigir(await p.evaluate(() => [...document.querySelectorAll('#tela button, #tela a, #convite')].every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })), 'a abertura nao cabe na tela');
+  exigir(await p.evaluate(() => { const r = document.getElementById('aerial').getBoundingClientRect(); return document.querySelector('#aerial polyline').getAttribute('points').split(' ').map(t => t.split(',').map(Number)).every(([x, y]) => document.elementFromPoint(r.left + x / 4608 * r.width, r.top + y / 3072 * r.height)?.closest('#map')); }), 'a abertura cobre um pedaco da estrada');
   const antes = await p.getAttribute('#marker', 'style');
   const [x, y] = await p.evaluate(() => { const r = document.getElementById('aerial').getBoundingClientRect(), [px, py] = document.querySelector('#aerial polyline').getAttribute('points').split(' ')[600].split(',').map(Number); return [r.left + px / 4608 * r.width, r.top + py / 3072 * r.height]; });
   await p.mouse.click(x, y); exigir(await p.getAttribute('#marker', 'style') !== antes, 'clicar na estrada nao muda a largada');

@@ -29,6 +29,8 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #126 | O crédito do projeto original de cada jogo saiu do rodapé e da página Sobre e fica no fim da página do próprio jogo |
+| 2026-12-26 | #125 | Abertura, tutorial curto, "Como jogar" e resultado dos quatro jogos no mesmo desenho do menu de pausa, com as telas de carregamento, os avisos de erro e a barra do replay. No computador, o resultado com ranking fica em duas colunas e cabe sem rolar |
 | 2026-12-26 | #123 | Menu de pausa redesenhado nos quatro jogos: fica ao lado da partida, com a cor de cada jogo, ícones, como está a partida e a meta. O volume agora vai de 0 a 100% |
 | 2026-12-26 | #120 | No celular, botão não fica mais com a cor de "mouse em cima" depois do toque, no portal e nos três jogos. Páginas dos jogos com dados estruturados para o Google |
 | 2026-12-26 | #119 | Resgate no Temporal mais leve para o processador, com a mesma imagem. Nele e no Drift na Serra, a nitidez que caiu para o jogo andar liso agora volta também em tela de 60 Hz |

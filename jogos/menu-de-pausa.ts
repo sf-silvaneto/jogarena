@@ -1,6 +1,6 @@
 // O que o menu de pausa do Poeira, do Cerejeira Drift e do Mar Bravo tem em comum. O do Brasa fica em 65-tempo.js e 66-controle.js.
-// Os quatro mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho fica em pausa.css.
-import './pausa.css'
+// Os quatro mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho, comum à abertura, ao tutorial e ao resultado, fica em telas.css.
+import './telas.css'
 
 const $ = (id: string) => document.getElementById(id)!
 
@@ -13,18 +13,21 @@ export function mostrarEstado(numero: string, conta: string, meta: string): void
 /** A segunda linha do estado. deHoje: a meta é a do desafio de hoje. */
 export const linhaDaMeta = (meta: string, deHoje: boolean, recorde: string): string => meta ? `${deHoje ? 'Meta de hoje' : 'Meta'}: ${meta}` : recorde && `Seu recorde: ${recorde}`
 
-/** Setas para cima e para baixo andam pelos botões da pausa. O Enter já é do navegador, e as setas para os lados mudam o volume. */
-export function setasNaPausa() {
+/** Setas para cima e para baixo andam pelos botões da tela aberta: tutorial, pausa, resultado ou abertura. O Enter já é do navegador, e as setas para os lados mudam o volume. */
+export function setasNasTelas() {
+  const telas = ['tutorial', 'pausa', 'fim', 'tela'].map(id => document.getElementById(id)).filter(e => e !== null)
   // O item embaixo do mouse ganha a faixa, como no teclado. Só com o mouse andando: parado, um menu que muda de altura não troca a escolha.
   let onde = ''
-  $('pausa').addEventListener('pointermove', e => { const antes = onde; onde = `${e.screenX},${e.screenY}`; if (e.pointerType === 'mouse' && antes && antes !== onde) (e.target as HTMLElement).closest<HTMLElement>('.p-lista > button, .p-lista > a')?.focus({ preventScroll: true }) })
+  for (const t of telas) t.addEventListener('pointermove', e => { const antes = onde; onde = `${e.screenX},${e.screenY}`; if (e.pointerType === 'mouse' && antes && antes !== onde) (e.target as HTMLElement).closest<HTMLElement>('.p-lista > button, .p-lista > a')?.focus({ preventScroll: true }) })
+  // Na captura, porque o tutorial segura as teclas dele.
   addEventListener('keydown', e => {
-    const passo = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, tutorial = document.getElementById('tutorial')
-    if (!passo || $('pausa').hidden || (tutorial && !tutorial.hidden)) return
+    const passo = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, tela = passo ? telas.find(t => t.getClientRects().length) : undefined
+    if (!tela) return
+    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href], #volume, #rk-nome')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement as HTMLElement)
+    if (l.length < 2) return // so o Voltar: a seta rola o texto
     e.preventDefault()
-    const l = [...$('pausa').querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement as HTMLElement)
     l[i < 0 ? 0 : (i + passo + l.length) % l.length]?.focus()
-  })
+  }, true)
 }
 
 /** Encerrar pergunta antes, no próprio botão. Com o limite do dia esgotado, vai direto. */

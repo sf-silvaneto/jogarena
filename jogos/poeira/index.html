@@ -44,19 +44,26 @@
 </div>
 
 <main id="tela" hidden><div>
-  <h1 id="titulo">Drift na Serra</h1>
-  <p id="texto">Uma volta na serra. Quanto mais você derrapa, mais pontos faz.</p>
-  <dl id="numeros" hidden><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
-  <p id="proxima" hidden></p>
-  <p id="recorde" hidden></p>
-  <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
-  <button id="jogar" class="forte" type="button">Jogar</button>
-  <a id="desafiar" class="fraco" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
-  <button id="como-jogar" class="link" type="button">Como jogar</button>
-  <button id="som-inicio" class="link" type="button">Som</button>
-  <p id="dica"></p>
-  <a class="link" id="voltar" href="/">Voltar à Jogarena</a>
-  <p id="tela-tempo" hidden></p>
+  <div class="p-topo">
+    <h1 id="titulo">Drift na Serra</h1>
+    <p id="texto">Uma volta na serra. Quanto mais você derrapa, mais pontos faz.</p>
+    <dl id="numeros" hidden><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
+    <p id="proxima" hidden></p>
+    <p id="recorde" hidden></p>
+    <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
+  </div>
+  <div class="p-acoes">
+    <div class="p-lista">
+      <button id="jogar" class="p-um" type="button">Jogar</button>
+      <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
+      <button id="como-jogar" type="button">Como jogar</button>
+      <a id="voltar" href="/">Voltar à Jogarena</a>
+    </div>
+    <div class="p-ajustes">
+      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>
+      <div class="p-pe"><p id="dica"></p><p id="tela-tempo" hidden></p></div>
+    </div>
+  </div>
 </div></main>
 
 <section id="pausa" aria-label="Jogo pausado" hidden><div>
@@ -65,7 +72,7 @@
     <p id="pausa-estado" hidden></p>
     <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
     <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-    <button id="continuar" type="button">Continuar</button>
+    <button id="continuar" class="p-um" type="button">Continuar</button>
     <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
     <button id="recomecar" type="button">Recomeçar a volta</button>
     <button id="encerrar" type="button">Encerrar corrida</button>
@@ -79,13 +86,15 @@
   </div>
 </div></section>
 <section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
-  <h2 id="tt-titulo">Como jogar</h2>
-  <p id="tt-meta" hidden></p>
-  <p id="tt-resumo"></p>
-  <ol id="tt-passos"></ol>
-  <dl id="tt-comandos" aria-label="Comandos"></dl>
-  <p id="tt-mais">Na pausa há mais dicas.</p>
-  <div class="tt-fim"><button id="tt-ok" class="forte" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
+  <div class="p-topo">
+    <h2 id="tt-titulo">Como jogar</h2>
+    <p id="tt-meta" hidden></p>
+    <p id="tt-resumo"></p>
+    <ol id="tt-passos"></ol>
+    <dl id="tt-comandos" aria-label="Comandos"></dl>
+    <p id="tt-mais">Na pausa há mais dicas.</p>
+  </div>
+  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
 </div></section>
 </body>
 </html>
