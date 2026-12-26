@@ -32,7 +32,7 @@ npm run originais -- baixar
 
 O original vai para `docs/originais/codigo/`, e o nosso está em `jogos/`. Rodar de novo atualiza a cópia.
 
-Essa cópia fica **só no computador, fora do Git**: o Fuji Drift tem mais de 180 MB, e tanto o carro como nomes de arquivo dele usam marca, que não pode entrar no nosso repositório, que é público.
+Essa cópia fica **só no computador, fora do Git**: o Fuji Drift ocupa perto de 700 MB, e tanto o carro como nomes de arquivo dele usam marca, que não pode entrar no nosso repositório, que é público.
 
 ## Jogo novo
 

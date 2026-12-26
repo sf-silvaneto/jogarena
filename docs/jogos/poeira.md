@@ -103,3 +103,4 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome curto e o vira
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
 | 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Encerrar sempre à mão; setinha do mouse escondida na corrida |
+| 2026-12-25 | #98 | Correção de tela preta trazida do original ([lado a lado](../originais/fuji-drift.md)) |

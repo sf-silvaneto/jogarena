@@ -64,7 +64,7 @@ Escolha um caminho e registre em [decisoes.md](decisoes.md):
 - [ ] `ferramentas/construir-<id>.mjs`, chamado em `construir` e `construir:teste` no `package.json`
 - [ ] Pastas geradas no `.gitignore`
 - [ ] Aviso de licença em `public/licencas.txt` e no começo do `index.html`
-- [ ] Versão exata do original (commit) anotada na ficha
+- [ ] Versão exata do original (commit) anotada na ficha e em `docs/originais/`, com uma linha em `originais.json` ([como fazer](originais/README.md))
 - [ ] Marcas, cookies, envios, links externos e atalhos de trapaça removidos
 - [ ] Nenhum arquivo com 25 MiB ou mais, que é o limite da Cloudflare
 

@@ -24,6 +24,7 @@ Comece por aqui. Cada assunto mora em um lugar só; os outros documentos apontam
 | [escopo.md](escopo.md) | Plano original e o que não entra | Só se o rumo do projeto mudar |
 | [novo-jogo.md](novo-jogo.md) | As oito fases de um jogo, do bruto ao ar | Aprendermos algo que valha para o próximo |
 | [jogos/](jogos/README.md) | Uma ficha por jogo: origem, mudanças, fases e código | Mudar qualquer coisa em um jogo |
+| [originais/](originais/README.md) | Cada jogo ao lado do original: o que o dono mudou e se perdemos qualidade | Um original mudar, ou entrar jogo que parte de outro |
 | [tecnica.md](tecnica.md) | O que é comum: portal, tutorial, cartas, montagem | Mudar uma peça usada por mais de um jogo |
 | [ranking.md](ranking.md) | Servidor, banco e regras do ranking | Mudar o servidor |
 | [conta.md](conta.md) | Progresso, código e login com Google, e como ligar | Mudar o que é guardado ou o login |

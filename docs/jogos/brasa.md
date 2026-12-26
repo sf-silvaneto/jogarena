@@ -14,7 +14,7 @@
 
 ## Origem e licença
 
-- **Original:** [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. O commit de partida não foi anotado.
+- **Original:** [Cinderwatch](https://github.com/kevintngo/cinderwatch), de kevintngo. Partimos do commit `6640b81`, descoberto depois por comparação ([lado a lado](../originais/cinderwatch.md)).
 - **Licença:** MIT. O aviso está em `public/licencas.txt` e em `jogos/brasa/LICENSE-cinderwatch.txt`, e não pode sair. O three.js, também MIT, vai embutido.
 - **Caminho escolhido:** adaptar inteiro. É leve, tudo é gerado em código e já rodava no celular.
 
@@ -164,3 +164,4 @@ Hoje a página inicial leva direto a `/jogar/brasa/`, sem `iframe`, então nada 
 | 2026-12-25 | #85 | Botão para chamar amigos no WhatsApp depois de entrar no ranking |
 | 2026-12-25 | #93 | Meta do dia no painel durante a partida, "Recorde" só para quem já tem um, e tutorial curto com saída na primeira partida |
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, com Recomeçar; as setas andam nele, e sair da tela cheia com Esc também pausa |
+| 2026-12-25 | #98 | Commit de partida do original identificado |
