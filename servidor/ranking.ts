@@ -2,6 +2,7 @@
 import { conferirNome, sortearApelidos } from '../jogos/apelidos.ts';
 import { preparar, type Banco } from './banco.ts';
 import { desafioDe, type Jogo } from '../jogos/album.ts';
+import { IDS } from '../jogos/cadastro.ts';
 import { limparAvatar } from '../jogos/avatar.ts';
 import { chaves, type Periodo } from './periodos.ts';
 
@@ -21,7 +22,6 @@ export type PeriodoDoRanking = (typeof PERIODOS_DO_RANKING)[number];
 /** "mais" diz que há gente além dos que aparecem. "eu" só vem para quem está no ranking e fora da lista; "faltam" é quanto precisa para passar a pessoa da frente. */
 export interface RespostaRanking { ligado: boolean; mais: boolean; lista: Linha[]; eu?: Linha & { faltam: number } }
 
-const JOGOS_DO_RANKING: Jogo[] = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'];
 /** Conta sem uso e pessoa do ranking sem enviar pontos por um ano são apagadas. */
 const DIAS_DE_CONTA = 365;
 const TAMANHO_DA_LISTA = 50;
@@ -172,7 +172,7 @@ async function aceitarConferidas(banco: Banco): Promise<void> {
 /** Começo da partida: o servidor marca a hora, para conferir a duração no fim. */
 export const comecarPartida = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), dia = diaDeHoje(agora), corpo = await lerCorpo(request);
-  const jogo = JOGOS_DO_RANKING.find(j => j === (corpo.jogo ?? 'brasa'));
+  const jogo = IDS.find(j => j === (corpo.jogo ?? 'brasa'));
   if (!jogo) throw new Falha(400, 'dados', 'Este jogo não tem ranking.');
   if (corpo.semente !== dia) throw new Falha(409, 'dia', 'Este não é o desafio de hoje.');
   await limitar(banco, request, 'partidas', agora);
@@ -246,7 +246,7 @@ async function minhaLinha(banco: Banco, periodo: string, lista: string, quem: st
 
 /** GET /api/ranking?lista=poeira&periodo=semana&primeiros=10. Sem nada, os 50 primeiros de hoje no geral. O código do aparelho vem no cabeçalho x-jogador, nunca no endereço. */
 export const verRanking = atender({ ligado: false, mais: false, lista: [] } satisfies RespostaRanking, async ({ request }, banco) => {
-  const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje')), qual = ['geral', ...JOGOS_DO_RANKING].find(l => l === (q.get('lista') ?? 'geral'));
+  const q = new URL(request.url).searchParams, periodo = PERIODOS_DO_RANKING.find(p => p === (q.get('periodo') ?? 'hoje')), qual = ['geral', ...IDS].find(l => l === (q.get('lista') ?? 'geral'));
   if (!periodo || !qual) throw new Falha(400, 'dados', 'Esta lista não existe.');
   const quantos = [5, 10].find(n => String(n) === q.get('primeiros')) ?? TAMANHO_DA_LISTA;
   await aceitarConferidas(banco);

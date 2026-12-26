@@ -3,27 +3,13 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Drift no Lago: derrape ao pé da montanha | Jogarena</title>
-    <meta name="description" content="Drift no Lago é um jogo grátis de derrapagem para computador, direto no navegador. Dê uma volta entre o lago e a montanha e passe a pontuação dos amigos." />
+    <!--CABECALHO-->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#12222a" />
-    <meta property="og:title" content="Drift no Lago: derrape ao pé da montanha" />
-    <meta property="og:description" content="Dê uma volta entre o lago e a montanha e derrape o máximo que puder. Grátis, no computador." />
-    <meta property="og:url" content="https://jogarena.pages.dev/jogar/cerejeira/" />
-    <meta property="og:image" content="https://jogarena.pages.dev/img/capa-cerejeira-link-2.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Carro azul em uma estrada ao pé da montanha" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Jogarena" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://jogarena.pages.dev/jogar/cerejeira/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbe38' d='M9 6h13l-9 20H0zm16 0h6l-9 20h-6z'/%3E%3C/svg%3E" />
     <script type="module" src="./src/inicio.ts"></script>
   </head>
   <body>
-    <canvas tabindex="-1" aria-label="Pista de Drift no Lago"></canvas>
+    <canvas tabindex="-1" aria-label="Pista de {{nome}}"></canvas>
     <div id="map" hidden>
       <div id="aerial">
         <img alt="Pista vista de cima, entre o lago e a mata" draggable="false" />
@@ -32,7 +18,7 @@
       </div>
     </div>
     <header>
-      <div class="brand"><i></i><span translate="no">Drift no Lago</span></div>
+      <div class="brand"><i></i><span translate="no">{{nome}}</span></div>
       <div id="status" role="status"></div>
     </header>
     <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
@@ -93,10 +79,10 @@
     <section id="aviso" aria-label="Aviso" hidden><div>
   <div class="p-topo">
     <h2 id="aviso-titulo">Este jogo é só para computador</h2>
-    <p id="aviso-texto">Drift no Lago é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>
+    <p id="aviso-texto">{{nome}} é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>
   </div>
   <div class="p-lista">
-    <a id="aviso-acao" class="p-um" href="/jogar/poeira/">Jogar Drift na Serra no celular</a>
+    <a id="aviso-acao" class="p-um" href="/jogar/poeira/">Jogar {{nome:poeira}} no celular</a>
     <a id="aviso-sair" href="/">Voltar à Jogarena</a>
   </div>
 </div></section>

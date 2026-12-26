@@ -1,12 +1,7 @@
 // A tela de carregamento dos quatro jogos: a arte, o nome, a barra e uma dica, no mesmo desenho dos menus (jogos/telas.css).
 // Vai dentro da pagina, com o proprio estilo, para aparecer antes do programa do jogo. As imagens sao jogos/<id>/carga.webp e carga-celular.webp.
-// As dicas repetem o que jogos/tutoriais.json ensina: mudou a regra la, confira aqui.
-const JOGOS = {
-  brasa: { nome: 'Defenda o Fogo', cor: '#0a0c14', dicas: ['O Canhão pega grupos, mas não acerta quem voa. Os Arqueiros acertam.', 'Chamar a próxima onda antes da hora dá um bônus de ouro.', 'Cada torre sobe até o nível três.', 'Vender uma torre devolve 60% do que você gastou nela.'] },
-  poeira: { nome: 'Drift na Serra', cor: '#2b0f3a', dicas: ['Quanto mais o carro anda de lado, mais pontos você faz.', 'Emende as curvas: os pontos chegam a valer o triplo.', 'Vire para o outro lado no meio da derrapagem, para o carro não rodar.', 'A sequência acaba se você bater ou ficar 2 segundos sem derrapar.'] },
-  cerejeira: { nome: 'Drift no Lago', cor: '#0d2127', dicas: ['Solte o acelerador antes das curvas fechadas.', 'O relógio só começa quando o carro anda.', 'Trocar de lado sem parar de derrapar vale até o triplo.', 'Vire para o outro lado no meio da derrapagem, para o carro não rodar.'] },
-  'mar-bravo': { nome: 'Resgate no Temporal', cor: '#06263d', dicas: ['Passe perto do bote: as pessoas sobem sozinhas.', 'O resgate só conta quando todos chegam ao farol.', 'Levar mais gente de uma vez dá segundos extras.', 'Placa com borda branca: corra, porque outro barco vai buscar.'] },
-};
+// O nome, a cor e as dicas ficam em jogos/cadastro.ts.
+import { MONTAGEM, REGRAS } from '../jogos/cadastro.ts';
 
 const ESTILO = `.carga{position:fixed;inset:0;z-index:3;overflow:hidden;background:var(--cor);color:#fff;font:500 18px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
 .carga[hidden]{display:none}
@@ -33,7 +28,7 @@ const ESTILO = `.carga{position:fixed;inset:0;z-index:3;overflow:hidden;backgrou
 
 /** `certa`: o jogo informa quanto ja baixou, em --ready e em .c-parte. `fechada`: a tela so abre depois, e a arte so baixa nessa hora. */
 export function telaDeCarga(jogo, { id = 'carga', certa = false, fechada = false } = {}) {
-  const { nome, cor, dicas } = JOGOS[jogo], carregar = fechada ? 'loading="lazy"' : 'fetchpriority="high"';
+  const { cor, dicas } = MONTAGEM[jogo], { nome } = REGRAS[jogo], carregar = fechada ? 'loading="lazy"' : 'fetchpriority="high"';
   return `<style>${ESTILO}</style>
 <section id="${id}" class="carga" style="--cor:${cor};--cor-meio:${cor}c0"${fechada ? ' hidden' : ''}><picture><source media="(max-width:640px) and (orientation:portrait)" srcset="./carga-celular.webp"><img src="./carga.webp" alt="" ${carregar}></picture><div><p role="status">Carregando</p><strong translate="no">${nome}</strong><div class="c-linha" aria-hidden="true"><div class="c-barra${certa ? ' certa' : ''}"><i></i></div>${certa ? '<span class="c-parte">5%</span>' : ''}</div><p class="c-dica"><b>Dica</b><span>${dicas[0]}</span></p></div></section>
 <script>(function(d){document.querySelector('#${id} .c-dica span').textContent=d[Math.floor(Math.random()*d.length)]})(${JSON.stringify(dicas)})</script>`;

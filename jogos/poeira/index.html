@@ -3,22 +3,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Drift na Serra: corrida na terra | Jogarena</title>
-<meta name="description" content="Drift na Serra é um jogo grátis de corrida na terra, direto no navegador. Dê uma volta na serra, derrape nas curvas e passe a pontuação dos amigos.">
+<!--CABECALHO-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2b0f3a">
-<meta property="og:title" content="Drift na Serra: corrida na terra">
-<meta property="og:description" content="Dê uma volta na serra e derrape o máximo que puder. Grátis, no celular ou no computador.">
-<meta property="og:url" content="https://jogarena.pages.dev/jogar/poeira/">
-<meta property="og:image" content="https://jogarena.pages.dev/img/capa-poeira-link-2.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Carro verde levantando poeira em uma estrada de terra na serra">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Jogarena">
-<meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://jogarena.pages.dev/jogar/poeira/">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
@@ -26,7 +12,7 @@
 <script type="module" src="./src/jogo.ts"></script>
 </head>
 <body>
-<canvas id="gl" aria-label="Pista de Drift na Serra"></canvas>
+<canvas id="gl" aria-label="Pista de {{nome}}"></canvas>
 <!--CARGA-->
 
 <div id="hud" hidden>

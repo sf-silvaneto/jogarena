@@ -4,15 +4,16 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { FICHAS, IDS } from '../jogos/cadastro.ts';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 let pesados = 0;
 const titulos = t => [...t.matchAll(/^## (.+?)\r?$/gm)].map(m => m[1]);
-const prontos = [...ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'/g)].map(m => m[1]);
-if (!prontos.length) erros.push('nenhum jogo pronto encontrado em site/src/jogos.ts');
+const prontos = IDS;
 const pedidos = titulos(ler('docs/jogos/_modelo.md')), painel = ler('docs/jogos/README.md');
 // Resumos no mesmo molde: duas frases sobre o jogo, sem falar de aparelho nem de peso, que tem lugar proprio.
-for (const [, id, resumo] of ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'[^}]*?resumo: '([^']+)'/g)) {
+for (const id of prontos) {
+  const { resumo } = FICHAS[id];
   const frases = resumo.split(/(?<=[.!?])\s+/).length;
   if (frases !== 2 || resumo.length < 70 || resumo.length > 120 || /\b(MB|computador|celular|controle|baixa)\b/i.test(resumo)) erros.push(`resumo de ${id} fora do padrao de docs/novo-jogo.md (${frases} frases, ${resumo.length} letras)`);
 }
@@ -26,7 +27,7 @@ for (const id of prontos) {
 // Todo jogo pronto esta em cada arquivo da tabela "Onde cadastrar" de docs/padrao-dos-jogos.md.
 const cadastro = ler('docs/padrao-dos-jogos.md').split('<!-- cadastro:')[1]?.split(/\r?\n## /)[0] ?? '';
 const lugares = cadastro.split(/\r?\n\r?\nTamb/)[0].match(/^\| `[^`]+`/gm)?.map(l => l.slice(3, -1)) ?? [];
-if (lugares.length < 20) erros.push('docs/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
+if (lugares.length < 15) erros.push('docs/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
 const FORA = { brasa: ['ferramentas/fotos-<id>.mjs'] }; // nao tem gerador de fotos so dele
 for (const id of prontos) for (const l of lugares.filter(l => !FORA[id]?.includes(l))) {
   const f = l.replace('<id>', id);
@@ -34,8 +35,8 @@ for (const id of prontos) for (const l of lugares.filter(l => !FORA[id]?.include
   else if (!l.includes('<id>') && !new RegExp(`(?<![a-z])${id}(?![a-z])`).test(ler(f))) erros.push(`${id} nao esta em ${f} (docs/padrao-dos-jogos.md, "Onde cadastrar")`);
 }
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
-for (const [, id, peso] of ler('site/src/jogos.ts').matchAll(/situacao: 'pronto',\s*id: '([a-z0-9-]+)'[^}]*?onde: \{[^}]*\},\s*peso: ([\d.]+)/g)) {
-  const pasta = join(raiz, 'public/jogar', id), dito = Number(peso);
+for (const id of prontos) {
+  const pasta = join(raiz, 'public/jogar', id), dito = FICHAS[id].peso;
   if (!existsSync(join(pasta, 'index.html'))) { erros.push(`${id} nao foi montado: rode npm run construir`); continue; }
   const real = readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
   pesados++; if (Math.abs(dito - real) > Math.max(.15, real * .15)) erros.push(`peso de ${id}: o site diz ${dito} MB, mas sao ${real.toFixed(2)} MB`);

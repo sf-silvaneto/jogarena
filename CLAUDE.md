@@ -26,7 +26,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 
 - **Enviar para `main` publica o site na hora.** Rode `npm run testar` antes. Toda mudança vai em uma branch, que ganha um endereço de prévia, e entra na `main` por PR.
 - Versionamento em `docs/fluxo-git.md`: tarefa numerada no GitHub, branch `área/número-assunto`, commit com `(#número)` e PR com `Closes #número`.
-- Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Jogo novo entra em `site/src/jogos.ts`.
+- Portal: edite `site/src/`; as páginas em `public/` são geradas e ficam fora do Git. Nome, cor, textos e metas de cada jogo ficam só em `jogos/cadastro.ts`; as telas comuns, em `ferramentas/telas.mjs`.
 - Drift na Serra: edite `jogos/poeira/src/`; `public/jogar/poeira/` é gerado e fica fora do Git. Tudo gerado em código e leve: modelos e imagens do Fuji Drift original só entram em Drift no Lago.
 - Drift no Lago: edite `jogos/cerejeira/src/`; `public/jogar/cerejeira/` é gerado e fica fora do Git. Nenhuma marca de carro em modelo, imagem, texto ou nome de arquivo; o teste confere. Arquivo novo em `jogos/cerejeira/assets/` precisa ser comprimido e ter menos de 25 MiB.
 - Resgate no Temporal: edite `jogos/mar-bravo/src/`; `public/jogar/mar-bravo/` é gerado e fica fora do Git. Não traga de volta as quatro imagens do original.

@@ -333,7 +333,6 @@ canvas:focus-visible { outline: none; }
 
 /* menu de pausa */
 @font-face { font-family: Rubik; src: url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
-:root { --pausa: #0d2127; --pausa-meio: #0d2127b8; }
 #pausa { z-index: 4; }
 /* na pausa, o menu ja diz os pontos e a meta */
 body:has(#pausa:not([hidden])) :is(#pausar, #lap-hud, #speedometer, #north) { visibility: hidden; } /* tambem abre por cima da carga da pista */

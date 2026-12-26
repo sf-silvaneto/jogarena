@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { lerValor, type Jogo } from '../../jogos/album';
+import { REGRAS } from '../../jogos/cadastro';
 import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ranking';
 import { Avatar } from './Avatar';
 import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio, useDesafiosDeHoje } from './hoje';
-import { jogos, type JogoPronto } from './jogos';
+import { prontos, type JogoPronto } from './jogos';
 
 type Qual = 'geral' | Jogo;
 type Estado = { fase: 'carregando' } | { fase: 'falhou' } | { fase: 'pronto'; dados: RespostaRanking };
 const periodos: [PeriodoDoRanking, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['tudo', 'Desde o começo']];
-const prontos = jogos.filter((j): j is JogoPronto => j.situacao === 'pronto');
 
 /** Busca um período por vez e guarda o que já veio, para trocar sem esperar. */
 function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 50) {
@@ -50,9 +50,8 @@ function LinhaDoPlacar({ qual, linha: l, eu, fora }: { qual: Qual; linha: Linha;
     </li>
   );
 }
-const unidades: Partial<Record<Qual, [string, string]>> = { brasa: ['onda', 'ondas'], 'mar-bravo': ['pescador', 'pescadores'] };
 function quantoFalta(qual: Qual, n: number): string {
-  const [um, varios] = unidades[qual] ?? ['ponto', 'pontos'];
+  const [um, varios] = qual === 'geral' ? ['ponto', 'pontos'] : REGRAS[qual].unidade;
   return n === 1 ? `Falta 1 ${um}` : `Faltam ${n.toLocaleString('pt-BR')} ${varios}`;
 }
 

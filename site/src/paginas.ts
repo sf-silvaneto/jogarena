@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { brasa, cerejeira, marBravo, poeira, type JogoPronto } from './jogos';
 import { Brasa } from './paginas/Brasa';
 import { Cartas } from './paginas/Cartas';
 import { Cerejeira } from './paginas/Cerejeira';
@@ -28,7 +29,12 @@ export interface Pagina {
   capaTexto?: string;
 }
 
-const capaDoSite = { capa: 'img/capa-jogarena-2.jpg', capaTexto: 'Jogarena: um vira-lata caramelo ao lado de uma cena do jogo Defenda o Fogo' };
+const capaDoSite = { capa: 'img/capa-jogarena-2.jpg', capaTexto: `Jogarena: um vira-lata caramelo ao lado de uma cena do jogo ${brasa.nome}` };
+/** A página de um jogo. Os textos ficam em jogos/cadastro.ts. */
+const doJogo = (Componente: ComponentType, j: JogoPronto): Pagina => ({
+  Componente, arquivo: `jogos/${j.id}/index.html`, endereco: j.detalhes, capa: `img/capa-${j.id}-link-2.jpg`, capaTexto: j.capaTexto,
+  titulo: `${j.nome}: como jogar | Jogarena`, descricao: j.descricao,
+});
 
 export const paginas: Record<string, Pagina> = {
   inicio: {
@@ -36,26 +42,10 @@ export const paginas: Record<string, Pagina> = {
     titulo: 'Jogarena: jogos grátis no navegador',
     descricao: 'Jogos grátis de corrida, estratégia e aventura em um só lugar. Escolha o seu e jogue direto no navegador, no celular ou no computador, sem instalar nada.',
   },
-  brasa: {
-    Componente: Brasa, arquivo: 'jogos/brasa/index.html', endereco: '/jogos/brasa/', capa: 'img/capa-brasa-link-2.jpg', capaTexto: 'Cena do jogo Defenda o Fogo: torres acesas ao longo de uma estrada de pedra, à noite',
-    titulo: 'Defenda o Fogo: como jogar | Jogarena',
-    descricao: 'Comandos, torres e terras de Defenda o Fogo, jogo grátis de defesa de torre em 3D no navegador.',
-  },
-  poeira: {
-    Componente: Poeira, arquivo: 'jogos/poeira/index.html', endereco: '/jogos/poeira/', capa: 'img/capa-poeira-link-2.jpg', capaTexto: 'Cena do jogo Drift na Serra: um carro verde derrapa em uma estrada de terra vermelha',
-    titulo: 'Drift na Serra: como jogar | Jogarena',
-    descricao: 'Comandos e dicas de Drift na Serra, jogo grátis de corrida na terra em 3D no navegador.',
-  },
-  cerejeira: {
-    Componente: Cerejeira, arquivo: 'jogos/cerejeira/index.html', endereco: '/jogos/cerejeira/', capa: 'img/capa-cerejeira-link-2.jpg', capaTexto: 'Cena do jogo Drift no Lago: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo',
-    titulo: 'Drift no Lago: como jogar | Jogarena',
-    descricao: 'Comandos e requisitos de Drift no Lago, jogo grátis de derrapagem em 3D para computador.',
-  },
-  marBravo: {
-    Componente: MarBravo, arquivo: 'jogos/mar-bravo/index.html', endereco: '/jogos/mar-bravo/', capa: 'img/capa-mar-bravo-link-2.jpg', capaTexto: 'Cena do jogo Resgate no Temporal: um barco azul e vermelho em um temporal, com um farol ao fundo',
-    titulo: 'Resgate no Temporal: como jogar | Jogarena',
-    descricao: 'Comandos e dicas de Resgate no Temporal, jogo grátis de resgate no mar em 3D no navegador.',
-  },
+  brasa: doJogo(Brasa, brasa),
+  poeira: doJogo(Poeira, poeira),
+  cerejeira: doJogo(Cerejeira, cerejeira),
+  marBravo: doJogo(MarBravo, marBravo),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

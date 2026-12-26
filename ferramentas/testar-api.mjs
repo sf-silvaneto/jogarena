@@ -2,8 +2,7 @@
 import { abrirBanco } from './banco-local.mjs';
 import { conferirNome, sortearApelidos } from '../jogos/apelidos.ts';
 import { abrirCodigo, criarCodigo } from '../servidor/codigos.ts';
-import { chaves, contarJogada, JOGOS, verJogadas } from '../servidor/jogadas.ts';
-import { jogos } from '../site/src/jogos.ts';
+import { chaves, contarJogada, verJogadas } from '../servidor/jogadas.ts';
 import { desafioDe } from '../jogos/album.ts';
 import { apagarJogador, comecarPartida, diaDeHoje, enviarPontos, rede, resumo, tempoMinimo, verRanking } from '../servidor/ranking.ts';
 
@@ -131,7 +130,6 @@ try {
     exigir((await jogar('a', 'Tatu Seis', 9)).status === 201 && (await jogar('b', 'Boto Novo', 5)).status === 201 && (await jogar('b', 'Boto Outro', 5)).status === 201, 'o limite de uma pessoa pegou outra, ou segurou os pontos'); seg(86400); exigir((await jogar('a', 'Tatu Sete', 5)).status === 201, 'o limite de trocas nao zerou no outro dia'); banco = antes; agora = era; }
   exigir(rede('1.2.3.4') === '1.2.3.4' && rede('2001:db8::1') === '2001:db8:0:0' && rede('2001:0db8:1:2:3:4:5:6') === '2001:db8:1:2', 'rede errada');
   // Mais jogados: soma por periodo no horario de Brasilia, com a semana comecando na segunda.
-  exigir(JSON.stringify(jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()) === JSON.stringify([...JOGOS].sort()), 'JOGOS do servidor difere de site/src/jogos.ts');
   const as = t => { agora = Date.parse(t); }, contar1 = (jogo, op) => pedir(contarJogada, { jogo }, op), total = async p => Object.fromEntries((await pedir(verJogadas, null, { method: 'GET' })).periodos[p].map(l => [l.jogo, l.vezes]));
   as('2026-12-28T02:59:00Z'); const domingo = chaves(diaDeHoje(agora)); as('2026-12-28T03:01:00Z'); const segunda = chaves(diaDeHoje(agora));
   exigir(domingo.semana !== segunda.semana && segunda.semana === `s${diaDeHoje(agora)}` && segunda.mes === 'm2026-12' && segunda.ano === 'a2026', 'a semana nao comecou na segunda');

@@ -35,13 +35,13 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 
 ## 2. Telas
 
-O conteúdo delas fica em `ferramentas/telas.mjs`, e o desenho, em `jogos/telas.css`: uma mudança ali vale para todos os jogos. A página do jogo só tem as marcas `<!--ABERTURA-->`, `<!--PAUSA-->` e `<!--TUTORIAL-->`, mais `<!--FIM-->` se o resultado tiver tela própria, e a montagem usa `comTelas('<id>')`. No computador, o painel fica de um lado e o jogo aparece do outro; no celular em pé, ele sobe de baixo; deitado, vira duas colunas. O jogo só escolhe a cor, em `--pausa` e `--pausa-meio`.
+O conteúdo delas fica em `ferramentas/telas.mjs`, e o desenho, em `jogos/telas.css`: uma mudança ali vale para todos os jogos. A página do jogo só tem as marcas `<!--ABERTURA-->`, `<!--PAUSA-->` e `<!--TUTORIAL-->`, mais `<!--FIM-->` se o resultado tiver tela própria, e a montagem usa `comTelas('<id>')`. No computador, o painel fica de um lado e o jogo aparece do outro; no celular em pé, ele sobe de baixo; deitado, vira duas colunas. A cor, os textos e as opções de cada jogo ficam em `jogos/cadastro.ts`; a marca `<!--CABECALHO-->` traz a cor, o título e os dados do link.
 
 ### Carregamento
 
 - `carga.webp` e `carga-celular.webp` na pasta do jogo, com uma cena de verdade.
-- Nome, cor e quatro dicas em `ferramentas/tela-de-carga.mjs`. As dicas repetem regras do tutorial, nunca prometem algo diferente.
-- A marca `<!--CARGA-->` no `index.html`, e a montagem com `comTelaDeCarga('<id>')` e `avisoDeCarga`.
+- Nome, cor e quatro dicas em `jogos/cadastro.ts`. As dicas repetem regras do tutorial, nunca prometem algo diferente.
+- As marcas `<!--CABECALHO-->` e `<!--CARGA-->` no `index.html`, e a montagem com `comCabecalho('<id>')`, `comTelaDeCarga('<id>')` e `avisoDeCarga`.
 - O jogo marca `data-abriu` no `<html>` ao começar a rodar. Sem isso, o aviso "Está demorando para abrir" aparece por cima.
 
 ### Abertura (`#tela`)
@@ -254,29 +254,22 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 | `ferramentas/testar-<id>.mjs` | Partida até o fim, no computador e no celular |
 | `ferramentas/partes.mjs` | O teste em uma das partes que o GitHub roda |
 | `ferramentas/testar.mjs` | O teste na lista completa |
-| `ferramentas/tela-de-carga.mjs` | Nome, cor e quatro dicas |
-| `ferramentas/telas.mjs` | Textos da abertura, da pausa e do resultado, e as opções do jogo |
-| `ferramentas/tutorial-visto.mjs` | Tutorial já visto, para os outros testes |
 | `ferramentas/testar-tutorial.mjs` | Conferência do tutorial |
 | `ferramentas/testar-album.mjs` | Regras do desafio e das conquistas |
 | `ferramentas/testar-progresso.mjs` | Recorde indo a outro aparelho |
 | `ferramentas/testar-api.mjs` | Ranking e contagem no servidor |
 | `ferramentas/testar-site.mjs` | Página, aviso de licença e contagens |
+| `jogos/cadastro.ts` | **Comece aqui.** Nome, cor, onde funciona, unidade, metas, teto do recorde, peso, dicas e todos os textos do site e das telas |
 | `jogos/tutoriais.json` | Textos do tutorial |
-| `jogos/album.ts` | `Jogo`, `METAS`, `CONQUISTAS`, `desafioDe`, `lerValor`, `metaDaPartida`, convites e `fraseDoResultado` |
-| `jogos/progresso.ts` | Maior recorde que faz sentido, em `TETOS` |
-| `servidor/jogadas.ts` | Contagem de partidas |
-| `servidor/ranking.ts` | `JOGOS_DO_RANKING` e `suspeita` |
-| `site/src/jogos.ts` | Cadastro do portal |
-| `site/src/paginas.ts` | Página do jogo |
-| `site/src/hoje.ts` | Convite do desafio |
+| `jogos/album.ts` | `CONQUISTAS`, `lerValor`, `metaDaPartida`, convites e `fraseDoResultado` |
 | `site/src/Creditos.tsx` | Crédito, se vier de outro jogo |
-| `site/src/site.css` | Cor, em `[data-jogo=<id>]` |
 
 Também precisam de atenção, mas o teste não cobra um por um:
 
-- `site/src/paginas/<Nome>.tsx`: a página, no molde de `MarBravo.tsx`
-- `site/src/Palco.tsx` e `site/src/Ranking.tsx`: a frase da meta e a unidade, se não for "pontos"
+- `site/src/paginas/<Nome>.tsx`: a página, no molde de `MarBravo.tsx`, com uma linha em `site/src/jogos.ts` e outra em `site/src/paginas.ts` (sem ela, a montagem para)
+- `site/src/hoje.ts`: o convite do desafio, se não for de corrida
+- `servidor/ranking.ts`: o resultado impossível, em `suspeita`
+- `site/src/Palco.tsx` e `site/src/Ranking.tsx`: a frase da meta, se não for "faça tantos pontos"
 - `jogos/avatar.ts`, `site/src/pecas.tsx` e `ferramentas/desenhar-conquistas.mjs`: uma peça e um desenho por conquista (`testar-album.mjs` cobra)
 - `.gitignore`: as duas pastas geradas
 - `.github/workflows/testes.yml`: só se criar uma parte nova em `partes.mjs`
@@ -307,8 +300,7 @@ Também precisam de atenção, mas o teste não cobra um por um:
 
 | # | Ideia | O que resolve | Tamanho |
 | --- | --- | --- | --- |
-| 1 | Um cadastro só: `jogos/<id>/jogo.json` com nome, cor, unidade, metas e tetos, lido por todos os arquivos | Hoje são mais de 25 lugares, e nomes repetidos em vários | Grande |
-| 2 | `npm run novo-jogo <id>`: cria pasta, telas, montagem, teste e ficha a partir de um modelo vazio | O começo de todo jogo é copiar e apagar | Médio, melhor depois da 1 |
+| 2 | `npm run novo-jogo <id>`: cria pasta, telas, montagem, teste e ficha a partir de um modelo vazio | O começo de todo jogo é copiar e apagar | Médio |
 | 4 | Tirar `tempo.ts` de `jogos/poeira/src/` e pôr em `jogos/` | Dois jogos dependem da pasta de outro | Pequeno |
 | 5 | Testar só o jogo alterado em cada PR, e todos na `main` | O teste cresce a cada jogo | Médio, com uns 8 jogos |
 | 6 | Esperas maiores nos testes do GitHub (as fotos já foram resolvidas na #144) | Falhas sem defeito atrasam a publicação | Pequeno |

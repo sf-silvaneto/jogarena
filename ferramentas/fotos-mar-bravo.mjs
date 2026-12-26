@@ -2,7 +2,7 @@
 //   npm run construir:teste && node ferramentas/fotos-mar-bravo.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { escreverCapa } from './capa-de-link.mjs';
+import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 
 const { nav, base, fechar } = await abrirPoeira('mar-bravo');
@@ -22,7 +22,7 @@ try {
       const b = j.botes()[0], e = j.estado(); if (cena === 'farol') j.foto(giro, dist, alt, 0, 0, mira); else if (cena === 'bote') j.foto(giro, dist, alt, b.x, b.z, mira, true); else j.foto(cena === 'popa' ? -e.rumo + .45 : giro, dist, alt, e.x, e.z, mira, cena === 'popa');
     }, [cena, giro, dist, alt, mira, seg]);
     if (nome.endsWith('.jpg')) {
-      await escreverCapa(p, { nome: 'Resgate no<br>Temporal', frase: 'Salve os pescadores e passe a marca dos amigos', cor: '#06263d' });
+      await escreverCapa(p, capaDe('mar-bravo'));
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

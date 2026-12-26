@@ -1,9 +1,8 @@
 // Mais jogados: quantas partidas de cada jogo começaram, por período. Nada aqui diz quem jogou.
+import { IDS } from '../jogos/cadastro.ts';
 import { chaves, PERIODOS, type Periodo } from './periodos.ts';
 import { atender, diaDeHoje, Falha, lerCorpo, limitar, responder } from './ranking.ts';
 
-/** Os mesmos ids de site/src/jogos.ts; o teste confere. */
-export const JOGOS = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'] as const;
 export { chaves, type Periodo };
 export interface Jogadas { jogo: string; vezes: number }
 export interface RespostaJogadas { ligado: boolean; periodos: Record<Periodo, Jogadas[]> }
@@ -12,7 +11,7 @@ const vazio = (): Record<Periodo, Jogadas[]> => ({ hoje: [], semana: [], mes: []
 
 export const contarJogada = atender({ ligado: false }, async ({ request }, banco) => {
   const agora = Date.now(), { jogo } = await lerCorpo(request);
-  if (!JOGOS.some(j => j === jogo)) throw new Falha(400, 'jogo', 'Jogo desconhecido.');
+  if (!IDS.some(j => j === jogo)) throw new Falha(400, 'jogo', 'Jogo desconhecido.');
   await limitar(banco, request, 'jogadas', agora);
   const dia = diaDeHoje(agora);
   await banco.batch([

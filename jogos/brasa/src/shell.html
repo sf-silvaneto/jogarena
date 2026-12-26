@@ -3,27 +3,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Defenda o Fogo: torres contra monstros | Jogarena</title>
-<meta name="description" content="Defenda o Fogo é um jogo grátis de defesa de torre em 3D, direto no navegador. Construa torres, segure as ondas de monstros e não deixe o fogo apagar.">
+<!--CABECALHO-->
 <meta id="vp" name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#020308">
-<meta property="og:title" content="Defenda o Fogo: torres contra monstros">
-<meta property="og:description" content="Construa torres e segure as ondas de monstros. Grátis, no celular ou no computador.">
-<meta property="og:url" content="https://jogarena.pages.dev/jogar/brasa/">
-<meta property="og:image" content="https://jogarena.pages.dev/img/capa-brasa-link-2.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Monstro de ossos atacando a torre do fogo">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Jogarena">
-<meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://jogarena.pages.dev/jogar/brasa/">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Defenda o Fogo">
+<meta name="apple-mobile-web-app-title" content="{{nome}}">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23090b11'/%3E%3Cpath d='M7 2h2v2h1v2h1v2h1v3h-1v2H9v1H7v-1H5v-2H4V8h1V6h1V4h1z' fill='%23ff8a3c'/%3E%3Cpath d='M7 7h2v2h1v2H9v1H7v-1H6V9h1z' fill='%23ffe2a0'/%3E%3C/svg%3E">
 <style>
@@ -37,7 +23,6 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #tela #rk-privado{margin-top:8px;font-size:14px;color:#c9bda6}#rk-aviso{font-weight:650}#rk-aviso:not(:empty){padding-top:8px}#ranking a{color:#ffd9a8;text-underline-offset:3px}#ranking #rk-chamar{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:0 16px;border-radius:6px;background:#ffd9a8;color:#1a0d05;font-weight:700;text-decoration:none}#ranking #rk-chamar[hidden]{display:none}#rk-ver{display:inline-flex;align-items:center;min-height:44px}#ranking :focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
 /* as telas; na pausa, o lado do mapa continua livre para arrastar e aproximar */
 @font-face{font-family:Rubik;src:url(rubik.woff2) format('woff2');font-weight:300 900;font-display:swap}
-:root{--pausa:#0a0c14;--pausa-meio:#0a0c14b8}
 #load{transition:opacity .35s;pointer-events:none}#load.saiu{opacity:0}#load.falhou{z-index:5}
 /*__TELAS__*/
 #pausa{pointer-events:none}#pausa>div{pointer-events:auto}

@@ -1,11 +1,11 @@
 // O desafio de hoje visto deste aparelho: o que falta vencer e para onde vai cada botão "Jogar".
-import { conviteDaCorrida, conviteDoMar, desafioDe, type Jogo } from '../../jogos/album';
+import { conviteDaCorrida, conviteDoFogo, conviteDoMar, desafioDe, type Jogo } from '../../jogos/album';
 import { useSoToque } from './aparelho';
-import { linkDaProva, linkDoConvite, useGuardado, useSementeDoDia } from './desafio';
+import { linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { useAlbum } from './guardados';
-import { brasa, cerejeira, marBravo, poeira, type JogoPronto } from './jogos';
+import { prontos, type JogoPronto } from './jogos';
 
-export const provas = [brasa, poeira, cerejeira, marBravo];
+export const provas = prontos;
 
 /** Só conta o que dá para jogar neste aparelho: no celular, ninguém pode vencer o que não abre. */
 export function useDesafiosDeHoje() {
@@ -15,7 +15,7 @@ export function useDesafiosDeHoje() {
 }
 
 /** Mensagem do WhatsApp com o que a pessoa fez no desafio de hoje. */
-export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'brasa' ? linkDoConvite(dia, feito) : id === 'mar-bravo' ? conviteDoMar(feito, dia) : conviteDaCorrida(id, feito, dia);
+export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'brasa' ? conviteDoFogo(feito, dia) : id === 'mar-bravo' ? conviteDoMar(feito, dia) : conviteDaCorrida(id, feito, dia);
 
 /** A vitória de hoje que mais passou da meta, para o convite do fim da página. Nulo se o resultado ficou em outro aparelho. */
 export function useMelhorVitoria(): { jogo: JogoPronto; valor: number; convite: string } | null {

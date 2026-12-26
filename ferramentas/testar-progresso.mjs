@@ -2,12 +2,12 @@
 import { abrirBanco } from './banco-local.mjs';
 const guardado = new Map();
 globalThis.localStorage = { getItem: k => guardado.get(k) ?? null, setItem: (k, v) => guardado.set(k, String(v)), removeItem: k => guardado.delete(k) };
-const P = await import('../jogos/progresso.ts'), { registrar, diaDeHoje, dataDe } = await import('../jogos/album.ts'), { jogos } = await import('../site/src/jogos.ts');
+const P = await import('../jogos/progresso.ts'), { registrar, diaDeHoje, dataDe } = await import('../jogos/album.ts'), { IDS } = await import('../jogos/cadastro.ts');
 const C = await import('../servidor/conta.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const H = diaDeHoje();
 try {
-  exigir(igual(Object.keys(P.TETOS).sort(), jogos.filter(j => j.situacao === 'pronto').map(j => j.id).sort()), 'TETOS difere de site/src/jogos.ts');
+  exigir(IDS.length > 3 && IDS.every(j => P.TETOS[j] > 0), 'jogo sem teto de recorde');
   // Um aparelho com de tudo vira codigo e volta igual.
   for (const [k, v] of [['brasa.recorde', 12], ['poeira.recorde', 18450], ['mar-bravo.recorde', 9], ['jogarena.favoritos', 'poeira,brasa'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30], ['jogarena.avatar', 'onca.mar.coroa.ouro'], ['jogarena.avatar-em', H * 86400]]) localStorage.setItem(k, v);
   for (const d of [H - 2, H - 1, H]) { registrar('brasa', 12, d); registrar('poeira', 18450, d); }

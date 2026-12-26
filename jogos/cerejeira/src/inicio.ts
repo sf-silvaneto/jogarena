@@ -6,6 +6,7 @@ import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
+import { REGRAS } from '../../cadastro.ts'
 import { setasNasTelas } from '../../menu-de-pausa.ts'
 import { ligarSom } from '../../som-geral.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
@@ -43,7 +44,7 @@ async function jogar() {
     if (tutorial.aberto) tutorial.focar()
   } catch (e) {
     console.error(e)
-    avisar('Não deu para abrir a pista', 'Confira a internet e tente de novo. Drift no Lago também precisa de um computador com placa de vídeo razoável.', 'Tentar de novo', location.href)
+    avisar('Não deu para abrir a pista', `Confira a internet e tente de novo. ${REGRAS.cerejeira.nome} também precisa de um computador com placa de vídeo razoável.`, 'Tentar de novo', location.href)
   }
 }
 function escolher(s: number) {

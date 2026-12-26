@@ -6,6 +6,8 @@ O que é comum ao site e aos jogos. Como um jogo novo deve usar cada peça está
 
 | Arquivo em `jogos/` | Cuida de | Quem usa |
 | --- | --- | --- |
+| `cadastro.ts` | Nome, cor, textos, metas e peso de cada jogo. É o único lugar para mudar qualquer um deles | O site, os quatro jogos, o servidor, a montagem e os testes |
+| `../ferramentas/cabecalho.mjs` | Título, descrição, imagem do link e cor da página de cada jogo, tirados de `cadastro.ts` | Os quatro |
 | `../ferramentas/telas.mjs` | O que aparece na abertura, no tutorial, no menu do Esc e no resultado. Entra na página na montagem, no lugar das marcas `<!--ABERTURA-->`, `<!--PAUSA-->`, `<!--FIM-->` e `<!--TUTORIAL-->` | Os quatro |
 | `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os quatro e o site; Defenda o Fogo recebe pela montagem |
 | `album.ts` | Desafio do dia, cartas e conquistas | Os jogos e o site |
@@ -18,7 +20,7 @@ O que é comum ao site e aos jogos. Como um jogo novo deve usar cada peça está
 | `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
 | `menu-de-pausa.ts` | Setas e mouse escolhendo itens em todas as telas, "Encerrar mesmo?" e setinha do mouse escondida na partida | Os quatro; Defenda o Fogo recebe pela montagem e usa só as setas e o mouse |
-| `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. Cada jogo só escolhe a cor, em `--pausa` | Os quatro; em Defenda o Fogo entra na montagem |
+| `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. A cor, `--pausa`, vem de `cadastro.ts` | Os quatro; em Defenda o Fogo entra na montagem |
 | `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
 | `nitidez.ts` | Quando devolver a nitidez tirada para o jogo andar liso | Drift na Serra e Resgate no Temporal; Defenda o Fogo faz algo parecido no código dele |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Drift na Serra, Drift no Lago e Resgate no Temporal |
@@ -54,7 +56,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/construir-site.
 
 | Arquivo em `site/src/` | Cuida de |
 | --- | --- |
-| `jogos.ts` | Cadastro dos jogos. Jogo novo entra aqui e vira um quadradinho |
+| `jogos.ts` | A lista do portal, tirada de `jogos/cadastro.ts`, e os jogos que ainda virão |
 | `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
 | `paginas/` | O conteúdo de cada página |
 | `Moldura.tsx`, `site.css` | Topo, rodapé, alto das páginas de dentro e estilo |

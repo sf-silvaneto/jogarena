@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 const guardado = new Map(); let quebrado = false;
 globalThis.localStorage = { getItem: k => { if (quebrado) throw new Error('bloqueado'); return guardado.get(k) ?? null; }, setItem: (k, v) => { if (quebrado) throw new Error('bloqueado'); guardado.set(k, String(v)); } };
 const A = await import('../jogos/album.ts');
+const { REGRAS } = await import('../jogos/cadastro.ts');
+const FOGO = REGRAS.brasa.nome, SERRA = REGRAS.poeira.nome, LAGO = REGRAS.cerejeira.nome, TEMPORAL = REGRAS['mar-bravo'].nome;
 const { diaDeHoje: doServidor } = await import('../servidor/ranking.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const album = () => A.abrirGuardado(guardado.get('jogarena.album') ?? ''), D = 20819; // 1 de janeiro de 2027, dia da capivara
@@ -82,7 +84,7 @@ try {
   exigir(decodeURIComponent(A.conviteDaCorrida('poeira', 5000, D)).endsWith(`/jogar/poeira/#meta=5000&dia=${D}`), 'convite sem o dia');
   for (const j of ['brasa', 'poeira', 'cerejeira', 'mar-bravo']) { const hoje = A.diaDeHoje(), t = A.cartaNoConvite(j, hoje); exigir(t.includes(A.lerValor(j, A.desafioDe(j, hoje).meta)) && t.includes(A.cartaDoDia(hoje).nome) && !A.cartaNoConvite(j, hoje - 1) && !A.cartaNoConvite(j, 0), 'a carta no convite esta errada: ' + j + t); }
   exigir(A.fraseDoResultado('mar-bravo', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('mar-bravo', 1) === '1 pescador' && decodeURIComponent(A.conviteDoMar(5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Mar Bravo errados');
-  for (const [texto, nome] of [[A.conviteDaCorrida('poeira', 9, D), 'Drift na Serra'], [A.conviteDaCorrida('cerejeira', 9, D), 'Drift no Lago'], [A.conviteDoMar(5, D), 'Resgate no Temporal'], [A.conviteDoRanking('brasa', 1, 9, D), 'Defenda o Fogo']]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
+  for (const [texto, nome] of [[A.conviteDaCorrida('poeira', 9, D), SERRA], [A.conviteDaCorrida('cerejeira', 9, D), LAGO], [A.conviteDoMar(5, D), TEMPORAL], [A.conviteDoRanking('brasa', 1, 9, D), FOGO]]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
   // As frases da volta, iguais no Poeira e no Cerejeira Drift.
 {
   const v = await import('../jogos/volta.ts'), frase = o => v.fraseDaVolta({ pontos: 5000, meta: 0, novo: false, parte: 1, terminou: true, ...o });

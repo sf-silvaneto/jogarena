@@ -2,7 +2,7 @@
 //   npm run construir:teste && node ferramentas/fotos-cerejeira.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { escreverCapa } from './capa-de-link.mjs';
+import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 
 const { nav, base, fechar } = await abrirPoeira('cerejeira');
@@ -24,7 +24,7 @@ try {
       j.foto(giro * Math.sign(e.angulo || 1), alt, perto);
     }, [s, ...foto]);
     if (nome.endsWith('.jpg')) {
-      await escreverCapa(p, { nome: 'Drift<br>no Lago', frase: 'Derrape ao pé da montanha e passe a pontuação dos amigos', cor: '#071c26' });
+      await escreverCapa(p, capaDe('cerejeira'));
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');

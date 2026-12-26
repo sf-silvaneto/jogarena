@@ -1,32 +1,8 @@
 // As telas dos quatro jogos: abertura, menu do Esc, resultado e tutorial. Mudou aqui, muda em todos.
 // Entram na pagina na montagem, no lugar das marcas <!--ABERTURA-->, <!--PAUSA-->, <!--FIM--> e <!--TUTORIAL-->.
 // O desenho fica em jogos/telas.css e o que os botoes fazem, no codigo de cada jogo. A tela de carregamento e a de tela-de-carga.mjs.
-// `fim`: o resultado tem tela propria; sem ele, o resultado aparece na abertura, com os mesmos botoes.
-const JOGOS = {
-  brasa: {
-    nome: 'Defenda o Fogo', texto: 'Construa torres, segure as ondas de monstros e não deixe o fogo apagar.', ids: 'tela', ranking: true,
-    pe: '<p id="tela-tempo" hidden></p>',
-    certeza: 'Encerrar esta partida? A onda em que você está fica guardada.', recomecar: 'Recomeçar', encerrar: 'Encerrar partida', aviso: 'Se você sair, esta partida termina.',
-    opcoes: [{ id: 'claroes', nome: 'Clarões mais fracos' }, { id: 'vibra', nome: 'Vibração', ligada: true, escondida: true }],
-  },
-  poeira: {
-    nome: 'Drift na Serra', texto: 'Uma volta na serra. Quanto mais você derrapa, mais pontos faz.', numeros: ['Tempo', 'Derrapou', 'Medalha'],
-    pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
-    recomecar: 'Recomeçar a volta', encerrar: 'Encerrar corrida',
-    opcoes: [{ id: 'ajuda', nome: 'Ajuda na direção', explica: 'Freia antes das curvas e segura o carro', ligada: true }],
-  },
-  cerejeira: {
-    nome: 'Drift no Lago', texto: 'Uma volta de 3,56 km em torno do lago. Quanto mais você derrapa, mais pontos faz.', ids: 'inicio', fim: true, numeros: ['Tempo', 'Derrapou', 'Medalha'],
-    pe: '<p id="peso">Clique na estrada para mudar a largada.</p>',
-    recomecar: 'Recomeçar a volta', encerrar: 'Encerrar corrida',
-  },
-  'mar-bravo': {
-    nome: 'Resgate no Temporal', texto: 'Ache os pescadores pelo sinalizador e leve todos ao farol antes do tempo acabar.',
-    pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
-    recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-    opcoes: [{ id: 'raios', nome: 'Relâmpagos', ligada: true }, { id: 'suave', nome: 'Mar mais calmo', explica: 'Vale a partir da próxima partida' }],
-  },
-};
+// Os textos e as opcoes de cada jogo ficam em jogos/cadastro.ts. Sem `fim`, o resultado aparece na abertura, com os mesmos botoes.
+import { MONTAGEM, REGRAS } from '../jogos/cadastro.ts';
 
 const linhas = (...l) => l.flat().filter(Boolean).join('\n');
 /** O que o resultado mostra. Nos jogos sem modulos o ranking ja vem na pagina; nos outros, jogos/ranking.ts o cria. */
@@ -124,7 +100,7 @@ const tutorial = () => `<section id="tutorial" role="dialog" aria-labelledby="tt
 
 /** Troca as marcas da pagina pelas telas do jogo. Falta de marca, ou marca repetida, para a montagem. */
 export function porTelas(html, id) {
-  const j = JOGOS[id];
+  const j = MONTAGEM[id] && { nome: REGRAS[id].nome, ...MONTAGEM[id].telas };
   if (!j) throw new Error(`telas: ${id} nao esta cadastrado`);
   for (const [marca, tela] of Object.entries({ ABERTURA: abertura, PAUSA: pausa, TUTORIAL: tutorial, ...(j.fim && { FIM: fim }) })) {
     if (html.split(`<!--${marca}-->`).length !== 2) throw new Error(`telas: a marca ${marca} precisa aparecer uma vez na pagina de ${id}`);

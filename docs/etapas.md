@@ -98,7 +98,8 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Conquistas com níveis e arte própria, e espera entre trocas de apelido (#142)
 - [x] Revisão geral: sobras de código removidas (#150)
 - [x] Telas dos quatro jogos em um lugar só (#152)
-- [ ] Juntar o resto do que está repetido, antes do próximo jogo: cadastro dos jogos, ranking e tempo do Defenda o Fogo e direção dos drifts
+- [x] Nome, cor e textos de cada jogo em um arquivo só (#153)
+- [ ] Juntar o resto do que está repetido: ranking e tempo do Defenda o Fogo e direção dos drifts
 - [x] Padrão escrito para jogos novos, com conferência automática do cadastro (#148)
 - [x] Licença do projeto, rodapé assinado e descrição nova (#145)
 - [x] Avatar com peças redesenhadas, uma por conquista, e caminho sem computador (#144)

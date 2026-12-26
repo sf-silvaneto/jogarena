@@ -15,12 +15,6 @@ export function terraDaSemente(semente: number) {
 export const linkDaProva = (jogo: { id: string; endereco: string }, dia: number | null) =>
   jogo.id === 'brasa' ? linkDoDesafio(dia) : `${jogo.endereco}#${dia === null ? '' : `dia=${dia}&`}direto=1`;
 export const linkDoDesafio = (semente: number | null) => (semente === null ? '/jogar/brasa/#direto=1' : `/jogar/brasa/#semente=${semente}&direto=1`);
-/** O mesmo texto existe em linkDoConvite, em jogos/brasa/src/63-partida.js. Mude nos dois. */
-export function linkDoConvite(semente: number, onda: number): string {
-  const texto = `Cheguei à onda ${onda} no jogo Defenda o Fogo. Duvido você passar! https://jogarena.pages.dev/jogar/brasa/#semente=${semente}&meta=${onda}`;
-  return `https://wa.me/?text=${encodeURIComponent(texto)}`;
-}
-
 export function assinar(avisar: () => void) {
   // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.
   window.addEventListener('pageshow', avisar);

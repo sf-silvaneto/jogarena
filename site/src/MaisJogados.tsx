@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Periodo, RespostaJogadas } from '../../servidor/jogadas';
-import { jogos, type JogoPronto } from './jogos';
+import { prontos, type JogoPronto } from './jogos';
 
 const periodos: [Periodo, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano'], ['tudo', 'Desde o começo']];
-const prontos = new Map(jogos.filter((j): j is JogoPronto => j.situacao === 'pronto').map(j => [j.id, j]));
+const porId = new Map<string, JogoPronto>(prontos.map(j => [j.id, j]));
 
 /** Some por inteiro com o banco desligado, sem internet ou antes da primeira partida. */
 export function MaisJogados() {
@@ -26,7 +26,7 @@ export function MaisJogados() {
   }, []);
   if (!dados?.ligado || !dados.periodos.tudo.length) return null;
   const lista = dados.periodos[periodo].flatMap(({ jogo, vezes }) => {
-    const j = prontos.get(jogo);
+    const j = porId.get(jogo);
     return j ? [{ j, vezes }] : [];
   });
   return (
