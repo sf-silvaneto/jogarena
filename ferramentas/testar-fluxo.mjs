@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { PARTES } from './partes.mjs';
 import { ajustarMensagem, conferirPr } from './conferir-fluxo.mjs';
+import { comNovaTentativa } from './tutorial-visto.mjs';
 
 const b = 'funcionalidade/12-medir-visitas';
 assert.equal(ajustarMensagem('Conta partidas\n\nMotivo', b).texto, 'Conta partidas (#12)\n\nMotivo');
@@ -22,4 +23,14 @@ const nomes = Object.values(PARTES).flat(), arquivos = readdirSync('ferramentas'
 assert.deepEqual([...new Set(nomes.map(n => n.split(' ')[0]))].sort(), arquivos.sort(), 'teste fora de ferramentas/partes.mjs');
 assert.deepEqual(nomes.filter(n => n.startsWith('mar-bravo')).sort(), ['mar-bravo 1', 'mar-bravo 2']);
 assert.deepEqual(readFileSync('.github/workflows/testes.yml', 'utf8').match(/parte: \[(.+)\]/)[1].split(', '), Object.keys(PARTES), 'as partes do GitHub nao batem');
+// A foto que o Chrome do GitHub nao entrega ganha outra chance; erro de verdade derruba na hora.
+const falhar = (vezes, msg) => { let n = 0; return { tirar: async () => { if (n++ < vezes) throw new Error(msg); return 'foto'; }, quantas: () => n }; };
+const chrome = 'Protocol error (Page.captureScreenshot): Unable to capture screenshot', falar = console.log;
+console.log = () => {};
+try {
+  const passa = falhar(2, chrome), insiste = falhar(9, chrome), outro = falhar(1, 'Timeout 30000ms exceeded');
+  assert.equal(await comNovaTentativa(passa.tirar, 0), 'foto');
+  await assert.rejects(comNovaTentativa(insiste.tirar, 0), /Unable to capture/); assert.equal(insiste.quantas(), 3);
+  await assert.rejects(comNovaTentativa(outro.tirar, 0), /Timeout/); assert.equal(outro.quantas(), 1);
+} finally { console.log = falar; }
 console.log('ok  fluxo do Git');
