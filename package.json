@@ -10,6 +10,7 @@
     "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
     "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
     "testar:api": "node ferramentas/testar-api.mjs",
+    "originais": "node ferramentas/originais.mjs",
     "abrir": "npm run construir && node ferramentas/servidor.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },

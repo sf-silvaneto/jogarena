@@ -1,0 +1,39 @@
+# Jogos originais
+
+Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mudou depois e se perdemos qualidade no caminho.
+
+| Nosso jogo | Original | Partimos de | Conferido em | O dono mudou depois? | Perdemos qualidade? |
+| --- | --- | --- | --- | --- | --- |
+| [Cerejeira Drift](../jogos/cerejeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | Sim: uma correção, já trazida | Não se nota na tela |
+| [Poeira](../jogos/poeira.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | A mesma correção, já trazida | Não se compara: o visual é outro, de propósito |
+| [Brasa](../jogos/brasa.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Ainda não comparado |
+| [Mar Bravo](../jogos/mar-bravo.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Ainda não comparado |
+
+## Ver se há novidade
+
+```
+npm run originais
+```
+
+O comando pergunta ao GitHub o que mudou em cada original desde a última conferência e lista as mudanças. Rode antes de uma rodada de melhorias e pelo menos uma vez por mês.
+
+Quando houver novidade:
+
+1. Leia a mudança no endereço que o comando mostra.
+2. Anote no documento do original o que ela faz e se serve para nós.
+3. Se servir, abra uma tarefa e traga só o que interessa. Confira se a licença continua a mesma.
+4. Atualize `conferido` e `em` em `originais.json`, e a tabela acima.
+
+## Ter o código dos dois lados
+
+```
+npm run originais -- baixar
+```
+
+O original vai para `docs/originais/codigo/`, e o nosso está em `jogos/`. Rodar de novo atualiza a cópia.
+
+Essa cópia fica **só no computador, fora do Git**: o Fuji Drift tem mais de 180 MB, e tanto o carro como nomes de arquivo dele usam marca, que não pode entrar no nosso repositório, que é público.
+
+## Jogo novo
+
+Todo jogo que parte de outro ganha uma linha em `originais.json`, uma linha na tabela e um documento aqui. O teste cobra.
