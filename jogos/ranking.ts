@@ -1,4 +1,4 @@
-// Oferta de entrar no ranking do dia, na tela de resultado do Poeira, do Cerejeira Drift e do Mar Bravo. O Brasa tem a sua (64-ranking.js).
+// Oferta de entrar no ranking do dia, na tela de resultado do Drift na Serra, do Drift no Lago e do Resgate no Temporal. O Defenda o Fogo tem a sua (64-ranking.js).
 // So conversa com o servidor nas partidas do desafio de hoje, e so mostra a pontuacao de quem tocar em entrar.
 import { conviteDoRanking, diaDeHoje, lerValor, type Jogo } from './album.ts'
 import './ranking.css'
@@ -21,7 +21,7 @@ function meuCodigo() {
 const enviar = (rota: string, corpo: object) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
   .then(async r => ({ ok: r.ok, corpo: (await r.json()) as Resposta }))
 
-export function criarRanking(jogo: Exclude<Jogo, 'brasa'>, depoisDe: HTMLElement) {
+export function criarRanking(jogo: Exclude<Jogo, 'defenda-o-fogo'>, depoisDe: HTMLElement) {
   const el = document.createElement('section')
   el.id = 'ranking'; el.hidden = true; el.setAttribute('aria-label', 'Ranking')
   el.innerHTML = `<div id="rk-escolha"><label for="rk-nome">Seu nome no ranking</label>

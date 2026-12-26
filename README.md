@@ -25,7 +25,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `npm run construir` | Monta o portal e o jogo em `public/` |
 | `npm run testar` | Joga uma partida inteira sozinho, em tamanho de computador e de celular, e confere as páginas do site |
 | `npm run testar:site` | Confere só as páginas: links, largura, tamanho dos botões e página de erro |
-| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/brasa/dev.html` e a pasta `teste/` dos outros três) |
+| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/defenda-o-fogo/dev.html` e a pasta `teste/` dos outros três) |
 
 ## Pastas
 
@@ -33,15 +33,15 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | --- | --- |
 | `site/` | Portal em React e TypeScript |
 | `public/` | O site como vai ao ar |
-| `jogos/brasa/src/` | Código do jogo Defenda o Fogo |
-| `jogos/poeira/src/` | Código do jogo Drift na Serra |
-| `jogos/cerejeira/` | Código, modelos e texturas do jogo Drift no Lago |
-| `jogos/mar-bravo/` | Código do jogo Resgate no Temporal |
+| `jogos/defenda-o-fogo/src/` | Código do jogo Defenda o Fogo |
+| `jogos/drift-na-serra/src/` | Código do jogo Drift na Serra |
+| `jogos/drift-no-lago/` | Código, modelos e texturas do jogo Drift no Lago |
+| `jogos/resgate-no-temporal/` | Código do jogo Resgate no Temporal |
 | `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |
 | `ferramentas/` | Scripts de montagem e servidor de teste |
 | `docs/` | Documentação |
 
-Não edite `public/jogar/brasa/index.html` à mão: ele é gerado a partir de `jogos/brasa/src/`.
+Não edite `public/jogar/defenda-o-fogo/index.html` à mão: ele é gerado a partir de `jogos/defenda-o-fogo/src/`.
 
 ## Documentação
 

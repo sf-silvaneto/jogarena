@@ -96,6 +96,12 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .google{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font-size:1.125rem;font-weight:600;text-decoration:none}
 @media(hover:hover){.google:hover{background:#f3f3f3}}
 .google svg{width:24px;height:24px}
+.chave{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:38em;min-height:56px;margin-top:16px;padding:8px 0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer;touch-action:manipulation}
+.chave small{display:block;margin-top:2px;color:var(--suave);font-size:1rem;font-weight:500}
+.chave::after{content:"";flex:none;box-sizing:border-box;width:52px;height:30px;border:2px solid var(--tinta);border-radius:99px;background:radial-gradient(circle at 13px 50%,var(--tinta) 8.5px,transparent 9px)}
+.chave[aria-pressed=true]::after{background:radial-gradient(circle at 35px 50%,var(--folha) 8.5px,transparent 9px),var(--tinta)}
+.chave:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:8px}
+@media(forced-colors:active){.chave::after{forced-color-adjust:none;border-color:CanvasText;background:Canvas}.chave[aria-pressed=true]::after{background:Highlight}}
 .simples{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .miudo{color:var(--suave);font-size:1rem}
 .recado:empty,.situacao:empty{display:none}
@@ -255,7 +261,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .nada .botao{margin-top:14px}
 .favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff6e0;color:#d41f4c;cursor:pointer;touch-action:manipulation}
 .favorito svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
-.favorito[aria-pressed=true] svg{fill:currentColor}
+.favorito[data-ligado] svg{fill:currentColor}
 .favorito:focus-visible{outline:3px solid #2b0f3a;outline-offset:0;box-shadow:0 0 0 6px #fff6e0} /* duas cores: aparece sobre qualquer foto */
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .filtros button{min-height:44px;padding:0 16px;border:2px solid var(--suave);border-radius:12px;background:none;color:var(--tinta);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;cursor:pointer}
@@ -336,15 +342,18 @@ details p+p{margin-top:10px}
 .capa picture img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
 .capa::before{content:"";background:linear-gradient(#1c0b28d9,#1c0b2800 26%,#1c0b2822 42%,#1c0b28e6 84%,#1c0b28)}
 /* cores da foto, para o topo não ficar vazio enquanto ela chega */
-.de-brasa{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
-.de-poeira{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
-.de-cerejeira{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
-.de-mar-bravo{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
+.de-defenda-o-fogo{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
+.de-drift-na-serra{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
+.de-drift-no-lago{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
+.de-resgate-no-temporal{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
 .chamada h1{color:#fff;font-size:clamp(min(3.5rem,14vw),8.6vw,7rem);line-height:.96;letter-spacing:-.035em}
 .chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}
 .chamada p{max-width:27em;margin-top:24px;font-size:1.1875rem;text-wrap:pretty}
 .chamada .acoes{margin-top:24px}
+.chamada .meta-de-hoje{margin-top:18px;font-weight:700}
+.chamada .aviso-de-conforto{margin-top:14px;font-size:1rem}
+.aviso-de-conforto a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
 
 .torres{background:var(--folha)}
 .lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
@@ -448,7 +457,7 @@ details p+p{margin-top:10px}
   .topo{padding-block:4px}
   .chamada{padding-block:12px 20px}
   .chamada h1,.chamada h1.longo{font-size:3.25rem}
-  .chamada p,.chamada .acoes{margin-top:12px}
+  .chamada p,.chamada .acoes,.chamada .meta-de-hoje{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){.adesivo,.chapeu{animation:none}.figurinha .arte{transition:none}.figurinha:hover .arte{transform:none}}
 
@@ -510,7 +519,7 @@ details p+p{margin-top:10px}
 .outras a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .outras a.so-computador{display:inline-flex}
 .outras .favorito{position:static;width:44px;height:44px;background:none;color:#fff}
-.outras .favorito[aria-pressed=true]{color:#ff5a7d}
+.outras .favorito[data-ligado]{color:#ff5a7d}
 .outras .favorito:focus-visible{outline-color:#fff;box-shadow:none}
 .outras .recado-favorito{font-size:.9375rem;font-weight:600}
 .painel .recorde{margin-top:6px;font-weight:600}
@@ -528,7 +537,8 @@ details p+p{margin-top:10px}
 @media(hover:hover){.elenco button:hover .foto img{transform:translateY(-3px)}}
 .elenco .nome{display:block;margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
 .elenco .tipo{margin-top:4px;color:var(--suave);font-size:.9375rem;line-height:1.3}
-.elenco span.tipo:not(.so-toque){display:block}
+.elenco span.tipo{display:block}
+.elenco .onde{font-weight:600}
 .elenco>p{margin-top:20px;color:var(--suave)}
 
 /* carta do dia e ranking, lado a lado */
@@ -639,6 +649,9 @@ details p+p{margin-top:10px}
   .painel .meta{margin-top:0;font-size:1.125rem}
   .painel .acoes{margin-top:14px}
 }
+:root[data-calmo] :is(.palco picture,.adesivo,.chapeu){animation:none}
+:root[data-calmo] :is(.figurinha .arte,.elenco .foto img){transition:none}
+@media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco button:hover .foto img){transform:none}}
 @media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto img{transition:none}.elenco button:hover .foto img{transform:none}}
 @media(forced-colors:active){.elenco [aria-pressed=true] .foto img{outline:4px solid Highlight}}
 
@@ -665,3 +678,21 @@ details p+p{margin-top:10px}
 @media(hover:hover){.rodape a:hover,.indice a:hover{color:inherit;text-decoration:underline}.rodape a:hover{color:#fff}}
 @media(max-width:56em){.com-indice{grid-template-columns:minmax(0,1fr)}.indice{position:static}.indice ul{columns:2;column-gap:24px}}
 @media(max-width:30em){.indice ul{columns:1}}
+
+/* lembretes dos comandos, avisos e favoritos na lista */
+.lembretes{display:grid;gap:8px;margin-top:28px;max-width:46rem;padding-left:1.2em}
+.torres .nota,.elenco .coracao+*{margin-top:8px}
+.torres .nota{color:var(--suave);font-size:.9375rem}
+.intervalo{margin:2px 0 12px;color:var(--suave)}
+.sem-memoria{padding-block:14px;font-weight:600}
+.elenco .coracao{position:absolute;left:8px;top:8px;width:32px;height:32px;padding:6px;border-radius:50%;background:#1c0b28d9;fill:#ff8fae}
+.atalhos small{display:block;font-size:.875rem;font-weight:500}
+.bicho-de-hoje{margin:4px 0 12px}
+.curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}
+
+/* perfis no mesmo navegador */
+.perfis ul{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none}
+.perfis li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.perfis li>p{flex:1 1 8rem;margin:0;overflow-wrap:anywhere}.perfis li>p span{display:block;color:var(--suave);font-size:.9375rem}
+.perfis li .acoes{margin:0}.perfis li .pergunta{flex-basis:100%}
+.perfis form{display:grid;gap:8px;max-width:24rem;justify-items:start}.perfis form input{width:100%}

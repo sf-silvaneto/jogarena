@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import tutoriais from '../../jogos/tutoriais.json';
 
-const modos = [['toque', 'Celular'], ['teclado', 'Computador'], ['controle', 'Controle']] as const;
+const modos = [['toque', 'Celular ou tablet'], ['teclado', 'Computador'], ['controle', 'Controle de videogame']] as const;
 
 /** Resumo, passo a passo e comandos. O texto é o mesmo que aparece dentro do jogo. */
 export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; children?: ReactNode }) {
@@ -16,7 +16,7 @@ export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; chi
           {passos.map(([titulo, texto]) => <li key={titulo}><h3>{titulo}</h3><p>{texto}</p></li>)}
         </ol>
       </section>
-      <section className="faixa comandos">
+      <section className="faixa comandos" id="comandos">
         <h2>Comandos</h2>
         <div className="modos">
           {modos.map(([m, nome]) => comandos[m] && (
@@ -28,6 +28,13 @@ export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; chi
           ))}
           {children}
         </div>
+        <ul className="lembretes">
+          <li><strong>Menu de pausa:</strong> é nele que você recomeça, encerra, volta ao site e ajusta o som. No controle, o direcional escolhe e o A ou ✕ confirma.</li>
+          <li><strong>Pausa sozinho:</strong> se você trocar de aba, bloquear a tela ou se o controle desligar.</li>
+          <li><strong>Sem som também dá:</strong> o que importa aparece na tela.</li>
+          {comandos.toque && <li><strong>No celular:</strong> funciona em pé ou deitado. Deitado, você vê mais.</li>}
+          <li><strong>O teclado não respondeu?</strong> Clique uma vez no jogo.</li>
+        </ul>
       </section>
     </>
   );

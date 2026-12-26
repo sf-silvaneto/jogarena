@@ -4,7 +4,7 @@ node_modules/
 .env.*
 .dev.vars
 jogos/*/dev.html
-/jogos/brasa/rubik.woff2
+/jogos/defenda-o-fogo/rubik.woff2
 ferramentas/fotos/
 *.log
 .DS_Store
@@ -26,9 +26,9 @@ Thumbs.db
 /public/termos/
 /public/jogos/
 /public/assets/
-/public/jogar/poeira/
-/jogos/poeira/teste/
-/public/jogar/cerejeira/
-/jogos/cerejeira/teste/
-/public/jogar/mar-bravo/
-/jogos/mar-bravo/teste/
+/public/jogar/drift-na-serra/
+/jogos/drift-na-serra/teste/
+/public/jogar/drift-no-lago/
+/jogos/drift-no-lago/teste/
+/public/jogar/resgate-no-temporal/
+/jogos/resgate-no-temporal/teste/

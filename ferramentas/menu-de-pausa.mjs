@@ -1,4 +1,4 @@
-// O mesmo menu em todos os jogos: Esc abre e fecha, as setas andam, Encerrar pergunta antes. O Brasa confere o dele em testar-brasa.mjs.
+// O mesmo menu em todos os jogos: Esc abre e fecha, as setas andam, Encerrar pergunta antes. O Defenda o Fogo confere o dele em testar-defenda-o-fogo.mjs.
 export const ORDEM = 'continuar,recomecar,encerrar,como-pausa';
 /** Os botoes a vista, na ordem da tela, e o nome da saida. */
 export const lerMenu = p => p.evaluate(() => { const l = [...document.querySelectorAll('#pausa button, #pausa a')].filter(e => e.checkVisibility()); return { ids: l.slice(0, 4).map(e => e.id).join(), saida: l[4]?.textContent, foco: document.activeElement.id }; });

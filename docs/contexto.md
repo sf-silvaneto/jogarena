@@ -14,12 +14,12 @@ No ar em https://jogarena.pages.dev.
 
 | Jogo | O que é | Onde funciona | Código |
 | --- | --- | --- | --- |
-| Defenda o Fogo | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
-| Drift na Serra | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
-| Drift no Lago | Derrapagem com cenário realista, cerca de 60 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
-| Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
+| Defenda o Fogo | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/defenda-o-fogo/` |
+| Drift na Serra | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/drift-na-serra/` |
+| Drift no Lago | Derrapagem com cenário realista, cerca de 60 MB | Computador, controle | TypeScript, `jogos/drift-no-lago/` |
+| Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/resgate-no-temporal/` |
 
-Os nomes mudaram em 2026-12-25: antes eram Brasa, Poeira, Cerejeira Drift e Mar Bravo. **As pastas, os endereços e as chaves guardadas no aparelho continuam com os nomes antigos**, para não quebrar convites já enviados nem apagar recordes. Os comentários do código também usam os antigos.
+Os nomes mudaram em 2026-12-25: antes eram Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal. **As pastas, os endereços e as chaves guardadas no aparelho continuam com os nomes antigos**, para não quebrar convites já enviados nem apagar recordes. Os comentários do código também usam os antigos.
 
 O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com controle de verdade; em Drift na Serra, o controle só foi testado imitado. Defenda o Fogo e Resgate no Temporal funcionaram no celular dele. iPhone ainda não foi testado.
 
@@ -54,18 +54,24 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 
 ## O que fica guardado no aparelho
 
+`<jogo>` é o id em `jogos/cadastro.ts`, igual ao da pasta e do endereço, como `defenda-o-fogo`.
+
+Estas chaves são de quem está jogando. Os outros perfis do navegador esperam inteiros em `jogarena.perfis`, e trocar de perfil só troca o que está nas chaves (`site/src/outros-perfis.ts`). Tempo, limite, tema, conta e esperas são do aparelho e não trocam.
+
 | Chave | Conteúdo |
 | --- | --- |
 | `<jogo>.recorde`, `<jogo>.desafio`, `<jogo>.tutorial` | Melhor resultado, resultado do dia, tutorial já visto |
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |
 | `jogarena.mudo`, `jogarena.volume`, `jogarena.tema` | Som desligado, volume (número de 5 a 100) e tema, para todos os jogos |
-| `brasa.vibra`, `brasa.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
-| `poeira.ajuda`, `mar-bravo.raios`, `mar-bravo.suave` | Opções de cada jogo |
+| `jogarena.calmo` | Menos movimento e luzes, para todos os jogos |
+| `defenda-o-fogo.vibra`, `defenda-o-fogo.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
+| `drift-na-serra.ajuda`, `resgate-no-temporal.raios`, `resgate-no-temporal.suave` | Opções de cada jogo |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
+| `jogarena.perfis` | Os outros perfis deste navegador, até três |
 
-Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade e começa com `jogarena.` ou o id do jogo, para o botão "Apagar tudo" de `/progresso/` alcançar.
+Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade. Se for do aparelho, e não da pessoa, entra também em `DO_APARELHO`, em `site/src/outros-perfis.ts`.
 
 ## O que falta
 

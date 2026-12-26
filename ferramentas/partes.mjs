@@ -2,8 +2,8 @@
 // Teste novo entra aqui: testar-fluxo.mjs reclama se algum ficar de fora.
 export const RAPIDOS = ['api', 'progresso', 'fluxo', 'docs', 'originais', 'album', 'nitidez'];
 export const PARTES = {
-  'brasa-e-poeira': [...RAPIDOS, 'brasa', 'poeira'],
-  'cerejeira-e-site': ['cerejeira', 'tutorial', 'site'],
-  'mar-bravo-1': ['mar-bravo 1'],
-  'mar-bravo-2': ['mar-bravo 2'],
+  'fogo-e-serra': [...RAPIDOS, 'defenda-o-fogo', 'drift-na-serra'],
+  'lago-e-site': ['drift-no-lago', 'tutorial', 'site'],
+  'temporal-1': ['resgate-no-temporal 1'],
+  'temporal-2': ['resgate-no-temporal 2'],
 };

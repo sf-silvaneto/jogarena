@@ -21,7 +21,7 @@ export function Denuncias() {
           <p>Se você tem menos de 18 anos, peça ajuda a um responsável. Não mande foto de pessoas, documento, endereço nem o nome da escola.</p>
         </> },
         { id: 'depois', titulo: 'O que acontece depois', corpo: <>
-          <p>Uma pessoa lê cada denúncia. Se houver violação, o conteúdo sai do ar sem precisar de ordem da Justiça.</p>
+          <p>Uma pessoa lê cada denúncia, e as que envolvem crianças vêm primeiro. Procuramos olhar em até 7 dias. Se houver violação, o conteúdo sai do ar assim que confirmamos, sem precisar de ordem da Justiça, e avisamos quem deixou contato.</p>
           <p id="contestar"><strong>Uma pontuação sua foi retirada e você não concorda?</strong> Escreva para o mesmo e-mail em até 30 dias. Explicamos o motivo, uma pessoa olha de novo e a resposta sai em até 15 dias.</p>
         </> },
       ]} />

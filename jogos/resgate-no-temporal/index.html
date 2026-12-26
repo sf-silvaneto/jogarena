@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Resgate no Temporal usa o mar, a fisica do barco, a chuva e o som do Storm Passage, Copyright (c) 2026 Heldeneye, licenca MIT. Usa three.js, licenca MIT. Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306263d'/%3E%3Cpath d='M12 27l1.500-17h5L20 27z' fill='%23d4303a'/%3E%3Ccircle cx='16' cy='7' r='4' fill='%23ffc933'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="gl" aria-label="Mar com temporal, um barco e um farol"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div id="placas" aria-hidden="true"></div>
+  <div class="placar"><strong id="salvos">0</strong><span id="rotulo">resgatados</span><div id="lugares" role="img" aria-label="A bordo: 0 de 4"><i></i><i></i><i></i><i></i></div></div>
+  <strong id="resta">2:30</strong>
+  <p id="recado" role="status"></p>
+  <p id="rumo" role="status"></p>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="volante" aria-hidden="true"><b data-lado="-1"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></b><b data-lado="1"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></b></div>
+  <button id="re" type="button">Freio</button>
+</div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

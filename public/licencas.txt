@@ -82,7 +82,7 @@ Montanhas: Terrain Tiles, AWS Open Data / Mapzen. SRTM data courtesy of the U.S.
 ----------------------------------------
 three.js (https://threejs.org)
 
-three.js r170 (em Defenda o Fogo) e r187 (em Drift na Serra e em Drift no Lago)
+three.js r170 (em Defenda o Fogo) e r187 (em Drift na Serra, em Drift no Lago e em Resgate no Temporal)
 
 The MIT License
 

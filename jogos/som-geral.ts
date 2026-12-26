@@ -2,8 +2,8 @@
 const CHAVE = 'jogarena.mudo'
 const ler = (c: string): string => { try { return localStorage.getItem(c) ?? '' } catch { return '' } }
 const gravar = (c: string, v: string): void => { try { localStorage.setItem(c, v) } catch { /* aba anonima: vale so agora */ } }
-/** Antes cada jogo guardava o seu: quem ja tinha desligado em algum continua sem som. */
-export const comecaMudo = (): boolean => ler(CHAVE) ? ler(CHAVE) === '1' : ['brasa', 'poeira', 'mar-bravo'].some(j => ler(`${j}.mudo`) === '1')
+/** O som escolhido em um jogo vale nos outros. */
+export const comecaMudo = (): boolean => ler(CHAVE) === '1'
 
 // Ate dezembro de 2026 eram tres niveis com nome. O numero ao lado soa igual.
 const ANTIGOS: Record<string, number> = { alto: 100, 'médio': 65, baixo: 40 }

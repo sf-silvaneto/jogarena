@@ -21,7 +21,7 @@ const resultado = j => [
 </div>
 <p id="rk-aviso" role="status"></p>
 <a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a>
-<a id="rk-ver" href="/jogos/brasa/#ranking" hidden>Ver o ranking</a>
+<a id="rk-ver" href="/jogos/defenda-o-fogo/#ranking" hidden>Ver o ranking</a>
 </section>`,
 ];
 const abertura = j => {

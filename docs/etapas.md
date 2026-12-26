@@ -10,7 +10,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Traduzir menus, avisos, torres e monstros
 - [x] Trocar nome e tela de abertura
 - [x] Desligar os atalhos de trapaça do endereço
-- [x] Testar o Brasa em um celular de verdade
+- [x] Testar o Defenda o Fogo em um celular de verdade
 
 ## Etapa 2: portal e ranking
 
@@ -19,7 +19,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Página inicial refeita a partir da crítica de design: desafio do dia em destaque, começo direto e saída na pausa
 - [x] Página de cada jogo, contato, créditos, privacidade e página de erro
 - [x] Tela do ranking (`ranking.md`)
-- [x] Começar, pausar e jogar de novo pelo controle (o dono confirmou no Brasa, no Cerejeira Drift e no Mar Bravo)
+- [x] Começar, pausar e jogar de novo pelo controle (o dono confirmou no Defenda o Fogo, no Drift no Lago e no Resgate no Temporal)
 - [x] Banco e servidor, em TypeScript (Pages Functions e D1)
 - [x] Banco criado na Cloudflare e ligado em `BANCO`, na prévia e no site principal (`ranking.md`)
 - [x] Ranking aberto no site principal em 2026-12-25
@@ -38,10 +38,10 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Selos de celular, computador e controle em cada jogo
 - [x] Tempo jogado no dia e limite opcional, só no aparelho (`/tempo/`)
 - [x] Versionamento com tarefas numeradas e testes automáticos no GitHub (`fluxo-git.md`)
-- [x] Segundo jogo: Poeira, corrida de derrapagem com partes do Fuji Drift (MIT), carro e cenário próprios
-- [x] Terceiro jogo: Cerejeira Drift, o Fuji Drift com o cenário original, sem marcas e só para computador
+- [x] Segundo jogo: Drift na Serra, corrida de derrapagem com partes do Fuji Drift (MIT), carro e cenário próprios
+- [x] Terceiro jogo: Drift no Lago, o Fuji Drift com o cenário original, sem marcas e só para computador
 - [x] Resumo e tutorial em cada jogo, dentro dele e na página
-- [x] Cerejeira Drift: testar com controle de verdade
+- [x] Drift no Lago: testar com controle de verdade
 - [ ] Drift no Lago: testar em computador sem placa de vídeo dedicada (#7)
 - [ ] Drift na Serra: testar em celular e controle de verdade (#7)
 
@@ -53,9 +53,9 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Desafio do dia em todos os jogos, cartas de bichos, conquistas e dias seguidos (`/cartas/`)
 - [x] Continue jogando, favoritos, busca e categorias na página inicial
 - [x] Documentação base: contexto, decisões, novo jogo, segurança e testes em aparelhos
-- [x] Celular: topo das páginas dos jogos, mapa inteiro do Brasa em pé, encerrar com confirmação e aviso de carregamento
+- [x] Celular: topo das páginas dos jogos, mapa inteiro do Defenda o Fogo em pé, encerrar com confirmação e aviso de carregamento
 - [x] Pausa automática quando o controle em uso desconecta, em todos os jogos
-- [x] Brasa: velocidade e zoom pelo controle
+- [x] Defenda o Fogo: velocidade e zoom pelo controle
 - [x] Índice, progresso, ficha por jogo e caminho de um jogo em oito fases (`README.md` desta pasta)
 - [ ] Medir visitas e retorno (as partidas já são contadas)
 - [x] Publicar a primeira versão em https://jogarena.pages.dev
@@ -67,25 +67,25 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Meu progresso, com código para levar a outro aparelho (`/progresso/`)
 - [x] Login opcional com Google ([conta.md](conta.md)), aberto na #138
 - [ ] Ligar o login na prévia, testar e abrir depois da revisão jurídica (pausado pelo dono)
-- [x] Mar Bravo, o antigo Barco na tempestade, na página inicial
-- [x] Mar Bravo no desafio do dia, com três cartas
-- [x] Mar Bravo com litoral brasileiro: vila, barcos e morros
+- [x] Resgate no Temporal, o antigo Barco na tempestade, na página inicial
+- [x] Resgate no Temporal no desafio do dia, com três cartas
+- [x] Resgate no Temporal com litoral brasileiro: vila, barcos e morros
 - [x] Primeira rodada de correções graves: pontos perdidos, download sem pedir e aviso quando o jogo não abre
 - [x] Álbum do mês com 31 bichos e avatar liberado por conquistas
-- [x] Nome escolhido no ranking, código curto do progresso e clarões suaves no Brasa
+- [x] Nome escolhido no ranking, código curto do progresso e clarões suaves no Defenda o Fogo
 - [x] Ranking em cada jogo e geral, por dia, semana, mês e desde o começo
 - [x] Volume para todos os jogos, tecla M e desafio do dia nas páginas dos jogos
-- [x] Girar o celular pausa, botões do Poeira em tela estreita e pontos explicados
-- [x] Tempo de jogo mais claro, e vibração e tela acesa do Brasa sob controle
-- [x] Brasa só pelo teclado, e corridas que mostram quanto falta
-- [x] Erro no meio da partida explicado, Brasa pausado ao sair e bote do Mar Bravo que some com aviso
+- [x] Girar o celular pausa, botões do Drift na Serra em tela estreita e pontos explicados
+- [x] Tempo de jogo mais claro, e vibração e tela acesa do Defenda o Fogo sob controle
+- [x] Defenda o Fogo só pelo teclado, e corridas que mostram quanto falta
+- [x] Erro no meio da partida explicado, Defenda o Fogo pausado ao sair e bote do Resgate no Temporal que some com aviso
 - [x] Testes do GitHub em partes, ao mesmo tempo
-- [x] Pausa e abertura que gastam menos bateria, regras do Brasa explicadas e chefe que não some
+- [x] Pausa e abertura que gastam menos bateria, regras do Defenda o Fogo explicadas e chefe que não some
 - [x] Aviso antes do limite de tempo, som único e botão para apagar o que fica no aparelho
-- [x] Mar Bravo: testar em celular
+- [x] Resgate no Temporal: testar em celular
 - [x] Página inicial: jogos na primeira tela, ranking depois do álbum, filtros só com 10 jogos e convite como botão de quem venceu
 - [x] "Jogar" abre o desafio até a pessoa vencer, ranking no menu e no desafio, e letras que seguem o navegador
-- [x] Tutorial curto na primeira partida, com a meta e a saída, e meta do dia à vista no Brasa
+- [x] Tutorial curto na primeira partida, com a meta e a saída, e meta do dia à vista no Defenda o Fogo
 - [x] Página inicial: "Jogar o desafio" e "Partida livre", álbum compacto no celular, festa e convite para quem vence tudo
 - [x] Mesmo menu de pausa nos quatro jogos, com Esc no computador, e setinha do mouse escondida na partida
 - [x] Menu de pausa redesenhado ao lado da partida, com a meta, e volume de 0 a 100% (#123)
@@ -97,6 +97,9 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Drift no Lago com um terço a menos para baixar (#134)
 - [x] Conquistas com níveis e arte própria, e espera entre trocas de apelido (#142)
 - [x] Revisão geral: sobras de código removidas (#150)
+- [x] Avisos antes de jogar, conforto para todos os jogos, anúncios para leitor de tela e nomes atuais nos endereços (#156)
+- [x] Pontos médios e pequenos da análise do site: textos, regras, navegação e avisos (#156)
+- [x] Perfis no mesmo aparelho, nomes atuais também por dentro e prazos nos termos (#158)
 - [x] Telas dos quatro jogos em um lugar só (#152)
 - [x] Nome, cor e textos de cada jogo em um arquivo só (#153)
 - [ ] Juntar o resto do que está repetido: ranking e tempo do Defenda o Fogo e direção dos drifts
@@ -106,7 +109,7 @@ Escopo completo em `escopo.md`. Marque aqui o que for concluído.
 - [x] Perfil com salvar, sortear e filtro de apelidos mais forte (#140)
 - [x] Telas de carregamento, dúvidas, rodapé e páginas sobre o site refeitos (#136)
 - [x] Pasta dos jogos originais, com aviso de novidades e comparação do Fuji Drift
-- [x] Replay da própria volta no Cerejeira Drift
+- [x] Replay da própria volta no Drift no Lago
 - [x] Nomes que dizem o jogo: Defenda o Fogo, Drift na Serra, Drift no Lago e Resgate no Temporal, no lugar de Brasa, Poeira, Cerejeira Drift e Mar Bravo
 - [x] Conferência dos originais a cada 7 dias, só com aviso
 - [x] Comparar lado a lado Defenda o Fogo com o Cinderwatch e Resgate no Temporal com o Storm Passage

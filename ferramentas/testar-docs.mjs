@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { FICHAS, IDS } from '../jogos/cadastro.ts';
+import { FICHAS, IDS, REGRAS } from '../jogos/cadastro.ts';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 let pesados = 0;
@@ -28,7 +28,7 @@ for (const id of prontos) {
 const cadastro = ler('docs/padrao-dos-jogos.md').split('<!-- cadastro:')[1]?.split(/\r?\n## /)[0] ?? '';
 const lugares = cadastro.split(/\r?\n\r?\nTamb/)[0].match(/^\| `[^`]+`/gm)?.map(l => l.slice(3, -1)) ?? [];
 if (lugares.length < 15) erros.push('docs/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
-const FORA = { brasa: ['ferramentas/fotos-<id>.mjs'] }; // nao tem gerador de fotos so dele
+const FORA = { 'defenda-o-fogo': ['ferramentas/fotos-<id>.mjs'] }; // nao tem gerador de fotos so dele
 for (const id of prontos) for (const l of lugares.filter(l => !FORA[id]?.includes(l))) {
   const f = l.replace('<id>', id);
   if (!existsSync(join(raiz, f))) erros.push(`${id}: falta o arquivo ${f}`);
@@ -42,6 +42,10 @@ for (const id of prontos) {
   pesados++; if (Math.abs(dito - real) > Math.max(.15, real * .15)) erros.push(`peso de ${id}: o site diz ${dito} MB, mas sao ${real.toFixed(2)} MB`);
 }
 if (pesados !== prontos.length) erros.push(`${prontos.length - pesados} jogo(s) sem peso conferido`);
+// O endereco antigo de cada jogo continua abrindo, e nenhum documento volta a chamar um jogo pelo nome antigo.
+const desvios = ler('public/_redirects');
+for (const [velho, id] of [['brasa', 'defenda-o-fogo'], ['poeira', 'drift-na-serra'], ['cerejeira', 'drift-no-lago'], ['mar-bravo', 'resgate-no-temporal']]) for (const d of ['jogar', 'jogos']) if (!desvios.includes(`/${d}/${velho}/* /${d}/${id}/:splat 301`)) erros.push(`public/_redirects: falta desviar /${d}/${velho}/`);
+for (const d of ['/jogos/', '/jogar/']) if (!desvios.includes(`\n${d} /#jogos 302`)) erros.push(`public/_redirects: ${d} deveria levar a lista de jogos`);
 // So o que esta no Git: rascunho local nao conta. Documento novo entra depois do git add.
 const arquivos = ['README.md', ...execFileSync('git', ['ls-files', 'docs'], { cwd: raiz, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.md'))];
 for (const f of arquivos) for (const [, alvo] of ler(f).matchAll(/\]\(([^)\s]+)\)/g)) {

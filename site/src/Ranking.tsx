@@ -5,6 +5,7 @@ import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ra
 import { Avatar } from './Avatar';
 import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio, useDesafiosDeHoje } from './hoje';
+import { MetaDeHoje } from './MetaDeHoje';
 import { prontos, type JogoPronto } from './jogos';
 
 type Qual = 'geral' | Jogo;
@@ -26,7 +27,7 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 5
           if (!r.ok) throw new Error(String(r.status));
           return (await r.json()) as RespostaRanking;
         })
-        .then(dados => mudar({ fase: 'pronto', dados }), () => mudar({ fase: 'falhou' }));
+        .then(dados => mudar(Array.isArray(dados.lista) ? { fase: 'pronto', dados } : { fase: 'falhou' }), () => mudar({ fase: 'falhou' }));
     };
     const voltou = (e: PageTransitionEvent) => { if (e.persisted) buscar(); }; // volta do jogo pelo botão do navegador
     buscar();
@@ -69,15 +70,25 @@ function Convite({ qual, periodo }: { qual: Qual; periodo: PeriodoDoRanking }) {
   );
 }
 
+const curta = (dia: number) => new Date(dia * 86_400_000).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** De quando a quando vai a lista. A semana começa na segunda, como em servidor/ranking.ts. */
+export function intervalo(p: PeriodoDoRanking, dia: number): string {
+  if (p === 'hoje') return `${curta(dia)}, até a meia-noite de Brasília`;
+  if (p === 'tudo') return 'Desde 25 de dezembro de 2026';
+  const d = new Date(dia * 86_400_000), de = p === 'semana' ? dia - (d.getUTCDay() + 6) % 7 : dia - d.getUTCDate() + 1;
+  return `De ${curta(de)} a ${curta(p === 'semana' ? de + 6 : Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) / 86_400_000)}`;
+}
+
 /** Os botões de período e a lista. */
 function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
   // Guardado como "dia:nome" quando a pessoa entra no ranking. O nome é de uma pessoa só.
-  const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1);
+  const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1), dia = useSementeDoDia();
   return (
     <div>
       <div className="filtros" role="group" aria-label="Período do ranking">
         {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => mudar(p)}>{nome}</button>)}
       </div>
+      {dia !== null && <p className="intervalo">{intervalo(periodo, dia)}</p>}
       {estado.fase === 'carregando' && <p className="vazio" role="status">Buscando o ranking...</p>}
       {estado.fase === 'falhou' && (
         <div role="alert">
@@ -99,6 +110,9 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
     </div>
   );
 }
+
+/** Quem não bate a meta também pontua: ver valorNoGeral em servidor/ranking.ts. */
+const REGRA = 'Bater a meta do dia vale 100 pontos. Metade da meta vale 50, e o dobro vale 200, o máximo por jogo.';
 
 const semNinguem = (e: Estado) => e.fase === 'pronto' && !e.dados.lista.length;
 
@@ -130,7 +144,7 @@ export function RankingGeral() {
   if (!aberta) return (
     <div className="ranking-vago" ref={linha}>
       <h2>Ranking de hoje</h2>
-      <p className="regra">Cada meta batida vale 100 pontos. O dobro da meta vale 200.</p>
+      <p className="regra">{REGRA}</p>
       <p>{primeiro ? <span>1º lugar {hojeVago ? 'da semana' : 'de hoje'}: <strong translate="no">{primeiro.apelido}</strong>.</span> : hojeVago ? <span>{vago}</span> : estado.fase === 'falhou' ? 'O ranking não carregou agora.' : 'Quem está na frente hoje?'}</p>
       {primeiro ? <button type="button" className="simples" onClick={() => { pediu.current = true; abrir(true); }}>Ver os primeiros</button> : hojeVago ? jogar : (estado.fase === 'falhou' || tentou) && <button type="button" className="simples" onClick={() => { setTentou(true); atualizar(); }}>Tentar de novo</button>}
       <a href="/ranking/">Ver o ranking</a>
@@ -140,7 +154,7 @@ export function RankingGeral() {
     <section className="ranking" aria-labelledby="ranking">
       <div>
         <h2 id="ranking" ref={titulo} tabIndex={-1}>Ranking geral</h2>
-        <p className="regra">Cada meta do dia batida vale 100 pontos. O dobro da meta vale 200.</p>
+        <p className="regra">{REGRA}</p>
         {hojeVago && <p className="regra">{vago} {jogar}</p>}
       </div>
       <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
@@ -162,6 +176,7 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
         <section className="faixa" aria-labelledby="ranking-do-jogo">
           <div className="ranking">
             <h2 id="ranking-do-jogo">Ranking de {jogo.nome}</h2>
+            <MetaDeHoje jogo={id} />
             <Quadro qual={id} {...{ estado, periodo, mudar, atualizar }} />
             <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>
           </div>
@@ -198,7 +213,11 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
 }
 
 export function RankingCompleto() {
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 50);
+  const [periodo, escolher] = useState<PeriodoDoRanking>('hoje');
+  // O período fica no endereço, para recarregar ou mandar o link sem voltar para hoje.
+  useEffect(() => { const p = periodos.find(([p]) => location.hash === `#${p}`); if (p) escolher(p[0]); }, []);
+  const mudar = (p: PeriodoDoRanking) => { escolher(p); history.replaceState(history.state, '', `#${p}`); };
+  const { estado, atualizar } = useRanking('geral', periodo, 50);
   if (estado.fase === 'pronto' && !estado.dados.ligado) return <p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p>;
   return (
     <>
@@ -207,7 +226,7 @@ export function RankingCompleto() {
       {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
       <h2>Ranking de cada jogo</h2>
-      <ul>{prontos.map(j => <li key={j.id}><a href={`/jogos/${j.id}/#ranking`} translate="no">{j.nome}</a></li>)}</ul>
+      <ul>{prontos.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
     </>
   );
 }

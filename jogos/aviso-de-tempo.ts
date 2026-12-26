@@ -1,7 +1,9 @@
 // Recado pequeno de que o limite do dia esta perto. Fica acima do jogo, nao pega toque e some sozinho.
-// O Brasa tem a propria copia em 65-tempo.js.
+// O Defenda o Fogo tem a propria copia em 65-tempo.js.
 /** Quando o limite acaba, o recado antigo nao pode cobrir a pausa. */
 export function esconderAvisoDoTempo(): void { const e = document.getElementById('aviso-tempo'); if (e) e.hidden = true }
+/** O convite antigo abre direto na partida: sem isto, a pessoa so descobria no fim que nao valia. */
+export const OUTRO_DIA = 'Desafio de outro dia: não dá carta nem ranking'
 export function mostrarAvisoDoTempo(texto: string): void {
   if (!texto) return
   let e = document.getElementById('aviso-tempo')

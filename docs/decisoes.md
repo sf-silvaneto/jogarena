@@ -11,6 +11,40 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: um só nome por jogo, também por dentro (#158)
+
+- **Decisão:** o id de cada jogo passa a ser o nome atual em tudo, inclusive no que fica guardado no aparelho e no banco. Substitui a parte da #156 que mantinha os códigos antigos.
+- **Motivo:** pedido do dono. O site está em fase de teste, e perder o progresso do aparelho agora é aceitável; depois não seria.
+- **Consequência:** recordes e cartas guardados só no navegador recomeçam. Ranking, contagem de partidas e contas passam sozinhos, em `servidor/banco.ts`. Só os desvios em `public/_redirects` e essa passagem ainda citam os códigos antigos.
+
+## 2026-12-26: perfis no mesmo navegador, sem conta (#158)
+
+- **Decisão:** até quatro perfis por navegador, criados em Meu progresso. Só o navegador sabe deles, e não têm senha.
+- **Motivo:** irmãos dividem o aparelho e misturavam recordes e cartas. Guardar no servidor pediria mais dados de crianças.
+- **Consequência:** com a conta Google aberta não dá para trocar, porque ela juntaria o progresso de duas pessoas. O tempo de jogo e o limite continuam valendo para todos juntos.
+
+## 2026-12-26: prazos e quem mantém o site (#158)
+
+- **Decisão:** denúncia olhada em até 7 dias, como meta; aviso de 15 dias se um jogo sair e de 30 se o site fechar; e a frase "projeto pessoal, mantido por Silva Neto".
+- **Motivo:** quem usa, e principalmente os pais, precisa saber o que esperar e quem está por trás.
+- **Consequência:** são compromissos do dono. A revisão jurídica (#6) deve conferir estes textos.
+
+## 2026-12-26: 8 segundos antes da primeira onda (#156)
+
+- **Decisão:** em Defenda o Fogo, a primeira onda da primeira terra espera 8 segundos. Antes, ela vinha quase na hora.
+- **Motivo:** quem joga pela primeira vez precisa ler a tela e escolher uma torre.
+- **Consequência:** chamar a onda na hora rende até 24 de ouro. Vale igual para todos no desafio do dia.
+
+## 2026-12-26: endereços e pastas com os nomes atuais (#156)
+- **Decisão:** endereços, pastas, imagens, testes e documentos passam a usar os nomes de hoje: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago` e `resgate-no-temporal`. Substitui a parte da #110 que mantinha os endereços.
+- **Motivo:** pedido do dono, que não quer mais os nomes antigos.
+- **Consequência:** `public/_redirects` leva os endereços antigos aos novos, e convites já enviados continuam abrindo. O código guardado nos aparelhos e no banco (`brasa`, `poeira`, `cerejeira`, `mar-bravo`) não muda, porque trocar apagaria recordes, cartas e ranking. Ele só aparece no código, explicado em `jogos/cadastro.ts`. Quem já jogou Drift no Lago baixa os arquivos mais uma vez.
+
+## 2026-12-26: avisar antes de jogar e um ajuste de conforto para todos (#156)
+- **Decisão:** a página de cada jogo diz a meta do dia e o que ele tem de luz, movimento e som, perto do botão. "Menos movimento e luzes" e "Começar sem som" ficam em Meu progresso e valem para todos os jogos. A miniatura diz em que aparelho o jogo abre; busca e filtros continuam esperando 10 jogos.
+- **Motivo:** quem é sensível a movimento só descobria o ajuste depois de abrir o jogo.
+- **Consequência:** ligar ou desligar no site apaga a escolha antiga de cada jogo; mexer depois na pausa decide só aquele jogo. Em Defenda o Fogo, a velocidade passou do Tab para o V, para o teclado nunca ficar preso.
+
 ## 2026-12-26: cadastro único dos jogos (#153)
 - **Decisão:** nome, cor, textos, metas e peso de cada jogo ficam só em `jogos/cadastro.ts`, e as telas comuns, em `ferramentas/telas.mjs`.
 - **Motivo:** o nome se repetia em 9 a 12 arquivos, e cada mudança de tela era feita em quatro lugares.
@@ -97,7 +131,7 @@ Modelo:
 - **Motivo:** mudança no original pode não ser melhor para o nosso jogo.
 - **Consequência:** a rotina do GitHub só pode ler o código e abrir tarefa. Vale também para correção pequena.
 
-## 2026-12-25: replay da própria volta no Cerejeira Drift (#101)
+## 2026-12-25: replay da própria volta no Drift no Lago (#101)
 - **Decisão:** o dono pediu o replay. O original só mostra voltas de pilotos automáticos; o nosso mostra a volta que a pessoa acabou de fazer, até começar outra. Ganhou a câmera da pista, parada na beira da estrada, que o original não tem.
 - **Motivo:** rever a própria derrapada é o que dá vontade de tentar de novo e de chamar um amigo.
 - **Consequência:** nada é enviado nem guardado: o replay some ao fechar a página. Ver o replay não conta no limite de tempo, como a tela de resultado.
@@ -108,29 +142,29 @@ Modelo:
 - **Consequência:** jogo novo que parte de outro precisa entrar em `docs/originais/`; o teste cobra.
 
 ## 2026-12-25: um só menu de pausa, com Esc, e partida sem a setinha do mouse (#97)
-- **Decisão:** o dono pediu o mesmo menu nos quatro jogos ao apertar Esc: Continuar, Recomeçar, Encerrar, Como jogar, opções e Sair para a Jogarena. Pediu também para a setinha do mouse aparecer só no menu. Ela fica no Brasa, porque ali o mouse escolhe as bases e as torres.
+- **Decisão:** o dono pediu o mesmo menu nos quatro jogos ao apertar Esc: Continuar, Recomeçar, Encerrar, Como jogar, opções e Sair para a Jogarena. Pediu também para a setinha do mouse aparecer só no menu. Ela fica no Defenda o Fogo, porque ali o mouse escolhe as bases e as torres.
 - **Motivo:** cada jogo tinha um menu diferente, e a setinha ficava parada em cima da corrida.
 - **Consequência:** Encerrar pergunta antes de valer, para um toque errado não acabar com a partida. O botão de pausa mostra "Esc" no computador, porque sem a setinha é essa a saída.
 
 ## 2026-12-25: dois nomes para "Jogar" e álbum compacto (#95)
-- **Decisão:** o dono escolheu, depois da terceira crítica: no álbum e no cartão do último jogo, o botão diz "Jogar o desafio" até a pessoa vencer e "Partida livre" depois. No celular, o álbum fica em duas colunas, sem o resumo, e o Cerejeira Drift vai para o fim. Completa o #91, que tinha um nome só para as duas partidas.
+- **Decisão:** o dono escolheu, depois da terceira crítica: no álbum e no cartão do último jogo, o botão diz "Jogar o desafio" até a pessoa vencer e "Partida livre" depois. No celular, o álbum fica em duas colunas, sem o resumo, e o Drift no Lago vai para o fim. Completa o #91, que tinha um nome só para as duas partidas.
 - **Motivo:** quem vencia não sabia que a partida seguinte não valia mais a carta, e o álbum repetia os jogos do desafio em umas três telas de celular.
 - **Consequência:** no topo do celular, o link de Cartas deu lugar ao do ranking; as cartas continuam no convite do desafio e no rodapé.
 
 ## 2026-12-25: tutorial curto na primeira partida (#93)
 - **Decisão:** o dono escolheu, depois da terceira crítica: a primeira tela de cada jogo traz só a meta, uma frase, os comandos principais e a saída. O texto completo fica em "Como jogar". Substitui, na abertura automática, o tutorial inteiro do #17.
-- **Motivo:** quem tocava em "Jogar" encontrava uma tela cheia de texto, com um "Voltar à Jogarena" que não respondia, e no Brasa a meta do dia sumia durante a partida.
-- **Consequência:** com desafio, a placa do canto do Brasa mostra a meta no lugar do recorde, e "vencida" quando ela é batida. O recorde continua no resultado e nas partidas livres.
+- **Motivo:** quem tocava em "Jogar" encontrava uma tela cheia de texto, com um "Voltar à Jogarena" que não respondia, e no Defenda o Fogo a meta do dia sumia durante a partida.
+- **Consequência:** com desafio, a placa do canto do Defenda o Fogo mostra a meta no lugar do recorde, e "vencida" quando ela é batida. O recorde continua no resultado e nas partidas livres.
 
 ## 2026-12-25: "Jogar" abre o desafio do dia (#91)
 - **Decisão:** o dono escolheu, depois de uma segunda crítica da página inicial: "Jogar" abre o desafio de hoje até a pessoa vencer, e depois a partida livre. O ranking ganha link no menu do computador, no rodapé e no desafio. "Mais jogados" some da página até haver 10 jogos prontos, como os filtros; a contagem continua.
 - **Motivo:** quem tocava em "Jogar" no álbum jogava sem ganhar a carta nem entrar no ranking, e a página não avisava. O ranking só tinha link depois do álbum, e "Mais jogados" repetia os mesmos quatro jogos.
-- **Consequência:** pelo álbum, o Brasa abre no mapa do dia até a vitória. A figurinha só avisa o que foge do comum, como "Só no computador" e jogo pesado; os selos completos ficam na página de cada jogo. O botão principal do desafio é amarelo. As letras do portal seguem o tamanho escolhido no navegador: em `site.css`, use `rem` nas letras e `em` nos cortes de tela.
+- **Consequência:** pelo álbum, o Defenda o Fogo abre no mapa do dia até a vitória. A figurinha só avisa o que foge do comum, como "Só no computador" e jogo pesado; os selos completos ficam na página de cada jogo. O botão principal do desafio é amarelo. As letras do portal seguem o tamanho escolhido no navegador: em `site.css`, use `rem` nas letras e `em` nos cortes de tela.
 
 ## 2026-12-25: a página inicial mostra os jogos primeiro (#89)
 - **Decisão:** o dono escolheu, depois de uma crítica da página: o desafio do dia mostra a figurinha e o tipo de cada jogo, o álbum vem logo depois e o ranking desce. Enquanto ninguém entrou hoje, o ranking é um aviso com link. Busca e filtros só aparecem com 10 jogos prontos. Quem vence um desafio vê "Desafiar no WhatsApp" como botão principal.
 - **Motivo:** a primeira tela não mostrava nenhum jogo, e a lista vazia e nove filtros ficavam antes das figurinhas, com só quatro jogos.
-- **Consequência:** no celular, a página não pede nem oferece o Cerejeira Drift, que só abre no computador. O favorito vai para a frente do álbum só na próxima visita, para não sumir da tela.
+- **Consequência:** no celular, a página não pede nem oferece o Drift no Lago, que só abre no computador. O favorito vai para a frente do álbum só na próxima visita, para não sumir da tela.
 
 ## 2026-12-25: ranking aberto antes da revisão jurídica
 - **Decisão:** o dono pediu para abrir o ranking no site principal. A revisão dos termos e da privacidade (#6) segue recomendada, mas não segura mais o ranking; segura só o login, que está pausado.
@@ -162,23 +196,23 @@ Modelo:
 - **Decisão:** as cartas "Três dias" e "Semana cheia" somam os dias vencidos, com ou sem falta no meio.
 - **Motivo:** menores jogam, e a página de privacidade promete não cobrar a volta diária.
 
-## 2026-12-25: setas escolhem a base no Brasa
+## 2026-12-25: setas escolhem a base no Defenda o Fogo
 - **Decisão:** as setas andam pelas bases e o Enter abre e confirma. O mapa se move com WASD, a próxima onda é só no Espaço, e o Esc sem menu aberto pausa.
 - **Motivo:** sem mouse, não dava para construir a primeira torre.
 - **Consequência:** quem movia o mapa com as setas ou chamava a onda com o Enter precisa mudar o hábito. O tutorial explica.
 
 ## 2026-12-25: volta incompleta continua valendo pontos
-- **Decisão:** a volta que acaba pelo tempo máximo (8 minutos no Poeira, 10 no Cerejeira Drift) ou por escolha continua valendo recorde, medalha e desafio. O jogo avisa 1 minuto antes, e o resultado sempre diz a porcentagem feita.
+- **Decisão:** a volta que acaba pelo tempo máximo (8 minutos no Drift na Serra, 10 no Drift no Lago) ou por escolha continua valendo recorde, medalha e desafio. O jogo avisa 1 minuto antes, e o resultado sempre diz a porcentagem feita.
 - **Motivo:** perder os pontos castigaria quem é mais lento ou precisa parar.
 
 ## 2026-12-25: erro passageiro não para a partida
 - **Decisão:** um erro solto em um quadro é ignorado. Dez, com menos de 2 segundos entre um e outro, guardam o resultado, param o jogo e mostram "Abrir de novo" e "Voltar à Jogarena". O mesmo aviso aparece quando a placa de vídeo para. Vale para os quatro jogos (`jogos/erro-no-meio.ts`).
 - **Motivo:** antes, a imagem congelava sem explicação e a pessoa podia perder o recorde.
-- **Consequência:** o Brasa não recarrega mais sozinho quando a placa de vídeo volta; a pessoa escolhe.
+- **Consequência:** o Defenda o Fogo não recarrega mais sozinho quando a placa de vídeo volta; a pessoa escolhe.
 
 ## 2026-12-25: menos desenho fora da partida
-- **Decisão:** na pausa, Poeira e Mar Bravo param de desenhar o 3D, e o Brasa desenha 4 vezes por segundo, voltando ao normal quando a pessoa mexe no mapa. Na abertura, os três usam metade dos quadros.
-- **Motivo:** poupar bateria e calor no celular. O Brasa não para de vez porque o painel dele é desenhado junto e dá para olhar o mapa pausado.
+- **Decisão:** na pausa, Drift na Serra e Resgate no Temporal param de desenhar o 3D, e o Defenda o Fogo desenha 4 vezes por segundo, voltando ao normal quando a pessoa mexe no mapa. Na abertura, os três usam metade dos quadros.
+- **Motivo:** poupar bateria e calor no celular. O Defenda o Fogo não para de vez porque o painel dele é desenhado junto e dá para olhar o mapa pausado.
 - **Consequência:** esse ritmo menor não pode contar como aparelho lento; senão a qualidade da imagem cairia à toa.
 
 ## 2026-12-25: "Apagar tudo" não apaga o limite de tempo (#53)
@@ -186,12 +220,12 @@ Modelo:
 - **Motivo:** o limite é um combinado com o responsável, e apagar recordes não pode virar um jeito de escapar dele. Os pontos saem do servidor primeiro, porque depois não haveria mais o código que permite tirar.
 - **Consequência:** quem está com a conta do Google aberta precisa sair antes, senão tudo voltaria. O limite só muda em `/tempo/`.
 
-## 2026-12-24: sair no meio guarda os pontos, e o Cerejeira Drift só baixa ao tocar em Jogar (#51)
-- **Decisão:** em Poeira, Cerejeira Drift e Mar Bravo, recomeçar, sair ou voltar pelo navegador guarda recorde, desafio e cartas, sem perguntar. O Cerejeira Drift não baixa mais a pista enquanto a pessoa olha o mapa.
+## 2026-12-24: sair no meio guarda os pontos, e o Drift no Lago só baixa ao tocar em Jogar (#51)
+- **Decisão:** em Drift na Serra, Drift no Lago e Resgate no Temporal, recomeçar, sair ou voltar pelo navegador guarda recorde, desafio e cartas, sem perguntar. O Drift no Lago não baixa mais a pista enquanto a pessoa olha o mapa.
 - **Motivo:** guardar evita perder a partida em um toque errado e não prende ninguém com uma pergunta. Baixar 90 MB sem pedido gasta a internet de quem só abriu o link.
-- **Consequência:** a primeira corrida do Cerejeira Drift demora mais para abrir depois do toque. O limite de tempo agora conta o tempo de verdade, também em aparelho lento.
+- **Consequência:** a primeira corrida do Drift no Lago demora mais para abrir depois do toque. O limite de tempo agora conta o tempo de verdade, também em aparelho lento.
 
-## 2026-12-24: metas do Mar Bravo começam baixas (#47)
+## 2026-12-24: metas do Resgate no Temporal começam baixas (#47)
 - **Decisão:** a meta do dia vai de 4 a 7 pescadores, e as cartas saem com 5, 10 e 16. O dia escolhe os botes, iguais para todos no começo da partida.
 - **Motivo:** o piloto automático resgata de 13 a 17, e uma pessoa no celular erra bem mais. Começar fácil é melhor do que travar quem chega.
 - **Consequência:** são estimativas, a rever quando houver gente jogando. Cartas já ganhas não são tiradas se a meta subir.
@@ -211,13 +245,13 @@ Modelo:
 - **Motivo:** pedido do dono. Quem usa internet de celular precisa saber antes de abrir.
 - **Consequência:** o número é o que passa pela internet, já compactado, e não o tamanho da pasta. O teste falha se ele ficar desatualizado.
 
-## 2026-12-24: Mar Bravo vai ao ar antes do teste em celular (#41)
+## 2026-12-24: Resgate no Temporal vai ao ar antes do teste em celular (#41)
 - **Decisão:** o jogo entra na página inicial já, com celular e controle marcados "em teste". Substitui a consequência da decisão abaixo, que pedia o teste antes.
 - **Motivo:** pedido do dono. O selo avisa quem joga.
 - **Consequência:** ainda sem desafio do dia nem cartas. Faltam a classificação indicativa e a consulta do nome no INPI.
 
-## 2026-12-24: o jogo do barco é de resgate e se chama Mar Bravo (#37)
-- **Decisão:** a partida é achar pescadores e levar ao farol, e não entregar carga, como dizia o plano original. O nome é Mar Bravo.
+## 2026-12-24: o jogo do barco é de resgate e se chama Resgate no Temporal (#37)
+- **Decisão:** a partida é achar pescadores e levar ao farol, e não entregar carga, como dizia o plano original. O nome é Resgate no Temporal.
 - **Motivo:** resgate se entende na hora e rende um convite fácil: "Resgatei 7 pescadores". Ninguém se fere, porque crianças vão jogar.
 - **Consequência:** a primeira versão fica só na prévia até ser testada em um celular simples. O nome ainda precisa ser conferido no INPI.
 
@@ -225,12 +259,12 @@ Modelo:
 - **Decisão:** cada jogo tem uma ficha em `jogos/` e segue `novo-jogo.md`, com uma pergunta no fim de cada fase. O teste recusa jogo pronto sem ficha.
 - **Motivo:** pedido do dono, no modelo do Prontuhub, para os próximos jogos partirem do que já aprendemos.
 
-## 2026-12-24: mapa do Brasa girado com o celular em pé (#27)
+## 2026-12-24: mapa do Defenda o Fogo girado com o celular em pé (#27)
 - **Decisão:** em pé, a câmera gira e olha mais de cima, para o mapa caber inteiro. Deitado e no computador, nada muda.
 - **Motivo:** na diagonal, a fogueira ficava cortada e as bases, pequenas para o dedo.
 
 ## 2026-12-24: encerrar não é perder (#27)
-- **Decisão:** o Brasa pergunta antes de encerrar e usa um texto neutro no resultado. A onda alcançada continua valendo para recorde e desafio.
+- **Decisão:** o Defenda o Fogo pergunta antes de encerrar e usa um texto neutro no resultado. A onda alcançada continua valendo para recorde e desafio.
 
 ## 2026-12-24: Cloudflare continua, sem Azure nem AWS (#27)
 - **Decisão:** site, servidor e banco ficam no plano gratuito da Cloudflare.
@@ -257,11 +291,11 @@ Modelo:
 - **Decisão:** cada jogo tem resumo e tutorial, na página e dentro dele, vindos de um só arquivo. No jogo, abre sozinho só na primeira vez.
 
 ## 2026-12-24: Fuji Drift original como jogo à parte (#17)
-- **Decisão:** entra com o cenário original, só para computador, com o nome **Cerejeira Drift**. O Poeira continua para o celular.
+- **Decisão:** entra com o cenário original, só para computador, com o nome **Drift no Lago**. O Drift na Serra continua para o celular.
 - **Motivo:** o original é pesado demais para celular, e o dono quis o visual dele. "Fuji" confundiria com o jogo original, e "Sakura Drift" já existe.
 - **Consequência:** nenhuma marca de carro em modelo, imagem ou texto; o teste confere. O crédito ao original não pode sair.
 
-## 2026-12-24: Poeira com cenário e carro próprios (#15)
+## 2026-12-24: Drift na Serra com cenário e carro próprios (#15)
 - **Decisão:** aproveitar do Fuji Drift (MIT) a direção, a pista e a pontuação, e refazer o resto em código.
 - **Motivo:** rodar em celular, com menos de 1 MB, e ter cara de Brasil.
 
@@ -286,5 +320,5 @@ Modelo:
 - **Consequência:** as regras estão em `marca.md`.
 
 ## 2026-12-24: React e TypeScript no portal, jogos por conta própria
-- **Decisão:** portal e servidor em TypeScript. O Brasa continua em JavaScript.
-- **Motivo:** foi pedido do dono para o portal. Reescrever o Brasa daria risco sem melhorar nada para quem joga.
+- **Decisão:** portal e servidor em TypeScript. O Defenda o Fogo continua em JavaScript.
+- **Motivo:** foi pedido do dono para o portal. Reescrever o Defenda o Fogo daria risco sem melhorar nada para quem joga.

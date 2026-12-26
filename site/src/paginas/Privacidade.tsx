@@ -6,7 +6,7 @@ export function Privacidade() {
     <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="26 de dezembro de 2026"
       texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
       resumo={[
-        { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Nós só somamos uma partida ao jogo, sem saber de quem.' },
+        { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Recebemos só que uma partida começou, sem saber de quem. No desafio do dia, guardamos também a hora, por cerca de dois dias.' },
         { titulo: 'Entrar no ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
         { titulo: 'Criar um código', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
         { titulo: 'Entrar com Google', texto: 'É opcional. Guardamos o seu progresso, sem nome, e-mail nem foto. Você apaga a conta quando quiser.' },
@@ -20,13 +20,14 @@ export function Privacidade() {
           <li>suas cartas e os dias em que você venceu desafios;</li>
           <li>seus jogos favoritos e o último que você abriu;</li>
           <li>o avatar que você montou e o apelido que escolheu;</li>
+          <li>os outros perfis deste navegador, se vocês criaram: são só seus, não têm senha e nunca vêm para nós;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
-          <li>o volume do som, se ele está desligado e as opções de conforto de cada jogo;</li>
+          <li>o volume do som, se ele está desligado e se você pediu menos movimento e luzes;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
         </> },
         { id: 'conta', titulo: 'Se você entrar com Google', corpo: <>
         <p>Entrar é opcional e fica em <a href="/progresso/">Meu progresso</a>. Você joga tudo sem conta. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
@@ -35,7 +36,7 @@ export function Privacidade() {
           <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos e avatar;</li>
           <li>o último dia em que a conta foi usada.</li>
         </ul>
-        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e não há perfil público.</p>
+        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e a conta não cria perfil público. O que aparece para todos é só o ranking, se você entrar nele.</p>
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
         </> },
         { id: 'codigo', titulo: 'Código para outro aparelho', corpo: <>
@@ -67,19 +68,19 @@ export function Privacidade() {
         { id: 'menores', titulo: 'Crianças e adolescentes', corpo: <>
         <p>A Jogarena pode ser usada por menores de idade, então olhamos os riscos antes de abrir cada recurso:</p>
         <ul>
-          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, perfil público, comentário nem mensagem entre jogadores.</li>
-          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas nenhum filtro é perfeito: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/denuncias/">avisem</a> se virem algo errado.</li>
+          <li><strong>Contato com estranhos:</strong> não existe. Não há chat, comentário nem mensagem entre jogadores.</li>
+          <li><strong>Exposição:</strong> ninguém entra no ranking sem querer. Já vem um apelido pronto, e quem quiser escreve outro. Um filtro barra ofensa e telefone, mas não reconhece todo nome, escola ou endereço: ajudem a criança a escolher um apelido que não diga quem ela é, e <a href="/denuncias/">avisem</a> se virem algo errado.</li>
           <li><strong>Conta:</strong> não é preciso ter. Quem entra com Google não nos passa nome, e-mail nem idade; com menos de 16 anos, entre junto com um responsável.</li>
           <li><strong>Gastos:</strong> não há compras, anúncios, prêmio em dinheiro nem caixa de recompensa.</li>
           <li><strong>Tempo de jogo:</strong> não mandamos avisos para você voltar e nenhum prêmio exige jogar dias seguidos: os dias em que você vence somam no seu ritmo. Dá para pausar e sair quando quiser, ver quanto jogou no dia e <a href="/tempo/">escolher um limite</a>.</li>
-          <li><strong>Conteúdo:</strong> a página de cada jogo diz, para os pais, o que aparece nele.</li>
+          <li><strong>Conteúdo:</strong> a página de cada jogo diz, para os responsáveis, o que aparece nele.</li>
         </ul>
-        <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de um filho, usem o botão do ranking no aparelho dele ou escrevam para nós.</p>
+        <p>Para pais e responsáveis: joguem uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>. Para apagar os pontos de uma criança, usem o botão do ranking no aparelho dela ou escrevam para nós.</p>
         </> },
         { id: 'direitos', titulo: 'Seus direitos', corpo: <>
-        <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
+        <p>A lei (LGPD, art. 18) garante que você possa pedir, de graça, para saber o que guardamos, receber uma cópia, corrigir, apagar ou reclamar do uso dos seus dados. Respondemos em até 15 dias corridos. Como não sabemos quem é quem, talvez seja preciso dizer o nome que aparece no ranking e o dia.</p>
         <p>Quem responde pela Jogarena é {RESPONSAVEL}. Escreva para <Email assunto="Privacidade na Jogarena" />. Se não resolvermos, você pode procurar a Autoridade Nacional de Proteção de Dados, a <a href="https://www.gov.br/anpd/pt-br">ANPD</a>.</p>
-        <p>As regras para usar o site estão nos <a href="/termos/">termos de uso</a>. Se esta página mudar, trocamos a data do começo.</p>
+        <p>As regras para usar o site estão nos <a href="/termos/">termos de uso</a>. Se esta página mudar, trocamos a data do começo. Se a mudança for importante, avisamos também na página inicial.</p>
         </> },
       ]} />
   );

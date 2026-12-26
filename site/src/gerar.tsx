@@ -10,7 +10,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** O que o Google le sobre a pagina (schema.org). So o que ja esta escrito nela: nada de nota, avaliacao ou numero de jogadores. */
 function dados(endereco: string): object[] {
-  if (endereco === '/') return [{ '@type': 'WebSite', name: 'Jogarena', url: `${SITE}/`, inLanguage: 'pt-BR', description: paginas.inicio?.descricao }];
+  if (endereco === '/') return [{ '@type': 'WebSite', name: 'Jogarena', url: `${SITE}/`, inLanguage: 'pt-BR', description: paginas.inicio?.descricao },
+    { '@type': 'ItemList', name: 'Jogos da Jogarena', itemListElement: prontos.map((j, i) => ({ '@type': 'ListItem', position: i + 1, name: j.nome, url: SITE + j.detalhes })) }];
   const jogo = jogos.find(j => j.situacao === 'pronto' && j.detalhes === endereco);
   if (jogo?.situacao !== 'pronto') return [];
   const plataformas = [jogo.onde.celular && 'Celular', jogo.onde.computador && 'Computador'].filter(Boolean);
@@ -42,7 +43,7 @@ export function gerar(js: string, css: string[], fontes: string[]): { arquivo: s
 <meta name="theme-color" content="#1c0b28">
 <script src="/tema.js"></script>
 <script src="/aviso.js"></script>
-${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
+${p.pessoal ? '<meta name="robots" content="noindex">\n' : ''}${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
 <meta property="og:site_name" content="Jogarena">
 <meta property="og:title" content="${esc(p.titulo)}">
 <meta property="og:description" content="${esc(p.descricao)}">
@@ -68,7 +69,8 @@ ${css.map(c => `<link rel="stylesheet" href="/${c}">`).join('\n')}
 `,
   }));
   for (const j of prontos) if (!Object.values(paginas).some(p => p.endereco === j.detalhes)) throw new Error(`falta a página de ${j.nome} em site/src/paginas.ts`);
-  const enderecos = [...Object.values(paginas).flatMap(p => p.endereco ?? []), ...jogos.flatMap(j => (j.situacao === 'pronto' ? j.endereco : []))];
+  // Só o que faz sentido achar em uma busca: a tela do jogo repete a página dele, e o progresso é de cada pessoa.
+  const enderecos = Object.values(paginas).flatMap(p => (p.endereco && !p.pessoal ? p.endereco : []));
   saida.push({
     arquivo: 'sitemap.xml',
     conteudo: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${enderecos.map(e => `  <url><loc>${SITE}${e}</loc></url>`).join('\n')}\n</urlset>\n`,

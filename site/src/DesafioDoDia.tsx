@@ -1,16 +1,17 @@
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria } from './hoje';
-import { Balao, lerJunto } from './Palco';
+import { lerJunto } from './MetaDeHoje';
+import { Balao } from './Palco';
 
 /** O fim da página abre o próximo desafio; para quem venceu todos, manda a melhor marca do dia a um amigo. */
 export function ChamadaFinal() {
   const { dia, faltam, proximo } = useDesafiosDeHoje(), falta = faltam.length > 0, melhor = useMelhorVitoria();
   return (
     <section className="faixa final com-arte" data-jogo={proximo.id}>
-      <img src={proximo.id === 'brasa' ? '/img/capa.webp' : `/img/${proximo.id}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
+      <img src={`/img/${proximo.id}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
       <div>
-        <h2>{falta ? <>Duvido você vencer <span translate="no">{proximo.nome}</span> hoje</> : 'Você venceu todos. E seus amigos?'}</h2>
+        <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
         {!falta && melhor && <p>Sua melhor marca de hoje: {lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</p>}
       </div>
       {dia !== null && falta

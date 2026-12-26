@@ -7,8 +7,8 @@
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {
-    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/poeira && tsc -p jogos/cerejeira && tsc -p jogos/mar-bravo && node ferramentas/construir-brasa.mjs && node ferramentas/construir-poeira.mjs && node ferramentas/construir-cerejeira.mjs && node ferramentas/construir-mar-bravo.mjs && node ferramentas/construir-site.mjs",
-    "construir:teste": "node ferramentas/construir-brasa.mjs --dev && node ferramentas/construir-poeira.mjs --dev && node ferramentas/construir-cerejeira.mjs --dev && node ferramentas/construir-mar-bravo.mjs --dev",
+    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/drift-na-serra && tsc -p jogos/drift-no-lago && tsc -p jogos/resgate-no-temporal && node ferramentas/construir-defenda-o-fogo.mjs && node ferramentas/construir-drift-na-serra.mjs && node ferramentas/construir-drift-no-lago.mjs && node ferramentas/construir-resgate-no-temporal.mjs && node ferramentas/construir-site.mjs",
+    "construir:teste": "node ferramentas/construir-defenda-o-fogo.mjs --dev && node ferramentas/construir-drift-na-serra.mjs --dev && node ferramentas/construir-drift-no-lago.mjs --dev && node ferramentas/construir-resgate-no-temporal.mjs --dev",
     "testar": "npm run construir && npm run construir:teste && node ferramentas/testar.mjs",
     "testar:site": "node ferramentas/construir-site.mjs && node ferramentas/testar-site.mjs",
     "testar:api": "node ferramentas/testar-api.mjs",

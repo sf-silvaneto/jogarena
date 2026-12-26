@@ -1,7 +1,7 @@
 # Storm Passage
 
 - **Original:** [heldeneye/storm-passage](https://github.com/heldeneye/storm-passage), de Heldeneye, licença MIT
-- **Nosso jogo:** [Resgate no Temporal](../jogos/mar-bravo.md)
+- **Nosso jogo:** [Resgate no Temporal](../jogos/resgate-no-temporal.md)
 - **Partimos de:** `d19e7d5`, de 2026-12-13
 - **Última versão conferida:** `d19e7d5`, em 2026-12-25
 
@@ -44,4 +44,4 @@ Medido como no [Fuji Drift](fuji-drift.md). As cores do barco e o litoral são o
 - Relâmpagos fortes: o nosso é um clarão lento e fraco, por causa de quem tem epilepsia fotossensível
 - Navegação automática e câmera livre
 
-O resto está na [ficha de Resgate no Temporal](../jogos/mar-bravo.md).
+O resto está na [ficha de Resgate no Temporal](../jogos/resgate-no-temporal.md).

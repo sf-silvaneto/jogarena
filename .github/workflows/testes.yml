@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         # As mesmas de ferramentas/partes.mjs; o teste do fluxo confere.
-        parte: [brasa-e-poeira, cerejeira-e-site, mar-bravo-1, mar-bravo-2]
+        parte: [fogo-e-serra, lago-e-site, temporal-1, temporal-2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

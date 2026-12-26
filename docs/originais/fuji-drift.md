@@ -1,7 +1,7 @@
 # Fuji Drift
 
 - **Original:** [diffusionstudio/fuji-drift](https://github.com/diffusionstudio/fuji-drift), da Diffusion Studio, licença MIT
-- **Nossos jogos:** [Drift no Lago](../jogos/cerejeira.md), que mantém o visual, e [Drift na Serra](../jogos/poeira.md), que usa só a pista e a física
+- **Nossos jogos:** [Drift no Lago](../jogos/drift-no-lago.md), que mantém o visual, e [Drift na Serra](../jogos/drift-na-serra.md), que usa só a pista e a física
 - **Partimos de:** `aca04c3`, de 2026-12-23
 - **Última versão conferida:** `1423094`, em 2026-12-25
 

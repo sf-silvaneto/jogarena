@@ -14,10 +14,10 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'
 
-# O Cerejeira Drift carrega modelos e texturas por enderecos blob: criados pela propria pagina.
-/jogar/cerejeira/*
+# O Drift no Lago carrega modelos e texturas por enderecos blob: criados pela propria pagina.
+/jogar/drift-no-lago/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'
 
-/jogar/cerejeira/assets/*
+/jogar/drift-no-lago/assets/*
   Cache-Control: public, max-age=31536000, immutable

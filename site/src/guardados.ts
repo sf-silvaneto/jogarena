@@ -1,5 +1,5 @@
 // O que a página mostra das cartas e das preferências. As regras ficam em jogos/album.ts.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { abrirGuardado, type Guardado } from '../../jogos/album';
 import { ler, useGuardado } from './desafio';
 
@@ -7,6 +7,13 @@ export function useAlbum(): Guardado {
   const texto = useGuardado('jogarena.album');
   return useMemo(() => abrirGuardado(texto), [texto]);
 }
+let guarda: boolean | undefined;
+function guardaAlgo(): boolean {
+  if (guarda === undefined) try { localStorage.setItem('jogarena.prova', '1'); guarda = localStorage.getItem('jogarena.prova') === '1'; localStorage.removeItem('jogarena.prova'); } catch { guarda = false; }
+  return guarda;
+}
+/** Verdadeiro quando o navegador bloqueia o que o site guarda. */
+export const useSemMemoria = () => useSyncExternalStore(() => () => {}, () => !guardaAlgo(), () => false);
 const FAVORITOS = 'jogarena.favoritos';
 const separar = (texto: string) => texto.split(',').filter(Boolean);
 export function useFavoritos(): string[] {

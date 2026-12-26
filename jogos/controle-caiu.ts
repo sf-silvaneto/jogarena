@@ -1,5 +1,5 @@
-// Percebe quando o controle em uso some: bateria, cabo solto ou Bluetooth. Vale para o Poeira e o Cerejeira Drift.
-// O Brasa tem a mesma conta em pollGamepad, em 72-ui.js. Mude nos dois.
+// Percebe quando o controle em uso some: bateria, cabo solto ou Bluetooth. Vale para o Drift na Serra e o Drift no Lago.
+// O Defenda o Fogo tem a mesma conta em pollGamepad, em 72-ui.js. Mude nos dois.
 // So conta como "em uso" o controle que fez a ultima jogada: quem esta no teclado nao e interrompido.
 export function vigiarQueda() {
   let uso = -1, perdido = -1

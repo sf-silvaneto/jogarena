@@ -1,5 +1,6 @@
-// Entra no ranking pela tela de resultado do Poeira, do Cerejeira Drift ou do Mar Bravo. O servidor de mentira fica em poeira-local.mjs.
+// Entra no ranking pela tela de resultado do Drift na Serra, do Drift no Lago ou do Resgate no Temporal. O servidor de mentira fica em jogo-de-teste.mjs.
 import { join } from 'node:path';
+import { REGRAS } from '../jogos/cadastro.ts';
 
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 export async function entrarNoRanking(p, jogo, pontos, envios, fotos) {

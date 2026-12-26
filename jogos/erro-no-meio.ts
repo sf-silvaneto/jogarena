@@ -1,5 +1,5 @@
 // Rede de seguranca: um erro que se repete a cada quadro congelaria o jogo sem explicar nada.
-// O Brasa recebe este arquivo pela montagem (construir-brasa.mjs); por isso, sem import aqui.
+// O Defenda o Fogo recebe este arquivo pela montagem (construir-defenda-o-fogo.mjs); por isso, sem import aqui.
 
 /** Um erro solto passa, e o jogo segue. Dez, com menos de 2 segundos entre um e outro, param a partida. */
 export function protegerQuadro(quadro: (agora: number) => void, falhar: () => void): (agora: number) => void {
@@ -27,6 +27,9 @@ export function pararComAviso(motivo: 'erro' | 'video', guardar: () => void): vo
   caixa.querySelector('p')!.textContent = (guardou ? 'Seus recordes e cartas estão guardados. ' : '') + (motivo === 'video' ? 'Feche outros aplicativos ou abas e abra o jogo de novo.' : 'Abra o jogo de novo para começar outra.');
   // Os jogos escutam a janela inteira; sem isto, eles pegariam o toque e as teclas destes botoes.
   for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'keydown', 'keyup', 'wheel']) caixa.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+  // Com o foco fora do aviso, as teclas chegariam ao jogo parado. O navegador continua com o Tab e o Enter dele.
+  for (const ev of ['keydown', 'keyup']) window.addEventListener(ev, e => e.stopImmediatePropagation(), true);
+  for (const e of [...document.body.children]) e.setAttribute('inert', '');
   const botao = caixa.querySelector('button')!; botao.addEventListener('click', () => location.reload());
   document.body.classList.remove('sem-seta'); document.body.append(caixa); botao.focus();
 }
