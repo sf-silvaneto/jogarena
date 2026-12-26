@@ -235,7 +235,7 @@ try {
   exigir(await k.evaluate(() => localStorage.getItem('jogarena.jogador')) === null, 'o codigo nasceu antes de a pessoa entrar no ranking');
   await k.locator('#rk-trocar').tap(); exigir(nome1 && await k.locator('#rk-nome').inputValue() !== nome1, 'o nome nao trocou');
   // Escrever o proprio nome: o filtro explica a recusa, e as teclas nao mexem no jogo.
-  const nome = 'Mapa do Drift 7'; await k.locator('#rk-nome').fill('p0rra'); await k.locator('#rk-entrar').tap(); await k.getByText('Este nome não pode aparecer').waitFor({ timeout: 5000 }); errosRanking.splice(0, 9, ...errosRanking.filter(e => !e.includes('422')));
+  const nome = 'Mapa do Drift 7'; await k.locator('#rk-nome').fill('p0rra'); await k.locator('#rk-entrar').tap(); await k.getByText('Este apelido não pode ser usado').waitFor({ timeout: 5000 }); errosRanking.splice(0, 9, ...errosRanking.filter(e => !e.includes('422')));
   await k.locator('#rk-nome').fill(''); await k.locator('#rk-nome').pressSequentially(nome); exigir(await k.locator('#rk-nome').inputValue() === nome, 'o campo do nome perdeu letras');
   await k.screenshot({ path: join(fotos, 'site-jogo-ranking.png') });
   await k.locator('#rk-entrar').tap(); await k.getByText('Você está em 1º lugar').waitFor({ timeout: 5000 });
@@ -399,7 +399,11 @@ try {
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'o album do mes passa da largura'); await v.screenshot({ path: join(fotos, 'site-album-do-mes.png') });
   // Avatar: peca liberada entra, peca presa explica como ganhar, e o topo mostra o resultado.
   await v.goto(base + '/progresso/'); await v.locator('.pecas button', { hasText: 'Onça-pintada' }).tap(); await v.locator('.partes button', { hasText: 'Enfeite' }).tap(); await v.locator('.pecas button', { hasText: 'Coroa' }).tap({ force: true }); await v.getByText('Para liberar Coroa, junte 20 bichos').waitFor({ timeout: 5000 });
-  await v.locator('.pecas button', { hasText: 'Chama' }).tap(); await v.getByLabel('Seu apelido').fill('Tatu Bom'); exigir(await v.evaluate(() => localStorage['jogarena.avatar'] === 'onca.uva.chama.papel' && localStorage['jogarena.nome'] === 'Tatu Bom') && await v.locator('.eu .avatar').count() === 1, 'o avatar nao ficou guardado');
+  await v.locator('.pecas button', { hasText: 'Chama' }).tap(); 
+    const salvar = v.locator('.apelido button[type=submit]'), nomeSalvo = () => v.evaluate(() => localStorage['jogarena.nome'] ?? '');
+    await v.getByLabel('Seu apelido').fill('Kar4lho Feliz'); await salvar.tap(); exigir(!(await nomeSalvo()) && await v.getByText('Este apelido não pode ser usado').count() === 1, 'o perfil guardou um apelido ofensivo');
+    await v.getByRole('button', { name: 'Sortear', exact: true }).tap(); { const s = await v.getByLabel('Seu apelido').inputValue(); exigir(/ \d\d$/.test(s) && !(await nomeSalvo()), 'sortear salvou sozinho'); await salvar.tap(); exigir(await nomeSalvo() === s, 'o apelido sorteado nao foi salvo'); }
+    await v.getByLabel('Seu apelido').fill('Tatu Bom'); await salvar.tap(); exigir(await v.evaluate(() => localStorage['jogarena.avatar'] === 'onca.uva.chama.papel' && localStorage['jogarena.nome'] === 'Tatu Bom') && await v.locator('.eu .avatar').count() === 1, 'o avatar nao ficou nomeSalvo');
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.partes button,.pecas button')].every(b => b.getBoundingClientRect().height >= 44)), 'o editor do avatar passa da largura ou tem botao pequeno'); await v.locator('.perfil').screenshot({ path: join(fotos, 'site-avatar.png') }); await v.close();
   // Arquivo do site que nao chega: a faixa avisa e tenta de novo. Com tudo certo, ela nao aparece.
   for (const tipo of ['script', 'stylesheet']) {

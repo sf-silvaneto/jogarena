@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: o apelido passa pelo filtro já no perfil (#140)
+- **Decisão:** o apelido só é guardado com o botão Salvar, depois do mesmo filtro do servidor, que ficou em `jogos/apelidos.ts`. Nome terminado em sobrenome comum é recusado.
+- **Motivo:** o perfil guardava qualquer coisa enquanto a pessoa digitava, e menores escrevem o próprio nome.
+- **Consequência:** a lista de palavras vai junto no código do site, que já é público. Quem estava no ranking com um nome agora proibido precisa trocar na próxima pontuação.
+
 ## 2026-12-26: login com Google aberto (#138)
 - **Decisão:** o dono abriu o login opcional no site principal. Substitui a parte da #45 que esperava a revisão jurídica (#6).
 - **Motivo:** guardar o progresso em qualquer aparelho e preparar o que vier depois.
