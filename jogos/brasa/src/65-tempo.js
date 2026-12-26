@@ -2,7 +2,7 @@
 // As chaves e a conta do dia tambem existem em site/src/tempo.ts e jogos/poeira/src/tempo.ts. Mude nos tres.
 const TEMPO = (() => {
   const $ = id => document.getElementById(id), EXTRA = 5;
-  let marca = 9, soma = 0, aviso = false, certeza = false, memoria = '';
+  let marca = 9, soma = 0, aviso = false, certeza = '', memoria = '';
   const ler = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const T = {};
   // jogarena.tempo = dia:segundos:minutos a mais que a pessoa pediu hoje
@@ -21,18 +21,19 @@ const TEMPO = (() => {
   }
   const frase = () => { const m = Math.floor((hoje().s + soma) / 60); return m < 1 ? 'Hoje você jogou menos de 1 minuto.' : 'Hoje você jogou ' + (m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' e ' + m % 60 + ' min' : '') : m + (m === 1 ? ' minuto.' : ' minutos.')) + (m >= 60 ? '.' : ''); };
   function mostrar() { $('pausa-tempo').textContent = frase(); $('continuar').hidden = aviso; $('esgotou').hidden = !aviso; $('mais-tempo').hidden = !aviso || hoje().x > 0;
-    $('certeza').hidden = !certeza; $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = certeza;
-    $('som').hidden = $('claroes').hidden = certeza; $('vibra').hidden = certeza || !UI.podeVibrar();
-    $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida';
+    $('certeza').hidden = !certeza; $('certeza').textContent = (certeza === 'recomecar' ? 'Recomeçar do zero?' : 'Encerrar esta partida?') + ' A onda em que você está fica guardada.';
+    $('como-pausa').hidden = $('sair').hidden = $('sair-aviso').hidden = !!certeza; $('recomecar').hidden = aviso || certeza === 'encerrar'; $('encerrar').hidden = certeza === 'recomecar';
+    $('som').hidden = $('claroes').hidden = !!certeza; $('vibra').hidden = !!certeza || !UI.podeVibrar();
+    $('continuar').textContent = certeza ? 'Continuar jogando' : 'Continuar'; $('encerrar').textContent = certeza ? 'Sim, encerrar' : 'Encerrar partida'; $('recomecar').textContent = certeza ? 'Sim, recomeçar' : 'Recomeçar';
   }
   // Chamado a cada quadro. Conta so com a partida andando e a aba a vista.
   T.contar = seg => {
     if (G.demo) return;
     if (!G.paused && !document.hidden) { soma += Math.min(1, seg); if (soma >= 5) guardar(); avisarPerto(); }
-    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = false; guardar(); mostrar(); $('aviso-tempo').hidden = true; }
+    if (!aviso && G.phase !== 'defeat' && acabou()) { aviso = true; certeza = ''; guardar(); mostrar(); $('aviso-tempo').hidden = true; }
     if (aviso) G.paused = G.phase !== 'defeat'; // a tecla P e o botao de pausa nao furam o limite
   };
-  T.abrirPausa = () => { certeza = false; guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
+  T.abrirPausa = () => { certeza = ''; guardar(); mostrar(); $(aviso ? (hoje().x > 0 ? 'encerrar' : 'mais-tempo') : 'continuar').focus({ preventScroll: true }); };
   /** Na tela de inicio e na de resultado: mostra o tempo e esconde o Jogar se o limite acabou. */
   T.naTela = () => {
     guardar(); const fim = acabou(), h = hoje();
@@ -43,10 +44,14 @@ const TEMPO = (() => {
   T.acabou = acabou;
   T.init = () => {
     $('mais-tempo').addEventListener('click', () => { guardar(); const h = hoje(); gravar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); aviso = false; mostrar(); G.paused = false; });
+    $('recomecar').addEventListener('click', () => {
+      if (!certeza) { certeza = 'recomecar'; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
+      certeza = ''; mostrar(); recomecarPartida();
+    });
     // Guarda o resultado e oferece o ranking, como em uma derrota, mas pergunta antes. Com o limite do dia esgotado, vai direto.
     $('encerrar').addEventListener('click', () => {
-      if (!aviso && !certeza) { certeza = true; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
-      aviso = certeza = false; mostrar(); G.paused = false; if (G.phase !== 'defeat') { G.encerrou = true; setPhase('defeat'); }
+      if (!aviso && !certeza) { certeza = 'encerrar'; mostrar(); $('continuar').focus({ preventScroll: true }); return; }
+      aviso = false; certeza = ''; mostrar(); G.paused = false; if (G.phase !== 'defeat') { G.encerrou = true; setPhase('defeat'); }
     });
     document.addEventListener('visibilitychange', guardar); window.addEventListener('pagehide', guardar);
   };

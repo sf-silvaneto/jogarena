@@ -39,6 +39,7 @@ export function criarTutorial(jogo: 'poeira' | 'cerejeira' | 'mar-bravo', modo: 
     $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo
     $('tt-passos').hidden = curto
     $('tt-mais').hidden = $('tt-sair').hidden = !curto
+    $('tt-mais').textContent = modo() === 'teclado' ? 'Esc abre o menu, com mais dicas.' : 'Na pausa há mais dicas.'
     $('tt-comandos').replaceChildren(...(comandos[modo()] ?? comandos.teclado!).filter(([tecla]) => !curto || dados.essenciais.includes(tecla)).map(([tecla, acao]) => {
       const d = document.createElement('div')
       d.append(criar('dt', tecla), criar('dd', acao))

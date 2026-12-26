@@ -28,5 +28,5 @@ export function pararComAviso(motivo: 'erro' | 'video', guardar: () => void): vo
   // Os jogos escutam a janela inteira; sem isto, eles pegariam o toque e as teclas destes botoes.
   for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'keydown', 'keyup', 'wheel']) caixa.addEventListener(ev, e => e.stopPropagation(), { passive: true });
   const botao = caixa.querySelector('button')!; botao.addEventListener('click', () => location.reload());
-  document.body.append(caixa); botao.focus();
+  document.body.classList.remove('sem-seta'); document.body.append(caixa); botao.focus();
 }

@@ -10,6 +10,7 @@ import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
 import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
+import { encerrarComCerteza, esconderSeta, setasNaPausa } from '../../menu-de-pausa.ts';
 import { ligarBotoesDeSom } from '../../som-geral.ts';
 import { criarSom } from './som.ts';
 import { cartaDoDia, cartaNoConvite, comecou, conviteDaCorrida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../album.ts';
@@ -146,10 +147,10 @@ function comecar() {
   function mostrarTelas() {
     const menu = fase === 'abertura' || fase === 'fim', fim = menu && naTela();
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque;
-    document.body.classList.toggle('com-toque', cmd.toque);
+    document.body.classList.toggle('com-toque', cmd.toque); esconderSeta(!menu && !pausado);
     $('dica').textContent = cmd.temControle ? 'Gatilho direito acelera, A ou ✕ derrapa, RB ou R1 solta o nitro.' : cmd.toque ? (innerHeight > innerWidth ? 'Vire o celular para ver melhor a estrada. O carro acelera sozinho.' : 'O carro acelera sozinho.') : 'Setas ou WASD dirigem, Espaço derrapa e Shift solta o nitro.';
     if (pausado) {
-      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou;
+      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('encerrar').hidden = !esgotou && fase === 'largada';
       $('ajuda').setAttribute('aria-pressed', String(comAjuda)); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, seus pontos ficam guardados.';
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
@@ -164,7 +165,8 @@ function comecar() {
   $('continuar').addEventListener('click', () => { som.ligar(); pausar(false); });
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
-  $('encerrar').addEventListener('click', () => { esgotou = false; pausado = false; terminar(); });
+  encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(); });
+  setasNaPausa();
   $('ajuda').addEventListener('click', () => { comAjuda = !comAjuda; gravar('poeira.ajuda', comAjuda ? '' : 'nao'); $('ajuda').setAttribute('aria-pressed', String(comAjuda)); });
   ligarBotoesDeSom(som);
   addEventListener('keydown', e => {

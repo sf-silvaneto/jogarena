@@ -27,7 +27,7 @@
     ],
     "comandos": {
       "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e dá ré"], ["Nitro", "Dá um impulso curto"]],
-      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "teclado": [["Setas ou WASD", "Dirigem"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },

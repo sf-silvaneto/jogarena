@@ -36,7 +36,10 @@ h1,#salvos,#resta,#recado{font-family:Londrina,Impact,"Arial Narrow Bold",sans-s
 #tela h1{margin:0;color:var(--ipe);font-size:clamp(84px,20vmin,170px);line-height:.85;text-shadow:0 4px 0 #06263d}
 #tela h1.fim{font-size:clamp(50px,13vmin,72px)}
 #tela p,#pausa p{margin:12px 0 0;text-wrap:balance}
-#pausa p:first-child,#pausa #sem-controle{margin:0 0 12px;font-weight:700}
+#pausa #esgotou,#pausa #sem-controle{font-weight:700}
+#pausa h2{margin:0;font-size:30px;line-height:1.1}
+#pausa .so-teclado{margin-top:2px;font-size:15px;opacity:.85}
+@media(hover:none){#pausa .so-teclado{display:none}}
 #recorde{color:var(--ipe);font-weight:700}
 #ganhou{color:#ffe9b8;font-weight:600}
 #ganhou a{display:block;width:max-content;margin:auto;padding:11px 4px;color:inherit}
@@ -119,3 +122,16 @@ button.link{border:0;background:none;font:inherit;text-decoration:underline;curs
 #recado{left:50%;right:auto;width:max-content;max-width:calc(100% - 24px);padding:0;transform:translateX(-50%);text-wrap:balance;pointer-events:none}
 /* deitado, sobra o meio entre o placar e a pausa */
 @media(max-height:480px) and (orientation:landscape){#recado{max-width:calc(100% - 320px)}}
+
+/* pausa em tela baixa: dois botoes por linha, e as opcoes no fim. Estreita, para nao ficar embaixo do dedo que tocou em Pausar */
+@media(max-height:480px) and (min-width:560px){
+  #pausa>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;width:min(100%,26em)}
+  #pausa>div>*{grid-column:1/-1;max-width:none;margin:0!important}
+  #pausa>div>.fraco{grid-column:auto}
+  #pausa :is(.opcoes,.miudo){order:1}
+  #pausa h2,#pausa .so-teclado{display:none}
+}
+@media(max-height:480px) and (min-width:560px){#pausa .opcoes button{flex:1 1 28%}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}

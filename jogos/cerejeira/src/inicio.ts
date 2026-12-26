@@ -6,6 +6,7 @@ import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
 import { course, mapHeight, mapPoint, mapWidth, pickRoad } from './mapProjection.ts'
 import { sound } from './sound.ts'
+import { setasNaPausa } from '../../menu-de-pausa.ts'
 import { ligarBotoesDeSom } from '../../som-geral.ts'
 import { fraseDoTempo, ler, tempoAcabou } from './tempo.ts'
 import { $, avisar, DESAFIO, DIA, HASH, META, numero } from './telas.ts'
@@ -91,6 +92,21 @@ function comecar() {
   })
   for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })))
   ligarBotoesDeSom(som)
+  setasNaPausa()
+  // Enquanto a pista carrega, o Esc ja abre o menu, com o que da para fazer sem a corrida. Depois, quem cuida e o jogo.ts.
+  const carregando = (): boolean => comecou && !carga.hidden && !tutorial.aberto
+  const menu = (abrir: boolean) => {
+    for (const id of ['recomecar', 'encerrar', 'mais-tempo', 'esgotou']) $(id).hidden = true
+    $('pausa-tempo').textContent = 'A pista continua carregando.'
+    $('pausa').hidden = !abrir
+    if (abrir) $('continuar').focus({ preventScroll: true })
+  }
+  $('continuar').addEventListener('click', () => { if (carregando()) menu(false) })
+  addEventListener('keydown', e => {
+    if ((e.code !== 'Escape' && e.code !== 'KeyP') || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !carregando()) return
+    e.preventDefault()
+    menu(!!$('pausa').hidden)
+  })
   naCorrida.fecharTutorial = tutorial.fechar
   vigiarControle()
   if (HASH.has('direto') && !fim) void jogar()

@@ -20,6 +20,8 @@ const MENU = (() => {
     else if (el.id === 'tutorial') TUTORIAL.fechar();
     else if (el.id === 'pausa' && lista.includes($('continuar'))) $('continuar').click();
   };
+  /** Setas do teclado. */
+  T.andar = (el, passo) => { const l = opcoes(el), i = l.indexOf(document.activeElement); (i < 0 ? principal(l) : l[(i + passo + l.length) % l.length]).focus(); };
   T.fechou = () => { aberta = null; };
   window.addEventListener('pointerdown', () => { delete document.body.dataset.controle; }, true);
   return T;
