@@ -17,6 +17,7 @@ function falta(id) {
   if (!IDS.includes(id) && !RASCUNHOS.includes(id)) parar(`Nao achei o jogo "${id}". Em construcao: ${RASCUNHOS.join(', ') || 'nenhum'}.`);
   const l = faltaCadastrar(id).map(({ arquivo, oQue }) => [arquivo, oQue.replaceAll('**', '').replaceAll('`', '')]);
   for (const f of [`${id}-figurinha.webp`, `${id}-capa.webp`, `${id}-capa-celular.webp`, `capa-${id}-link-2.jpg`]) if (!existsSync(join(raiz, 'public/img', f))) l.push([`public/img/${f}`, `Foto do jogo: node ferramentas/imagens/fotos-${id}.mjs`]);
+  if (!existsSync(join(raiz, 'public/img', `${id}-figurinha-480.webp`))) l.push([`public/img/${id}-figurinha-480.webp`, `Figurinha pequena: node ferramentas/imagens/miniaturas.mjs ${id}`]);
   if (RASCUNHOS.includes(id) || existsSync(join(raiz, 'jogos', id, 'Pagina.tsx'))) l.push([`jogos/${id}/Pagina.tsx`, 'Levar para site/src/paginas/, com uma linha em site/src/paginas.ts']);
   if (IDS.includes(id) && existsSync(join(raiz, 'jogos', id, 'rascunho.ts'))) l.push([`jogos/${id}/rascunho.ts`, 'Ja esta no cadastro: apagar']);
   if (!l.length) return console.log(`${id}: tudo cadastrado. Confira tambem a lista "Tambem precisam de atencao" em docs/guias/padrao-dos-jogos.md.`);

@@ -13,6 +13,8 @@ export interface JogoPronto extends Base, Ficha {
   situacao: 'pronto';
   endereco: string;
   detalhes: string;
+  /** A mesma figurinha com 480 px, feita por ferramentas/imagens/miniaturas.mjs. */
+  miniatura: string;
   onde: Compatibilidade;
   /** Chave do localStorage em que o jogo guarda o melhor resultado, e como ele se le. */
   chaveRecorde: string;
@@ -27,7 +29,7 @@ export type Jogo = JogoPronto | JogoFuturo;
 
 const pronto = (id: Id): JogoPronto => ({
   ...FICHAS[id], situacao: 'pronto', id, nome: REGRAS[id].nome, pasta: id, onde: REGRAS[id].onde,
-  imagem: `/img/${id}-figurinha.webp`, endereco: `/jogar/${id}/`, detalhes: `/jogos/${id}/`,
+  imagem: `/img/${id}-figurinha.webp`, miniatura: `/img/${id}-figurinha-480.webp`, endereco: `/jogar/${id}/`, detalhes: `/jogos/${id}/`,
   chaveRecorde: `${id}.recorde`, lerRecorde: n => lerValor(id, n).replace(/^onda /, 'onda\u00a0'),
 });
 export const prontos = IDS.map(pronto);

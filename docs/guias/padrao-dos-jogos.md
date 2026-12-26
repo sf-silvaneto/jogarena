@@ -169,6 +169,7 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 | Arquivo | Tamanho | Onde aparece |
 | --- | --- | --- |
 | `public/img/<id>-figurinha.webp` | 1000x750 | Miniaturas |
+| `public/img/<id>-figurinha-480.webp` | 480x360 | As mesmas, na lista da página inicial. Sai de `node ferramentas/imagens/miniaturas.mjs <id>` |
 | `public/img/<id>-capa.webp` | 1600x900 | Página inicial e do jogo |
 | `public/img/<id>-capa-celular.webp` | em pé | As mesmas, no celular |
 | `public/img/capa-<id>-link-2.jpg` | 1200x630 | Link no WhatsApp |

@@ -120,7 +120,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .adesivo{position:absolute;right:-9px;bottom:-7px;width:36px;height:36px;padding:5px;border:3px solid #fff;border-radius:50%;background:#ffc933;box-shadow:0 2px 5px #1c0b2880;fill:none;stroke:#2b0f3a;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-10deg);animation:colar .38s .2s cubic-bezier(.16,1,.3,1) backwards}
 @keyframes colar{from{opacity:0;transform:rotate(16deg) scale(1.8)}}
 .so-toque{display:none}
-@media(hover:none) and (pointer:coarse){.so-computador{display:none!important}.so-toque{display:block}}
+@media(hover:none) and (pointer:coarse){.so-computador{display:none!important}.so-toque{display:block}.botao.so-toque{display:inline-flex}.recado-do-link:empty{display:none}}
 .figurinha .legenda .acoes .so-toque{margin:0;padding:14px 16px;border:2px dashed var(--linha);border-radius:14px;color:var(--suave);font-weight:700;line-height:1.5rem;text-align:center}
 
 /* minhas cartas */
@@ -280,6 +280,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .selos svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* barras cheias = mais pesado */
 .peso,.album .peso{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:1rem;font-weight:600;line-height:1.3}
+.chamada .selos{margin-top:20px}
 .chamada .peso{margin-top:8px}
 .peso svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -336,11 +337,11 @@ details p+p{margin-top:10px}
 .duvidas-ao-lado p{margin:12px 0 18px;color:var(--suave);font-size:1.0625rem}
 
 /* capa do jogo: é noite nos dois temas */
-.capa{position:relative;display:flex;flex-direction:column;min-height:min(100svh,920px);isolation:isolate;--tinta:#fff;--fundo:#1c0b28;background:#1c0b28;color:#fff}
+.capa{overflow:clip;position:relative;display:flex;flex-direction:column;min-height:min(100svh,920px);isolation:isolate;--tinta:#fff;--fundo:#1c0b28;background:#1c0b28;color:#fff}
 .capa picture,.capa::before{position:absolute;inset:0;z-index:-1}
 .capa picture{z-index:-2}
 .capa picture img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
-.capa::before{content:"";background:linear-gradient(#1c0b28d9,#1c0b2800 26%,#1c0b2822 42%,#1c0b28e6 84%,#1c0b28)}
+.capa::before{content:"";background:linear-gradient(#1c0b28d9,#1c0b2866 5rem,#1c0b2800 12rem,#1c0b2800 70%,#1c0b28)}
 /* cores da foto, para o topo não ficar vazio enquanto ela chega */
 .de-defenda-o-fogo{background-image:linear-gradient(#5b2f33,#8a4a35 38%,#1c0b28 85%)}
 .de-drift-na-serra{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,#1c0b28 88%)}
@@ -349,9 +350,16 @@ details p+p{margin-top:10px}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
 .chamada h1{color:#fff;font-size:clamp(min(3.5rem,14vw),8.6vw,7rem);line-height:.96;letter-spacing:-.035em}
 .chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}
+/* o escuro começa logo acima do título, seja qual for a altura do texto */
+.letreiro{position:relative}
+.letreiro::before{content:"";position:absolute;inset:-6rem -100vw -100vh;z-index:-1;background:linear-gradient(#1c0b2800,#1c0b28b8 6rem,#1c0b28e6 14rem,#1c0b28)}
+@media(min-width:62.5em){.letreiro::before{-webkit-mask:linear-gradient(90deg,#000 calc(100vw + 26rem),#0000 calc(100vw + 50rem));mask:linear-gradient(90deg,#000 calc(100vw + 26rem),#0000 calc(100vw + 50rem))}}
 .chamada p{max-width:27em;margin-top:24px;font-size:1.1875rem;text-wrap:pretty}
-.chamada .acoes{margin-top:24px}
-.chamada .meta-de-hoje{margin-top:18px;font-weight:700}
+.chamada .acoes{margin-top:20px}
+.chamada .botao{color:#2b0f3a}.chamada .botao.contorno{color:#fff;background:#0004}
+.chamada .recado-do-link,.painel .recado-do-link{flex-basis:100%;margin:0;font-size:1rem}
+.ir-aos-pais{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.chamada .meta-de-hoje{margin-top:14px;font-weight:700}
 .chamada .aviso-de-conforto{margin-top:14px;font-size:1rem}
 .aviso-de-conforto a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
 
@@ -372,8 +380,8 @@ details p+p{margin-top:10px}
 .terras figcaption{padding:8px 8px 4px;font-size:1.125rem;font-weight:700}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
 .modos dl>div{display:contents}
-.modos dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin-top:16px}
-.modos dt{font-weight:700}
+.modos dl{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:10px 16px;margin-top:16px}
+.modos dt{font-weight:700;overflow-wrap:anywhere}
 .modos .nota{margin-top:16px;color:var(--suave);font-size:0.9375rem}
 .final{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;background:#5b2a82;color:#fff}
 .final p{margin-top:10px;font-size:1.125rem}
@@ -473,8 +481,8 @@ details p+p{margin-top:10px}
 @media(forced-colors:active){.botao{border:2px solid ButtonText!important}:is(.filtros,.partes,.pecas) [aria-pressed=true]{forced-color-adjust:none;border-color:Highlight;background:Highlight;color:HighlightText}}
 
 /* o logo desenhado (site/src/Logo.tsx) */
-.logo{display:block;width:auto;height:2.25rem;overflow:visible}
-.assina .logo{height:3rem;margin-bottom:12px;color:#fff}
+.logo{display:block;width:auto;height:min(2.25rem,9vw);overflow:visible}
+.assina .logo{height:min(3rem,15vw);margin-bottom:12px;color:#fff}
 
 /* topo: marca e páginas de um lado, a pessoa do outro */
 .topo{padding-block:14px;gap:6px clamp(8px,2vw,28px)}
@@ -484,13 +492,14 @@ details p+p{margin-top:10px}
 @media(hover:hover){.topo nav a:hover{background:var(--marcado)}}
 .topo .eu{margin-left:auto;padding:0 16px 0 2px;background:var(--marcado);font-size:1rem;font-weight:600}
 :root{--marcado:#2b0f3a1f}
-:root[data-tema=escuro],.capa,.sobre-arte{--marcado:#ffffff24}
+:root[data-tema=escuro]{--marcado:#ffffff24}
+.capa,.sobre-arte{--marcado:#0000006b}
 @media(min-width:62.5em){.topo .eu .curto{display:none}.topo .eu .inteiro{display:inline}}
 @media(max-width:47.9375em){.topo .so-amplo{display:none}} /* a marca já leva aos jogos */
 @media(max-width:62.4375em){.topo nav{gap:0}.topo nav a{padding:0 9px}}
-@media(max-width:40em){.topo{gap:4px;padding-block:10px}.logo{height:1.875rem}.topo nav{margin-left:auto}.topo .eu{margin-left:0;padding-right:12px}}
+@media(max-width:40em){.topo{gap:4px;padding-block:10px}.logo{height:min(1.875rem,9vw)}.topo nav{margin-left:auto}.topo .eu{margin-left:0;padding-right:12px}}
 @media(max-width:26em){.recordes li{grid-template-columns:72px minmax(0,1fr) auto;gap:10px}.recordes img{width:72px;height:54px}.recordes h3{font-size:1.0625rem}}
-@media(max-width:24em){.topo{padding-inline:14px}.logo{height:1.625rem}.topo nav a{padding:0 7px}.topo .eu{padding-right:2px}.topo .eu .curto{display:none}}
+@media(max-width:24em){.topo{padding-inline:14px}.logo{height:min(1.625rem,8.2vw)}.topo nav a{padding:0 7px}.topo .eu{padding-right:2px}.topo .eu .curto{display:none}}
 /* sobre a arte do jogo, é noite nos dois temas */
 .sobre-arte{z-index:2;--tinta:#fff;--fundo:#1c0b28;color:#fff}
 
@@ -502,7 +511,7 @@ details p+p{margin-top:10px}
 .palco picture{position:absolute;inset:-4.5rem 0 0;z-index:-2;animation:surgir .45s cubic-bezier(.16,1,.3,1)}
 @keyframes surgir{from{opacity:0}}
 .palco picture img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.palco picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 7rem),linear-gradient(90deg,var(--cor) 28%,color-mix(in srgb,var(--cor) 72%,transparent) 44%,transparent 68%)}
+.palco picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#000000c2,#0000009e 4.5rem,#0000 10rem),linear-gradient(90deg,var(--cor) 28%,color-mix(in srgb,var(--cor) 72%,transparent) 44%,transparent 68%)}
 .painel{max-width:36rem;text-shadow:0 1px 12px var(--cor)}
 .painel h1{color:#ffc933;font-size:1.125rem;font-weight:600;letter-spacing:0;line-height:1.3}
 .painel h2{margin:8px 0 14px;font-size:clamp(2.75rem,6vw,5rem);line-height:.98;letter-spacing:-.035em}
@@ -522,13 +531,14 @@ details p+p{margin-top:10px}
 .outras .favorito[data-ligado]{color:#ff5a7d}
 .outras .favorito:focus-visible{outline-color:#fff;box-shadow:none}
 .outras .recado-favorito{font-size:.9375rem;font-weight:600}
+.painel .nota-do-desafio{max-width:30em;margin-top:12px;font-size:1rem;line-height:1.4;text-wrap:pretty}
 .painel .recorde{margin-top:6px;font-weight:600}
 .painel .so-toque{font-weight:600}
 
 /* as miniaturas trocam o jogo do palco */
 .elenco{padding:28px max(20px,5vw,calc((100% - 1240px)/2)) 0}
 .elenco ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);padding:0;list-style:none}
-.elenco button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.elenco button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
 .elenco .foto{position:relative;display:block}
 .elenco .foto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #ffffff3d;transition:box-shadow .18s,transform .25s cubic-bezier(.16,1,.3,1)}
 .elenco [aria-pressed=true] .foto img{box-shadow:0 0 0 4px var(--anel)}
@@ -540,12 +550,14 @@ details p+p{margin-top:10px}
 .elenco span.tipo{display:block}
 .elenco .onde{font-weight:600}
 .elenco>p{margin-top:20px;color:var(--suave)}
+.elenco noscript p{margin:14px 20px}.elenco noscript a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
 
 /* carta do dia e ranking, lado a lado */
 .carta-do-dia{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px 28px;padding:clamp(20px,2.8vw,34px);border-radius:22px;background:var(--folha)}
 .premio-do-dia{display:flex;flex-wrap:wrap;gap:8px;min-width:150px;max-width:310px}
 .premio-do-dia img{width:150px;height:150px;padding:10px;border-radius:20px;background:#7a3fa6}
 .premio-do-dia img:not(:only-child){width:92px;height:92px;padding:6px}
+.premio-do-dia:has(img:nth-child(4)){max-width:192px}
 .sobre-a-carta p{max-width:30em;margin-top:10px;text-wrap:pretty}
 .sobre-a-carta a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600}
 .caramelo{position:relative;align-self:end;width:132px;margin-bottom:calc(-1*clamp(20px,2.8vw,34px))}
@@ -607,9 +619,10 @@ details p+p{margin-top:10px}
   .palco{justify-content:flex-end;min-height:0;padding:clamp(9.5rem,30svh,17rem) 20px 18px}
   .palco picture{bottom:auto;height:calc(clamp(9.5rem,30svh,17rem) + 10.5rem)}
   .palco picture img{object-position:62% 50%}
-  .palco picture::after{background:linear-gradient(#0009,#0000 6rem),linear-gradient(0deg,var(--cor) 4%,color-mix(in srgb,var(--cor) 82%,transparent) 26%,transparent 62%)}
+  .palco picture::after{background:linear-gradient(#000000c2,#0000009e 4rem,#0000 8rem),linear-gradient(0deg,var(--cor) 4%,color-mix(in srgb,var(--cor) 82%,transparent) 26%,transparent 62%)}
+  .palco{min-height:calc(clamp(9.5rem,30svh,17rem) + 26.4rem)} /* a altura do jogo com mais texto: trocar de jogo não empurra a lista */
   .painel h1{font-size:1rem}
-  .painel h2{margin:4px 0 8px;font-size:clamp(2.25rem,11vw,3rem)}
+  .painel h2{margin:4px 0 8px;font-size:clamp(min(2.25rem,13vw),11vw,3rem)}
   .painel .resumo{font-size:1rem;line-height:1.4}
   .painel .meta{margin-top:10px;font-size:1.0625rem}
   .painel .acoes{gap:10px;margin-top:14px}
@@ -626,6 +639,9 @@ details p+p{margin-top:10px}
   .carta-do-dia{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
   .premio-do-dia{min-width:0;max-width:92px}
   .premio-do-dia img{width:92px;height:92px;padding:6px;border-radius:16px}
+  .premio-do-dia:has(img+img){grid-column:1/-1;flex-wrap:nowrap;max-width:none}
+  .carta-do-dia .premio-do-dia img:not(:only-child){flex:none;width:min(84px,16.5vw);height:min(84px,16.5vw)}
+  .premio-do-dia:has(img+img)+.sobre-a-carta{grid-column:1/-1}
   .sobre-a-carta h2{font-size:1.375rem}
   .carta-do-dia .caramelo{display:none}
   .proximos ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -640,6 +656,12 @@ details p+p{margin-top:10px}
   .leque img{width:104px;height:132px;padding:12px 8px}
   .podio :is(img,b){width:80px}.podio img{height:80px}
 }
+/* tablet: a coluna do texto fica mais escura, porque a arte encosta nela */
+@media(min-width:40.0625em) and (max-width:62.5em){
+  .painel{max-width:min(34rem,62vw)}
+  .palco picture::after{background:linear-gradient(#000000c2,#0000009e 4.5rem,#0000 10rem),linear-gradient(90deg,var(--cor) 34%,color-mix(in srgb,var(--cor) 86%,transparent) 62%,transparent 96%)}
+}
+@media(max-width:22.5em){.outras{gap:0 12px}}
 /* celular deitado: nome, meta e botão na primeira tela */
 @media(max-height:30em) and (min-width:40.0625em){
   .palco{min-height:0;padding-block:8px 20px}
@@ -696,3 +718,10 @@ details p+p{margin-top:10px}
 .perfis li>p{flex:1 1 8rem;margin:0;overflow-wrap:anywhere}.perfis li>p span{display:block;color:var(--suave);font-size:.9375rem}
 .perfis li .acoes{margin:0}.perfis li .pergunta{flex-basis:100%}
 .perfis form{display:grid;gap:8px;max-width:24rem;justify-items:start}.perfis form input{width:100%}
+/* a última linha não fica com uma palavra só */
+:is(.passos,.lista,.modos,.lembretes,.para-pais,.combinado) :is(p,dd,li){text-wrap:pretty}
+/* tela estreita ou letra muito ampliada: o comando em cima, o que ele faz embaixo */
+@media(max-width:19.9em){.modos dl{grid-template-columns:minmax(0,1fr);gap:2px}.modos dd{margin-bottom:10px}}
+/* telas baixas: o botão da página do jogo cabe na primeira tela */
+@media(orientation:portrait) and (max-height:42em){.chamada{padding-top:72px}.chamada h1.longo{font-size:min(2.5rem,11.5vw)}.chamada p{margin-top:12px;font-size:1.0625rem;line-height:1.4}.chamada .meta-de-hoje{margin-top:8px}.chamada .acoes{margin-top:14px}}
+@media(orientation:landscape) and (max-height:50em) and (min-height:30.0625em){.chamada{padding-top:12vh}.chamada h1.longo{font-size:min(6.4vw,4.75rem)}.chamada p{margin-top:14px}}

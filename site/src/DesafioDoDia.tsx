@@ -7,9 +7,10 @@ import { Balao } from './Palco';
 /** O fim da página abre o próximo desafio; para quem venceu todos, manda a melhor marca do dia a um amigo. */
 export function ChamadaFinal() {
   const { dia, faltam, proximo } = useDesafiosDeHoje(), falta = faltam.length > 0, melhor = useMelhorVitoria();
+  const arte = falta ? proximo.id : melhor?.jogo.id ?? proximo.id; // a cena é a do jogo de que o texto fala
   return (
-    <section className="faixa final com-arte" data-jogo={proximo.id}>
-      <img src={`/img/${proximo.id}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
+    <section className="faixa final com-arte" data-jogo={arte}>
+      <img src={`/img/${arte}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
       <div>
         <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
         {!falta && melhor && <p>Sua melhor marca de hoje: {lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</p>}
@@ -46,7 +47,7 @@ export function CartaDoDia() {
       </div>
       <div className="sobre-a-carta">
         <h2 id="carta-do-dia">{completo ? 'Você venceu todos!' : ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje` : tem && carta ? `${carta.nome} já é sua carta` : carta ? `Carta de hoje: ${carta.nome}` : 'Uma carta nova todo dia'}</h2>
-        <p>{completo ? `${ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje. ` : ''}Não sobrou desafio de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um desafio até a meia-noite de Brasília, em qualquer jogo, para guardar este bicho no seu álbum.' : proxima ? <>Vença outro desafio e recupere <strong>{proxima.nome}</strong>.</> : 'Amanhã tem outra.'}</p>
+        <p>{completo ? `${ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje. ` : ''}Não sobrou desafio de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um desafio até a meia-noite de Brasília, em qualquer jogo, para guardar este bicho no seu álbum.' : proxima ? <>Vença outro desafio e ganhe também a carta <strong>{proxima.nome}</strong>.</> : 'Amanhã tem outra.'}</p>
         <a href="/cartas/">{data && doMes > 0 ? <span>Minhas cartas <span className="junto">({doMes} de {data.tamanho})</span></span> : 'Ver os bichos do mês'}</a>
       </div>
       <Caramelo festa={completo} />

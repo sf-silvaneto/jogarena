@@ -11,6 +11,12 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: o botão amarelo é sempre o desafio, e Cartas volta ao topo do celular (#165)
+
+- **Decisão:** o dono escolheu, depois de uma crítica da página: na página do jogo, "Jogar o desafio" é o botão cheio e "Partida livre" fica ao lado; no celular, Drift no Lago oferece um jogo parecido e um botão que copia o link; e Cartas ocupa o único link do topo do celular. O ranking fica no quadro da página inicial, no rodapé e no topo do computador. Isto substitui o que foi decidido sobre o topo do celular em "Consequência" da entrada que trocou Cartas por Ranking.
+- **Motivo:** quem batia a meta pela página do jogo não ganhava a carta. E as cartas já funcionam para quem joga sozinho, enquanto o ranking ainda tem pouca gente.
+- **Consequência:** as quatro páginas e o molde usam `site/src/Chamada.tsx`. O peso em MB continua só na página do jogo; na inicial, Drift no Lago só avisa que o primeiro carregamento é grande.
+
 ## 2026-12-26: jogo novo nasce de um molde, como rascunho (#163)
 
 - **Decisão:** todo jogo começa por `npm run novo-jogo`, que copia `ferramentas/molde/`. Até a fase 5, o cadastro dele fica em `jogos/<id>/rascunho.ts`, fora de `jogos/cadastro.ts`, e a publicação da `main` não o monta. As frases de meta e convite usam o `verbo` de cada jogo no cadastro.

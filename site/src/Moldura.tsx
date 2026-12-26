@@ -27,8 +27,8 @@ export function Topo({ atual }: { atual?: Atual }) {
       <a className="marca" href="/" translate="no"><Logo /></a>
       <nav aria-label="Principal">
         <a className="so-largo so-amplo" href="/#jogos" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
-        <a className="so-largo" href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
-        <a href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
+        <a href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
+        <a className="so-largo" href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
         <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
       </nav>
       <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Eu, meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
@@ -70,7 +70,7 @@ export function Rodape() {
     <footer className="faixa rodape">
       <div className="assina">
         <p><Logo /></p>
-        <p>Um monte de jogos grátis em um só lugar. Escolha o seu e aperte jogar: abre direto no navegador, no celular ou no computador, sem instalar nada.</p>
+        <p>Jogos grátis em português, com um desafio novo todo dia. Escolha o seu e aperte jogar: abre direto no navegador, sem instalar nada.</p>
       </div>
       <nav aria-label="Rodapé">
         {grupos.map(([titulo, links]) => (

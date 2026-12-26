@@ -159,7 +159,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 - [ ] Uma peça de avatar nova por conquista, em `jogos/comum/avatar.ts` e `site/src/pecas.tsx`
 - [ ] `verbo` em `jogos/cadastro.ts`: com ele saem sozinhas as frases de meta e de convite, como "Resgate 5 pescadores"
 - [ ] `teto` em `jogos/cadastro.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
-- [ ] Imagens em `public/img/`: figurinha 1000x750, capa 1600x900, capa de celular e capa do link 1200x630
+- [ ] Imagens em `public/img/`: figurinha 1000x750 e a pequena, de `ferramentas/imagens/miniaturas.mjs`, capa 1600x900, capa de celular e capa do link 1200x630
 - [ ] Crédito do original em `site/src/Creditos.tsx`, em uma linha, que aparece só na página do jogo. Privacidade, se guardar algo novo
 - [ ] Regra em `public/_headers`, só se precisar de algo além do padrão
 

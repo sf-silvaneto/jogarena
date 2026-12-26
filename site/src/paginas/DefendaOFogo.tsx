@@ -1,12 +1,10 @@
-import { linkDoDesafio, useSementeDoDia } from '../desafio';
-import { AvisoDeConforto } from '../Conforto';
+import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
-import { Rodape, Topo } from '../Moldura';
+import { Rodape } from '../Moldura';
 import { fogo } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { MetaDeHoje } from '../MetaDeHoje';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais, Peso, Selos } from '../Selos';
+import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 import { terras } from '../terras';
 
@@ -26,28 +24,9 @@ const regras = [
   { nome: 'Quem é pesado', texto: 'Trol, Golem e Aranha-mãe são grandes e lentos, tiram 2 de vida e valem mais ouro. Junte várias torres no mesmo trecho.' },
 ];
 export function DefendaOFogo() {
-  const semente = useSementeDoDia();
   return (
     <>
-      <div className="capa de-defenda-o-fogo">
-        <picture>
-          <source media="(max-width:640px)" srcSet="/img/defenda-o-fogo-capa-celular.webp" />
-          <img src="/img/defenda-o-fogo-capa.webp" alt="" width={1600} height={900} fetchPriority="high" />
-        </picture>
-        <Topo />
-        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-          <h1 className="longo" translate="no">{fogo.nome}</h1>
-          <p>{fogo.resumo}</p>
-          <Selos onde={fogo.onde} />
-          <Peso mb={fogo.peso} />
-          <MetaDeHoje jogo={fogo.id} />
-          <div className="acoes" id="desafio">
-            <a className="botao" href="/jogar/defenda-o-fogo/#direto=1">Jogar</a>
-            <a className="botao claro" href={linkDoDesafio(semente)}>Desafio do dia</a>
-          </div>
-          <AvisoDeConforto jogo={fogo} />
-        </main>
-      </div>
+      <CapaDoJogo jogo={fogo} />
 
       <Tutorial jogo="defenda-o-fogo" />
 
@@ -83,10 +62,7 @@ export function DefendaOFogo() {
 
       <RankingDoJogo jogo={fogo} />
 
-      <section className="faixa final">
-        <h2>Até que onda você segura?</h2>
-        <a className="botao" href="/jogar/defenda-o-fogo/#direto=1">Jogar {fogo.nome}</a>
-      </section>
+      <FinalDoJogo jogo={fogo} titulo="Até que onda você segura?" />
       <ParaPais jogo={fogo} />
       <Creditos jogo="defenda-o-fogo" />
       <Rodape />
