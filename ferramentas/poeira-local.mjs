@@ -10,7 +10,7 @@ try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('Falta o playwright-core. Rode: npm install'); process.exit(1); }
 
 export const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml' };
 export async function abrirPoeira(jogo = 'poeira') {
   const pasta = join(raiz, 'jogos', jogo, 'teste');
   /** O que os jogos mandaram ao ranking. */

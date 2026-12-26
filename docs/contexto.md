@@ -16,7 +16,7 @@ No ar em https://jogarena.pages.dev.
 | --- | --- | --- | --- |
 | Defenda o Fogo | Defesa de torre | Celular, computador, controle | JavaScript, `jogos/brasa/` |
 | Drift na Serra | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/poeira/` |
-| Drift no Lago | Derrapagem com cenário realista, cerca de 90 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
+| Drift no Lago | Derrapagem com cenário realista, cerca de 60 MB | Computador, controle | TypeScript, `jogos/cerejeira/` |
 | Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/mar-bravo/` |
 
 Os nomes mudaram em 2026-12-25: antes eram Brasa, Poeira, Cerejeira Drift e Mar Bravo. **As pastas, os endereços e as chaves guardadas no aparelho continuam com os nomes antigos**, para não quebrar convites já enviados nem apagar recordes. Os comentários do código também usam os antigos.

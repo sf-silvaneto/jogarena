@@ -41,7 +41,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 | --- | --- | --- | --- |
 | Defenda o Fogo | Defesa de torre | Onda alcançada | Celular, computador e controle |
 | Drift na Serra | Derrapagem na estrada de terra da serra | Pontos em uma volta | Celular, computador e controle |
-| Drift no Lago | Derrapagem em volta de um lago, com cenário realista | Pontos em uma volta | Computador e controle; baixa cerca de 90 MB |
+| Drift no Lago | Derrapagem em volta de um lago, com cenário realista | Pontos em uma volta | Computador e controle; baixa cerca de 60 MB |
 | Resgate no Temporal | Resgate de pescadores em um temporal | Pescadores levados ao farol | Celular, computador e controle |
 
 - Desafio do dia nos quatro jogos, cartas do mês, conquistas e avatar.

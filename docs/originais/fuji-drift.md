@@ -21,7 +21,7 @@
 | Mundo, física, direção, luz e resolução | Código igual ao do original |
 | Cenário, barcos, montanhas e piloto em 3D | Arquivos do mesmo tamanho |
 | Carro | O mesmo, sem emblemas, placa e nomes de marca |
-| Imagens | Mesmas medidas em pixels nas amostras, com mais compressão: de 183 para 90 MB |
+| Imagens | Mesmas medidas em pixels nas amostras, com mais compressão: de 183 para 60 MB, contando os modelos |
 | Relevo do asfalto, da terra e do concreto | Foi o que mais perdeu na compressão, medido no arquivo; na tela não aparece |
 
 Como foi visto: a mesma corrida, em cinco pontos da pista e em 1920x1080, com as nossas imagens e com as originais. A diferença ficou pouco acima da que o vento nas plantas já causa entre duas capturas nossas, e lado a lado não se nota.

@@ -73,7 +73,7 @@ export const cerejeira: JogoPronto = {
   detalhes: '/jogos/cerejeira/',
   resumo: 'Derrape entre o lago, a mata e uma vila com cerejeiras. O carro roda fácil, e quem segura a curva pontua mais.',
   onde: { computador: 'sim', controle: 'sim' },
-  peso: 90,
+  peso: 60,
   chaveRecorde: 'cerejeira.recorde',
   lerRecorde: n => `${n.toLocaleString('pt-BR')} pontos`,
 };
