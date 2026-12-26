@@ -134,10 +134,24 @@
       <p id="recorde" hidden></p>
       <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
       <button id="de-novo" class="forte" type="button">Jogar de novo</button>
+      <button id="ver-replay" class="fraco" type="button">Ver o replay</button>
       <a id="desafiar" class="fraco" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
       <a class="sair" id="fim-sair" href="/">Voltar à Jogarena</a>
       <p id="fim-tempo" class="miudo" hidden></p>
     </div></section>
+    <section id="replay" aria-label="Replay da sua volta" hidden>
+      <div class="rp-linha">
+        <button id="rp-tocar" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
+        <input id="rp-tempo" type="range" min="0" max="1" step="0.1" value="0" aria-label="Momento da volta" />
+        <span id="rp-relogio"></span>
+      </div>
+      <div class="rp-linha">
+        <button id="rp-camera" type="button"><span>Câmera: atrás</span> <kbd aria-hidden="true">C</kbd></button>
+        <button id="rp-ritmo" type="button"><span>Velocidade: normal</span> <kbd aria-hidden="true">V</kbd></button>
+        <button id="rp-sair" type="button">Sair do replay <kbd aria-hidden="true">Esc</kbd></button>
+      </div>
+      <p class="so-teclado">← e → pulam 5 segundos. H esconde os botões.</p>
+    </section>
     <section id="aviso" class="folha" aria-label="Aviso" hidden><div>
       <h2 id="aviso-titulo">Este jogo é só para computador</h2>
       <p id="aviso-texto">Cerejeira Drift é pesado demais para celular e tablet. Abra este endereço em um computador, com teclado ou controle.</p>

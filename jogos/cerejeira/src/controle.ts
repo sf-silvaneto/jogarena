@@ -2,13 +2,13 @@
 import { vigiarQueda } from '../../controle-caiu.ts'
 import { $ } from './telas.ts'
 
-export const naCorrida = { pausar() {}, continuar() {}, pista() {}, fecharTutorial() {} }
+export const naCorrida = { pausar() {}, continuar() {}, pista() {}, fecharTutorial() {}, sairDoReplay() {}, pular(_segundos: number) {} }
 
 export const lerControle = () => (navigator.getGamepads ? [...navigator.getGamepads()].find(p => p?.connected) : null) ?? undefined
 function telaAberta(): HTMLElement | null {
   if (!$('tutorial').hidden) return $('tutorial')
   if (!$('loading').hidden) return null
-  return ['aviso', 'pausa', 'fim'].map(id => $(id)).find(e => !e.hidden) ?? (document.body.classList.contains('mapping') ? $('actions') : null)
+  return ['aviso', 'pausa', 'fim', 'replay'].map(id => $(id)).find(e => !e.hidden) ?? (document.body.classList.contains('mapping') ? $('actions') : null)
 }
 
 export function vigiarControle() {
@@ -17,7 +17,7 @@ export function vigiarControle() {
   function olhar(agora: number) {
     requestAnimationFrame(olhar)
     const p = lerControle(), b = p ? p.buttons.map(q => q.pressed) : [], novo = (i: number) => !!b[i] && !antes[i]
-    const confirma = novo(0), fecha = novo(1), pausa = novo(9), pista = novo(3)
+    const confirma = novo(0), fecha = novo(1), pausa = novo(9), pista = novo(3), novo14 = novo(14), novo15 = novo(15)
     const y = (p?.axes[1] ?? 0) + (b[13] ? 1 : 0) - (b[12] ? 1 : 0)
     let passo = 0
     if (Math.abs(y) < .5) repete = 0
@@ -34,6 +34,10 @@ export function vigiarControle() {
       if (pausa) naCorrida.pausar()
       else if (pista) naCorrida.pista()
       return
+    }
+    if (tela.id === 'replay' && agora - desde >= 500) {
+      if (novo14 || novo15) return naCorrida.pular(novo15 ? 5 : -5)
+      if (fecha) return naCorrida.sairDoReplay()
     }
     if (!passo && !confirma && !fecha && !pausa) return
     document.body.dataset.controle = ''

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: replay da própria volta no Cerejeira Drift (#101)
+- **Decisão:** o dono pediu o replay. O original só mostra voltas de pilotos automáticos; o nosso mostra a volta que a pessoa acabou de fazer, até começar outra. Ganhou a câmera da pista, parada na beira da estrada, que o original não tem.
+- **Motivo:** rever a própria derrapada é o que dá vontade de tentar de novo e de chamar um amigo.
+- **Consequência:** nada é enviado nem guardado: o replay some ao fechar a página. Ver o replay não conta no limite de tempo, como a tela de resultado.
+
 ## 2026-12-25: originais em `docs/originais/`, sem copiar o código para o Git (#98)
 - **Decisão:** o dono pediu uma pasta com o nosso jogo e o de referência, para ver se o original mudou e se perdemos qualidade. A pasta guarda a comparação, e um comando baixa o código do original só para o computador.
 - **Motivo:** o Fuji Drift ocupa perto de 700 MB e usa marca de carro, e o nosso repositório é público.

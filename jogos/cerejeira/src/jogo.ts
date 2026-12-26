@@ -18,6 +18,7 @@ import { filmFormat, lens } from './lens.ts'
 import { valley } from './light.ts'
 import { at, frame, lookoutDistance, meters } from './map.ts'
 import { bed, carShadow } from './materials.ts'
+import { cameraDaPista, Gravacao, type Placar } from './replay.ts'
 import { renderScale } from './resolution.ts'
 import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
@@ -56,7 +57,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   const north = document.querySelector<SVGElement>('#north svg')!
 
   let car = spawn(largada), previous = { ...car }, lap = new Lap(largada)
-  let fase: 'corrida' | 'fim' = 'corrida', pausado = false, esgotou = false, elapsed = 0, giro = 0
+  let gravacao = new Gravacao()
+  let fase: 'corrida' | 'fim' | 'replay' = 'corrida', pausado = false, esgotou = false, elapsed = 0, giro = 0
   let recorde = Math.max(0, Number(ler('cerejeira.recorde')) || 0)
   let vale = false
   $('meta').hidden = !META && !DIA
@@ -88,6 +90,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     car = spawn(s)
     previous = { ...car }
     lap = new Lap(s)
+    gravacao = new Gravacao()
     elapsed = giro = 0
     keys.clear()
     dust.clear()
@@ -110,6 +113,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     if (fase !== 'corrida' || pausado) return
     const { mudLeft, mudRight } = car
     car = Object.assign(spawn(car.s), { mudLeft, mudRight, recovered: true })
+    if (lap.ticks) gravacao.saltar(car)
     lap.advance(car, true)
     previous = { ...car }
     dust.clear()
@@ -120,9 +124,9 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     input = robo ? robo(lap.ticks) : drivingInput(keys, document.hasFocus() ? lerControle() : undefined)
     // O relogio so anda depois da primeira acelerada.
     if (!robo && !lap.ticks && !input.throttle && !input.brake && !input.nitro) return
-    previous = { ...car }
-    const hit = drive(car, input)
+    const antes = previous = { ...car }, hit = drive(car, input)
     lap.advance(car, hit)
+    gravacao.gravar(antes, input, placar)
     if (car.recovered) { previous = { ...car }; dust.clear() }
     mostrarAvisoDoTempo(avisoDoTeto(lap.ticks * step))
     if (lap.finished || lap.ticks >= maxTicks) terminar()
@@ -132,14 +136,14 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     while (elapsed >= step) { elapsed -= step; passo() }
     painel()
   }
-  function painel() {
-    const r = lap.result
-    readout($('points'), numero(r.points))
-    readout($('combo'), lap.combo > 1 ? `${lap.combo.toLocaleString('pt-BR')}×` : '')
+  const placar = (): Placar => ({ pontos: lap.result.points, combo: lap.combo, metros: lap.result.distance, andou: lap.progress, ms: lap.result.ms })
+  function painel(r = placar()) {
+    readout($('points'), numero(r.pontos))
+    readout($('combo'), r.combo > 1 ? `${r.combo.toLocaleString('pt-BR')}×` : '')
     readout($('lap-clock'), relogio(r.ms))
-    readout($('lap-part'), `VOLTA ${porcento(lap.progress / circuit, lap.finished)}%`)
-    readout($('lap-distance'), `${numero(r.distance)} m derrapando`)
-    $<HTMLProgressElement>('lap-progress').value = Math.max(0, lap.progress / circuit)
+    readout($('lap-part'), `VOLTA ${porcento(r.andou / circuit, r.andou >= circuit)}%`)
+    readout($('lap-distance'), `${numero(r.metros)} m derrapando`)
+    $<HTMLProgressElement>('lap-progress').value = Math.max(0, r.andou / circuit)
     const a = driftAngle(car)
     readout($('status'), !lap.ticks ? 'Acelere para começar' : a ? `Derrapando: ${Math.abs(a)}°` : car.forward < -.1 ? 'Ré' : '')
   }
@@ -174,6 +178,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('ganhou').hidden = !frase
     $('ganhou').firstChild!.textContent = frase + ' '
     ranking.oferecer(r.points)
+    $('ver-replay').hidden = gravacao.segundos < 3
     mostrarTempoNoFim()
     mostrar()
   }
@@ -184,10 +189,12 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     $('fim-tempo').textContent = fraseDoTempo() + (fim ? ' O limite de hoje acabou. Até amanhã!' : '')
   }
   function mostrar() {
-    document.body.classList.toggle('driving', fase === 'corrida')
+    document.body.classList.toggle('driving', fase !== 'fim')
+    document.body.classList.toggle('vendo-replay', fase === 'replay')
     esconderSeta(fase === 'corrida' && !pausado)
-    if (fase === 'fim') document.body.classList.remove('clean')
+    if (fase !== 'corrida') document.body.classList.remove('clean')
     $('fim').hidden = fase !== 'fim'
+    $('replay').hidden = fase !== 'replay'
     $('pausa').hidden = !pausado
     if (pausado) {
       $('esgotou').hidden = !esgotou
@@ -198,6 +205,83 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true })
     } else if (fase === 'fim') $($('de-novo').hidden ? 'fim-sair' : 'de-novo').focus({ preventScroll: true })
   }
+
+  // --- replay: a volta que acabou, do jeito que foi. Nao conta como tempo de jogo, como a tela de resultado.
+  const cameras = ['atrás', 'em volta', 'da pista'], ritmos: [string, number][] = [['normal', 1], ['metade', .5], ['dobro', 2]]
+  let tocando = false, instante = 0, cam = 0, ritmo = 0
+  function mostrarInstante(t: number) {
+    instante = T.MathUtils.clamp(t, 0, gravacao.segundos)
+    if (instante >= gravacao.segundos) tocar(false)
+    const q = gravacao.em(instante)
+    car = q.carro
+    previous = { ...car }
+    input = q.comando
+    painel(q.placar)
+    $<HTMLInputElement>('rp-tempo').value = String(instante)
+    const texto = `${relogio(instante * 1000)} / ${relogio(gravacao.segundos * 1000)}`
+    readout($('rp-relogio'), texto)
+    $('rp-tempo').setAttribute('aria-valuetext', texto)
+  }
+  function tocar(v: boolean) {
+    tocando = v
+    const rotulo = v ? 'Parar' : 'Tocar'
+    if ($('rp-tocar').getAttribute('aria-label') === rotulo && $('rp-tocar').title) return
+    $('rp-tocar').setAttribute('aria-label', rotulo)
+    $('rp-tocar').title = rotulo
+    $('rp-tocar').querySelector('path')!.setAttribute('d', v ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M7 4l13 8-13 8z')
+  }
+  function pular(segundos: number) {
+    if (fase !== 'replay') return
+    dust.clear()
+    mostrarInstante(instante + segundos)
+  }
+  function tocarOuParar() {
+    if (!tocando && instante >= gravacao.segundos) { dust.clear(); mostrarInstante(0) }
+    tocar(!tocando)
+    if (tocando) som.unlock()
+  }
+  const trocarCamera = () => { cam = (cam + 1) % cameras.length; giro = 0; $('rp-camera').firstElementChild!.textContent = `Câmera: ${cameras[cam]}` }
+  const trocarRitmo = () => { ritmo = (ritmo + 1) % ritmos.length; $('rp-ritmo').firstElementChild!.textContent = `Velocidade: ${ritmos[ritmo][0]}` }
+  function verReplay() {
+    if (fase !== 'fim' || !gravacao.segundos) return
+    fase = 'replay'
+    elapsed = giro = 0
+    $<HTMLInputElement>('rp-tempo').max = String(gravacao.segundos)
+    dust.clear()
+    mostrarInstante(0)
+    tocar(true)
+    som.unlock()
+    mostrar()
+    $('rp-tocar').focus({ preventScroll: true })
+  }
+  function sairDoReplay() {
+    if (fase !== 'replay') return
+    tocar(false)
+    dust.clear()
+    mostrarInstante(gravacao.segundos)
+    fase = 'fim'
+    giro = 0
+    mostrar()
+    $('ver-replay').focus({ preventScroll: true })
+  }
+  $('ver-replay').addEventListener('click', verReplay)
+  $('rp-sair').addEventListener('click', sairDoReplay)
+  $('rp-tocar').addEventListener('click', tocarOuParar)
+  $('rp-camera').addEventListener('click', trocarCamera)
+  $('rp-ritmo').addEventListener('click', trocarRitmo)
+  $('rp-tempo').addEventListener('input', () => { dust.clear(); mostrarInstante(Number($<HTMLInputElement>('rp-tempo').value)) })
+  addEventListener('keydown', e => {
+    if (fase !== 'replay' || e.metaKey || e.ctrlKey || e.altKey) return
+    const lado = e.code === 'ArrowRight' ? 1 : e.code === 'ArrowLeft' ? -1 : 0
+    if (lado) { e.preventDefault(); return pular(lado * 5) }
+    if (e.repeat) return
+    if (e.code === 'Escape') { e.preventDefault(); sairDoReplay() }
+    else if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); tocarOuParar() }
+    else if (e.code === 'KeyC') trocarCamera()
+    else if (e.code === 'KeyV') trocarRitmo()
+    else if (e.code === 'KeyH') esconderSeta(document.body.classList.toggle('clean'))
+  })
+
   function pausar(v: boolean) {
     if (fase !== 'corrida' || (!v && esgotou) || v === pausado) return
     pausado = v
@@ -208,7 +292,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     mostrar()
     if (!v) canvas.focus({ preventScroll: true })
   }
-  Object.assign(naCorrida, { pausar: () => pausar(true), continuar: () => pausar(false), pista: voltarParaPista })
+  Object.assign(naCorrida, { pausar: () => pausar(true), continuar: () => pausar(false), pista: voltarParaPista, sairDoReplay, pular })
 
   $('continuar').addEventListener('click', () => pausar(false))
   $('recomecar').addEventListener('click', () => { guardarNoMeio(); iniciar() })
@@ -227,7 +311,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     else if (e.code === 'KeyR') voltarParaPista()
     else if (e.code === 'KeyH') document.body.classList.toggle('clean')
   })
-  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) pausar(true) })
+  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { pausar(true); if (tocando) tocar(false) } })
   addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio() })
   aoFalhar = () => { guardarNoMeio(); fase = 'fim' }
 
@@ -238,9 +322,10 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     const visto = renderCar(previous, car, elapsed / step), pose = drivingPose(visto)
     if (calmo) { pose.rig.bank = 0; pose.rig.fovBoost = 0 }
     vehicle.update(visto.s, pose, visto)
-    if (fase === 'corrida' && !document.body.classList.contains('clean')) updateInstruments(visto, input.brake)
+    if (fase !== 'fim' && !document.body.classList.contains('clean')) updateInstruments(visto, input.brake)
     // No fim, um passeio lento em volta do carro.
-    chaseCamera(camera, pose, giro, fase === 'fim' ? .12 : 0, Math.min(.84, .52 + camera.aspect * .22), baseFov)
+    if (fase === 'replay' && cam === 2) cameraDaPista(camera, visto, pose.center)
+    else chaseCamera(camera, pose, giro, fase === 'fim' || fase === 'replay' && cam === 1 ? .12 : 0, fase === 'replay' ? .66 : Math.min(.84, .52 + camera.aspect * .22), baseFov) // no replay, a barra fica embaixo
     ambiente()
   }
   function ambiente() {
@@ -270,11 +355,12 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     posicionar()
     const mata = valley(camera.position)
     drawShadow(renderer)
-    dust.update(fase === 'corrida' ? dt : 0, vehicle.car, car)
-    som.update(fase === 'corrida' && !pausado ? car : undefined, mata, 1, dust.patches)
+    const anda = fase === 'corrida' || tocando
+    dust.update(anda ? dt * (tocando ? ritmos[ritmo][1] : 1) : 0, vehicle.car, car)
+    som.update(anda && !pausado ? car : undefined, mata, 1, dust.patches)
     motes(time.value, mata, canvas.height)
     floatBoats(time.value, camera.position)
-    flutter(time.value, camera.position, fase === 'corrida' ? car.forward : 0)
+    flutter(time.value, camera.position, anda ? car.forward : 0)
     selectScenery()
     reflectMountains(renderer, camera.position)
     probe.update(vehicle.car)
@@ -294,6 +380,9 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); pausar(true); return }
       mostrarAvisoDoTempo(avisoDoTempo())
       simulate(dt)
+    } else if (fase === 'replay') {
+      if (tocando) mostrarInstante(instante + dt * ritmos[ritmo][1])
+      if (cam === 1) giro += calmo ? 0 : dt * .3
     } else if (!calmo) giro += dt * .12
     windTime.value = time.value = now / 1000
     resting = lastEye.distanceToSquared(camera.position) < .00001 ? resting + dt : 0
@@ -337,6 +426,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       /** Dirige sozinho, com a mesma fisica de quem joga. */
       correr(seg: number, derrapar = false) { robo = derrapar ? solto : t => gravados[Math.min(t + 1, gravados.length - 1)]; for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); robo = undefined; painel() },
       ir(s: number) { zerar(s); car.forward = 17 },
+      replay: () => ({ instante, tocando, cam, total: gravacao.segundos, x: car.x, z: car.z }),
       ligarRobo() { robo = t => gravados[Math.min(t + 1, gravados.length - 1)] },
       /** Foto parada: gira em volta do carro e desenha alguns quadros para a imagem assentar. */
       foto(giroCam: number, altura: number, perto = 0) {

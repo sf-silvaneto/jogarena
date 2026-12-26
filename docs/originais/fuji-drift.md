@@ -30,6 +30,6 @@ Como foi visto: a mesma corrida, em cinco pontos da pista e em 1920x1080, com as
 
 - Ranking automático, cookie e link externo
 - Marca do carro
-- Reprises da volta e pontos de vista
+- Voltas de pilotos automáticos e pontos de vista
 
-As reprises são o único recurso para o jogador que o original tem e o nosso não.
+O replay do original mostra só os pilotos automáticos. O nosso mostra a volta de quem jogou (#101).

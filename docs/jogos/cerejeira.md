@@ -34,7 +34,7 @@
 ## O que mudou
 
 **Saiu**
-- Emblemas, placa, nomes de marca, ranking, cookie, link externo, reprises e pontos de vista
+- Emblemas, placa, nomes de marca, ranking, cookie, link externo, voltas de pilotos automáticos e pontos de vista
 
 **Entrou**
 - Nome próprio, porque "Fuji" confundiria com o original
@@ -70,11 +70,12 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | --- | --- |
 | `src/inicio.ts` | Aviso no celular, mapa, download da pista e erros |
 | `src/jogo.ts` | Corrida, pausa, resultado, câmera e ajuste de resolução |
+| `src/replay.ts` | Grava a volta em comandos, refaz a física para mostrar qualquer instante, e a câmera da pista |
 | `src/controle.ts`, `src/telas.ts`, `src/tempo.ts` | Controle nas telas, peças comuns e tempo de jogo do dia |
 | `src/` (o resto) | Mundo, física e efeitos do original |
 | `assets/` | Modelos e texturas do original, comprimidos de 161 para 73 MB |
 
-- **Saíram do original:** emblemas, placa e nomes de marca do carro, ranking automático, cookie, link externo, reprises e pontos de vista.
+- **Saíram do original:** emblemas, placa e nomes de marca do carro, ranking automático, cookie, link externo, voltas de pilotos automáticos e pontos de vista.
 - O formato do carro ainda lembra um modelo real.
 - São cerca de 90 MB na primeira visita. O navegador guarda em `jogarena-cerejeira-v1` e apaga sozinho o que ficou velho.
 - Modelos e texturas passam por endereços `blob:`, liberados em `public/_headers` só para `/jogar/cerejeira/`.
@@ -102,3 +103,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-25 | #93 | Tutorial curto na primeira partida, com a meta e uma saída que funciona |
 | 2026-12-25 | #97 | Menu de pausa igual ao dos outros, que abre até durante a carga; botão de pausa na tela; setinha do mouse escondida na corrida |
 | 2026-12-25 | #98 | Correção de tela preta trazida do original ([lado a lado](../originais/fuji-drift.md)) |
+| 2026-12-25 | #101 | Replay da própria volta depois do resultado, com câmera atrás, em volta e da pista |

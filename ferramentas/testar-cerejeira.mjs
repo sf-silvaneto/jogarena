@@ -76,7 +76,32 @@ async function corrida() { // teclado e controle, uma volta inteira
   exigir(await p.evaluate(() => localStorage.getItem('cerejeira.recorde')) === String(e.pontos), 'o recorde nao ficou guardado');
   await p.click('#de-novo'); await p.evaluate(() => __cerejeira.correr(400)); e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500, 'a volta nao terminou: ' + JSON.stringify(e));
   await p.waitForTimeout(400); await p.screenshot({ path: join(fotos, 'cerejeira-fim.png') });
+  // Replay: abre pelo resultado, para, pula, troca a camera e volta para o mesmo resultado, com teclado e controle.
+  const rp = () => p.evaluate(() => __cerejeira.replay()), pts = (await p.textContent('#titulo')).split(' ')[0], volta = e.ticks, onde = await rp();
+  await p.click('#ver-replay'); await p.waitForTimeout(700); let r = await rp(); exigir((await estado(p)).fase === 'replay' && r.tocando && r.instante > .2 && await p.isHidden('#fim') && await p.isHidden('#pausar'), 'o replay nao abriu: ' + JSON.stringify(r));
+  exigir(Math.abs(r.total - volta / 120) < .02 && await p.evaluate(() => getComputedStyle(document.body).cursor) !== 'none', 'replay incompleto, ou sem a setinha do mouse');
+  await p.locator('#rp-tocar').blur(); await p.keyboard.press('Space'); r = await rp(); await p.waitForTimeout(300); exigir(!r.tocando && (await rp()).instante === r.instante, 'Espaco nao para o replay');
+  await p.keyboard.press('ArrowRight'); exigir(Math.abs((await rp()).instante - r.instante - 5) < .01, 'a seta nao pula 5 segundos'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('c'); await p.keyboard.press('c'); await p.waitForTimeout(400); exigir((await rp()).cam === 2 && (await p.textContent('#rp-camera')).includes('da pista'), 'C nao troca a camera'); await p.screenshot({ path: join(fotos, 'cerejeira-replay.png') });
+  await p.locator('#rp-tempo').fill(String(Math.floor(r.total))); await p.keyboard.press('ArrowRight'); r = await rp(); exigir(!r.tocando && r.instante === r.total && Math.hypot(r.x - onde.x, r.z - onde.z) < 1e-6 && await p.textContent('#points') === pts, `o replay terminou em outro lugar: ${JSON.stringify([r, onde, pts])}`);
+  await p.keyboard.press('Escape'); exigir((await estado(p)).fase === 'fim' && (await p.textContent('#titulo')).startsWith(pts + ' ') && await p.isHidden('#replay'), 'Esc nao volta ao resultado');
+  await p.click('#ver-replay'); await p.waitForTimeout(700); await apertar(15); exigir((await rp()).instante > 5, 'o direcional nao pula no replay'); await apertar(1); exigir((await estado(p)).fase === 'fim', 'B nao sai do replay');
+  await p.click('#de-novo'); e = { ...await estado(p), ticks: volta }; exigir(e.fase === 'corrida' && !(await rp()).total, 'jogar de novo guardou o replay antigo');
   await fim(); console.log(`ok  cerejeira: volta inteira em ${(e.ticks / 120).toFixed(0)} s, teclado e controle`);
+}
+async function gravacao() { // o replay refaz a volta passo a passo, tambem depois de voltar para a pista e indo para tras
+  const [{ Gravacao }, { drive, spawn }, { drivers, simulateLap }] = await Promise.all(['replay', 'driving', 'laps'].map(m => import(`../jogos/cerejeira/src/${m}.ts`)));
+  const comandos = []; simulateLap(drivers.experienced, 1, false, (_, i) => comandos.push({ ...i }));
+  const g = new Gravacao(), verdade = []; let car = spawn(0), n = 0;
+  for (const c of comandos.slice(0, 6003)) {
+    if (n === 2501) { car = Object.assign(spawn(car.s), { recovered: true }); g.saltar(car); }
+    const antes = { ...car }; verdade.push(antes); drive(car, c); g.gravar(antes, c, () => ({ pontos: n, combo: 1, metros: 0, andou: 0, ms: 0 })); n++;
+  }
+  verdade.push({ ...car }); const igual = (a, b) => Object.keys(b).every(k => Object.is(a[k], b[k]));
+  for (let i = 0; i <= n; i++) exigir(igual(g.estado(i), verdade[i]), `o replay saiu do caminho no passo ${i}`);
+  for (const i of [n, 2501, 2500, 4007, 13, 0, n - 1]) exigir(igual(g.estado(i), verdade[i]), `pular para o passo ${i} mostra outro lugar`);
+  const fim = g.em(1e9); exigir(igual(fim.carro, verdade[n]) && fim.placar.pontos === n - n % 8 && Math.abs(g.segundos - n / 120) < 1e-9, 'o fim do replay nao bate com a corrida');
+  const meio = g.em(100.5 / 120).carro; exigir(meio.x > Math.min(verdade[100].x, verdade[101].x) - 1e-9 && meio.x < Math.max(verdade[100].x, verdade[101].x) + 1e-9, 'entre dois passos o carro pula');
+  console.log(`ok  cerejeira: replay igual a corrida em ${n} passos`);
 }
 async function erro() { // erro no meio da volta guarda os pontos e explica
   const c = await nav.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); await p.goto(base + '#direto=1'); await p.waitForFunction(() => window.__cerejeira && document.getElementById('loading').hidden, null, { timeout: 90000 });
@@ -94,6 +119,6 @@ async function limite() {
   await entrarNoRanking(p, 'cerejeira', (await estado(p)).pontos, envios, fotos); await fim(); console.log('ok  cerejeira: limite de tempo, desafio do dia e ranking');
 }
 try {
-  await Promise.all([celular(), mapa()]);
+  await gravacao(); await Promise.all([celular(), mapa()]);
   if (process.env.SEM_GPU) console.log('--  cerejeira: corrida em 3D nao testada aqui (sem placa de video)'); else await Promise.all([corrida(), limite(), erro()]);
 } catch (e) { console.error('FALHOU: cerejeira: ' + e.message); process.exitCode = 1; } finally { await fechar(); }
