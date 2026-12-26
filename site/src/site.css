@@ -142,6 +142,35 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .meses{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
 .meses li{padding:8px 14px;border-radius:10px;background:var(--folha)}
 .premio{font-weight:700}
+.carta .premio{font-size:.9375rem}
+/* conquistas: cada uma com a sua arte; o nível vai escrito, e não só na cor */
+.cartas .conquistas .carta{position:relative;display:flex;flex-direction:column;padding:0 0 16px;overflow:hidden}
+.conquistas .carta>:is(h4,p){margin-right:12px;margin-left:12px}
+.conquistas .carta img{aspect-ratio:1;border-radius:0;filter:none}
+.cartas .conquistas{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.conquistas .carta h4{margin-top:10px;margin-bottom:0;font-size:1.1875rem;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+.conquistas .carta .andou{margin:auto 12px 0;padding-top:12px}
+.conquistas .ganha::before{content:"";position:absolute;top:8px;right:8px;z-index:1;width:34px;height:34px;border-radius:50%;background:#ffc933;box-shadow:0 0 0 3px #1c0b28}
+.conquistas .ganha::after{content:"";position:absolute;top:14px;right:20px;z-index:1;width:10px;height:17px;border:solid #1c0b28;border-width:0 4px 4px 0;transform:rotate(42deg)}
+.cartas .grupo{height:0;margin:0}
+.nivel{align-self:center;margin-top:-15px;padding:3px 12px;border:2px solid #fff;border-radius:99px;background:#22703f;color:#fff;font-size:.875rem;font-weight:800;line-height:1.35;z-index:1}
+.nivel-2{background:#1d5fa8}.nivel-3{background:#8a2a86}.nivel-4{background:#ffc933 linear-gradient(100deg,#ffb52e,#ffe27a 50%,#ffb52e);color:#2b0f3a}
+.conquistas .nivel-lendaria.ganha{box-shadow:0 0 0 3px #ff8a2b,0 12px 26px -8px var(--sombra)}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filtro button{min-height:44px;padding:6px 16px;border:2px solid var(--linha);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.filtro [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
+.andou progress,.perto progress,.total progress{display:block;width:100%;height:10px;border:0;border-radius:5px;overflow:hidden;background:var(--ladrilho);appearance:none}
+.total progress{width:min(100%,520px);height:18px;margin-top:10px;border-radius:9px}
+:is(.andou,.perto,.total) progress::-webkit-progress-bar{background:var(--ladrilho)}
+:is(.andou,.perto,.total) progress::-webkit-progress-value{border-radius:9px;background:var(--acao)}
+:is(.andou,.perto,.total) progress::-moz-progress-bar{border-radius:9px;background:var(--acao)}
+.andou span{display:block;margin-top:4px;font-size:.9375rem}
+.perto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:18px;padding:0;list-style:none}
+.perto li{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:14px;padding:12px;border-radius:16px;background:var(--folha)}
+.perto img{width:88px;height:88px;border-radius:12px}
+.perto :is(h3,h4){margin:0;font-size:1.125rem;line-height:1.2;overflow-wrap:anywhere}
+.perto p{margin:4px 0 8px;font-size:1rem;line-height:1.35}
+.perto .conta{margin:4px 0 0;font-size:.9375rem;font-weight:700}
 .avatar{display:block;flex:none;max-width:100%}
 .redondo{border-radius:50%}
 .topo .eu .avatar{width:40px;height:40px}
@@ -150,7 +179,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .retrato{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:24px clamp(24px,4vw,48px);margin-top:20px}
 .foto{display:grid;justify-items:center;gap:14px}
 .apelido{width:100%}
-@media(max-width:40em){.progresso .cabeca-arte{display:none}.cartao .apelido input[type=text]{font-size:1.0625rem}}
+@media(max-width:40em){.apelido .acoes .botao{padding-inline:14px}.progresso .cabeca-arte{display:none}.cartao .apelido input[type=text]{font-size:1.0625rem}}
 .cartao .apelido label{margin-top:0}
 .apelido .acoes{margin-top:12px}
 .apelido [aria-disabled=true]{opacity:.55;cursor:default}
@@ -532,7 +561,8 @@ details p+p{margin-top:10px}
 .podio b{display:grid;place-items:center;width:104px;height:64px;border-radius:12px 12px 0 0;background:#d9b8ee;color:#2b0f3a;font-size:2rem;font-weight:800}
 .podio span:nth-child(2) b{height:100px;background:#ffc933}
 .podio span:nth-child(3) b{height:44px;background:#f0a070}
-@media(min-width:68em){.cartas :is(ol,.conquistas){grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}}
+@media(min-width:68em){.cartas ol{grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}}
+@media(min-width:68em){.cartas .conquistas{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 .pagina{display:grid;gap:clamp(16px,2vw,24px);padding-top:clamp(12px,2vw,24px)}
 .progresso,.cartas{padding-top:clamp(12px,2vw,24px)}
 .progresso .numeros{margin-top:clamp(16px,2vw,24px)}

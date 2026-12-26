@@ -93,10 +93,11 @@ async function chefe() {
   const p = await nav.newPage({ viewport: { width: 640, height: 480 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&manual=1&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); await p.click('#jogar');
   const r = await p.evaluate(() => {
     const G = __cw.G, passar = (s, f) => { for (let i = 0; i < s * 30 && G.phase === 'play'; i++) { G.lives = 20; f(i); __cw.step(1 / 30); } }; for (let i = 0; i < 900 && G.phase !== 'play'; i++) __cw.step(1 / 30);
-    for (const m of G.mons) m.dead = true; __cw.step(1 / 30); Object.assign(G, { queue: [], spawning: true, bossWave: true, trickleN: 9, waveT: 0 }); const b = __cw.spawnMonster('giant', { s: 2 }); if (!G.mons.includes(b)) G.mons.push(b);
+    Object.assign(G, { queue: [], spawning: false, bossWave: false, nextIn: 99 }); const caiu = __cw.spawnMonster('giant', { s: 2 }); if (!G.mons.includes(caiu)) G.mons.push(caiu); caiu.eth = false; __cw.hitMonster(caiu, 1e9, 'blast', 0, 0); passar(10, () => { G.nextIn = 99; });
+    for (const m of G.mons) m.dead = true; __cw.step(1 / 30); Object.assign(G, { bossDown: false, queue: [], spawning: true, bossWave: true, trickleN: 9, waveT: 0 }); const b = __cw.spawnMonster('giant', { s: 2 }); if (!G.mons.includes(b)) G.mons.push(b);
     passar(60, () => { b.s = 3; b.hp = b.maxHp; }); const vivo = G.phase; passar(20, i => { if (!i) b.s = 9999; }); return [vivo, G.phase, G.bossDown];
   });
-  exigir(r[0] === 'play' && r[1] === 'clear' && !r[2], `chefe: ${r}`); await p.close(); console.log('ok  chefe: vivo nao vence, e passar nao e derrota dele');
+  exigir(r[0] === 'play' && r[1] === 'clear' && !r[2], `chefe: ${r}`); exigir(await p.evaluate(() => __cw.G.chefes === 1 && __cw.G.vazou === true), 'so o chefe derrotado conta, e o que passou tira o fogo inteiro'); await p.close(); console.log('ok  chefe: vivo nao vence, e passar nao e derrota dele');
 }
 // Na pausa, a placa de video descansa; ao mexer no mapa, volta ao ritmo normal.
 async function descanso() {

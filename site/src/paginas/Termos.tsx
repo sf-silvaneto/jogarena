@@ -28,8 +28,18 @@ export function Termos() {
         </ul>
         <p>Podemos esconder ou retirar um nome ou uma pontuação que quebre estas regras. Não concorda? Escreva em até 30 dias: explicamos o motivo, uma pessoa olha de novo e a resposta sai em até 15 dias. Se vir algo errado, <a href="/denuncias/">faça uma denúncia</a>.</p>
         </> },
+        { id: 'limites', titulo: 'Limites de uso', corpo: <>
+        <p>Para o site continuar rápido e justo para todos, algumas ações têm uma espera ou um limite:</p>
+        <ul>
+          <li><strong>apelido:</strong> depois de salvar, dá para trocar de novo em 1 minuto. No ranking, cada pessoa troca de nome até 5 vezes por dia;</li>
+          <li><strong>sorteio de apelido e de avatar:</strong> um a cada 2 segundos;</li>
+          <li><strong>código para levar o progresso:</strong> um novo a cada minuto;</li>
+          <li><strong>envios ao servidor:</strong> pontos, partidas, códigos, entradas na conta e pedidos para apagar têm um teto por conexão. Ele é alto, e quem joga normalmente não chega nele.</li>
+        </ul>
+        <p>Passou do limite? Nada é perdido: o site avisa, e é só esperar. Os jogos continuam funcionando.</p>
+        </> },
         { id: 'cartas', titulo: 'Cartas, conquistas e enfeites', corpo: <>
-        <p>Cartas e peças de avatar são ganhas jogando. Nada é sorteado nem vendido, e nada disso vale dinheiro ou pode ser trocado. Elas ficam no seu aparelho: se você limpar o navegador sem fazer um <a href="/progresso/#codigo">código ou uma cópia de reserva</a>, não temos como devolver.</p>
+        <p>Cartas e peças de avatar são ganhas jogando. Cada conquista diz o que fazer e se é fácil, média, difícil ou lendária. Nada é sorteado nem vendido, e nada disso vale dinheiro ou pode ser trocado. Elas ficam no seu aparelho: se você limpar o navegador sem fazer um <a href="/progresso/#codigo">código ou uma cópia de reserva</a>, não temos como devolver.</p>
         </> },
         { id: 'proibido', titulo: 'O que não pode', corpo: <>
         <ul>

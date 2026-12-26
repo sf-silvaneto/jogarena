@@ -107,3 +107,4 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | 2026-12-25 | #101 | Replay da própria volta depois do resultado, com câmera atrás, em volta e da pista |
 | 2026-12-26 | #123 | Menu de pausa redesenhado ao lado da corrida, com os pontos, a meta e volume de 0 a 100% |
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
+| 2026-12-26 | #142 | Sete conquistas com níveis: volta completa, x3 e volta sem bater passam a contar |

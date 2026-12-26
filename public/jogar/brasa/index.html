@@ -3659,28 +3659,59 @@ const BICHOS = [
   { id: 'peixe-boi', nome: 'Peixe-boi' }, { id: 'sagui', nome: 'Sagui' }, { id: 'sucuri', nome: 'Sucuri' }, { id: 'cutia', nome: 'Cutia' },
   { id: 'harpia', nome: 'Harpia' }, { id: 'ariranha', nome: 'Ariranha' }, { id: 'urubu-rei', nome: 'Urubu-rei' },
 ]
-const CONQUISTAS                                                                            = [
-  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Defenda o Fogo', jogo: 'brasa', valor: 5 },
-  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Defenda o Fogo', jogo: 'brasa', valor: 10 },
-  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Defenda o Fogo', jogo: 'brasa', valor: 20 },
-  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Drift na Serra', jogo: 'poeira', valor: 4000 },
-  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Drift na Serra', jogo: 'poeira', valor: 10000 },
-  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Drift na Serra', jogo: 'poeira', valor: 18000 },
-  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 4000 },
-  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 10000 },
-  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Drift no Lago', jogo: 'cerejeira', valor: 18000 },
-  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Leve 5 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 5 },
-  { id: 'mar-prata', nome: 'Porto seguro', como: 'Leve 10 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 10 },
-  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Leve 16 pescadores ao farol em Resgate no Temporal', jogo: 'mar-bravo', valor: 16 },
-  { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia' },
-  { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia' },
-  { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia' },
-  { id: 'tripla', nome: 'Tarde de jogos', como: 'Vença três desafios no mesmo dia' },
-  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não' },
-  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não' },
-  { id: 'mes-10', nome: 'Bando reunido', como: 'Junte 10 bichos no mesmo mês' },
-  { id: 'mes-20', nome: 'Mata viva', como: 'Junte 20 bichos no mesmo mês' },
-  { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês' },
+/** Do mais facil ao mais dificil. O nivel aparece escrito na carta. */
+const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária']         
+/** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
+ * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
+                                                                                                                                      
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim. */
+                                           
+const CONQUISTAS              = [
+  { id: 'brasa-5', nome: 'Fogo aceso', como: 'Chegue à onda 5 em Defenda o Fogo', nivel: 1, valor: 5, jogo: 'brasa' },
+  { id: 'brasa-chefe', nome: 'Tombo de chefe', como: 'Derrote um chefe em Defenda o Fogo', nivel: 1, valor: 1, jogo: 'brasa', mede: 'chefes' },
+  { id: 'brasa-10', nome: 'Guarda da brasa', como: 'Chegue à onda 10 em Defenda o Fogo', nivel: 2, valor: 10, jogo: 'brasa' },
+  { id: 'brasa-abates', nome: 'Chuva de flechas', como: 'Derrote 150 monstros em uma partida de Defenda o Fogo', nivel: 2, valor: 150, jogo: 'brasa', mede: 'abates' },
+  { id: 'brasa-20', nome: 'Fogo que não apaga', como: 'Chegue à onda 20 em Defenda o Fogo', nivel: 3, valor: 20, jogo: 'brasa' },
+  { id: 'brasa-intacto', nome: 'Lampião inteiro', como: 'Passe as 5 primeiras ondas de Defenda o Fogo sem deixar nenhum monstro chegar ao fogo', nivel: 3, valor: 5, jogo: 'brasa', mede: 'limpas' },
+  { id: 'brasa-chefes', nome: 'Três cabeças', como: 'Derrote 3 chefes na mesma partida de Defenda o Fogo', nivel: 3, valor: 3, jogo: 'brasa', mede: 'chefes' },
+  { id: 'brasa-30', nome: 'Rei da fogueira', como: 'Chegue à onda 30 em Defenda o Fogo', nivel: 4, valor: 30, jogo: 'brasa' },
+  { id: 'poeira-volta', nome: 'Bandeirada', como: 'Complete uma volta em Drift na Serra', nivel: 1, valor: 1, jogo: 'poeira', mede: 'volta' },
+  { id: 'poeira-bronze', nome: 'Bronze na serra', como: 'Faça 4 mil pontos em Drift na Serra', nivel: 1, valor: 4000, jogo: 'poeira' },
+  { id: 'poeira-combo', nome: 'Zigue-zague', como: 'Emende derrapadas até o x3 em Drift na Serra', nivel: 2, valor: 3, jogo: 'poeira', mede: 'combo' },
+  { id: 'poeira-prata', nome: 'Prata na serra', como: 'Faça 10 mil pontos em Drift na Serra', nivel: 2, valor: 10000, jogo: 'poeira' },
+  { id: 'poeira-metros', nome: 'Pneu fumegante', como: 'Derrape mil metros em uma volta de Drift na Serra', nivel: 3, valor: 1000, jogo: 'poeira', mede: 'metros' },
+  { id: 'poeira-ouro', nome: 'Ouro na serra', como: 'Faça 18 mil pontos em Drift na Serra', nivel: 3, valor: 18000, jogo: 'poeira' },
+  { id: 'poeira-mestre', nome: 'Volante de ouro', como: 'Faça 28 mil pontos em Drift na Serra', nivel: 4, valor: 28000, jogo: 'poeira' },
+  { id: 'cerejeira-volta', nome: 'Passeio no lago', como: 'Complete uma volta em Drift no Lago', nivel: 1, valor: 1, jogo: 'cerejeira', mede: 'volta' },
+  { id: 'cerejeira-bronze', nome: 'Bronze no lago', como: 'Faça 4 mil pontos em Drift no Lago', nivel: 1, valor: 4000, jogo: 'cerejeira' },
+  { id: 'cerejeira-combo', nome: 'Dança das pétalas', como: 'Emende derrapadas até o x3 em Drift no Lago', nivel: 2, valor: 3, jogo: 'cerejeira', mede: 'combo' },
+  { id: 'cerejeira-prata', nome: 'Prata no lago', como: 'Faça 10 mil pontos em Drift no Lago', nivel: 2, valor: 10000, jogo: 'cerejeira' },
+  { id: 'cerejeira-limpa', nome: 'Sem um arranhão', como: 'Complete a volta de Drift no Lago com 4 mil pontos, sem bater nem voltar para a pista', nivel: 3, valor: 4000, jogo: 'cerejeira', mede: 'limpa' },
+  { id: 'cerejeira-ouro', nome: 'Ouro no lago', como: 'Faça 18 mil pontos em Drift no Lago', nivel: 3, valor: 18000, jogo: 'cerejeira' },
+  { id: 'cerejeira-mestre', nome: 'Taça da cerejeira', como: 'Faça 28 mil pontos em Drift no Lago', nivel: 4, valor: 28000, jogo: 'cerejeira' },
+  { id: 'mar-bronze', nome: 'Primeiro farol', como: 'Leve 5 pescadores ao farol em Resgate no Temporal', nivel: 1, valor: 5, jogo: 'mar-bravo' },
+  { id: 'mar-cheio', nome: 'Barco cheio', como: 'Leve 4 pescadores de uma só vez em Resgate no Temporal', nivel: 1, valor: 1, jogo: 'mar-bravo', mede: 'cheias' },
+  { id: 'mar-prata', nome: 'Porto seguro', como: 'Leve 10 pescadores ao farol em Resgate no Temporal', nivel: 2, valor: 10, jogo: 'mar-bravo' },
+  { id: 'mar-tarde', nome: 'Em cima da hora', como: 'Entregue alguém no farol com menos de 10 segundos no relógio em Resgate no Temporal', nivel: 2, valor: 1, jogo: 'mar-bravo', mede: 'noFim' },
+  { id: 'mar-frota', nome: 'Lotação total', como: 'Encha o barco e volte ao farol 3 vezes na mesma partida de Resgate no Temporal', nivel: 3, valor: 3, jogo: 'mar-bravo', mede: 'cheias' },
+  { id: 'mar-ouro', nome: 'Dono do temporal', como: 'Leve 16 pescadores ao farol em Resgate no Temporal', nivel: 3, valor: 16, jogo: 'mar-bravo' },
+  { id: 'mar-lenda', nome: 'Lenda do farol', como: 'Leve 20 pescadores ao farol em Resgate no Temporal', nivel: 4, valor: 20, jogo: 'mar-bravo' },
+  { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
+  { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
+  { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
+  { id: 'dias-3', nome: 'Três dias', como: 'Vença desafios em três dias, seguidos ou não', nivel: 1, valor: 3, mede: 'dias' },
+  { id: 'tripla', nome: 'Tarde de jogos', como: 'Vença três desafios no mesmo dia', nivel: 2, valor: 3, mede: 'noDia' },
+  { id: 'desafio-10', nome: 'Já virou costume', como: 'Vença dez desafios do dia', nivel: 2, valor: 10, mede: 'vencidos' },
+  { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não', nivel: 2, valor: 7, mede: 'dias' },
+  { id: 'mes-10', nome: 'Bando reunido', como: 'Junte 10 bichos no mesmo mês', nivel: 2, valor: 10, mede: 'noMes' },
+  { id: 'reencontro', nome: 'Velho amigo', como: 'Ganhe o mesmo bicho em dois meses diferentes', nivel: 2, valor: 2, mede: 'repetido' },
+  { id: 'quatro', nome: 'Trevo da sorte', como: 'Vença os quatro desafios no mesmo dia. Um deles precisa de computador', nivel: 3, valor: 4, mede: 'noDia' },
+  { id: 'mes-20', nome: 'Mata viva', como: 'Junte 20 bichos no mesmo mês', nivel: 3, valor: 20, mede: 'noMes' },
+  { id: 'dias-30', nome: 'Trinta dias', como: 'Vença desafios em trinta dias, seguidos ou não', nivel: 3, valor: 30, mede: 'dias' },
+  { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
+  { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
+  { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos ou 16 pescadores', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -3764,19 +3795,39 @@ function abrirGuardado(texto        )           {
 const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g          ) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
-function conquistar(g          , hoje        , valores                               )           {
-  const novas           = [], noMes = (n        ) => Object.values(g.meses).some(m => contarMes(m) >= n)
-  const regras                          = { 'desafio-1': g.vencidos >= 1, 'desafio-10': g.vencidos >= 10, dupla: g.hoje.jogos.length >= 2, 'dias-3': g.dias.length >= 3, 'dias-7': g.dias.length >= 7, tripla: g.hoje.jogos.length >= 3,
-    'mes-10': noMes(10), 'mes-20': noMes(20), 'mes-cheio': Object.entries(g.meses).some(([m, n]) => { const t = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(4)), 0)).getUTCDate(); return contarMes(n, t) >= t }) }
+                                           
+const TODOS         = ['brasa', 'poeira', 'cerejeira', 'mar-bravo'], OUROS = ['brasa-20', 'poeira-ouro', 'cerejeira-ouro', 'mar-ouro']
+const recordes = ()         => Object.fromEntries(TODOS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
+/** Os numeros das conquistas que nao sao de um jogo so. */
+function contas(g                                                                   , r        )                         {
+  const meses = Object.entries(g.meses), cheio = ([m, n]                  ) => { const t = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(4)), 0)).getUTCDate(); return contarMes(n, t) >= t }
+  return { vencidos: g.vencidos, dias: g.dias.length, noDia: g.hoje.jogos.length, noMes: Math.max(0, ...meses.map(([, n]) => contarMes(n))), mesCheio: Number(meses.some(cheio)), colecao: BICHOS.filter(b => g.cartas[b.id]).length,
+    repetido: Math.max(...BICHOS.map((_, i) => vezes(g, i))), jogos: TODOS.filter(j => (r[j] ?? 0) > 0).length, ouros: OUROS.filter(c => g.cartas[c]).length }
+}
+function conquistar(g          , hoje        , marcas        , jogo       , feitos         = {})           {
+  const novas           = [], todas = recordes(); for (const j of TODOS) todas[j] = Math.max(todas[j] , marcas[j] ?? 0)
   for (const c of CONQUISTAS) {
-    if (g.cartas[c.id] || !(c.jogo ? (valores[c.jogo] ?? 0) >= c.valor  : regras[c.id])) continue
+    if (g.cartas[c.id]) continue
+    // As contas sao refeitas a cada carta geral: "dono" depende das que acabaram de entrar.
+    const tem = !c.jogo ? contas(g, todas)[c.mede ] : !c.mede ? marcas[c.jogo] : c.jogo === jogo ? feitos[c.mede] : 0
+    if (!((tem ?? 0) >= c.valor)) continue
     g.cartas[c.id] = hoje
     novas.push(c.nome)
   }
   return novas
 }
-/** Fim da partida (ou de uma onda). dia: o do desafio, ou null em partida livre. Devolve o que a pessoa acabou de ganhar. */
-function registrar(jogo      , valor        , dia               )            {
+/** Quanto a pessoa ja tem de uma conquista. Nulo quando so da para saber dentro da partida. */
+function andamento(c           , g                                                                   , r        )                {
+  if (g.cartas[c.id]) return c.valor
+  return c.jogo ? (c.mede ? null : Math.min(c.valor, r[c.jogo] ?? 0)) : c.mede === 'noDia' || c.mede === 'mesCheio' ? null : Math.min(c.valor, contas(g, r)[c.mede ] ?? 0)
+}
+/** As que faltam e ja estao mais adiantadas; no comeco, as mais faceis. */
+function maisPerto(g                                                                   , r        , quantas        , semJogo       )                                  {
+  return CONQUISTAS.flatMap((c, i) => { const tem = g.cartas[c.id] || c.jogo === semJogo && semJogo ? null : andamento(c, g, r); return tem === null ? [] : [{ c, tem, i }] })
+    .sort((a, b) => b.tem / b.c.valor - a.tem / a.c.valor || a.c.nivel - b.c.nivel || a.i - b.i).slice(0, quantas).map(({ c, tem }) => ({ c, tem }))
+}
+/** Fim da partida (ou de uma onda). dia: o do desafio, ou null em partida livre. feitos: o que mais aconteceu na partida. Devolve o que a pessoa acabou de ganhar. */
+function registrar(jogo      , valor        , dia               , feitos         = {})            {
   const g = carregar(), novas           = [], meta = dia ? desafioDe(jogo, dia).meta : 0, venceu = meta > 0 && valor >= meta
   if (dia) {
     const [d, melhor] = ler(`${jogo}.desafio`).split(':').map(Number)
@@ -3795,13 +3846,13 @@ function registrar(jogo      , valor        , dia               )            {
       }
     }
   }
-  novas.push(...conquistar(g, dia ?? diaDeHoje(), { [jogo]: valor }))
+  novas.push(...conquistar(g, dia ?? diaDeHoje(), { [jogo]: valor }, jogo, feitos))
   if (novas.length || venceu) salvar(g)
   return { novas, meta, venceu }
 }
 /** Para quem ja tinha recorde antes das cartas. Devolve verdadeiro se algo mudou. */
 function conferirRecordes()          {
-  const g = carregar(), novas = conquistar(g, diaDeHoje(), { brasa: Number(ler('brasa.recorde')), poeira: Number(ler('poeira.recorde')), cerejeira: Number(ler('cerejeira.recorde')), 'mar-bravo': Number(ler('mar-bravo.recorde')) })
+  const g = carregar(), novas = conquistar(g, diaDeHoje(), recordes())
   if (novas.length) salvar(g)
   return novas.length > 0
 }
@@ -3812,11 +3863,11 @@ const comecou = (jogo      )       => gravar('jogarena.ultimo', jogo)
 function fraseDoResultado(jogo      , r           )         {
   const partes           = []
   if (r.meta) partes.push(r.venceu ? 'Você venceu o desafio de hoje!' : `Para vencer o desafio de hoje, ${jogo === 'brasa' ? `chegue à onda ${r.meta}` : jogo === 'mar-bravo' ? `resgate ${lerValor(jogo, r.meta)}` : `faça ${lerValor(jogo, r.meta)}`}.`)
-  if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.join(', ')}.`)
+  if (r.novas.length) partes.push(`${r.novas.length > 1 ? 'Cartas novas' : 'Carta nova'}: ${r.novas.length > 4 ? `${r.novas.slice(0, 3).join(', ')} e mais ${r.novas.length - 3}` : r.novas.join(', ')}.`)
   return partes.join(' ')
 }
 
-return { diaDeHoje, BICHOS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, metaDaPartida, conviteDaCorrida, conviteDoMar, conviteDoRanking, abrirGuardado, registrar, conferirRecordes, comecou, fraseDoResultado };
+return { diaDeHoje, BICHOS, NIVEIS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, metaDaPartida, conviteDaCorrida, conviteDoMar, conviteDoRanking, abrirGuardado, andamento, maisPerto, registrar, conferirRecordes, comecou, fraseDoResultado };
 })();
 
 
@@ -3935,7 +3986,7 @@ function finishBoss(m) {
   FX.decals.add(G.B.heightAt, m.x, m.z, 2.6, .02, .017, .015, .8, 60);
   sfx('bossDie', m.x, m.z, 1.2, 1);
   dropCoins(m.x, m.y + 1.4, m.z, Math.round(m.def.bounty * G.bountyMul), 26);
-  G.bossDown = true; removeMonster(m);
+  G.bossDown = true; G.chefes++; removeMonster(m);
 }
 
 const SKEL_EYE = [.058, .185, .152, .07], OGRE_EYE = [.055, .125, .15, .06], BUG_EYE = [.05, .055, .19, .035];
@@ -4185,7 +4236,7 @@ function updateBat(m, dt) {
 }
 function leak(m) {
   const B = G.B, n = m.def.lives;
-  G.lives = Math.max(0, G.lives - n); G.leaks++; G.waveLeaks++; G.leakTypes[m.type] = (G.leakTypes[m.type] || 0) + n;
+  G.lives = Math.max(0, G.lives - n); G.leaks++; G.waveLeaks++; G.vazou = true; G.leakTypes[m.type] = (G.leakTypes[m.type] || 0) + n;
   LT.beaconGutter = 1; UI.hurt = 1;
   if (m.fly) { fxSparks(m.x, m.y, m.z, 14, 5, 3, 1.4, .4); fxSmoke(m.x, m.y, m.z, 0, 1, 0, 1.2, .5, .8, .2, .2, .2, .6); }
   else { for (let i = 0; i < 6; i++) fxSmoke(m.x + rr(-.3, .3), m.y + rr(.2, 1), m.z + rr(-.3, .3), rr(-.4, .4), rr(.2, .8), rr(-.4, .4), rr(.6, 1.2), .5, .7, .05, .05, .07, .7, { drag: 2 }); }
@@ -4196,7 +4247,7 @@ function leak(m) {
 
 
 Object.assign(G, {
-  press: 1, bountyMul: 1, dmgMul: 1, waveKills: 0, waveLeaks: 0, leaks: 0, leakTypes: {}, slowmo: 0, bossDown: false,
+  press: 1, bountyMul: 1, dmgMul: 1, waveKills: 0, waveLeaks: 0, leaks: 0, leakTypes: {}, slowmo: 0, bossDown: false, chefes: 0, limpas: 0, vazou: false,
   queue: [], waveT: 0, nextIn: 0, spawning: false, bossWave: false, bossAlive: false, k: 0, phaseT: 0, banner: null, started: false, timeScale: 1, trickle: 0, clearT: 0, paused: false, speed: 1, best: 0, seen: {},
 });
 
@@ -4238,7 +4289,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.bossDown = false; G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.bossDown = false; G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (!G.demo && waveNumber() > G.best) { G.best = waveNumber(); G.novoRecorde = G.best > 1; try { localStorage.setItem('brasa.recorde', '' + G.best); } catch (e) {} } if (!G.vazou) G.limpas = waveNumber() - 1; if (!G.demo) guardarDesafio({ semente: G.semente, onda: waveNumber() }); G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Onda ' + waveNumber() + ' · ' + MON[bossType()].name : 'Onda ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -4445,7 +4496,7 @@ function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 8640000
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
 // Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
-  const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null);
+  const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
 // O mesmo texto existe em site/src/desafio.ts.
@@ -4456,7 +4507,7 @@ function linkDoConvite(r) {
 
 function iniciarPartida() {
   if (G.phase !== 'crumble' && G.phase !== 'rise') startCrumble();
-  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false;
+  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false; G.chefes = G.limpas = 0; G.vazou = false;
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou

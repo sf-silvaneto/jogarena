@@ -15,6 +15,9 @@ try {
   exigir(a.vencidos === 6 && a.dias.length === 3 && a.cartas['dias-3'] && a.favoritos.join() === 'poeira,brasa', `leitura do aparelho: ${JSON.stringify(a)}`);
   exigir(igual(P.deCodigo(cod), a) && /^[\w-]+$/.test(cod), 'o codigo nao voltou igual');
   exigir(igual(P.deCodigo(`Meu progresso: https://jogarena.pages.dev/progresso/#codigo=${cod} `), a) && igual(P.deCodigo(cod.slice(0, 40) + '\n ' + cod.slice(40)), a), 'nao leu o link ou o codigo quebrado em linhas');
+  // Com todas as cartas, o progresso ainda cabe no codigo e no envio.
+  { const { BICHOS, CONQUISTAS } = await import('../jogos/album.ts'), tudo = P.limpar({ ...a, cartas: Object.fromEntries([...BICHOS, ...CONQUISTAS].map(c => [c.id, H])), dias: [...Array(60)].map((_, i) => H - i), meses: Object.fromEntries([...Array(24)].map((_, i) => [202500 + i % 12 + 1 + 100 * Math.floor(i / 12), 2 ** 31 - 1])) });
+    exigir(Object.keys(tudo.cartas).length === BICHOS.length + CONQUISTAS.length && igual(P.deCodigo(P.paraCodigo(tudo)), tudo) && JSON.stringify({ progresso: tudo }).length < 6000, `o progresso completo nao cabe: ${P.paraCodigo(tudo).length} ${JSON.stringify({ progresso: tudo }).length}`); }
   // Copia incompleta, trocada ou inventada nao passa, nem derruba a pagina.
   for (const t of ['', 'oi', cod.slice(0, -1), cod.slice(1), cod.replace(/[a-z]/, 'Z'), 'x'.repeat(9000), '<script>', `${cod}a`]) exigir(P.deCodigo(t) === null, `aceitou ${t.slice(0, 30)}`);
   const lixo = P.limpar({ recordes: { brasa: 1e9, poeira: '7', fuji: 3, 'mar-bravo': -2 }, cartas: { capivara: H + 50, dragao: H, onca: H }, dias: [1, H, H, 'x', H + 9], vencidos: 1.5, hoje: { dia: H, jogos: ['brasa', 'x'] }, desafios: { brasa: { dia: H, valor: 1e7 }, __proto__: 1 }, favoritos: ['x', 'brasa', 'brasa'], favoritosEm: 1e15, meses: { 209913: 3, 202601: -1, 202602: 5, x: 1 }, avatar: '<b>' });

@@ -12,7 +12,7 @@ function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 8640000
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
 // Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
-  const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null);
+  const a = ALBUM.registrar('brasa', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
 // O mesmo texto existe em site/src/desafio.ts.
@@ -23,7 +23,7 @@ function linkDoConvite(r) {
 
 function iniciarPartida() {
   if (G.phase !== 'crumble' && G.phase !== 'rise') startCrumble();
-  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false;
+  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false; G.chefes = G.limpas = 0; G.vazou = false;
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou

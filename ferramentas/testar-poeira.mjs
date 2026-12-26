@@ -61,6 +61,7 @@ async function corrida(nome, viewport, celular) {
   await clicar('#ajuda'); exigir(await p.getAttribute('#ajuda', 'aria-pressed') === 'false', 'a ajuda nao desliga'); await clicar('#ajuda');
   await clicar('#continuar'); await p.evaluate(() => __poeira.robo(470, true));
   e = await estado(p); exigir(e.fase === 'fim' && e.progresso > 3500 && e.pontos > 1000, 'a volta nao terminou: ' + JSON.stringify(e));
+  exigir(await p.evaluate(() => 'poeira-volta' in JSON.parse(localStorage.getItem('jogarena.album')).cartas), 'a volta completa nao deu a conquista');
   await passar(p, .5); await p.screenshot({ path: join(fotos, `poeira-${nome}-4-fim.png`) });
   const pontos = e.pontos.toLocaleString('pt-BR'), convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
   exigir(await p.textContent('#titulo') === `${pontos} pontos` && await p.isVisible('#tela'), 'o resultado nao apareceu');
