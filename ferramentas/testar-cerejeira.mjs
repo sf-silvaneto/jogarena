@@ -23,7 +23,7 @@ async function abrir(hash = '', antes, opcoes = { viewport: { width: 1280, heigh
 }
 async function celular() {
   const { p, fim } = await abrir('#direto=1', null, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36' });
-  const pesados = []; p.on('request', r => { if (/\.(glb|bin|webp)$/.test(r.url())) pesados.push(r.url()); });
+  const pesados = []; p.on('request', r => { if (/\.(glb|bin|webp|avif)$/.test(r.url())) pesados.push(r.url()); });
   await p.getByText('Este jogo é só para computador').waitFor({ timeout: 5000 });
   exigir(await p.getAttribute('#aviso-acao', 'href') === '/jogar/poeira/', 'o aviso nao leva ao Poeira');
   exigir(await p.evaluate(() => { const r = document.querySelector('#aviso > div').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && [...document.querySelectorAll('#aviso a')].every(a => a.getBoundingClientRect().height >= 44); }), 'o aviso nao cabe na tela');
@@ -31,7 +31,7 @@ async function celular() {
   await p.screenshot({ path: join(fotos, 'cerejeira-celular.png') }); await fim(); console.log('ok  cerejeira: aviso no celular');
 }
 async function mapa() {
-  const { p, fim } = await abrir('#meta=5000'), pesados = []; p.on('request', r => { if (/\.(glb|bin|webp)$/.test(r.url()) && !/mapa/.test(r.url())) pesados.push(r.url()); }); await p.locator('#jogar').waitFor({ timeout: 10000 });
+  const { p, fim } = await abrir('#meta=5000'), pesados = []; p.on('request', r => { if (/\.(glb|bin|webp|avif)$/.test(r.url()) && !/mapa/.test(r.url())) pesados.push(r.url()); }); await p.locator('#jogar').waitFor({ timeout: 10000 });
   exigir((await p.textContent('#convite')).includes('mais de 5.000 pontos'), 'o desafio nao mostra a meta');
   exigir(await p.evaluate(() => [...document.querySelectorAll('#tela button, #tela a, #convite')].every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })), 'a abertura nao cabe na tela');
   exigir(await p.evaluate(() => { const r = document.getElementById('aerial').getBoundingClientRect(); return document.querySelector('#aerial polyline').getAttribute('points').split(' ').map(t => t.split(',').map(Number)).every(([x, y]) => document.elementFromPoint(r.left + x / 4608 * r.width, r.top + y / 3072 * r.height)?.closest('#map')); }), 'a abertura cobre um pedaco da estrada');

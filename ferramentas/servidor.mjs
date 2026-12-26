@@ -12,7 +12,7 @@ import { apagarJogador, comecarPartida, enviarPontos, verRanking } from '../serv
 
 const pasta = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const porta = Number(process.env.PORT) || 5173;
-const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 
 // Aplica public/_headers como a Cloudflare: todas as regras que casam somam, e "! Nome" remove.
 const regras = [];

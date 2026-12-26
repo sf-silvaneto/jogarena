@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: Drift no Lago em AVIF e modelos em gzip (#134)
+- **Decisão:** as 143 imagens do cenário foram refeitas a partir das originais, em AVIF, cada uma com a menor qualidade que ainda fica tão fiel à original quanto a anterior em cor e textura. Os modelos vão ao ar em gzip, e o jogo abre.
+- **Motivo:** a primeira visita baixava 89 MB. A Cloudflare não comprime modelos 3D.
+- **Consequência:** cerca de 60 MB, sem abrir mais devagar. A transparência, que era guardada sem perda, passou a ter um erro pequeno. Um compressor próprio para modelos (meshopt) pouparia só mais 1 MB, e ficou de fora.
+
 ## 2026-12-26: Rubik também dentro dos jogos (#130)
 - **Decisão:** abertura, tutoriais, pausa, resultado, placar e avisos dos quatro jogos usam a Rubik, como o portal. A Londrina Solid saiu do projeto.
 - **Motivo:** com o portal novo, os menus eram o único lugar com a letra antiga.

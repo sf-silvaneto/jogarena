@@ -83,9 +83,15 @@ export async function assetBlob(url: URL) {
   if (pending) {
     downloads.delete(url.href)
     // A speculative request may have failed just as Play was pressed.
-    return pending.catch(() => download(url, 'auto'))
+    return abrirGzip(await pending.catch(() => download(url, 'auto')))
   }
-  return download(url, 'auto')
+  return abrirGzip(await download(url, 'auto'))
+}
+
+// construir-cerejeira.mjs manda os modelos em gzip, porque a Cloudflare nao comprime .glb nem .bin.
+async function abrirGzip(blob: Blob) {
+  const [a, b] = new Uint8Array(await blob.slice(0, 2).arrayBuffer())
+  return a === 0x1f && b === 0x8b ? new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob() : blob
 }
 
 export async function loadAsset<T>(url: URL, loader: { loadAsync(url: string): Promise<T> }) {

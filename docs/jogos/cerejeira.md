@@ -26,7 +26,7 @@
 | Marcas | Carro da Nissan, com logotipo, placa e nome | Tirados; o formato ainda lembra o modelo |
 | Conteúdo | Corrida sem trânsito nem pessoas | Mantido |
 | Dados | Ranking automático e cookie | Tirados |
-| Peso | Cerca de 170 MB | Imagens comprimidas: cerca de 90 MB na primeira visita |
+| Peso | Cerca de 170 MB | Imagens comprimidas: cerca de 60 MB na primeira visita |
 | Aparelhos | Só computador | Mantido, com aviso no celular |
 | Pontuação | Pontos por derrapagem, em volta fechada | Mantida, com medalhas |
 | Código | TypeScript organizado | Telas novas; mundo e física do original |
@@ -73,11 +73,11 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | `src/replay.ts` | Grava a volta em comandos, refaz a física para mostrar qualquer instante, e a câmera da pista |
 | `src/controle.ts`, `src/telas.ts`, `src/tempo.ts` | Controle nas telas, peças comuns e tempo de jogo do dia |
 | `src/` (o resto) | Mundo, física e efeitos do original |
-| `assets/` | Modelos e texturas do original, comprimidos de 161 para 73 MB |
+| `assets/` | Modelos e texturas do original. O cenário está em AVIF, refeito das originais por `ferramentas/comprimir-imagens-cerejeira.py`, e os modelos vão ao ar em gzip |
 
 - **Saíram do original:** emblemas, placa e nomes de marca do carro, ranking automático, cookie, link externo, voltas de pilotos automáticos e pontos de vista.
 - O formato do carro ainda lembra um modelo real.
-- São cerca de 90 MB na primeira visita. O navegador guarda em `jogarena-cerejeira-v1` e apaga sozinho o que ficou velho.
+- São cerca de 60 MB na primeira visita. O navegador guarda em `jogarena-cerejeira-v1` e apaga sozinho o que ficou velho.
 - Modelos e texturas passam por endereços `blob:`, liberados em `public/_headers` só para `/jogar/cerejeira/`.
 - `#direto=1` pula o mapa, `#meta=N` mostra os pontos a passar e o recorde fica em `cerejeira.recorde`.
 - **Testes:** a corrida em 3D só roda em computador com placa de vídeo. No GitHub, o teste confere o aviso, o mapa, os arquivos e a ausência de marcas. Rode `npm run testar` no computador antes de publicar mudança em Drift no Lago.
@@ -88,6 +88,7 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-26 | #134 | Primeira visita baixa cerca de 60 MB, e não 90 |
 | 2026-12-24 | #29 | Pausa quando o controle desconecta |
 | 2026-12-24 | #21 | Desafio do dia, com sete largadas, e cartas |
 | 2026-12-24 | #17 | Entrada no site, com resumo e tutorial |

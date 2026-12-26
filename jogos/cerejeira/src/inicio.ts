@@ -73,7 +73,7 @@ function mostrarMapa() {
     const s = pickRoad(mapPoint(0).set((e.clientX - r.left) / escala, (e.clientY - r.top) / escala), Math.max(22, 14 / escala))
     if (s !== undefined && !DIA) escolher(s % length)
   })
-  // A pista pesa 90 MB: so baixa quando a pessoa toca em Jogar.
+  // A pista pesa 60 MB: so baixa quando a pessoa toca em Jogar.
 }
 
 function comecar() {

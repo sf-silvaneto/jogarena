@@ -24,7 +24,7 @@ const artwork = new Map<Tile, URL>()
 function paint(name: string, repeat = 1, anisotropy = 4) {
   const map = new T.Texture<ImageBitmap | HTMLImageElement>()
   map.name = name
-  artwork.set(map, new URL(`../assets/world/${name}.webp`, import.meta.url))
+  artwork.set(map, new URL(`../assets/world/${name}.avif`, import.meta.url))
   map.colorSpace = T.SRGBColorSpace
   map.wrapS = map.wrapT = T.MirroredRepeatWrapping
   map.repeat.set(repeat, repeat)

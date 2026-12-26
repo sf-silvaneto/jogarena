@@ -101,7 +101,7 @@ async function pagina(caminho, nome, viewport) {
       await escolher(n); exigir(await p.locator('.palco h2').textContent() === n && await abre() === `/jogar/${id}/#dia=${hoje}&direto=1` && await p.locator('.elenco [aria-pressed=true]').count() === 1 && await p.locator('.elenco button', { hasText: n }).getAttribute('aria-pressed') === 'true', `${onde}: a miniatura de ${n} nao trocou o palco`);
       await p.waitForFunction(c => { const i = document.querySelector('.palco picture img'); return i.currentSrc.includes(c) && i.complete && i.naturalWidth > 0; }, capa, { timeout: 25000, polling: 100 }).catch(async () => { throw new Error(`${onde}: a arte de ${n} nao apareceu: ${await p.evaluate(() => { const i = document.querySelector('.palco picture img'); return `${i.currentSrc} ${i.complete} ${i.naturalWidth}`; })}`); });
       if (id === 'poeira') await p.getByText('Seu recorde: 12.345 pontos').waitFor({ timeout: 5000 });
-      if (id === 'cerejeira') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.painel .peso').filter({ hasText: 'baixa 90 MB' }).count() === 1, `${onde}: Drift no Lago oferecido no aparelho errado, ou sem avisar o peso`);
+      if (id === 'cerejeira') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.painel .peso').filter({ hasText: 'baixa 60 MB' }).count() === 1, `${onde}: Drift no Lago oferecido no aparelho errado, ou sem avisar o peso`);
     }
     await escolher('Defenda o Fogo');
   }
