@@ -1,4 +1,5 @@
 import { linkDaProva, useSementeDoDia } from '../desafio';
+import { Creditos } from '../Creditos';
 import { Rodape, Topo } from '../Moldura';
 import { poeira } from '../jogos';
 import { RankingDoJogo } from '../Ranking';
@@ -54,6 +55,7 @@ export function Poeira() {
         <h2>Quanta poeira você levanta?</h2>
         <a className="botao" href="/jogar/poeira/#direto=1">Jogar Drift na Serra</a>
       </section>
+      <Creditos jogo="poeira" />
       <Rodape />
     </>
   );
