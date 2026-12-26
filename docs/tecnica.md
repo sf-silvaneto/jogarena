@@ -6,7 +6,8 @@ O que é comum ao site e aos jogos. Como um jogo novo deve usar cada peça está
 
 | Arquivo em `jogos/` | Cuida de | Quem usa |
 | --- | --- | --- |
-| `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os jogos e o site |
+| `../ferramentas/telas.mjs` | O que aparece na abertura, no tutorial, no menu do Esc e no resultado. Entra na página na montagem, no lugar das marcas `<!--ABERTURA-->`, `<!--PAUSA-->`, `<!--FIM-->` e `<!--TUTORIAL-->` | Os quatro |
+| `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os quatro e o site; Defenda o Fogo recebe pela montagem |
 | `album.ts` | Desafio do dia, cartas e conquistas | Os jogos e o site |
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
 | `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Drift na Serra, Drift no Lago e Resgate no Temporal |
@@ -16,7 +17,7 @@ O que é comum ao site e aos jogos. Como um jogo novo deve usar cada peça está
 | `contar.ts` | Avisar o servidor que uma partida começou | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Drift na Serra, Drift no Lago e Resgate no Temporal |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
-| `menu-de-pausa.ts` | Setas e mouse escolhendo itens em todas as telas, "Encerrar mesmo?" e setinha do mouse escondida na partida | Drift na Serra, Drift no Lago e Resgate no Temporal; Defenda o Fogo faz o mesmo menu no código dele |
+| `menu-de-pausa.ts` | Setas e mouse escolhendo itens em todas as telas, "Encerrar mesmo?" e setinha do mouse escondida na partida | Os quatro; Defenda o Fogo recebe pela montagem e usa só as setas e o mouse |
 | `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. Cada jogo só escolhe a cor, em `--pausa` | Os quatro; em Defenda o Fogo entra na montagem |
 | `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
 | `nitidez.ts` | Quando devolver a nitidez tirada para o jogo andar liso | Drift na Serra e Resgate no Temporal; Defenda o Fogo faz algo parecido no código dele |
@@ -27,7 +28,7 @@ Defenda o Fogo não usa módulos: recebe os textos e as regras na montagem e tem
 
 ## Resumo e tutorial
 
-Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), Drift na Serra, Drift no Lago e Resgate no Temporal (`jogos/tutorial.ts`) e Defenda o Fogo (`67-tutorial.js`, preenchido na montagem) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
+Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), e os quatro jogos (`jogos/tutorial.ts`) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
 
 ## Desafios do dia e cartas
 

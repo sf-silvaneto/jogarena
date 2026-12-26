@@ -1,13 +1,13 @@
-// Tutorial dentro do Poeira, do Cerejeira Drift e do Mar Bravo. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
+// Tutorial dentro dos quatro jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
 // O texto completo abre em "Como jogar", no inicio e na pausa.
-// Os textos ficam em tutoriais.json, que o site e o Brasa (67-tutorial.js) tambem usam.
-import { metaDaPartida } from './album.ts'
+// Os textos ficam em tutoriais.json, que o site tambem usa.
+import { metaDaPartida, type Jogo } from './album.ts'
 import tutoriais from './tutoriais.json'
 
 export type Modo = 'toque' | 'teclado' | 'controle'
 const $ = (id: string) => document.getElementById(id)!
 
-export function criarTutorial(jogo: 'poeira' | 'cerejeira' | 'mar-bravo', modo: () => Modo) {
+export function criarTutorial(jogo: Jogo, modo: () => Modo) {
   const dados = tutoriais[jogo], comandos: Partial<Record<Modo, string[][]>> = dados.comandos, chave = `${jogo}.tutorial`
   const el = $('tutorial'), ok = $('tt-ok')
   let depois: (() => void) | undefined, visto = false

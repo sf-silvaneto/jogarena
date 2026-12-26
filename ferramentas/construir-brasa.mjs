@@ -8,6 +8,7 @@ import { Script } from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
 
 import { telaDeCarga } from './tela-de-carga.mjs';
+import { porTelas } from './telas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const jogo = join(raiz, 'jogos', 'brasa');
@@ -29,13 +30,12 @@ function codigo() {
   const pasta = join(jogo, 'src');
   let js = readdirSync(pasta).filter(f => f.endsWith('.js')).sort().map(f => ler(join(pasta, f))).join('\n');
   exigir(js.split('/*__DEV__*/false').length === 2, 'marca __DEV__ nao encontrada');
-  exigir(js.split('/*__TUTORIAL__*/null').length === 2, 'marca __TUTORIAL__ nao encontrada');
-  js = js.replace('/*__TUTORIAL__*/null', () => JSON.stringify(JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa));
-  // Pecas comuns a todos os jogos, que aqui entram no mesmo arquivo.
-  for (const [marca, arquivo] of [['ALBUM', 'album.ts'], ['ERRO', 'erro-no-meio.ts'], ['SOM', 'som-geral.ts']]) {
+  // Pecas comuns a todos os jogos, que aqui entram no mesmo arquivo. O que uma peca importa vem na terceira coluna, no lugar do import.
+  const textos = JSON.stringify({ brasa: JSON.parse(ler(join(raiz, 'jogos', 'tutoriais.json'))).brasa });
+  for (const [marca, arquivo, importado = ''] of [['ALBUM', 'album.ts'], ['ERRO', 'erro-no-meio.ts'], ['SOM', 'som-geral.ts'], ['MENU', 'menu-de-pausa.ts'], ['TUTORIAL', 'tutorial.ts', `const { metaDaPartida } = ALBUM, tutoriais = ${textos};`]]) {
     exigir(js.split(`/*__${marca}__*/null`).length === 2, `marca __${marca}__ nao encontrada`);
-    const peca = stripTypeScriptTypes(ler(join(raiz, 'jogos', arquivo))), nomes = [...peca.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
-    js = js.replace(`/*__${marca}__*/null`, () => `(() => {\n${peca.replace(/^export /gm, '')}\nreturn { ${nomes.join(', ')} };\n})()`);
+    const peca = stripTypeScriptTypes(ler(join(raiz, 'jogos', arquivo))).replace(/^import .*$/gm, ''), nomes = [...peca.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
+    js = js.replace(`/*__${marca}__*/null`, () => `(() => {\n${importado}\n${peca.replace(/^export /gm, '')}\nreturn { ${nomes.join(', ')} };\n})()`);
   }
   if (dev) js = js.replace('/*__DEV__*/false', 'true');
   return `(function(){\n'use strict';\n${js}\n})();`;
@@ -45,7 +45,7 @@ const a = three(), b = codigo();
 exigir(!a.includes('</script') && !b.includes('</script'), 'o codigo nao pode conter </script');
 // Confere a sintaxe: sem isto, um erro de digitacao iria ao ar sem aviso.
 new Script(a, { filename: 'three' }); new Script(b, { filename: 'brasa' });
-const pagina = ler(join(jogo, 'src', 'shell.html'));
+const pagina = porTelas(ler(join(jogo, 'src', 'shell.html')), 'brasa');
 for (const m of ['/*__THREE__*/', '/*__GAME__*/', '/*__TELAS__*/', '<!--CARGA-->']) exigir(pagina.split(m).length === 2, `marca ${m} nao encontrada no shell.html`);
 const html = pagina.replace('<!--CARGA-->', () => telaDeCarga('brasa', { id: 'load' })).replace('/*__TELAS__*/', () => ler(join(raiz, 'jogos', 'telas.css')).trim()).replace('/*__THREE__*/', () => a).replace('/*__GAME__*/', () => b);
 const saida = dev ? join(jogo, 'dev.html') : join(raiz, 'public', 'jogar', 'brasa', 'index.html');

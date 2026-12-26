@@ -41,57 +41,9 @@
   <button id="re" type="button">Freio</button>
 </div>
 
-<main id="tela" hidden><div>
-  <div class="p-topo">
-    <h1 id="titulo">Resgate no Temporal</h1>
-    <p id="texto">Ache os pescadores pelo sinalizador e leve todos ao farol antes do tempo acabar.</p>
-    <p id="recorde" hidden></p>
-    <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
-  </div>
-  <div class="p-acoes">
-    <div class="p-lista">
-      <button id="jogar" class="p-um" type="button">Jogar</button>
-      <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
-      <button id="como-jogar" type="button">Como jogar</button>
-      <a id="voltar" href="/">Voltar à Jogarena</a>
-    </div>
-    <div class="p-ajustes">
-      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>
-      <div class="p-pe"><p id="dica"></p><p id="tela-tempo" hidden></p></div>
-    </div>
-  </div>
-</div></main>
+<!--ABERTURA-->
 
-<section id="pausa" aria-label="Jogo pausado" hidden><div>
-  <div class="p-lista">
-    <h2>Pausa</h2>
-    <p id="pausa-estado" hidden></p>
-    <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-    <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-    <button id="continuar" class="p-um" type="button">Continuar</button>
-    <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
-    <button id="recomecar" type="button">Recomeçar</button>
-    <button id="encerrar" type="button">Encerrar partida</button>
-    <button id="como-pausa" type="button">Como jogar</button>
-    <a id="sair" href="/">Sair para a Jogarena</a>
-  </div>
-  <div class="p-ajustes" role="group" aria-label="Opções">
-    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
-    <button id="raios" class="p-chave" type="button" aria-pressed="true"><span>Relâmpagos</span></button>
-    <button id="suave" class="p-chave" type="button" aria-pressed="false"><span>Mar mais calmo<small>Vale a partir da próxima partida</small></span></button>
-    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="pausa-tempo"></p></div>
-  </div>
-</div></section>
-<section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
-  <div class="p-topo">
-    <h2 id="tt-titulo">Como jogar</h2>
-    <p id="tt-meta" hidden></p>
-    <p id="tt-resumo"></p>
-    <ol id="tt-passos"></ol>
-    <dl id="tt-comandos" aria-label="Comandos"></dl>
-    <p id="tt-mais">Na pausa há mais dicas.</p>
-  </div>
-  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
-</div></section>
+<!--PAUSA-->
+<!--TUTORIAL-->
 </body>
 </html>

@@ -84,8 +84,8 @@ O nome diz o que se faz (até 2026-12-25 era Brasa), e os textos seguem o nosso 
 | `63-partida.js` | Abertura, início, fim, recorde e aviso ao portal |
 | `64-ranking.js` | Ranking do desafio do dia |
 | `65-tempo.js` | Tempo de jogo e limite do dia |
-| `66-controle.js` | Controle nas telas de início, pausa e resultado |
-| `67-tutorial.js` | Resumo e tutorial, preenchidos na montagem |
+| `66-controle.js` | Controle nas telas de início, pausa e resultado; as setas do teclado vêm de `jogos/menu-de-pausa.ts` |
+| `67-tutorial.js` | Tutorial: o código vem de `jogos/tutorial.ts`, na montagem |
 | `70-pixelfont.js` | Letras (com acentos) e ícones |
 | `72-ui.js` | Painéis, menus, toque, teclado e controle. Pausa se o controle em uso some (nas corridas, `jogos/controle-caiu.ts`) |
 | `80-audio.js` | Sons sintetizados |

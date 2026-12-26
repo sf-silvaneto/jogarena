@@ -71,64 +71,12 @@
       </g>
       <text id="rpm" y="94">RPM × 1000</text>
     </svg>
-    <main id="tela"><div>
-  <div class="p-topo">
-    <h1 id="inicio-titulo">Drift no Lago</h1>
-    <p id="inicio-texto">Uma volta de 3,56 km em torno do lago. Quanto mais você derrapa, mais pontos faz.</p>
-    <p id="convite" hidden></p>
-  </div>
-  <div class="p-acoes">
-    <div class="p-lista">
-      <button id="jogar" class="p-um" type="button">Jogar</button>
-      <button id="como-jogar" type="button">Como jogar</button>
-      <a id="voltar" href="/">Voltar à Jogarena</a>
-    </div>
-    <div class="p-ajustes">
-      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>
-      <div class="p-pe"><p id="peso">Clique na estrada para mudar a largada.</p></div>
-    </div>
-  </div>
-</div></main>
+    <!--ABERTURA-->
     <div id="north" aria-hidden="true"><b>N</b><svg viewBox="0 0 32 32"><path d="M16 1 5 29 16 22Z" fill="#fff" /><path d="M16 1 27 29 16 22Z" fill="#ffb632" /></svg></div>
     <!--CARGA-->
 
-    <section id="pausa" aria-label="Jogo pausado" hidden><div>
-      <div class="p-lista">
-        <h2>Pausa</h2>
-        <p id="pausa-estado" hidden></p>
-        <p id="esgotou" role="alert" hidden>O limite de hoje acabou.</p>
-        <p id="sem-controle" role="alert" hidden>O controle desconectou. Ligue de novo ou continue sem ele.</p>
-        <button id="continuar" class="p-um" type="button">Continuar</button>
-        <button id="mais-tempo" type="button" hidden>Mais 5 minutos</button>
-        <button id="recomecar" type="button">Recomeçar a volta</button>
-        <button id="encerrar" type="button">Encerrar corrida</button>
-        <button id="como-pausa" type="button">Como jogar</button>
-        <a id="sair" href="/">Sair para a Jogarena</a>
-      </div>
-      <div class="p-ajustes" role="group" aria-label="Opções">
-        <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
-        <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="pausa-tempo"></p></div>
-      </div>
-    </div></section>
-    <section id="fim" aria-label="Resultado" hidden><div>
-  <div class="p-topo">
-    <h2 id="titulo"></h2>
-    <p id="texto"></p>
-    <dl id="numeros"><div><dt>Tempo</dt><dd id="n-tempo"></dd></div><div><dt>Derrapou</dt><dd id="n-metros"></dd></div><div><dt>Medalha</dt><dd id="n-medalha"></dd></div></dl>
-    <p id="proxima" hidden></p>
-    <p id="recorde" hidden></p>
-    <p id="ganhou" role="status" hidden> <a href="/cartas/">Ver minhas cartas</a></p>
-  </div>
-  <div class="p-acoes">
-    <div class="p-lista">
-      <button id="de-novo" class="p-um" type="button">Jogar de novo</button>
-      <button id="ver-replay" type="button">Ver o replay</button>
-      <a id="desafiar" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
-      <a id="fim-sair" href="/">Voltar à Jogarena</a>
-    </div>
-    <div class="p-pe"><p id="fim-tempo" hidden></p></div>
-  </div>
-</div></section>
+    <!--PAUSA-->
+    <!--FIM-->
     <section id="replay" aria-label="Replay da sua volta" hidden>
       <div class="rp-linha">
         <button id="rp-tocar" type="button" aria-label="Parar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg></button>
@@ -152,16 +100,6 @@
     <a id="aviso-sair" href="/">Voltar à Jogarena</a>
   </div>
 </div></section>
-<section id="tutorial" role="dialog" aria-labelledby="tt-titulo" tabindex="-1" hidden><div>
-  <div class="p-topo">
-    <h2 id="tt-titulo">Como jogar</h2>
-    <p id="tt-meta" hidden></p>
-    <p id="tt-resumo"></p>
-    <ol id="tt-passos"></ol>
-    <dl id="tt-comandos" aria-label="Comandos"></dl>
-    <p id="tt-mais">Na pausa há mais dicas.</p>
-  </div>
-  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
-</div></section>
+<!--TUTORIAL-->
   </body>
 </html>
