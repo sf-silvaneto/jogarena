@@ -1,9 +1,12 @@
 @font-face{font-family:Rubik;src:url('../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Atkinson;src:url('../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
 
 /* letras em rem e cortes de tela em em: os dois acompanham o tamanho de letra escolhido no navegador */
-/* ipê, goiaba e jabuticaba */
-:root{color-scheme:light;--fundo:#ffc933;--tinta:#2b0f3a;--suave:#5b3350;--folha:#fff6e0;--vaga:#f3e9f7;--convite:#2b0f3a;--linha:#9a6fb0;--ladrilho:#e3d0ee;--acao:#d41f4c;--risco:#c08a00;--sombra:#8a5a0066;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440}
-:root[data-tema=escuro]{color-scheme:dark;--fundo:#1c0b28;--tinta:#fff;--suave:#d3c5de;--folha:#351a47;--vaga:#26102f;--convite:#4a2566;--linha:#80598f;--ladrilho:#432457;--acao:#ffc933;--risco:#80598f;--sombra:#0a031099;--botao:#ffc933;--botao-letra:#1c0b28;--botao-vivo:#ffe08a}
+/* jabuticaba, ipê e goiaba. tinta: títulos e botões; texto: o que se lê; suave: ajuda; titulo e link: destaques */
+:root{color-scheme:light;--fundo:#f1e8f7;--tinta:#2b0f3a;--texto:#46334f;--depois:#6a5676;--suave:#644f70;--titulo:#7a2a94;--link:#1b55a0;--erro:#b01238;--erro-fundo:#fde6ea;--certo:#17653c;--certo-fundo:#e0f4e8;--folha:#fff;--vaga:#eaddf2;--convite:#2b0f3a;--linha:#9a7bad;--ladrilho:#f1e8f7;--acao:#d41f4c;--risco:#cdb6da;--sombra:#4a256666;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440;--pelo:#f2a233}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#1c0b28;--tinta:#fff;--suave:#cbbbd7;--folha:#351a47;--vaga:#26102f;--convite:#4a2566;--linha:#80598f;--ladrilho:#432457;--acao:#ffc933;--risco:#80598f;--sombra:#0a031099;--botao:#ffc933;--botao-letra:#1c0b28;--botao-vivo:#ffe08a}
+/* as cores de leitura do escuro valem também sobre a arte dos jogos, que é noite nos dois temas */
+:root[data-tema=escuro],.capa,.palco,.sobre-arte,.rodape,.cabeca,.final{--texto:#e6dcee;--depois:#c4b5d0;--titulo:#ffd25c;--link:#9ad6ff;--erro:#ffa3b1;--erro-fundo:#5c1230;--certo:#8fe6b4;--certo-fundo:#143f2c;--pelo:#ffc933}
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -24,11 +27,11 @@ h3{font-size:1.25rem;line-height:1.25}
 @media(hover:hover){a.botao:hover,a:hover .botao{background:var(--botao-vivo)}}
 a.botao:active{transform:translateY(2px)}
 a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio do clique */
-.botao.claro{background:#ffe9b8;color:#2b0f3a}
+.botao.claro{background:#fff;color:#2b0f3a}
 @media(hover:hover){a.botao.claro:hover{background:#fff}}
 .botao.ipe{background:#ffc933;color:#2b0f3a}
 @media(hover:hover){a.botao.ipe:hover{background:#ffe08a}}
-.botao.contorno{background:none;box-shadow:inset 0 0 0 2px currentColor;color:#ffe9b8}
+.botao.contorno{background:none;box-shadow:inset 0 0 0 2px currentColor;color:#fff}
 @media(hover:hover){a.botao.contorno:hover{background:#ffffff1f}}
 .botao.escuro{background:var(--tinta);color:var(--fundo)}
 @media(hover:hover){a.botao.escuro:hover{background:var(--suave)}}
@@ -49,15 +52,15 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 [data-tema=escuro] .tema .sol{display:block}
 .rodape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,6vw,88px);padding-block:clamp(36px,5vw,60px) 20px;background:#2b0f3a;color:#fff}
 [data-tema=escuro] .rodape{background:#12061b}
-.rodape a:focus-visible{outline-color:#ffe9b8}
+.rodape a:focus-visible{outline-color:#fff}
 .rodape .assina p:last-child{max-width:24em;font-size:1.0625rem;text-wrap:pretty}
 .rodape nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:24px}
 .rodape h2{margin-bottom:4px;font-size:1.0625rem;letter-spacing:0}
 .rodape ul{padding:0;list-style:none}
-.rodape a{color:#e2d6ea;text-decoration:none;overflow-wrap:anywhere}
+.rodape a{color:var(--texto);text-decoration:none;overflow-wrap:anywhere}
 .creditos{padding-block:14px 20px;color:var(--suave);font-size:.875rem}
 .creditos a{color:inherit;text-underline-offset:3px}
-.fim-do-rodape{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:12px;border-top:1px solid #ffffff2b;color:#e2d6ea;font-size:.9375rem}
+.fim-do-rodape{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:12px;border-top:1px solid #ffffff2b;color:var(--texto);font-size:.9375rem}
 .fim-do-rodape p{padding-block:8px;line-height:1.6}
 .fim-do-rodape p a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .fim-do-rodape ul{display:flex;flex-wrap:wrap;gap:0 24px}
@@ -104,8 +107,13 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 @media(forced-colors:active){.chave::after{forced-color-adjust:none;border-color:CanvasText;background:Canvas}.chave[aria-pressed=true]::after{background:Highlight}}
 .simples{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .miudo{color:var(--suave);font-size:1rem}
-.recado:empty,.situacao:empty{display:none}
-.recado,.situacao{font-weight:700}
+.recado:empty{display:none}
+.recado{display:flex;align-items:flex-start;gap:10px;width:fit-content;font-weight:600;line-height:1.4}
+.recado svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.recado.erro:not(:empty),.recado.certo:not(:empty){padding:12px 16px;border-radius:12px}
+.recado.erro{background:var(--erro-fundo);box-shadow:inset 0 0 0 2px var(--erro);color:var(--erro)}
+.recado.certo{background:var(--certo-fundo);color:var(--certo)}
+.cartao input[aria-invalid=true]{border-color:var(--erro)}
 .pergunta{margin-top:16px;padding-top:4px;border-top:2px solid var(--linha)}
 
 .vitrine{display:grid;gap:clamp(18px,2.4vw,28px);padding-block:clamp(28px,4vw,56px)}
@@ -144,7 +152,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .mes progress::-moz-progress-bar{border-radius:9px;background:var(--acao)}
 .mes .carta{position:relative}
 .mes .carta img{aspect-ratio:1;padding:6px}
-.numero-do-dia{position:absolute;top:6px;left:6px;z-index:1;display:grid;place-items:center;min-width:1.75rem;height:1.75rem;border-radius:8px;background:#2b0f3a;color:#ffe9b8;font-size:0.9375rem;font-weight:700}
+.numero-do-dia{position:absolute;top:6px;left:6px;z-index:1;display:grid;place-items:center;min-width:1.75rem;height:1.75rem;border-radius:8px;background:#2b0f3a;color:#fff;font-size:0.9375rem;font-weight:700}
 .mes .hoje{border:3px solid var(--acao)}
 .mes .prata img{background:linear-gradient(135deg,#8793a6,#eef2f7 45%,#9aa6b8)!important}
 .mes .ouro img{background:linear-gradient(135deg,#d08a10,#ffe88f 45%,#e09a1c)!important}
@@ -220,7 +228,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .pecas [aria-pressed=true]{border-color:var(--acao)}
 .pecas .presa .avatar{opacity:.72}
 .tranca{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2b0f3a}
-.tranca svg{width:16px;height:16px;fill:none;stroke:#ffe9b8;stroke-width:2.6}
+.tranca svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6}
 .carta img[src$="caramelo.svg"]{padding:8px;object-fit:contain}
 
 /* álbum: figurinha colada na página, espaço vazio tracejado */
@@ -241,7 +249,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .figurinha .legenda p{max-width:26em;margin-top:10px;font-size:1.125rem}
 .figurinha .legenda .recorde{font-weight:700}
 .figurinha .legenda .tipo{display:none} /* no celular, troca de lugar com o resumo */
-.recado-favorito span{position:absolute;inset:auto 8px 8px;padding:6px 10px;border-radius:8px;background:#2b0f3a;color:#ffe9b8;font-size:0.9375rem;font-weight:700;line-height:1.25;text-align:center;animation:sumir .3s 4s forwards}
+.recado-favorito span{position:absolute;inset:auto 8px 8px;padding:6px 10px;border-radius:8px;background:#2b0f3a;color:#fff;font-size:0.9375rem;font-weight:700;line-height:1.25;text-align:center;animation:sumir .3s 4s forwards}
 @keyframes sumir{to{opacity:0;visibility:hidden}}
 .figurinha .acoes{align-items:center;gap:8px 20px;margin-top:auto;padding-top:20px}
 .figurinha .botao{min-width:170px}
@@ -259,10 +267,10 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .procurar input:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 .nada{margin-top:22px}
 .nada .botao{margin-top:14px}
-.favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff6e0;color:#d41f4c;cursor:pointer;touch-action:manipulation}
+.favorito{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#d41f4c;cursor:pointer;touch-action:manipulation}
 .favorito svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 .favorito[data-ligado] svg{fill:currentColor}
-.favorito:focus-visible{outline:3px solid #2b0f3a;outline-offset:0;box-shadow:0 0 0 6px #fff6e0} /* duas cores: aparece sobre qualquer foto */
+.favorito:focus-visible{outline:3px solid #2b0f3a;outline-offset:0;box-shadow:0 0 0 6px #fff} /* duas cores: aparece sobre qualquer foto */
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .filtros button{min-height:44px;padding:0 16px;border:2px solid var(--suave);border-radius:12px;background:none;color:var(--tinta);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;cursor:pointer}
 .filtros [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--folha)}
@@ -300,7 +308,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .placar li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:11px 10px;border-bottom:2px solid var(--risco);font-size:1.125rem;line-height:1.3}
 .placar .lugar{flex:none;min-width:2.2em;font-weight:700;font-variant-numeric:tabular-nums}
 .placar .nome{flex:1 1 5.5rem;overflow-wrap:anywhere} /* sem espaço para o nome, os pontos descem */
-.placar .onda{flex:none;margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.placar .onda{flex:none;max-width:100%;margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 .placar .eu{border-radius:8px;border-color:transparent;background:var(--tinta);color:var(--fundo);font-weight:700}
 /* quem está fora dos primeiros: linha separada da lista */
 .placar .fora{margin-top:14px}
@@ -328,12 +336,13 @@ details{border-radius:16px;background:var(--folha)}
 details+details{margin-top:10px}
 summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;text-wrap:balance;font-size:1.125rem;font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid var(--titulo);border-width:0 3px 3px 0;transform:rotate(45deg)}
 details[open] summary::after{margin-top:5px;transform:rotate(225deg)}
+details[open]>summary{color:var(--titulo)}
 details>div{max-width:40em;padding:0 20px 20px}
 details p+p{margin-top:10px}
 .duvidas-ao-lado{align-self:start}
-.duvidas-ao-lado a.botao.contorno{color:var(--tinta)}
+.duvidas-ao-lado a.botao.contorno{color:var(--link)}
 .duvidas-ao-lado p{margin:12px 0 18px;color:var(--suave);font-size:1.0625rem}
 
 /* capa do jogo: é noite nos dois temas */
@@ -348,7 +357,7 @@ details p+p{margin-top:10px}
 .de-drift-no-lago{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,#1c0b28 88%)}
 .de-resgate-no-temporal{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,#1c0b28 88%)}
 .chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
-.chamada h1{color:#fff;font-size:clamp(min(3.5rem,14vw),8.6vw,7rem);line-height:.96;letter-spacing:-.035em}
+.chamada h1{color:#fff;max-width:6em;font-size:clamp(min(3.5rem,14vw),6.4vw,6rem);line-height:.96;letter-spacing:-.035em}
 .chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}
 /* o escuro começa logo acima do título, seja qual for a altura do texto */
 .letreiro{position:relative}
@@ -451,13 +460,15 @@ details p+p{margin-top:10px}
   .rodape{grid-template-columns:minmax(0,1fr)}
   .lista,.modos{grid-template-columns:minmax(0,1fr);gap:26px}
   .terras figure,.terras:not(.tres) figure:nth-child(-n+2),.terras.tres figure{grid-column:1/-1}
-  .capa picture img{object-position:100% 0}
   .chamada .acoes,.chamada .botao,.final .botao{width:100%}
   .texto{margin-inline:12px}
 }
 /* em pé: nome e botão mais perto do topo, e o começo do tutorial já aparece */
 @media(orientation:portrait){
   .capa{min-height:0}
+  .capa picture{bottom:auto;height:min(120vw,62svh)}
+  .capa picture::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(#1c0b2800,#1c0b28)}
+  .capa picture img{object-position:62% 50%}
   .chamada{padding-block:clamp(120px,32svh,420px) 32px}
 }
 /* celular deitado: o botão do desafio cabe na primeira tela */
@@ -518,6 +529,7 @@ details p+p{margin-top:10px}
 .painel .resumo{max-width:27em;font-size:1.1875rem;line-height:1.45;text-wrap:pretty}
 .painel .meta{margin-top:14px;font-size:1.25rem;font-weight:600;line-height:1.35;text-wrap:balance}
 .painel .marca-do-dia{margin-top:6px;color:#ffc933;font-weight:600}
+.painel .marca-do-dia.venceu{color:var(--certo)}
 .painel .aviso-computador{margin-top:10px;font-weight:600}
 .painel .acoes{margin-top:22px}
 .painel .botao{flex:1 1 15rem;max-width:24rem;justify-content:flex-start;gap:10px;padding-inline:24px;font-size:1.25rem;text-align:left;text-shadow:none}
@@ -703,11 +715,22 @@ details p+p{margin-top:10px}
 
 /* lembretes dos comandos, avisos e favoritos na lista */
 .lembretes{display:grid;gap:8px;margin-top:28px;max-width:46rem;padding-left:1.2em}
-.torres .nota,.elenco .coracao+*{margin-top:8px}
+.torres .nota{margin-top:8px}
 .torres .nota{color:var(--suave);font-size:.9375rem}
 .intervalo{margin:2px 0 12px;color:var(--suave)}
 .sem-memoria{padding-block:14px;font-weight:600}
-.elenco .coracao{position:absolute;left:8px;top:8px;width:32px;height:32px;padding:6px;border-radius:50%;background:#1c0b28d9;fill:#ff8fae}
+.elenco li{position:relative}
+.elenco .coracao{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
+.elenco .coracao svg{box-sizing:border-box;width:36px;height:36px;padding:7px;border-radius:50%;background:#1c0b28d9;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.elenco .coracao[data-ligado]{color:#ff8fae}
+.elenco .coracao[data-ligado] svg{fill:currentColor}
+@media(hover:hover){.elenco .coracao:hover svg{background:#1c0b28;color:#ff8fae}}
+/* o trailer entra por cima da foto quando começa a andar */
+.elenco .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;opacity:0;pointer-events:none}
+.elenco .trailer.rodando{opacity:1;transition:opacity .25s}
+@media(hover:hover){.elenco button:hover .trailer{transform:translateY(-3px)}}
+.elenco .recado-da-lista{color:var(--certo);font-weight:600}
+.elenco .recado-da-lista:empty{display:none}
 .atalhos small{display:block;font-size:.875rem;font-weight:500}
 .bicho-de-hoje{margin:4px 0 12px}
 .curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}
@@ -725,3 +748,24 @@ details p+p{margin-top:10px}
 /* telas baixas: o botão da página do jogo cabe na primeira tela */
 @media(orientation:portrait) and (max-height:42em){.chamada{padding-top:72px}.chamada h1.longo{font-size:min(2.5rem,11.5vw)}.chamada p{margin-top:12px;font-size:1.0625rem;line-height:1.4}.chamada .meta-de-hoje{margin-top:8px}.chamada .acoes{margin-top:14px}}
 @media(orientation:landscape) and (max-height:50em) and (min-height:30.0625em){.chamada{padding-top:12vh}.chamada h1.longo{font-size:min(6.4vw,4.75rem)}.chamada p{margin-top:14px}}
+
+/* leitura: a letra Atkinson, feita para quem tem dificuldade de ler, só nos textos corridos; títulos, botões e menus são Rubik */
+:where(.texto,.cartao,.lista,.lembretes,.passos,.resumo-da-pagina,.sobre-a-carta,.ranking-vago,.combinado,.para-pais,.duvidas,.modos,.letreiro,.painel,.cabeca,.final) :where(p,li,dd),.intro,.miudo,details>div{font-family:Atkinson,Rubik,system-ui,sans-serif}
+:where(.texto,.cartao,.lista,.lembretes,.passos,.resumo-da-pagina,.sobre-a-carta,.ranking-vago,.combinado,.para-pais,.modos,.letreiro,.painel) :where(p,li,dd):not([class]),details>div,.painel .resumo{color:var(--texto)}
+:is(.texto,.cartao,.pagina) :is(li,p) button{font-family:Rubik,system-ui,sans-serif}
+.texto :is(p:not([class]),:is(ul,ol):not(.placar)>li),details>div{font-size:1.125rem;line-height:1.55}
+.texto h2,.resumo-da-pagina h3{color:var(--titulo)}
+:is(.texto,.lembretes,.combinado,.cartao,.ranking-vago,.sobre-a-carta) p strong,:is(.texto,.lembretes) li strong{color:var(--tinta);font-weight:700}
+.nota-do-desafio strong{font-weight:700}
+.texto :is(ul,ol):not(.placar)>li+li{margin-top:12px}
+.texto li::marker{color:var(--titulo)}
+:is(.texto,.cartao,.combinado,.para-pais,.intro,.sobre-a-carta,.ranking-vago,details>div) a:not(.botao,.google,.cobre){color:var(--link)}
+/* "Nome: valor": o nome em branco forte, e o que vem depois dos dois-pontos mais apagado */
+.rotulo{color:var(--tinta);font-weight:700}
+:root p:has(>.rotulo),:is(.texto,.lembretes) li:has(>strong:first-child){color:var(--depois)}
+.meta-de-hoje{color:var(--tinta)}
+.destaque-do-titulo,.lista .custo{color:var(--titulo)}
+.modos dt{color:var(--titulo)}
+.pelo{fill:var(--pelo)}
+.texto .tempo-hoje strong{color:var(--titulo);font-weight:800}
+.texto .tempo-hoje{font-family:Rubik,system-ui,sans-serif}

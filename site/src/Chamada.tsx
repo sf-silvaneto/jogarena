@@ -4,8 +4,8 @@ import type { Jogo } from '../../jogos/cadastro';
 import { AvisoDeConforto } from './Conforto';
 import { useSementeDoDia } from './desafio';
 import { abrirDesafio } from './hoje';
-import { prontos, type JogoPronto } from './jogos';
-import { metaDoDia } from './MetaDeHoje';
+import { prontos, tamanhosDaArte, type JogoPronto } from './jogos';
+import { MetaEmCores } from './MetaDeHoje';
 import { Topo } from './Moldura';
 import { Peso, Selos } from './Selos';
 
@@ -34,15 +34,15 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
   return (
     <div className={`capa de-${jogo.id}`}>
       <picture>
-        <source media="(max-width:640px)" srcSet={`/img/${jogo.id}-capa-celular.webp`} />
-        <img src={`/img/${jogo.id}-capa.webp`} alt="" width={1600} height={900} fetchPriority="high" />
+        <source media="(orientation:portrait),(max-width:640px)" srcSet={`/img/${jogo.id}-arte-celular.webp`} />
+        <img src={`/img/${jogo.id}-arte.webp`} srcSet={tamanhosDaArte(`/img/${jogo.id}-arte`)} sizes="100vw" alt="" width={1600} height={900} fetchPriority="high" />
       </picture>
       <Topo />
       <main className="faixa chamada" id="conteudo" tabIndex={-1}>
         <div className="letreiro">
           <h1 className="longo" translate="no">{jogo.nome}</h1>
           <p>{jogo.resumo}</p>
-          <p className="meta-de-hoje">{metaDoDia(jogo.id as Jogo, dia)}</p>
+          <p className="meta-de-hoje"><MetaEmCores jogo={jogo.id as Jogo} dia={dia} /></p>
           {so && <p className="so-toque">Este jogo só abre no computador.</p>}
           <div className="acoes" id="desafio">
             <a className={`botao ipe${so}`} {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>

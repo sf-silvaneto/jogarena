@@ -36,6 +36,9 @@
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo{flex:none;margin-bottom:clamp(8px,2.2vh,20px)}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo>p{margin-top:8px;text-wrap:pretty}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo :is(#recorde,#convite,#tt-meta,#ganhou){color:#ffd76b;font-weight:650}
+:is(#tela,#tutorial) .p-topo :is(#tt-meta,p:has(>.rotulo)){color:#ffffffb8}
+:is(#tela,#tutorial) .p-topo .rotulo{color:#fff;font-weight:750}
+:is(#tela,#tutorial) .p-topo .carta{color:#ffd76b;font-weight:750}
 #ganhou a{display:block;width:max-content;padding:11px 0;font-size:17px;color:inherit;text-underline-offset:3px}
 #numeros{display:flex;gap:26px;margin:14px 0 0}
 #numeros dt{font-size:14px;opacity:.85}

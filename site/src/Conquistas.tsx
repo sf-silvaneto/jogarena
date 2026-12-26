@@ -1,3 +1,4 @@
+import { Realce, Par } from './Realce';
 import { useState } from 'react';
 import { andamento, CONQUISTAS, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/comum/album';
 import { premioDe } from '../../jogos/comum/avatar';
@@ -43,7 +44,7 @@ export function Conquistas() {
   const ganhas = (l: Conquista[]) => l.filter(c => album.cartas[c.id]).length, grupo = GRUPOS.find(x => x.id === aberto)!, pronto = prontos.find(j => j.id === aberto);
   return (
     <>
-      <h2 id="conquistas">Conquistas</h2>
+      <h2 id="conquistas"><Realce texto="*Conquistas*" /></h2>
       <div className="total">
         <p className="conta-do-mes"><strong>{ganhas(CONQUISTAS)} de {CONQUISTAS.length}</strong> conquistas</p>
         <progress value={ganhas(CONQUISTAS)} max={CONQUISTAS.length} aria-label="Conquistas ganhas" />
@@ -64,7 +65,7 @@ export function Conquistas() {
               <span className={`nivel nivel-${c.nivel}`}>{NIVEIS[c.nivel]}</span>
               <h4>{c.nome}</h4>
               <p>{ganha && <strong className="ja-e-sua">Ganha. </strong>}{semNome(c.como, grupo.nome)}</p>
-              {premio && <p className="premio">{ganha ? 'Liberou' : 'Libera'}: {premio}</p>}
+              {premio && <p className="premio"><Par nome={ganha ? 'Liberou' : 'Libera'}>{premio}</Par></p>}
               {!ganha && !!tem && <div className="andou"><progress value={tem} max={c.valor} aria-label={`Quanto você já tem de ${c.nome}`} /><span>{conta(tem, c)}</span></div>}
             </li>
           );

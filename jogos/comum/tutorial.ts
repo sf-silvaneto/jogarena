@@ -1,7 +1,7 @@
 // Tutorial dentro dos quatro jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
 // O texto completo abre em "Como jogar", no inicio e na pausa.
 // Os textos ficam em tutoriais.json, que o site tambem usa.
-import { metaDaPartida, type Jogo } from './album.ts'
+import { colorir, metaDaPartida, type Jogo } from './album.ts'
 import tutoriais from '../tutoriais.json'
 
 export type Modo = 'toque' | 'teclado' | 'controle'
@@ -36,6 +36,7 @@ export function criarTutorial(jogo: Jogo, modo: () => Modo) {
     $('tt-titulo').textContent = meta?.titulo ?? 'Como jogar'
     $('tt-meta').textContent = meta?.texto ?? ''
     $('tt-meta').hidden = !meta
+    colorir($('tt-meta'))
     $('tt-resumo').textContent = curto ? dados.primeira : dados.resumo
     $('tt-passos').hidden = curto
     $('tt-mais').hidden = $('tt-sair').hidden = !curto

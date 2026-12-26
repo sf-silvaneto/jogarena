@@ -20,13 +20,18 @@ O que vale agora. Fica nesta pasta.
 | [jogos/](jogos/README.md) | O que é cada jogo, de onde veio e o que falta nele? Quais são os próximos candidatos? | Mudar qualquer coisa em um jogo |
 | [originais/](originais/README.md) | O dono do original mudou algo? Perdemos qualidade? | Um original mudar, ou entrar jogo que parte de outro |
 
+## Identidade visual
+
+| Documento | Para | Atualize quando |
+| --- | --- | --- |
+| [marca/](marca/README.md) | Pegar o logo, o ícone e o mascote prontos, e escrever e desenhar com a cara da Jogarena | Mudar a identidade |
+
 ## Guias: como fazer
 
 | Documento | Para | Atualize quando |
 | --- | --- | --- |
 | [novo-jogo.md](guias/novo-jogo.md) | Colocar um jogo no site, em oito fases | Aprendermos algo que valha para o próximo |
 | [padrao-dos-jogos.md](guias/padrao-dos-jogos.md) | Saber como cada tela, som e conquista deve ser, e onde cadastrar o jogo | Mudar uma tela comum ou um lugar de cadastro |
-| [marca.md](guias/marca.md) | Escrever e desenhar com a cara da Jogarena | Mudar a identidade |
 | [testes-em-aparelhos.md](guias/testes-em-aparelhos.md) | Testar em celular, computador e controle | Testar em um aparelho ou criar um recurso |
 | [fluxo-git.md](guias/fluxo-git.md) | Abrir tarefa, branch, commit e PR | Mudar o processo |
 | [publicar.md](guias/publicar.md) | Pôr no ar ou voltar uma versão | Mudar a hospedagem |

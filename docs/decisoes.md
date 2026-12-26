@@ -11,6 +11,21 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: artes grandes tiradas de momentos do jogo (#173)
+- **Decisão:** as artes da página inicial e do alto de cada jogo são cenas de partida gravadas em 2560x1440, com o assunto à direita. O navegador escolhe entre 1600 e 2560 px; o celular tem uma própria, quadrada.
+- **Motivo:** as antigas eram esticadas em telas grandes, escuras ou cortadas, e o jogo é mais bonito do que elas mostravam.
+- **Consequência:** `ferramentas/imagens/artes.mjs` refaz todas. Tela comum continua baixando a de 1600 px.
+
+## 2026-12-26: trailer ao passar o mouse e favorito na miniatura (#171)
+- **Decisão:** a miniatura da página inicial mostra 6 segundos de uma partida de verdade quando o mouse para nela, e tem um coração próprio. O rodapé perde "Feito no Brasil", e o nome do autor abre em outra aba.
+- **Motivo:** pedido do dono. O vídeo mostra como é o jogo antes de abrir.
+- **Consequência:** quatro vídeos de 200 a 460 KB em `public/img/<id>-trailer.mp4`, sem som, que só baixam quando o mouse para. Não aparecem no toque, com menos movimento nem com economia de dados. `ferramentas/imagens/trailers.mjs` grava com o piloto dos testes. Substitui o rodapé da decisão sobre a licença própria.
+
+## 2026-12-26: tema claro em lilás, cores por papel e letra de leitura (#169)
+- **Decisão:** o tema claro deixa de ser amarelo e passa a lilás claro com cartões brancos. Títulos, textos, destaques, links, erros e confirmações têm cada um a sua cor nos dois temas. Os textos corridos do portal usam a Atkinson Hyperlegible Next; a Rubik continua em títulos, botões, menus e jogos.
+- **Motivo:** o dono achou os textos feios em uma cor só e tudo em negrito, e o rosto do logo, que é amarelo, sumia no fundo amarelo. Um fundo tão forte também cansa em textos longos.
+- **Consequência:** substitui o amarelo do tema claro e a Rubik em tudo no portal (#128). A letra nova soma 36 KB à primeira visita, tem licença livre (OFL) e aviso em `public/licencas.txt`.
+
 ## 2026-12-26: o botão amarelo é sempre o desafio, e Cartas volta ao topo do celular (#165)
 
 - **Decisão:** o dono escolheu, depois de uma crítica da página: na página do jogo, "Jogar o desafio" é o botão cheio e "Partida livre" fica ao lado; no celular, Drift no Lago oferece um jogo parecido e um botão que copia o link; e Cartas ocupa o único link do topo do celular. O ranking fica no quadro da página inicial, no rodapé e no topo do computador. Isto substitui o que foi decidido sobre o topo do celular em "Consequência" da entrada que trocou Cartas por Ranking.

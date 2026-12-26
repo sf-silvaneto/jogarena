@@ -1,3 +1,4 @@
+import { Par, Realce } from './Realce';
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria } from './hoje';
@@ -10,10 +11,10 @@ export function ChamadaFinal() {
   const arte = falta ? proximo.id : melhor?.jogo.id ?? proximo.id; // a cena é a do jogo de que o texto fala
   return (
     <section className="faixa final com-arte" data-jogo={arte}>
-      <img src={`/img/${arte}-capa.webp`} alt="" width={1600} height={900} loading="lazy" />
+      <img src={`/img/${arte}-arte.webp`} alt="" width={1600} height={900} loading="lazy" />
       <div>
         <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
-        {!falta && melhor && <p>Sua melhor marca de hoje: {lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</p>}
+        {!falta && melhor && <p><Par nome="Sua melhor marca de hoje">{lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</Par></p>}
       </div>
       {dia !== null && falta
         ? <a className="botao" {...abrirDesafio(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>
@@ -46,13 +47,13 @@ export function CartaDoDia() {
         {(tem ? ganhas : carta ? [carta] : []).map(c => <img key={c.id} src={`/img/cartas/${c.id}.svg`} alt={ganhas.length > 1 ? c.nome : ''} width={200} height={200} />)}
       </div>
       <div className="sobre-a-carta">
-        <h2 id="carta-do-dia">{completo ? 'Você venceu todos!' : ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje` : tem && carta ? `${carta.nome} já é sua carta` : carta ? `Carta de hoje: ${carta.nome}` : 'Uma carta nova todo dia'}</h2>
+        <h2 id="carta-do-dia">{completo ? 'Você venceu todos!' : ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje` : tem && carta ? <><span className="destaque-do-titulo">{carta.nome}</span> já é sua carta</> : carta ? <>Carta de hoje: <span className="destaque-do-titulo">{carta.nome}</span></> : 'Uma carta nova todo dia'}</h2>
         <p>{completo ? `${ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje. ` : ''}Não sobrou desafio de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um desafio até a meia-noite de Brasília, em qualquer jogo, para guardar este bicho no seu álbum.' : proxima ? <>Vença outro desafio e ganhe também a carta <strong>{proxima.nome}</strong>.</> : 'Amanhã tem outra.'}</p>
         <a href="/cartas/">{data && doMes > 0 ? <span>Minhas cartas <span className="junto">({doMes} de {data.tamanho})</span></span> : 'Ver os bichos do mês'}</a>
       </div>
       <Caramelo festa={completo} />
       <div className="proximos">
-        <h3>Os próximos bichos</h3>
+        <h3><Realce texto="Os próximos *bichos*" /></h3>
         <ul role="list">{PROXIMOS.map(n => { const c = dia === null ? null : cartaDoDia(dia + n); return <li key={n}>{c && <><img src={`/img/cartas/${c.id}.svg`} alt="" width={200} height={200} loading="lazy" /><span>{c.nome}</span></>}</li>; })}</ul>
       </div>
     </section>

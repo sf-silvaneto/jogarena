@@ -4,7 +4,7 @@ A Jogarena é usada também por crianças e adolescentes. Levamos falhas de segu
 
 ## Como avisar
 
-**Não abra uma tarefa pública sobre falha de segurança.** Escreva para `silvaneto.cc@gmail.com` com o assunto "Segurança da Jogarena".
+**Não abra uma tarefa pública sobre falha de segurança.** Escreva para `contato.jogarena@gmail.com` com o assunto "Segurança da Jogarena".
 
 Conte, se puder, o que a falha permite, o passo a passo e o endereço ou commit. Não mande dados de outras pessoas.
 

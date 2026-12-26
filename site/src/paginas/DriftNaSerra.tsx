@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
 import { Rodape } from '../Moldura';
@@ -27,10 +28,10 @@ export function DriftNaSerra() {
 
       <Tutorial jogo="drift-na-serra" />
 
-      <ListaDeRegras titulo="Regras da volta" regras={regras} />
+      <ListaDeRegras titulo="Regras *da volta*" regras={regras} />
 
       <section className="faixa">
-        <h2>Da represa ao alto da serra</h2>
+        <h2><Realce texto="Da represa *ao alto da serra*" /></h2>
         <p className="intro">Uma volta leva de 2 a 3 minutos, e o tempo máximo é de 8 minutos: se ele acabar antes, os pontos feitos valem. O nitro dura 2 segundos e volta em 5. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil. A ajuda na direção já vem ligada: ela freia antes das curvas, e você pode desligar na pausa.</p>
         <div className="terras tres">
           {lugares.map(l => (

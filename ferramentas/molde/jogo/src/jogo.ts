@@ -6,7 +6,7 @@ import { criarComandos } from './comandos.ts';
 import { criarDesenho } from './desenho.ts';
 import { DURACAO, Partida, type Aviso } from './partida.ts';
 import { criarSom } from './som.ts';
-import { cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
+import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
@@ -183,6 +183,7 @@ function comecar() {
 
   if (META) $('texto').textContent = `Você foi desafiado! ${FACA} mais de ${valor(META)}.${cartaNoConvite(ID, DIA)}`;
   else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: ${FACA.toLowerCase()} ${valor(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: ${FACA.toLowerCase()} ${valor(ALVO)}. Este não dá mais carta.`;
+  colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }
   avancar(1 / 60); desenhar(); $('carga').hidden = true; mostrarTelas();

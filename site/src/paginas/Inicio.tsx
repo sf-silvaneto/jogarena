@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import type { ReactNode } from 'react';
 import { Album } from '../Album';
 import { CartaDoDia, ChamadaFinal } from '../DesafioDoDia';
@@ -35,16 +36,16 @@ export function Inicio() {
         <section className="faixa" aria-labelledby="combinado">
           <div className="combinado">
             <div>
-              <h2 id="combinado">Famílias: combinem o tempo de jogo</h2>
-              <p>Escolham um limite por dia, a partir de 5 minutos. O jogo avisa antes de acabar e depois para.</p>
-              <p>Aqui não há chat, compra nem propaganda. <a href="/privacidade/#menores">Veja como cuidamos de crianças e adolescentes</a>.</p>
+              <h2 id="combinado"><Realce texto="Tempo de jogo *em família*" /></h2>
+              <p>Combinem <strong>um limite por dia</strong>, a partir de 5 minutos. O jogo avisa antes de acabar e depois para.</p>
+              <p><strong>Sem chat, sem compra e sem propaganda.</strong> <a href="/privacidade/#menores">Veja como cuidamos de crianças e adolescentes</a>.</p>
             </div>
             <a className="botao escuro" href="/tempo/">Escolher o limite</a>
           </div>
         </section>
         <section className="faixa duvidas" aria-labelledby="duvidas">
           <div className="duvidas-ao-lado">
-            <h2 id="duvidas">Dúvidas</h2>
+            <h2 id="duvidas"><Realce texto="*Dúvidas*" /></h2>
             <p>Não achou a sua? Escreva para a gente.</p>
             <a className="botao contorno" href="/contato/">Falar com a Jogarena</a>
           </div>

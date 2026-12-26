@@ -122,7 +122,7 @@ Escolha um caminho e registre em [decisoes.md](../decisoes.md):
 
 ## Fase 4: cara da Jogarena
 
-Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo lugar. O detalhe de cada tela está em [padrao-dos-jogos.md](padrao-dos-jogos.md); cores, letra e voz, em [marca.md](marca.md).
+Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo lugar. O detalhe de cada tela está em [padrao-dos-jogos.md](padrao-dos-jogos.md); cores, letra e voz, em [identidade visual](../marca/README.md).
 
 - [ ] Nome curto, que combine com os outros
 - [ ] Fala como amigo: direto, sem gíria forçada, sem pressão e sem culpa por parar
@@ -160,6 +160,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 - [ ] `verbo` em `jogos/cadastro.ts`: com ele saem sozinhas as frases de meta e de convite, como "Resgate 5 pescadores"
 - [ ] `teto` em `jogos/cadastro.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750 e a pequena, de `ferramentas/imagens/miniaturas.mjs`, capa 1600x900, capa de celular e capa do link 1200x630
+- [ ] Trailer de 6 segundos em `public/img/<id>-trailer.mp4`, gravado por `ferramentas/imagens/trailers.mjs` com o piloto do jogo, no trecho mais animado e com menos de 500 KB
 - [ ] Crédito do original em `site/src/Creditos.tsx`, em uma linha, que aparece só na página do jogo. Privacidade, se guardar algo novo
 - [ ] Regra em `public/_headers`, só se precisar de algo além do padrão
 

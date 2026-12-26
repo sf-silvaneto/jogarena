@@ -1,3 +1,4 @@
+import { Realce } from './Realce';
 import { useEffect, useState } from 'react';
 import type { Periodo, RespostaJogadas } from '../../servidor/jogadas';
 import { prontos, type JogoPronto } from './jogos';
@@ -31,7 +32,7 @@ export function MaisJogados() {
   });
   return (
     <section className="ranking mais-jogados" aria-labelledby="mais-jogados">
-      <h2 id="mais-jogados">Mais jogados</h2>
+      <h2 id="mais-jogados"><Realce texto="Mais *jogados*" /></h2>
       <div>
         <div className="filtros" role="group" aria-label="Período">
           {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => setPeriodo(p)}>{nome}</button>)}

@@ -1,3 +1,4 @@
+import { Par, Realce } from './Realce';
 import { useState } from 'react';
 import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { useGuardado } from './desafio';
@@ -23,7 +24,7 @@ function Figurinha({ jogo, numero, favoritos, abrir }: { jogo: JogoPronto; numer
         <p className="tipo">{jogo.genero}</p>
         <p className="resumo">{jogo.resumo}</p>
         <Avisos jogo={jogo} />
-        {recorde > 0 && <p className="recorde">Seu recorde: {jogo.lerRecorde(recorde)}</p>}
+        {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
         <div className="acoes">
           {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}
           {!jogo.onde.celular && <p className="so-toque">Só no computador</p>}
@@ -78,7 +79,7 @@ export function Album() {
   const { prontos, vagas } = montarAlbum(jogos, favoritos, naFrente, procura), total = prontos.length + vagas.length;
   return (
     <section className="album" aria-labelledby="album">
-      <h2 id="album">Álbum de jogos</h2>
+      <h2 id="album"><Realce texto="Álbum de *jogos*" /></h2>
       <p className="como-abrem">{soComputador.length ? `Todos abrem no celular, menos ${listar.format(soComputador)}, que ${soComputador.length > 1 ? 'são' : 'é'} só para computador.` : 'Todos abrem no celular e no computador.'}</p>
       {muitosJogos && <Procurar procura={procura} mudar={setProcura} total={total} />}
       {total === 0 && (

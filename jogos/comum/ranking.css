@@ -1,4 +1,4 @@
-#ranking{box-sizing:border-box;margin:18px 0 0;padding:14px 16px;border-radius:8px;background:#0a0c14e6;color:#f4efe4;font-size:17px;text-align:center}
+#ranking{box-sizing:border-box;margin:18px 0 0;padding:14px 16px;border-radius:8px;background:#0a0c14e6;color:#fff;font-size:17px;text-align:center}
 #ranking[hidden],#ranking [hidden]{display:none!important}
 #ranking p{margin:0;text-wrap:pretty}
 #rk-escolha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}
@@ -7,7 +7,7 @@
 #rk-trocar{min-height:44px;padding:0 8px;border:0;background:none;color:#fff;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
 #rk-entrar{flex:1 1 100%;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#ffc933;color:#2b0f3a;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
 #rk-entrar:disabled{opacity:.6;cursor:default}
-#ranking #rk-privado{margin-top:8px;color:#d5cfc2;font-size:14px}
+#ranking #rk-privado{margin-top:8px;color:#d6d3dc;font-size:14px}
 #ranking #rk-aviso{font-weight:650}
 #rk-aviso:not(:empty){padding-top:8px}
 #ranking a{color:#fff;text-underline-offset:3px}

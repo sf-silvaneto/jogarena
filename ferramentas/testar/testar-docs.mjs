@@ -47,6 +47,8 @@ for (const f of arquivos) for (const [, alvo] of ler(f).matchAll(/\]\(([^)\s]+)\
   if (!existsSync(join(raiz, dirname(f), decodeURI(alvo.split('#')[0])))) erros.push(`${f}: o link ${alvo} nao existe`);
 }
 const indice = ler('docs/README.md');
-for (const f of arquivos) { const m = f.match(/^docs\/((?:guias\/|sistema\/|arquivo\/)?[a-z0-9-]+\.md)$/i); if (m && m[1] !== 'README.md' && !indice.includes(`(${m[1]})`)) erros.push(`docs/README.md nao cita ${m[1]}`); }
+for (const f of arquivos) { const m = f.match(/^docs\/((?:guias\/|marca\/|sistema\/|arquivo\/)?[a-z0-9-]+\.md)$/i); if (m && m[1] !== 'README.md' && !indice.includes(`(${m[1]})`)) erros.push(`docs/README.md nao cita ${m[1]}`); }
+// As artes de docs/marca sao as mesmas do site.
+for (const [copia, dono] of [['logo-fundo-escuro', 'public/img/logo.svg'], ['icone', 'public/icone.svg'], ['mascote', 'public/img/caramelo.svg']]) if (ler(`docs/marca/${copia}.svg`).trim() !== ler(dono).trim()) erros.push(`docs/marca/${copia}.svg esta velho: rode node ferramentas/imagens/marca.mjs`);
 if (erros.length) { for (const e of erros) console.error('FALHOU: documentos: ' + e); process.exitCode = 1; }
 else console.log(`ok  documentos: ${prontos.length} fichas e links`);

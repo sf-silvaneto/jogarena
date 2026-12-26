@@ -22,9 +22,9 @@ export function Contato() {
           <li>Ainda não foi? Pode ser aqui: escreva para a gente.</li>
         </ul> },
         { id: 'outros', titulo: 'Outros assuntos', corpo: <ul>
-          <li>Nome que ofende, pontuação falsa ou risco para uma criança: use <a href="/denuncias/">Denúncias</a>.</li>
-          <li>Ver, corrigir ou apagar seus dados: veja <a href="/privacidade/#direitos">seus direitos</a>.</li>
-          <li>Falha de segurança no site: avise por e-mail antes de contar a outras pessoas.</li>
+          <li><strong>Nome que ofende, pontuação falsa ou risco para uma criança:</strong> use <a href="/denuncias/">Denúncias</a>.</li>
+          <li><strong>Ver, corrigir ou apagar seus dados:</strong> veja <a href="/privacidade/#direitos">seus direitos</a>.</li>
+          <li><strong>Falha de segurança no site:</strong> avise por e-mail antes de contar a outras pessoas.</li>
         </ul> },
         { id: 'mensagem', titulo: 'O que fazemos com a sua mensagem', corpo: <p>Usamos o seu e-mail só para responder e apagamos a conversa até seis meses depois de resolver o assunto. Se a lei ou uma autoridade mandar, guardamos por mais tempo.</p> },
       ]} />

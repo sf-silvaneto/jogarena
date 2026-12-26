@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { Cabeca, Moldura } from '../Moldura';
 import { RankingCompleto } from '../Ranking';
 import { fogo, lago, temporal, serra } from '../jogos';
@@ -10,7 +11,7 @@ export function Ranking() {
         <div className="dupla">
         <div className="texto"><RankingCompleto /></div>
         <div className="texto">
-        <h2>Como funciona</h2>
+        <h2><Realce texto="Como *funciona*" /></h2>
         <ul>
           <li><strong>Na lista de cada jogo,</strong> que fica na página dele, vale o seu melhor resultado do período nos desafios do dia. Conta a onda em {fogo.nome}, os pontos em {serra.nome} e em {lago.nome} e os pescadores em {temporal.nome}.</li>
           <li><strong>No geral:</strong> bater a meta do dia de um jogo vale 100 pontos. Quem não chega lá também pontua: metade da meta vale 50. O dobro da meta vale 200, o máximo por jogo em cada dia. Vale só a sua melhor partida do dia em cada jogo: as tentativas não somam.</li>

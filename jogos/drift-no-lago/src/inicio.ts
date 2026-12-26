@@ -1,6 +1,6 @@
 // Abertura: aviso no celular, mapa visto de cima e carga da pista. O jogo em 3D so entra depois, em jogo.ts.
 import './jogo.css'
-import { cartaDoDia, cartaNoConvite, diaDeHoje } from '../../comum/album.ts'
+import { colorir, cartaDoDia, cartaNoConvite, diaDeHoje } from '../../comum/album.ts'
 import { criarTutorial } from '../../comum/tutorial.ts'
 import { lerControle, naCorrida, vigiarControle } from './controle.ts'
 import { length } from './map.ts'
@@ -92,6 +92,7 @@ function comecar() {
   if (META) { $('convite').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('drift-no-lago', DIA)}`; $('convite').hidden = false }
   else if (DIA) { $('convite').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${numero(DESAFIO.meta)} pontos largando daqui e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${numero(DESAFIO.meta)} pontos largando daqui. Este não dá mais carta.`; $('convite').hidden = false }
   else if (Number(ler('drift-no-lago.recorde')) > 0) { $('convite').textContent = `Seu recorde: ${numero(Number(ler('drift-no-lago.recorde')))} pontos`; $('convite').hidden = false }
+  colorir($('convite'))
   const fim = tempoAcabou()
   if (fim) { $('jogar').hidden = true; $('peso').textContent = `${fraseDoTempo()} O limite de hoje acabou. Até amanhã!` }
   $('jogar').addEventListener('click', jogar)

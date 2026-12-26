@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
 import { Rodape } from '../Moldura';
@@ -28,10 +29,10 @@ export function ResgateNoTemporal() {
 
       <Tutorial jogo="resgate-no-temporal" />
 
-      <ListaDeRegras titulo="Regras do resgate" regras={regras} />
+      <ListaDeRegras titulo="Regras *do resgate*" regras={regras} />
 
       <section className="faixa">
-        <h2>Do sinalizador ao farol</h2>
+        <h2><Realce texto="Do sinalizador *ao farol*" /></h2>
         <p className="intro">A partida dura 2 minutos e meio e pode ganhar até 30 segundos. Ninguém se fere: quem espera demais é buscado por outro barco. O balanço do mar e os relâmpagos fracos podem ser mudados na pausa.</p>
         <div className="terras tres">
           {lugares.map(l => (

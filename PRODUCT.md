@@ -76,7 +76,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 - Cartas de bichos como prêmio, sem pacote surpresa, sorteio ou raridade.
 - Jeito de falar: como amigo, direto, sem gíria forçada, urgência falsa ou culpa por não voltar. Privacidade e regras são sempre sérias e claras.
 
-O visual de hoje está descrito em `docs/guias/marca.md`.
+O visual de hoje está descrito em `docs/marca/README.md`.
 
 ## Evidence on Hand
 

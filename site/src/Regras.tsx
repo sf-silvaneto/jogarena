@@ -44,5 +44,5 @@ export function Regras({ endereco, titulo, texto, bicho, atualizada, resumo, sec
   );
 }
 
-export const EMAIL = 'silvaneto.cc@gmail.com';
+export const EMAIL = 'contato.jogarena@gmail.com';
 export const Email = ({ assunto }: { assunto?: string }) => <a href={`mailto:${EMAIL}${assunto ? `?subject=${encodeURIComponent(assunto)}` : ''}`}>{EMAIL}</a>;

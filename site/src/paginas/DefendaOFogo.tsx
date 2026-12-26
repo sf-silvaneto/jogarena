@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
 import { Rodape } from '../Moldura';
@@ -31,7 +32,7 @@ export function DefendaOFogo() {
       <Tutorial jogo="defenda-o-fogo" />
 
       <section className="faixa torres">
-        <h2>Quatro torres para defender o fogo</h2>
+        <h2><Realce texto="Quatro torres *para defender o fogo*" /></h2>
         <p className="intro">Você começa com 300 de ouro e ganha mais a cada monstro derrubado. É ouro de brincadeira: não se compra nem vale dinheiro. Cada torre tem três níveis.</p>
         <div className="lista">
           {torres.map(t => (
@@ -45,10 +46,10 @@ export function DefendaOFogo() {
         </div>
       </section>
 
-      <ListaDeRegras titulo="Regras que ajudam a ir mais longe" regras={regras} />
+      <ListaDeRegras titulo="Regras que ajudam *a ir mais longe*" regras={regras} />
 
       <section className="faixa">
-        <h2>Cinco terras, um chefe em cada passagem</h2>
+        <h2><Realce texto="Cinco terras, *um chefe em cada passagem*" /></h2>
         <p className="intro">Cada terra tem cinco ondas, e o chefe vem na última. Se você vencer, o mapa desaba e outra terra se ergue no lugar. Depois da quinta, elas voltam mais difíceis: vale ir o mais longe que der.</p>
         <div className="terras">
           {terras.map(t => (

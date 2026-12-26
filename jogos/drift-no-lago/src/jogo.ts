@@ -438,13 +438,14 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
       correr(seg: number, derrapar = false) { robo = derrapar ? solto : t => gravados[Math.min(t + 1, gravados.length - 1)]; for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); robo = undefined; painel() },
       ir(s: number) { zerar(s); car.forward = 17 },
       replay: () => ({ instante, tocando, cam, total: gravacao.segundos, x: car.x, z: car.z }),
-      ligarRobo() { robo = t => gravados[Math.min(t + 1, gravados.length - 1)] },
+      ligarRobo(derrapar = false) { robo = derrapar ? solto : t => gravados[Math.min(t + 1, gravados.length - 1)] },
       /** Foto parada: gira em volta do carro e desenha alguns quadros para a imagem assentar. */
-      foto(giroCam: number, altura: number, perto = 0) {
+      foto(giroCam: number, altura: number, perto = 0, lado = 0) {
         renderer.setAnimationLoop(null)
         for (let i = 0; i < 12; i++) desenhar(i ? 0 : 1 / 60, () => {
           positionCamera()
           chaseCamera(camera, drivingPose(car), giroCam, altura, .72, baseFov - perto)
+          if (lado) { camera.setViewOffset(innerWidth, innerHeight, -innerWidth * lado, 0, innerWidth, innerHeight); camera.updateProjectionMatrix() } // o carro sai do meio, para o texto caber ao lado
           ambiente()
         })
       }

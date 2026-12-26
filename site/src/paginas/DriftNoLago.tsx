@@ -1,3 +1,4 @@
+import { Realce } from '../Realce';
 import { lago, serra } from '../jogos';
 import { CapaDoJogo, FinalDoJogo } from '../Chamada';
 import { Creditos } from '../Creditos';
@@ -8,9 +9,9 @@ import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
-  { arquivo: 'drift-no-lago-vila', nome: 'Vila', alt: 'Carro azul na rua da vila, entre casas de madeira e uma cerejeira' },
+  { arquivo: 'drift-no-lago-vila', nome: 'Vila', alt: 'Carro azul na rua da vila, entre casas de madeira e uma árvore florida' },
   { arquivo: 'drift-no-lago-mata', nome: 'Subida na mata', alt: 'Carro azul derrapando em uma curva de terra molhada, entre árvores altas' },
-  { arquivo: 'drift-no-lago-cerejeiras', nome: 'Beira do lago', alt: 'Carro azul na estrada de terra, com o lago, uma casa de madeira e cerejeiras ao fundo' },
+  { arquivo: 'drift-no-lago-beira', nome: 'Beira do lago', alt: 'Carro azul na estrada de terra, com o lago, uma casa de madeira e árvores floridas ao fundo' },
 ];
 
 const regras = [
@@ -36,10 +37,10 @@ export function DriftNoLago() {
         </div>
       </Tutorial>
 
-      <ListaDeRegras titulo="Regras da volta" regras={regras} />
+      <ListaDeRegras titulo="Regras *da volta*" regras={regras} />
 
       <section className="faixa">
-        <h2>Em volta do lago</h2>
+        <h2><Realce texto="Em volta *do lago*" /></h2>
         <p className="intro">Uma volta leva de 2 a 3 minutos, e o tempo máximo é de 10 minutos: se ele acabar antes, os pontos feitos valem. O nitro dura 2 segundos e volta em 5. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil.</p>
         <div className="terras tres">
           {lugares.map(l => (
