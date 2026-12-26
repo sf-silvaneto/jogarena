@@ -9,19 +9,25 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Brasa](../jogos/brasa.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Ainda não comparado |
 | [Mar Bravo](../jogos/mar-bravo.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Ainda não comparado |
 
-## Ver se há novidade
+## Conferência a cada 7 dias
+
+Toda segunda, às 9h, o GitHub confere sozinho os três originais (`.github/workflows/originais.yml`). Se o dono mudou algo, abre uma tarefa com a lista de mudanças e o selo "decisão do dono". Sem novidade, não avisa.
+
+**Nada é aplicado sozinho.** A tarefa serve para analisar se a mudança é melhor para nós; quem decide é o dono da Jogarena.
+
+Para conferir na hora:
 
 ```
 npm run originais
 ```
 
-O comando pergunta ao GitHub o que mudou em cada original desde a última conferência e lista as mudanças. Rode antes de uma rodada de melhorias e pelo menos uma vez por mês.
+O GitHub desliga rotinas de repositórios sem nenhuma mudança por 60 dias. Se isso acontecer, ligue de novo na aba Actions.
 
 Quando houver novidade:
 
 1. Leia a mudança no endereço que o comando mostra.
 2. Anote no documento do original o que ela faz e se serve para nós.
-3. Se servir, abra uma tarefa e traga só o que interessa. Confira se a licença continua a mesma.
+3. Leve a análise ao dono. Só depois do sim dele, traga o que interessa. Confira se a licença continua a mesma.
 4. Atualize `conferido` e `em` em `originais.json`, e a tabela acima.
 
 ## Ter o código dos dois lados

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-25: originais conferidos a cada 7 dias, só com aviso (#102)
+- **Decisão:** o dono pediu a conferência semanal e que nenhuma atualização entre direto: primeiro o aviso, depois a análise, e ele decide.
+- **Motivo:** mudança no original pode não ser melhor para o nosso jogo.
+- **Consequência:** a rotina do GitHub só pode ler o código e abrir tarefa. Vale também para correção pequena.
+
 ## 2026-12-25: replay da própria volta no Cerejeira Drift (#101)
 - **Decisão:** o dono pediu o replay. O original só mostra voltas de pilotos automáticos; o nosso mostra a volta que a pessoa acabou de fazer, até começar outra. Ganhou a câmera da pista, parada na beira da estrada, que o original não tem.
 - **Motivo:** rever a própria derrapada é o que dá vontade de tentar de novo e de chamar um amigo.
