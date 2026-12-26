@@ -46,9 +46,10 @@ h1,#salvos,#resta,#recado{font-family:Londrina,Impact,"Arial Narrow Bold",sans-s
 .miudo,#dica,#tela-tempo{color:#cfe4ee;font-size:15px}
 .forte,.fraco{display:flex;align-items:center;justify-content:center;width:100%;max-width:300px;margin:12px auto 0;border-radius:14px;font:750 20px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
 .forte{min-height:56px;border:0;background:var(--goiaba);color:#fff}
-.forte:hover{background:#a51f2a}
+@media(hover:hover){.forte:hover{background:#a51f2a}}
 .fraco{min-height:50px;border:2px solid #ffe9b8;background:none;color:#ffe9b8;font-size:17px}
-.fraco:hover{background:#ffe9b822}
+@media(hover:hover){.fraco:hover{background:#ffe9b822}}
+.forte:active,.fraco:active{transform:translateY(2px)}
 #tela .forte{margin-top:18px}
 .opcoes{display:flex;gap:10px;margin-top:16px}
 .opcoes button{flex:1;min-height:48px;padding:4px 8px;border:0;border-radius:12px;background:#1d4f70;color:#fff;font:650 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer;touch-action:manipulation}
