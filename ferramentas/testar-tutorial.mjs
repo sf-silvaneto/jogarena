@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../jogos/album.ts';
 
-const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const p1 = await abrirPoeira(), p2 = await abrirPoeira('cerejeira'), p3 = await abrirPoeira('mar-bravo');
 const JOGOS = {

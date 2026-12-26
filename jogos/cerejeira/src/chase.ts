@@ -1,7 +1,7 @@
 import { finishes, loadAsset, models } from './sceneAssets.ts'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { at, frame, length, lerp, meters, nearby, roadProfile, shop, wrap } from './map.ts'
+import { at, frame, length, lerp, meters, roadProfile, wrap } from './map.ts'
 import { carSurfaces, finishCar } from './carroceria.ts'
 import { fitAfterfire } from './afterfire.ts'
 import { type Car, wheelbase } from './driving.ts'
@@ -10,18 +10,6 @@ import { contacts, radius, wheelSteer } from './ride.ts'
 const halfWheelbase = wheelbase / 2
 // A whole number of turns keeps the spokes continuous across the lap boundary.
 const turns = Math.round((length * meters) / (2 * Math.PI * radius))
-export const downhillStart = nearby(1312.5, 447.3).s
-// Anchor concept shots to the terrain so edits elsewhere on the lap don't move the camera.
-export const chaseViews = [
-  { id: 'shrine', name: 'Upper shrine', s: nearby(172, 242).s },
-  { id: 'chase', name: 'Downhill chase', s: downhillStart },
-  { id: 'east-piers', name: 'Cherry Lane pier', s: nearby(1105, 725).s },
-  { id: 'shop', name: 'Village approach', s: nearby(...shop.approach).s },
-  { id: 'west-pier', name: 'Village piers', s: nearby(773, 784).s }
-]
-// Anchor each run-up to its bend so earlier route edits don't move turn-in.
-export const practiceStart = nearby(231, 273).s
-export const linkStart = nearby(477.4, 138).s
 const up = new T.Vector3(0, 1, 0)
 const origin = new T.Vector3()
 

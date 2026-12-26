@@ -1,7 +1,7 @@
 // Joga uma partida inteira sozinho, em tamanho de computador e de celular, e falha se algo quebrar.
 //   npm install     (uma vez)
 //   npm run testar
-// Usa o Google Chrome instalado. As imagens ficam em jogos/brasa/tools/shots/.
+// Usa o Google Chrome instalado. As imagens ficam em ferramentas/fotos/.
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -14,7 +14,7 @@ try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('Falta o playwright-core. Rode: npm install'); process.exit(1); }
 
 const jogo = join(dirname(fileURLToPath(import.meta.url)), '..', 'jogos', 'brasa');
-const fotos = join(jogo, 'tools', 'shots');
+const fotos = join(jogo, '..', '..', 'ferramentas', 'fotos');
 mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const args = process.env.SEM_GPU ? ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];

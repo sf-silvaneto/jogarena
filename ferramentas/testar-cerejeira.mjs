@@ -1,6 +1,6 @@
 // Confere o Cerejeira Drift: aviso no celular, mapa, corrida inteira, controle, pausa e limite de tempo.
 // Sem placa de video (GitHub), a pista em 3D nao abre em tempo razoavel: la so rodam o aviso, o mapa e os arquivos.
-// As imagens ficam em jogos/brasa/tools/shots/.
+// As imagens ficam em ferramentas/fotos/.
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { erroNoMeio } from './erro-de-teste.mjs';
@@ -8,7 +8,7 @@ import { abrirPoeira, raiz } from './poeira-local.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 
-const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots'); mkdirSync(fotos, { recursive: true });
+const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const { nav, base, envios, fechar } = await abrirPoeira('cerejeira');
 const estado = p => p.evaluate(() => __cerejeira.estado());

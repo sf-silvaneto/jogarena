@@ -13,7 +13,7 @@ try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('Falta o playwright-core. Rode: npm install'); process.exit(1); }
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const fotos = join(raiz, 'jogos', 'brasa', 'tools', 'shots');
+const fotos = join(raiz, 'ferramentas', 'fotos');
 mkdirSync(fotos, { recursive: true });
 const porta = 5199, base = `http://localhost:${porta}`;
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
