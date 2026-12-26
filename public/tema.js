@@ -13,5 +13,5 @@
   document.addEventListener('click', hoje, true);
   document.addEventListener('auxclick', hoje, true);
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.content = t === 'claro' ? '#ffc933' : '#1c0b28';
+  if (m) m.content = t === 'claro' ? '#f1e8f7' : '#1c0b28';
 })();

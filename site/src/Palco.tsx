@@ -8,7 +8,7 @@ import { useGuardado } from './desafio';
 import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
 import { jogos, type JogoPronto } from './jogos';
-import { lerJunto, metaDoDia } from './MetaDeHoje';
+import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Avisos, lerAparelhos } from './Selos';
 
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
@@ -42,8 +42,8 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       <h1>Jogue grátis e desafie seus amigos</h1>
       <h2 translate="no">{jogo.nome}</h2>
       <p className="resumo">{jogo.resumo.split('. ')[0]}.</p>
-      <p className="meta">{metaDoDia(id, dia)}</p>
-      {feito > 0 && <p className="marca-do-dia">{venceu ? `Você venceu: ${oQueFez}.${ganhou ? ` Ganhou a carta ${ganhou.nome}.` : ''}` : `Hoje você ${oQueFez}.`}</p>}
+      <p className="meta"><MetaEmCores jogo={id} dia={dia} /></p>
+      {feito > 0 && <p className={venceu ? 'marca-do-dia venceu' : 'marca-do-dia'}>{venceu ? `Você venceu: ${oQueFez}.${ganhou ? ` Ganhou a carta ${ganhou.nome}.` : ''}` : `Hoje você ${oQueFez}.`}</p>}
       {!jogo.onde.celular && <p className="so-toque aviso-computador">Este jogo só abre no computador.</p>}
       <div className="acoes">
         {/* quem venceu já tem o que provocar: chamar o amigo passa a ser o botão cheio */}

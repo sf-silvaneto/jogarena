@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Cabeca, Moldura } from '../Moldura';
+import { Recado } from '../Recado';
 import { escolherLimite, opcoes, porExtenso, useFalta, useLimite, useMinutosDeHoje } from '../tempo';
 
 export function Tempo() {
@@ -14,7 +15,7 @@ export function Tempo() {
       <main className="faixa pagina" id="conteudo" tabIndex={-1}>
         <Cabeca titulo="Tempo de jogo" texto="Veja quanto você jogou hoje e, se quiser, combine um limite. Vale para os jogos da Jogarena neste navegador." arte={<img src="/img/cartas/preguica.svg" alt="" width={200} height={200} />} />
         <div className="texto agora">
-        <p className="tempo-hoje">{minutos === null ? 'Hoje' : minutos < 1 ? 'Hoje: menos de 1 minuto' : `Hoje: ${porExtenso(minutos)}`}</p>
+        <p className="tempo-hoje">{minutos === null ? 'Hoje' : <>Hoje: <strong>{minutos < 1 ? 'menos de 1 minuto' : porExtenso(minutos)}</strong></>}</p>
         {falta && (
           <p id="falta">
             {falta.minutos ? `${falta.minutos === 1 ? 'Falta' : 'Faltam'} ${porExtenso(falta.minutos)} para o limite de hoje.` : 'O limite de hoje já acabou.'}
@@ -29,27 +30,27 @@ export function Tempo() {
             {opcoes.map(o => <option key={o} value={o}>{porExtenso(o)}</option>)}
           </select>
         </div>
-        <p role="status">{aviso}</p>
+        <Recado texto={aviso} />
         </div>
 
         <div className="dupla">
         <div className="texto">
         <h2>Quando o limite acaba</h2>
         <ul>
-          <li>O jogo avisa quando faltam cinco minutos e quando falta um. Depois, ele para. O aviso é escrito na tela e aparece mesmo sem som.</li>
-          <li>Na tela de pausa, quem está jogando pode pedir mais cinco minutos, uma vez por dia e sem senha, ou encerrar a partida. Combinem antes se isso pode.</li>
-          <li>O resultado não se perde: vale para o recorde, a carta do dia e o ranking.</li>
-          <li>Você volta a jogar no dia seguinte. A conta recomeça à meia-noite de Brasília, pelo relógio do aparelho.</li>
-          <li>Quem divide este navegador divide também o tempo e o limite, mesmo com <a href="/progresso/#perfis">perfis</a> separados.</li>
-          <li>Só conta a partida andando. Pausa, abertura, resultado e o passeio pelo site ficam de fora: o tempo de tela é maior que este número.</li>
+          <li><strong>O jogo avisa antes.</strong> O aviso aparece na tela quando faltam cinco minutos e quando falta um. Depois, o jogo para.</li>
+          <li><strong>Dá para pedir mais cinco minutos,</strong> uma vez por dia e sem senha, na tela de pausa. Combinem antes se isso pode.</li>
+          <li><strong>O resultado não se perde.</strong> Ele vale para o recorde, a carta do dia e o ranking.</li>
+          <li><strong>Amanhã tem mais.</strong> A conta recomeça à meia-noite de Brasília, pelo relógio do aparelho.</li>
+          <li><strong>O tempo é um só por navegador,</strong> mesmo para quem usa <a href="/progresso/#perfis">perfis</a> separados.</li>
+          <li><strong>Só conta a partida andando.</strong> Pausa, abertura, resultado e o passeio pelo site ficam de fora, então o tempo de tela é maior que este número.</li>
         </ul>
         </div>
 
         <div className="texto">
         <h2 id="responsaveis">Para pais e responsáveis</h2>
-        <p>Escolham o limite junto com a criança, no aparelho que ela usa. É um combinado, não um cadeado: quem mexer nesta página, limpar os dados do navegador ou abrir uma janela anônima escapa dele.</p>
-        <p>Para um bloqueio com senha ou para escolher horários, usem as ferramentas do próprio aparelho: o Family Link no Android e o Tempo de Uso no iPhone e no iPad.</p>
-        <p>O tempo e o limite ficam só neste navegador. A Jogarena não recebe esses dados. Veja também como cuidamos de <a href="/privacidade/#menores">crianças e adolescentes</a>.</p>
+        <p><strong>Escolham o limite junto com a criança,</strong> no aparelho que ela usa. É um combinado, não um cadeado: quem mexer nesta página, limpar os dados do navegador ou abrir uma janela anônima escapa dele.</p>
+        <p><strong>Para um bloqueio com senha</strong> ou para escolher horários, usem as ferramentas do próprio aparelho: o Family Link no Android e o Tempo de Uso no iPhone e no iPad.</p>
+        <p><strong>O tempo e o limite ficam só neste navegador.</strong> A Jogarena não recebe esses dados. Veja também como cuidamos de <a href="/privacidade/#menores">crianças e adolescentes</a>.</p>
         </div>
         </div>
       </main>

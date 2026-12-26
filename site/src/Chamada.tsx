@@ -5,7 +5,7 @@ import { AvisoDeConforto } from './Conforto';
 import { useSementeDoDia } from './desafio';
 import { abrirDesafio } from './hoje';
 import { prontos, type JogoPronto } from './jogos';
-import { metaDoDia } from './MetaDeHoje';
+import { MetaEmCores } from './MetaDeHoje';
 import { Topo } from './Moldura';
 import { Peso, Selos } from './Selos';
 
@@ -42,7 +42,7 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
         <div className="letreiro">
           <h1 className="longo" translate="no">{jogo.nome}</h1>
           <p>{jogo.resumo}</p>
-          <p className="meta-de-hoje">{metaDoDia(jogo.id as Jogo, dia)}</p>
+          <p className="meta-de-hoje"><MetaEmCores jogo={jogo.id as Jogo} dia={dia} /></p>
           {so && <p className="so-toque">Este jogo só abre no computador.</p>}
           <div className="acoes" id="desafio">
             <a className={`botao ipe${so}`} {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>

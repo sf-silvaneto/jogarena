@@ -18,10 +18,25 @@ Não use pacotes surpresa, figurinhas sorteadas nem raridade: lembram caixa de r
 | Nome | Cor | Uso |
 | --- | --- | --- |
 | Jabuticaba | `#1c0b28` | Fundo do site; `#351a47` nos cartões |
-| Ipê | `#ffc933` | Botão principal, item escolhido e títulos pequenos. No tema claro, é o fundo |
+| Ipê | `#ffc933` | Botão principal, item escolhido e, no escuro, títulos dentro dos textos (`#ffd25c`) |
+| Lilás | `#f1e8f7` | Fundo do tema claro, com cartões brancos |
 | Goiaba | `#d41f4c` | Lenço do mascote e, no tema claro, o botão principal |
-| Uva | `#7a3fa6` | Alto das páginas de dentro e fundo da carta ganha |
+| Uva | `#7a3fa6` | Alto das páginas de dentro e fundo da carta ganha. No tema claro, títulos dentro dos textos (`#7a2a94`) |
 | Cor do jogo | `[data-jogo]` | Palco e fim da página, igual ao menu de cada jogo |
+
+Cada texto tem a cor do papel que cumpre, nos dois temas:
+
+| Papel | Variável | Escuro | Claro |
+| --- | --- | --- | --- |
+| Título e começo de frase | `--tinta` | branco | roxo quase preto |
+| Texto corrido | `--texto` | lavanda clara | roxo acinzentado |
+| Ajuda e detalhe | `--suave` | lavanda | lilás escuro |
+| Título de seção, número e nome em destaque | `--titulo` | amarelo | uva |
+| Link e rótulo como "Desafio de hoje:" | `--link` | azul-claro | azul |
+| Não deu certo | `--erro` | rosa sobre vinho | vermelho sobre rosa |
+| Deu certo | `--certo` | verde-claro | verde |
+
+Erro e confirmação usam a peça `Recado.tsx`, sempre com desenho e texto junto da cor. Em uma lista longa, comece cada item com poucas palavras em negrito.
 
 O site nasce escuro. O claro é uma escolha da pessoa, no botão do topo.
 
@@ -29,7 +44,10 @@ As cores ficam no começo de `site/src/site.css`. O teste do site mede o contras
 
 ## Letra
 
-Rubik no portal e nas telas dos jogos: 800 nos títulos, 600 em botões e links, 400 no texto. Texto branco sobre escuro, nunca creme. Só o placar de Defenda o Fogo usa a letra de pixel do próprio jogo.
+- **Rubik:** títulos (800), botões e menus (600), no portal e em todas as telas dos jogos.
+- **Atkinson Hyperlegible Next:** textos corridos do portal. Foi feita para quem tem dificuldade de ler: l, I e 1 não se confundem. Não entra nos jogos.
+
+Sobre a arte dos jogos, o texto é branco ou lavanda, nunca creme. Só o placar de Defenda o Fogo usa a letra de pixel do próprio jogo.
 
 ## Voz
 
