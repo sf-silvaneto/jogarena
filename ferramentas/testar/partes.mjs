@@ -7,7 +7,7 @@ import { escolhe } from './provas.mjs';
 
 export const RAPIDOS = ['api', 'progresso', 'fluxo', 'docs', 'originais', 'album', 'nitidez'];
 // A ordem das provas do tutorial, uma por jogo. Jogo novo entra no fim, para nao trocar o numero dos outros.
-export const TUTORIAIS = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'drift-no-lago'];
+export const TUTORIAIS = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'kart-dos-bichos', 'drift-no-lago'];
 export const PARTES = {
   base: [...RAPIDOS, 'molde', ...RASCUNHOS],
   site: ['site'],
@@ -32,6 +32,8 @@ export const PARTES = {
   'rasante-2': ['rasante-na-montanha 2,4,5,6,8+'],
   'neve-1': ['manobras-na-neve 0,1,3,7'],
   'neve-2': ['manobras-na-neve 2,4,5,6,8+'],
+  'kart-1': ['kart-dos-bichos 0,1,3,7'],
+  'kart-2': ['kart-dos-bichos 2,4,5,6,8+'],
 };
 const TODAS = Object.keys(PARTES), doTeste = nome => TODAS.filter(k => PARTES[k].some(n => n.split(' ')[0] === nome));
 

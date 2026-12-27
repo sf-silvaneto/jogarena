@@ -44,6 +44,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'manobras-na-neve': { craque: 4000,
     doDia: [['baloes', 28, 'Estoure 28 balões'], ['manobras', 4, 'Faça 4 manobras'], ['limpo', 1, 'Chegue ao fim sem cair, com uma manobra ou mais'], ['baloes', 36, 'Estoure 36 balões'], ['manobras', 6, 'Faça 6 manobras']],
     missoes: [['baloes', 10, 'Estoure 10 balões'], ['manobras', 1, 'Faça uma manobra'], ['pontos', 2000, 'Faça 2.000 pontos'], ['baloes', 25, 'Estoure 25 balões'], ['manobras', 4, 'Faça 4 manobras'], ['limpo', 1, 'Chegue ao fim sem cair, com uma manobra ou mais'], ['pontos', 2800, 'Faça 2.800 pontos'], ['baloes', 40, 'Estoure 40 balões'], ['limpo', 5, 'Chegue ao fim sem cair, com 5 manobras'], ['pontos', 3600, 'Faça 3.600 pontos'], ['manobras', 10, 'Faça 10 manobras'], ['pontos', 4300, 'Faça 4.300 pontos']] },
+  'kart-dos-bichos': { craque: 4700,
+    doDia: [['turbos', 5, 'Solte 5 turbos de derrapagem'], ['acertos', 2, 'Acerte 2 rivais'], ['superturbos', 2, 'Solte 2 superturbos'], ['turbos', 8, 'Solte 8 turbos de derrapagem'], ['largada', 1, 'Faça a largada perfeita']],
+    missoes: [['turbos', 2, 'Solte 2 turbos de derrapagem'], ['rivais', 3, 'Deixe 3 rivais para trás'], ['acertos', 1, 'Acerte 1 rival com um objeto'], ['turbos', 6, 'Solte 6 turbos de derrapagem'], ['rivais', 5, 'Chegue entre os 3 primeiros'], ['superturbos', 2, 'Solte 2 superturbos'], ['largada', 1, 'Faça a largada perfeita'], ['vitoria', 1, 'Vença uma corrida'], ['acertos', 3, 'Acerte 3 rivais na mesma corrida'], ['superturbos', 5, 'Solte 5 superturbos'], ['ileso', 1, 'Vença sem ser atingido'], ['folga', 5, 'Vença com 5 segundos de vantagem']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

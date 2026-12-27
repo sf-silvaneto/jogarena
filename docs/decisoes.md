@@ -11,6 +11,15 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: a lista do dono, na ordem, e o resto descartado (#240)
+- **Decisão:** os 12 números que o dono escolheu na pesquisa entram todos, na ordem, inclusive os que não eram recomendados: 5, 7, 9, 11, 15, 20, 21 e 29 são os que faltavam. Os outros até o 29 estão descartados de vez.
+- **Motivo:** escolha do dono. Ele vai mandar mais jogos depois.
+- **Consequência:** a situação de cada número está em [jogos/README.md](jogos/README.md#candidatos). Nome, desafio e adaptação para crianças são escolhidos sem perguntar a cada jogo.
+
+## 2026-12-27: Kart dos Bichos sem personagens nem objetos do original (#240)
+- **Decisão:** a pista e a física ficam. Personagens, objetos e caixas são trocados por bichos e coisas do Brasil.
+- **Motivo:** os originais lembravam demais um jogo famoso de outra marca, e a licença do código não cobre isso.
+
 ## 2026-12-27: conquistas com a cara de cada jogo (#238)
 - **Decisão:** cada jogo tem oito conquistas, e só uma é de pontos. A imagem é uma cena real do jogo. Os prêmios formam um conjunto por jogo, e a lendária dá um personagem para o perfil.
 - **Motivo:** o dono achou que as conquistas não davam a cara do jogo: metade só pedia pontos, e 27 usavam a mesma medalha.
