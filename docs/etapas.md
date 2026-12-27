@@ -28,6 +28,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 
 **No código**
 
+- [x] Testes do GitHub só do que a mudança alcança, com tudo uma vez por semana (#185)
 - [ ] Juntar o que ainda está repetido: ranking e tempo de Defenda o Fogo e direção dos drifts
 
 ## O que já foi feito

@@ -7,6 +7,7 @@ import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
+import { escolherProvas } from './provas.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 
 const ID = 'samurai-saltador';
@@ -118,6 +119,6 @@ async function controle() {
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log(`ok  ${ID}: controle`);
 }
 try {
-  const so = process.argv[2], provas = [regras, () => partida('pc', PC, false), () => partida('celular', EM_PE, true), telas, tutorial, dia, limite, menu, erro, controle].filter((f, i) => !so || so.split(',').includes(String(i)));
+  const provas = escolherProvas([regras, () => partida('pc', PC, false), () => partida('celular', EM_PE, true), telas, tutorial, dia, limite, menu, erro, controle], process.argv[2]);
   if (process.env.SEM_GPU) for (const f of provas) await f(); else { const fila = [...provas], falhas = []; await Promise.all([0, 1, 2, 3].map(async () => { while (fila.length) await fila.shift()().catch(e => falhas.push(e.message)); })); if (falhas.length) throw new Error(falhas.join('\n  e: ')); }
 } catch (e) { console.error(`FALHOU: ${ID}: ${e.message}`); process.exitCode = 1; } finally { await fechar(); }

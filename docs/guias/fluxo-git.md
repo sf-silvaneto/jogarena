@@ -59,7 +59,20 @@ gh pr merge --merge --delete-branch              # 7. publica o site
 | --- | --- |
 | No computador, ao commitar | número da tarefa e tamanho da mensagem (`.githooks/commit-msg`) |
 | No PR, `fluxo` | nome da branch e tarefa citada na descrição |
-| No PR, `testes` | junta as partes de `ferramentas/testar/partes.mjs`, que rodam ao mesmo tempo: tipos, servidor, partidas, páginas e se o jogo gerado está atualizado |
+| No PR, `testes` | junta as partes escolhidas de `ferramentas/testar/partes.mjs`, que rodam ao mesmo tempo: tipos, servidor, partidas, páginas e se o jogo gerado está atualizado |
+| Na `main` | só a base, se o PR já testou o mesmo conteúdo |
+| Toda segunda-feira | todas as partes, mesmo sem mudança. Dá para pedir à mão em Actions, Testes, Run workflow |
+
+O GitHub roda só o que a mudança alcança:
+
+| Mudou | Roda |
+| --- | --- |
+| Documentos ou imagens de divulgação | A base: tipos, servidor, cartas, documentos, regras e o molde |
+| Um jogo | A base, os testes desse jogo, o site e o tutorial |
+| Site ou servidor | A base e o site |
+| O que todos os jogos usam (`jogos/comum/`, cadastro, telas, pacotes) ou um arquivo que nenhuma regra conhece | Tudo |
+
+As regras ficam em `partesDe`, em `partes.mjs`. Na dúvida, roda tudo. O teste `fluxo` confere que nenhuma prova fica de fora e que nenhum jogo usa código de outro.
 
 `npm install` liga a conferência do commit. As branches antigas, sem número, não precisam ser renomeadas. Os PRs do Dependabot, que atualizam pacotes, não precisam de tarefa.
 
