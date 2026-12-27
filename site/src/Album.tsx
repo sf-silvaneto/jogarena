@@ -8,7 +8,7 @@ import { Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
 function Figurinha({ jogo, favoritos, abrir }: { jogo: JogoPronto; favoritos: string[]; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
-  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, [recado, setRecado] = useState('');
+  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, [recado, setRecado] = useState(''), frases = jogo.resumo.split(/(?<=\.) /);
   const { video, mostrar, parar } = useTrailer(jogo.id);
   const favoritar = () => { setRecado(favoritos.includes(jogo.id) ? 'Saiu dos favoritos' : 'Vem primeiro na próxima visita'); alternarFavorito(favoritos, jogo.id); };
   return (
@@ -16,6 +16,7 @@ function Figurinha({ jogo, favoritos, abrir }: { jogo: JogoPronto; favoritos: st
       <div className="arte">
         <img src={jogo.imagem} alt="" width={1000} height={750} loading="lazy" />
         {video}
+        <Selos onde={jogo.onde} soIcone />
         <p className="recado-favorito" role="status">{recado && <span key={recado}>{recado}</span>}</p>
       </div>
       <button type="button" className="favorito" aria-pressed={favoritos.includes(jogo.id)} aria-label={`${jogo.nome} nos favoritos`} title="Favorito" onClick={favoritar}>
@@ -24,13 +25,12 @@ function Figurinha({ jogo, favoritos, abrir }: { jogo: JogoPronto; favoritos: st
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
         <p className="tipo">{jogo.genero}</p>
-        <p className="resumo">{jogo.resumo}</p>
-        <Selos onde={jogo.onde} soIcone />
-        {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
+        <p className="resumo">{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
+        {recorde > 0 && <p className="recorde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5a3.500 3.500 0 0 0 4 4.500M17 6h3.500a3.500 3.500 0 0 1-4 4.500M12 14v4M8 20.500h8" /></svg><span><Par nome="Seu recorde"><strong>{jogo.lerRecorde(recorde)}</strong></Par></span></p>}
         <div className="acoes">
           {/* a figurinha inteira abre a página do jogo (ver .cobre no CSS); só o botão abre a partida */}
           {!jogo.onde.celular && <p className="so-toque">Só no computador</p>}
-          <a className={jogo.onde.celular ? 'botao escuro' : 'botao escuro so-computador'} {...abrir.link}>{abrir.desafio ? 'Jogar o desafio' : 'Partida livre'}<span className="so-leitor"> de {jogo.nome}</span></a>
+          <a className={jogo.onde.celular ? 'botao ipe' : 'botao ipe so-computador'} {...abrir.link}>{abrir.desafio ? 'Jogar o desafio' : 'Partida livre'}<span className="so-leitor"> de {jogo.nome}</span></a>
           <a className="ajuda cobre" href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
         </div>
       </div>

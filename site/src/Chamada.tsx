@@ -30,7 +30,7 @@ export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | nu
 const soNoComputador = (jogo: JogoPronto) => (jogo.onde.celular ? '' : ' so-computador');
 
 export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
-  const dia = useSementeDoDia(), so = soNoComputador(jogo);
+  const dia = useSementeDoDia(), so = soNoComputador(jogo), frases = jogo.resumo.split(/(?<=\.) /);
   return (
     <div className={`capa de-${jogo.id}`}>
       <picture>
@@ -41,7 +41,7 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
       <main className="faixa chamada" id="conteudo" tabIndex={-1}>
         <div className="letreiro">
           <h1 className="longo" translate="no">{jogo.nome}</h1>
-          <p>{jogo.resumo}</p>
+          <p>{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
           <p className="meta-de-hoje"><MetaEmCores jogo={jogo.id as Jogo} dia={dia} /></p>
           {so && <p className="so-toque">Este jogo só abre no computador.</p>}
           <div className="acoes" id="desafio">

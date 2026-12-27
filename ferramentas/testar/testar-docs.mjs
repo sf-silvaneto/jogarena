@@ -16,7 +16,7 @@ const pedidos = titulos(ler('docs/jogos/_modelo.md')), painel = ler('docs/jogos/
 for (const id of prontos) {
   const { resumo } = FICHAS[id];
   const frases = resumo.split(/(?<=[.!?])\s+/).length;
-  if (frases !== 2 || resumo.length < 70 || resumo.length > 120 || /\b(MB|computador|celular|controle|baixa)\b/i.test(resumo)) erros.push(`resumo de ${id} fora do padrao de docs/guias/novo-jogo.md (${frases} frases, ${resumo.length} letras)`);
+  if (frases !== 3 || resumo.length < 140 || resumo.length > 190 || /\b(MB|computador|celular|controle|baixa)\b/i.test(resumo)) erros.push(`resumo de ${id} fora do padrao, tres frases de 140 a 190 letras, de docs/guias/novo-jogo.md (${frases} frases, ${resumo.length} letras)`);
 }
 for (const id of prontos) {
   const ficha = `docs/jogos/${id}.md`;

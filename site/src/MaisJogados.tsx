@@ -26,10 +26,11 @@ export function MaisJogados() {
     };
   }, []);
   if (!dados?.ligado || !dados.periodos.tudo.length) return null;
+  // Só os dez mais jogados.
   const lista = dados.periodos[periodo].flatMap(({ jogo, vezes }) => {
     const j = porId.get(jogo);
     return j ? [{ j, vezes }] : [];
-  });
+  }).slice(0, 10);
   return (
     <section className="ranking mais-jogados" aria-labelledby="mais-jogados">
       <h2 id="mais-jogados"><Realce texto="Mais *jogados*" /></h2>

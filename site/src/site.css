@@ -245,8 +245,6 @@ a.botao:active{transform:translateY(2px)}
 .figurinha .legenda{flex:1;display:flex;flex-direction:column}
 .figurinha h3{font-size:clamp(1.5rem,2.7vw,2rem);line-height:1.1}
 .figurinha .legenda p{max-width:26em;margin-top:10px;font-size:1.125rem}
-.figurinha .legenda .recorde{font-weight:700}
-.figurinha .legenda .tipo{display:none} /* no celular, troca de lugar com o resumo */
 .recado-favorito span{position:absolute;inset:auto 8px 8px;padding:6px 10px;border-radius:8px;background:#2b0f3a;color:#fff;font-size:0.9375rem;font-weight:700;line-height:1.25;text-align:center;animation:sumir .3s 4s forwards}
 @keyframes sumir{to{opacity:0;visibility:hidden}}
 .figurinha .acoes{align-items:center;gap:8px 20px;margin-top:auto;padding-top:20px}
@@ -278,10 +276,6 @@ a.botao:active{transform:translateY(2px)}
   .album .muitos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .muitos .figurinha{grid-column:auto}.muitos .figurinha{gap:14px}
   .muitos .figurinha h3{font-size:1.375rem}
-  .muitos .legenda .tipo{display:block;margin-top:4px;color:var(--suave);font-size:1rem}
-  .muitos .legenda .resumo{display:none}
-  .muitos .legenda .recorde{margin-top:6px;font-size:1rem}
-  .muitos .selos{gap:4px 12px;margin-top:10px;font-size:.9375rem}
   .muitos .legenda,.muitos .legenda .peso,.muitos .acoes>*{min-width:0;overflow-wrap:anywhere}
   .muitos .acoes{padding-top:14px}.muitos .botao{padding-inline:16px}
 }
@@ -454,9 +448,6 @@ details p+p{margin-top:10px}
   .figurinha{gap:12px}
   .figurinha .arte{border-width:5px;border-radius:11px}
   .figurinha h3{font-size:1.5rem}
-  .figurinha .legenda .tipo{display:block;margin-top:3px;color:var(--suave);font-size:0.9375rem;line-height:1.25}
-  .figurinha .legenda .resumo{display:none}
-  .figurinha .legenda .recorde{margin-top:4px;font-size:0.9375rem;line-height:1.25}
   .figurinha .acoes{gap:2px;padding-top:10px}
   .figurinha .botao,.figurinha .legenda .acoes .so-toque{flex:1 1 100%;min-width:0;min-height:48px;padding:8px;font-size:1rem;line-height:1.25}
   .figurinha .legenda .acoes .so-toque{align-self:stretch;hyphens:auto;overflow-wrap:anywhere}
@@ -796,3 +787,16 @@ details p+p{margin-top:10px}
 .estrelas{display:inline-flex;gap:4px}
 .estrelas i{width:22px;height:22px;background:#ffffff59;clip-path:polygon(50% 2%,62% 36%,98% 37%,69% 59%,79% 94%,50% 73%,21% 94%,31% 59%,2% 37%,38% 36%)}
 .estrelas i[data-ganha]{background:#ffc933}
+
+/* cartao do album: genero em cor, resumo claro, recorde em destaque e aparelhos sobre a foto */
+.figurinha .legenda .tipo{margin-top:4px;color:var(--titulo);font-size:1rem;font-weight:650;line-height:1.3}
+.figurinha .legenda .resumo{margin-top:8px;color:var(--suave);font-size:1rem;line-height:1.45;text-wrap:pretty}
+.figurinha .legenda .recorde{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:12px;padding:7px 12px 7px 9px;border-radius:10px;background:var(--ladrilho);color:var(--suave);font-size:.9375rem;line-height:1.25}
+.recorde svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--titulo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.figurinha .recorde .rotulo{color:var(--suave);font-weight:500}
+.figurinha .recorde strong{color:var(--titulo);font-weight:750}
+.album .arte .selos{position:absolute;left:8px;bottom:8px;gap:8px;margin:0;padding:5px 9px;border-radius:9px;background:#1c0b28cc;color:#fff}
+.album .arte .selos svg{width:18px;height:18px}
+@media(max-width:40em){.figurinha .legenda .tipo{font-size:.9375rem}.figurinha .legenda .resumo{margin-top:6px;font-size:.9375rem;line-height:1.35}.figurinha .resumo .resto{display:none}.figurinha .legenda .recorde{margin-top:8px;padding:6px 9px 6px 7px}.album .arte .selos{left:5px;bottom:5px;padding:4px 7px}.album .arte .selos svg{width:16px;height:16px}}
+/* celular deitado: so a primeira frase, para o botao caber na primeira tela */
+@media(max-height:480px) and (orientation:landscape){.letreiro .resto{display:none}}

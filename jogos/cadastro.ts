@@ -49,7 +49,7 @@ export interface Ficha {
   categoria: Categoria
   /** Que tipo de jogo é, em duas a quatro palavras, para quem nunca ouviu o nome. */
   genero: string
-  /** Duas frases: o que se faz e o que faz pontuar ou dá graça. Só sobre o jogo; aparelho e peso ficam na página dele. */
+  /** Três frases: o que se faz, o que há no caminho e o que faz pontuar. Só sobre o jogo; aparelho e peso ficam na página dele. */
   resumo: string
   /** Quanto baixa na primeira visita, em MB. O teste compara com os arquivos montados. */
   peso: number
@@ -64,7 +64,7 @@ export interface Ficha {
 export const FICHAS: Record<Jogo, Ficha> = {
   'defenda-o-fogo': {
     categoria: 'Estratégia', genero: 'Defesa de torre', peso: 0.5,
-    resumo: 'Construa torres e não deixe os monstros apagarem o fogo. O desafio traz um mapa novo todo dia.',
+    resumo: 'Construa torres e não deixe os monstros apagarem o fogo. Cada onda vem mais forte, e todo dia o desafio traz um mapa novo. Junte ouro, melhore as torres e aguente o máximo que puder.',
     paraPais: 'Tem monstros e combate de fantasia, sem sangue. Os clarões podem ser suavizados no menu de pausa.',
     sentidos: 'Tem clarões, câmera que treme e som.',
     descricao: `Comandos, torres e terras de ${FOGO}, jogo grátis de defesa de torre em 3D no navegador.`,
@@ -72,7 +72,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'drift-na-serra': {
     categoria: 'Corrida', genero: 'Derrapagem na terra', peso: 0.2,
-    resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Quanto mais o carro anda de lado, mais pontos.',
+    resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Aqui não ganha quem chega antes: ganha quem anda de lado. Emende uma curva na outra para seus pontos valerem até o triplo.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${SERRA}, jogo grátis de corrida na terra em 3D no navegador.`,
@@ -80,7 +80,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'drift-no-lago': {
     categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60,
-    resumo: 'Derrape entre o lago, a mata e uma vila florida. O carro roda fácil, e quem segura a curva pontua mais.',
+    resumo: 'Derrape em alta velocidade entre o lago, a mata e uma vila florida. O carro não tem ajuda na direção e roda fácil. Quem segura a curva e emenda a próxima faz muito mais pontos.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     descricao: `Comandos e requisitos de ${LAGO}, jogo grátis de derrapagem em 3D para computador.`,
@@ -88,7 +88,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'resgate-no-temporal': {
     categoria: 'Aventura', genero: 'Resgate no mar', peso: 0.35,
-    resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
+    resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Siga a luz vermelha dos botes entre ondas e pedras, contra o relógio. Encher o barco dá segundos extras.',
     paraPais: 'É um salvamento no mar, e ninguém se fere. Os relâmpagos são fracos e podem ser desligados no menu de pausa.',
     sentidos: 'Tem relâmpagos fracos, balanço do mar e som.',
     descricao: `Comandos e dicas de ${TEMPORAL}, jogo grátis de resgate no mar em 3D no navegador.`,
@@ -96,7 +96,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'desenhe-e-corra': {
     categoria: 'Corrida', genero: 'Corrida na pista que você desenha', peso: 0.9,
-    resumo: 'Desenhe uma volta no papel, e ela vira uma pista em 3D. Depois, corra nela contra sete rivais até a bandeirada.',
+    resumo: 'Desenhe uma volta no papel e veja o traço virar uma pista em 3D. Depois, corra nela contra até sete rivais. Ultrapasse e faça uma volta rápida para somar mais pontos.',
     paraPais: 'É desenho e corrida de carros. Não tem violência nem conversa com outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${DESENHE}, jogo grátis no navegador.`,
@@ -104,7 +104,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'samurai-saltador': {
     categoria: 'Aventura', genero: 'Pulo e precisão', peso: 0.5,
-    resumo: 'Salte de bambu em bambu até o sino do templo. Se cair na água, volte ao último ponto e continue.',
+    resumo: 'Salte de bambu em bambu até o sino do templo. No caminho, corte cercas e lanternas no ar e mire bem cada pouso. Se cair na água, volte à última bandeira e continue.',
     paraPais: 'Quem cai só se molha e volta a pular. A espada corta cercas e lanternas, nunca pessoas ou bichos.',
     sentidos: 'Tem altura, câmera que balança e som.',
     descricao: `Comandos, regras e dicas de ${SAMURAI}, jogo grátis no navegador.`,
@@ -112,7 +112,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'voo-na-costa': {
     categoria: 'Aventura', genero: 'Voo por dentro dos aros', peso: 11,
-    resumo: 'Pilote um avião sobre o mar, a serra e as ilhas. Passe por dentro dos aros e acelere para marcar mais.',
+    resumo: 'Pilote um avião por dentro dos aros, sobre o mar, a serra e as ilhas. São cinco aviões, cada um com seu jeito de voar. Passe bem no centro e acelere para marcar mais.',
     paraPais: 'É um passeio de avião contra o relógio. Quem bate volta ao último aro, sem explosão nem feridos.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     descricao: `Comandos e dicas de ${VOO}, jogo grátis de avião no navegador.`,
@@ -120,7 +120,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'axolote-na-tinta': {
     categoria: 'Aventura', genero: 'Corrida sem fim', peso: 0.5,
-    resumo: 'Corra por mundos de tinta, desvie, pule e pinte os bichos. Uma batida encerra a partida.',
+    resumo: 'Corra por 14 mundos de tinta sem bater em nada. Troque de faixa, pule as dobras da pista e pinte os bichos que aparecem. Uma batida encerra tudo, e a próxima corrida começa na hora.',
     paraPais: 'O axolote atira tinta em bichinhos de desenho, que viram um borrão colorido. Não tem sangue nem armas de verdade. As cores são fortes e se mexem o tempo todo.',
     sentidos: 'Tem cores fortes, velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${AXOLOTE}, jogo de corrida sem fim, grátis no navegador.`,
@@ -128,7 +128,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'bike-na-ladeira': {
     categoria: 'Corrida', genero: 'Descida de bicicleta', peso: 0.9,
-    resumo: 'Desça as ladeiras coloridas de Valparaíso, junte estrelas e faça manobras nos saltos. A chegada é na praça.',
+    resumo: 'Desça de bicicleta as ladeiras coloridas de Valparaíso. Passe por escadarias, vielas e telhados até a praça. Junte estrelas, acerte manobras nos saltos e freie antes das curvas.',
     paraPais: 'O ciclista cai, balança e volta para a rua inteiro. Não tem sangue nem outras pessoas para enfrentar.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${BIKE}, jogo grátis no navegador.`,
@@ -136,7 +136,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'rasante-na-montanha': {
     categoria: 'Aventura', genero: 'Voo rente ao chão', peso: 0.5,
-    resumo: 'Desça a montanha voando com uma roupa de asas. Quanto mais perto do chão, mais pontos.',
+    resumo: 'Salte do alto da montanha e voe até o vale com uma roupa de asas. Quanto mais perto do chão, mais pontos. Passe por dentro dos aros, dê giros e tente chegar sem encostar.',
     paraPais: 'É um voo pela montanha. Quem encosta no chão volta ao ar, sem machucado. Não tem violência nem outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${RASANTE}, jogo grátis no navegador.`,
@@ -144,7 +144,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   },
   'manobras-na-neve': {
     categoria: 'Aventura', genero: 'Snowboard e manobras', peso: 0.5,
-    resumo: 'Desça a montanha de snowboard, estoure os balões e faça giros e mortais nos saltos. Se cair, você volta de pé.',
+    resumo: 'Desça a montanha de snowboard, da largada à chegada lá embaixo. Estoure balões e use os saltos para fazer giros e mortais. Pouse de pé para guardar o bônus.',
     paraPais: 'É uma descida de snowboard. Quem cai se levanta e continua, sem sangue nem ferimento. Não tem outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos, dicas e recordes de ${NEVE}, jogo grátis de snowboard no navegador.`,
