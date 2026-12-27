@@ -14,8 +14,8 @@ import { createTreeline } from './mundo/treeline.js';
 import { createVenue } from './mundo/venue.js';
 import { createWeather } from './mundo/weather.js';
 
-/** fina: neve, mata e sombra com mais detalhe. pixels: teto de pontos desenhados. teto: nitidez maxima em relacao a tela. */
-const NIVEIS = [{ fina: true, pixels: 2100000, teto: 1.5 }, { fina: false, pixels: 1150000, teto: 1.25 }, { fina: false, pixels: 720000, teto: 1 }, { fina: false, pixels: 420000, teto: .75 }];
+/** O primeiro e do computador; o celular comeca no segundo. Ao pesar, sai primeiro o detalhe e so depois a nitidez. fina: neve, mata e sombra com mais detalhe. pixels: teto de pontos desenhados. teto: nitidez maxima em relacao a tela. */
+export const NIVEIS = [{ fina: true, pixels: 2100000, teto: 1.5, amostras: 4 }, { fina: false, pixels: 1300000, teto: 2, amostras: 2 }, { fina: false, pixels: 950000, teto: 1.6, amostras: 2 }, { fina: false, pixels: 650000, teto: 1.25, amostras: 0 }, { fina: false, pixels: 420000, teto: 1, amostras: 0 }, { fina: false, pixels: 240000, teto: .8, amostras: 0 }];
 const CORES = [[.86, .03, .03], [1, .5, .01], [.02, .3, .85], [.03, .5, .12], [.72, .04, .42]];
 
 /** A sombra das cristas altas, que passa do alcance do mapa de sombra: vem do original. */
@@ -73,7 +73,7 @@ export async function criarCena(canvas, gl, leve, balanco, total) {
     /** Um passo da fisica na imagem: rastro, neve no ar e o olhar da camera. */
     tique(s) { cameraTick(s, STEP); rastros.mark(s); poeira.tick(s, STEP); },
     desenhar(s, descida, lista, t, vista = 'chase', comGuia = true) {
-      const b = balanco(), fina = NIVEIS[nivel].fina ? 'high' : 'low', nevando = tempo === 'storm', cedo = tempo === 'dawn', opts = { quality: fina, weather: tempo, clock: t, motion: b ? .6 : 0, distortion: b ? .4 : 0, yaw: 0, pitch: 0, orbit: .82, kit: 0, bib: 17, trickCam: false, goggles: false, photo: null };
+      const b = balanco(), fina = NIVEIS[nivel].fina ? 'high' : 'low', nevando = tempo === 'storm', cedo = tempo === 'dawn', opts = { quality: fina, amostras: NIVEIS[nivel].amostras, weather: tempo, clock: t, motion: b ? .6 : 0, distortion: b ? .4 : 0, yaw: 0, pitch: 0, orbit: .82, kit: 0, bib: 17, trickCam: false, goggles: false, photo: null };
       if (cedo) luz.set(-.83, .36, -.06); else luz.set(-.8, .56, .285); luz.normalize();
       const modo = frameCamera(camera, s, vista, opts); deslocar(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
       pessoa.update(s, false, sample, opts.kit, opts.bib, undefined, camera); crista(s, luz, nevando);
@@ -82,8 +82,7 @@ export async function criarCena(canvas, gl, leve, balanco, total) {
       lente.render(cena, camera, modo, opts, s);
     },
     recuar(x) { desvio = Number(x); }, enquadrar(r) { recorte = r; },
-    /** Um degrau abaixo em nitidez e detalhe, para o aparelho que nao acompanha. Falso se ja esta no fim. */
-    aliviar() { if (nivel >= NIVEIS.length - 1) return false; nivel++; medir(); return true; },
+    /** O degrau de nitidez e detalhe. Quem decide e criarNitidez, em jogos/comum/nitidez.ts. */
     get nivel() { return nivel; }, set nivel(n) { nivel = n; medir(); },
     /** So para as fotos: mais pontos por pixel. */
     nitidez(x) { extra = x; medir(); },

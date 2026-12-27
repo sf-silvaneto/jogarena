@@ -107,4 +107,5 @@ Em `jogos/manobras-na-neve/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-27 | #228 | Imagem mais nítida no celular (775x1677 em tela de 390x844) e bordas suaves; a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-27 | #197 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

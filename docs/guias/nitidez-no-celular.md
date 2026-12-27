@@ -22,27 +22,42 @@ Tamanho desenhado em uma tela de 390x844 com 3 pontos, simulada no Chrome do com
 | Desenhe e Corra | 513x1111 | 19% | Sim | Sim | Baixa; sobe em aparelho que mede bem |
 | Drift na Serra | 497x1076 | 18% | Não | Sim | Baixa |
 | Samurai Saltador | 491x1063 | 18% | Sim | Sim | Baixa |
-| Bike na Ladeira | 488x1055 | 17% | Não | **Não** | Ruim |
-| Manobras na Neve | 488x1055 | 17% | Não | **Não** | Ruim |
-| Rasante na Montanha | 488x1055 | 17% | Sim | **Não** | Ruim |
+| Bike na Ladeira | 488x1055 | 17% | Não | **Não** | Ruim; corrigido na #228 |
+| Manobras na Neve | 488x1055 | 17% | Não | **Não** | Ruim; corrigido na #228 |
+| Rasante na Montanha | 488x1055 | 17% | Sim | **Não** | Ruim; corrigido na #228 |
 | Defenda o Fogo | 480x1039 | 17% | Não | Sim | De propósito: o visual é de pontos grandes |
 
 Drift no Lago só abre no computador e ficou fora. Drift na Serra e Samurai estavam abaixo do próprio teto na hora da medida, porque o jogo baixou a nitidez no começo. Outros jogos rodavam ao mesmo tempo no computador, e isso pode ter ajudado na queda.
 
 Falta medir em aparelho de verdade (#7): o computador mostra a nitidez, mas não diz se o celular aguenta.
 
-## O que melhorar, na ordem
+Desde a #228, Bike, Neve e Rasante começam em 775x1677 (44% da tela), com bordas suavizadas.
 
-Proposta. Nada aqui foi aplicado aos jogos ainda.
+## A regra
+
+Aplicada em Bike, Neve e Rasante, e já pronta no molde dos jogos novos (`criarNitidez`, em `jogos/comum/nitidez.ts`). Os outros jogos continuam com o ajuste antigo até o dono testar estes três no celular.
 
 1. **Começar melhor e deixar cair.** Teto de 2 pontos no celular, com limite de cerca de 1,3 milhão de pontos no total (perto de 780x1688). Aparelho fraco desce sozinho.
 2. **Ignorar o começo.** Não medir nos primeiros 3 segundos: a carga engasga e não diz nada sobre o aparelho.
-3. **Deixar subir de novo.** Usar `criarSubida`, de `jogos/comum/nitidez.ts`, em todos.
+3. **Deixar subir de novo**, um degrau por vez, quando o jogo anda liso por um tempo.
 4. **Suavizar bordas.** Duas amostras no celular.
 5. **Lembrar o que o aparelho aguentou**, para a partida seguinte já começar certa.
 6. **Cortar primeiro o que ninguém nota:** sombra longe, reflexo, desfoque, partículas e distância do cenário. A nitidez é a última a cair.
+7. **Devolver a nitidez se baixar não ajudar.** Um celular em economia de bateria fica preso em 30 quadros com qualquer imagem.
 
 Não mexa em velocidade, regra, pontuação nem controle: melhorar a imagem não pode mudar a partida.
+
+Os degraus do celular, do melhor ao mais leve:
+
+| Degrau | Pontos no total | Teto por ponto da página | Bordas |
+| --- | --- | --- | --- |
+| 1 | 1,3 milhão | 2 | 2 amostras |
+| 2 | 950 mil | 1,6 | 2 amostras |
+| 3 | 650 mil | 1,25 | sem |
+| 4 | 420 mil | 1 | sem |
+| 5 | 240 mil | 0,8 | sem |
+
+O computador tem um degrau antes, com todo o detalhe. Se pesar, ele perde o detalhe primeiro, e o detalhe só volta na próxima visita: remontar o cenário no meio da partida engasga.
 
 ## Passo a passo para um jogo novo
 
@@ -55,7 +70,7 @@ Não mexa em velocidade, regra, pontuação nem controle: melhorar a imagem não
 
    Se o jogo desenha a cena em outro lugar e só copia para a tela, como o Defenda o Fogo, procure o tamanho no código.
 3. **Olhe de perto.** Tire uma foto e amplie o personagem, um texto do cenário e uma linha inclinada.
-4. **Ache o teto.** Procure por `setPixelRatio`, `setSize`, `devicePixelRatio`, `antialias` e `samples`.
+4. **Confira que o jogo usa `criarNitidez`.** O molde já traz os degraus prontos. Em jogo adaptado de outro, ache o teto antigo: procure por `setPixelRatio`, `setSize`, `devicePixelRatio`, `antialias` e `samples`.
 5. **Force a queda e a volta.** No F12, em Performance, deixe o processador 6 vezes mais lento por 20 segundos e depois normal. A nitidez precisa cair e voltar.
 6. **Jogue 5 minutos em um celular de verdade.** Calor também derruba os quadros. Anote o aparelho em [testes-em-aparelhos.md](testes-em-aparelhos.md).
 7. **Escreva o resultado na ficha do jogo**, com o tamanho desenhado e o aparelho.

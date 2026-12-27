@@ -14,7 +14,7 @@ import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
-import { criarSubida, LISO } from '../../comum/nitidez.ts';
+import { criarNitidez } from '../../comum/nitidez.ts';
 import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
@@ -48,15 +48,16 @@ function comecar() {
   const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
-  // --- tamanho e nitidez: em aparelho lento a imagem perde pontos ate o jogo andar liso, e volta quando sobra folga
-  const limite = Math.min(devicePixelRatio || 1, 2), subida = criarSubida(); let escala = 1, media = 16, folga = 3000;
-  const medir = () => desenho.medir(Math.max(1, document.documentElement.clientWidth), Math.max(1, document.documentElement.clientHeight), limite * escala);
-  addEventListener('resize', () => { medir(); if (pausado) desenhar(); }); medir();
-  function cuidarDoQuadro(ms: number) {
-    media += (Math.min(ms, 120) - media) * .04; folga -= ms; if (folga > 0) return;
-    if (media > 23 && escala > .4) { escala = Math.max(.4, escala * .72); medir(); subida.caiu(); folga = 1600; media = 18; }
-    else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala * 1.2); medir(); folga = 1600; }
+  // --- tamanho e nitidez: comeca nitido, desce um degrau se pesar, sobe quando sobra folga e lembra o que o aparelho aguentou.
+  // Em 3D, ponha nos degraus tambem as amostras das bordas e o detalhe do cenario: o detalhe sai antes da nitidez. Ver docs/guias/nitidez-no-celular.md.
+  const leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
+  const DEGRAUS = [{ pontos: 1.3e6, teto: 2 }, { pontos: 9.5e5, teto: 1.6 }, { pontos: 6.5e5, teto: 1.25 }, { pontos: 4.2e5, teto: 1 }, { pontos: 2.4e5, teto: .8 }];
+  const nitidez = criarNitidez({ ultimo: DEGRAUS.length - 1, aplicar: () => medir(), ler: () => ler(`${ID}.nitidez`), gravar: n => gravar(`${ID}.nitidez`, n) });
+  function medir() {
+    const l = Math.max(1, document.documentElement.clientWidth), a = Math.max(1, document.documentElement.clientHeight), d = DEGRAUS[nitidez.nivel]!, pontos = d.pontos * (leve ? 1 : 1.75);
+    desenho.medir(l, a, Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(pontos / (l * a))));
   }
+  addEventListener('resize', () => { medir(); if (pausado) desenhar(); }); medir();
 
   // --- recados
   let recadoAte = 0, falaEm = 0;
@@ -180,7 +181,7 @@ function comecar() {
   const quadro = (agora: number) => {
     const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora;
     avancar(dt, real / 1000); if (pausado) return;
-    desenhar(); if (real) cuidarDoQuadro(real);
+    desenhar(); nitidez.quadro(fase === 'jogo' ? real : 0);
   };
   /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
   const pararJogo = () => { cancelAnimationFrame(andando); andando = -1; pararComAviso('erro', () => { guardarNoMeio(); fase = 'fim'; som.pausar(true); }); };
@@ -198,7 +199,7 @@ function comecar() {
     avancar, desenhar,
     /** Joga sozinho, pelo mesmo caminho de quem joga, sem desenhar. */
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) mover(1 / 30); robo = false; if (fase === 'jogo') painel(); },
-    estado: () => ({ fase, pausado, x: partida.x, pontos: partida.pontos, resta: partida.resta, dura: DURACAO, frutas: partida.frutas.map(f => ({ ...f })), toque: cmd.toque, vento, escala }),
+    estado: () => ({ fase, pausado, x: partida.x, pontos: partida.pontos, resta: partida.resta, dura: DURACAO, frutas: partida.frutas.map(f => ({ ...f })), toque: cmd.toque, vento, nivel: nitidez.nivel }),
   } });
   if (!(TESTE && HASH.has('manual'))) andando = requestAnimationFrame(girar);
 }

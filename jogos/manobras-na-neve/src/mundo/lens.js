@@ -80,7 +80,7 @@ export function createLens(renderer){
   renderer.info.autoReset=false;
   function render(scene,camera,mode,opts,s){
     const width=renderer.domElement.width,h=renderer.domElement.height;
-    const samples=opts.quality==='low'?0:4;
+    const samples=Math.min(opts.amostras,renderer.capabilities.maxSamples);
     if(rt.samples!==samples){rt.samples=samples;rt.dispose();}
     rt.setSize(width,h);
     uniforms.ratio.value=camera.aspect;
