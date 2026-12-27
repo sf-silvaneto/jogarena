@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
+import { escolherProvas } from './provas.mjs';
 import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../../jogos/comum/album.ts';
 
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
@@ -79,5 +80,6 @@ try {
   const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); console.log(`ok  tutorial: ${j}`); });
   provas.push(async () => { await lago(); console.log('ok  tutorial: drift-no-lago'); });
   provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
-  if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
+  const escolhidas = escolherProvas(provas, process.argv[2]);
+  if (process.env.SEM_GPU) for (const f of escolhidas) await f(); else await Promise.all(escolhidas.map(f => f()));
 } catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar(), p4.fechar(), p5.fechar(), p6.fechar(), p7.fechar(), p8.fechar(), p9.fechar(), p10.fechar()]); }
