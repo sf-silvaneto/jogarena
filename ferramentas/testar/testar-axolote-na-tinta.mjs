@@ -65,7 +65,7 @@ async function partida(nome, viewport, celular) {
     await toque('touchStart', [{ x, y }]); await toque('touchMove', [{ x: x + d, y }]); await toque('touchEnd', []); await passar(p, .1); exigir((await estado(p)).alvo !== alvo, 'arrastar nao muda de faixa'); await foto('2-toque');
     await toque('touchStart', [{ x, y }]); await toque('touchEnd', []); await passar(p, .1); exigir((await estado(p)).altura > .1, 'tocar na tela nao pula');
     const meio = async s => { const b = await p.locator(s).boundingBox(); return [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]; };
-    await toque('touchStart', await meio('#tinta')); await toque('touchEnd', []); await passar(p, .1);
+    await toque('touchStart', await meio('#tinta')); await toque('touchEnd', []); await p.waitForTimeout(300); await passar(p, .1); // em aparelho lento, o quadro demora mais que a espera do toque
   } else {
     await p.keyboard.press(alvo > 0 ? 'ArrowLeft' : 'ArrowRight'); await passar(p, .1); exigir((await estado(p)).alvo !== alvo, 'a seta nao muda de faixa');
     await p.keyboard.press('Space'); await passar(p, .1); exigir((await estado(p)).altura > .1, 'a barra de espaco nao pula'); await p.keyboard.press('KeyE'); await passar(p, .1);

@@ -1,17 +1,17 @@
 // Teclado, toque e controle viram a mesma coisa: ir para o lado, pular e atirar tinta. No toque, arrastar leva, e tocar na cena pula.
 import { lane } from './motor/race.js';
 const LADO: Record<string, number> = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 }, PULO = new Set(['Space', 'ArrowUp', 'KeyW']), TINTA = new Set(['KeyE', 'KeyJ', 'ShiftLeft', 'ShiftRight']);
-/** Quem aperta um pouco antes da hora tambem acerta: o pedido espera este tempo. */
+/** Quem aperta um pouco antes da hora tambem acerta: o pedido espera este tempo, e nunca se perde antes do primeiro quadro, por mais lento que seja o aparelho. */
 const ESPERA = .15;
 export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean; lado: number }
 
 /** alvo: onde ele esta indo. mirar: leva ate um ponto da pista, de -lane a lane. */
 export function criarComandos(jogando: () => boolean, alvo: () => number, mirar: (x: number) => void) {
   const $ = (id: string) => document.getElementById(id)!, area = $('area'), pulo = $('pulo'), tinta = $('tinta');
-  let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, passos = 0, puloAte = 0, tintaAte = 0, eixoAntes = 0, antesPulo = false, antesTinta = false;
+  let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, passos = 0, puloAte = 0, tintaAte = 0, puloNovo = false, tintaNova = false, eixoAntes = 0, antesPulo = false, antesTinta = false;
   let dedo: { id: number; x: number; y: number; de: number; quando: number; arrastou: boolean; pulou: boolean } | null = null;
-  const agora = () => performance.now() / 1000, pular = () => { puloAte = agora() + ESPERA; }, atirar = () => { tintaAte = agora() + ESPERA; };
-  const soltar = () => { dedo = null; passos = 0; puloAte = tintaAte = 0; pulo.classList.remove('aceso'); tinta.classList.remove('aceso'); };
+  const agora = () => performance.now() / 1000, pular = () => { puloAte = agora() + ESPERA; puloNovo = true; }, atirar = () => { tintaAte = agora() + ESPERA; tintaNova = true; };
+  const soltar = () => { dedo = null; passos = 0; puloAte = tintaAte = 0; puloNovo = tintaNova = false; pulo.classList.remove('aceso'); tinta.classList.remove('aceso'); };
   addEventListener('keydown', e => {
     const lado = LADO[e.code], p = PULO.has(e.code), t = TINTA.has(e.code); if (!lado && !p && !t) return;
     tocou = false; if (!jogando() || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (e.repeat) return;
@@ -56,7 +56,7 @@ export function criarComandos(jogando: () => boolean, alvo: () => number, mirar:
         const s = b(0) || b(12), t = b(1) || b(2) || b(5) || b(7); if (s && !antesPulo) pular(); if (t && !antesTinta) atirar(); antesPulo = s; antesTinta = t;
       }
       const passo = Math.sign(passos); passos -= passo;
-      return { passo, pulo: puloAte > agora(), tinta: tintaAte > agora() };
+      const r = { passo, pulo: puloNovo || puloAte > agora(), tinta: tintaNova || tintaAte > agora() }; puloNovo = tintaNova = false; return r;
     },
     /** O pedido foi atendido: nao vale duas vezes. */
     pulou() { puloAte = 0; }, atirou() { tintaAte = 0; },
