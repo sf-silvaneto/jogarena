@@ -13,6 +13,7 @@ import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
+import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -40,6 +41,11 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'duelo-de-dragoes': { abrir: abrirDuelo, cenas: (() => {
+    const c = (cena, foto = null) => [cenaDoDuelo, [cena, foto]];
+    return { caca: c({ semente: 11, quando: 'queda' }), ilha: c({ filme: 26 }), sopro: c({ dragao: 3, rugido: .8 }), teleguiado: c({ dragao: 1, semente: 5, quando: 'teleguiado' }),
+      sequencia: c({ dragao: 2, semente: 4, quando: 'fogo', mais: 10 }, { lado: -14, frente: 14, alto: 3 }), lider: c({ filme: 34 }), ouro: c({ semente: 9, quando: 'perto', mais: 10 }, { lado: 16, frente: -16, alto: 5 }), intocado: c({ dragao: 1, rugido: .8 }) };
   })() },
   'saltos-no-canion': { abrir: abrirCanion, cenas: (() => {
     const c = (cena, cam) => [cenaDoCanion, [cena, cam && { cam }]];

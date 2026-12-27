@@ -59,6 +59,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'saltos-no-canion': { craque: 7000,
     doDia: [['davez', 1, 'Acerte a manobra da vez'], ['limpos', 4, 'Faça 4 pousos limpos'], ['diferentes', 3, 'Faça 3 manobras diferentes'], ['davez', 2, 'Acerte a manobra da vez 2 vezes'], ['mortal', 1, 'Acerte um mortal']],
     missoes: [['manobras', 1, 'Faça uma manobra'], ['limpos', 3, 'Faça 3 pousos limpos'], ['chegou', 1, 'Chegue ao fim da trilha'], ['davez', 1, 'Acerte a manobra da vez'], ['diferentes', 3, 'Faça 3 manobras diferentes'], ['mortal', 1, 'Acerte um mortal'], ['combo', 2, 'Junte 2 manobras em um salto'], ['semcair', 1, 'Desça sem cair'], ['diferentes', 6, 'Faça 6 manobras diferentes'], ['pontos', 8000, 'Faça 8.000 pontos']] },
+  'duelo-de-dragoes': { craque: 6000,
+    doDia: [['teleguiado', 1, 'Derrube um com o tiro teleguiado'], ['seguidas', 2, 'Derrube 2 sem cair'], ['santuario', 1, 'Cure-se em uma ilha do céu'], ['quedas', 4, 'Derrube 4 dragões'], ['poder', 1, 'Derrube um com o poder do dragão']],
+    missoes: [['quedas', 1, 'Derrube um dragão'], ['santuario', 1, 'Cure-se em uma ilha do céu'], ['quedas', 3, 'Derrube 3 dragões'], ['teleguiado', 1, 'Derrube um com o tiro teleguiado'], ['seguidas', 2, 'Derrube 2 sem cair'], ['sopro', 1, 'Derrube um com o sopro'], ['time', 1, 'Vença uma batalha em times'], ['poder', 1, 'Derrube um com o poder do dragão'], ['lider', 1, 'Termine em primeiro'], ['quedas', 8, 'Derrube 8 dragões']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

@@ -368,5 +368,54 @@
       ]
     },
     "essenciais": ["Barra", "Pedalar", "Embalo", "Botões no ar", "W ou ↑", "A D ou ← →", "Espaço", "Q E", "Analógico", "RT e LT", "RB", "A B X Y"]
+  },
+  "duelo-de-dragoes": {
+    "resumo": "Seis dragões, um castelo gigante e três minutos. Quem derrubar mais vence.",
+    "primeira": "Aponte para um rival e atire na marca dourada, um pouco à frente dele.",
+    "passos": [
+      ["Mire e atire.", "O dragão vai para onde você aponta. Acerte a marca dourada na frente do rival."],
+      ["Cuidado com o calor.", "Atirar demais esquenta. Se a barra encher, espere esfriar."],
+      ["Trave a mira.", "Fique um segundo com o rival na mira e solte o tiro teleguiado."],
+      ["Desvie e se cure.", "Gire para escapar. As ilhas do céu devolvem vida."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Arrastar", "Aponta o dragão"],
+        ["Fogo", "Bolas de fogo"],
+        ["Sopro", "Fogo de perto"],
+        ["Girar", "Desvia dos tiros"],
+        ["Mirar", "Tiro teleguiado, com a mira travada"],
+        ["Poder", "O poder do dragão"],
+        ["Correr", "Voa mais rápido e gasta fôlego"],
+        ["Círculo da esquerda", "Inclina, acelera e freia"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["Mouse ou setas", "Apontam o dragão"],
+        ["Clique ou J", "Bolas de fogo"],
+        ["Botão direito ou K", "Fogo de perto"],
+        ["Espaço ou Shift", "Voa mais rápido e gasta fôlego"],
+        ["Q E", "Giram para desviar"],
+        ["F", "Tiro teleguiado, com a mira travada"],
+        ["R", "O poder do dragão"],
+        ["W S", "Aceleram e freiam"],
+        ["A D", "Inclinam"],
+        ["C", "Olha em volta"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico esquerdo", "Aponta o dragão"],
+        ["RT", "Bolas de fogo"],
+        ["LT", "Fogo de perto"],
+        ["A", "Voa mais rápido e gasta fôlego"],
+        ["LB e RB", "Giram para desviar"],
+        ["Y", "Tiro teleguiado, com a mira travada"],
+        ["X", "O poder do dragão"],
+        ["Analógico direito", "Inclina, acelera e freia"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Arrastar", "Fogo", "Sopro", "Girar", "Mouse ou setas", "Clique ou J", "Espaço ou Shift", "Q E", "Analógico esquerdo", "RT", "A", "LB e RB"]
   }
 }

@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -41,6 +41,7 @@ const regras = {
   'robos-no-subsolo': { nome: ROBOS, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4000, 5000, 6000, 5000], passo: 500, teto: 999999 },
   'do-lago-ao-farol': { nome: FAROL, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3500, 3700, 4000, 3600], passo: 100, teto: 10000 },
   'saltos-no-canion': { nome: CANION, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3000, 4000, 2600], passo: 100, teto: 10000 },
+  'duelo-de-dragoes': { nome: DUELO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 2500, 3500, 2000], passo: 1, teto: 40000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -194,6 +195,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem altura, câmera que balança e som.',
     descricao: `Comandos e manobras de ${CANION}, jogo de bicicleta grátis no navegador.`,
     capaTexto: `Cena do jogo ${CANION}: um ciclista no ar, com as pedras vermelhas do cânion ao fundo`,
+  },
+  'duelo-de-dragoes': {
+    categoria: 'Aventura', genero: 'Combate no ar', peso: 14,
+    resumo: 'Monte em um dragão e lute contra outros cinco em volta de um castelo gigante. Atire bolas de fogo, sopre de perto e use o poder de cada dragão. Quem derruba mais em três minutos vence.',
+    paraPais: 'É combate de fantasia entre dragões, com fogo, explosões e quedas, sem sangue. Os rivais são do computador, e não há conversa com outras pessoas.',
+    sentidos: 'Tem clarões, câmera que treme e som.',
+    descricao: `Comandos e dragões de ${DUELO}, jogo grátis de combate no ar no navegador.`,
+    capaTexto: `Cena do jogo ${DUELO}: um dragão soltando fogo perto de um castelo gigante`,
   },
 }
 
@@ -454,6 +463,20 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'guia', nome: 'Piloto guia na frente', ligada: false }, { id: 'setas', nome: 'Setas e velocidade certa', ligada: true }, { id: 'balanco', nome: 'Câmera balança', ligada: true }],
+    },
+  },
+  'duelo-de-dragoes': {
+    cor: '#241a2e', titulo: 'combate de dragões',
+    busca: `${DUELO} é um jogo grátis de combate de dragões em 3D, direto no navegador. Voe em volta do castelo e derrube os rivais.`,
+    link: 'Monte em um dragão e domine o céu. Grátis, no celular ou no computador.',
+    linkTexto: 'Um dragão soltando fogo perto de um castelo gigante',
+    capa: { nome: DUELO, frase: 'Monte em um dragão e domine o céu' },
+    dicas: ['Atire na marca dourada, na frente do rival.', 'Girar tira o tiro teleguiado da sua cola.', 'As ilhas do céu curam quem passa pela luz.', 'Dentro da nuvem, ninguém vê você.'],
+    telas: {
+      texto: 'Derrube os outros dragões antes que o tempo acabe.',
+      pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'inverte', nome: 'Inverter mira na vertical', ligada: false }, { id: 'balanco', nome: 'Câmera treme', ligada: true }],
     },
   },
 }

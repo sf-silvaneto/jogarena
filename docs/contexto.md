@@ -30,6 +30,7 @@ No ar em https://jogarena.pages.dev.
 | Robôs no Subsolo | Tiro visto de cima, em nove andares, cerca de 20 MB | Celular, computador, controle, em teste | TypeScript, `jogos/robos-no-subsolo/` |
 | Do Lago ao Farol | Corrida contra cinco rivais em uma estrada de 24 km, cerca de 40 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/do-lago-ao-farol/` |
 | Saltos no Cânion | Descida de bicicleta em primeira pessoa, com saltos e manobras, menos de 1 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/saltos-no-canion/` |
+| Duelo de Dragões | Combate no ar contra cinco dragões do computador, em volta de um castelo, 14 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/duelo-de-dragoes/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -118,6 +119,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `robos-no-subsolo.mira`, `.tremor` | Ajuda na mira e tremor da câmera |
 | `do-lago-ao-farol.percurso`, `.carro`, `.clima`, `.camera`, `.musica`, `.manual`, `.fortes`, `.balanco` | Últimas escolhas e opções da pausa |
 | `saltos-no-canion.trilha`, `.roupa`, `.camera`, `.musica`, `.guia`, `.setas`, `.balanco` | Últimas escolhas e opções da pausa |
+| `duelo-de-dragoes.dragao`, `.modo`, `.musica`, `.inverte`, `.balanco` | Últimas escolhas e opções da pausa |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

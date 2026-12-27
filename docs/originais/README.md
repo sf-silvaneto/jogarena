@@ -20,6 +20,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Robôs no Subsolo](../jogos/robos-no-subsolo.md) | [Hollowcore](hollowcore.md) | `7d97fb5` | 2026-12-27 | Não | Não que se saiba: mesmas imagens, andares e sons. Falta comparar em fotos |
 | [Do Lago ao Farol](../jogos/do-lago-ao-farol.md) | [Strada](strada.md) | `49c6e86` | 2026-12-27 | Não | Não que se saiba: mesmos carros, estrada e luz. As imagens foram comprimidas de novo |
 | [Saltos no Cânion](../jogos/saltos-no-canion.md) | [Dustwake](dustwake.md) | `f76814c` | 2026-12-27 | Não | Não que se saiba: mesma montanha, física e som |
+| [Duelo de Dragões](../jogos/duelo-de-dragoes.md) | [Dragon Aces](dragon-aces.md) | `84d834b` | 2026-12-27 | Não | Não que se saiba: mesmos dragões, castelo, efeitos e sons |
 
 ## Conferência a cada 7 dias
 
