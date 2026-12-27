@@ -9,12 +9,11 @@ import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
-import { jogos, tamanhosDaArte, type JogoPronto } from './jogos';
+import { tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Selos, lerAparelhos } from './Selos';
 import { useTrailer } from './Trailer';
 
-const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
 const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
@@ -158,7 +157,7 @@ export function Palco() {
         </div>
         <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} avisar={avisar} />)}</ul>
         <p className="recado-da-lista" role="status">{recado}</p>
-        <p>Sem cadastro nem instalação. <Par nome="Em breve">{listar.format(emBreve)}.</Par></p>
+        <p>Sem cadastro nem instalação.</p>
         <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um: {provas.map(j => <a key={j.id} href={j.detalhes}>{j.nome}</a>)}</p></noscript>
       </section>
     </>

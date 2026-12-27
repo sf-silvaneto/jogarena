@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { useGuardado } from './desafio';
 import { useJogar } from './hoje';
-import { categorias, jogos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoFuturo, type JogoPronto, type Procura } from './jogos';
+import { categorias, prontos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
 import { Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
@@ -38,22 +38,7 @@ function Figurinha({ jogo, favoritos, abrir }: { jogo: JogoPronto; favoritos: st
   );
 }
 
-function Vaga({ jogo }: { jogo: JogoFuturo }) {
-  return (
-    <li className="vaga">
-      <div className="arte">
-        <img src={jogo.imagem} alt="" width={120} height={90} loading="lazy" />
-      </div>
-      <div className="legenda">
-        <h3 translate="no">{jogo.nome}</h3>
-        <p>{jogo.genero}</p>
-        <p className="em-breve">Em breve</p>
-      </div>
-    </li>
-  );
-}
-
-const listar = new Intl.ListFormat('pt-BR'), soComputador = jogos.filter((j): j is JogoPronto => j.situacao === 'pronto' && !j.onde.celular).map(j => j.nome);
+const listar = new Intl.ListFormat('pt-BR'), soComputador = prontos.filter(j => !j.onde.celular).map(j => j.nome);
 const aparelhos: [Entrada | null, string][] = [[null, 'Todos'], ['celular', 'Celular'], ['computador', 'Computador'], ['controle', 'Controle']];
 const tipos: [Procura['tipo'], string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['favoritos', 'Favoritos']];
 
@@ -77,7 +62,7 @@ function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Proc
 
 export function Album() {
   const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), naFrente = useFavoritosDaChegada(), jogar = useJogar();
-  const { prontos, vagas } = montarAlbum(jogos, favoritos, naFrente, procura), total = prontos.length + vagas.length;
+  const lista = montarAlbum(prontos, favoritos, naFrente, procura), total = lista.length;
   return (
     <section className="album" aria-labelledby="album">
       <h2 id="album"><Realce texto="Álbum de *jogos*" /></h2>
@@ -90,9 +75,8 @@ export function Album() {
         </div>
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
-      <ul role="list" className={muitosJogos ? 'muitos' : [prontos.length % 3 === 0 && 'tres', vagas.length % 3 !== 0 && 'vagas-largas'].filter(Boolean).join(' ') || undefined}>
-        {prontos.map(jogo => <Figurinha key={jogo.id} jogo={jogo} favoritos={favoritos} abrir={jogar(jogo)} />)}
-        {vagas.map(jogo => <Vaga key={jogo.id} jogo={jogo} />)}
+      <ul role="list" className={muitosJogos ? 'muitos' : lista.length % 3 === 0 ? 'tres' : undefined}>
+        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} favoritos={favoritos} abrir={jogar(jogo)} />)}
       </ul>
     </section>
   );

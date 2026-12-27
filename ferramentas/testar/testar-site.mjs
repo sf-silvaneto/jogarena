@@ -5,7 +5,7 @@ import { comTutorialVisto } from './tutorial-visto.mjs';
 import { existsSync, readdirSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { jogos, montarAlbum, muitosJogos, semProcura } from '../../site/src/jogos.ts';
+import { prontos, montarAlbum, muitosJogos, semProcura } from '../../site/src/jogos.ts';
 import { diaDeHoje } from '../../jogos/comum/album.ts';
 import { REGRAS } from '../../jogos/cadastro.ts';
 
@@ -27,8 +27,8 @@ let nav;
 
 // Busca e filtros ficam escondidos com poucos jogos, mas a regra continua conferida aqui.
 function album() {
-  const ver = (procura, favoritos = []) => { const { prontos, vagas } = montarAlbum(jogos, favoritos, favoritos, { ...semProcura, ...procura }); return [...prontos, ...vagas].map(jogo => jogo.nome).join(); };
-  exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},Surfe,Ladeira`, 'album: sem procura faltou jogo');
+  const ver = (procura, favoritos = []) => montarAlbum(prontos, favoritos, favoritos, { ...semProcura, ...procura }).map(jogo => jogo.nome).join();
+  exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`, 'album: sem procura faltou jogo');
   exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`, 'album: filtro de celular errado');
   exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${BIKE}`, 'album: categoria errada');
   exigir(ver({ busca: ' ESTRATEGIA ' }) === FOGO && ver({ busca: 'defesa' }) === FOGO, 'album: a busca nao ignora acentos ou nao olha o tipo do jogo');
@@ -53,7 +53,7 @@ function semToquePreso() {
 function dadosDoGoogle() {
   const ler = p => [...readFileSync(join(raiz, 'public', p, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const inicio = ler(''); exigir(inicio.length === 1 && inicio[0]['@graph'][0]['@type'] === 'WebSite', 'inicio: dados do site errados');
-  for (const j of jogos.filter(j => j.situacao === 'pronto')) {
+  for (const j of prontos) {
     const d = ler(j.detalhes); exigir(d.length === 1, `${j.id}: faltam os dados do jogo`);
     const [jogo, trilha] = d[0]['@graph'];
     exigir(jogo.name === j.nome && jogo.url.endsWith(j.detalhes) && jogo.offers.price === 0 && !('aggregateRating' in jogo), `${j.id}: dados do jogo errados`);
@@ -121,7 +121,7 @@ async function pagina(caminho, nome, viewport) {
   if (nome === 'inicio') exigir(await p.locator('.combinado a[href="/tempo/"]').isVisible() && await p.locator('.topo a[href="/tempo/"]').isVisible() === viewport.width > 640, `${onde}: Tempo de jogo dificil de achar`);
   if (nome === 'inicio') {
     exigir(await p.locator('.procurar').count() === (muitosJogos ? 1 : 0), `${onde}: a busca aparece na hora errada`);
-    exigir(await p.getByText('Em breve: Surfe e Ladeira').isVisible(), `${onde}: faltam os jogos que virao`);
+    exigir(!/em breve/i.test(await p.textContent('main')), `${onde}: a inicial promete jogo que nao existe`);
     // O favorito fica parado ao toque, para nao fugir da tela, e passa para a frente na proxima visita.
     const nomes = async () => (await p.locator('.elenco .nome').allTextContents()).join(), serra = (ligado, onde = '.painel') => p.locator(onde).getByRole('button', { name: ligado ? `Tirar ${SERRA} dos favoritos` : `Pôr ${SERRA} nos favoritos` });
     await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Agora vem primeiro na lista de jogos' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === (celular ? `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${LAGO}` : `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`) && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
@@ -154,7 +154,7 @@ async function pagina(caminho, nome, viewport) {
     sobra: document.documentElement.scrollWidth - largura,
     h1: document.querySelectorAll('h1').length,
     baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .outras a, .elenco button, .filtros button, .favorito, .procurar input')].filter(a => a.checkVisibility()).filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
-    cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca, .vaga')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
+    cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
     links: [...document.querySelectorAll('a:not([href="#conteudo"])')].map(a => a.href),
   }), viewport.width);
   exigir(d.sobra <= 0, `${onde}: passa ${d.sobra}px da largura da tela`);

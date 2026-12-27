@@ -2,7 +2,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { LimiteDeErro } from './LimiteDeErro';
-import { jogos, prontos } from './jogos';
+import { prontos } from './jogos';
 import { paginas } from './paginas';
 
 const SITE = 'https://jogarena.pages.dev';
@@ -12,8 +12,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function dados(endereco: string): object[] {
   if (endereco === '/') return [{ '@type': 'WebSite', name: 'Jogarena', url: `${SITE}/`, inLanguage: 'pt-BR', description: paginas.inicio?.descricao },
     { '@type': 'ItemList', name: 'Jogos da Jogarena', itemListElement: prontos.map((j, i) => ({ '@type': 'ListItem', position: i + 1, name: j.nome, url: SITE + j.detalhes })) }];
-  const jogo = jogos.find(j => j.situacao === 'pronto' && j.detalhes === endereco);
-  if (jogo?.situacao !== 'pronto') return [];
+  const jogo = prontos.find(j => j.detalhes === endereco);
+  if (!jogo) return [];
   const plataformas = [jogo.onde.celular && 'Celular', jogo.onde.computador && 'Computador'].filter(Boolean);
   return [
     {

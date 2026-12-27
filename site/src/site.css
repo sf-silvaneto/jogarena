@@ -256,9 +256,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .ajuda{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .figurinha:active .arte{transform:rotate(0) scale(.985)}
 @media(hover:hover){.figurinha:hover .arte{transform:rotate(0) translateY(-4px)}}
-.vaga{grid-column:span 2}
-.vagas-largas .vaga{grid-column:span 3}
-@media(hover:none) and (pointer:coarse){.so-no-computador{order:1}.vaga{order:2}} /* o que não abre aqui vai para o fim */
+@media(hover:none) and (pointer:coarse){.so-no-computador{order:1}} /* o que não abre aqui vai para o fim */
 .procurar{display:grid;gap:8px;margin-top:16px}
 .procurar .filtros{margin:0}
 .procurar input{width:100%;max-width:420px;min-height:48px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:transparent;color:var(--tinta);font:inherit}
@@ -277,7 +275,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 /* Com muitos jogos, figurinhas menores: quatro por linha no computador e três no tablet. */
 @media(min-width:40.0625em){
   .album .muitos{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .muitos :is(.figurinha,.vaga){grid-column:auto}.muitos .figurinha{gap:14px}
+  .muitos .figurinha{grid-column:auto}.muitos .figurinha{gap:14px}
   .muitos .figurinha h3{font-size:1.375rem}
   .muitos .legenda .tipo{display:block;margin-top:4px;color:var(--suave);font-size:1rem}
   .muitos .legenda .resumo{display:none}
@@ -288,10 +286,6 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 }
 @media(min-width:62.5625em){.album .muitos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:40.0625em) and (max-width:62.5em){.tres .figurinha:nth-child(3){grid-column:1/-1;flex-direction:row}.tres .figurinha:nth-child(3) .arte{flex:0 0 48%;align-self:start}}
-.vaga .arte{display:grid;place-items:center;height:170px;border:2px dashed var(--linha);background:var(--vaga)}
-.vaga .arte img{width:auto;height:112px}
-.vaga .legenda{padding-top:12px}
-.album .em-breve{color:var(--suave);font-weight:700}
 
 /* onde o jogo funciona */
 .selos,.album .selos{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:1rem;font-weight:600;line-height:1.3}
@@ -455,7 +449,7 @@ details p+p{margin-top:10px}
   /* álbum compacto: duas por linha, ou uma quando a letra é grande */
   .album{padding:16px 14px}
   .album ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.4rem),1fr));gap:20px 14px;margin-top:16px}
-  .figurinha,.vaga,.tres .figurinha,.vagas-largas .vaga{grid-column:auto}
+  .figurinha,.tres .figurinha{grid-column:auto}
   .figurinha{gap:12px}
   .figurinha .arte{border-width:5px;border-radius:11px}
   .figurinha h3{font-size:1.5rem}
@@ -468,10 +462,6 @@ details p+p{margin-top:10px}
   .figurinha .botao{overflow-wrap:anywhere}
   .figurinha .ajuda{margin-inline:auto;font-size:0.9375rem}
   .favorito{top:7px;right:7px;width:44px;height:44px}
-  .vaga .arte{height:84px}
-  .vaga .arte img{height:56px;margin-left:22px}
-  .vaga .legenda{padding-top:8px}
-  .album .vaga .legenda p{margin-top:2px;font-size:0.9375rem;line-height:1.3}
   .rodape{grid-template-columns:minmax(0,1fr)}
   .lista,.modos{grid-template-columns:minmax(0,1fr);gap:26px}
   .terras figure,.terras:not(.tres) figure:nth-child(-n+2),.terras.tres figure{grid-column:1/-1}
