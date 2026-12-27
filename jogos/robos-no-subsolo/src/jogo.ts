@@ -204,7 +204,7 @@ async function comecar() {
     $('titulo').textContent = n ? valor(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou a marca de ${valor(META)}.` : `Faltou pouco: são mais ${valor(META - n + 1)} para vencer o desafio. Tente de novo!`)
       : ganhou ? `Você derrotou a Matriarca e parou o núcleo, com ${g.stats.kills} robôs destruídos!` : encerrou ? 'Você encerrou antes da hora. Quando quiser, tente de novo!' : `Você caiu no andar ${g.depth} de ${FLOORS}, com ${g.stats.kills} ${g.stats.kills === 1 ? 'robô destruído' : 'robôs destruídos'}.`;
-    $('recorde').textContent = novo ? 'Novo recorde neste aparelho!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
+    $('recorde').textContent = novo ? 'Novo recorde!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     // Na partida livre, quem caiu do segundo andar em diante pode tentar o mesmo andar, com os pontos que tinha ao chegar nele.
     andarDeNovo.hidden = !!DIA || ganhou || encerrou || g.depth < 2; andarDeNovo.textContent = `Tentar o andar ${g.depth} de novo`;

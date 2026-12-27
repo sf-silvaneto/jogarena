@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #248 | O selo do resultado diz só "Novo recorde!", em todos os jogos |
 | 2026-12-27 | #240 | Décimo segundo jogo, [Kart dos Bichos](jogos/kart-dos-bichos.md): corrida contra sete rivais, com oito bichos, seis objetos e quatro percursos. Os outros sete jogos da lista do dono estão liberados, e os que ele não escolheu, descartados |
 | 2026-12-27 | #242 | Décimo terceiro jogo, [Rali na Chuva](jogos/rali-na-chuva.md): rali visto de dentro do carro, com chuva no vidro, copiloto que avisa as curvas, três lugares e três câmeras |
 | 2026-12-27 | #244 | Décimo quarto jogo, [Robôs no Subsolo](jogos/robos-no-subsolo.md): tiro visto de cima em nove andares, com quatro armas, implantes e três guardiões. O progresso salvo passou a aceitar o dobro do tamanho |

@@ -168,7 +168,7 @@ async function comecar() {
       : encerrou ? (partida.passeio ? 'Fim do passeio. Quando quiser, corra um trecho e some pontos!' : 'Você encerrou antes da chegada. Os pontos de posição, ritmo e direção limpa só entram no fim.')
       : partida.passeio ? 'Você cruzou a serra e chegou ao farol.' : `${partida.lugar === 1 ? 'Você venceu' : `Você chegou em ${partida.lugar}º`}, em ${relogio(partida.tempo)}${partida.batidas ? '' : ', sem bater'}.`;
     { const p = partida.partes; $('soma').hidden = !partida.acabou || partida.passeio; $('soma').innerHTML = ([['Caminho', p.caminho], ['Posição', p.rivais], ['Ritmo', p.ritmo], ['Sem bater', p.limpeza]] as const).map(([n, v]) => `<li>${n}<b>${v}</b></li>`).join(''); }
-    $('recorde').textContent = novo ? 'Novo recorde neste aparelho!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
+    $('recorde').textContent = novo ? 'Novo recorde!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida(ID, n, DIA || null);
     if (!partida.passeio) ranking.oferecer(n); mostrarTelas();
