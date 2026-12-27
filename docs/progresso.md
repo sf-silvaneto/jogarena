@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #230 | Drift na Serra, Samurai Saltador, Resgate no Temporal, Desenhe e Corra e Axolote na Tinta também mais nítidos no celular, com bordas suaves e nitidez que cai e volta sozinha |
 | 2026-12-27 | #228 | Bike na Ladeira, Manobras na Neve e Rasante na Montanha mais nítidos no celular, com bordas suaves; a nitidez cai e volta sozinha, e o molde já traz a regra |
 | 2026-12-27 | #226 | Documentação: análise da nitidez dos jogos no celular e passo a passo para os jogos novos |
 | 2026-12-27 | #224 | Menu do topo volta ao rolar para cima, meta do dia embaixo de cada miniatura, fim do "em teste" no site e textos do ranking, das cartas, dos termos e da privacidade corrigidos |

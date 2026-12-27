@@ -11,10 +11,15 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: a mesma nitidez nos outros jogos (#230)
+- **Decisão:** Drift na Serra, Samurai, Resgate, Desenhe e Axolote seguem a regra da #228. Voo na Costa e Defenda o Fogo ficam como estavam.
+- **Motivo:** o dono pediu para levar a melhoria aos demais, sem esperar o teste em aparelho. O Voo já desenhava 62% da tela, e o Defenda o Fogo tem pontos grandes de propósito.
+- **Consequência:** falta conferir em celular de verdade se os oito jogos andam lisos (#7).
+
 ## 2026-12-27: celular começa nítido e só baixa se pesar (#228)
 - **Decisão:** no celular, o jogo começa com até 1,3 milhão de pontos e bordas suaves. Desce em degraus se não andar liso, volta quando sobra folga e lembra o degrau no aparelho. Vale para Bike, Neve, Rasante e todo jogo novo.
 - **Motivo:** esses três desenhavam 17% dos pontos da tela até em celular bom, e a imagem que caía não voltava. O dono achou a qualidade ruim e aprovou as cinco melhorias do guia.
-- **Consequência:** um celular fraco pode engasgar por alguns segundos na primeira partida, até achar o degrau dele. Os outros jogos esperam o teste em aparelho de verdade (#7).
+- **Consequência:** um celular fraco pode engasgar por alguns segundos na primeira partida, até achar o degrau dele.
 
 ## 2026-12-27: menu que volta ao subir, metas na tira e fim do "em teste" no site (#224)
 - **Decisão:** o menu do topo some ao descer a página e volta quando a pessoa rola um pouco para cima. Cada miniatura da página inicial mostra a meta de hoje e um sinal quando ela já foi vencida. O site não escreve mais "em teste" ao lado de celular e controle.

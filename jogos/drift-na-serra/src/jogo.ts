@@ -23,7 +23,7 @@ import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comu
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../comum/volta.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
-import { criarSubida, LISO } from '../../comum/nitidez.ts';
+import { criarNitidez } from '../../comum/nitidez.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
 
 const TESTE = import.meta.env.MODE === 'teste';
@@ -45,7 +45,7 @@ function semJogo(motivo: string) {
 function comecar() {
   const celular = matchMedia('(pointer:coarse)').matches, calmo = menosMovimento();
   const tela = $<HTMLCanvasElement>('gl');
-  const pintor = new T.WebGLRenderer({ canvas: tela, antialias: !celular, powerPreference: 'high-performance' });
+  const pintor = new T.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' });
   pintor.toneMapping = T.ACESFilmicToneMapping; pintor.toneMappingExposure = 1.12;
   /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
   const pararJogo = (motivo: 'erro' | 'video') => { pintor.setAnimationLoop(null); pararComAviso(motivo, () => { guardarNoMeio(); fase = 'fim'; }); };
@@ -69,25 +69,21 @@ function comecar() {
   const tutorial = criarTutorial('drift-na-serra', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- tamanho e qualidade
-  const limite = Math.min(devicePixelRatio || 1, celular ? 1.5 : 1.75);
-  let escala = 1, alcance = celular ? 430 : 720, media = 16, folga = 0, vfov = 60;
+  // Do melhor ao mais leve: ver jogos/comum/nitidez.ts. O detalhe (sombra e distancia do cenario) sai antes da nitidez.
+  const DEGRAUS = celular
+    ? [{ pontos: 1.3e6, teto: 2, alcance: 430 }, { pontos: 9.5e5, teto: 1.6, alcance: 350 }, { pontos: 6.5e5, teto: 1.25, alcance: 280 }, { pontos: 4.2e5, teto: 1, alcance: 280 }, { pontos: 2.4e5, teto: .8, alcance: 280 }]
+    : [{ pontos: 1e8, teto: 1.75, alcance: 720 }, { pontos: 1e8, teto: 1.75, alcance: 500 }, { pontos: 3e6, teto: 1.4, alcance: 400 }, { pontos: 1.6e6, teto: 1.1, alcance: 280 }, { pontos: 8e5, teto: .9, alcance: 280 }];
+  let vfov = 60;
+  // No computador, a sombra sai no primeiro degrau e so volta na proxima visita.
+  const nitidez = criarNitidez({ ultimo: DEGRAUS.length - 1, topo: celular ? 0 : 1, inicio: 0, aplicar: n => { if (n && sombras) { sombras = false; mundo.sol.castShadow = false; } medir(); }, ...(celular ? { ler: () => ler('drift-na-serra.nitidez'), gravar: (n: string) => gravar('drift-na-serra.nitidez', n) } : {}) });
+  const razao = () => { const d = DEGRAUS[nitidez.nivel]!; return Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(d.pontos / (innerWidth * innerHeight))); };
   function medir() {
-    const l = innerWidth, a = innerHeight, prop = l / a;
-    pintor.setPixelRatio(limite * escala); pintor.setSize(l, a, false);
+    const l = innerWidth, a = innerHeight, prop = l / a, k = razao();
+    pintor.setPixelRatio(k); pintor.setSize(l, a, false);
     cam.aspect = prop; vfov = clamp(2 * Math.atan(Math.tan(37 * Math.PI / 180) / prop) * 180 / Math.PI, 44, 74); cam.fov = vfov; cam.updateProjectionMatrix();
-    fx.altura(a * limite * escala, vfov);
+    fx.altura(a * k, vfov);
   }
   addEventListener('resize', () => { medir(); if (pausado) desenhar(0); }); medir();
-  const subida = criarSubida();
-  function cuidarDoQuadro(ms: number) {
-    media += (Math.min(ms, 100) - media) * .03; folga -= ms;
-    if (folga > 0) return;
-    if (media > 24 && (escala > .6 || alcance > 280 || sombras)) {
-      if (sombras && media > 30) { sombras = false; mundo.sol.castShadow = false; }
-      else if (escala > .6) { escala = Math.max(.6, escala - .15); medir(); } else alcance = 280;
-      folga = 2500; media = 18; subida.caiu();
-    } else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala + .1); medir(); folga = 2500; }
-  }
 
   // --- recados e painel
   let recadoAte = 0;
@@ -266,14 +262,14 @@ function comecar() {
     const v = entre(anterior, car, clamp(sobra / step, 0, 1));
     carro.atualizar(v, relogioGeral); carro.sombra.visible = !sombras; cena.updateMatrixWorld();
     if (!pausado) fx.atualizar(car, carro.rodas, dt);
-    camera(v, dt); mundo.atualizar(cam.position, relogioGeral, alcance);
+    camera(v, dt); mundo.atualizar(cam.position, relogioGeral, DEGRAUS[nitidez.nivel]!.alcance);
     if (sombras) { const s = mundo.sol, x = Math.round(v.x / 2) * 2, z = Math.round(v.z / 2) * 2, y = carro.raiz.position.y; s.target.position.set(x, y, z); s.position.set(x - 66, y + 60, z + 50.4); s.target.updateMatrixWorld(); }
     pintor.render(cena, cam);
   }
 
   let ultimo = 0;
   // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela e a placa de video descansa.
-  const quadro = (agora: number) => { const menu = fase === 'abertura' || fase === 'fim'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); if (pausado) return; desenhar(ms / 1000); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms); };
+  const quadro = (agora: number) => { const menu = fase === 'abertura' || fase === 'fim'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); if (pausado) return; desenhar(ms / 1000); nitidez.quadro(correndo() ? real : 0); };
   if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('drift-na-serra', DIA)}`;
   colorir($('texto'));
@@ -289,7 +285,7 @@ function comecar() {
     avancar, desenhar, ir(s: number) { zerar(s); car.forward = 18; },
     /** Corre sozinho, com ou sem derrapar, pelo mesmo caminho de quem joga. */
     robo(seg: number, derrapar = false) { cmd.entrada = () => robo(derrapar); for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); },
-    estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, media, escala, toque: cmd.toque, quadros: pintor.info.render.frame, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
+    estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, nivel: nitidez.nivel, toque: cmd.toque, quadros: pintor.info.render.frame, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
     foto(giro: number, dist: number, alt: number, mira: number, lado: number) { desenhar(1 / 60); const v = car, a = v.yaw + giro, y = carro.raiz.position.y; cam.position.set(v.x + Math.sin(a) * dist, y + alt, v.z - Math.cos(a) * dist); cam.up.set(0, 1, 0); cam.lookAt(v.x - Math.cos(a) * lado, y + mira, v.z - Math.sin(a) * lado); cam.updateProjectionMatrix(); mundo.atualizar(cam.position, 0, 900); pintor.render(cena, cam); },
     /** O chao tapa o carro, visto da camera? Confere a volta inteira, de tantos em tantos metros. */
     tapados(cada: number) {

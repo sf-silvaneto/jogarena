@@ -18,6 +18,7 @@ import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
+import { criarNitidez } from '../../comum/nitidez.ts';
 import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
@@ -56,7 +57,8 @@ async function comecar() {
   const jogando = () => fase === 'jogo' && !pausado && !partida.acabou, cmd = criarComandos(jogando, () => partida.run.target, x => { partida.run.target = x; });
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
-  // A nitidez se ajusta sozinha ao aparelho: ver visual/resolution.js.
+  // Comeca nitido, desce se pesar, sobe quando sobra folga, e o celular lembra o degrau: ver jogos/comum/nitidez.ts.
+  const nitidez = criarNitidez({ ultimo: mundo.ultimoDegrau, aplicar: n => mundo.nitidez(n), ...(leve ? { ler: () => ler(`${ID}.nitidez`), gravar: (n: string) => gravar(`${ID}.nitidez`, n) } : {}) }); if (nitidez.nivel) mundo.nitidez(nitidez.nivel);
   addEventListener('resize', () => { mundo.resize(); if (pausado) desenhar(); });
   cena.addEventListener('webglcontextlost', () => pausar(true)); cena.addEventListener('webglcontextrestored', () => { mundo.light(); desenhar(); });
 
@@ -201,7 +203,7 @@ async function comecar() {
     const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora;
     avancar(dt, real / 1000); if (pausado || tutorial.aberto) return;
     // Parado na abertura e no resultado, 30 quadros por segundo bastam e poupam a bateria.
-    if (fase !== 'jogo' && (fase === 'abertura' || queda > 1.6) && (par = !par)) return; desenhar();
+    if (fase !== 'jogo' && (fase === 'abertura' || queda > 1.6) && (par = !par)) return; desenhar(); nitidez.quadro(jogando() ? real : 0);
   };
   /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
   const pararJogo = () => { cancelAnimationFrame(andando); andando = -1; pararComAviso('erro', () => { guardarNoMeio(); fase = 'fim'; som.pause(); }); };

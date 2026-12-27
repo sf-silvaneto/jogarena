@@ -17,11 +17,11 @@ Tamanho desenhado em uma tela de 390x844 com 3 pontos, simulada no Chrome do com
 | Jogo | Desenha | Parte da tela | Suaviza bordas | Volta a subir | Avaliação |
 | --- | --- | --- | --- | --- | --- |
 | Voo na Costa | 920x1990 | 62% | Sim | Sim | Boa |
-| Resgate no Temporal | 680x1471 | 34% | Sim | Sim | Aceitável |
-| Axolote na Tinta | 663x1434 | 32% | Não | Sim | Aceitável, falta suavizar |
-| Desenhe e Corra | 513x1111 | 19% | Sim | Sim | Baixa; sobe em aparelho que mede bem |
-| Drift na Serra | 497x1076 | 18% | Não | Sim | Baixa |
-| Samurai Saltador | 491x1063 | 18% | Sim | Sim | Baixa |
+| Resgate no Temporal | 680x1471 | 34% | Sim | Sim | Aceitável; corrigido na #230 |
+| Axolote na Tinta | 663x1434 | 32% | Não | Sim | Aceitável, falta suavizar; corrigido na #230 |
+| Desenhe e Corra | 513x1111 | 19% | Sim | Sim | Baixa; sobe em aparelho que mede bem; corrigido na #230 |
+| Drift na Serra | 497x1076 | 18% | Não | Sim | Baixa; corrigido na #230 |
+| Samurai Saltador | 491x1063 | 18% | Sim | Sim | Baixa; corrigido na #230 |
 | Bike na Ladeira | 488x1055 | 17% | Não | **Não** | Ruim; corrigido na #228 |
 | Manobras na Neve | 488x1055 | 17% | Não | **Não** | Ruim; corrigido na #228 |
 | Rasante na Montanha | 488x1055 | 17% | Sim | **Não** | Ruim; corrigido na #228 |
@@ -31,11 +31,11 @@ Drift no Lago só abre no computador e ficou fora. Drift na Serra e Samurai esta
 
 Falta medir em aparelho de verdade (#7): o computador mostra a nitidez, mas não diz se o celular aguenta.
 
-Desde a #228, Bike, Neve e Rasante começam em 775x1677 (44% da tela), com bordas suavizadas.
+Desde a #228 (Bike, Neve e Rasante) e a #230 (Resgate, Axolote, Desenhe, Drift na Serra e Samurai), esses oito jogos começam em 775x1677 ou mais (44% da tela), com bordas suavizadas. O Desenhe e Corra varia mais: ele mede o aparelho antes da corrida e pode começar menor em celular fraco.
 
 ## A regra
 
-Aplicada em Bike, Neve e Rasante, e já pronta no molde dos jogos novos (`criarNitidez`, em `jogos/comum/nitidez.ts`). Os outros jogos continuam com o ajuste antigo até o dono testar estes três no celular.
+Já pronta no molde dos jogos novos (`criarNitidez`, em `jogos/comum/nitidez.ts`) e usada em Bike, Neve, Rasante, Drift na Serra, Samurai e Axolote. Dois jogos seguem a mesma ideia com controle próprio: o Resgate no Temporal, que também poupa o processador, e o Desenhe e Corra (`src/motor/render/governor.ts`). Voo na Costa já era nítido, e o Defenda o Fogo tem pontos grandes de propósito: os dois ficaram como estavam.
 
 1. **Começar melhor e deixar cair.** Teto de 2 pontos no celular, com limite de cerca de 1,3 milhão de pontos no total (perto de 780x1688). Aparelho fraco desce sozinho.
 2. **Ignorar o começo.** Não medir nos primeiros 3 segundos: a carga engasga e não diz nada sobre o aparelho.
