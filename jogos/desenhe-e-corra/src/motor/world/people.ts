@@ -49,17 +49,24 @@ vec4 body(vec3 p){
   else if(t>4.5) hair=max(ell(q-vec3(0.,.0,-.015),vec3(.112,.145,.122)),min(q.z-.05,.078-q.y));
   if(F.y>3.5&&F.y<4.5){ vec3 b=abs(p-vec3(0.,hy+.005,ch.z+.375))-vec3(.075,.038,.004); shoe=min(shoe,length(max(b,0.))+min(max(b.x,max(b.y,b.z)),0.)-.004); }
   return vec4(torso, min(leg,shoe-.0), min(head,hand), hair); }
-float map(vec3 p){ vec4 d=body(p); return min(min(d.x,d.y),min(d.z,d.w)); }
-void main(){ vec2 g=vUv*vec2(${COLS}.,${ROWS}.), c=floor(g), f=fract(g); float yaw=(c.y-3.)*${STEP}; int k=int(c.x); F=uFig[k]; sd=float(k)*3.7+1.;
+// body() e chamado em um lugar so. Com cada etapa chamando por conta propria, o Windows levava segundos para preparar este programa, e a pagina parava.
+void main(){ vec2 g=vUv*vec2(12.,7.), c=floor(g), f=fract(g); float yaw=(c.y-3.)*0.5; int k=int(c.x); F=uFig[k]; sd=float(k)*3.7+1.;
   vec2 xy=vec2((f.x-.5)*1.2,f.y*2.1-.04); float cs=cos(yaw), sn=sin(yaw); mat3 R=mat3(cs,0.,-sn, 0.,1.,0., sn,0.,cs); // columns: view axes in the figure's own space
-  float px=1.2/${CW}., t=0., dm=1e3, d=0.; vec3 ro=vec3(xy,1.2), p;
-  for(int i=0;i<72;i++){ p=R*vec3(xy,1.2-t); d=map(p); dm=min(dm,d); if(d<.0015||t>2.4) break; t+=d*.8; }
-  float cov=clamp(.5-dm/px+.35,0.,1.); if(cov<=0.){ oMask=vec4(0.); oNorm=vec4(0.); return; }
-  if(d>=.0015){ t=1.2; float best=1e3, tb=1.2, s=.4; for(int i=0;i<40;i++){ float e=map(R*vec3(xy,1.2-s)); if(e<best){ best=e; tb=s; } s+=.04; } p=R*vec3(xy,1.2-tb); } // rim pixels borrow the nearest surface
-  vec2 e=vec2(.004,0.); vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
-  vec4 b=body(p); float m=min(min(b.x,b.y),min(b.z,b.w)); vec4 mask=b.x<=m?vec4(1,0,0,0):b.y<=m?vec4(0,1,0,0):b.z<=m?vec4(0,0,1,0):vec4(0,0,0,1);
-  float cloth=mask.x+mask.y; vec3 fq=p*vec3(11.,17.,11.)+sd; vec3 fold=vec3(vn(fq+vec3(.2,0.,0.))-vn(fq),vn(fq+vec3(0.,.2,0.))-vn(fq),vn(fq+vec3(0.,0.,.2))-vn(fq)); n=normalize(n+fold*(cloth*1.5+mask.w*.9));
-  float ao=0., wt=1.; for(int i=1;i<=4;i++){ float h=.035*float(i*i)*.55; ao+=wt*max(h-map(p+n*h),0.)/h; wt*=.75; } ao=clamp(1.-ao*.42,.15,1.);
+  float px=1.2/128., t=0., dm=1e3, best=1e3, tb=1.2, cov=0., ao=0., wt=1., h=0.; vec3 P=R*vec3(xy,1.2), p=P, n=vec3(0.); vec4 mask=vec4(0.); int step_=0, j=0;
+  for(int i=0;i<130;i++){ vec4 b=body(P); float d=min(min(b.x,b.y),min(b.z,b.w));
+    if(step_==0){ dm=min(dm,d); bool hit=d<.0015;                                          // march to the surface
+      if(hit||t>2.4||j==71){ cov=clamp(.5-dm/px+.35,0.,1.); if(cov<=0.) break; j=0; if(hit){ p=P; step_=2; P=p+vec3(.004,0.,0.); } else { step_=1; P=R*vec3(xy,.8); } }
+      else { t+=d*.8; j++; P=R*vec3(xy,1.2-t); } }
+    else if(step_==1){ float s=.4+.04*float(j); if(d<best){ best=d; tb=s; } j++;           // rim pixels borrow the nearest surface
+      if(j==40){ p=R*vec3(xy,1.2-tb); j=0; step_=2; P=p+vec3(.004,0.,0.); } else P=R*vec3(xy,1.2-s-.04); }
+    else if(step_==2){ float w=j<3?1.:-1.; int q=j<3?j:j-3; vec3 ax=vec3(q==0?1.:0.,q==1?1.:0.,q==2?1.:0.); n+=ax*w*d; j++; // normal
+      if(j==6){ n=normalize(n); step_=3; P=p; } else { w=j<3?1.:-1.; q=j<3?j:j-3; P=p+w*.004*vec3(q==0?1.:0.,q==1?1.:0.,q==2?1.:0.); } }
+    else if(step_==3){ mask=b.x<=d?vec4(1,0,0,0):b.y<=d?vec4(0,1,0,0):b.z<=d?vec4(0,0,1,0):vec4(0,0,0,1);
+    float cloth=mask.x+mask.y; vec3 fq=p*vec3(11.,17.,11.)+sd; vec3 fold=vec3(vn(fq+vec3(.2,0.,0.))-vn(fq),vn(fq+vec3(0.,.2,0.))-vn(fq),vn(fq+vec3(0.,0.,.2))-vn(fq)); n=normalize(n+fold*(cloth*1.5+mask.w*.9));
+      j=1; h=.035*.55; step_=4; P=p+n*h; }
+    else { ao+=wt*max(h-d,0.)/h; wt*=.75; j++; if(j>4) break; h=.035*float(j*j)*.55; P=p+n*h; } }
+  if(cov<=0.){ oMask=vec4(0.); oNorm=vec4(0.); return; }
+  ao=clamp(1.-ao*.42,.15,1.);
   float sh=ao*(.88+.24*vn(p*vec3(31.,23.,31.))); float hy=mix(.93,.52,F.x)+.735;
   if(mask.x>.5){ float a=h1(sd+21.); if(a<.1) sh*=.72+.5*step(.5,fract(p.y*14.)); else if(a<.3) sh*=p.y>hy-.38?1.1:.66; else if(a<.6) sh*=abs(p.x)<.012?.45:1.; else if(a<.75) sh*=length(p.xy-vec2(0.,hy-.36))<.06?.5:1.; } // stripes, a yoke, a zip, a printed front
   if(mask.y>.5&&p.y<.13) sh*=.32; if(mask.y>.5&&p.y>hy-.1) sh*=.12; if(mask.w>.5) sh*=.7+.6*vn(vec3(p.x*70.,p.y*9.,p.z*70.));

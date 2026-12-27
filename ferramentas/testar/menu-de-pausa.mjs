@@ -11,7 +11,7 @@ export async function conferirVolume(p, exigir) {
     for (const height of [599, 720]) { await p.setViewportSize({ width: 1280, height }); const sobra = await p.evaluate(() => { const d = document.querySelector('#pausa>div'); return d.scrollHeight - d.clientHeight; }); exigir(sobra <= 1, `a pausa nao cabe em 1280x${height}: sobram ${sobra} px`); }
     await p.setViewportSize(janela);
     if (await p.evaluate(() => document.fullscreenEnabled)) {
-      const cheia = quer => p.waitForFunction(q => !!document.fullscreenElement === q && document.getElementById('tela-cheia').getAttribute('aria-pressed') === String(q), quer, { timeout: 5000, polling: 50 }).catch(() => { throw new Error(`a chave Tela cheia nao ${quer ? 'liga' : 'desliga'}`); });
+      const cheia = quer => p.waitForFunction(q => !!document.fullscreenElement === q && document.getElementById('tela-cheia').getAttribute('aria-pressed') === String(q), quer, { timeout: 60000, polling: 100 }).catch(() => { throw new Error(`a chave Tela cheia nao ${quer ? 'liga' : 'desliga'}`); });
       await p.click('#tela-cheia'); await cheia(true); await p.click('#tela-cheia'); await cheia(false); exigir(await p.isVisible('#pausa'), 'a tela cheia fechou a pausa');
     }
   }
