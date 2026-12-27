@@ -69,21 +69,23 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 | --- | --- | --- | --- |
 | 1 | Continuar | `continuar` | Amarelo, já escolhido ao abrir |
 | 2 | Recomeçar | `recomecar` | |
-| 3 | Encerrar | `encerrar` | Troca para "Encerrar mesmo?" e só encerra no segundo toque |
+| 3 | Encerrar | `encerrar` | Troca para "Encerrar mesmo?" e só encerra no segundo toque. A pergunta fica até a pessoa ir para outro item |
 | 4 | Como jogar | `como-pausa` | Volta para a pausa ao fechar |
 | 5 | Sair para a Jogarena | `sair` | |
 | 6 | Som de 0 a 100%, começando em 50% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
-| 7 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
+| 7 | Tela cheia | `tela-cheia` | Já vem pronta. Some onde o navegador não permite, como no iPhone. Sair dela com Esc pausa a partida |
+| 8 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
 
 - Abre com Esc, P, Start, botão na tela, troca de aba e controle que desconecta. Esc de novo fecha.
 - Mostra a situação da partida e a meta (`mostrarEstado`, `linhaDaMeta`).
 - No rodapé, em letra pequena, o que acontece com os pontos se a pessoa sair.
+- Em janela baixa de computador (até 760 px), as opções vão para uma segunda coluna. Tudo cabe sem rolar em 1280x599.
 - Setas, mouse e controle andam pelos itens (`setasNasTelas`).
 - `conferirMenu` e `conferirVolume`, em `ferramentas/testar/menu-de-pausa.mjs`, testam tudo isso. Chame os dois no teste do jogo.
 
 ### Resultado (`#tela` ou `#fim`)
 
-Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Voltar à Jogarena do outro. O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
+Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Voltar à Jogarena do outro. O recorde tem linha própria (`recorde`): "Novo recorde neste aparelho!" ou "Seu recorde". O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
 
 ### Quando algo dá errado
 

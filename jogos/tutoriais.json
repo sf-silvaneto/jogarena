@@ -1,7 +1,7 @@
 {
   "defenda-o-fogo": {
     "primeira": "Construa torres ao lado da estrada para derrubar os monstros antes que eles cheguem ao fogo.",
-    "essenciais": ["Toque na base", "Arraste", "Clique", "Espaço", "Direcional", "A ou ✕", "Y ou △"],
+    "essenciais": ["Toque na base", "Arraste", "Clique", "Setas e Enter", "Espaço", "Direcional", "A ou ✕", "Y ou △"],
     "resumo": "Os monstros seguem a estrada até o fogo, e as suas torres precisam pará-los no caminho. Cada onda vem mais forte. O fogo começa com 20 de vida, e a partida acaba quando ele apaga. O jogo não tem fim: depois da quinta terra, elas voltam mais difíceis.",
     "passos": [
       ["Construa", "Escolha uma base ao lado da estrada e uma torre. Você começa com 300 de ouro."],
@@ -63,7 +63,7 @@
     }
   },
   "desenhe-e-corra": {
-    "primeira": "Cada rival que chega atrás de você vale 1.000 pontos. Freie antes das curvas.",
+    "primeira": "No desafio, a pista vem pronta; na partida livre, você desenha a sua. Freie antes das curvas: cada rival atrás de você vale 1.000 pontos.",
     "essenciais": ["Arrastar à esquerda", "Acelerar e Frear", "← → ou A D", "↑ ou W", "↓ ou S", "Analógico esquerdo", "RT ou R2", "LT ou L2"],
     "resumo": "Desenhe uma volta fechada no papel, e ela vira uma pista. Depois, corra nela contra os rivais.",
     "passos": [
@@ -79,7 +79,7 @@
     }
   },
   "samurai-saltador": {
-    "primeira": "Ele pula sozinho: leve até o próximo bambu e solte para cair em cima.",
+    "primeira": "Ele pula sozinho: leve até o próximo bambu e solte para cair em cima. Você tem 2 minutos e meio.",
     "essenciais": ["Lado esquerdo", "Pulo alto", "Cortar", "WASD ou setas", "Espaço", "Shift ou clique", "Analógico ou direcional", "A ou ✕", "X ou □"],
     "resumo": "O samurai pula sem parar. Você escolhe a direção para ele cair sempre em cima de um bambu.",
     "passos": [
@@ -89,9 +89,9 @@
       ["Passe pelas bandeiras.", "Elas são os pontos de retorno. Quem cai na água volta à última, e o relógio não para."]
     ],
     "comandos": {
-      "toque": [["Lado esquerdo", "Leva o samurai"], ["Pulo alto", "Segure para subir mais"], ["Cortar", "Cercas e lanternas"], ["Botão de pausa", "Pausa e ajusta o som"]],
-      "teclado": [["WASD ou setas", "Levam o samurai"], ["Espaço", "Segure para subir mais"], ["Shift ou clique", "Cercas e lanternas"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico ou direcional", "Leva o samurai"], ["A ou ✕", "Segure para subir mais"], ["X ou □", "Cercas e lanternas"], ["Start ou Options", "Pausa"]]
+      "toque": [["Lado esquerdo", "Leva o samurai"], ["Pulo alto", "Segure para subir mais"], ["Cortar", "Corta cercas e lanternas"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["WASD ou setas", "Levam o samurai"], ["Espaço", "Segure para subir mais"], ["Shift ou clique", "Corta cercas e lanternas"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico ou direcional", "Leva o samurai"], ["A ou ✕", "Segure para subir mais"], ["X ou □", "Corta cercas e lanternas"], ["Start ou Options", "Pausa"]]
     }
   },
   "voo-na-costa": {

@@ -151,7 +151,7 @@ export function makeInk(course){
   banner('course',scarlet,()=>{
     tic(4,9,16,41,cream)
     tic(420,110,16,41,yellow)
-    type('DESCENSO',256,63,340,56,cream,.13)
+    type('DESCIDA',256,63,340,56,cream,.13)
     type('U R B A N O',256,112,229,26,blue,.13)
   })
   banner('rider',cream,()=>{

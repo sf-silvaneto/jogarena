@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: tela cheia na pausa e menu em duas colunas (#222)
+- **Decisão:** a chave Tela cheia fica no menu do Esc de todos os jogos, e não na partida. Em janela baixa de computador, o som e as opções vão para uma segunda coluna. O convite para o WhatsApp continua sem aviso para crianças no resultado.
+- **Motivo:** em telas de 600 px de altura, o som ficava escondido embaixo. O dono escolheu as duas mudanças e dispensou o aviso no resultado, porque ele já está nas dúvidas da página inicial.
+- **Consequência:** o Esc que sai da tela cheia também pausa, porque o navegador não repassa a tecla ao jogo.
+
 ## 2026-12-27: três estrelas por dia e missões na partida livre (#208)
 - **Decisão:** o desafio de cada jogo passa a ter três estrelas: a meta que dá a carta, um feito que muda a cada dia e uma marca difícil. A partida livre ganha de 11 a 12 missões, três abertas por vez. Sobem as metas do Defenda o Fogo, dos dois drifts, do Resgate, do Voo, da Bike e das Manobras.
 - **Motivo:** o desafio era um número só, repetido a cada quatro dias, e a partida livre não tinha objetivo. O dono achou fácil e ralo.

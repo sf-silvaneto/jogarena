@@ -5,6 +5,16 @@ export const lerMenu = p => p.evaluate(() => { const l = [...document.querySelec
 const seta = p => p.evaluate(() => ['body', 'canvas', '#pausar', '#continuar'].map(s => getComputedStyle(document.querySelector(s)).cursor));
 /** O volume vai de 0 a 100%, pelo teclado e pelo toque; o zero desliga, e a tecla M volta ao de antes. Com a pausa aberta. */
 export async function conferirVolume(p, exigir) {
+  // Computador com janela baixa: o som e as opcoes cabem sem rolar. A tela cheia liga e desliga pela chave, sem sair da pausa.
+  const janela = p.viewportSize();
+  if (janela.width >= 900) {
+    for (const height of [599, 720]) { await p.setViewportSize({ width: 1280, height }); const sobra = await p.evaluate(() => { const d = document.querySelector('#pausa>div'); return d.scrollHeight - d.clientHeight; }); exigir(sobra <= 1, `a pausa nao cabe em 1280x${height}: sobram ${sobra} px`); }
+    await p.setViewportSize(janela);
+    if (await p.evaluate(() => document.fullscreenEnabled)) {
+      const cheia = quer => p.waitForFunction(q => !!document.fullscreenElement === q && document.getElementById('tela-cheia').getAttribute('aria-pressed') === String(q), quer, { timeout: 5000, polling: 50 }).catch(() => { throw new Error(`a chave Tela cheia nao ${quer ? 'liga' : 'desliga'}`); });
+      await p.click('#tela-cheia'); await cheia(true); await p.click('#tela-cheia'); await cheia(false); exigir(await p.isVisible('#pausa'), 'a tela cheia fechou a pausa');
+    }
+  }
   const ler = () => p.evaluate(() => [document.getElementById('volume').value, document.getElementById('volume-valor').textContent, document.getElementById('som').getAttribute('aria-pressed'), document.getElementById('volume-inicio').value, localStorage.getItem('jogarena.volume'), localStorage.getItem('jogarena.mudo')].join());
   const ver = async (certo, quando) => { const v = await ler(); exigir(v === certo, `volume ${quando}: esperava ${certo}, veio ${v}`); };
   await p.focus('#volume'); await p.keyboard.press('Home'); await p.keyboard.press('End'); await ver('100,100%,true,100,100,0', 'no fim'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await ver('90,90%,true,90,90,0', 'com a seta');
