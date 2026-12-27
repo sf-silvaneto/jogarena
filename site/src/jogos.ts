@@ -41,12 +41,14 @@ export interface Procura {
 export const semProcura: Procura = { aparelho: null, tipo: null, busca: '' };
 const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-/** O que o álbum mostra. `naFrente` são os jogos que vêm primeiro. */
-export function montarAlbum(todos: JogoPronto[], favoritos: string[], naFrente: string[], { aparelho, tipo, busca }: Procura) {
+/** O lugar de um jogo na lista: os favoritos na frente, o mais novo primeiro, e os outros na ordem de sempre. */
+export const lugarDoFavorito = (favoritos: string[], id: string) => { const i = favoritos.lastIndexOf(id); return i < 0 ? favoritos.length : favoritos.length - 1 - i; };
+/** O que o álbum mostra, com os favoritos primeiro. */
+export function montarAlbum(todos: JogoPronto[], favoritos: string[], { aparelho, tipo, busca }: Procura) {
   const procura = simples(busca), achou = (...textos: string[]) => simples(textos.join(' ')).includes(procura);
   return todos
     .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
-    .sort((a, b) => Number(naFrente.includes(b.id)) - Number(naFrente.includes(a.id)));
+    .sort((a, b) => lugarDoFavorito(favoritos, a.id) - lugarDoFavorito(favoritos, b.id));
 }
 
 /** A arte em dois tamanhos: o navegador baixa a grande (2560 px) só em tela grande ou muito nítida. */

@@ -1,27 +1,24 @@
 import { Par, Realce } from './Realce';
-import { useState } from 'react';
-import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardados';
+import { useRef, useState } from 'react';
+import { Coracao, useDeslizar } from './Favoritos';
+import { useFavoritos } from './guardados';
 import { useGuardado } from './desafio';
 import { useJogar } from './hoje';
 import { categorias, prontos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
 import { Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
-function Figurinha({ jogo, favoritos, abrir }: { jogo: JogoPronto; favoritos: string[]; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
-  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, [recado, setRecado] = useState(''), frases = jogo.resumo.split(/(?<=\.) /);
+function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
+  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, frases = jogo.resumo.split(/(?<=\.) /);
   const { video, mostrar, parar } = useTrailer(jogo.id);
-  const favoritar = () => { setRecado(favoritos.includes(jogo.id) ? 'Saiu dos favoritos' : 'Vem primeiro na próxima visita'); alternarFavorito(favoritos, jogo.id); };
   return (
     <li className={jogo.onde.celular ? 'figurinha' : 'figurinha so-no-computador'} onPointerEnter={e => { if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <div className="arte">
         <img src={jogo.imagem} alt="" width={1000} height={750} loading="lazy" />
         {video}
         <Selos onde={jogo.onde} soIcone />
-        <p className="recado-favorito" role="status">{recado && <span key={recado}>{recado}</span>}</p>
       </div>
-      <button type="button" className="favorito" aria-pressed={favoritos.includes(jogo.id)} aria-label={`${jogo.nome} nos favoritos`} title="Favorito" onClick={favoritar}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5L4.3 13a5 5 0 0 1 7-7.1l.7.7.7-.7a5 5 0 0 1 7 7.1z" /></svg>
-      </button>
+      <Coracao jogo={jogo} classe="favorito" />
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
         <p className="tipo">{jogo.genero}</p>
@@ -61,8 +58,9 @@ function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Proc
 }
 
 export function Album() {
-  const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), naFrente = useFavoritosDaChegada(), jogar = useJogar();
-  const lista = montarAlbum(prontos, favoritos, naFrente, procura), total = lista.length;
+  const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), jogar = useJogar(), ul = useRef<HTMLUListElement>(null);
+  const lista = montarAlbum(prontos, favoritos, procura), total = lista.length;
+  useDeslizar(ul, favoritos);
   return (
     <section className="album" aria-labelledby="album">
       <h2 id="album"><Realce texto="Álbum de *jogos*" /></h2>
@@ -75,8 +73,8 @@ export function Album() {
         </div>
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
-      <ul role="list" className={muitosJogos ? 'muitos' : lista.length % 3 === 0 ? 'tres' : undefined}>
-        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} favoritos={favoritos} abrir={jogar(jogo)} />)}
+      <ul role="list" ref={ul} className={muitosJogos ? 'muitos' : lista.length % 3 === 0 ? 'tres' : undefined}>
+        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} abrir={jogar(jogo)} />)}
       </ul>
     </section>
   );

@@ -19,18 +19,22 @@ const separar = (texto: string) => texto.split(',').filter(Boolean);
 export function useFavoritos(): string[] {
   return separar(useGuardado(FAVORITOS));
 }
-/** Os favoritos de quando a página abriu. A ordem do álbum segue estes, para o jogo não fugir da tela ao tocar no coração. */
+/** Os favoritos de quando a página abriu. O jogo em destaque sai destes, para o palco não trocar ao tocar no coração. */
 export function useFavoritosDaChegada(): string[] {
   const [chegada, setChegada] = useState<string[]>([]);
   useEffect(() => setChegada(separar(ler(FAVORITOS))), []);
   return chegada;
 }
-export function alternarFavorito(atuais: string[], id: string): void {
+export const alternarFavorito = (atuais: string[], id: string) => guardarFavoritos(atuais.includes(id) ? atuais.filter(f => f !== id) : [...atuais, id]);
+/** Falso quando o navegador não deixa guardar. */
+export function guardarFavoritos(lista: string[]): boolean {
+  let guardou = true;
   try {
-    localStorage.setItem(FAVORITOS, (atuais.includes(id) ? atuais.filter(f => f !== id) : [...atuais, id]).join(','));
+    localStorage.setItem(FAVORITOS, lista.join(','));
     localStorage.setItem('jogarena.favoritos-em', String(Math.floor(Date.now() / 1000)));
   } catch {
-    // aba anônima: não há onde guardar
+    guardou = false; // aba anônima: não há onde guardar
   }
   window.dispatchEvent(new Event('jogarena:guardado'));
+  return guardou;
 }

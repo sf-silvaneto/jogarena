@@ -1,15 +1,16 @@
 // O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/comum/telas.css).
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
 import { Par, Realce } from './Realce';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
 import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
 import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
 import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
-import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
+import { AvisoDeFavorito, Coracao, useDeslizar } from './Favoritos';
+import { useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
-import { tamanhosDaArte, type JogoPronto } from './jogos';
+import { lugarDoFavorito, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Selos, lerAparelhos } from './Selos';
 import { useTrailer } from './Trailer';
@@ -48,10 +49,8 @@ function Andamento({ id, dia }: { id: Jogo; dia: number | null }) {
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   const { vale, ganhou } = useCarta(id, dia);
-  const favoritos = useFavoritos(), favorito = favoritos.includes(id), [recado, setRecado] = useState('');
   const oQueFez = `${REGRAS[id].verbo[1]} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
-  const favoritar = () => { setRecado(favorito ? 'Saiu dos favoritos' : 'Agora vem primeiro na lista de jogos'); alternarFavorito(favoritos, id); };
   return (
     <div className={jogo.onde.celular ? 'painel' : 'painel so-no-computador'}>
       <h1>Jogue grátis e desafie seus amigos</h1>
@@ -73,10 +72,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Partida livre<span className="so-leitor"> de {jogo.nome}</span></a>
         <a href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
-        <button type="button" className="favorito" data-ligado={favorito || undefined} aria-label={favorito ? `Tirar ${jogo.nome} dos favoritos` : `Pôr ${jogo.nome} nos favoritos`} title={favorito ? 'Tirar dos favoritos' : 'Pôr nos favoritos'} onClick={favoritar}>
-          <Coracao />
-        </button>
-        <span className="recado-favorito" role="status">{recado}</span>
+        <Coracao jogo={jogo} classe="favorito" />
       </div>
       <Andamento id={id} dia={dia} />
       {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
@@ -85,15 +81,13 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   );
 }
 
-const Coracao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5L4.3 13a5 5 0 0 1 7-7.1l.7.7.7-.7a5 5 0 0 1 7 7.1z" /></svg>;
 const Seta = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>;
 
-function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; dia: number | null; ligada: boolean; escolher: () => void; avisar: (texto: string) => void }) {
+function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: number | null; ligada: boolean; escolher: () => void }) {
   const { venceu } = useHoje(jogo, dia), favoritos = useFavoritos(), favorito = favoritos.includes(jogo.id);
   const { video, mostrar, parar } = useTrailer(jogo.id);
   // A arte grande começa a baixar quando o dedo ou o mouse chega perto.
   const adiantar = () => { const i = new Image(), capa = capaDe(jogo); if (matchMedia('(max-width:40em)').matches) i.src = `${capa}-celular.webp`; else { i.sizes = '100vw'; i.srcset = tamanhosDaArte(capa); } };
-  const favoritar = () => { avisar(favorito ? `${jogo.nome} saiu dos favoritos.` : `${jogo.nome} agora vem primeiro na lista de jogos.`); alternarFavorito(favoritos, jogo.id); };
   return (
     <li className={jogo.onde.celular ? undefined : 'so-no-computador'} onPointerEnter={e => { adiantar(); if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <button type="button" aria-pressed={ligada} onClick={escolher} onFocus={e => { adiantar(); if (e.currentTarget.matches(':focus-visible')) mostrar(); }} onBlur={parar}>
@@ -106,24 +100,27 @@ function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; di
         <span className="nome" translate="no">{jogo.nome}</span>
         <span className="tipo">{jogo.genero}{venceu && <span className="so-leitor">, desafio vencido</span>}{favorito && <span className="so-leitor">, favorito</span>}</span>
       </button>
-      <button type="button" className="coracao" data-ligado={favorito || undefined} aria-label={favorito ? `Tirar ${jogo.nome} dos favoritos` : `Pôr ${jogo.nome} nos favoritos`} title={favorito ? 'Tirar dos favoritos' : 'Pôr nos favoritos'} onClick={favoritar}><Coracao /></button>
+      <Coracao jogo={jogo} classe="coracao" />
     </li>
   );
 }
 
 export function Palco() {
-  const { toque, dia, faltam, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), [recado, avisar] = useState(''), palco = useRef<HTMLElement>(null), tira = useRef<HTMLUListElement>(null);
+  const { toque, dia, faltam, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), favoritos = useFavoritos(), palco = useRef<HTMLElement>(null), tira = useRef<HTMLUListElement>(null);
   // Começa pelo favorito que ainda falta vencer; sem favorito, pelo próximo desafio.
   const jogo = escolhido ?? faltam.find(j => naFrente.includes(j.id)) ?? proximo, capa = capaDe(jogo);
   // O favorito vem primeiro, e o que não abre neste aparelho, por último: na tela e para quem usa teclado ou leitor.
-  const peso = (j: JogoPronto) => (toque && !j.onde.celular ? 2 : naFrente.includes(j.id) ? 0 : 1);
-  const elenco = [...provas].sort((a, b) => peso(a) - peso(b)), ordem = elenco.map(j => j.id).join();
-  // A tira do celular volta ao começo quando a ordem muda, e a miniatura escolhida fica sempre à vista.
-  useEffect(() => { if (tira.current) tira.current.scrollLeft = 0; }, [ordem]);
-  useEffect(() => {
+  const peso = (j: JogoPronto) => (toque && !j.onde.celular ? 100 : 0) + lugarDoFavorito(favoritos, j.id);
+  const elenco = [...provas].sort((a, b) => peso(a) - peso(b));
+  // A tira volta ao começo quando entra um favorito, e a miniatura escolhida fica sempre à vista.
+  useLayoutEffect(() => { tira.current?.scrollTo({ left: 0 }); }, [toque]);
+  const quantos = useRef(0);
+  useLayoutEffect(() => { if (favoritos.length > quantos.current) tira.current?.scrollTo({ left: 0 }); quantos.current = favoritos.length; }, [favoritos.length]);
+  useDeslizar(tira, favoritos);
+  useLayoutEffect(() => {
     const u = tira.current, r = u?.querySelector('[aria-pressed=true]')?.getBoundingClientRect(), c = u?.getBoundingClientRect();
     if (u && r && c && (r.left < c.left || r.right > c.right)) u.scrollLeft += r.left - c.left - 20;
-  }, [ordem, jogo.id]);
+  }, [jogo.id]);
   // As setas correm quase uma tela de miniaturas e se apagam no fim de cada lado.
   const [pontas, setPontas] = useState({ inicio: true, fim: false });
   const medir = () => { const u = tira.current; if (!u) return; const inicio = u.scrollLeft < 8, fim = u.scrollLeft + u.clientWidth > u.scrollWidth - 8; setPontas(p => (p.inicio === inicio && p.fim === fim ? p : { inicio, fim })); };
@@ -155,10 +152,10 @@ export function Palco() {
             <button type="button" aria-label="Avançar na lista de jogos" aria-disabled={pontas.fim} onClick={() => correr(1)}><Seta /></button>
           </div>
         </div>
-        <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} avisar={avisar} />)}</ul>
-        <p className="recado-da-lista" role="status">{recado}</p>
+        <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} />)}</ul>
         <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um: {provas.map(j => <a key={j.id} href={j.detalhes}>{j.nome}</a>)}</p></noscript>
       </section>
+      <AvisoDeFavorito />
     </>
   );
 }
