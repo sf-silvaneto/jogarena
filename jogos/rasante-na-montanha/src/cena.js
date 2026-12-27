@@ -18,8 +18,8 @@ import { fixedCamera } from './mundo/tripod.js';
 import { createUndergrowth } from './mundo/undergrowth.js';
 import { createWater } from './mundo/water.js';
 
-/** qualidade: o detalhe do cenario. pixels: teto de pontos desenhados. teto: nitidez maxima em relacao a tela. */
-const NIVEIS = [{ qualidade: 1, pixels: 2100000, teto: 1.5 }, { qualidade: 0, pixels: 1150000, teto: 1.25 }, { qualidade: 0, pixels: 720000, teto: 1 }, { qualidade: 0, pixels: 420000, teto: .75 }];
+/** O primeiro e do computador; o celular comeca no segundo. Ao pesar, sai primeiro o detalhe e so depois a nitidez. qualidade: o detalhe do cenario. pixels: teto de pontos desenhados. teto: nitidez maxima em relacao a tela. */
+export const NIVEIS = [{ qualidade: 1, pixels: 2100000, teto: 1.5 }, { qualidade: 0, pixels: 1300000, teto: 2 }, { qualidade: 0, pixels: 950000, teto: 1.6 }, { qualidade: 0, pixels: 650000, teto: 1.25 }, { qualidade: 0, pixels: 420000, teto: 1 }, { qualidade: 0, pixels: 240000, teto: .8 }];
 const CORES = [[.82, .02, .015], [1, .42, .004], [.01, .16, .9], [.02, .42, .06], [.62, .03, .4]];
 
 /** Um aro para voar por dentro: a faixa colorida entre duas bordas claras. */
@@ -81,9 +81,8 @@ export function criarCena(canvas, gl, leve, balanco, mundo, pronto) {
     },
     recuar(x) { desvio = Number(x); deslocar(); },
     enquadrar(r) { recorte = r; deslocar(); },
-    /** Um degrau abaixo em nitidez e detalhe, para o aparelho que nao acompanha. Falso se ja esta no fim. */
-    aliviar() { if (nivel >= NIVEIS.length - 1) return false; nivel++; detalhe(); serra.cast.set(ceu.direction, NIVEIS[nivel].qualidade); medir(); return true; },
-    get nivel() { return nivel; }, set nivel(n) { nivel = n; detalhe(); medir(); },
+    /** O degrau de nitidez e detalhe. Quem decide e criarNitidez, em jogos/comum/nitidez.ts. */
+    get nivel() { return nivel; }, set nivel(n) { const outro = NIVEIS[n].qualidade !== NIVEIS[nivel].qualidade; nivel = n; detalhe(); if (outro && luz >= 0) serra.cast.set(ceu.direction, NIVEIS[n].qualidade); medir(); },
     /** So para as fotos: mais pontos por pixel. */
     nitidez(x) { extra = x; medir(); },
   };

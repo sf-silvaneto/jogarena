@@ -1,7 +1,7 @@
 // Bike na Ladeira, versao modificada do Cota Cero, de ammosu (MIT). Este arquivo liga a partida as pecas comuns da Jogarena:
 // telas, tutorial, pausa, som, ranking, desafio do dia, limite de tempo, controle e aviso de erro. As regras estao em partida.ts, e a imagem, em cena.js.
 import './jogo.css';
-import { criarCena } from './cena.js';
+import { criarCena, NIVEIS } from './cena.js';
 import { criarComandos } from './comandos.ts';
 import { LUZES, Partida, planoDoDia, POR_MANOBRA, TRECHOS, type Aviso, type Comando, type Luz } from './partida.ts';
 import { createAudio } from './mundo/audio.js';
@@ -14,6 +14,7 @@ import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
+import { criarNitidez } from '../../comum/nitidez.ts';
 import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
@@ -195,7 +196,9 @@ async function comecar() {
   }
 
   // --- cada quadro
-  let vivo = 0;
+  // Celular: comeca nitido, desce se pesar e lembra o degrau. Computador: comeca com todo o detalhe e, se ele sair, nao volta no meio da partida, porque remontar o cenario engasga.
+  const nitidez = criarNitidez({ ultimo: NIVEIS.length - 1, topo: 1, inicio: leve ? 1 : 0, aplicar: n => { cena.nivel = n; }, ...(leve ? { ler: () => ler(`${ID}.nitidez`), gravar: (n: string) => gravar(`${ID}.nitidez`, n) } : {}) });
+  if (leve) cena.nivel = nitidez.nivel;
   function mover(dt: number) {
     if (fase === 'abertura') { if (balanco) { partida.passo(dt, null); if (partida.acabou && (parou += dt) > 3) outra(); } return; }
     if (partida.acabou) { parou += dt; if (fase === 'jogo' && parou > 2.6) terminar(); return; }
@@ -214,14 +217,14 @@ async function comecar() {
     if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; }
   }
   function desenhar(dt = 0) { cena.desenhar(figura(), partida.estrelas, t, dt, 'chase', fase === 'jogo'); }
-  let ultimo = 0, andando = 0, par = false, soma = 0;
+  let ultimo = 0, andando = 0, par = false;
   const quadro = (agora: number) => {
     const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora;
     avancar(dt, real / 1000); if (pausado || tutorial.aberto) return;
     // Na abertura e no resultado, 30 quadros por segundo bastam e poupam a bateria.
     if (fase !== 'jogo' && (par = !par)) return; desenhar(dt); ouvir(dt);
     // Aparelho que nao acompanha perde nitidez e sombra, um degrau por vez, em vez de engasgar.
-    if (fase === 'jogo' && real < 400) { vivo++; soma += real; if (vivo >= 75) { if (soma / vivo > 27 && cena.aliviar()) vivo = -30; else vivo = 0; soma = 0; } }
+    nitidez.quadro(fase === 'jogo' ? real : 0);
   };
   /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
   const pararJogo = () => { cancelAnimationFrame(andando); andando = -1; pararComAviso('erro', () => { guardarNoMeio(); fase = 'fim'; som.close(); }); };

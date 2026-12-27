@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: celular começa nítido e só baixa se pesar (#228)
+- **Decisão:** no celular, o jogo começa com até 1,3 milhão de pontos e bordas suaves. Desce em degraus se não andar liso, volta quando sobra folga e lembra o degrau no aparelho. Vale para Bike, Neve, Rasante e todo jogo novo.
+- **Motivo:** esses três desenhavam 17% dos pontos da tela até em celular bom, e a imagem que caía não voltava. O dono achou a qualidade ruim e aprovou as cinco melhorias do guia.
+- **Consequência:** um celular fraco pode engasgar por alguns segundos na primeira partida, até achar o degrau dele. Os outros jogos esperam o teste em aparelho de verdade (#7).
+
 ## 2026-12-27: menu que volta ao subir, metas na tira e fim do "em teste" no site (#224)
 - **Decisão:** o menu do topo some ao descer a página e volta quando a pessoa rola um pouco para cima. Cada miniatura da página inicial mostra a meta de hoje e um sinal quando ela já foi vencida. O site não escreve mais "em teste" ao lado de celular e controle.
 - **Motivo:** o dono escolheu as três opções ao analisar a lista de problemas do site. Uma página só de desafios repetiria a lista de jogos.

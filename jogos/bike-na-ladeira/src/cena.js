@@ -12,8 +12,8 @@ import { setLight } from './mundo/light.js';
 import { height, point } from './mundo/route.js';
 import { bakeSun, createSun } from './mundo/sun.js';
 
-/** pixels: teto de pontos desenhados. teto: nitidez maxima em relacao a tela. */
-const NIVEIS = [{ nome: 'balanced', pixels: 2100000, teto: 1.5, amostras: 2 }, { nome: 'low', pixels: 1150000, teto: 1.25, amostras: 0 }, { nome: 'low', pixels: 720000, teto: 1, amostras: 0 }, { nome: 'low', pixels: 420000, teto: .75, amostras: 0 }];
+/** O primeiro e do computador; o celular comeca no segundo. Ao pesar, sai primeiro o detalhe e so depois a nitidez. pixels: teto de pontos desenhados. teto: nitidez maxima em relacao a tela. */
+export const NIVEIS = [{ nome: 'balanced', pixels: 2100000, teto: 1.5, amostras: 2 }, { nome: 'low', pixels: 1300000, teto: 2, amostras: 2 }, { nome: 'low', pixels: 950000, teto: 1.6, amostras: 2 }, { nome: 'low', pixels: 650000, teto: 1.25, amostras: 0 }, { nome: 'low', pixels: 420000, teto: 1, amostras: 0 }, { nome: 'low', pixels: 240000, teto: .8, amostras: 0 }];
 
 function estrela() {
   const f = new T.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .15 : .33, a = i * Math.PI / 5; f[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); }
@@ -87,9 +87,8 @@ export async function criarCena(canvas, gl, leve, balanco) {
     },
     recuar(x) { desvio = Number(x); deslocar(); },
     enquadrar(r) { recorte = r; deslocar(); },
-    /** Um degrau abaixo em nitidez e sombra, para o aparelho que nao acompanha. Falso se ja esta no fim. */
-    aliviar() { if (nivel >= NIVEIS.length - 1) return false; const antes = NIVEIS[nivel].nome; nivel++; if (NIVEIS[nivel].nome !== antes) { sol.detail('low'); luzes.detail('low'); } medir(); return true; },
-    get nivel() { return nivel; }, set nivel(n) { nivel = n; medir(); },
+    /** O degrau de nitidez e sombra. Quem decide e criarNitidez, em jogos/comum/nitidez.ts. */
+    get nivel() { return nivel; }, set nivel(n) { const antes = NIVEIS[nivel].nome, novo = NIVEIS[n].nome; nivel = n; if (novo !== antes && cena) { sol.detail(novo); luzes.detail(novo); } if (cena) medir(); },
     /** So para as fotos: mais pontos por pixel. */
     nitidez(x) { extra = x; medir(); },
   };
