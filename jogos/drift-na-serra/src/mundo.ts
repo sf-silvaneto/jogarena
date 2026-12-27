@@ -28,7 +28,7 @@ function malha(n: number, m: number, ponto: (i: number, j: number) => [x: number
   return g;
 }
 
-export interface Mundo { cena: T.Scene; sol: T.DirectionalLight; chao(x: number, z: number): number; atualizar(olho: T.Vector3, t: number, alcance: number): void }
+export interface Mundo { terrenos: T.Mesh[]; cena: T.Scene; sol: T.DirectionalLight; chao(x: number, z: number): number; atualizar(olho: T.Vector3, t: number, alcance: number): void }
 
 export function criarMundo(): Mundo {
   const cena = new T.Scene();
@@ -53,11 +53,12 @@ export function criarMundo(): Mundo {
     c.lerp(AREIA, .8 * (1 - smooth(y, .3, 2.2)));
     return c;
   };
-  function terreno(x0: number, z0: number, x1: number, z1: number, passo: number, baixar: number) {
+  const terrenos: T.Mesh[] = [];
+  function terreno(x0: number, z0: number, x1: number, z1: number, passo: number, baixar: number, larga = false) {
     const nx = Math.round((x1 - x0) / passo) + 1, nz = Math.round((z1 - z0) / passo) + 1, h = new Float32Array(nx * nz), ds = new Float32Array(nx * nz);
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
       const x = x0 + i * passo, z = z0 + j * passo, r = nearby(x, z), d = r.d;
-      ds[i * nz + j] = d; h[i * nz + j] = ground(x, z, r) - baixar - .9 * (1 - smooth(d, 5.5, 8.6)) * vergeFade(r.s);
+      ds[i * nz + j] = d; h[i * nz + j] = ground(x, z, r) - baixar - (larga && x > -80 && x < 1456 && z > -50 && z < 934 ? 60 : 0) - .9 * (1 - smooth(d, 5.5, 8.6)) * vergeFade(r.s);
     }
     const parte = 32;
     for (let a = 0; a < nx - 1; a += parte) for (let b = 0; b < nz - 1; b += parte) {
@@ -67,11 +68,11 @@ export function criarMundo(): Mundo {
         const dx = (h[Math.min(nx - 1, I + 1) * nz + J] - h[Math.max(0, I - 1) * nz + J]) / (2 * passo), dz = (h[I * nz + Math.min(nz - 1, J + 1)] - h[I * nz + Math.max(0, J - 1)]) / (2 * passo);
         return [x, y, z, corDoChao(x, z, y, ds[k], Math.hypot(dx, dz)), x / 9, z / 9];
       }), chao);
-      o.receiveShadow = true; cena.add(o);
+      o.receiveShadow = true; cena.add(o); terrenos.push(o);
     }
   }
   terreno(-140, -110, 1516, 994, 6, 0);
-  terreno(-1400, -1500, 2800, 980, 60, 7);
+  terreno(-1400, -1500, 2800, 980, 60, 7, true); // embaixo da malha fina ela desce mais: em vale apertado, passava por cima da estrada
 
   // --- estrada, em trechos para a camera pular o que nao ve
   const colunas = [-10.5, -8.4, -7, -5.9, -4.6, -3.3, -2.1, -1, 0, 1, 2.1, 3.3, 4.6, 5.9, 7, 8.4, 10.5], linhas = Math.round(length / 2), passo = length / linhas, TR = 48;
@@ -259,7 +260,7 @@ export function criarMundo(): Mundo {
   longe.add(nuvens);
 
   return {
-    cena, sol, chao: ground,
+    cena, sol, chao: ground, terrenos,
     atualizar(olho, t, alcance) {
       longe.position.set(olho.x, 0, olho.z); nuvens.rotation.y = t * .0025;
       brilho.offset.set(t * .006, t * .012);
