@@ -27,6 +27,7 @@ No ar em https://jogarena.pages.dev.
 | Manobras na Neve | Descida de snowboard com saltos e balões, 0,5 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/manobras-na-neve/` |
 | Kart dos Bichos | Corrida de kart com bichos e objetos, 0,4 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/kart-dos-bichos/` |
 | Rali na Chuva | Rali visto de dentro do carro, com copiloto, 0,3 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/rali-na-chuva/` |
+| Robôs no Subsolo | Tiro visto de cima, em nove andares, cerca de 20 MB | Celular, computador, controle, em teste | TypeScript, `jogos/robos-no-subsolo/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -112,6 +113,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `kart-dos-bichos.bicho`, `.percurso` | O bicho e o percurso escolhidos na partida livre |
 | `rali-na-chuva.balanco`, `.ajuda`, `.voz` | Balanço da câmera, ajuda nas curvas e voz do copiloto |
 | `rali-na-chuva.lugar`, `.camera` | O lugar escolhido na partida livre e a câmera |
+| `robos-no-subsolo.mira`, `.tremor` | Ajuda na mira e tremor da câmera |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

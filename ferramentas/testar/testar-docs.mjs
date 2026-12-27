@@ -30,11 +30,14 @@ if (lugares().length < 15) erros.push('docs/guias/padrao-dos-jogos.md: a tabela 
 for (const id of prontos) for (const { arquivo, existe } of faltaCadastrar(id)) erros.push(`${id} ${existe ? 'nao esta em' : 'nao tem o arquivo'} ${arquivo} (docs/guias/padrao-dos-jogos.md, "Onde cadastrar")`);
 // O que so baixa quando a pessoa escolhe nao entra na conta do peso.
 const DEPOIS = { 'voo-na-costa': /^(finch|marlin|moth|vector)-/ };
+// Robos no Subsolo baixa cada zona quando a pessoa chega nela, e a imagem pela metade so no celular. Conta so ate o segundo andar.
+const ZONAS_DEPOIS = { 'robos-no-subsolo': /-meia\.|^tex\/(hydro|core|servers|labs)\/|^audio\/music\/(hydro|core|servers|labs|boss|market)\./ };
+const pesoDe = (pasta, serve) => readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && serve(f)).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
 for (const id of prontos) {
   const pasta = join(raiz, 'public/jogar', id), dito = FICHAS[id].peso;
   if (!existsSync(join(pasta, 'index.html'))) { erros.push(`${id} nao foi montado: rode npm run construir`); continue; }
-  const real = readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && !DEPOIS[id]?.test(f.name)).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
+  const fontes = join(raiz, 'jogos', id, 'assets'), real = pesoDe(pasta, f => !DEPOIS[id]?.test(f.name)) - (ZONAS_DEPOIS[id] ? pesoDe(fontes, f => ZONAS_DEPOIS[id].test(join(f.parentPath, f.name).slice(fontes.length + 1).replaceAll('\\', '/'))) : 0);
   pesados++; if (Math.abs(dito - real) > Math.max(.15, real * .15)) erros.push(`peso de ${id}: o site diz ${dito} MB, mas sao ${real.toFixed(2)} MB`);
 }
 if (pesados !== prontos.length) erros.push(`${prontos.length - pesados} jogo(s) sem peso conferido`);

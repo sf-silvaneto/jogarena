@@ -16,7 +16,7 @@ function sortear(): string {
 const arrumar = (v: unknown) => (typeof v === 'string' ? v.toUpperCase().replace(/[\s-]/g, '') : '');
 
 export const criarCodigo = atender({ ligado: false } satisfies RespostaCodigo, async ({ request }, banco) => {
-  const agora = Date.now(), progresso = limpar((await lerCorpo(request, 6000)).progresso);
+  const agora = Date.now(), progresso = limpar((await lerCorpo(request, 12000)).progresso);
   if (vazio(progresso)) throw new Falha(400, 'vazio', 'Ainda não há progresso para levar.');
   await limitar(banco, request, 'criarCodigo', agora);
   const ate = agora + HORAS_DO_CODIGO * 3_600_000;

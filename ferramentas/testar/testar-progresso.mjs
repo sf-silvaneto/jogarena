@@ -9,7 +9,7 @@ const H = diaDeHoje();
 try {
   exigir(IDS.length > 3 && IDS.every(j => P.TETOS[j] > 0), 'jogo sem teto de recorde');
   // Um aparelho com de tudo vira codigo e volta igual.
-  for (const [k, v] of [['defenda-o-fogo.recorde', 12], ['drift-na-serra.recorde', 18450], ['resgate-no-temporal.recorde', 9], ['desenhe-e-corra.recorde', 6100], ['samurai-saltador.recorde', 44], ['voo-na-costa.recorde', 1850], ['axolote-na-tinta.recorde', 1240], ['bike-na-ladeira.recorde', 3480], ['rasante-na-montanha.recorde', 3720], ['rali-na-chuva.recorde', 4300], ['kart-dos-bichos.recorde', 3100], ['manobras-na-neve.recorde', 2950], ['jogarena.favoritos', 'drift-na-serra,defenda-o-fogo'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30], ['jogarena.avatar', 'onca.mar.coroa.ouro'], ['jogarena.avatar-em', H * 86400]]) localStorage.setItem(k, v);
+  for (const [k, v] of [['defenda-o-fogo.recorde', 12], ['drift-na-serra.recorde', 18450], ['resgate-no-temporal.recorde', 9], ['desenhe-e-corra.recorde', 6100], ['samurai-saltador.recorde', 44], ['voo-na-costa.recorde', 1850], ['axolote-na-tinta.recorde', 1240], ['bike-na-ladeira.recorde', 3480], ['rasante-na-montanha.recorde', 3720], ['robos-no-subsolo.recorde', 5200], ['rali-na-chuva.recorde', 4300], ['kart-dos-bichos.recorde', 3100], ['manobras-na-neve.recorde', 2950], ['jogarena.favoritos', 'drift-na-serra,defenda-o-fogo'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30], ['jogarena.avatar', 'onca.mar.coroa.ouro'], ['jogarena.avatar-em', H * 86400]]) localStorage.setItem(k, v);
   for (const d of [H - 2, H - 1, H]) { registrar('defenda-o-fogo', 12, d); registrar('drift-na-serra', 18450, d); }
   const a = P.lerDoAparelho(), cod = P.paraCodigo(a);
   exigir(a.vencidos === 6 && a.dias.length === 3 && a.cartas['dias-3'] && a.favoritos.join() === 'drift-na-serra,defenda-o-fogo', `leitura do aparelho: ${JSON.stringify(a)}`);
@@ -17,7 +17,7 @@ try {
   exigir(igual(P.deCodigo(`Meu progresso: https://jogarena.pages.dev/progresso/#codigo=${cod} `), a) && igual(P.deCodigo(cod.slice(0, 40) + '\n ' + cod.slice(40)), a), 'nao leu o link ou o codigo quebrado em linhas');
   // Com todas as cartas, o progresso ainda cabe no codigo e no envio.
   { const { BICHOS, CONQUISTAS } = await import('../../jogos/comum/album.ts'), tudo = P.limpar({ ...a, cartas: Object.fromEntries([...BICHOS, ...CONQUISTAS].map(c => [c.id, H])), dias: [...Array(60)].map((_, i) => H - i), meses: Object.fromEntries([...Array(24)].map((_, i) => [202500 + i % 12 + 1 + 100 * Math.floor(i / 12), 2 ** 31 - 1])) });
-    exigir(Object.keys(tudo.cartas).length === BICHOS.length + CONQUISTAS.length && igual(P.deCodigo(P.paraCodigo(tudo)), tudo) && JSON.stringify({ progresso: tudo }).length < 6000, `o progresso completo nao cabe: ${P.paraCodigo(tudo).length} ${JSON.stringify({ progresso: tudo }).length}`); }
+    exigir(Object.keys(tudo.cartas).length === BICHOS.length + CONQUISTAS.length && igual(P.deCodigo(P.paraCodigo(tudo)), tudo) && JSON.stringify({ progresso: tudo }).length < 11000, `o progresso completo nao cabe: ${P.paraCodigo(tudo).length} ${JSON.stringify({ progresso: tudo }).length}`); }
   // Copia incompleta, trocada ou inventada nao passa, nem derruba a pagina.
   for (const t of ['', 'oi', cod.slice(0, -1), cod.slice(1), cod.replace(/[a-z]/, 'Z'), 'x'.repeat(9000), '<script>', `${cod}a`]) exigir(P.deCodigo(t) === null, `aceitou ${t.slice(0, 30)}`);
   const lixo = P.limpar({ recordes: { 'defenda-o-fogo': 1e9, 'drift-na-serra': '7', fuji: 3, 'resgate-no-temporal': -2 }, cartas: { capivara: H + 50, dragao: H, onca: H }, dias: [1, H, H, 'x', H + 9], vencidos: 1.5, hoje: { dia: H, jogos: ['defenda-o-fogo', 'x'] }, desafios: { 'defenda-o-fogo': { dia: H, valor: 1e7 }, __proto__: 1 }, favoritos: ['x', 'defenda-o-fogo', 'defenda-o-fogo'], favoritosEm: 1e15, meses: { 209913: 3, 202601: -1, 202602: 5, x: 1 }, avatar: '<b>' });
@@ -57,7 +57,7 @@ try {
   const l2 = await entrar(), r2 = await salvar(l2.cookie, b); exigir(r2.progresso.recordes['defenda-o-fogo'] === 12 && r2.progresso.recordes['drift-no-lago'] === 5000, 'o segundo aparelho nao juntou');
   const outro = await entrar('222'); exigir(P.vazio((await salvar(outro.cookie, {})).progresso), 'uma pessoa viu o progresso de outra');
   for (const c of ['', '__Host-jogarena=' + 'a'.repeat(32), "__Host-jogarena=' OR 1=1"]) exigir((await salvar(c, a)).status === 401, 'salvou sem entrar');
-  exigir((await salvar(l.cookie, a, { cab: { origin: 'https://mau.com' } })).status === 403 && (await salvar(l.cookie, { x: 'x'.repeat(7000) })).status === 413, 'aceitou envio de outro site ou gigante');
+  exigir((await salvar(l.cookie, a, { cab: { origin: 'https://mau.com' } })).status === 403 && (await salvar(l.cookie, { x: 'x'.repeat(13000) })).status === 413, 'aceitou envio de outro site ou gigante');
   exigir((await salvar(l.cookie, { recordes: { 'defenda-o-fogo': 1e9 } })).progresso.recordes['defenda-o-fogo'] === 12, 'recorde absurdo entrou');
   const tudo = JSON.stringify([(await banco.prepare('SELECT * FROM contas').all()).results, (await banco.prepare('SELECT * FROM sessoes').all()).results]);
   exigir(!tudo.includes('"111"') && !tudo.includes(l.cookie.split('=')[1]), 'o numero do Google ou o cookie foi guardado as claras');

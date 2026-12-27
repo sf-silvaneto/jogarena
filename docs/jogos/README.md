@@ -19,6 +19,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Manobras na Neve](manobras-na-neve.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Kart dos Bichos](kart-dos-bichos.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Rali na Chuva](rali-na-chuva.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Robôs no Subsolo](robos-no-subsolo.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -31,14 +32,14 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 ### Candidatos
 
-O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e, em 2026-12-27, liberou todos, **na ordem dos números**. Todos têm licença MIT. O que não serve para criança é trocado na adaptação.
+O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e, em 2026-12-27, liberou todos, **na ordem dos números**. Todos têm licença MIT. O conteúdo do original fica, e só o que imita outra marca é trocado.
 
 | Nº | Original | O que é | Situação | Cuidado |
 | --- | --- | --- | --- | --- |
 | 5 | Turbo Kart Rally | Kart com objetos | Virou [Kart dos Bichos](kart-dos-bichos.md) | |
 | 7 | Rainline | Rali na chuva | Virou [Rali na Chuva](rali-na-chuva.md) | |
-| 9 | Hollowcore | Tiro visto de cima | **O próximo** | Trocar armas e mortes |
-| 11 | Strada — Passo Sera | Estrada de 24 km | Na fila | Baixa 72 MB e caiu em tamanho de celular |
+| 9 | Hollowcore | Tiro visto de cima | Virou [Robôs no Subsolo](robos-no-subsolo.md) | |
+| 11 | Strada — Passo Sera | Estrada de 24 km | **O próximo** | Baixa 72 MB e caiu em tamanho de celular |
 | 12 | Pip & Pigment | Corrida sem fim | Virou [Axolote na Tinta](axolote-na-tinta.md) | |
 | 13 | Lowtrace | Voo rente ao chão | Virou [Rasante na Montanha](rasante-na-montanha.md) | |
 | 15 | Dustwake | Descida de bicicleta com saltos | Na fila | Parecido com Bike na Ladeira |

@@ -11,6 +11,21 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: os jogos adaptados ficam como no original (#244)
+- **Decisão:** jogabilidade, imagens, tiros, inimigos e mortes do original ficam. A adaptação traduz, põe as telas da Jogarena e melhora imagem, desempenho e celular. Vale para os próximos jogos.
+- **Motivo:** o dono não quer versões infantis dos jogos.
+- **Consequência:** a página de cada jogo diz, em "Para pais", o que ele mostra. Continuam de fora personagem, nome ou objeto de outra marca, conversa entre jogadores, caixa de recompensa e dinheiro.
+
+## 2026-12-27: em Robôs no Subsolo, o desafio repete os andares, não o combate (#244)
+- **Decisão:** no desafio do dia, os andares e os implantes oferecidos são iguais para todos. A mira dos robôs e os itens que caem continuam sorteados na hora.
+- **Motivo:** fixar o combate inteiro exigiria refazer o jogo, e o andar já define quase toda a dificuldade.
+- **Consequência:** duas partidas iguais podem somar pontos um pouco diferentes.
+
+## 2026-12-27: o progresso salvo pode ter até 12.000 letras (#244)
+- **Decisão:** o limite do código e do envio dobrou, de 6.000 para 12.000.
+- **Motivo:** com quatorze jogos, quem tivesse todas as cartas passaria do limite e não conseguiria levar o progresso.
+- **Consequência:** um teste avisa quando o progresso completo chegar perto do novo limite.
+
 ## 2026-12-27: no Rali na Chuva, a ajuda não joga sozinha (#242)
 - **Decisão:** a ajuda nas curvas freia por quem entra rápido demais e puxa o volante só um pouco, e só enquanto a pessoa vira. Vem ligada e pode ser desligada na pausa.
 - **Motivo:** sem ela, quem está começando sai da estrada a cada curva. Com uma ajuda forte, o jogo anda sozinho, e o dono já reclamou disso em outro jogo.

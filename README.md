@@ -1,6 +1,6 @@
 # Jogarena
 
-Jogos de navegador em português, com ranking e desafio do dia. São treze: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, **Resgate no Temporal**, um resgate no mar, **Desenhe e Corra**, uma corrida na pista que a pessoa desenha, **Samurai Saltador**, pulos de bambu em bambu, **Voo na Costa**, um voo por dentro de aros, **Axolote na Tinta**, uma corrida sem fim por mundos de tinta, **Bike na Ladeira**, uma descida de bicicleta, **Rasante na Montanha**, um voo rente ao chão, **Manobras na Neve**, uma descida de snowboard, **Kart dos Bichos**, uma corrida de kart com objetos, e **Rali na Chuva**, um rali visto de dentro do carro.
+Jogos de navegador em português, com ranking e desafio do dia. São quatorze: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, **Resgate no Temporal**, um resgate no mar, **Desenhe e Corra**, uma corrida na pista que a pessoa desenha, **Samurai Saltador**, pulos de bambu em bambu, **Voo na Costa**, um voo por dentro de aros, **Axolote na Tinta**, uma corrida sem fim por mundos de tinta, **Bike na Ladeira**, uma descida de bicicleta, **Rasante na Montanha**, um voo rente ao chão, **Manobras na Neve**, uma descida de snowboard, **Kart dos Bichos**, uma corrida de kart com objetos, **Rali na Chuva**, um rali visto de dentro do carro, e **Robôs no Subsolo**, um jogo de tiro visto de cima.
 
 **No ar:** https://jogarena.pages.dev
 
@@ -34,7 +34,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago`, `resgate-no-temporal`, `desenhe-e-corra`, `samurai-saltador`, `voo-na-costa`, `axolote-na-tinta`, `bike-na-ladeira`, `rasante-na-montanha`, `manobras-na-neve`, `kart-dos-bichos` e `rali-na-chuva` |
+| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago`, `resgate-no-temporal`, `desenhe-e-corra`, `samurai-saltador`, `voo-na-costa`, `axolote-na-tinta`, `bike-na-ladeira`, `rasante-na-montanha`, `manobras-na-neve`, `kart-dos-bichos`, `rali-na-chuva` e `robos-no-subsolo` |
 | `jogos/comum/` | O que os jogos dividem: cartas, ranking, som, pausa, tutorial e tempo |
 | `site/` | Portal em React e TypeScript |
 | `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |

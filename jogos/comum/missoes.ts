@@ -50,6 +50,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'rali-na-chuva': { craque: 6300,
     doDia: [['curvas', 12, 'Faça 12 curvas limpas'], ['semsair', 1, 'Chegue sem precisar voltar à estrada'], ['seguidas', 7, 'Faça 7 curvas limpas seguidas'], ['curvas', 14, 'Faça 14 curvas limpas'], ['seguidas', 9, 'Faça 9 curvas limpas seguidas']],
     missoes: [['curvas', 2, 'Faça 2 curvas limpas'], ['chegou', 1, 'Chegue ao fim da estrada'], ['curvas', 6, 'Faça 6 curvas limpas'], ['seguidas', 4, 'Faça 4 curvas limpas seguidas'], ['pontos', 4000, 'Faça 4.000 pontos'], ['curvas', 11, 'Faça 11 curvas limpas'], ['semsair', 1, 'Chegue sem precisar voltar à estrada'], ['pontos', 5500, 'Faça 5.500 pontos'], ['seguidas', 12, 'Faça 12 curvas limpas seguidas'], ['pontos', 7000, 'Faça 7.000 pontos']] },
+  'robos-no-subsolo': { craque: 15000,
+    doDia: [['robos', 40, 'Destrua 40 robôs'], ['sequencia', 10, 'Destrua 10 robôs em sequência'], ['salas', 5, 'Limpe 5 salas'], ['armas', 1, 'Ache uma arma nova'], ['intactas', 2, 'Limpe 2 salas sem levar dano']],
+    missoes: [['salas', 2, 'Limpe 2 salas'], ['robos', 25, 'Destrua 25 robôs'], ['andar', 2, 'Chegue ao andar 2'], ['sequencia', 8, 'Destrua 8 robôs em sequência'], ['armas', 1, 'Ache uma arma nova'], ['intactas', 3, 'Limpe 3 salas sem levar dano'], ['andar', 3, 'Chegue ao andar 3'], ['descarga', 5, 'Acerte 5 robôs com uma Descarga'], ['guardioes', 1, 'Derrote um guardião'], ['andar', 6, 'Chegue ao andar 6']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
