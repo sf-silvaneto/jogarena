@@ -20,6 +20,7 @@ No ar em https://jogarena.pages.dev.
 | Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/resgate-no-temporal/` |
 | Desenhe e Corra | Corrida na pista que a pessoa desenha, menos de 1 MB | Celular, computador, controle, em teste | TypeScript, `jogos/desenhe-e-corra/` |
 | Samurai Saltador | Pulos de bambu em bambu, menos de 1 MB | Celular, computador, controle, em teste | TypeScript, `jogos/samurai-saltador/` |
+| Voo na Costa | Voo por dentro de aros, 11 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/voo-na-costa/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -91,6 +92,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `desenhe-e-corra.folha`, `.virou`, `.comando` | Última pista desenhada e ajustes da corrida, se já inverteu o sentido, último tipo de comando |
 | `desenhe-e-corra.imagem`, `.rodando`, `.leve` | Qualidade de imagem e câmera; se a última corrida travou o aparelho, para abrir mais leve por 14 dias |
 | `samurai-saltador.balanco` | Câmera que balança, ligada ou não |
+| `voo-na-costa.balanco`, `.longe`, `.inverter`, `.aviao` | Câmera que inclina, câmera longe, subir e descer trocados e o avião escolhido |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

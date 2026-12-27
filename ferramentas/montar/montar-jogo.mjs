@@ -12,12 +12,12 @@ import { comTelas } from './telas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Com --dev na linha de comando, sai em jogos/<id>/teste/, com os atalhos de teste. Sem ele, em public/jogar/<id>/. */
-export async function montarJogo(id, dev = process.argv.includes('--dev')) {
+/** `carga` vai para tela-de-carga.mjs: { certa: true } para o jogo que informa quanto ja baixou. Com --dev na linha de comando, sai em jogos/<id>/teste/, com os atalhos de teste. Sem ele, em public/jogar/<id>/. */
+export async function montarJogo(id, dev = process.argv.includes('--dev'), carga = {}) {
   const rascunho = await carregarRascunho(id), saida = dev ? join(raiz, 'jogos', id, 'teste') : join(raiz, 'public', 'jogar', id);
   await build({
     root: join(raiz, 'jogos', id), base: './', worker: { format: 'es' }, configFile: false, publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production',
-    plugins: [rascunho && comRascunho(id), comCabecalho(id), comTelas(id), comTelaDeCarga(id), avisoDeCarga],
+    plugins: [rascunho && comRascunho(id), comCabecalho(id), comTelas(id), comTelaDeCarga(id, carga), avisoDeCarga],
     build: { outDir: saida, emptyOutDir: true, target: 'safari14', minify: !process.env.LEGIVEL, chunkSizeWarningLimit: 1000, assetsInlineLimit: 0 },
   });
   const kb = readdirSync(saida, { recursive: true }).map(f => statSync(join(saida, f))).reduce((s, f) => s + (f.isFile() ? f.size : 0), 0) / 1024;

@@ -10,6 +10,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'resgate-no-temporal': <>Baseado em <a href="https://github.com/heldeneye/storm-passage">Storm Passage</a>, de Heldeneye.</>,
   'desenhe-e-corra': <>Baseado em <a href="https://github.com/harshpreet931/paper-prix">Paper Prix</a>, de Harshpreet Singh.</>,
   'samurai-saltador': <>Baseado em <a href="https://github.com/vkhrystych/bamboozled">Bamboozled</a>, de Vladyslav Khrystych.</>,
+  'voo-na-costa': <>Baseado em <a href="https://github.com/RafalOfficial/Flyby-Game">Flyby · Solara Coast</a>, de RafalOfficial.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

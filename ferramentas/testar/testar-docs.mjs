@@ -28,11 +28,13 @@ for (const id of prontos) {
 // Todo jogo pronto esta em cada arquivo da tabela "Onde cadastrar" de docs/guias/padrao-dos-jogos.md.
 if (lugares().length < 15) erros.push('docs/guias/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
 for (const id of prontos) for (const { arquivo, existe } of faltaCadastrar(id)) erros.push(`${id} ${existe ? 'nao esta em' : 'nao tem o arquivo'} ${arquivo} (docs/guias/padrao-dos-jogos.md, "Onde cadastrar")`);
+// O que so baixa quando a pessoa escolhe nao entra na conta do peso.
+const DEPOIS = { 'voo-na-costa': /^(finch|marlin|moth|vector)-/ };
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
 for (const id of prontos) {
   const pasta = join(raiz, 'public/jogar', id), dito = FICHAS[id].peso;
   if (!existsSync(join(pasta, 'index.html'))) { erros.push(`${id} nao foi montado: rode npm run construir`); continue; }
-  const real = readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
+  const real = readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && !DEPOIS[id]?.test(f.name)).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
   pesados++; if (Math.abs(dito - real) > Math.max(.15, real * .15)) erros.push(`peso de ${id}: o site diz ${dito} MB, mas sao ${real.toFixed(2)} MB`);
 }
 if (pesados !== prontos.length) erros.push(`${prontos.length - pesados} jogo(s) sem peso conferido`);

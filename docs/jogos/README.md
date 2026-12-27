@@ -12,6 +12,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Resgate no Temporal](resgate-no-temporal.md) | Pronto | Pronto | Pronto | Pronto | Faltam iPhone e Android simples | No ar |
 | [Desenhe e Corra](desenhe-e-corra.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Samurai Saltador](samurai-saltador.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Voo na Costa](voo-na-costa.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -24,15 +25,22 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 ### Candidatos
 
-Escolhidos entre os 56 da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) por acrescentar um tipo que ainda não temos e pedir pouco trabalho. **Nenhum foi aprovado nem testado**: a licença e o peso são os da pesquisa de 24/12/2026 e precisam ser conferidos de novo na fase 1.
+O dono escolheu estes 12 da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) em 2026-12-26 e descartou os outros até o 29. **Nenhum foi testado nem aprovado para entrar**: licença, peso e aparelhos são os da pesquisa e precisam ser conferidos na fase 1.
 
-| Ordem | Original | O que é | Por que combina | Cuidado |
-| --- | --- | --- | --- | --- |
-| 1 | Bunbetsu Beat | Separar o lixo no ritmo da música, em 90 segundos | Ritmo; já aceita semente, boa para o desafio do dia | Regras de reciclagem do Brasil; está em japonês |
-| 2 | Pip & Pigment | Corrida sem fim por mundos de tinta | Fácil de entender, baixa cerca de 0,3 MB | Cenário próprio, para não parecer o original |
-| 3 | Cafe Rush | Atender clientes antes que percam a paciência | Culinária; pontuação clara | Virar padaria ou lanchonete brasileira |
-| 4 | Lamplight | Acertar o tempo com um botão só | Partida de 1 a 2 minutos, bom em celular simples | Mecânica simples: precisa de variedade |
-| 5 | Disc Dogs | Frisbee de cachorros contra gatos | Esporte; dá para usar o Caramelo | Vitória por placar: criar uma pontuação que se compare |
+| Nº | Original | O que é | Cuidado |
+| --- | --- | --- | --- |
+| 5 | Turbo Kart Rally | Kart com 8 corredores e itens | Parecido com Mario Kart: itens e nomes precisam mudar. Sem celular |
+| 7 | Rainline | Rali na chuva, visto de dentro do carro | Está em chinês; celular a confirmar |
+| 9 | Hollowcore | Tiro visto de cima, com chefes | Violência com armas, e crianças vão jogar; muitos arquivos |
+| 11 | Strada — Passo Sera | Estrada de 24 km com três carros | 74 MB, só para computador; tirar a parte online |
+| 12 | Pip & Pigment | Corrida sem fim por mundos de tinta | Leve (0,3 MB) e fácil de entender |
+| 13 | Lowtrace | Voo de wingsuit rente à montanha | Celular e controle a confirmar |
+| 15 | Dustwake | Descida de bicicleta com saltos e juízes | Parecido com o Rimefall por dentro: escolher um primeiro |
+| 17 | Cota Cero | Descida de bicicleta em ruas de Valparaíso | Dados de mapa pedem crédito; celular a confirmar |
+| 18 | Rimefall | Esqui e snowboard com saltos e juízes | Celular a confirmar |
+| 20 | Dragon Aces | Combate aéreo montado em dragão | 17 MB; tirar a parte online |
+| 21 | Puddlewick Isle | Vida em uma ilha: pesca, insetos, casa | Homenagem a jogos conhecidos: afastar o visual; falta pontuação do dia |
+| 29 | Tidewater | Pesca em uma ilha tropical | 45 MB, sem toque e pede placa de vídeo nova |
 
 ## Abrir uma ficha
 

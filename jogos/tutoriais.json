@@ -93,5 +93,21 @@
       "teclado": [["WASD ou setas", "Levam o samurai"], ["Espaço", "Segure para subir mais"], ["Shift ou clique", "Cercas e lanternas"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico ou direcional", "Leva o samurai"], ["A ou ✕", "Segure para subir mais"], ["X ou □", "Cercas e lanternas"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "voo-na-costa": {
+    "primeira": "Passe por dentro dos aros dourados. São 12 em cada etapa.",
+    "essenciais": ["Lado esquerdo da tela", "Rápido e Devagar", "WASD ou setas", "Espaço", "Analógico ou direcional", "A ou RT"],
+    "resumo": "Cada etapa tem 12 aros. Passe por dentro deles o mais rápido que conseguir.",
+    "passos": [
+      ["Siga o aro dourado.", "Cada um vale 100. No centro, vale mais 50."],
+      ["Vire aos poucos.", "Solte os comandos e o avião se nivela."],
+      ["Perdeu um aro?", "Siga em frente: o próximo já está aceso."],
+      ["Acelere.", "No fim da etapa, a rapidez vale até 1.000 pontos."]
+    ],
+    "comandos": {
+      "toque": [["Lado esquerdo da tela", "Vira, sobe e desce"], ["Rápido e Devagar", "Mudam a velocidade"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["WASD ou setas", "Viram, sobem e descem"], ["Espaço", "Acelera"], ["Shift", "Desacelera"], ["Q e E", "Giram o avião devagar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico ou direcional", "Vira, sobe e desce"], ["A ou RT", "Acelera"], ["LT", "Desacelera"], ["LB e RB", "Giram o avião devagar"], ["Start ou Options", "Pausa"]]
+    }
   }
 }
