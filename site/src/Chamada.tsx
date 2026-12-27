@@ -2,11 +2,12 @@
 import { useState } from 'react';
 import type { Jogo } from '../../jogos/cadastro';
 import { AntesDeJogar } from './Conforto';
-import { useSementeDoDia } from './desafio';
+import { useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio } from './hoje';
 import { prontos, tamanhosDaArte, type JogoPronto } from './jogos';
 import { MetaEmCores } from './MetaDeHoje';
 import { Topo } from './Moldura';
+import { Recorde } from './Recorde';
 import { Peso, Selos } from './Selos';
 
 /** No celular, o jogo que só abre no computador oferece um parecido e leva o endereço para o outro aparelho. */
@@ -30,7 +31,7 @@ export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | nu
 const soNoComputador = (jogo: JogoPronto) => (jogo.onde.celular ? '' : ' so-computador');
 
 export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
-  const dia = useSementeDoDia(), so = soNoComputador(jogo), frases = jogo.resumo.split(/(?<=\.) /);
+  const dia = useSementeDoDia(), so = soNoComputador(jogo), frases = jogo.resumo.split(/(?<=\.) /), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   return (
     <div className={`capa de-${jogo.id}`}>
       <picture>
@@ -49,6 +50,8 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
             <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Partida livre</a>
             <OutroCaminho jogo={jogo} dia={dia} />
           </div>
+          {jogo.onde.celular && <p className="deitado so-toque">Com o celular deitado, você vê mais.</p>}
+          {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
           <div className="etiquetas"><Selos onde={jogo.onde} /><Peso mb={jogo.peso} /></div>
           <AntesDeJogar jogo={jogo} />
         </div>

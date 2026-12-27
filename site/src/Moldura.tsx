@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useSemMemoria } from './guardados';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useSincronia, useTemConta } from './conta';
@@ -18,11 +18,37 @@ function BotaoTema() {
 
 type Atual = 'jogos' | 'cartas' | 'ranking' | 'progresso' | 'tempo' | 'sobre';
 
+/** Ao descer, o menu sai com a página. Ao subir um pouco, volta preso no alto, e no começo da página retoma o lugar dele. */
+function useVoltaAoSubir(topo: RefObject<HTMLElement | null>) {
+  const [modo, mudar] = useState<'' | ' preso' | ' preso saindo'>(''), [alto, medir] = useState(0);
+  useEffect(() => {
+    let antes = scrollY, subiu = 0, agora: typeof modo = '', espera = 0;
+    const por = (m: typeof modo) => {
+      if (m === agora) return;
+      clearTimeout(espera); agora = m;
+      if (m === ' preso') medir(topo.current!.offsetHeight);
+      if (m === ' preso saindo') espera = window.setTimeout(() => por(''), 200);
+      mudar(m);
+    };
+    const rolar = () => {
+      const y = Math.max(0, scrollY), d = y - antes; antes = y;
+      if (!y) { subiu = 0; por(''); }
+      else if (d < 0) { subiu -= d; if (subiu > 40 && y > topo.current!.offsetHeight) por(' preso'); }
+      // Quem está no menu pelo teclado não o perde de vista.
+      else if (d > 0) { subiu = 0; if (agora === ' preso' && !topo.current!.querySelector(':focus-visible')) por(' preso saindo'); }
+    };
+    addEventListener('scroll', rolar, { passive: true });
+    return () => { clearTimeout(espera); removeEventListener('scroll', rolar); };
+  }, [topo]);
+  return { modo, alto };
+}
+
 export function Topo({ atual }: { atual?: Atual }) {
-  const tem = useTemConta(), avatar = useMeuAvatar();
+  const tem = useTemConta(), avatar = useMeuAvatar(), topo = useRef<HTMLElement>(null), { modo, alto } = useVoltaAoSubir(topo);
   useSincronia();
   return (
-    <header className={`topo${atual === 'jogos' ? ' sobre-arte' : ''}`}>
+    <>
+    <header ref={topo} className={`topo${atual === 'jogos' ? ' sobre-arte' : ''}${modo}`}>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <a className="marca" href="/" translate="no"><Logo /></a>
       <nav aria-label="Principal">
@@ -38,6 +64,9 @@ export function Topo({ atual }: { atual?: Atual }) {
       </a>
       <BotaoTema />
     </header>
+    {/* guarda o lugar do menu enquanto ele está preso no alto */}
+    {modo && <div aria-hidden="true" style={{ flex: 'none', height: alto }} />}
+    </>
   );
 }
 
@@ -82,7 +111,7 @@ export function Rodape() {
       </nav>
       <div className="fim-do-rodape">
         <p>© 2026 Jogarena. Todos os direitos reservados.<br />Desenvolvido por <a href="https://github.com/sf-silvaneto" target="_blank" rel="author noopener">Silva Neto<span className="so-leitor"> (abre em outra aba)</span></a>.</p>
-        <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}<li><a href="#conteudo">Voltar ao topo</a></li></ul>
+        <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}<li><a href="#">Voltar ao topo</a></li></ul>
       </div>
     </footer>
   );

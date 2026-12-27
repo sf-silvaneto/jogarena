@@ -12,9 +12,11 @@ export function metaDoDia(id: Jogo, dia: number | null): string {
   const onde = id === 'defenda-o-fogo' ? ` ${terra.em} ${terra.nome}` : REGRAS[id].largadaMuda ? ' em uma volta' : '';
   return `Desafio de hoje: ${REGRAS[id].verbo[0].toLowerCase()} ${alvo}${onde}`;
 }
+/** Só a meta, em poucas palavras, para as miniaturas. */
+export const metaCurta = (id: Jogo, dia: number): string => `${REGRAS[id].verbo[0].toLowerCase()} ${lerJunto(id, desafioDe(id, dia).meta)}`;
 /** A mesma frase, com "Desafio de hoje:" em outra cor, para a meta se destacar. */
 export function MetaEmCores({ jogo, dia }: { jogo: Jogo; dia: number | null }) {
   const [rotulo, alvo] = metaDoDia(jogo, dia).split(': ');
   return alvo ? <><span className="rotulo">{rotulo}:</span> {alvo}</> : <>{rotulo}</>;
 }
-export const MetaDeHoje = ({ jogo }: { jogo: string }) => <p className="meta-de-hoje"><MetaEmCores jogo={jogo as Jogo} dia={useSementeDoDia()} />. Bateu a meta, venceu o desafio.</p>;
+export const MetaDeHoje = ({ jogo }: { jogo: string }) => <p className="meta-de-hoje"><MetaEmCores jogo={jogo as Jogo} dia={useSementeDoDia()} />. Bateu a meta, venceu o desafio. Vale até a meia-noite de Brasília.</p>;

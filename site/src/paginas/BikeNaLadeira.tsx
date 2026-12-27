@@ -18,9 +18,9 @@ const cenas = [
 const regras = [
   { nome: 'Estrelas', texto: 'São 100 em cada descida, nos lados da rua. Cada uma vale 30 pontos.' },
   { nome: 'Manobras', texto: 'Cada uma vale 150. Peça um pouco antes do salto ou já no ar.' },
-  { nome: 'Rapidez', texto: 'Chegar logo à praça vale até 1.500 pontos. O caminho inteiro vale 500.' },
+  { nome: 'Rapidez', texto: 'Chegar logo à praça vale até 1.500 pontos. Percorrer o caminho inteiro vale mais 500 pontos.' },
   { nome: 'Quedas', texto: 'Não tiram pontos. O ciclista volta para a rua, mas perde tempo.' },
-  { nome: 'Tempo', texto: 'Uma descida leva cerca de 2 minutos e para sozinha depois de 4.' },
+  { nome: 'Tempo', texto: 'Uma descida leva cerca de 2 minutos e para sozinha depois de 4 minutos.' },
   { nome: 'Desafio do dia', texto: 'A ladeira, a luz e as estrelas são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 

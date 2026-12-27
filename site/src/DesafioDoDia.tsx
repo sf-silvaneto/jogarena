@@ -1,13 +1,13 @@
 import { Par, Realce } from './Realce';
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
-import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria } from './hoje';
+import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria, useNoAlto } from './hoje';
 import { lerJunto } from './MetaDeHoje';
 import { Balao } from './Palco';
 
 /** O fim da página abre o próximo desafio; para quem venceu todos, manda a melhor marca do dia a um amigo. */
 export function ChamadaFinal() {
-  const { dia, faltam, proximo } = useDesafiosDeHoje(), falta = faltam.length > 0, melhor = useMelhorVitoria();
+  const { dia, faltam, proximo: primeiro } = useDesafiosDeHoje(), noAlto = useNoAlto(), proximo = faltam.find(j => j.id === noAlto) ?? primeiro, falta = faltam.length > 0, melhor = useMelhorVitoria();
   const arte = falta ? proximo.id : melhor?.jogo.id ?? proximo.id; // a cena é a do jogo de que o texto fala
   return (
     <section className="faixa final com-arte" data-jogo={arte}>

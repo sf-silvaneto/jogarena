@@ -218,8 +218,15 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
 export function RankingCompleto() {
   const [periodo, escolher] = useState<PeriodoDoRanking>('hoje');
   // O período fica no endereço, para recarregar ou mandar o link sem voltar para hoje.
-  useEffect(() => { const p = periodos.find(([p]) => location.hash === `#${p}`); if (p) escolher(p[0]); }, []);
-  const mudar = (p: PeriodoDoRanking) => { escolher(p); history.replaceState(history.state, '', `#${p}`); };
+  // Cada troca entra no histórico, e o Voltar do navegador passa por elas antes de sair da página.
+  useEffect(() => {
+    const ler = () => { const p = periodos.find(([p]) => location.hash === `#${p}`)?.[0] ?? (location.hash ? null : 'hoje'); if (p) escolher(p); };
+    ler();
+    addEventListener('popstate', ler);
+    return () => removeEventListener('popstate', ler);
+  }, []);
+  const mudar = (p: PeriodoDoRanking) => { if (p === periodo) return; escolher(p); history.pushState(history.state, '', `#${p}`); };
+  useEffect(() => { document.title = `Ranking geral${periodo === 'hoje' ? '' : `: ${periodos.find(([p]) => p === periodo)![1].toLowerCase()}`} | Jogarena`; }, [periodo]);
   const { estado, atualizar } = useRanking('geral', periodo);
   if (estado.fase === 'pronto' && !estado.dados.ligado) return <p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p>;
   return (

@@ -30,7 +30,7 @@ function album() {
   const ver = (procura, favoritos = []) => montarAlbum(prontos, favoritos, { ...semProcura, ...procura }).map(jogo => jogo.nome).join();
   exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`, 'album: sem procura faltou jogo');
   exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`, 'album: filtro de celular errado');
-  exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${BIKE}`, 'album: categoria errada');
+  exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${AXOLOTE},${BIKE}`, 'album: categoria errada');
   exigir(ver({ busca: ' ESTRATEGIA ' }) === FOGO && ver({ busca: 'defesa' }) === FOGO, 'album: a busca nao ignora acentos ou nao olha o tipo do jogo');
   exigir(ver({ busca: 'xadrez' }) === '' && ver({ tipo: 'favoritos' }) === '', 'album: achou o que nao existe');
   exigir(ver({ tipo: 'favoritos' }, ['drift-na-serra']) === SERRA && ver({}, ['drift-na-serra']).startsWith(`${SERRA},${FOGO}`), 'album: favoritos errados');
@@ -226,6 +226,7 @@ try {
   await Promise.all(Array.from({ length: process.env.SEM_GPU ? 5 : 16 }, async () => { while (fila.length) for (const l of await fila.shift()()) links.add(l); }));
   await nav.close(); nav = await abrirChrome('--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist');
   for (const l of links) {
+    if (l.endsWith('#')) continue; // so volta ao topo da mesma pagina
     const r = await fetch(l), corpo = await r.text(), ancora = new URL(l).hash.slice(1);
     exigir(r.ok, `link quebrado: ${l}`);
     exigir(!ancora || ancora.includes('=') || corpo.includes(`id="${ancora}"`), `ancora nao encontrada: ${l}`);

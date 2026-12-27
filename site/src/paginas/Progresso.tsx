@@ -14,7 +14,7 @@ import { MaisPerto } from '../Conquistas';
 import { EditorAvatar } from '../EditorAvatar';
 import { Perfis } from '../Perfis';
 import { useEspera } from '../espera';
-import { lago, prontos } from '../jogos';
+import { prontos } from '../jogos';
 import { Cabeca, Moldura } from '../Moldura';
 
 const TOTAL = BICHOS.length + CONQUISTAS.length;
@@ -102,7 +102,7 @@ function Conta() {
       <h2 id="conta"><Realce texto={entrou ? 'Sua *conta*' : 'Salve em *todos os aparelhos*'} /></h2>
       {entrou ? (
         <>
-          <p><strong>Entre com o mesmo Google</strong> no celular e no computador. Recordes, cartas e favoritos ficam iguais nos dois.</p>
+          <p><strong>Entre com o mesmo Google</strong> no celular e no computador. Recordes, cartas, favoritos e avatar ficam iguais nos dois.</p>
           <Recado texto={avisos[situacao]} tom={situacao === 'falhou' || situacao === 'saiu' ? 'erro' : situacao === 'salvo' ? 'certo' : 'neutro'} />
           {passo === '' && (
             <div className="acoes">
@@ -132,7 +132,7 @@ function Conta() {
         </>
       ) : (
         <>
-          <p>Jogar continua sem precisar de conta. Entrando, seus recordes, cartas e favoritos aparecem em qualquer aparelho.</p>
+          <p>Jogar continua sem precisar de conta. Entrando, seus recordes, cartas, favoritos e avatar aparecem em qualquer aparelho.</p>
           <p className="acoes">
             <a className="google" href="/api/conta/entrar">
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z" /><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z" /><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z" /><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z" /></svg>
@@ -172,7 +172,7 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e digite no outro aparelho. Ele vale por um dia, pode ser usado mais de uma vez nesse prazo e serve também para trocar de navegador. É para você mudar de aparelho, e não para dar a outra pessoa: ele leva tudo o que é deste perfil. O limite de tempo, o som e o tema não vão junto.</p>
+      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia, pode ser usado mais de uma vez nesse prazo e serve também para trocar de navegador. É para você mudar de aparelho, e não para dar a outra pessoa: ele leva tudo o que é deste perfil. O limite de tempo, o som e o tema não vão junto.</p>
       <div role="status">
         {vale && (
           <>
@@ -265,7 +265,7 @@ function Apagar() {
   return (
     <section className="cartao" aria-labelledby="apagar">
       <h2 id="apagar"><Realce texto="Apagar *o que é deste perfil*" /></h2>
-      <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema e os arquivos de {lago.nome}. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema a pista que você desenhou e os arquivos de jogo guardados neste navegador. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
       <p className="miudo">Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. Quem usa este navegador pode ver e apagar tudo, porque não há senha. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
       {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
         : perguntar ? (
