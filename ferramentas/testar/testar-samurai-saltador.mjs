@@ -1,31 +1,35 @@
 // Joga uma partida inteira de Samurai Saltador, em computador e em celular, e confere regras, telas, toque, controle, pausa, ranking e limite de tempo.
-// Quase tudo aqui vale para qualquer jogo: ao trocar o de exemplo pelo seu, mude `regras` e os movimentos de `partida`. As imagens ficam em ferramentas/fotos/.
-import { mkdirSync } from 'node:fs';
+// Com numeros no fim, roda so essas provas (a lista esta no fim do arquivo). As imagens ficam em ferramentas/fotos/.
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DURACAO, Partida } from '../../jogos/samurai-saltador/src/partida.ts';
+import { DURACAO, Partida, RETORNO } from '../../jogos/samurai-saltador/src/partida.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
-import { carregarRascunho } from '../rascunhos.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 
 const ID = 'samurai-saltador';
-await carregarRascunho(ID);
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const hoje = diaDeHoje();
 
-function regras() {
-  const jogar = (semente, dt) => { const p = new Partida(semente); let n = 0; while (!p.acabou && n++ < 20000) p.passo(dt, 0); return p; };
-  for (let s = 1; s <= 30; s++) {
-    const a = jogar(s, 1 / 60), b = jogar(s, 1 / 60), c = jogar(s, 1 / 144);
-    exigir(a.acabou && a.pontos === b.pontos, 'a mesma semente deu outra partida');
-    exigir(a.pontos === c.pontos, `tela mais rapida rende outra pontuacao: ${a.pontos} e ${c.pontos}`);
-    const p = new Partida(s); while (!p.acabou) p.passo(1 / 60, p.piloto());
-    exigir(Number.isInteger(p.pontos) && p.pontos >= 26 && p.melhorSequencia <= p.pontos, `o piloto nao alcanca a maior meta na semente ${s}: ${p.pontos}`);
+const CAMINHOS = JSON.parse(readFileSync(join(raiz, 'jogos', ID, 'src/caminhos.json'), 'utf8'));
+
+async function regras() {
+  exigir(CAMINHOS.length === 366 && new Set(CAMINHOS).size === 366, 'faltam caminhos do dia, ou ha repetidos');
+  const jogar = (semente, dt, c) => { const p = new Partida(semente); let n = 0; while (!p.acabou && n++ < 40000) p.passo(dt, c); return p; }, frente = { x: 0, y: 1, alto: false, corte: false, olha: 0 };
+  for (const d of [hoje, hoje + 1, hoje + 97, hoje + 211]) {
+    const s = CAMINHOS[d % 366], a = jogar(s, 1 / 60, null), b = jogar(s, 1 / 60, null), c = jogar(s, 1 / 144, null);
+    exigir(a.pontos === b.pontos && a.pontos === c.pontos && a.quedas === c.quedas, `a mesma semente ou uma tela mais rapida deu outra partida: ${a.pontos}, ${b.pontos} e ${c.pontos}`);
+    // O servidor segura para conferir acima de 150 pontos ou abaixo de 0,8 segundo por bambu: partida honesta nao pode cair ali.
+    exigir(a.chegou && a.sobra > 0 && a.pontos === a.total + a.sobra && a.pontos <= 150 && DURACAO - a.resta > a.total * .8, `o caminho do dia ${d} nao da para vencer, ou passa do limite do servidor: ${a.pontos}`);
+    // Quem cai volta ao ultimo ponto de retorno, sem perder pontos, e o relogio continua.
+    const q = jogar(s, 1 / 60, frente); exigir(q.quedas > 5 && !q.chegou && q.resta === 0, 'so segurar para a frente levou longe demais');
+    const r = new Partida(s); r.maior = RETORNO + 3; r.sim.from = RETORNO + 3; r.sim.reset(); let voltou = false; for (let n = 0; n < 1200 && !voltou; n++) voltou = r.passo(1 / 60, { ...frente, y: 0, x: 1 }).some(e => e.type === 'volta');
+    exigir(voltou && r.sim.foot === RETORNO && r.pontos === RETORNO + 3 && r.resta < DURACAO, `a queda nao voltou ao ponto de retorno: ${r.sim.foot}, ${r.pontos}`);
   }
-  console.log(`ok  ${ID}: regras da partida`);
+  console.log(`ok  ${ID}: regras e caminhos do dia`);
 }
 
 const { nav, base, envios, fechar } = await abrirTeste(ID);
@@ -33,7 +37,7 @@ const estado = p => p.evaluate(() => __jogo.estado());
 const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __jogo.avancar(1 / 30); __jogo.desenhar(); }, seg);
 const pronto = p => p.waitForFunction(() => window.__jogo, null, { timeout: 90000 });
 async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true } = {}) {
-  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); if (antes) await c.addInitScript(antes);
+  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); c.setDefaultTimeout(120000); if (antes) await c.addInitScript(antes);
   const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
   await p.goto(`${base}#${manual ? 'manual' : 'livre'}${hash}`); await pronto(p);
   return { p, fim: async () => { exigir(!erros.length, 'erros no console: ' + erros.join(' | ')); await c.close(); } };
@@ -53,16 +57,16 @@ async function partida(nome, viewport, celular) {
   const { p, fim } = await abrir(viewport, celular), tocar = s => celular ? p.tap(s) : p.click(s), foto = n => p.screenshot({ path: join(fotos, `${ID}-${nome}-${n}.png`) });
   await passar(p, 3); await conferirTela(p, nome + ' abertura', TELA); await foto('1-abertura');
   await tocar('#jogar'); await passar(p, .3); let e = await estado(p); exigir(e.fase === 'jogo' && e.toque === celular, 'a partida comecou errada');
-  const x = e.x; let depois;
-  if (celular) {
-    const dedo = await p.context().newCDPSession(p), r = await p.locator('#toque b').first().boundingBox();
-    await dedo.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x + 20, y: r.y + 40 }] }); await passar(p, .3); depois = (await estado(p)).x; await dedo.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  } else { await p.keyboard.down('ArrowLeft'); await passar(p, .3); depois = (await estado(p)).x; await p.keyboard.up('ArrowLeft'); }
-  exigir(depois < x - 1, `o comando nao leva para a esquerda: ${x} -> ${depois}`); await passar(p, .3); exigir(Math.abs((await estado(p)).x - depois) < .5, 'o comando ficou preso');
+  const andou = async () => { const { p: q } = await estado(p); return Math.hypot(q.x - e.p.x, q.z - e.p.z); };
+  if (celular) { // o lado esquerdo da tela e o manche; os botoes respondem ao toque
+    const dedo = await p.context().newCDPSession(p), r = await p.locator('#area').boundingBox(), x = r.x + r.width / 2, y = r.y + r.height * .6, toque = (type, touchPoints) => dedo.send('Input.dispatchTouchEvent', { type, touchPoints });
+    await toque('touchStart', [{ x, y }]); await toque('touchMove', [{ x, y: y - 70 }]); await passar(p, .5); await foto('2-toque'); exigir(await andou() > .4, `o manche nao leva: ${await andou()}`); await toque('touchEnd', []);
+    const b = await p.locator('#pulo').boundingBox(); await toque('touchStart', [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]); exigir(await p.locator('#pulo.aceso').count() === 1, 'o botao de pulo nao responde'); await toque('touchEnd', []); exigir(await p.locator('#pulo.aceso').count() === 0, 'o botao de pulo ficou preso');
+  } else { await p.keyboard.down('ArrowUp'); await passar(p, .5); exigir(await andou() > .4, `a seta nao leva: ${await andou()}`); await p.keyboard.up('ArrowUp'); }
   await p.evaluate(() => __jogo.robo(12)); await passar(p, .1); await conferirTela(p, nome, PAINEL); await foto('2-jogo');
   await tocar('#pausar'); const parado = (await estado(p)).resta; await passar(p, 1); e = await estado(p); exigir(e.pausado && e.resta === parado, 'o tempo correu na pausa');
-  await conferirTela(p, nome + ' pausa', '#pausa button, #pausa a'); await foto('3-pausa'); const { vento } = e; await tocar('#vento'); exigir((await estado(p)).vento !== vento, 'a opcao da pausa nao muda');
-  await tocar('#continuar'); await p.evaluate(() => __jogo.robo(60)); await passar(p, .1); e = await estado(p); exigir(e.fase === 'fim' && e.pontos > 10, 'a partida nao terminou bem: ' + JSON.stringify(e));
+  await conferirTela(p, nome + ' pausa', '#pausa button, #pausa a'); await foto('3-pausa'); const { balanco } = e; await tocar('#balanco'); exigir((await estado(p)).balanco !== balanco, 'a opcao da pausa nao muda');
+  await tocar('#continuar'); await p.evaluate(() => __jogo.robo(170)); await passar(p, .1); e = await estado(p); exigir(e.fase === 'fim' && e.pontos > 60, 'a partida nao terminou bem: ' + JSON.stringify(e));
   await conferirTela(p, nome + ' fim', TELA); await foto('4-fim'); exigir(await p.textContent('#titulo') === lerValor(ID, e.pontos) && decodeURIComponent(await p.getAttribute('#desafiar', 'href')).endsWith(`/jogar/${ID}/#meta=${e.pontos}`), 'resultado ou convite errado');
   exigir(await p.evaluate(id => localStorage.getItem(id + '.recorde'), ID) === String(e.pontos), 'o recorde nao ficou guardado');
   await tocar('#jogar'); await passar(p, .1); e = await estado(p); exigir(e.fase === 'jogo' && e.pontos === 0 && e.resta > DURACAO - 1, 'jogar de novo nao zerou'); await fim(); console.log(`ok  ${ID} ${nome}`);
@@ -83,10 +87,10 @@ async function tutorial() { // abre sozinho so na primeira vez, com a meta, e na
   await p.keyboard.press('p'); await p.tap('#como-pausa'); exigir(await p.locator('#tt-passos li').count() === 4 && await p.isVisible('#tt-passos'), 'o tutorial completo nao abriu na pausa'); await p.keyboard.press('Escape'); exigir(await p.isVisible('#pausa'), 'fechar o tutorial saiu da pausa'); await fim(); console.log(`ok  ${ID}: tutorial`);
 }
 async function dia() { // a mesma partida para todos, vencer vale, e o link de outro dia nao
-  const inicio = async (d, extra = '') => { const o = await abrir(EM_PE, true, `&dia=${d}${extra}`), texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); await passar(o.p, 1.5); return { ...o, texto, cena: JSON.stringify((await estado(o.p)).frutas) }; };
-  const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=3'), inicio(hoje - 1)]), { meta } = desafioDe(ID, hoje);
+  const inicio = async (d, extra = '') => { const o = await abrir(EM_PE, true, `&dia=${d}${extra}`), texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); await passar(o.p, 1.5); return { ...o, texto, cena: (await estado(o.p)).caminho }; };
+  const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=9'), inicio(hoje - 1)]), { meta } = desafioDe(ID, hoje);
   exigir(a.cena === b.cena && a.cena !== c.cena, 'o desafio nao e igual para todos, ou nao muda com o dia'); exigir(a.texto.startsWith('Desafio do dia:') && a.texto.includes(lerValor(ID, meta)) && b.texto.includes('mais de'), 'a abertura nao explica o desafio: ' + a.texto);
-  exigir(await a.p.textContent('#rotulo') === `de ${meta}`, 'a meta nao aparece no placar'); for (const o of [a, c]) { await o.p.evaluate(() => __jogo.robo(60)); await passar(o.p, .1); }
+  exigir(await a.p.textContent('#rotulo') === `de ${meta}`, 'a meta nao aparece no placar'); for (const o of [a, c]) { await o.p.evaluate(() => __jogo.robo(170)); await passar(o.p, .1); }
   const n = (await estado(a.p)).pontos; exigir(n >= meta && (await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(id => localStorage.getItem(id + '.desafio'), ID) === `${hoje}:${n}`, 'a vitoria do dia nao foi guardada');
   await entrarNoRanking(a.p, ID, n, envios, fotos); exigir(envios.filter(e => e.rota === 'partidas').every(e => e.corpo.semente === hoje), 'desafio de outro dia falou com o ranking');
   exigir(!(await c.p.evaluate(id => localStorage.getItem(id + '.desafio'), ID)), 'o link de ontem valeu para hoje'); for (const o of [a, b, c]) await o.fim(); console.log(`ok  ${ID}: desafio do dia e ranking`);
@@ -109,12 +113,11 @@ async function erro() {
 async function controle() {
   const { p, fim } = await abrir(PC, false, '', { antes: () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; } });
   const botao = (i, on) => p.evaluate(([i, on]) => { __b[i] = { pressed: on, value: Number(on) }; }, [i, on]), apertar = async i => { await botao(i, true); await passar(p, .1); await botao(i, false); await passar(p, .1); };
-  await passar(p, .7); await apertar(0); const a = await estado(p); exigir(a.fase === 'jogo', 'A nao comeca'); await p.evaluate(() => { __eixos[0] = 1; }); await passar(p, .3); await p.evaluate(() => { __eixos[0] = 0; }); exigir((await estado(p)).x > a.x + 1, 'o analogico nao leva');
+  await passar(p, .7); await apertar(0); const a = await estado(p); exigir(a.fase === 'jogo', 'A nao comeca'); await p.evaluate(() => { __eixos[1] = -1; }); await passar(p, .5); await p.evaluate(() => { __eixos[1] = 0; }); const c = await estado(p); exigir(Math.hypot(c.p.x - a.p.x, c.p.z - a.p.z) > .4, 'o analogico nao leva');
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa'); await p.evaluate(() => { __eixos[0] = 1; }); await passar(p, .1);
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log(`ok  ${ID}: controle`);
 }
 try {
-  regras();
-  const provas = [() => partida('pc', PC, false), () => partida('celular', EM_PE, true), telas, tutorial, dia, limite, menu, erro, controle];
-  if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
+  const so = process.argv[2], provas = [regras, () => partida('pc', PC, false), () => partida('celular', EM_PE, true), telas, tutorial, dia, limite, menu, erro, controle].filter((f, i) => !so || so.split(',').includes(String(i)));
+  if (process.env.SEM_GPU) for (const f of provas) await f(); else { const fila = [...provas], falhas = []; await Promise.all([0, 1, 2, 3].map(async () => { while (fila.length) await fila.shift()().catch(e => falhas.push(e.message)); })); if (falhas.length) throw new Error(falhas.join('\n  e: ')); }
 } catch (e) { console.error(`FALHOU: ${ID}: ${e.message}`); process.exitCode = 1; } finally { await fechar(); }

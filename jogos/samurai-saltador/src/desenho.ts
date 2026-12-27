@@ -89,6 +89,11 @@ export function criarDesenho(tela: HTMLCanvasElement, leve: boolean) {
       if (calmo) treme = abre = 0; filmar(dt, ponta, abertura); uFocus.value.set(foco.x, foco.y + .4, foco.z); fx.update(dt, T, camera);
       const z = partida.caminho.plats[s.foot]!.zone as number; mundo.update(T, dt, foco, camera, z + (z < 4 ? .85 * clamp((s.foot - z * 22 - 14) / 8, 0, 1) : 0));
     },
+    /** Para as fotos: olha para ele de um lado (em radianos), de cima e de longe. `lado` e `alto` deslocam o assunto na imagem. */
+    foto(gira: number, sobe: number, d: number, lado = 0, alto = 0, abertura = 50) {
+      const a = olha + gira, x = ponta.x + Math.cos(a) * lado, z = ponta.z + Math.sin(a) * lado; camera.position.set(x - Math.sin(a) * d * Math.cos(sobe), ponta.y + 1 + alto + Math.sin(sobe) * d, z + Math.cos(a) * d * Math.cos(sobe)); camera.lookAt(x, ponta.y + 1 + alto, z);
+      camera.fov = abertura; camera.updateProjectionMatrix(); this.desenhar();
+    },
     desenhar() { r.clear(); r.render(mundo.bg, camera); r.render(cena, camera); },
     /** Prepara as pinturas antes da primeira partida, sem travar a tela de carregamento. */
     async preparar() { await r.compileAsync(cena, camera); },

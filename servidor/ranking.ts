@@ -55,6 +55,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'resgate-no-temporal') return pontos > 40 || segundos < pontos * 4;
   // Uma volta leva mais de 30 segundos, e a corrida mais curta, de duas voltas, mais de um minuto. O máximo, 10 mil, é difícil mas honesto: sete rivais e uma volta no ritmo cheio.
   if (jogo === 'desenhe-e-corra') return pontos > 10_000 || segundos < (pontos > 3000 ? 60 : 28);
+  // Maos perfeitas tocam o sino em uns 115 segundos e somam 141; cada bambu leva pelo menos 0,8 segundo.
+  if (jogo === 'samurai-saltador') return pontos > 150 || segundos < Math.min(pontos, 106) * 0.8;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

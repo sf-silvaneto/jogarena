@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: Samurai Saltador é o sexto jogo, com volta ao último ponto e água no lugar das estacas (#183)
+- **Decisão:** o Bamboozled entra adaptado, com o nome Samurai Saltador. Quem cai volta ao último ponto de retorno, um a cada 11 bambus, e o relógio de 2 minutos e meio não para. O caminho muda a cada dia e é igual para todos. As estacas, a cena da morte e a palavra japonesa saíram; embaixo agora há um lago.
+- **Motivo:** o dono escolheu os quatro pontos. No original, um erro volta ao começo, e nas partidas simuladas quem começa caía em 6 segundos e nunca chegava ao sino. Crianças vão jogar.
+- **Consequência:** os 366 caminhos são sorteados e jogados antes de entrar, para todo dia ter um que dá para vencer.
+
 ## 2026-12-26: Desenhe e Corra é o quinto jogo, com pista do dia pronta (#181)
 - **Decisão:** o Paper Prix entra adaptado inteiro, com o nome Desenhe e Corra. No desafio, todos correm na mesma pista, que já vem pronta; desenhar a sua fica na partida livre. A pontuação é 1.000 por rival que chega atrás mais até 3.000 pela melhor volta.
 - **Motivo:** o dono escolheu o jogo, o nome, a pista pronta e os pontos. Com cada um desenhando a sua, quem fizesse uma pista fácil ganharia o ranking; só tempo ou posição não se comparam entre pistas.

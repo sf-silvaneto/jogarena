@@ -20,8 +20,8 @@ import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/so
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
 
-/** O mesmo da pasta, do endereco e do que fica guardado. O tipo so conhece os jogos prontos; por isso a volta por string. */
-const ID = 'samurai-saltador' as string as Exclude<Jogo, 'defenda-o-fogo'>;
+/** O mesmo da pasta, do endereco e do que fica guardado. */
+const ID = 'samurai-saltador' satisfies Jogo;
 const TESTE = import.meta.env.MODE === 'teste';
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
 const HASH = new URLSearchParams(location.hash.slice(1)), numero = (nome: string, teto: number) => Math.min(teto, Math.max(0, Math.floor(Number(HASH.get(nome))) || 0));
@@ -116,7 +116,7 @@ function comecar() {
   function guardarPontos() {
     const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }
     // Os feitos que as conquistas medem (o "mede" de jogos/comum/album.ts) vao no ultimo argumento.
-    const premio = registrar(ID, n, vale ? DIA : null, { sequencia: partida.maiorSequencia, lanternas: partida.lanternas, sino: partida.chegou ? 1 : 0, seco: partida.chegou && !partida.quedas ? 1 : 0 }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+    const premio = registrar(ID, n, vale ? DIA : null, { sequencia: partida.maiorSequencia, lanternas: partida.lanternas, sino: partida.chegou ? 1 : 0 }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'jogo' && partida.pontos) guardarPontos(); };
   /** encerrou: a pessoa parou antes do fim, e isso nao pode aparecer como derrota. */
@@ -226,6 +226,8 @@ function comecar() {
     /** Joga sozinho, pelo mesmo caminho de quem joga, sem desenhar. */
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) mover(1 / 30); robo = false; if (fase === 'jogo') painel(); },
     estado: () => ({ fase, pausado, p: { ...partida.sim.p }, v: { ...partida.sim.v }, situacao: partida.sim.state, pe: partida.sim.foot, retorno: partida.retorno, quedas: partida.quedas, chegou: partida.chegou, pontos: partida.pontos, resta: partida.resta, dura: DURACAO, caminho: partida.caminho.plats.slice(0, 40).map((q: any) => [q.kind, Math.round(q.bx * 10), Math.round(q.bz * 10)].join()).join(' '), toque: cmd.toque, balanco, escala, ...desenho.info }),
+    /** Um quadro com o piloto jogando, com imagem. Devolve o que aconteceu. */
+    quadro(dt: number) { t += dt; const l = partida.passo(dt, null); for (const a of l) avisar(a); desenho.mover(dt, false, true); painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } return l.map(a => a.type); },
     /** Poe a pessoa em um bambu. */
     ir(n: number) { partida.maior = n; partida.sim.from = n; partida.sim.reset(); partida.sim.events.length = 0; desenho.usar(partida); },
     partida: () => partida, desenho,

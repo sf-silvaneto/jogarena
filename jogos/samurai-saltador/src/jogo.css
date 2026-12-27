@@ -29,7 +29,7 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #toque b.aceso{background:var(--ipe);color:var(--sombra)}
 :focus{outline:none}
 :focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
-@media(max-height:480px){#recado{top:calc(var(--c) + 56px)}#toque b{width:88px;height:88px}#corte{bottom:var(--b);right:calc(var(--d) + 100px)}#manche{width:116px;height:116px}}
+@media(max-height:480px){#recado{top:calc(var(--c) + 56px)}#toque b{width:88px;height:88px}#toque #corte{bottom:var(--b);right:calc(var(--d) + 100px)}#manche{width:116px;height:116px}}
 @media(prefers-reduced-motion:reduce){#recado{transition:none}}
 /* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
 .sem-seta,.sem-seta *{cursor:none!important}

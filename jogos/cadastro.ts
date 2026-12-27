@@ -23,13 +23,14 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
   'drift-no-lago': { nome: LAGO, onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
   'resgate-no-temporal': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], verbo: ['Resgate', 'resgatou', 'Resgatei'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
   'desenhe-e-corra': { nome: DESENHE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 3500, 5000], passo: 3, teto: 10000 },
+  'samurai-saltador': { nome: SAMURAI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['bambu', 'bambus'], verbo: ['Pule', 'pulou', 'Pulei'], metas: [22, 28, 34, 28], passo: 1, teto: 250 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -95,6 +96,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${DESENHE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${DESENHE}: carros de corrida em uma pista à beira do mar`,
+  },
+  'samurai-saltador': {
+    categoria: 'Aventura', genero: 'Pulo e precisão', peso: 0.5,
+    resumo: 'Salte de bambu em bambu até o sino do templo. Se cair na água, volte ao último ponto e continue.',
+    paraPais: 'Quem cai só se molha e volta a pular. A espada corta cercas e lanternas, nunca pessoas ou bichos.',
+    sentidos: 'Tem altura, câmera que balança e som.',
+    descricao: `Comandos, regras e dicas de ${SAMURAI}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${SAMURAI}: um samurai em um pula-pula salta entre bambus altos sobre um lago`,
   },
 }
 
@@ -190,6 +199,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Desenhe uma volta no papel e corra nela contra sete rivais.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar a corrida', encerrar: 'Encerrar corrida',
+    },
+  },
+  'samurai-saltador': {
+    cor: '#12404a',
+    titulo: 'pule de bambu em bambu',
+    busca: `${SAMURAI} é um jogo grátis de pulo e precisão, direto no navegador. Salte de bambu em bambu, corte cercas e lanternas e toque o sino do templo.`,
+    link: 'Salte de bambu em bambu até o sino do templo. Grátis, no celular ou no computador.',
+    linkTexto: 'Um samurai em um pula-pula salta entre bambus altos sobre um lago',
+    capa: { nome: 'Samurai<br>Saltador', frase: 'Pule de bambu em bambu até o sino do templo' },
+    dicas: ['Olhe a sombra redonda: ela mostra em que bambu você vai cair.', 'Solte a direção no ar para não passar do bambu.', 'As bandeiras marcam os pontos de retorno.', 'Bambu seco quebra: não pare em cima dele.'],
+    telas: {
+      texto: 'Salte de bambu em bambu até o sino do templo. Caiu na água? Você volta ao último ponto de retorno.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
     },
   },
 }
