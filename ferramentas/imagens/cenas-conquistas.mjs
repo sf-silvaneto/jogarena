@@ -9,6 +9,7 @@ import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
+import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -36,6 +37,12 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'rali-na-chuva': { abrir: abrirRali, cenas: (() => {
+    // o ultimo valor, quando existe, e o olho livre dentro do carro: x, y, z, inclina, vira, abertura e piloto
+    const c = (cena, ...foto) => [cenaDoRali, [cena, foto]];
+    return { chegada: c({ lugar: 1, semente: 3, de: 60, quando: 'chegando', camera: 2, mais: 2 }, 0, 0, 1.2), curvas: c({ lugar: 0, semente: 4, de: 15, quando: 'curva', camera: 1 }, 0, 0, 1), veloz: c({ lugar: 0, semente: 8, de: 14, quando: 'rapido', camera: 1 }, 0, -.02, 1.15), seguidas: c({ lugar: 0, semente: 6, de: 25, camera: 0 }, .14, -.06, 2),
+      noite: c({ lugar: 2, semente: 9, de: 20, camera: 2 }, 0, 0, 1), ouro: c({ lugar: 1, semente: 7, de: 30, quando: 'curva', camera: 0 }, -.2, 0, 1.65), semajuda: c({ lugar: 1, semente: 5, de: 12, quando: 'desliza', camera: 1 }, 0, .2, 1.55), perfeita: c({ lugar: 2, semente: 4, de: 34, camera: 0, quando: 'curva' }, -.12, 0, 1.4) };
   })() },
   'kart-dos-bichos': { abrir: abrirKart, cenas: (() => {
     const c = (cena, ...foto) => [cenaDoKart, [cena, foto]];

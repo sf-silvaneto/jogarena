@@ -48,6 +48,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Rasante na Montanha | Se roda lisa e não esquenta em celular simples, quanto demora para abrir, se dá para controlar a altura com o dedo, se subir e descer estão do lado esperado e se a meta está justa |
 | Manobras na Neve | Se roda lisa e não esquenta em celular simples, quanto demora para abrir, se dá para pular e girar com o polegar e se a meta está justa |
 | Kart dos Bichos | Se roda lisa com os oito carros na tela, se dá para virar, derrapar e usar o objeto com os dois polegares e se os rivais estão no ponto |
+| Rali na Chuva | Se roda liso com a chuva e os reflexos, se dá para ver a estrada com o celular em pé, se a voz do copiloto fala em português e se a ajuda está no ponto |
 
 ## Controle
 

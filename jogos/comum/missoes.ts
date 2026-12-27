@@ -47,6 +47,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'kart-dos-bichos': { craque: 4700,
     doDia: [['turbos', 5, 'Solte 5 turbos de derrapagem'], ['acertos', 2, 'Acerte 2 rivais'], ['superturbos', 2, 'Solte 2 superturbos'], ['turbos', 8, 'Solte 8 turbos de derrapagem'], ['largada', 1, 'Faça a largada perfeita']],
     missoes: [['turbos', 2, 'Solte 2 turbos de derrapagem'], ['rivais', 3, 'Deixe 3 rivais para trás'], ['acertos', 1, 'Acerte 1 rival com um objeto'], ['turbos', 6, 'Solte 6 turbos de derrapagem'], ['rivais', 5, 'Chegue entre os 3 primeiros'], ['superturbos', 2, 'Solte 2 superturbos'], ['largada', 1, 'Faça a largada perfeita'], ['vitoria', 1, 'Vença uma corrida'], ['acertos', 3, 'Acerte 3 rivais na mesma corrida'], ['superturbos', 5, 'Solte 5 superturbos'], ['ileso', 1, 'Vença sem ser atingido'], ['folga', 5, 'Vença com 5 segundos de vantagem']] },
+  'rali-na-chuva': { craque: 6300,
+    doDia: [['curvas', 12, 'Faça 12 curvas limpas'], ['semsair', 1, 'Chegue sem precisar voltar à estrada'], ['seguidas', 7, 'Faça 7 curvas limpas seguidas'], ['curvas', 14, 'Faça 14 curvas limpas'], ['seguidas', 9, 'Faça 9 curvas limpas seguidas']],
+    missoes: [['curvas', 2, 'Faça 2 curvas limpas'], ['chegou', 1, 'Chegue ao fim da estrada'], ['curvas', 6, 'Faça 6 curvas limpas'], ['seguidas', 4, 'Faça 4 curvas limpas seguidas'], ['pontos', 4000, 'Faça 4.000 pontos'], ['curvas', 11, 'Faça 11 curvas limpas'], ['semsair', 1, 'Chegue sem precisar voltar à estrada'], ['pontos', 5500, 'Faça 5.500 pontos'], ['seguidas', 12, 'Faça 12 curvas limpas seguidas'], ['pontos', 7000, 'Faça 7.000 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

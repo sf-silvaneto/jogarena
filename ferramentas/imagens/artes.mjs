@@ -8,6 +8,7 @@ import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { voar as voarRente } from './voar-rasante-na-montanha.mjs';
 import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
+import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
@@ -47,6 +48,7 @@ const cenas = {
   'bike-na-ladeira': { async abrir(p, base) { await descer(p, base, { s: 386 }); }, cena: celular => { const c = celular ? [0, .02, 1.1] : [-.2, 0, 1.1]; __jogo.foto(...c); __jogo.foto(...c); } },
   'rasante-na-montanha': { async abrir(p, base) { await voarRente(p, base, { d: 4600 }); }, cena: celular => { const c = celular ? [0, .06, 1.05] : [-.2, 0, 1.05]; __jogo.foto(...c); __jogo.foto(...c); } },
   'manobras-na-neve': { async abrir(p, base) { await descerNaNeve(p, base, { n: 2, d: 600, ar: 1 }); }, cena: celular => { const c = celular ? [-.02, .02, 1.7, 'drone'] : [-.13, -.02, 1.8, 'drone']; __jogo.foto(...c); __jogo.foto(...c); } },
+  'rali-na-chuva': { async abrir(p, base) { await abrirRali(p, base); }, cena: cenaDoRali, com: celular => [{ lugar: 0, semente: 4, de: 22, quando: 'curva', camera: celular ? 0 : 1 }, celular ? [-.06, 0, 1.3] : [-.16, 0, 1]] },
   'kart-dos-bichos': { async abrir(p, base) { await abrirKart(p, base); }, cena: cenaDoKart, com: celular => [{ percurso: 0, bicho: 0, semente: 5, de: 14, juntos: true }, celular ? [0, 0, 1, [.3, 5.8, 2.1, .9]] : [-.17, 0, 1, [.3, 6.2, 2.2, .9]]] },
 };
 const escrever = async (p, png, nome, [w, h], q) => {
