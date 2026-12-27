@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #222 | Jogos: Tela cheia no menu do Esc, pausa em duas colunas em janela baixa, aviso de recorde novo em todo resultado e instruções iniciais mais completas. Desenhe e Corra não trava mais a página por segundos antes da corrida |
 | 2026-12-27 | #220 | Drift na Serra: o chão não cobre mais a estrada na largada, e o relógio espera a pessoa acelerar |
 | 2026-12-27 | #218 | Recorde no quadro com troféu em todo lugar, cartões do álbum alinhados e ícones iguais na tira |
 | 2026-12-27 | #216 | Favoritos: coração vermelho, jogo sobe na hora e aviso com Desfazer |

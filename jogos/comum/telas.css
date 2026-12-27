@@ -32,6 +32,9 @@
 
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista:not(:has(>:focus))>.p-um{background:#ffc933;color:#1c0b28}
 
+/* quem anda pelo teclado ve tambem um contorno, alem da faixa */
+:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus-visible,#pausar:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+
 #tutorial{z-index:4}
 /* titulo e textos da abertura, do tutorial e do resultado */
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo{flex:none;margin-bottom:clamp(8px,2.2vh,20px)}
@@ -114,6 +117,13 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
   :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-acoes{display:flex;flex-direction:column;flex:0 1 340px;min-width:0;min-height:100%;height:max-content;padding-top:8px}
   :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-acoes>:is(.p-ajustes,.p-pe){margin-top:auto}
 }
+/* no computador com janela baixa, a pausa fica em duas colunas: as acoes de um lado, o som e as opcoes do outro, sem rolar */
+@media(min-width:900px) and (min-height:481px) and (max-height:760px){
+  #pausa{background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
+  #pausa>div{flex-direction:row;gap:0 64px;width:900px}
+  #pausa .p-lista{flex:1 1 0;min-width:0}
+  #pausa .p-ajustes{flex:0 1 340px;min-width:0;height:max-content;min-height:100%;margin:0;border:0}
+}
 @media(min-width:1000px) and (min-height:481px){
   #tutorial:has(#tt-sair[hidden]){background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
   #tutorial:has(#tt-sair[hidden])>div{width:900px}
@@ -176,8 +186,10 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 .missoes .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-height:480px){.missoes{margin:6px 0 2px}.missoes li{font-size:14px}.missoes ul{gap:3px}}
 /* com o ranking aberto no celular em pe, saem as estrelas ja ganhas (o titulo diz quantas) e parte do espaco de cima */
-@media(max-width:700px) and (orientation:portrait){:is(#tela,#fim):has(#ranking:not([hidden]))>div{padding-top:32px}:is(#tela,#fim):has(#ranking:not([hidden])) .missoes li.feita{display:none}}
+@media(max-width:700px) and (orientation:portrait){:is(#tela,#fim):has(#ranking:not([hidden]),h1.fim)>div{padding-top:32px}:is(#tela,#fim):has(#ranking:not([hidden])) .missoes li.feita{display:none}}
 /* deitado e muito baixo, a pausa fica so com os botoes */
+#pausa .missoes{margin-bottom:12px}
+@media(max-height:480px){#pausa .missoes{margin-bottom:6px}}
 @media(max-height:380px) and (orientation:landscape){#pausa .missoes{display:none}}
 /* o recorde no mesmo quadro com trofeu do site */
 :is(#tela,#fim) .p-topo #recorde:not([hidden]){display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;padding:4px 11px 4px 8px;border-radius:9px;background:#ffffff1f;font-size:16px;line-height:1.3}

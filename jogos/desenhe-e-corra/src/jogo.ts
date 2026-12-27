@@ -153,8 +153,8 @@ function comecar() {
     fase = 'fim'; pausado = false; guardarTempo(); esconderAvisoDoTempo(); recado(''); const { n, novo, premio, fim, lugar, volta, suja, rivais, ritmo } = guardarPontos(r); ganhas = [];
     $('titulo').textContent = n ? valor(n) : fim ? 'Você chegou!' : 'Corrida encerrada'; $('titulo').className = 'fim';
     const conta = fim ? `Você chegou em ${lugar}º${rivais ? `: ${valor(rivais * 1000)} por ${rivais === 1 ? 'um rival' : `${rivais} rivais`} para trás` : ''}${volta ? `${rivais ? ' e' : ':'} ${ritmo.toLocaleString('pt-BR')} pela melhor volta, de ${tempo(volta)}` : ''}.${suja ? ' Volta que sai da pista vale metade.' : ''}` : volta ? 'Você encerrou antes do fim. Valem os pontos da melhor volta.' : 'Você encerrou antes do fim. Quando quiser, tente de novo!';
-    $('texto').textContent = `${META ? n > META ? `Desafio vencido! Você passou a marca de ${META.toLocaleString('pt-BR')}. ` : `Faltou pouco: são mais ${(META - n + 1).toLocaleString('pt-BR')} para vencer o desafio. ` : novo && n ? 'Novo recorde! ' : ''}${conta}`;
-    $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde || novo;
+    $('texto').textContent = `${META ? n > META ? `Desafio vencido! Você passou a marca de ${META.toLocaleString('pt-BR')}. ` : `Faltou pouco: são mais ${(META - n + 1).toLocaleString('pt-BR')} para vencer o desafio. ` : ''}${conta}`;
+    $('recorde').textContent = novo ? 'Novo recorde neste aparelho!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Correr de novo';
     outra.hidden = tempoAcabou(); $('desafiar').hidden = !n;
     // Na partida livre, a pista vai junto no convite: o amigo corre no mesmo desenho, com os mesmos ajustes.

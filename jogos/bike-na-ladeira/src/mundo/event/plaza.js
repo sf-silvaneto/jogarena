@@ -117,7 +117,7 @@ function display(scene,origin,a){
     type(stamp,18,207,123,'#fddd49',600)
     c.fillStyle='#16375f'
     c.fillRect(0,248,640,72)
-    type('17    /    DESCENSO',22,298,34,'#fff9ea')
+    type('17    /    DESCIDA',22,298,34,'#fff9ea')
     type(b.finished?'META':Math.round((b.speed||0)*3.6)+' km/h',426,298,38,'#25e1c2',190)
     for(let i=0;i<320;i+=3){
       c.fillStyle='rgba(10,17,29,.26)'

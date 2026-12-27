@@ -163,9 +163,9 @@ function comecar() {
     fase = 'fim'; guardarTempo(); const r = partida!, { n, novo, premio } = guardarSalvos(); ganhas = [];
     $('titulo').textContent = n ? pescadores(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou os ${pescadores(META)}.` : `Faltou resgatar mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
-      : novo ? 'Novo recorde! Todo mundo seco e em terra firme.' : r.aBordo ? `Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo. Volte ao farol um pouco antes!` : 'Outro barco buscou quem faltava. Todo mundo está bem.';
+      : novo ? 'Todo mundo seco e em terra firme.' : r.aBordo ? `Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo. Volte ao farol um pouco antes!` : 'Outro barco buscou quem faltava. Todo mundo está bem.';
     if (encerrou && !META && !novo) $('texto').textContent = `Você encerrou antes do fim.${r.aBordo ? ` Mais ${r.aBordo} já ${r.aBordo === 1 ? 'estava' : 'estavam'} a bordo.` : ' Quando quiser, tente de novo!'}`;
-    $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde || novo;
+    $('recorde').textContent = novo ? 'Novo recorde neste aparelho!' : `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado('resgate-no-temporal', premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida('resgate-no-temporal', n, DIA || null);
     ranking.oferecer(n); mostrarTelas(); som.tone(784, .5); som.tone(1047, .7, .18);

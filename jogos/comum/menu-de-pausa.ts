@@ -17,6 +17,7 @@ export const linhaDaMeta = (meta: string, deHoje: boolean, recorde: string): str
 /** Setas para cima e para baixo andam pelos botões da tela aberta: tutorial, pausa, resultado ou abertura. O Enter já é do navegador, e as setas para os lados mudam o volume. */
 export function setasNasTelas() {
   const telas = ['tutorial', 'pausa', 'fim', 'tela'].map(id => document.getElementById(id)).filter(e => e !== null)
+  telaCheia(telas)
   // O item embaixo do mouse ganha a faixa, como no teclado. Só com o mouse andando: parado, um menu que muda de altura não troca a escolha.
   let onde = ''
   for (const t of telas) t.addEventListener('pointermove', e => { const antes = onde; onde = `${e.screenX},${e.screenY}`; if (e.pointerType === 'mouse' && antes && antes !== onde) (e.target as HTMLElement).closest<HTMLElement>('.p-lista > button, .p-lista > a')?.focus({ preventScroll: true }) })
@@ -37,13 +38,35 @@ export function setasNasTelas() {
   }, true)
 }
 
-/** Encerrar pergunta antes, no próprio botão. Com o limite do dia esgotado, vai direto. */
+/** Tela cheia, na pausa. A chave só aparece onde o navegador permite: no iPhone, não. */
+function telaCheia(telas: HTMLElement[]) {
+  const b = document.getElementById('tela-cheia')
+  type Velho = { webkitFullscreenEnabled?: boolean; webkitFullscreenElement?: Element; webkitExitFullscreen?(): void; webkitRequestFullscreen?(): void }
+  const d = document as Document & Velho, raiz = document.documentElement as HTMLElement & Velho
+  if (!b || !(d.fullscreenEnabled || d.webkitFullscreenEnabled) || (navigator as Navigator & { standalone?: boolean }).standalone) return
+  const cheia = () => !!(d.fullscreenElement || d.webkitFullscreenElement)
+  b.hidden = false
+  b.addEventListener('click', async () => {
+    // Recusado pelo navegador, a chave continua desligada.
+    try { await (cheia() ? (d.exitFullscreen ?? d.webkitExitFullscreen)!.call(d) : raiz.requestFullscreen ? raiz.requestFullscreen({ navigationUI: 'hide' }) : raiz.webkitRequestFullscreen!()) } catch { /* fica como estava */ }
+  })
+  const mudou = () => {
+    b.setAttribute('aria-pressed', String(cheia()))
+    // O navegador gasta o Esc para sair da tela cheia, e o jogo não recebe a tecla: a pausa abre daqui. Defenda o Fogo não tem este botão e cuida disso em 72-ui.js.
+    const pausar = document.getElementById('pausar')
+    if (!cheia() && pausar?.getClientRects().length && !telas.some(t => t.getClientRects().length)) pausar.click()
+  }
+  for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, mudou)
+}
+
+/** Encerrar pergunta antes, no próprio botão. Com o limite do dia esgotado, vai direto. A pergunta fica até a pessoa ir para outro item ou fechar o menu. */
 export function encerrarComCerteza(direto: () => boolean, encerrar: () => void) {
   const b = $('encerrar'), nome = b.textContent!
-  let volta = 0
-  const desistir = () => { clearTimeout(volta); volta = 0; b.textContent = nome }
+  let perguntou = false
+  const desistir = () => { perguntou = false; b.textContent = nome }
   b.addEventListener('click', () => {
-    if (!direto() && !volta) { b.textContent = 'Encerrar mesmo?'; volta = window.setTimeout(desistir, 5000); return }
+    // O foco e posto aqui porque o iPhone nao foca botao tocado, e sem foco a pergunta nunca seria desfeita.
+    if (!direto() && !perguntou) { perguntou = true; b.textContent = 'Encerrar mesmo?'; b.focus({ preventScroll: true }); return }
     desistir()
     encerrar()
   })
