@@ -20,6 +20,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'snowboarder', nome: 'Snowboarder', carta: 'manobras-na-neve-festa' },
   { id: 'arara-piloto', nome: 'Arara piloto', carta: 'kart-dos-bichos-semajuda' },
   { id: 'coruja-copiloto', nome: 'Coruja copiloto', carta: 'rali-na-chuva-perfeita' },
+  { id: 'agente-rin', nome: 'Agente Rin', carta: 'robos-no-subsolo-matriarca' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -39,6 +40,7 @@ export const PARTES = {
     { id: 'nevasca', nome: 'Neve caindo', carta: 'manobras-na-neve-volta', antes: 'manobras-na-neve-bronze' }, { id: 'amanhecer', nome: 'Amanhecer na serra', carta: 'manobras-na-neve-limpo' },
     { id: 'orla', nome: 'Pista na praia', carta: 'kart-dos-bichos-turbos' }, { id: 'reta-de-chegada', nome: 'Reta de chegada', carta: 'kart-dos-bichos-ileso' },
     { id: 'estrada-molhada', nome: 'Estrada molhada', carta: 'rali-na-chuva-curvas' }, { id: 'serra-de-noite', nome: 'Serra de noite', carta: 'rali-na-chuva-noite' },
+    { id: 'estacao-alagada', nome: 'Estação alagada', carta: 'robos-no-subsolo-descida' }, { id: 'laboratorio', nome: 'Laboratório', carta: 'robos-no-subsolo-guardiao' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -56,6 +58,7 @@ export const PARTES = {
     { id: 'gorro', nome: 'Gorro de lã', carta: 'manobras-na-neve-baloes' }, { id: 'snowboard', nome: 'Óculos de neve', carta: 'manobras-na-neve-mortal', antes: 'manobras-na-neve-prata' },
     { id: 'laco-de-presente', nome: 'Laço de presente', carta: 'kart-dos-bichos-acertos' }, { id: 'folhas-da-vitoria', nome: 'Folhas da vitória', carta: 'kart-dos-bichos-podio' },
     { id: 'guarda-chuva', nome: 'Guarda-chuva', carta: 'rali-na-chuva-chegada' }, { id: 'fone-do-copiloto', nome: 'Fone do copiloto', carta: 'rali-na-chuva-seguidas' },
+    { id: 'visor-de-combate', nome: 'Visor de combate', carta: 'robos-no-subsolo-sequencia' }, { id: 'antena-de-robo', nome: 'Antena de robô', carta: 'robos-no-subsolo-choque' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -72,6 +75,7 @@ export const PARTES = {
     { id: 'flocos', nome: 'Flocos de neve', carta: 'manobras-na-neve-manobras' }, { id: 'baloes', nome: 'Balões', carta: 'manobras-na-neve-festa' }, { id: 'pranchas', nome: 'Pranchas', carta: 'manobras-na-neve-ouro' }, { id: 'neve-de-ouro', nome: 'Neve de ouro', carta: 'manobras-na-neve-duplo', antes: 'manobras-na-neve-mestre' },
     { id: 'semaforo', nome: 'Luzes da largada', carta: 'kart-dos-bichos-largada' }, { id: 'pneus', nome: 'Pneus', carta: 'kart-dos-bichos-vitoria' }, { id: 'jacas', nome: 'Frutas da pista', carta: 'kart-dos-bichos-ouro' }, { id: 'quadriculada', nome: 'Bandeirada', carta: 'kart-dos-bichos-semajuda' },
     { id: 'gotas', nome: 'Gotas de chuva', carta: 'rali-na-chuva-veloz' }, { id: 'setas', nome: 'Setas do copiloto', carta: 'rali-na-chuva-semajuda' }, { id: 'trofeus', nome: 'Troféus', carta: 'rali-na-chuva-ouro' }, { id: 'limpador', nome: 'Para-brisa', carta: 'rali-na-chuva-perfeita' },
+    { id: 'faixas-de-perigo', nome: 'Faixas de perigo', carta: 'robos-no-subsolo-intactas' }, { id: 'descargas', nome: 'Descargas', carta: 'robos-no-subsolo-descarga' }, { id: 'engrenagens', nome: 'Engrenagens', carta: 'robos-no-subsolo-ouro' }, { id: 'nucleo-verde', nome: 'Núcleo', carta: 'robos-no-subsolo-matriarca' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

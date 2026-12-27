@@ -1,0 +1,210 @@
+{
+ "lines": {
+  "intro": {
+   "who": "Central",
+   "text": "Sinal limpo, Rin. Você está no primeiro subsolo. As portas trancam quando eles te veem. Limpe cada sala e ache o elevador.",
+   "next": "intro_reply",
+   "once": "run"
+  },
+  "intro_reply": {
+   "who": "Rin",
+   "text": "Entendido. Estou entrando.",
+   "once": "run"
+  },
+  "foe_skitter": {
+   "who": "Central",
+   "text": "Aranhiços. Rápidos, frágeis e sempre em bando. Não pare de andar."
+  },
+  "foe_warden": {
+   "who": "Central",
+   "text": "Vigias atiram em leque. Ande de lado, pelos espaços."
+  },
+  "foe_kite": {
+   "who": "Central",
+   "text": "Pipas. Voam e disparam agulhas rápidas. Não fique parada."
+  },
+  "foe_doll": {
+   "who": "Central",
+   "text": "Bonecas se teletransportam. Se uma sumir, vai aparecer do seu lado."
+  },
+  "foe_ox": {
+   "who": "Central",
+   "text": "Um Touro. O tiro dele estoura em anel. Fique longe e use as colunas."
+  },
+  "foe_spindle": {
+   "who": "Central",
+   "text": "Um Pião. Solta tiros em espiral. Ache o espaço ou role por dentro."
+  },
+  "foe_matriarch": {
+   "who": "Central",
+   "text": "Sinal enorme. É uma Matriarca. Tudo aqui embaixo obedece a ela."
+  },
+  "foe_matriarch_final": {
+   "who": "Central",
+   "text": "É a origem de tudo. A Matriarca de verdade. Acabe com isso."
+  },
+  "foe_sentry": {
+   "who": "Central",
+   "text": "Torreta. Ela varre a sala. Proteja-se ou dê a volta."
+  },
+  "foe_bulwark": {
+   "who": "Central",
+   "text": "Escudeiro. O escudo barra tudo pela frente. Dê a volta ou espere ele abrir."
+  },
+  "foe_mortar": {
+   "who": "Central",
+   "text": "Morteiro. Olhe as marcas no chão e saia de cima delas."
+  },
+  "foe_gnat": {
+   "who": "Central",
+   "text": "Mosquitos. Sozinhos não são nada. Juntos, são. Acabe com eles depressa."
+  },
+  "foe_lancer": {
+   "who": "Central",
+   "text": "Lanceiro. Quando aparecer a linha vermelha, saia dela."
+  },
+  "foe_tick": {
+   "who": "Central",
+   "text": "Carrapatos. São bombas com pernas. Acerte de longe ou perto dos amigos deles."
+  },
+  "foe_ram": {
+   "who": "Central",
+   "text": "Aríete. Quando ele roncar, saia da frente. Deixe que bata na parede."
+  },
+  "foe_auger": {
+   "who": "Central",
+   "text": "Broca. Ela cava. Siga o rastro de poeira e saia quando o chão brilhar."
+  },
+  "foe_brood": {
+   "who": "Central",
+   "text": "Chocadeira. Não para de soltar mosquitos. Destrua ela primeiro."
+  },
+  "dash": {
+   "who": "Central",
+   "text": "Se não der para desviar, role por dentro. Rolando, nada te acerta."
+  },
+  "lift": {
+   "who": "Central",
+   "text": "Elevador liberado. Desça quando quiser."
+  },
+  "lowhp": {
+   "who": "Central",
+   "text": "Sua vida está acabando. Procure um kit.",
+   "once": "always",
+   "cooldown": 120
+  },
+  "zone_market": {
+   "who": "Central",
+   "text": "Mercado Alagado. Barracas por todo lado. Use como proteção."
+  },
+  "zone_transit": {
+   "who": "Central",
+   "text": "Estação do Rio. Linha antiga, fechada desde a enchente."
+  },
+  "zone_servers": {
+   "who": "Central",
+   "text": "Galeria dos Servidores. Fria e barulhenta. As torres seguram os tiros."
+  },
+  "zone_hydro": {
+   "who": "Central",
+   "text": "Estufa Subterrânea. Chão molhado e pouca visão."
+  },
+  "zone_labs": {
+   "who": "Central",
+   "text": "Laboratório B. As portas da quarentena estão abertas. Cuidado."
+  },
+  "zone_core": {
+   "who": "Central",
+   "text": "Esse é o núcleo. Última parte, Rin."
+  },
+  "win": {
+   "who": "Central",
+   "text": "O núcleo parou. Acabou, Rin. Pode voltar para casa.",
+   "next": "win_reply",
+   "once": "always"
+  },
+  "win_reply": {
+   "who": "Rin",
+   "text": "Estou subindo.",
+   "once": "always"
+  },
+  "dead": {
+   "who": "Central",
+   "text": "Rin? Rin, responda.",
+   "once": "always"
+  },
+  "obj_generators": {
+   "who": "Central",
+   "text": "O elevador está sem energia. Dois geradores alimentam ele. Fique perto de cada um até ligar.",
+   "once": "run"
+  },
+  "obj_keycard": {
+   "who": "Central",
+   "text": "Elevador trancado. Um mensageiro está com o cartão. Ele não luta, foge. Vá atrás.",
+   "once": "run"
+  },
+  "lift_locked": {
+   "who": "Central",
+   "text": "A sala está limpa, mas o elevador continua trancado. Termine a tarefa antes.",
+   "once": "always",
+   "cooldown": 20
+  },
+  "gen_one": {
+   "who": "Central",
+   "text": "Um gerador ligado. Falta um.",
+   "once": "always",
+   "cooldown": 20
+  },
+  "key_drop": {
+   "who": "Central",
+   "text": "Mensageiro parado. Pegue o cartão.",
+   "once": "always",
+   "cooldown": 20
+  },
+  "holdout": {
+   "who": "Central",
+   "text": "Esse terminal derruba todos os robôs da sala. Fique no círculo enquanto ele carrega.",
+   "once": "run"
+  },
+  "vault": {
+   "who": "Central",
+   "text": "Um cofre. Guarda reforçada e um implante no fundo. Você decide.",
+   "once": "run"
+  },
+  "gauntlet": {
+   "who": "Central",
+   "text": "Fila de torretas. Use as proteções e pegue uma de cada vez.",
+   "once": "run"
+  },
+  "tip_market": {
+   "who": "Central",
+   "text": "O chão está alagado. A água conduz o seu Raio: acerte um na água e todos sentem.",
+   "once": "run"
+  },
+  "tip_transit": {
+   "who": "Central",
+   "text": "A linha ainda funciona. Quando os trilhos acenderem, saia de cima. O trem leva o que estiver ali.",
+   "once": "run"
+  },
+  "tip_servers": {
+   "who": "Central",
+   "text": "As torres só aguentam alguns tiros. Quando uma estoura, o choque trava quem está do lado.",
+   "once": "run"
+  },
+  "tip_hydro": {
+   "who": "Central",
+   "text": "Tanques de nutriente. Quebre um: o gel recupera a sua vida e gruda os robôs.",
+   "once": "run"
+  },
+  "tip_labs": {
+   "who": "Central",
+   "text": "Cápsulas de gelo. Quebre uma perto deles e eles congelam.",
+   "once": "run"
+  },
+  "tip_core": {
+   "who": "Central",
+   "text": "Saídas de fogo no chão, sempre no mesmo ritmo. Veja o brilho e deixe que eles pisem.",
+   "once": "run"
+  }
+ }
+}

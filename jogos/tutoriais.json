@@ -242,5 +242,46 @@
       ]
     },
     "essenciais": ["Arrastar à esquerda", "Botão Frear", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico", "RT e LT"]
+  },
+  "robos-no-subsolo": {
+    "resumo": "Você é a Rin. Desça nove andares cheios de robôs até a Matriarca, que comanda todos.",
+    "primeira": "Limpe as salas, ache o elevador e desça. Role para escapar dos tiros.",
+    "passos": [
+      ["Limpe a sala.", "As portas trancam quando os robôs veem você e só abrem quando todos caem."],
+      ["Role pelos tiros.", "Enquanto você rola, nada acerta."],
+      ["Use os poderes.", "Raio salta de um robô para outro, Fogo queima uma área e Descarga acerta todos à vista."],
+      ["Ache o elevador.", "Alguns andares pedem um cartão ou geradores ligados. Entre um andar e outro, escolha um implante."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Polegar esquerdo", "Anda"],
+        ["Polegar direito", "Mira e atira"],
+        ["Botão Rolar", "Rola e escapa dos tiros"],
+        ["Raio, Fogo e Descarga", "Usam os poderes"],
+        ["Toque na arma", "Troca de arma ou recarrega"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["WASD", "Andam"],
+        ["Mouse", "Mira, e o botão esquerdo atira"],
+        ["Espaço", "Rola e escapa dos tiros"],
+        ["Q, E e F", "Raio, Fogo e Descarga"],
+        ["1 a 4 ou roda do mouse", "Trocam de arma"],
+        ["R", "Recarrega"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico esquerdo", "Anda"],
+        ["Analógico direito", "Mira"],
+        ["RT", "Atira"],
+        ["A ou LT", "Rola e escapa dos tiros"],
+        ["LB, RB e B", "Raio, Fogo e Descarga"],
+        ["Y", "Troca de arma"],
+        ["X", "Recarrega"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Polegar esquerdo", "Polegar direito", "Botão Rolar", "WASD", "Mouse", "Espaço", "Analógico esquerdo", "Analógico direito", "RT", "A ou LT"]
   }
 }

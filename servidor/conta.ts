@@ -67,7 +67,7 @@ export const verConta = atender(fechada, async ({ request }, banco) => responder
 
 /** Recebe o progresso do aparelho, junta com o da conta e devolve o resultado. Nunca troca um melhor por um pior. */
 export const salvarConta = atender(fechada, async ({ request }, banco) => {
-  const agora = Date.now(), corpo = await lerCorpo(request, 6000), s = await quem(request, banco, agora);
+  const agora = Date.now(), corpo = await lerCorpo(request, 12000), s = await quem(request, banco, agora);
   if (!s) throw new Falha(401, 'saiu', 'Entre de novo para salvar.');
   await limitar(banco, request, 'salvar', agora);
   const c = await banco.prepare('SELECT progresso FROM contas WHERE id = ?').bind(s.conta).first<{ progresso: string }>();

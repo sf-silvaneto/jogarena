@@ -10,6 +10,7 @@ import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
 import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
+import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -37,6 +38,11 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'robos-no-subsolo': { abrir: abrirRobos, cenas: (() => {
+    const c = (cena, ...foto) => [cenaDosRobos, [cena, foto]];
+    return { descida: c({ semente: 4, andar: 2, de: 0, quando: 'ja', mais: 20 }, 10), sequencia: c({ semente: 15, andar: 8, de: 0, quando: 'tombo', mais: 4 }, 10), choque: c({ semente: 7, andar: 2, de: 0, quando: 'raio', mais: 2 }, 11), intactas: c({ semente: 8, andar: 4, de: 0, quando: 'cerco' }, 10),
+      guardiao: c({ semente: 5, andar: 3, de: 20, quando: 'chefe', mais: 10 }, 13), descarga: c({ semente: 9, andar: 5, de: 8, quando: 'descarga', mais: 2 }, 13), ouro: c({ semente: 12, andar: 7, de: 0, quando: 'tombo', mais: 3 }, 11), matriarca: c({ semente: 6, andar: 9, de: 0, quando: 'chefe', mais: 1 }, 17) };
   })() },
   'rali-na-chuva': { abrir: abrirRali, cenas: (() => {
     // o ultimo valor, quando existe, e o olho livre dentro do carro: x, y, z, inclina, vira, abertura e piloto

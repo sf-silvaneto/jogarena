@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -38,6 +38,7 @@ const regras = {
   'manobras-na-neve': { nome: NEVE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2600, 2900, 3200, 2800], passo: 100, teto: 8000 },
   'kart-dos-bichos': { nome: KART, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2700, 3000, 3300, 2900], passo: 100, teto: 9000 },
   'rali-na-chuva': { nome: RALI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3800, 4200, 4600, 4000], passo: 100, teto: 8000 },
+  'robos-no-subsolo': { nome: ROBOS, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4000, 5000, 6000, 5000], passo: 500, teto: 999999 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -167,6 +168,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos, lugares e dicas de ${RALI}, jogo de corrida grátis no navegador.`,
     capaTexto: `Cena do jogo ${RALI}: o painel de um carro de rali e uma estrada molhada no meio da mata`,
+  },
+  'robos-no-subsolo': {
+    categoria: 'Aventura', genero: 'Tiro visto de cima', peso: 20,
+    resumo: 'Desça nove andares cheios de robôs com a agente Rin. As portas trancam, eles atiram, e cada sala tem uma surpresa. Quem destrói vários em sequência faz mais pontos.',
+    paraPais: 'É um jogo de tiro: a agente Rin atira em robôs e drones, que explodem, e ela cai quando a vida acaba. Não tem sangue nem outras pessoas.',
+    sentidos: 'Tem muita ação na tela, clarões, tremor e som.',
+    descricao: `Comandos e dicas de ${ROBOS}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${ROBOS}: a agente Rin atira em robôs em um corredor alagado`,
   },
 }
 
@@ -386,6 +395,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar corrida',
       opcoes: [{ id: 'ajuda', nome: 'Ajuda nas curvas', ligada: true }, { id: 'voz', nome: 'Voz do copiloto', ligada: true }, { id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
+    },
+  },
+  'robos-no-subsolo': {
+    cor: '#0d3a34',
+    titulo: 'tiro contra robôs em nove andares',
+    busca: `${ROBOS} é um jogo grátis de tiro visto de cima, direto no navegador. Desça nove andares, enfrente robôs e derrote a Matriarca.`,
+    link: 'Desça nove andares de robôs e derrote a Matriarca. Grátis, no celular ou no computador.',
+    linkTexto: 'A agente Rin cercada por robôs em um subsolo',
+    capa: { nome: ROBOS, frase: 'Desça mais fundo que os seus amigos' },
+    dicas: ['Rolar deixa você passar por dentro dos tiros.', 'A água conduz o Raio: acerte um robô na água e todos sentem.', 'Destrua um robô logo depois do outro para multiplicar os pontos.', 'Atire nos barris quando os robôs estiverem perto.', 'A Descarga cheia limpa os tiros da tela.'],
+    telas: {
+      texto: 'Desça os nove andares, destrua os robôs e derrote a Matriarca.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'mira', nome: 'Ajuda na mira', ligada: true }, { id: 'tremor', nome: 'Tremor', ligada: true }],
     },
   },
 }
