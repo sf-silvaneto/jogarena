@@ -11,6 +11,15 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: Voo na Costa é o sétimo jogo, com trecho do dia e sem destruição (#189)
+- **Decisão:** o Flyby · Solara Coast entra adaptado, com o nome Voo na Costa. O desafio do dia são 12 aros, em uns 2 minutos, com lugar, avião e céu iguais para todos. Os 60 aros ficam na partida livre, onde vale a melhor etapa. Quem bate volta inteiro ao último aro. Os cinco aviões ficam, e o de caça virou só "jato".
+- **Motivo:** o dono escolheu os quatro pontos. O percurso inteiro leva de 6 a 12 minutos, longo para uma partida rápida, e no original o avião se despedaça em um replay. Crianças vão jogar.
+- **Consequência:** o jato fica fora do desafio, porque nas partidas simuladas quem começa perdia vários aros com ele. É o segundo jogo mais pesado: 11 MB, com barra que mostra quanto falta.
+
+## 2026-12-26: Dos jogos da pesquisa até o 29, só 12 seguem na fila
+- **Decisão:** o dono olhou a lista e quer analisar 12: Turbo Kart Rally, Rainline, Hollowcore, Strada, Pip & Pigment, Lowtrace, Dustwake, Cota Cero, Rimefall, Dragon Aces, Puddlewick Isle e Tidewater. Os outros até o 29 estão descartados, inclusive o Bunbetsu Beat.
+- **Consequência:** cada um passa pela análise antes de ser adaptado.
+
 ## 2026-12-26: o GitHub testa só o que a mudança alcança (#185)
 - **Decisão:** mexer em um jogo roda os testes dele, os do site e os do tutorial. Mexer no que todos usam roda tudo, assim como um arquivo que nenhuma regra conhece. A `main` não repete o que o PR acabou de testar, e toda segunda-feira roda tudo.
 - **Motivo:** pedido do dono. Todo envio testava os seis jogos, duas vezes, e isso cresceria a cada jogo novo.

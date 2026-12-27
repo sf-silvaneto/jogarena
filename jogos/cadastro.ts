@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -31,6 +31,7 @@ const regras = {
   'resgate-no-temporal': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], verbo: ['Resgate', 'resgatou', 'Resgatei'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
   'desenhe-e-corra': { nome: DESENHE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 3500, 5000], passo: 3, teto: 10000 },
   'samurai-saltador': { nome: SAMURAI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['bambu', 'bambus'], verbo: ['Pule', 'pulou', 'Pulei'], metas: [22, 28, 34, 28], passo: 1, teto: 250 },
+  'voo-na-costa': { nome: VOO, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1400, 1600, 1800, 1600], passo: 10, teto: 2800 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -82,7 +83,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${LAGO}: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo`,
   },
   'resgate-no-temporal': {
-    categoria: 'Aventura', genero: 'Resgate no mar', peso: 0.2,
+    categoria: 'Aventura', genero: 'Resgate no mar', peso: 0.35,
     resumo: 'Enfrente o temporal, ache os pescadores e leve todos ao farol. Encher o barco dá mais tempo para resgatar.',
     paraPais: 'É um salvamento no mar, e ninguém se fere. Os relâmpagos são fracos e podem ser desligados no menu de pausa.',
     sentidos: 'Tem relâmpagos fracos, balanço do mar e som.',
@@ -104,6 +105,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem altura, câmera que balança e som.',
     descricao: `Comandos, regras e dicas de ${SAMURAI}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${SAMURAI}: um samurai em um pula-pula salta entre bambus altos sobre um lago`,
+  },
+  'voo-na-costa': {
+    categoria: 'Aventura', genero: 'Voo por dentro dos aros', peso: 11,
+    resumo: 'Pilote um avião sobre o mar, a serra e as ilhas. Passe por dentro dos aros e acelere para marcar mais.',
+    paraPais: 'É um passeio de avião contra o relógio. Quem bate volta ao último aro, sem explosão nem feridos.',
+    sentidos: 'Tem velocidade, câmera que inclina e som.',
+    descricao: `Comandos e dicas de ${VOO}, jogo grátis de avião no navegador.`,
+    capaTexto: `Cena do jogo ${VOO}: um avião vermelho a caminho de um aro dourado, sobre uma baía com ponte`,
   },
 }
 
@@ -214,6 +223,25 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+    },
+  },
+  'voo-na-costa': {
+    cor: '#0f3d56',
+    titulo: 'pilote um avião por dentro dos aros',
+    busca: `${VOO} é um jogo grátis de avião, direto no navegador. Passe por dentro dos aros sobre o mar, a serra e as ilhas.`,
+    link: 'Pilote um avião por dentro dos aros, sobre o mar e a serra. Grátis, no celular ou no computador.',
+    linkTexto: 'Um avião vermelho a caminho de um aro dourado, sobre o mar',
+    capa: { nome: 'Voo na<br>Costa', frase: 'Passe pelos aros e bata a marca dos amigos' },
+    dicas: ['Solte os comandos e o avião se nivela sozinho.', 'Passar bem no centro do aro vale mais 50 pontos.', 'Perdeu um aro? Siga para o próximo, sem voltar.', 'Acelere nas retas e alivie antes das curvas.'],
+    telas: {
+      texto: 'Passe por dentro dos aros, sobre o mar e a serra. Quanto mais rápido, mais pontos.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar voo',
+      opcoes: [
+        { id: 'balanco', nome: 'Câmera que inclina', ligada: true },
+        { id: 'longe', nome: 'Câmera mais longe' },
+        { id: 'inverter', nome: 'Inverter subir e descer' },
+      ],
     },
   },
 }

@@ -3644,7 +3644,7 @@ function explodeAt(x, y, z, dmg, splash, tower) {
 
 // Cartas e desafios do dia. O codigo vem de jogos/comum/album.ts, posto aqui na montagem.
 const ALBUM = (() => {
-const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[4,5,6,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250}}, IDS = Object.keys(REGRAS);
+const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[4,5,6,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250},"voo-na-costa":{"nome":"Voo na Costa","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[1400,1600,1800,1600],"passo":10,"teto":2800}}, IDS = Object.keys(REGRAS);
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
 // (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
@@ -3672,9 +3672,9 @@ const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária']
 /** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
  * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
                                                                                                                                       
-/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino. */
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso. */
                                            
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome
 const CONQUISTAS              = [
   { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
   { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
@@ -3721,6 +3721,14 @@ const CONQUISTAS              = [
   { id: 'samurai-saltador-ouro', nome: 'Folha dourada', como: `Pule 70 bambus em ${SAMURAI}`, nivel: 3, valor: 70, jogo: 'samurai-saltador' },
   { id: 'samurai-saltador-sino', nome: 'Toque do sino', como: `Chegue ao sino do templo em ${SAMURAI}`, nivel: 4, valor: 1, jogo: 'samurai-saltador', mede: 'sino' },
   { id: 'samurai-saltador-mestre', nome: 'Mestre do bambuzal', como: `Pule 60 bambus seguidos sem cair em ${SAMURAI}`, nivel: 4, valor: 60, jogo: 'samurai-saltador', mede: 'sequencia' },
+  { id: 'voo-na-costa-bronze', nome: 'Primeiro voo', como: `Faça mil pontos em ${VOO}`, nivel: 1, valor: 1000, jogo: 'voo-na-costa' },
+  { id: 'voo-na-costa-centro', nome: 'Na mosca', como: `Passe no centro de 3 aros na mesma etapa de ${VOO}`, nivel: 1, valor: 3, jogo: 'voo-na-costa', mede: 'centros' },
+  { id: 'voo-na-costa-limpa', nome: 'Asas inteiras', como: `Complete uma etapa de ${VOO} sem bater nem perder aro`, nivel: 2, valor: 1, jogo: 'voo-na-costa', mede: 'limpa' },
+  { id: 'voo-na-costa-prata', nome: 'Vento nas asas', como: `Faça 1.700 pontos em ${VOO}`, nivel: 2, valor: 1700, jogo: 'voo-na-costa' },
+  { id: 'voo-na-costa-percurso', nome: 'Costa inteira', como: `Voe o percurso completo de ${VOO}, na partida livre`, nivel: 3, valor: 1, jogo: 'voo-na-costa', mede: 'percurso' },
+  { id: 'voo-na-costa-ouro', nome: 'Asa dourada', como: `Faça 2.300 pontos em ${VOO}`, nivel: 3, valor: 2300, jogo: 'voo-na-costa' },
+  { id: 'voo-na-costa-mira', nome: 'Mira de harpia', como: `Passe no centro de 10 aros na mesma etapa de ${VOO}`, nivel: 4, valor: 10, jogo: 'voo-na-costa', mede: 'centros' },
+  { id: 'voo-na-costa-mestre', nome: 'Dono do céu', como: `Faça 2.600 pontos em ${VOO}`, nivel: 4, valor: 2600, jogo: 'voo-na-costa' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -3736,7 +3744,7 @@ const CONQUISTAS              = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra ou 70 bambus', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus ou 2.300 pontos em Voo na Costa', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -3827,7 +3835,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g          ) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
                                            
-const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro']
 const recordes = ()         => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g                                                                   , r        )                         {
@@ -5410,7 +5418,7 @@ const CONFORTO = (() => {
 // Defenda o Fogo recebe este arquivo pela montagem; por isso, sem import aqui.
 const CALMO = 'jogarena.calmo'
 /** As opcoes da pausa de cada jogo. Quem mexe nelas depois decide so aquele jogo. */
-const DOS_JOGOS = ['defenda-o-fogo.claroes', 'resgate-no-temporal.raios', 'resgate-no-temporal.suave', 'samurai-saltador.balanco']
+const DOS_JOGOS = ['defenda-o-fogo.claroes', 'resgate-no-temporal.raios', 'resgate-no-temporal.suave', 'samurai-saltador.balanco', 'voo-na-costa.balanco']
 
 function menosMovimento()          {
   let v = ''

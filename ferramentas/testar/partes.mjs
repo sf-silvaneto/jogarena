@@ -19,6 +19,7 @@ export const PARTES = {
   'desenhe-2': ['desenhe-e-corra 3,4,7'],
   'desenhe-3': ['desenhe-e-corra 5,8+'],
   samurai: ['samurai-saltador'],
+  voo: ['voo-na-costa'],
 };
 const TODAS = Object.keys(PARTES), doTeste = nome => TODAS.filter(k => PARTES[k].some(n => n.split(' ')[0] === nome));
 
