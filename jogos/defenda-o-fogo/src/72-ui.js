@@ -9,7 +9,7 @@ const UI = (() => {
     touch: false, ptrs: new Map(), gest: null, lastTap: { t: -9, x: 0, y: 0 }, waveRect: null, followRect: null, menuRect: null, wake: null, panning: false,
     hud: [], tips: [], tip: null, keys: new Set(), sndArmed: false, vvT: 0, vvN: 0,
   };
-  const COLR = { bg: 'rgba(9,11,17,0.86)', bg2: 'rgba(24,27,38,0.94)', bd: '#5d4c35', bdHi: '#e8b04a', tx: '#efe4cd', dim: '#a79e8a', amber: '#e8b04a', ember: '#ff8a3c', cold: '#8fc7ff', red: '#e5553c', dark: '#0b0d14', ok: '#9fd08a' };
+  const COLR = { bg: 'rgba(18,20,25,0.72)', bg2: 'rgba(38,42,54,0.95)', bd: 'rgba(255,255,255,0.14)', bdHi: '#e8b04a', tx: '#efe4cd', dim: '#a79e8a', amber: '#e8b04a', ember: '#ff8a3c', cold: '#8fc7ff', red: '#e5553c', dark: '#0b0d14', ok: '#9fd08a' };
   const _pv = new THREE.Vector3(), _o = new THREE.Vector3(), _d = new THREE.Vector3();
   function proj(x, y, z) { _pv.set(x, y, z).project(R.cam); return { x: (_pv.x * .5 + .5) * R.dw, y: (1 - (_pv.y * .5 + .5)) * R.dh }; }
   U.proj = proj;
@@ -26,9 +26,9 @@ const UI = (() => {
 
   function plate(x, y, w, h, o = {}) {
     const c = U.ctx, s = U.s; x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
-    c.fillStyle = o.bd || COLR.bd; c.fillRect(x + s, y, w - 2 * s, h); c.fillRect(x, y + s, w, h - 2 * s);
-    c.fillStyle = o.bg || COLR.bg; c.fillRect(x + 2 * s, y + s, w - 4 * s, h - 2 * s); c.fillRect(x + s, y + 2 * s, w - 2 * s, h - 4 * s);
-    if (o.hi) { c.fillStyle = o.hi; c.fillRect(x + 2 * s, y + s, w - 4 * s, s); }
+    const g = Math.max(1, s * .5), r = Math.min(4 * s, h / 2);
+    c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = o.bg || COLR.bg; c.fill();
+    c.beginPath(); c.roundRect(x + g / 2, y + g / 2, w - g, h - g, r - g / 2); c.lineWidth = g; c.strokeStyle = o.bd || COLR.bd; c.stroke();
   }
   function text(str, x, y, col, o) { return PX.text(U.ctx, str, x, y, U.s, col || COLR.tx, o); }
   const tw = str => PX.measure(str) * U.s, num = v => v.toFixed(1).replace('.', ',');
@@ -37,7 +37,7 @@ const UI = (() => {
     if (document.fonts) document.fonts.load('800 40px Rubik').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
     mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('defenda-o-fogo.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
-    const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d'); U.ctx.imageSmoothingEnabled = false;
+    const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d');
     const mk = (seg, col) => {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((seg + 1) * 6), 3)); const idx = [];
       for (let i = 0; i < seg; i++) { const a = i * 2; idx.push(a, a + 1, a + 3, a, a + 3, a + 2); } g.setIndex(idx);
@@ -289,7 +289,7 @@ const UI = (() => {
   function draw() {
     const c = U.ctx, s = U.s, W = R.dw, H = R.dh, pad = 5 * s, LH = PX.LINE * s;
     c.clearRect(0, 0, W, H); U.btns.length = 0; let hot = null;
-    const pix = Math.max(1, Math.round(R.dh / R.ih));
+    const pix = Math.max(2, Math.round(Math.min(R.dw, R.dh) / 450));
     for (const b of G.hbars) {
       const p = proj(b.x, b.y, b.z), w = (b.boss ? 34 : b.man ? 8 : 9) * pix, h = (b.boss ? 2 : 1) * pix, x = Math.round(p.x - w / 2), y = Math.round(p.y);
       if (x < -w || x > W || y < 0 || y > H) continue;
@@ -395,7 +395,7 @@ const UI = (() => {
       const button = (bx, by, bw2, bh2, id, enabled, fn, kind, on) => {
         const ov = over(bx, by, bw2, bh2) && !U.gp.active, focused = U.gp.active && U.btns.length === m.focus;
         const b = { id, fn, kind, x: bx, y: by, w: bw2, h: bh2 }; U.btns.push(b); if (ov) hot = b; const down = U.press === id, lit = ov || focused || on || down;
-        plate(bx, by + (down ? s : 0), bw2, bh2, { bg: lit ? COLR.bg2 : 'rgba(16,18,27,0.96)', bd: lit ? COLR.bdHi : (enabled ? COLR.bd : '#3a342c'), hi: lit ? 'rgba(232,176,74,0.18)' : null });
+        plate(bx, by + (down ? s : 0), bw2, bh2, { bg: lit ? COLR.bg2 : 'rgba(255,255,255,0.07)', bd: lit ? COLR.bdHi : (enabled ? COLR.bd : 'rgba(255,255,255,0.06)') });
         return { lit, dy: down ? s : 0 };
       };
       const place = (wP, hP) => { const below = p.y - hP - 7 * s < y0 + topH + 2 * s && p.y + 26 * s + hP < Hb - 4 * s; return [clamp(Math.round(p.x - wP / 2), 4 * s + iL, Wr - wP - 4 * s), below ? Math.round(p.y + 26 * s) : clamp(Math.round(p.y - hP - 7 * s), Math.min(y0 + topH + 4 * s, Hb - hP - 4 * s), Hb - hP - 4 * s)]; };
