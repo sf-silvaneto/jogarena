@@ -8,6 +8,7 @@ import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { voar as voarRente } from './voar-rasante-na-montanha.mjs';
 import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
+import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
@@ -53,6 +54,7 @@ const jogos = {
   'bike-na-ladeira': { hash: '', taxa: 400_000, async abrir(p, base) { await descer(p, base, { s: 368 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'rasante-na-montanha': { hash: '', taxa: 400_000, async abrir(p, base) { await voarRente(p, base, { semente: 3, d: 4180 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'manobras-na-neve': { hash: '', taxa: 400_000, async abrir(p, base) { await descerNaNeve(p, base, { n: 2, d: 520 }); }, quadro: () => { const q = __jogo.partida(); for (let i = 0; i < 2; i++) q.passo(1 / 60, q.noAr ? { lado: 0, frente: 0, botao: q.s.airTime > .2 } : null); __jogo.desenhar(); } },
+  'rali-na-chuva': { hash: '#manual', async abrir(p) { await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); await p.click('#jogar'); console.log(await p.evaluate(cenaDoRali, [{ lugar: 0, semente: 4, de: 19, camera: 1 }])); }, quadro: () => { __jogo.quadro(1 / 30); } },
   'kart-dos-bichos': { hash: '#manual', async abrir(p) { await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); await p.click('#jogar'); console.log(await p.evaluate(cenaDoKart, [{ percurso: 0, bicho: 0, semente: 5, de: 9, mais: 0 }, [0, 0, 1]])); }, quadro: () => { __jogo.quadro(1 / 30); } },
 };
 

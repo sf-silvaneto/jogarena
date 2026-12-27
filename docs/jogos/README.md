@@ -18,6 +18,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Rasante na Montanha](rasante-na-montanha.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Manobras na Neve](manobras-na-neve.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Kart dos Bichos](kart-dos-bichos.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Rali na Chuva](rali-na-chuva.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -35,8 +36,8 @@ O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-p
 | Nº | Original | O que é | Situação | Cuidado |
 | --- | --- | --- | --- | --- |
 | 5 | Turbo Kart Rally | Kart com objetos | Virou [Kart dos Bichos](kart-dos-bichos.md) | |
-| 7 | Rainline | Rali na chuva | **O próximo** | Está em chinês; já há corridas de carro |
-| 9 | Hollowcore | Tiro visto de cima | Na fila | Trocar armas e mortes |
+| 7 | Rainline | Rali na chuva | Virou [Rali na Chuva](rali-na-chuva.md) | |
+| 9 | Hollowcore | Tiro visto de cima | **O próximo** | Trocar armas e mortes |
 | 11 | Strada — Passo Sera | Estrada de 24 km | Na fila | Baixa 72 MB e caiu em tamanho de celular |
 | 12 | Pip & Pigment | Corrida sem fim | Virou [Axolote na Tinta](axolote-na-tinta.md) | |
 | 13 | Lowtrace | Voo rente ao chão | Virou [Rasante na Montanha](rasante-na-montanha.md) | |

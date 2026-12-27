@@ -69,6 +69,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'manobras-na-neve') return pontos > 8000 || segundos < pontos / 110;
   // Caminho, sete rivais e um turbo a cada curva. Quem dirige muito bem leva uns 90 segundos e faz uns 60 pontos por segundo.
   if (jogo === 'kart-dos-bichos') return pontos > 9000 || segundos < pontos / 90;
+  // Caminho, curvas e tempo somam 8.000. Quem dirige muito bem leva uns 88 segundos e faz uns 85 pontos por segundo.
+  if (jogo === 'rali-na-chuva') return pontos > 8000 || segundos < pontos / 120;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

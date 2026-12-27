@@ -16,6 +16,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Rasante na Montanha](../jogos/rasante-na-montanha.md) | [Lowtrace](lowtrace.md) | `f980850` | 2026-12-27 | Não | Não que se saiba: mesma montanha, roupa e sons. Falta comparar em fotos |
 | [Manobras na Neve](../jogos/manobras-na-neve.md) | [Rimefall](rimefall.md) | `8ac6164` | 2026-12-27 | Não | Não que se saiba: mesma montanha, pessoa e sons. Falta comparar em fotos |
 | [Kart dos Bichos](../jogos/kart-dos-bichos.md) | [Turbo Kart Rally](turbo-kart-rally.md) | `c52aca3` | 2026-12-27 | Não | Não que se saiba: mesma pista, física e sons. Falta comparar em fotos |
+| [Rali na Chuva](../jogos/rali-na-chuva.md) | [Rainline](rainline.md) | `4f2ebce` | 2026-12-27 | Não | Não que se saiba: mesma estrada, chuva, física e sons. Falta comparar em fotos |
 
 ## Conferência a cada 7 dias
 

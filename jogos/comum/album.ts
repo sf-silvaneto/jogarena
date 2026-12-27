@@ -29,7 +29,7 @@ export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 
 export type Feitos = Record<string, number>
 /** Conquistas que sairam em dezembro de 2026, quando as de pontos deram lugar a feitos. Ninguem ganha mais, mas quem ja tinha continua com a peca (o "antes" de avatar.ts). */
 export const APOSENTADAS = ['defenda-o-fogo-5', 'defenda-o-fogo-10', 'defenda-o-fogo-abates', 'defenda-o-fogo-30', 'drift-na-serra-bronze', 'drift-na-serra-prata', 'drift-na-serra-mestre', 'drift-no-lago-bronze', 'drift-no-lago-prata', 'drift-no-lago-mestre', 'resgate-no-temporal-bronze', 'resgate-no-temporal-prata', 'resgate-no-temporal-lenda', 'desenhe-e-corra-bronze', 'desenhe-e-corra-prata', 'samurai-saltador-bronze', 'samurai-saltador-prata', 'samurai-saltador-mestre', 'voo-na-costa-bronze', 'voo-na-costa-prata', 'voo-na-costa-mestre', 'axolote-na-tinta-bronze', 'axolote-na-tinta-prata', 'axolote-na-tinta-mestre', 'bike-na-ladeira-bronze', 'bike-na-ladeira-prata', 'bike-na-ladeira-mestre', 'rasante-na-montanha-bronze', 'rasante-na-montanha-prata', 'rasante-na-montanha-mestre', 'manobras-na-neve-bronze', 'manobras-na-neve-prata', 'manobras-na-neve-mestre']
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome, KART = REGRAS['kart-dos-bichos'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome, KART = REGRAS['kart-dos-bichos'].nome, RALI = REGRAS['rali-na-chuva'].nome
 export const CONQUISTAS: Conquista[] = [
   { id: 'defenda-o-fogo-torres', nome: 'Muralha completa', como: `Construa os quatro tipos de torre na mesma partida de ${FOGO}`, nivel: 1, valor: 4, jogo: 'defenda-o-fogo', mede: 'torres' },
   { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
@@ -127,6 +127,14 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'kart-dos-bichos-ouro', nome: 'Capacete de ouro', como: `Faça 5.000 pontos em ${KART}`, nivel: 3, valor: 5000, jogo: 'kart-dos-bichos' },
   { id: 'kart-dos-bichos-ileso', nome: 'Ninguém me pega', como: `Vença sem ser atingido em ${KART}`, nivel: 3, valor: 1, jogo: 'kart-dos-bichos', mede: 'ileso' },
   { id: 'kart-dos-bichos-semajuda', nome: 'Só no volante', como: `Vença sem usar objetos e sem ser atingido em ${KART}`, nivel: 4, valor: 1, jogo: 'kart-dos-bichos', mede: 'semajuda' },
+  { id: 'rali-na-chuva-chegada', nome: 'Fim da estrada', como: `Chegue ao fim da estrada em ${RALI}`, nivel: 1, valor: 1, jogo: 'rali-na-chuva', mede: 'chegou' },
+  { id: 'rali-na-chuva-curvas', nome: 'Boa leitura', como: `Faça 8 curvas limpas na mesma corrida de ${RALI}`, nivel: 1, valor: 8, jogo: 'rali-na-chuva', mede: 'curvas' },
+  { id: 'rali-na-chuva-veloz', nome: 'Pé embaixo', como: `Passe de 140 km/h em ${RALI}`, nivel: 2, valor: 140, jogo: 'rali-na-chuva', mede: 'rapido' },
+  { id: 'rali-na-chuva-seguidas', nome: 'No ritmo do copiloto', como: `Faça 8 curvas limpas seguidas em ${RALI}`, nivel: 2, valor: 8, jogo: 'rali-na-chuva', mede: 'seguidas' },
+  { id: 'rali-na-chuva-noite', nome: 'Farol aceso', como: `Chegue na Serra ao Anoitecer sem voltar à estrada nenhuma vez em ${RALI}`, nivel: 3, valor: 1, jogo: 'rali-na-chuva', mede: 'noite' },
+  { id: 'rali-na-chuva-ouro', nome: 'Troféu na chuva', como: `Faça 7.000 pontos em ${RALI}`, nivel: 3, valor: 7000, jogo: 'rali-na-chuva' },
+  { id: 'rali-na-chuva-semajuda', nome: 'Só no braço', como: `Faça 14 curvas limpas com a ajuda desligada em ${RALI}`, nivel: 3, valor: 14, jogo: 'rali-na-chuva', mede: 'semajuda' },
+  { id: 'rali-na-chuva-perfeita', nome: 'Estrada perfeita', como: `Chegue com todas as curvas limpas em ${RALI}`, nivel: 4, valor: 1, jogo: 'rali-na-chuva', mede: 'perfeita' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -142,7 +150,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em quaisquer três destes jogos: onda 20 em Defenda o Fogo, 18 mil pontos em um Drift, 16 pescadores em Resgate no Temporal, 9 mil pontos em Desenhe e Corra, 70 bambus em Samurai Saltador, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.000 em Rasante na Montanha, 3.900 em Manobras na Neve ou 5.000 em Kart dos Bichos', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em quaisquer três destes jogos: onda 20 em Defenda o Fogo, 18 mil pontos em um Drift, 16 pescadores em Resgate no Temporal, 9 mil pontos em Desenhe e Corra, 70 bambus em Samurai Saltador, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.000 em Rasante na Montanha, 3.900 em Manobras na Neve, 5.000 em Kart dos Bichos ou 7.000 em Rali na Chuva', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -233,7 +241,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
 type Marcas = Partial<Record<Jogo, number>>
-const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro', 'bike-na-ladeira-ouro', 'rasante-na-montanha-ouro', 'manobras-na-neve-ouro', 'kart-dos-bichos-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro', 'bike-na-ladeira-ouro', 'rasante-na-montanha-ouro', 'manobras-na-neve-ouro', 'kart-dos-bichos-ouro', 'rali-na-chuva-ouro']
 const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {

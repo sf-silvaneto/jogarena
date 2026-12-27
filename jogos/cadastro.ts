@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -37,6 +37,7 @@ const regras = {
   'rasante-na-montanha': { nome: RASANTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2800, 3100, 3400, 3000], passo: 100, teto: 7000 },
   'manobras-na-neve': { nome: NEVE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2600, 2900, 3200, 2800], passo: 100, teto: 8000 },
   'kart-dos-bichos': { nome: KART, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2700, 3000, 3300, 2900], passo: 100, teto: 9000 },
+  'rali-na-chuva': { nome: RALI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3800, 4200, 4600, 4000], passo: 100, teto: 8000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -158,6 +159,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Bichos, objetos e dicas de ${KART}, corrida grátis no navegador.`,
     capaTexto: `Cena do jogo ${KART}: bichos brasileiros disputam uma curva de kart na praia`,
+  },
+  'rali-na-chuva': {
+    categoria: 'Corrida', genero: 'Rali visto de dentro', peso: 0.3,
+    resumo: 'Dirija um carro de rali em uma estrada molhada, com chuva no para-brisa. O copiloto avisa cada curva antes de ela chegar. Curvas sem sair da estrada e um bom tempo dão pontos.',
+    paraPais: 'É uma corrida contra o relógio, sem rivais e sem ninguém na estrada. O carro não quebra nem machuca: quem sai da estrada volta para ela.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
+    descricao: `Comandos, lugares e dicas de ${RALI}, jogo de corrida grátis no navegador.`,
+    capaTexto: `Cena do jogo ${RALI}: o painel de um carro de rali e uma estrada molhada no meio da mata`,
   },
 }
 
@@ -362,6 +371,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar corrida',
       opcoes: [{ id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
+    },
+  },
+  'rali-na-chuva': {
+    cor: '#16262b',
+    titulo: 'dirija na estrada molhada',
+    busca: `${RALI} é um jogo grátis de corrida, direto no navegador. Ouça o copiloto, freie antes da curva e chegue no melhor tempo.`,
+    link: 'Dirija um carro de rali na chuva, com o copiloto avisando as curvas. Grátis, no celular ou no computador.',
+    linkTexto: 'O painel de um carro de rali em uma estrada molhada no meio da mata',
+    capa: { nome: 'Rali na<br>Chuva', frase: 'Ouça o copiloto e acerte as curvas' },
+    dicas: ['Freie antes da curva, não no meio dela.', 'A seta vermelha avisa uma curva fechada bem perto.', 'O freio de mão ajuda a girar o carro nas curvas muito fechadas.', 'Fora da estrada, o carro escorrega mais.', 'Sem a ajuda nas curvas, dá para entrar mais rápido.'],
+    telas: {
+      texto: 'Ouça o copiloto, freie antes das curvas e chegue no melhor tempo.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar corrida',
+      opcoes: [{ id: 'ajuda', nome: 'Ajuda nas curvas', ligada: true }, { id: 'voz', nome: 'Voz do copiloto', ligada: true }, { id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
     },
   },
 }

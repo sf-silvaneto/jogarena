@@ -209,5 +209,38 @@
       ]
     },
     "essenciais": ["Lado esquerdo", "Derrapar", "Objeto", "Setas ou W A S D", "Espaço", "E", "Analógico", "A ou RT", "RB", "X"]
+  },
+  "rali-na-chuva": {
+    "resumo": "Uma estrada molhada, um carro de rali e um copiloto que avisa cada curva.",
+    "primeira": "A seta no alto mostra a próxima curva. Freie antes dela e fique na estrada até a chegada.",
+    "passos": [
+      ["Olhe a seta.", "Ela mostra para que lado é a próxima curva, se ela é fechada e quantos metros faltam."],
+      ["Freie antes.", "Entre devagar e acelere na saída. Com a ajuda ligada, o carro freia um pouco por você."],
+      ["Fique na estrada.", "Curva feita sem sair vale pontos. As mais fechadas valem mais."],
+      ["Chegue logo.", "Quanto menor o tempo, maior o bônus. Sair da estrada e voltar custa 3 segundos."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Arrastar à esquerda", "Vira o carro, que acelera sozinho"],
+        ["Botão Frear", "Freia antes da curva"],
+        ["Botão da seta curva", "Puxa o freio de mão"]
+      ],
+      "teclado": [
+        ["← → ou A D", "Viram o carro"],
+        ["↑ ↓ ou W S", "Aceleram e freiam"],
+        ["Espaço", "Freio de mão"],
+        ["R", "Volta para a estrada"],
+        ["C", "Troca a câmera"],
+        ["P ou Esc", "Pausa"]
+      ],
+      "controle": [
+        ["Analógico", "Vira o carro"],
+        ["RT e LT", "Aceleram e freiam"],
+        ["X ou RB", "Freio de mão"],
+        ["Y", "Volta para a estrada"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Arrastar à esquerda", "Botão Frear", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico", "RT e LT"]
   }
 }

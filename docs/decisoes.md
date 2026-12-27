@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: no Rali na Chuva, a ajuda não joga sozinha (#242)
+- **Decisão:** a ajuda nas curvas freia por quem entra rápido demais e puxa o volante só um pouco, e só enquanto a pessoa vira. Vem ligada e pode ser desligada na pausa.
+- **Motivo:** sem ela, quem está começando sai da estrada a cada curva. Com uma ajuda forte, o jogo anda sozinho, e o dono já reclamou disso em outro jogo.
+- **Consequência:** um teste confere que o carro sai da estrada quando ninguém vira.
+
 ## 2026-12-27: a lista do dono, na ordem, e o resto descartado (#240)
 - **Decisão:** os 12 números que o dono escolheu na pesquisa entram todos, na ordem, inclusive os que não eram recomendados: 5, 7, 9, 11, 15, 20, 21 e 29 são os que faltavam. Os outros até o 29 estão descartados de vez.
 - **Motivo:** escolha do dono. Ele vai mandar mais jogos depois.
