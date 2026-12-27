@@ -12,7 +12,8 @@ import { useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
 import { lugarDoFavorito, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
-import { Selos, lerAparelhos } from './Selos';
+import { Recorde } from './Recorde';
+import { Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
 const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
@@ -75,7 +76,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         <Coracao jogo={jogo} classe="favorito" />
       </div>
       <Andamento id={id} dia={dia} />
-      {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
+      {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
       <Selos onde={jogo.onde} soIcone />
     </div>
   );
@@ -94,7 +95,7 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
         <span className="foto">
           <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 208px, 300px" alt="" width={1000} height={750} />
           {video}
-          {!(jogo.onde.celular && jogo.onde.computador) && <span className="onde">{lerAparelhos(jogo.onde)}</span>}
+          <Selos onde={jogo.onde} soIcone dentroDeBotao />
           {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
         </span>
         <span className="nome" translate="no">{jogo.nome}</span>

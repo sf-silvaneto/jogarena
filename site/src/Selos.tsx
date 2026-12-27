@@ -8,17 +8,19 @@ const desenhos: Record<Entrada, { nome: string; icone: ReactNode }> = {
   controle: { nome: 'Controle', icone: <><path d="M7.5 7h9a5 5 0 0 1 4.9 4.1l.8 4.4a2.6 2.6 0 0 1-4.6 2L15.5 15h-7l-2.1 2.5a2.6 2.6 0 0 1-4.6-2l.8-4.400A5 5 0 0 1 7.5 7z" /><path d="M8 9.5v3M6.5 11h3M16 11h.01" /></> },
 };
 
-/** Onde o jogo funciona. Na página do jogo, com o nome do aparelho; nas listas, só o desenho, e o nome fica para o leitor de tela e para o mouse. */
-export function Selos({ onde, soIcone }: { onde: Compatibilidade; soIcone?: boolean }) {
+/** Onde o jogo funciona. Na página do jogo, com o nome do aparelho; nas listas, só o desenho, e o nome fica para o leitor de tela. */
+export function Selos({ onde, soIcone, dentroDeBotao }: { onde: Compatibilidade; soIcone?: boolean; dentroDeBotao?: boolean }) {
+  // Lista não pode ficar dentro de botão: ali, viram trechos de texto.
+  const Lista = dentroDeBotao ? 'span' : 'ul', Item = dentroDeBotao ? 'span' : 'li';
   return (
-    <ul className={soIcone ? 'selos so-icones' : 'selos'} role="list" aria-label="Funciona em">
+    <Lista className={soIcone ? 'selos so-icones' : 'selos'} role={dentroDeBotao ? undefined : 'list'} aria-label={dentroDeBotao ? undefined : 'Funciona em'}>
       {(Object.keys(desenhos) as Entrada[]).filter(e => onde[e]).map(e => [e, `${desenhos[e].nome}${onde[e] === 'em-teste' ? ' (em teste)' : ''}`] as const).map(([e, nome]) => (
-        <li key={e} title={soIcone ? nome : undefined}>
+        <Item key={e} className="selo-do-aparelho">
           <svg viewBox="0 0 24 24" aria-hidden="true">{desenhos[e].icone}</svg>
-          {soIcone ? <span className="so-leitor">{nome}</span> : nome}
-        </li>
+          {soIcone ? <span className="so-leitor">{dentroDeBotao ? `, ${nome}` : nome}</span> : nome}
+        </Item>
       ))}
-    </ul>
+    </Lista>
   );
 }
 

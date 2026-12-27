@@ -1,4 +1,5 @@
-import { Par, Realce } from './Realce';
+import { Realce } from './Realce';
+import { Recorde } from './Recorde';
 import { useRef, useState } from 'react';
 import { Coracao, useDeslizar } from './Favoritos';
 import { useFavoritos } from './guardados';
@@ -23,7 +24,7 @@ function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<Return
         <h3 translate="no">{jogo.nome}</h3>
         <p className="tipo">{jogo.genero}</p>
         <p className="resumo">{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
-        {recorde > 0 && <p className="recorde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5a3.500 3.500 0 0 0 4 4.500M17 6h3.500a3.500 3.500 0 0 1-4 4.500M12 14v4M8 20.500h8" /></svg><span><Par nome="Seu recorde"><strong>{jogo.lerRecorde(recorde)}</strong></Par></span></p>}
+        {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
         <div className="acoes">
           {/* a figurinha inteira abre a página do jogo (ver .cobre no CSS); só o botão abre a partida */}
           {!jogo.onde.celular && <p className="so-toque">Só no computador</p>}
