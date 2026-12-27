@@ -39,6 +39,9 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #manche{position:absolute;left:calc(var(--e) + 8px);bottom:calc(var(--b) + 8px);display:grid;place-items:center;width:132px;height:132px;border:2px solid #ffffff80;border-radius:50%;background:#1f4a3480}
 #bola{width:56px;height:56px;border-radius:50%;background:#ffffffd9}
 #manche.aceso #bola{background:var(--ipe)}
+#manche.chama{border-color:var(--ipe)}#manche.chama #bola{animation:chama 1.5s ease-in-out infinite}
+@keyframes chama{0%,100%{transform:none}25%{transform:translateX(-30px)}75%{transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){#manche.chama #bola{animation:none;background:var(--ipe)}}
 #toque b{position:absolute;right:var(--d);display:grid;place-items:center;align-content:center;gap:2px;width:96px;height:96px;border:2px solid #ffffff80;border-radius:50%;background:#1f4a34b3;color:#fff;font-size:14px;font-weight:700;line-height:1.1;pointer-events:auto;touch-action:none}
 #giro{bottom:var(--b)}
 #toque svg{width:32px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}

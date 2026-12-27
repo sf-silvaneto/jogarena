@@ -48,7 +48,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 | Voo na Costa | Voo de avião por dentro de aros | Pontos por aro, centro e rapidez | Celular, computador e controle |
 | Axolote na Tinta | Corrida sem fim por mundos de tinta | Metros, cristais e bichos pintados | Celular, computador e controle |
 | Bike na Ladeira | Descida de bicicleta por ruas de Valparaíso | Estrelas, manobras e rapidez | Celular, computador e controle |
-| Rasante na Montanha | Voo com traje de asas, rente à montanha | Metros perto do chão, pipas e giros | Celular, computador e controle |
+| Rasante na Montanha | Voo com traje de asas, rente à montanha | Metros perto do chão, aros e giros | Celular, computador e controle |
 | Manobras na Neve | Descida de snowboard, com saltos | Balões, giros, mortais e rapidez | Celular, computador e controle |
 
 - Desafio do dia em todos os jogos, cartas do mês, conquistas e avatar.

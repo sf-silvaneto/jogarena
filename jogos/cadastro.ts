@@ -34,7 +34,7 @@ const regras = {
   'voo-na-costa': { nome: VOO, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1400, 1600, 1800, 1600], passo: 10, teto: 2800 },
   'axolote-na-tinta': { nome: AXOLOTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [700, 900, 1100, 900], passo: 10, teto: 9999 },
   'bike-na-ladeira': { nome: BIKE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2900, 3300, 3700, 3100], passo: 100, teto: 6500 },
-  'rasante-na-montanha': { nome: RASANTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3100, 3400, 3700, 3300], passo: 100, teto: 7000 },
+  'rasante-na-montanha': { nome: RASANTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2800, 3100, 3400, 3000], passo: 100, teto: 7000 },
   'manobras-na-neve': { nome: NEVE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2500, 2800, 3100, 2700], passo: 100, teto: 8000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
@@ -140,7 +140,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É um voo pela montanha. Quem encosta no chão volta ao ar, sem machucado. Não tem violência nem outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${RASANTE}, jogo grátis no navegador.`,
-    capaTexto: `Cena do jogo ${RASANTE}: uma pessoa com roupa de asas voa rente à neve, perto de pipas coloridas`,
+    capaTexto: `Cena do jogo ${RASANTE}: uma pessoa com roupa de asas voa rente à neve, na direção de aros coloridos`,
   },
   'manobras-na-neve': {
     categoria: 'Aventura', genero: 'Snowboard e manobras', peso: 0.5,
@@ -313,11 +313,11 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
   'rasante-na-montanha': {
     cor: '#1f4a34',
     titulo: 'voe rente ao chão',
-    busca: `${RASANTE} é um jogo grátis de voo, direto no navegador. Desça a montanha com uma roupa de asas, passe rente ao chão e pegue as pipas.`,
-    link: 'Desça a montanha voando rente ao chão e pegue as pipas. Grátis, no celular ou no computador.',
+    busca: `${RASANTE} é um jogo grátis de voo, direto no navegador. Desça a montanha com uma roupa de asas, passe rente ao chão e voe por dentro dos aros.`,
+    link: 'Desça a montanha voando rente ao chão e por dentro dos aros. Grátis, no celular ou no computador.',
     linkTexto: 'Uma pessoa com roupa de asas voando rente à montanha',
     capa: { nome: 'Rasante<br>na Montanha', frase: 'Voe rente ao chão e passe a marca dos amigos' },
-    dicas: ['Abaixo de 8 metros já vale ponto. Abaixo de 4, vale o dobro.', 'As pipas ficam perto do chão: siga a cor delas de longe.', 'Dê o giro quando estiver um pouco mais alto: ele faz você descer.', 'Suba antes de uma lombada, e não em cima dela.'],
+    dicas: ['Abaixo de 8 metros já vale ponto. Abaixo de 4, vale o dobro.', 'Os aros ficam perto do chão: mire o próximo assim que passar por um.', 'Dê o giro quando estiver um pouco mais alto: ele faz você descer.', 'Suba antes de uma lombada, e não em cima dela.'],
     telas: {
       texto: 'Desça a montanha voando. Quanto mais perto do chão, mais pontos.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',

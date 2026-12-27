@@ -17,11 +17,11 @@ const cenas = [
 // Os números saem de jogos/rasante-na-montanha/src/partida.ts. Mudou lá, mude aqui.
 const regras = [
   { nome: 'Rasante', texto: 'Abaixo de 8 metros do chão, cada 4 metros voados valem 1 ponto. Abaixo de 4 metros, vale o dobro.' },
-  { nome: 'Pipas', texto: 'São 40 em cada voo, perto do chão. Cada uma vale 60 pontos.' },
+  { nome: 'Aros', texto: 'São 40 em cada voo, perto do chão. Passar por dentro de cada um vale 60 pontos.' },
   { nome: 'Giros', texto: 'Cada giro completo vale 80. É preciso esperar 8 segundos para dar outro.' },
   { nome: 'Toques no chão', texto: 'Quem encosta volta ao ar. O voo limpo vale 500 pontos no fim, e cada toque tira 100.' },
   { nome: 'Tempo', texto: 'Um voo leva cerca de 3 minutos. O caminho inteiro vale 400 pontos.' },
-  { nome: 'Desafio do dia', texto: 'O caminho, o céu e as pipas são iguais para todo mundo e mudam no dia seguinte.' },
+  { nome: 'Desafio do dia', texto: 'O caminho, o céu e os aros são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 
 export function RasanteNaMontanha() {

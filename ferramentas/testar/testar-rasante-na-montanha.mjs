@@ -3,7 +3,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createWorld } from '../../jogos/rasante-na-montanha/src/mundo/world.js';
-import { CAMINHOS, CEUS, Partida, PIPAS, planoDoDia } from '../../jogos/rasante-na-montanha/src/partida.ts';
+import { CAMINHOS, CEUS, Partida, AROS, planoDoDia } from '../../jogos/rasante-na-montanha/src/partida.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
@@ -23,15 +23,15 @@ async function regras() {
   for (const d of planos.slice(0, 6)) {
     const onde = `${CAMINHOS[d.caminho].nome}, semente ${d.semente}`, a = voar(d, 1 / 60, solto), b = voar(d, 1 / 144, solto), outro = new Partida(mundo, d.caminho, d.semente + 3);
     exigir(a.pontos === b.pontos && Math.abs(a.segundos - b.segundos) < .001, `${onde}: uma tela mais rapida deu outra partida: ${a.pontos} e ${b.pontos}`);
-    exigir(a.pipas.length === PIPAS && a.pipas.every((q, i) => q.d > 400 && q.d < 6950 && (!i || q.d > a.pipas[i - 1].d)) && JSON.stringify(outro.pipas) !== JSON.stringify(a.pipas.map(q => ({ ...q, pega: false }))), `${onde}: pipas fora do caminho, ou iguais em outro dia`);
-    exigir(a.chegou && a.pegas < 20 && a.giros === 0 && a.pontos < 2600, `${onde}: quem nao faz nada venceria o dia ou ganharia carta: ${a.pontos} pontos, ${a.pegas} pipas`);
+    exigir(a.aros.length === AROS && a.aros.every((q, i) => q.d > 400 && q.d < 6950 && (!i || q.d > a.aros[i - 1].d)) && JSON.stringify(outro.aros) !== JSON.stringify(a.aros.map(q => ({ ...q, pega: false }))), `${onde}: aros fora do caminho, ou iguais em outro dia`);
+    exigir(a.chegou && a.pegas < 12 && a.giros === 0 && a.pontos < 1700, `${onde}: quem nao faz nada venceria o dia ou ganharia carta: ${a.pontos} pontos, ${a.pegas} aros`);
     const n = a.pontos; a.passo(1, null); a.descer(1); exigir(a.pontos === n, 'os pontos andaram depois da chegada');
     // Quem so mergulha encosta varias vezes, e volta sempre ao ar: a partida chega ao fim.
     const m = voar(d, 1 / 60, { lado: .3, sobe: -1, giro: false }); exigir(m.chegou && m.quedas > 2, `${onde}: quem encosta nao chega ao fim: ${m.falta} m, ${m.quedas} toques`);
     // O piloto pega quase tudo. O servidor segura acima de 7.000 pontos ou de 50 por segundo: quem joga muito bem nao pode cair ali.
-    const p = voar(d, 1 / 60, null); exigir(p.chegou && p.pegas >= 28 && p.giros >= 8 && p.pontos >= 4000 && p.pontos <= 7000 && p.pontos / p.segundos < 45, `${onde}: o piloto nao alcanca a maior meta, ou passa do limite do servidor: ${p.pontos} em ${p.segundos.toFixed(0)} s, ${p.pegas} pipas, ${p.giros} giros`);
+    const p = voar(d, 1 / 60, null); exigir(p.chegou && p.pegas >= 28 && p.giros >= 8 && p.pontos >= 4000 && p.pontos <= 7000 && p.pontos / p.segundos < 45, `${onde}: o piloto nao alcanca a maior meta, ou passa do limite do servidor: ${p.pontos} em ${p.segundos.toFixed(0)} s, ${p.pegas} aros, ${p.giros} giros`);
   }
-  console.log(`ok  ${ID}: regras, caminhos e pipas do dia`);
+  console.log(`ok  ${ID}: regras, caminhos e aros do dia`);
 }
 
 const { nav, base, envios, fechar } = await abrirTeste(ID);
@@ -62,10 +62,12 @@ async function partida(nome, viewport, celular) {
   await passar(p, 3); await conferirTela(p, nome + ' abertura', TELA); await foto('1-abertura');
   const caminho = await p.textContent('#caminho strong'); await tocar('#caminho button:last-child'); exigir(await p.textContent('#caminho strong') !== caminho, 'o caminho nao troca');
   await tocar('#jogar'); await passar(p, .3); let e = await estado(p); exigir(e.fase === 'jogo' && e.caminho === 1 && e.pontos < 40 && e.velocidade > 1, 'a partida comecou errada, ou em outro caminho: ' + JSON.stringify(e)); await foto('2-salto');
+  // Quem nao mexe recebe o convite, com o comando do aparelho.
+  await passar(p, 3); exigir(await p.evaluate(t => document.body.innerText.includes(t), celular ? 'Arraste para voar' : 'Use as setas para voar'), 'faltou o convite para voar');
   // Do alto, a queda livre dura uns 7 segundos: so depois os comandos mandam.
   await passar(p, 9);
   // Para a esquerda, depois para a direita, e sem mexer: cada um aponta o voo para um lado.
-  const lado = async (qual, soltar) => { await qual(); await passar(p, .7); const { rumo } = await estado(p); await soltar(); await passar(p, .3); return rumo; };
+  const lado = async (qual, soltar) => { const { rumo: antes } = await estado(p); await qual(); await passar(p, .7); const { rumo } = await estado(p); await soltar(); await passar(p, .3); return rumo - antes; };
   if (celular) { // arrastar do lado esquerdo vira, e os botoes respondem ao toque
     const dedo = await p.context().newCDPSession(p), toque = (type, touchPoints) => dedo.send('Input.dispatchTouchEvent', { type, touchPoints }), arrastar = d => async () => { await toque('touchStart', [{ x: 100, y: 500 }]); await toque('touchMove', [{ x: 100 + d, y: 500 }]); }, solta = () => toque('touchEnd', []);
     const a = await lado(arrastar(-50), solta), b = await lado(arrastar(50), solta); exigir(b > a + .03, `arrastar nao vira o voo: ${a} e ${b}`); await foto('2-toque');
@@ -102,7 +104,7 @@ async function tutorial() { // abre sozinho so na primeira vez, com a meta, e na
   await p.keyboard.press('p'); await p.tap('#como-pausa'); exigir(await p.locator('#tt-passos li').count() === 4 && await p.isVisible('#tt-passos'), 'o tutorial completo nao abriu na pausa'); await p.keyboard.press('Escape'); exigir(await p.isVisible('#pausa'), 'fechar o tutorial saiu da pausa'); await fim(); console.log(`ok  ${ID}: tutorial`);
 }
 async function dia() { // a mesma partida para todos, vencer vale, e o link de outro dia nao
-  const inicio = async (d, extra = '') => { const o = await abrir(EM_PE, true, `&dia=${d}${extra}`), texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); await passar(o.p, 1.5); return { ...o, texto, cena: await o.p.evaluate(() => JSON.stringify([__jogo.estado().caminho, __jogo.estado().ceu, __jogo.partida().pipas.map(q => [q.d, q.x, q.y])])) }; };
+  const inicio = async (d, extra = '') => { const o = await abrir(EM_PE, true, `&dia=${d}${extra}`), texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); await passar(o.p, 1.5); return { ...o, texto, cena: await o.p.evaluate(() => JSON.stringify([__jogo.estado().caminho, __jogo.estado().ceu, __jogo.partida().aros.map(q => [q.d, q.x, q.y])])) }; };
   const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=2000'), inicio(hoje - 1)]), { meta } = desafioDe(ID, hoje);
   exigir(a.cena === b.cena && a.cena !== c.cena, 'o desafio nao e igual para todos, ou nao muda com o dia'); exigir(a.texto.startsWith('Desafio do dia:') && a.texto.includes(lerValor(ID, meta)) && b.texto.includes('mais de'), 'a abertura nao explica o desafio: ' + a.texto);
   exigir(await a.p.textContent('#rotulo') === `de ${meta}`, 'a meta nao aparece no placar'); exigir(await a.p.locator('#caminho').count() === 0, 'da para trocar o caminho do desafio'); for (const o of [a, c]) { await ate(o.p); }

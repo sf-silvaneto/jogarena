@@ -32,7 +32,7 @@ export const PARTES = {
     { id: 'aviador', nome: 'Gorro de aviador', carta: 'voo-na-costa-limpa' }, { id: 'asas', nome: 'Boina de asas', carta: 'voo-na-costa-mestre' },
     { id: 'guelras', nome: 'Guelras de axolote', carta: 'axolote-na-tinta-prata' }, { id: 'boina', nome: 'Boina de pintor', carta: 'axolote-na-tinta-mestre' },
     { id: 'ciclista', nome: 'Capacete de ciclista', carta: 'bike-na-ladeira-prata' }, { id: 'gaivota', nome: 'Gaivota folgada', carta: 'bike-na-ladeira-mestre' },
-    { id: 'visor', nome: 'Capacete de voo', carta: 'rasante-na-montanha-prata' }, { id: 'pipeiro', nome: 'Pipa presa no cabelo', carta: 'rasante-na-montanha-pipas' },
+    { id: 'visor', nome: 'Capacete de voo', carta: 'rasante-na-montanha-prata' }, { id: 'argola', nome: 'Aro na cabeça', carta: 'rasante-na-montanha-aros' },
     { id: 'gorro', nome: 'Gorro de lã', carta: 'manobras-na-neve-baloes' }, { id: 'snowboard', nome: 'Óculos de neve', carta: 'manobras-na-neve-prata' },
   ] as Peca[],
   moldura: [
@@ -45,7 +45,7 @@ export const PARTES = {
     { id: 'alvo', nome: 'Alvo', carta: 'voo-na-costa-centro' }, { id: 'helice', nome: 'Hélices', carta: 'voo-na-costa-prata' }, { id: 'nuvens', nome: 'Nuvens', carta: 'voo-na-costa-ouro' }, { id: 'penas', nome: 'Penas de harpia', carta: 'voo-na-costa-mira' },
     { id: 'cristais', nome: 'Cristais', carta: 'axolote-na-tinta-cristais' }, { id: 'pingos', nome: 'Pingos', carta: 'axolote-na-tinta-bichos' }, { id: 'pinceis', nome: 'Pincéis', carta: 'axolote-na-tinta-ouro' }, { id: 'mistura', nome: 'Mistura de tintas', carta: 'axolote-na-tinta-mira' },
     { id: 'raios', nome: 'Roda de bicicleta', carta: 'bike-na-ladeira-estrelas' }, { id: 'corrente', nome: 'Corrente', carta: 'bike-na-ladeira-manobras' }, { id: 'bandeirinhas', nome: 'Bandeirinhas', carta: 'bike-na-ladeira-ouro' }, { id: 'cadentes', nome: 'Estrelas cadentes', carta: 'bike-na-ladeira-ceu' },
-    { id: 'rabiola', nome: 'Rabiola', carta: 'rasante-na-montanha-giros' }, { id: 'pipas', nome: 'Roda de pipas', carta: 'rasante-na-montanha-ceu' }, { id: 'pinheiros', nome: 'Pinheiros na neve', carta: 'rasante-na-montanha-ouro' }, { id: 'asas-de-ouro', nome: 'Asas de ouro', carta: 'rasante-na-montanha-mestre' },
+    { id: 'rabiola', nome: 'Fita ao vento', carta: 'rasante-na-montanha-giros' }, { id: 'aros-de-voo', nome: 'Colar de aros', carta: 'rasante-na-montanha-colar' }, { id: 'pinheiros', nome: 'Pinheiros na neve', carta: 'rasante-na-montanha-ouro' }, { id: 'asas-de-ouro', nome: 'Asas de ouro', carta: 'rasante-na-montanha-mestre' },
     { id: 'flocos', nome: 'Flocos de neve', carta: 'manobras-na-neve-manobras' }, { id: 'baloes', nome: 'Balões', carta: 'manobras-na-neve-festa' }, { id: 'pranchas', nome: 'Pranchas', carta: 'manobras-na-neve-ouro' }, { id: 'neve-de-ouro', nome: 'Neve de ouro', carta: 'manobras-na-neve-mestre' },
   ] as Peca[],
 }

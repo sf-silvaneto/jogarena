@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: no Rasante na Montanha, quem voa é a pessoa (#203)
+- **Decisão:** a ajuda de direção caiu para um puxão leve, a proteção perto do chão continua, e aros entram no lugar das pipas. Se ninguém mexer nos primeiros segundos, aparece "Arraste para voar".
+- **Motivo:** o dono viu o jogo voar sozinho no celular. Quem não mexia em nada fazia 1.832 pontos; agora faz 1.061.
+- **Consequência:** as metas do dia passam a ser de 2.800 a 3.400. Substitui as pipas da #195.
+
 ## 2026-12-27: miniaturas grandes, com setas, e trailer mesmo sem as animações do Windows (#199)
 - **Decisão:** a lista da página inicial ganha o título "Escolha seu jogo" e miniaturas grandes, umas quatro por vez no computador, que correm com setas. Com mouse, o coração só aparece na miniatura apontada ou já favoritada. O trailer toca também quando as animações do aparelho estão desligadas, depois de o mouse parar por mais tempo (0,6 s).
 - **Motivo:** com dez jogos, as miniaturas encolheram demais, e o dono achou feio. O trailer não aparecia para ele porque o Windows dele está com as animações desligadas.

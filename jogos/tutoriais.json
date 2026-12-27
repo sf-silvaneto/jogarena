@@ -143,12 +143,12 @@
     }
   },
   "rasante-na-montanha": {
-    "primeira": "Voe rente ao chão para ganhar pontos e pegue as pipas no caminho.",
+    "primeira": "Voe rente ao chão para ganhar pontos e passe por dentro dos aros.",
     "essenciais": ["Arrastar à esquerda", "Botão Giro", "Setas ou WASD", "Espaço", "Analógico ou direcional", "A ou X"],
     "resumo": "Você salta do alto da montanha com uma roupa de asas e voa até o vale, em uns 3 minutos.",
     "passos": [
       ["Voe rente ao chão.", "Abaixo de 8 metros, cada trecho vale pontos. Abaixo de 4 metros, vale o dobro."],
-      ["Pegue as pipas.", "São 40 pelo caminho, e cada uma vale 60 pontos."],
+      ["Passe pelos aros.", "São 40 pelo caminho, e cada um vale 60 pontos."],
       ["Dê giros.", "Cada giro completo vale 80 pontos. Espere 8 segundos para dar outro."],
       ["Não encoste.", "Quem encosta volta ao ar mais alto. O voo limpo vale 500 pontos no fim, e cada toque tira 100."]
     ],
