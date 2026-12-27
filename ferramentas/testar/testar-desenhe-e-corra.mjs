@@ -32,7 +32,7 @@ const estado = p => p.evaluate(() => __jogo.estado());
 const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) { __jogo.avancar(1 / 30); if (!__jogo.estado().pausado) __jogo.jogo?.quadroSemImagem(1 / 30); } }, seg);
 const pronto = p => p.waitForFunction(() => window.__jogo, null, { timeout: 90000 });
 async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true } = {}) {
-  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); if (antes) await c.addInitScript(antes);
+  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); c.setDefaultTimeout(120000); /* sem placa de video, montar a corrida prende a pagina por mais de 30 s */ if (antes) await c.addInitScript(antes);
   const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
   await p.goto(`${base}#${manual ? 'manual' : 'livre'}${hash}`); await pronto(p);
   return { p, fim: async () => { exigir(!erros.length, 'erros no console: ' + erros.join(' | ')); await c.close(); } };
