@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -33,6 +33,7 @@ const regras = {
   'samurai-saltador': { nome: SAMURAI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['bambu', 'bambus'], verbo: ['Pule', 'pulou', 'Pulei'], metas: [22, 28, 34, 28], passo: 1, teto: 250 },
   'voo-na-costa': { nome: VOO, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1400, 1600, 1800, 1600], passo: 10, teto: 2800 },
   'axolote-na-tinta': { nome: AXOLOTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [700, 900, 1100, 900], passo: 10, teto: 9999 },
+  'bike-na-ladeira': { nome: BIKE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2900, 3300, 3700, 3100], passo: 100, teto: 6500 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -122,6 +123,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem cores fortes, velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${AXOLOTE}, jogo de corrida sem fim, grátis no navegador.`,
     capaTexto: `Cena do jogo ${AXOLOTE}: um axolote corre por uma pista de tinta colorida`,
+  },
+  'bike-na-ladeira': {
+    categoria: 'Corrida', genero: 'Descida de bicicleta', peso: 0.9,
+    resumo: 'Desça as ladeiras coloridas de Valparaíso, junte estrelas e faça manobras nos saltos. A chegada é na praça.',
+    paraPais: 'O ciclista cai, balança e volta para a rua inteiro. Não tem sangue nem outras pessoas para enfrentar.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
+    descricao: `Comandos e dicas de ${BIKE}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${BIKE}: uma bicicleta descendo entre casas coloridas, com o mar ao fundo`,
   },
 }
 
@@ -263,6 +272,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
     dicas: ['Os cristais mostram o caminho livre.', 'O escudo dourado segura a tinta: desvie dele.', 'Antes de a mão bater, vá para a ponta livre.', 'A tinta leva um segundo e meio para recarregar.', 'Dá para pular por cima do bicho que quica.'],
     telas: {
       texto: 'Corra por mundos de tinta fresca. Desvie, pule e pinte os bichos do caminho.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+    },
+  },
+  'bike-na-ladeira': {
+    cor: '#7a2231',
+    titulo: 'desça a ladeira de bicicleta',
+    busca: `${BIKE} é um jogo grátis de descida de bicicleta, direto no navegador. Junte estrelas, salte e chegue logo à praça.`,
+    link: 'Desça a ladeira, junte estrelas e faça manobras. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma bicicleta descendo uma ladeira entre casas coloridas',
+    capa: { nome: 'Bike na<br>Ladeira', frase: 'Junte estrelas até a praça e passe a marca dos amigos' },
+    dicas: ['As estrelas ficam nos lados da rua. Quem só segue pelo meio perde quase todas.', 'Peça a manobra um pouco antes do salto: ela sai no ar.', 'As setas pintadas no chão ficam vermelhas quando é hora de frear.', 'Raspar na parede só atrasa. Bater de frente derruba.'],
+    telas: {
+      texto: 'Junte as estrelas, faça manobras nos saltos e chegue logo à praça.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],

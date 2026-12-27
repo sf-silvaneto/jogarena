@@ -12,6 +12,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'samurai-saltador': <>Baseado em <a href="https://github.com/vkhrystych/bamboozled">Bamboozled</a>, de Vladyslav Khrystych.</>,
   'voo-na-costa': <>Baseado em <a href="https://github.com/RafalOfficial/Flyby-Game">Flyby · Solara Coast</a>, de RafalOfficial.</>,
   'axolote-na-tinta': <>Baseado em <a href="https://github.com/LinusKon/pip-and-pigment">Pip &amp; Pigment</a>, de LinusKon.</>,
+  'bike-na-ladeira': <>Baseado em <a href="https://github.com/ammosu/cota-cero">Cota Cero</a>, de ammosu. Ruas e casas: © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, na licença <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Relevo: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

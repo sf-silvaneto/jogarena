@@ -125,5 +125,21 @@
       "teclado": [["← → ou A D", "Mudam de faixa"], ["Espaço, ↑ ou W", "Pula"], ["E ou Shift", "Atira tinta"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico ou direcional", "Muda de faixa"], ["A", "Pula"], ["X, B ou RT", "Atira tinta"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "bike-na-ladeira": {
+    "primeira": "Vire para pegar as estrelas. Nos saltos, faça a manobra.",
+    "essenciais": ["Arraste do lado esquerdo", "Botão Manobra", "← → ou A D", "Espaço", "Analógico ou direcional", "A ou X"],
+    "resumo": "A bicicleta pedala sozinha ladeira abaixo. Você vira, freia e faz as manobras.",
+    "passos": [
+      ["Vire para pegar estrelas.", "São 100 em cada descida, e cada uma vale 30 pontos."],
+      ["Faça manobras.", "Peça um pouco antes do salto ou já no ar. Cada uma vale 150, se você não cair."],
+      ["Freie nas curvas.", "As setas no chão ficam vermelhas quando você está rápido demais."],
+      ["Chegue logo.", "A praça vale até 1.500 pontos pela rapidez. Quem cai volta para a rua e perde tempo."]
+    ],
+    "comandos": {
+      "toque": [["Arraste do lado esquerdo", "Vira a bicicleta"], ["Botão Manobra", "Faz a manobra no salto"], ["Botão Freio", "Freia"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["← → ou A D", "Viram a bicicleta"], ["Espaço", "Faz a manobra no salto"], ["↓ ou S", "Freia"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico ou direcional", "Vira a bicicleta"], ["A ou X", "Faz a manobra no salto"], ["B ou gatilhos", "Freiam"], ["Start ou Options", "Pausa"]]
+    }
   }
 }

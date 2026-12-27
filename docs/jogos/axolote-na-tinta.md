@@ -11,7 +11,7 @@
 | Peso | 0,5 MB |
 | Endereço | `/jogar/axolote-na-tinta/` e página em `/jogos/axolote-na-tinta/` |
 | Tarefa | #191 |
-| Situação | Pronto, esperando a aprovação do dono. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Situação | No ar desde 2026-12-27. Falta testar em iPhone, Android simples e controle de verdade (#7) |
 
 ## Origem e licença
 
@@ -62,7 +62,7 @@
 - [x] 4. Cara da Jogarena
 - [x] 5. Portal
 - [ ] 6. Testes: prontos os automáticos; faltam celular e controle de verdade
-- [ ] 7. Publicação e depois
+- [x] 7. Publicação: no ar
 
 ## Medições
 

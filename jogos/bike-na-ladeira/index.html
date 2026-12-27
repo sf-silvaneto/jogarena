@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Bike na Ladeira. Versao modificada do Cota Cero (https://github.com/ammosu/cota-cero). Copyright (c) 2026 ammosu, licenca MIT. Ruas e predios: dados (c) contribuidores do OpenStreetMap, licenca ODbL. Relevo: Mapzen/AWS Terrain Tiles. three.js, de seus autores (MIT). Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a2231'/%3E%3Cg fill='none' stroke='%23ffc933' stroke-width='2.6'%3E%3Ccircle cx='9' cy='20' r='5'/%3E%3Ccircle cx='23' cy='20' r='5'/%3E%3Cpath d='M9 20l5-9h7l2 9M14 11l3 9h-8'/%3E%3C/g%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Uma bicicleta descendo uma ladeira entre casas coloridas"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">pontos</span></div>
+  <div class="meio"><strong id="falta">0 m</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.800 7.400.700-5.600 4.900 1.700 7.300L12 17.900l-6.500 3.800 1.700-7.300L1.600 9.500 9 8.800z"/></svg><b id="estrelas">0</b></span></div>
+  <p class="painel"><b id="kmh">0</b> km/h</p>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="area"></div>
+  <div id="trilho" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><i id="bola"></i><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></div>
+  <b id="manobra" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg>Manobra</b>
+  <b id="freio" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>Freio</b>
+</div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

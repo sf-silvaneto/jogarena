@@ -17,6 +17,7 @@ export const PARTES = {
     { id: 'bambuzal', nome: 'Bambuzal', carta: 'samurai-saltador-bronze' }, { id: 'lanternas', nome: 'Lanternas', carta: 'samurai-saltador-lanterna' }, { id: 'templo', nome: 'Templo na neve', carta: 'samurai-saltador-sino' },
     { id: 'baia', nome: 'Baía', carta: 'voo-na-costa-bronze' }, { id: 'aeros', nome: 'Aros no céu', carta: 'voo-na-costa-percurso' },
     { id: 'tinta', nome: 'Rio de tinta', carta: 'axolote-na-tinta-bronze' }, { id: 'coral', nome: 'Bosque de coral', carta: 'axolote-na-tinta-mundos' },
+    { id: 'casario', nome: 'Casas na ladeira', carta: 'bike-na-ladeira-bronze' }, { id: 'telhados', nome: 'Telhados ao entardecer', carta: 'bike-na-ladeira-limpa' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -28,6 +29,7 @@ export const PARTES = {
     { id: 'coque', nome: 'Coque', carta: 'samurai-saltador-seguidos' }, { id: 'kabuto', nome: 'Elmo de samurai', carta: 'samurai-saltador-mestre' },
     { id: 'aviador', nome: 'Gorro de aviador', carta: 'voo-na-costa-limpa' }, { id: 'asas', nome: 'Boina de asas', carta: 'voo-na-costa-mestre' },
     { id: 'guelras', nome: 'Guelras de axolote', carta: 'axolote-na-tinta-prata' }, { id: 'boina', nome: 'Boina de pintor', carta: 'axolote-na-tinta-mestre' },
+    { id: 'ciclista', nome: 'Capacete de ciclista', carta: 'bike-na-ladeira-prata' }, { id: 'gaivota', nome: 'Gaivota folgada', carta: 'bike-na-ladeira-mestre' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -38,6 +40,7 @@ export const PARTES = {
     { id: 'bambu', nome: 'Bambu', carta: 'samurai-saltador-prata' }, { id: 'corte', nome: 'Corte', carta: 'samurai-saltador-fio' }, { id: 'folhas', nome: 'Folhas douradas', carta: 'samurai-saltador-ouro' },
     { id: 'alvo', nome: 'Alvo', carta: 'voo-na-costa-centro' }, { id: 'helice', nome: 'Hélices', carta: 'voo-na-costa-prata' }, { id: 'nuvens', nome: 'Nuvens', carta: 'voo-na-costa-ouro' }, { id: 'penas', nome: 'Penas de harpia', carta: 'voo-na-costa-mira' },
     { id: 'cristais', nome: 'Cristais', carta: 'axolote-na-tinta-cristais' }, { id: 'pingos', nome: 'Pingos', carta: 'axolote-na-tinta-bichos' }, { id: 'pinceis', nome: 'Pincéis', carta: 'axolote-na-tinta-ouro' }, { id: 'mistura', nome: 'Mistura de tintas', carta: 'axolote-na-tinta-mira' },
+    { id: 'raios', nome: 'Roda de bicicleta', carta: 'bike-na-ladeira-estrelas' }, { id: 'corrente', nome: 'Corrente', carta: 'bike-na-ladeira-manobras' }, { id: 'bandeirinhas', nome: 'Bandeirinhas', carta: 'bike-na-ladeira-ouro' }, { id: 'cadentes', nome: 'Estrelas cadentes', carta: 'bike-na-ladeira-ceu' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES
