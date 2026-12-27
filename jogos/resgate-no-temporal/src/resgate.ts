@@ -12,7 +12,7 @@ export class Resgate {
   readonly botes: Bote[] = [];
   resta = DURACAO; passou = 0; aBordo = 0; salvos = 0; viagem = 0; extra = 0;
   /** Para as conquistas: entregas com o barco cheio e entregas nos ultimos 10 segundos. */
-  cheias = 0; noFim = 0;
+  cheias = 0; noFim = 0; viagens = 0;
   private sorte: () => number; private proximo = 1; private avisouCheio = 0;
   constructor(semente: number) { this.sorte = randomStream(semente); while (this.botes.length < BOTES) this.novo(0, 0); }
   get acabou() { return this.resta <= 0; }
@@ -44,7 +44,7 @@ export class Resgate {
     }
     if (this.aBordo && Math.hypot(x, z) < CHEGADA) {
       const n = this.aBordo, extra = Math.min((n - 1) * 4, TETO_EXTRA - this.extra);
-      if (n === LUGARES) this.cheias++; if (this.resta < 10) this.noFim++;
+      this.viagens++; if (n === LUGARES) this.cheias++; if (this.resta < 10) this.noFim++;
       this.aBordo = 0; this.salvos += n; this.viagem = Math.max(this.viagem, n); this.extra += extra; this.resta += extra;
       avisos.push({ tipo: 'entregou', n, extra });
     }

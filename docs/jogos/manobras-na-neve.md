@@ -78,7 +78,7 @@ Valor do meio de 30 partidas simuladas por tipo de jogador:
 | Bom | 3.685 |
 | Ótimo | 4.568 |
 
-As metas do dia (2.500 a 3.100) saíram daí. São estimativas: ainda não houve gente jogando.
+As metas do dia (2.600 a 3.200) saíram daí. São estimativas: ainda não houve gente jogando.
 
 ## Pendências
 

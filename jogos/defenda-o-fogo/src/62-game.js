@@ -54,6 +54,7 @@ function endWave() {
   G.gold += 24 + 9 * G.k + 10 * G.level;
 }
 function updateWaves(dt) {
+  verMissoes();
   if (G.phase !== 'play') return;
   const B = G.B;
   if (G.spawning) {

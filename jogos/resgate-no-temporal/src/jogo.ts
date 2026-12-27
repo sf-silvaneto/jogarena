@@ -18,6 +18,7 @@ import { placeLights, worldUniforms } from './nucleo/render/world.ts';
 import { Chase } from './nucleo/simulation/camera.ts';
 import { clamp } from './nucleo/simulation/math.ts';
 import { Vessel, type Helm } from './nucleo/simulation/vessel.ts';
+import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
@@ -113,6 +114,7 @@ function comecar() {
   }
   function painel() {
     const r = partida; if (!r) return;
+    if (fase === 'jogo') { const m = missoes.ver(r.salvos, feitos); if (m) recado(m, 2.6); }
     $('salvos').textContent = String(r.salvos); $('resta').textContent = relogio(r.resta); $('resta').classList.toggle('pouco', r.resta < 20);
     [...$('lugares').children].forEach((e, i) => e.classList.toggle('cheio', i < r.aBordo)); $('lugares').setAttribute('aria-label', `A bordo: ${r.aBordo} de ${LUGARES}`);
     postas.length = 0; usadas.clear();
@@ -128,10 +130,11 @@ function comecar() {
     oceano.wash.clear(); respingos.resetSurface(); mar.force = suave ? .42 : .8;
     for (let i = 0; i < 10; i++) { mar.update(t, .05); navio.step(.05, mar, { thrust: .5, turn: 0 }); olho.update(navio, mar, .05); t += .05; }
   }
+  const missoes = criarMissoes('resgate-no-temporal', DIA), feitos = () => ({ cheias: partida!.cheias, noFim: partida!.noFim, viagens: partida!.viagens });
   const ranking = criarRanking('resgate-no-temporal', $('ganhou'));
   function iniciar() {
     if (naTela()) return;
-    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); rumo.comecar(); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('resgate-no-temporal'); contarJogada('resgate-no-temporal'); ranking.comecar(DIA);
+    partida = new Resgate(DIA || crypto.getRandomValues(new Uint32Array(1))[0]); vale = DIA === diaDeHoje(); porNaAgua(38, 84, 2.4); barco.crew(0); rumo.comecar(); fase = 'jogo'; pausado = false; cmd.soltar(); mostrarTelas(); som.unlock(); som.pause(false); comecou('resgate-no-temporal'); missoes.comecar(); contarJogada('resgate-no-temporal'); ranking.comecar(DIA);
     if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     recado(ALVO ? `Resgate ${pescadores(ALVO)}!` : 'Siga as setas até os sinalizadores', 3.2); (document.activeElement as HTMLElement | null)?.blur();
   }
@@ -152,7 +155,7 @@ function comecar() {
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
   function guardarSalvos() {
     const n = partida!.salvos, novo = n > recorde; if (novo) { recorde = n; gravar('resgate-no-temporal.recorde', String(n)); }
-    const premio = registrar('resgate-no-temporal', n, vale ? DIA : null, { cheias: partida!.cheias, noFim: partida!.noFim }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+    const premio = registrar('resgate-no-temporal', n, vale ? DIA : null, feitos()); missoes.ver(n, feitos, true); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'jogo' && partida?.salvos) guardarSalvos(); };
   /** encerrou: a pessoa parou antes do fim, e o texto nao pode dizer que outro barco buscou alguem. */

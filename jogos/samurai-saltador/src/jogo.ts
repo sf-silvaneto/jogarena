@@ -15,6 +15,7 @@ import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { criarSubida, LISO } from '../../comum/nitidez.ts';
+import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
@@ -63,12 +64,14 @@ function comecar() {
   let recadoAte = 0, falaEm = 0;
   function recado(texto: string, seg = 1.8) { const r = $('recado'); r.textContent = texto; r.className = 'vivo'; recadoAte = t + seg; }
   function painel() {
+    { const m = missoes.ver(partida.pontos, feitos); if (m) { venceu ||= m.startsWith('Desafio'); recado(m, 2.4); $('falado').textContent = m; } }
     $('pontos').textContent = String(partida.pontos); $('resta').textContent = relogio(partida.resta); $('resta').classList.toggle('pouco', partida.resta < 15);
     // O que so esta desenhado tambem e dito, com pausa entre as frases, para quem usa leitor de tela.
     if (t > falaEm) { falaEm = t + 12; $('falado').textContent = `${valor(partida.pontos)}, faltam ${Math.ceil(partida.resta)} segundos`; }
   }
 
   // --- partida
+  const missoes = criarMissoes(ID, DIA);
   const ranking = criarRanking(ID, $('ganhou'));
   /** A parte do caminho em que ele esta, e quantas vezes ainda explicar cada novidade. */
   let zona = 0, dicas = { alto: 2, cerca: 2, lanterna: 2 };
@@ -78,7 +81,7 @@ function comecar() {
     if (DIA || fase === 'abertura') partida = new Partida(semente(numeroDoCaminho), partida.caminho); else { let n = sorteado(); if (semente(n) === semente(numeroDoCaminho)) n++; numeroDoCaminho = n; partida = new Partida(semente(n)); }
     desenho.usar(partida); zona = 0; dicas = { alto: 2, cerca: 2, lanterna: 2 }; vale = DIA === diaDeHoje(); venceu = false; festa = 0;
     fase = 'jogo'; pausado = false; falaEm = t + 12; cmd.soltar(); mostrarTelas(); som.abrir(); som.pausar(false);
-    comecou(ID); contarJogada(ID); ranking.comecar(DIA);
+    comecou(ID); missoes.comecar(); contarJogada(ID); ranking.comecar(DIA);
     if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     recado(ALVO ? `${FACA} ${valor(ALVO)}!` : 'Pule de bambu em bambu!', 2.6); (document.activeElement as HTMLElement | null)?.blur();
   }
@@ -112,11 +115,13 @@ function comecar() {
   }
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [], venceu = false, festa = 0;
+  /** O que as conquistas, as estrelas e as missoes medem. */
+  const feitos = () => ({ sequencia: partida.maiorSequencia, lanternas: partida.lanternas, sino: partida.chegou ? 1 : 0 });
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
   function guardarPontos() {
     const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }
     // Os feitos que as conquistas medem (o "mede" de jogos/comum/album.ts) vao no ultimo argumento.
-    const premio = registrar(ID, n, vale ? DIA : null, { sequencia: partida.maiorSequencia, lanternas: partida.lanternas, sino: partida.chegou ? 1 : 0 }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+    const premio = registrar(ID, n, vale ? DIA : null, feitos()); missoes.ver(n, feitos, true); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'jogo' && partida.pontos) guardarPontos(); };
   /** encerrou: a pessoa parou antes do fim, e isso nao pode aparecer como derrota. */

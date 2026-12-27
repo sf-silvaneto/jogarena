@@ -86,6 +86,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 
 | Chave | Conteúdo |
 | --- | --- |
+| `<jogo>.estrelas`, `<jogo>.missoes` | Estrelas do desafio de hoje e missões cumpridas na partida livre. Não vão para a conta |
 | `<jogo>.recorde`, `<jogo>.desafio`, `<jogo>.tutorial` | Melhor resultado, resultado do dia, tutorial já visto |
 | `jogarena.album`, `jogarena.favoritos`, `jogarena.ultimo` | Cartas, favoritos, último jogo |
 | `jogarena.tempo`, `jogarena.limite` | Tempo jogado hoje e limite |

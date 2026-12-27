@@ -76,6 +76,23 @@ try {
     const { Resgate, LUGARES } = await import('../../jogos/resgate-no-temporal/src/resgate.ts'), m = new Resgate(7); m.aBordo = LUGARES; m.passo(.1, 0, 0); m.resta = 9; m.aBordo = 1; m.passo(.1, 0, 0); m.aBordo = 2; m.resta = 60; m.passo(.1, 0, 0); exigir(m.cheias === 1 && m.noFim === 1 && m.salvos === LUGARES + 3, `mar: ${m.cheias} ${m.noFim} ${m.salvos}`);
     guardado.clear(); }
 
+  // Estrelas do dia e missoes: medem o que o jogo conta, ficam mais dificeis e so mudam o que deviam.
+  { const M = await import('../../jogos/comum/missoes.ts'), { readFileSync } = await import('node:fs'), le = f => readFileSync(join(raiz, f), 'utf8');
+    globalThis.document ??= { querySelector: () => null };
+    for (const j of IDS) { const { craque, doDia, missoes } = M.PLANOS[j], codigo = j === 'defenda-o-fogo' ? le('jogos/defenda-o-fogo/src/63-partida.js') : le(`jogos/${j}/src/jogo.ts`);
+      exigir(craque > Math.max(...REGRAS[j].metas) * 1.15 && craque < REGRAS[j].teto, `${j}: a terceira estrela esta perto demais da meta`);
+      exigir(doDia.length >= 5 && missoes.length >= 10 && missoes.length <= 30 && new Set(missoes.map(m => m[2])).size === missoes.length, `${j}: faltam feitos ou missoes, ou ha missao repetida`);
+      for (const [mede, valor, texto] of [...doDia, ...missoes]) { exigir(mede === 'pontos' || new RegExp(`\\b${mede}: `).test(codigo), `${j}: o jogo nao conta ${mede}`); exigir(valor > 0 && texto && !texto.endsWith('.'), `${j}: alvo sem texto: ${mede}`); }
+      for (const [i, a] of missoes.entries()) for (const b of missoes.slice(i + 1)) exigir(a[0] !== b[0] || a[1] < b[1], `${j}: a missao "${b[2]}" vem depois de uma mais dificil`);
+      exigir(new Set([0, 1, 2, 3, 4].map(d => M.estrelasDe(j, D + d)[1][2])).size === 5, `${j}: o feito do dia se repete na semana`); }
+    guardado.clear(); const hoje = A.diaDeHoje(), alvos = M.estrelasDe('voo-na-costa', hoje), m = M.criarMissoes('voo-na-costa', hoje); m.comecar();
+    exigir(m.ver(alvos[0][1] - 1, () => ({}), true) === '' && m.ver(alvos[0][1], () => ({}), true) === 'Desafio vencido! Continue!' && M.estrelasGanhas('voo-na-costa', hoje) === 1 && M.estrelasGanhas('voo-na-costa', hoje + 1) === 0, 'a primeira estrela nao e a meta do dia');
+    exigir(m.ver(1, () => ({ [alvos[1][0]]: alvos[1][1] }), true).startsWith('Estrela! ') && m.ver(alvos[2][1], () => ({}), true) === 'Três estrelas!' && m.novas === 3, 'as estrelas nao somam em tentativas diferentes');
+    const velho = M.criarMissoes('voo-na-costa', hoje - 1); velho.comecar(); exigir(velho.ver(9999, () => ({ centros: 99 }), true) === '' && M.estrelasGanhas('voo-na-costa', hoje) === 7, 'desafio de outro dia deu estrela');
+    const livre = M.criarMissoes('samurai-saltador', 0); livre.comecar(); exigir(livre.ver(200, () => ({ sequencia: 99, lanternas: 99, sino: 1 }), true).startsWith('Missão cumprida!') && M.missoesFeitas('samurai-saltador') === 7, 'uma partida cumpriu mais que as tres missoes abertas');
+    livre.comecar(); livre.ver(20, () => ({}), true); exigir(M.missoesFeitas('samurai-saltador') === 15 && M.abertas('samurai-saltador', 15).join() === '4,5,6', 'a missao seguinte nao abriu');
+    guardado.set('samurai-saltador.missoes', 'x'); exigir(M.missoesFeitas('samurai-saltador') === 0, 'lixo guardado virou missao'); guardado.clear(); }
+
   // Recorde antigo vira carta; texto guardado estragado nao quebra; sem acesso ao aparelho, segue na memoria.
   guardado.set('drift-no-lago.recorde', '12000'); exigir(A.conferirRecordes() && album().cartas['drift-no-lago-prata'] && !album().cartas['drift-no-lago-ouro'] && !A.conferirRecordes(), 'o recorde antigo nao virou carta');
   for (const t of ['{', 'null', '[]', '7', '{"cartas":[],"dias":"x","hoje":3,"vencidos":"a"}', '{"hoje":{"dia":1}}']) { guardado.set('jogarena.album', t); exigir(A.registrar('defenda-o-fogo', 9, D).venceu, `quebrou com ${t}`); }

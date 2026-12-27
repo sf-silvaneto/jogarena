@@ -60,7 +60,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 ## Pendências
 
 - Testar em Android e iPhone de verdade, e confirmar o controle: o dono testou nos outros três jogos, não neste (#7)
-- Saber se as metas do desafio (3 a 6 mil pontos) estão fáceis ou difíceis
+- Saber se as metas do desafio (4,5 a 7 mil pontos) estão fáceis ou difíceis
 
 ## Como funciona por dentro
 

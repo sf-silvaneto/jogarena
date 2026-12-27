@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #208 | Desafio do dia com três estrelas, missões na partida livre e metas mais altas em sete jogos |
 | 2026-12-27 | #206 | Abertura, tutorial, pausa e resultado com o mesmo fundo escuro e transparente nos onze jogos; placar e botões de toque neutros, e controles do celular menores |
 | 2026-12-27 | #204 | Esc na abertura volta para a Jogarena, volume de 0 a 100% também na abertura e com 50% de padrão, trailers sem trava na tira e no álbum, e álbum sem números, só com o ícone dos aparelhos |
 | 2026-12-27 | #203 | Rasante na Montanha: a pessoa sente que é ela quem voa, aparece "Arraste para voar" quando ninguém mexe, aros no lugar das pipas e metas refeitas |

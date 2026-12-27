@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: três estrelas por dia e missões na partida livre (#208)
+- **Decisão:** o desafio de cada jogo passa a ter três estrelas: a meta que dá a carta, um feito que muda a cada dia e uma marca difícil. A partida livre ganha de 11 a 12 missões, três abertas por vez. Sobem as metas do Defenda o Fogo, dos dois drifts, do Resgate, do Voo, da Bike e das Manobras.
+- **Motivo:** o desafio era um número só, repetido a cada quatro dias, e a partida livre não tinha objetivo. O dono achou fácil e ralo.
+- **Consequência:** a carta continua ao alcance de quem está começando, porque só a primeira estrela conta para ela. Estrelas e missões ficam no aparelho e não mexem no ranking. A regra vale para os jogos novos, em `docs/guias/padrao-dos-jogos.md`.
+
 ## 2026-12-27: telas dos jogos em escuro transparente, controles menores e neutros (#206)
 - **Decisão:** abertura, tutorial, pausa e resultado usam o mesmo fundo quase preto e transparente em todos os jogos, no lugar da cor cheia de cada um. Durante a partida, o placar e os botões de toque usam o mesmo tom, com desenho branco; botão apertado fica branco. O amarelo fica para os recados e os ícones do que se junta. No celular, o manche passa de 132 para 104 px e os botões redondos, de 96 para 76 px.
 - **Motivo:** a cor cheia brigava com o cenário em vários jogos, e os controles tapavam um terço da largura do celular.

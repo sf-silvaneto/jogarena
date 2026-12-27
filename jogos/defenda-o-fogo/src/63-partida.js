@@ -10,9 +10,16 @@ function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.
 // Desafio do dia: muda a meia-noite de Brasilia. A mesma conta existe em site/src/desafio.ts.
 function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 86400000); }
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
+const feitosDaPartida = () => ({ chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+let missoes = null;
+/** Confere as estrelas do dia ou as missoes. O recado e curto porque a letra em pixel e larga; o nome da missao aparece na pausa e no resultado. */
+function verMissoes(fim) {
+  if (!missoes || G.demo) return;
+  const m = missoes.ver(Math.max(1, waveNumber()), feitosDaPartida, fim); if (m && !fim) UI.banner(m.split('!')[0] + '!', 2.2);
+}
 // Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
-  const a = ALBUM.registrar('defenda-o-fogo', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+  const a = ALBUM.registrar('defenda-o-fogo', r.onda, G.doDia ? r.semente : null, feitosDaPartida()); verMissoes(true);
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
 /** Semente de um desafio que ja passou. As sorteadas ficam longe destes numeros. */
@@ -24,7 +31,7 @@ function iniciarPartida() {
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
   G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('defenda-o-fogo', G.semente).meta : 0; // a onda que o painel mostra como meta
-  RANK.comecar(); RANK.contar(); ALBUM.comecou('defenda-o-fogo');
+  RANK.comecar(); RANK.contar(); ALBUM.comecou('defenda-o-fogo'); missoes.comecar();
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
@@ -46,7 +53,7 @@ const TELA = (() => {
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (!/^(p|m|escape)$/i.test(e.key)) e.stopPropagation(); });
-    RANK.init(); TEMPO.init(); setasNasTelas();
+    RANK.init(); TEMPO.init(); setasNasTelas(); missoes = MISSOES.criarMissoes('defenda-o-fogo', +HASH.seed === sementeDoDia() || deOutroDia() ? +HASH.seed : 0);
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }

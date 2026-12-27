@@ -71,7 +71,7 @@ Partidas simuladas nos 49 trechos, com pontos do meio de cada grupo:
 | Com prática | 2.200 |
 | Muito bom | 2.700 |
 
-O piloto automático completa os 49 trechos sem bater nem perder aro, com prédios, pontes e árvores. As metas do dia (1.400 a 1.800) saíram daí. São estimativas: ainda não houve gente jogando.
+O piloto automático completa os 49 trechos sem bater nem perder aro, com prédios, pontes e árvores. As metas do dia (1.600 a 2.000) saíram daí. São estimativas: ainda não houve gente jogando.
 
 ## Pendências
 

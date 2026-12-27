@@ -116,8 +116,30 @@ Solte todos os comandos ao pausar ou trocar de aba, para nada continuar apertado
 ## 5. Desafio do dia, conquistas e avatar
 
 **Desafio**
-- Quatro metas em `METAS`, uma por dia, em rodízio. Comece no que uma pessoa comum faz na segunda ou terceira tentativa. O piloto automático do teste mostra o teto, não o normal.
+- Um número só não basta. Cada dia traz **três estrelas**, em `PLANOS` (`jogos/comum/missoes.ts`):
+
+| Estrela | O que é | Referência |
+| --- | --- | --- |
+| Primeira | A meta do dia, de `metas` no cadastro. Só ela dá a carta | Uma pessoa comum consegue na segunda ou terceira tentativa |
+| Segunda | Um feito que muda a cada dia, em `doDia`: cinco ou mais, diferentes entre si | Pede jogar de outro jeito, e não só mais |
+| Terceira | Uma marca difícil, em `craque`: pelo menos 15% acima da maior meta | Quem já joga bem |
+
+- As estrelas somam em tentativas diferentes do mesmo dia. Elas não mudam o ranking.
+- Quatro metas em `metas`, uma por dia, em rodízio. Comece no que uma pessoa comum faz na segunda ou terceira tentativa. O piloto automático do teste mostra o teto, não o normal.
 - Vencer dá a carta do dia. Partida livre não dá carta do dia nem entra no ranking, e o botão diz qual das duas é: "Jogar o desafio" ou "Partida livre".
+
+**Partida livre: missões**
+- De 10 a 12 missões por jogo, em `missoes`, da mais fácil para a mais difícil. Três ficam abertas por vez; cumprir uma abre a próxima, que só conta na partida seguinte.
+- A primeira sai em menos de um minuto, e a última é para poucos. Misture pontos, feitos e partida sem erro.
+- Missão nova entra **no fim** da lista: a posição fica guardada no aparelho.
+- Todo `mede` precisa sair da função `feitos` do jogo; `testar-album.mjs` cobra.
+- O jogo avisa na hora em que a estrela ou a missão sai, e a lista aparece na abertura, na pausa e no resultado. `criarMissoes` faz as três telas sozinha.
+- A escolha de caminho, veículo ou descida fica na partida livre.
+
+**Antes de fechar os números**
+- Simule partidas de quem não mexe em nada, de quem começa, da pessoa comum e de quem joga bem, e escreva a tabela na ficha do jogo.
+- Quem não mexe em nada nunca pode vencer o desafio.
+- O alvo precisa ser possível no celular, no teclado e no controle. Se um deles for muito pior, a ajuda ou o comando muda, e não a meta.
 
 **Conquistas**, em `CONQUISTAS` (`jogos/comum/album.ts`)
 
@@ -152,6 +174,8 @@ Solte todos os comandos ao pausar ou trocar de aba, para nada continuar apertado
 | --- | --- |
 | `<id>.recorde` | Melhor resultado |
 | `<id>.desafio` | Resultado do dia |
+| `<id>.estrelas` | Estrelas ganhas no dia |
+| `<id>.missoes` | Missões cumpridas |
 | `<id>.tutorial` | Tutorial já visto |
 
 Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar pode falhar. Chave nova aparece em [contexto.md](../contexto.md) e, se disser algo sobre a pessoa, na Privacidade.
@@ -264,6 +288,7 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 | `ferramentas/testar/testar.mjs` | O teste na lista completa |
 | `ferramentas/testar/testar-tutorial.mjs` | Conferência do tutorial |
 | `ferramentas/testar/testar-album.mjs` | Regras do desafio e das conquistas |
+| `jogos/comum/missoes.ts` | Estrelas do desafio e missões da partida livre, em `PLANOS` |
 | `ferramentas/testar/testar-progresso.mjs` | Recorde indo a outro aparelho |
 | `ferramentas/testar/testar-api.mjs` | Ranking e contagem no servidor |
 | `ferramentas/testar/testar-site.mjs` | Página, aviso de licença e contagens |

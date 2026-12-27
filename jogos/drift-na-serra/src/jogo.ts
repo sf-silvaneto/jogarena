@@ -15,6 +15,7 @@ import { ligarSom, passoNoVolume } from '../../comum/som-geral.ts';
 import { criarSom } from './som.ts';
 import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { contarJogada } from '../../comum/contar.ts';
+import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
@@ -97,6 +98,7 @@ function comecar() {
   const pedalNitro = document.querySelector('[data-acao=nitro]')!;
   let painelEm = 0, derrapada = 0, pontosAntes = 0, ladoAntes = 0;
   function painel() {
+    if (fase === 'corrida') { const m = missoes.ver(volta.result.points, feitos); if (m) recado(m, 2.4); }
     $('pontos').textContent = numero(volta.points); $('veloz').textContent = String(Math.round(Math.hypot(car.forward, car.sideways) * 3.6));
     $('combo').hidden = volta.combo <= 1; $('combo').textContent = `x${volta.combo.toLocaleString('pt-BR')}`;
     $('avanco').style.transform = `scaleX(${clamp(volta.progress / circuit, 0, 1)})`; $('relogio').textContent = `${relogio(volta.ticks * step * 1000)} · ${porcento(volta.progress / circuit, volta.finished)}%`;
@@ -116,10 +118,11 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('drift-na-serra'); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('drift-na-serra'); ranking.comecar(DIA); parado = 0; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
+    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('drift-na-serra'); missoes.comecar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('drift-na-serra'); ranking.comecar(DIA); parado = 0; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
+  const missoes = criarMissoes('drift-na-serra', DIA), feitos = () => ({ volta: Number(volta.finished), combo: maiorCombo, metros: volta.result.distance });
   const ranking = criarRanking('drift-na-serra', $('ganhou'));
   let parado = 0, ultimoNumero = 0, vale = false, maiorCombo = 1;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('drift-na-serra', META ? META + 1 : DESAFIO.meta)}`;
@@ -128,7 +131,7 @@ function comecar() {
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio da volta. */
   function guardarPontos() {
     const r = volta.result, novo = r.points > recorde; if (novo) { recorde = r.points; gravar('drift-na-serra.recorde', String(recorde)); }
-    const premio = registrar('drift-na-serra', r.points, vale ? DIA : null, { volta: Number(volta.finished), combo: maiorCombo, metros: r.distance }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
+    const premio = registrar('drift-na-serra', r.points, vale ? DIA : null, feitos()); missoes.ver(r.points, feitos, true); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { r, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'corrida' && volta.result.points > 0) guardarPontos(); };
   function terminar() {
