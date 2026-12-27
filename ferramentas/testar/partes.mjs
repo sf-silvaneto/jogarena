@@ -3,8 +3,11 @@
 // Os numeros escolhem provas de um teste longo; "5+" quer dizer da 5 em diante, para uma prova nova nunca ficar de fora.
 import { IDS } from '../../jogos/cadastro.ts';
 import { RASCUNHOS } from '../rascunhos.mjs';
+import { escolhe } from './provas.mjs';
 
 export const RAPIDOS = ['api', 'progresso', 'fluxo', 'docs', 'originais', 'album', 'nitidez'];
+// A ordem das provas do tutorial, uma por jogo. Jogo novo entra no fim, para nao trocar o numero dos outros.
+export const TUTORIAIS = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'drift-no-lago'];
 export const PARTES = {
   base: [...RAPIDOS, 'molde', ...RASCUNHOS],
   site: ['site'],
@@ -37,12 +40,20 @@ const SO_BASE = [/^docs\//, /^[^/]+\.md$/, /^LICENSE$/, /^\.githooks\//, /^\.git
 // O portal, o servidor e o que e publicado junto. Nenhum jogo importa daqui; testar-fluxo.mjs confere.
 const SO_SITE = [/^site\//, /^servidor\//, /^functions\//, /^public\/(?!jogar\/)/, /^ferramentas\/montar\/construir-site\.mjs$/];
 
+// Onde um jogo novo so acrescenta o nome, as cartas e os textos dele. Os outros jogos nao mudam: basta o site e o Defenda o Fogo, que guarda uma copia da lista.
+const LISTAS = ['jogos/cadastro.ts', 'jogos/tutoriais.json', 'jogos/comum/album.ts', 'jogos/comum/avatar.ts', 'jogos/comum/conforto.ts', 'package.json', 'public/jogar/defenda-o-fogo/index.html', 'ferramentas/testar/partes.mjs', 'ferramentas/testar/testar.mjs', 'ferramentas/testar/testar-tutorial.mjs'];
+const doTutorial = id => doTeste('tutorial').filter(k => PARTES[k].some(n => escolhe(n.split(' ')[1], TUTORIAIS.indexOf(id))));
+
+/** Os jogos que entram no site nesta mudanca, pela saida de "git diff --name-status": a pasta e nova, ou o rascunho deixou de ser rascunho. */
+export const jogosNovos = linhas => IDS.filter(id => linhas.some(l => l === `A\tjogos/${id}/index.html` || l === `D\tjogos/${id}/rascunho.ts`));
+
 /** As partes que estes arquivos pedem. Arquivo que nenhuma regra conhece pede todas: na duvida, roda tudo. */
-export function partesDe(arquivos) {
+export function partesDe(arquivos, novos = []) {
   const pede = new Set(['base']);
   for (const f of arquivos) {
     const jogo = IDS.find(id => f.startsWith(`jogos/${id}/`) || f.startsWith(`public/jogar/${id}/`) || f === `ferramentas/montar/construir-${id}.mjs`), teste = /^ferramentas\/testar\/testar-(.+)\.mjs$/.exec(f)?.[1];
-    if (jogo) for (const p of [...doTeste(jogo), 'site', ...doTeste('tutorial')]) pede.add(p);
+    if (novos.length && LISTAS.includes(f)) for (const p of ['site', 'fogo']) pede.add(p);
+    else if (jogo) for (const p of [...doTeste(jogo), 'site', ...doTutorial(jogo)]) pede.add(p);
     else if (teste && doTeste(teste).length) for (const p of doTeste(teste)) pede.add(p);
     else if (SO_SITE.some(r => r.test(f))) pede.add('site');
     else if (!SO_BASE.some(r => r.test(f)) && !RASCUNHOS.some(id => f.startsWith(`jogos/${id}/`))) return TODAS;

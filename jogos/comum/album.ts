@@ -25,7 +25,7 @@ export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
 /** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
  * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
 export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
-/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos; estrelas, manobras, limpa; pipas, giros, limpo; baloes, manobras, limpo. */
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos; estrelas, manobras, limpa; aros, giros, limpo; baloes, manobras, limpo. */
 export type Feitos = Record<string, number>
 const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome
 export const CONQUISTAS: Conquista[] = [
@@ -98,14 +98,14 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'bike-na-ladeira-ouro', nome: 'Rei da ladeira', como: `Faça 4.500 pontos em ${BIKE}`, nivel: 3, valor: 4500, jogo: 'bike-na-ladeira' },
   { id: 'bike-na-ladeira-ceu', nome: 'Caçador de estrelas', como: `Pegue 90 estrelas na mesma descida de ${BIKE}`, nivel: 4, valor: 90, jogo: 'bike-na-ladeira', mede: 'estrelas' },
   { id: 'bike-na-ladeira-mestre', nome: 'Festa na praça', como: `Faça 5.500 pontos em ${BIKE}`, nivel: 4, valor: 5500, jogo: 'bike-na-ladeira' },
-  { id: 'rasante-na-montanha-bronze', nome: 'Primeiro salto', como: `Faça 2.600 pontos em ${RASANTE}`, nivel: 1, valor: 2600, jogo: 'rasante-na-montanha' },
-  { id: 'rasante-na-montanha-pipas', nome: 'Dono da rabiola', como: `Pegue 20 pipas no mesmo voo de ${RASANTE}`, nivel: 1, valor: 20, jogo: 'rasante-na-montanha', mede: 'pipas' },
+  { id: 'rasante-na-montanha-bronze', nome: 'Primeiro salto', como: `Faça 2.200 pontos em ${RASANTE}`, nivel: 1, valor: 2200, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-aros', nome: 'Boa mira', como: `Passe por 15 aros no mesmo voo de ${RASANTE}`, nivel: 1, valor: 15, jogo: 'rasante-na-montanha', mede: 'aros' },
   { id: 'rasante-na-montanha-giros', nome: 'Parafuso', como: `Dê 10 giros no mesmo voo de ${RASANTE}`, nivel: 2, valor: 10, jogo: 'rasante-na-montanha', mede: 'giros' },
-  { id: 'rasante-na-montanha-prata', nome: 'Vento no capacete', como: `Faça 3.600 pontos em ${RASANTE}`, nivel: 2, valor: 3600, jogo: 'rasante-na-montanha' },
-  { id: 'rasante-na-montanha-limpo', nome: 'Nem um floco', como: `Chegue ao fim sem encostar no chão, com 20 pipas ou mais, em ${RASANTE}`, nivel: 3, valor: 20, jogo: 'rasante-na-montanha', mede: 'limpo' },
-  { id: 'rasante-na-montanha-ouro', nome: 'Rei da montanha', como: `Faça 4.300 pontos em ${RASANTE}`, nivel: 3, valor: 4300, jogo: 'rasante-na-montanha' },
-  { id: 'rasante-na-montanha-ceu', nome: 'Céu de pipas', como: `Pegue 32 pipas no mesmo voo de ${RASANTE}`, nivel: 4, valor: 32, jogo: 'rasante-na-montanha', mede: 'pipas' },
-  { id: 'rasante-na-montanha-mestre', nome: 'Asas de ouro', como: `Faça 4.800 pontos em ${RASANTE}`, nivel: 4, valor: 4800, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-prata', nome: 'Vento no capacete', como: `Faça 3.300 pontos em ${RASANTE}`, nivel: 2, valor: 3300, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-limpo', nome: 'Nem um floco', como: `Chegue ao fim sem encostar no chão, com 20 aros ou mais, em ${RASANTE}`, nivel: 3, valor: 20, jogo: 'rasante-na-montanha', mede: 'limpo' },
+  { id: 'rasante-na-montanha-ouro', nome: 'Rei da montanha', como: `Faça 4.000 pontos em ${RASANTE}`, nivel: 3, valor: 4000, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-colar', nome: 'Colar de aros', como: `Passe por 30 aros no mesmo voo de ${RASANTE}`, nivel: 4, valor: 30, jogo: 'rasante-na-montanha', mede: 'aros' },
+  { id: 'rasante-na-montanha-mestre', nome: 'Asas de ouro', como: `Faça 4.500 pontos em ${RASANTE}`, nivel: 4, valor: 4500, jogo: 'rasante-na-montanha' },
   { id: 'manobras-na-neve-bronze', nome: 'Primeira neve', como: `Faça 2.100 pontos em ${NEVE}`, nivel: 1, valor: 2100, jogo: 'manobras-na-neve' },
   { id: 'manobras-na-neve-baloes', nome: 'Festa na ladeira', como: `Estoure 25 balões na mesma descida de ${NEVE}`, nivel: 1, valor: 25, jogo: 'manobras-na-neve', mede: 'baloes' },
   { id: 'manobras-na-neve-manobras', nome: 'Pé de vento', como: `Faça 5 manobras na mesma descida de ${NEVE}`, nivel: 2, valor: 5, jogo: 'manobras-na-neve', mede: 'manobras' },
@@ -129,7 +129,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.300 em Rasante na Montanha ou 3.900 em Manobras na Neve', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.000 em Rasante na Montanha ou 3.900 em Manobras na Neve', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */

@@ -53,15 +53,14 @@ export interface Procura {
 export const semProcura: Procura = { aparelho: null, tipo: null, busca: '' };
 const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-/** O que o álbum mostra, com o número de cada figurinha. `naFrente` são os jogos que vêm primeiro; os que virão somem quando há filtro. */
+/** O que o álbum mostra. `naFrente` são os jogos que vêm primeiro; os que virão somem quando há filtro. */
 export function montarAlbum(todos: Jogo[], favoritos: string[], naFrente: string[], { aparelho, tipo, busca }: Procura) {
   const procura = simples(busca), achou = (...textos: string[]) => simples(textos.join(' ')).includes(procura);
-  const numerados = todos.map((jogo, i) => ({ jogo, numero: i + 1 }));
-  const prontos = numerados
-    .flatMap(({ jogo, numero }) => (jogo.situacao === 'pronto' ? [{ jogo, numero }] : []))
-    .filter(({ jogo: j }) => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
-    .sort((a, b) => Number(naFrente.includes(b.jogo.id)) - Number(naFrente.includes(a.jogo.id)));
-  const vagas = numerados.flatMap(({ jogo, numero }) => (jogo.situacao === 'em-breve' && !aparelho && !tipo && achou(jogo.nome, jogo.genero) ? [{ jogo, numero }] : []));
+  const prontos = todos
+    .filter((j): j is JogoPronto => j.situacao === 'pronto')
+    .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
+    .sort((a, b) => Number(naFrente.includes(b.id)) - Number(naFrente.includes(a.id)));
+  const vagas = todos.filter((j): j is JogoFuturo => j.situacao === 'em-breve' && !aparelho && !tipo && achou(j.nome, j.genero));
   return { prontos, vagas };
 }
 

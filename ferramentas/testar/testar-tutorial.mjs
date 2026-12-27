@@ -3,6 +3,8 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
+import { conferirAbertura } from './menu-de-pausa.mjs';
+import { TUTORIAIS } from './partes.mjs';
 import { escolherProvas } from './provas.mjs';
 import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../../jogos/comum/album.ts';
 
@@ -28,6 +30,9 @@ async function caber(p, onde, curto) {
     return { fora, botao: b.top >= 0 && b.bottom <= innerHeight + 1 && b.height >= 44, itens: [...t.querySelectorAll('li')].filter(e => e.checkVisibility()).length, inteiro: [t, t.firstElementChild].every(e => e.scrollHeight <= e.clientHeight + 1), sair: (() => { const e = document.getElementById('tt-sair'), q = e.getBoundingClientRect(); return e.checkVisibility() && q.height >= 44 && q.bottom <= innerHeight + 1 && document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) === e && e.getAttribute('href') === '/'; })(), atras: ['tela', 'pausa'].some(i => { const e = document.getElementById(i); return e && e.checkVisibility({ visibilityProperty: true }); }), comandos: t.querySelectorAll('dt').length, frente: t.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
   });
   exigir(!r.fora.length && r.botao && r.frente && !r.atras && r.sair === !!curto && r.itens === (curto ? 0 : 4) && (!curto || r.inteiro) && r.comandos >= 2, `${onde}: ${JSON.stringify(r)}`);
+}
+async function abertura(jogo, nav, url) {
+  const p = await (await nav.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.goto(url); await conferirAbertura(p, exigir, jogo); await p.context().close();
 }
 async function primeira(jogo, viewport, celular) {
   const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
@@ -67,19 +72,21 @@ async function lago() {
   await p.click('#tt-ok'); await p.keyboard.down('ArrowUp'); await p.waitForFunction(() => __lago.estado().v > 3, null, { timeout: 8000 }); await p.keyboard.up('ArrowUp');
 }
 /** O programa do jogo nao chega: aparece o aviso com as duas saidas, e tentar de novo abre o jogo. */
-async function semArquivo() {
-  await Promise.all([['drift-na-serra', p1], ['drift-no-lago', p2], ['resgate-no-temporal', p3], ['desenhe-e-corra', p4], ['samurai-saltador', p5], ['voo-na-costa', p6], ['axolote-na-tinta', p7], ['bike-na-ladeira', p8], ['rasante-na-montanha', p9], ['manobras-na-neve', p10]].map(async ([jogo, s]) => {
-    const p = await (await s.nav.newContext({ viewport: { width: 320, height: 568 } })).newPage(); await p.route('**/assets/*.js', r => r.abort()); await p.goto(s.base + '#manual=1');
-    await p.getByText('O jogo não abriu').waitFor({ timeout: 8000 }).catch(() => { throw new Error(jogo + ': sem o arquivo do jogo, nada avisa'); });
-    exigir(await p.evaluate(() => [...document.querySelectorAll('#sem-abrir button, #sem-abrir a')].every(e => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })), jogo + ': o aviso nao cabe');
-    if (jogo === 'drift-na-serra') await p.screenshot({ path: join(fotos, 'sem-abrir.png') });
-    await p.unroute('**/assets/*.js'); await p.click('#sem-abrir button'); await p.waitForFunction(() => document.documentElement.hasAttribute('data-abriu'), null, { timeout: 30000 }); exigir(await p.locator('#sem-abrir').count() === 0, jogo + ': o aviso ficou depois de abrir');
-  }));
+const SERVIDORES = { 'drift-na-serra': p1, 'drift-no-lago': p2, 'resgate-no-temporal': p3, 'desenhe-e-corra': p4, 'samurai-saltador': p5, 'voo-na-costa': p6, 'axolote-na-tinta': p7, 'bike-na-ladeira': p8, 'rasante-na-montanha': p9, 'manobras-na-neve': p10 };
+async function semArquivo(jogo) {
+  const s = SERVIDORES[jogo]; if (!s) return; // o Defenda o Fogo e um arquivo so
+  const p = await (await s.nav.newContext({ viewport: { width: 320, height: 568 } })).newPage(); await p.route('**/assets/*.js', r => r.abort()); await p.goto(s.base + '#manual=1');
+  await p.getByText('O jogo não abriu').waitFor({ timeout: 8000 }).catch(() => { throw new Error(jogo + ': sem o arquivo do jogo, nada avisa'); });
+  exigir(await p.evaluate(() => [...document.querySelectorAll('#sem-abrir button, #sem-abrir a')].every(e => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })), jogo + ': o aviso nao cabe');
+  if (jogo === 'drift-na-serra') await p.screenshot({ path: join(fotos, 'sem-abrir.png') });
+  await p.unroute('**/assets/*.js'); await p.click('#sem-abrir button'); await p.waitForFunction(() => document.documentElement.hasAttribute('data-abriu'), null, { timeout: 30000 }); exigir(await p.locator('#sem-abrir').count() === 0, jogo + ': o aviso ficou depois de abrir'); await p.context().close();
 }
 try {
-  const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); console.log(`ok  tutorial: ${j}`); });
-  provas.push(async () => { await lago(); console.log('ok  tutorial: drift-no-lago'); });
-  provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
+  const provas = TUTORIAIS.map(j => async () => {
+    if (j === 'drift-no-lago') { await lago(); await abertura(j, p2.nav, p2.base); }
+    else { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); await abertura(j, p1.nav, JOGOS[j].url.replace('&direto=1', '')); }
+    await semArquivo(j); console.log(`ok  tutorial: ${j}`);
+  });
   const escolhidas = escolherProvas(provas, process.argv[2]);
   if (process.env.SEM_GPU) for (const f of escolhidas) await f(); else await Promise.all(escolhidas.map(f => f()));
 } catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar(), p4.fechar(), p5.fechar(), p6.fechar(), p7.fechar(), p8.fechar(), p9.fechar(), p10.fechar()]); }

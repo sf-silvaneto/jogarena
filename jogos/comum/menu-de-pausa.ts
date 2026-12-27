@@ -24,10 +24,16 @@ export function setasNasTelas() {
   addEventListener('keydown', e => {
     const passo = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, tela = passo ? telas.find(t => t.getClientRects().length) : undefined
     if (!tela) return
-    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href], #volume, #rk-nome')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement as HTMLElement)
+    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href], .volume, #rk-nome')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement as HTMLElement)
     if (l.length < 2) return // so o Voltar: a seta rola o texto
     e.preventDefault()
     l[i < 0 ? 0 : (i + passo + l.length) % l.length]?.focus()
+  }, true)
+  // Fora da partida, o Esc volta para a Jogarena, como o botao da tela. Na captura: o Esc que fecha a pausa, o tutorial ou o replay encontra outra tela aberta e nao sai.
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement && e.target.type === 'text') return
+    const tela = telas.find(t => t.getClientRects().length), sair = tela?.querySelector<HTMLElement>('#voltar, #fim-sair')
+    if (sair) { e.preventDefault(); sair.click() }
   }, true)
 }
 

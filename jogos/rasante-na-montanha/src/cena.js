@@ -1,4 +1,4 @@
-// A imagem: a montanha, o piloto e a camera do Lowtrace, sem as telas, os companheiros e o replay dele. As pipas sao da Jogarena.
+// A imagem: a montanha, o piloto e a camera do Lowtrace, sem as telas, os companheiros e o replay dele. Os aros sao da Jogarena.
 import * as T from 'three';
 import { createSky, skies } from './mundo/atmosphere.js';
 import { frameCamera } from './mundo/camera.js';
@@ -11,6 +11,7 @@ import { createIllumination } from './mundo/illumination.js';
 import { createLandscape } from './mundo/landscape.js';
 import { createLens } from './mundo/lens.js';
 import { smooth } from './mundo/math.js';
+import { RAIO_DO_ARO } from './partida.ts';
 import { createPilot } from './mundo/pilot.js';
 import { createScenery } from './mundo/scenery.js';
 import { fixedCamera } from './mundo/tripod.js';
@@ -21,12 +22,14 @@ import { createWater } from './mundo/water.js';
 const NIVEIS = [{ qualidade: 1, pixels: 2100000, teto: 1.5 }, { qualidade: 0, pixels: 1150000, teto: 1.25 }, { qualidade: 0, pixels: 720000, teto: 1 }, { qualidade: 0, pixels: 420000, teto: .75 }];
 const CORES = [[.82, .02, .015], [1, .42, .004], [.01, .16, .9], [.02, .42, .06], [.62, .03, .4]];
 
-/** Uma pipa: a folha em losango, a vareta e a rabiola. */
-function pipa() {
-  const v = [], c = [], tri = (a, b, d, t) => { for (const p of [a, b, d]) { v.push(...p); c.push(...t); } }, topo = [0, 1.1, 0], pe = [0, -1.25, 0], e = [-.86, .25, -.12], d = [.86, .25, -.12], m = [0, .25, .06];
-  tri(topo, e, m, [1, 1, 1]); tri(topo, m, d, [.72, .72, .72]); tri(m, e, pe, [.72, .72, .72]); tri(m, pe, d, [1, 1, 1]);
-  for (let i = 0; i < 4; i++) { const y = -1.45 - i * .42, x = .13 * Math.sin(i * 1.7), s = .19; tri([x - s, y + .1, 0], [x, y, 0], [x - s, y - .1, 0], [1.1, 1.1, 1.1]); tri([x + s, y + .1, 0], [x + s, y - .1, 0], [x, y, 0], [1.1, 1.1, 1.1]); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); return g;
+/** Um aro para voar por dentro: a faixa colorida entre duas bordas claras. */
+function aro() {
+  const v = [], c = [], N = 56, faixas = [[-.62, -.38, 1.15], [-.38, .38, .92], [.38, .62, 1.15]];
+  for (let i = 0; i < N; i++) for (const [a, b, luz] of faixas) {
+    const p = (k, r) => { const g = k * Math.PI * 2 / N; return [Math.cos(g) * (RAIO_DO_ARO + r), Math.sin(g) * (RAIO_DO_ARO + r), 0]; }, l = [p(i, a), p(i, b), p(i + 1, b), p(i, a), p(i + 1, b), p(i + 1, a)], claro = luz > 1 ? 1 : 0;
+    for (const q of l) { v.push(...q); c.push(luz, luz, luz, claro); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c.filter((_, i) => i % 4 < 3), 3)); return g;
 }
 
 export function criarCena(canvas, gl, leve, balanco, mundo, pronto) {
@@ -37,7 +40,7 @@ export function criarCena(canvas, gl, leve, balanco, mundo, pronto) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; sol.castShadow = true;
   Object.assign(sol.shadow.camera, { left: -78, right: 78, top: 78, bottom: -78, near: 1, far: 575 }); sol.shadow.camera.updateProjectionMatrix(); sol.shadow.bias = -.000042; sol.shadow.normalBias = .043;
   const piloto = createPilot({ ridge: serra, suit: 0 }); cena.add(piloto.root);
-  const pipas = new T.InstancedMesh(pipa(), new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: false }), 40), o = new T.Object3D(), cor = new T.Color(); pipas.frustumCulled = false; pipas.count = 0; cena.add(pipas);
+  const aros = new T.InstancedMesh(aro(), new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: false }), 40), o = new T.Object3D(), cor = new T.Color(); aros.frustumCulled = false; aros.count = 0; cena.add(aros);
   let nivel = leve ? 1 : 0, luz = -1, qualidade = -1, terreno, desvio = 0, recorte = null, extra = 1;
 
   function medir() {
@@ -56,13 +59,13 @@ export function criarCena(canvas, gl, leve, balanco, mundo, pronto) {
   }
   /** Troca o ceu e a direcao da luz. A montanha e a mesma: e rapido. */
   function iluminar(n) { if (n === luz) return; luz = n; ceu.set(n); serra.set(ceu.direction, n); serra.cast.set(ceu.direction, NIVEIS[nivel].qualidade); }
-  function porPipas(lista, s, t) {
+  function porAros(lista, s, t) {
     let n = 0;
     for (let i = 0; i < lista.length; i++) {
       const q = lista[i], longe = q.d - s.d; if (q.pega || longe < -12 || longe > 620) continue; const b = balanco() ? 1 : 0;
-      o.position.set(q.x, q.y + b * .25 * Math.sin(t * 2 + i), -q.d); o.rotation.set(-.12, b * .35 * Math.sin(t * 1.3 + i), b * .16 * Math.sin(t * 1.9 + i * 2)); o.scale.setScalar((1.7 + Math.max(0, longe) * .012) * smooth(620, 540, longe)); o.updateMatrix(); pipas.setMatrixAt(n, o.matrix); pipas.setColorAt(n++, cor.setRGB(...CORES[i % CORES.length]));
+      o.position.set(q.x, q.y, -q.d); o.rotation.set(0, b * .1 * Math.sin(t * 1.3 + i), 0); o.scale.setScalar((1 + Math.max(0, longe - 40) * .006) * smooth(620, 540, longe)); o.updateMatrix(); aros.setMatrixAt(n, o.matrix); aros.setColorAt(n++, cor.setRGB(...CORES[i % CORES.length]));
     }
-    pipas.count = n; pipas.instanceMatrix.needsUpdate = true; if (pipas.instanceColor) pipas.instanceColor.needsUpdate = true;
+    aros.count = n; aros.instanceMatrix.needsUpdate = true; if (aros.instanceColor) aros.instanceColor.needsUpdate = true;
   }
   detalhe(); medir();
   return {
@@ -71,7 +74,7 @@ export function criarCena(canvas, gl, leve, balanco, mundo, pronto) {
     desenhar(s, caminho, lista, t, vista = 'chase', comGuia = true) {
       const q = NIVEIS[nivel].qualidade, b = balanco(), look = { light: luz, quality: q, suit: 0, steady: !b, distortion: b ? .5 : 0, shake: b ? .55 : 0, cameraRoll: b ? .7 : 0, clouds: 1, occlusion: 1 };
       serra.uniforms.squall.value.y = s.t; if (s.brushBank && s.t - s.lastBrush < .15) s = { ...s, bank: s.bank + s.brushBank * smooth(.15, 0, s.t - s.lastBrush) };
-      renderer.info.reset(); frameCamera(camera, piloto, s, vista, look, tripe); guia.update(s, caminho, comGuia); porPipas(lista, s, t);
+      renderer.info.reset(); frameCamera(camera, piloto, s, vista, look, tripe); guia.update(s, caminho, comGuia); porAros(lista, s, t);
       sol.target.position.copy(piloto.root.position); sol.position.copy(sol.target.position).addScaledVector(ceu.direction, 272);
       terreno.update(s.x, s.d); vila.update(s, q, luz, camera.position, camera, canvas.height); rebanho.update(s, q, luz, camera.position); agua.update(s); mata.update(s, q, luz, camera.position, camera); relva.update(s, q, luz); vento.update(s, q, luz, camera);
       lente.render(cena, camera, s, look, ceu.direction, vista);

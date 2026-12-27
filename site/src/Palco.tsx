@@ -10,7 +10,8 @@ import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from 
 import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
 import { jogos, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
-import { Avisos, lerAparelhos } from './Selos';
+import { Selos, lerAparelhos } from './Selos';
+import { useTrailer } from './Trailer';
 
 const listar = new Intl.ListFormat('pt-BR'), emBreve = jogos.filter(j => j.situacao === 'em-breve').map(j => j.nome);
 const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
@@ -65,33 +66,26 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         <span className="recado-favorito" role="status">{recado}</span>
       </div>
       {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
-      <Avisos jogo={jogo} />
+      <Selos onde={jogo.onde} soIcone />
     </div>
   );
 }
 
 const Coracao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5L4.3 13a5 5 0 0 1 7-7.1l.7.7.7-.7a5 5 0 0 1 7 7.1z" /></svg>;
 const Seta = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>;
-/** Quem escolheu "Menos movimento" no site, ou poupar internet, fica com a foto. */
-const semTrailer = () => document.documentElement.dataset.calmo !== undefined || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 
 function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; dia: number | null; ligada: boolean; escolher: () => void; avisar: (texto: string) => void }) {
   const { venceu } = useHoje(jogo, dia), favoritos = useFavoritos(), favorito = favoritos.includes(jogo.id);
-  const [trailer, setTrailer] = useState(false), [rodando, setRodando] = useState(false), espera = useRef(0);
+  const { video, mostrar, parar } = useTrailer(jogo.id);
   // A arte grande começa a baixar quando o dedo ou o mouse chega perto.
   const adiantar = () => { const i = new Image(), capa = capaDe(jogo); if (matchMedia('(max-width:40em)').matches) i.src = `${capa}-celular.webp`; else { i.sizes = '100vw'; i.srcset = tamanhosDaArte(capa); } };
-  // O trailer só baixa se o mouse parar na miniatura: quem passa direto não gasta nada.
-  // Com as animações do aparelho desligadas, a pessoa precisa parar por mais tempo: assim o vídeo nunca começa sem querer.
-  const mostrar = () => { clearTimeout(espera.current); if (!semTrailer()) espera.current = window.setTimeout(() => setTrailer(true), matchMedia('(prefers-reduced-motion:reduce)').matches ? 600 : 220); };
-  const parar = () => { clearTimeout(espera.current); setTrailer(false); setRodando(false); };
-  useEffect(() => () => clearTimeout(espera.current), []);
   const favoritar = () => { avisar(favorito ? `${jogo.nome} saiu dos favoritos.` : `${jogo.nome} agora vem primeiro na lista de jogos.`); alternarFavorito(favoritos, jogo.id); };
   return (
     <li className={jogo.onde.celular ? undefined : 'so-no-computador'} onPointerEnter={e => { adiantar(); if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <button type="button" aria-pressed={ligada} onClick={escolher} onFocus={e => { adiantar(); if (e.currentTarget.matches(':focus-visible')) mostrar(); }} onBlur={parar}>
         <span className="foto">
           <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 208px, 300px" alt="" width={1000} height={750} />
-          {trailer && <video className={rodando ? 'trailer rodando' : 'trailer'} src={`/img/${jogo.id}-trailer.mp4`} muted loop autoPlay playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1} onPlaying={() => setRodando(true)} onError={parar} />}
+          {video}
           {!(jogo.onde.celular && jogo.onde.computador) && <span className="onde">{lerAparelhos(jogo.onde)}</span>}
           {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
         </span>

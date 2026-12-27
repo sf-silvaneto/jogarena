@@ -11,6 +11,21 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Esc sai da abertura, som começa em 50% e álbum só com ícones (#204)
+- **Decisão:** em todos os jogos, o Esc na abertura e no resultado volta para a Jogarena. O volume de 0 a 100% aparece também na abertura e começa em 50%. O álbum perde os números, mostra só o desenho dos aparelhos e ganha trailer ao passar o mouse. Na página do jogo, o peso é só o símbolo e o número.
+- **Motivo:** pedido do dono. Os vídeos também paravam quase um segundo no começo, porque o gravador do navegador perdia quadros.
+- **Consequência:** os trailers são montados quadro a quadro por `ferramentas/imagens/mp4.mjs`. Ao gravar de novo, aumente `VERSAO` em `site/src/Trailer.tsx`. Continuam os dois lugares para escolher jogo: a tira, para o desafio, e o álbum, com busca e filtros.
+
+## 2026-12-27: no Rasante na Montanha, quem voa é a pessoa (#203)
+- **Decisão:** a ajuda de direção caiu para um puxão leve, a proteção perto do chão continua, e aros entram no lugar das pipas. Se ninguém mexer nos primeiros segundos, aparece "Arraste para voar".
+- **Motivo:** o dono viu o jogo voar sozinho no celular. Quem não mexia em nada fazia 1.832 pontos; agora faz 1.061.
+- **Consequência:** as metas do dia passam a ser de 2.800 a 3.400. Substitui as pipas da #195.
+
+## 2026-12-27: jogo novo não testa os outros jogos (#201)
+- **Decisão:** cadastrar um jogo roda só os testes dele, o site, o Defenda o Fogo e a base. Mudar um jogo roda só o tutorial dele, e não o de todos.
+- **Motivo:** o dono pediu: cada jogo é separado, e a entrada de um não muda os outros.
+- **Consequência:** nenhuma prova saiu. Os outros jogos rodam inteiros quando mudam, quando muda o que todos usam para rodar e toda segunda-feira. Um estrago causado só pela lista pode aparecer apenas na segunda. Substitui, nessa parte, a decisão da #185.
+
 ## 2026-12-27: miniaturas grandes, com setas, e trailer mesmo sem as animações do Windows (#199)
 - **Decisão:** a lista da página inicial ganha o título "Escolha seu jogo" e miniaturas grandes, umas quatro por vez no computador, que correm com setas. Com mouse, o coração só aparece na miniatura apontada ou já favoritada. O trailer toca também quando as animações do aparelho estão desligadas, depois de o mouse parar por mais tempo (0,6 s).
 - **Motivo:** com dez jogos, as miniaturas encolheram demais, e o dono achou feio. O trailer não aparecia para ele porque o Windows dele está com as animações desligadas.

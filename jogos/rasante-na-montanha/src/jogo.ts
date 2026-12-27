@@ -3,7 +3,7 @@
 import './jogo.css';
 import { criarCena } from './cena.js';
 import { criarComandos } from './comandos.ts';
-import { CAMINHOS, CEUS, Partida, PIPAS, planoDoDia, POR_GIRO, type Aviso, type Comando, type Mundo } from './partida.ts';
+import { CAMINHOS, CEUS, Partida, AROS, planoDoDia, POR_GIRO, type Aviso, type Comando, type Mundo } from './partida.ts';
 import { createAudio } from './mundo/audio.js';
 import { preflight } from './mundo/preflight.js';
 import { createWorld } from './mundo/world.js';
@@ -44,11 +44,11 @@ async function comecar() {
   const cena: any = criarCena(tela, gl, leve, () => balanco, mundo, pronto), som: any = (createAudio as any)({ sounds: pronto?.sounds }); let mudo = comecaMudo();
   type Fase = 'abertura' | 'jogo' | 'fim';
   let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, robo = false, t = 0, parou = 0;
-  // No desafio, o caminho, o ceu e as pipas sao os do dia. Na partida livre, a pessoa escolhe o caminho; o ceu se reveza e as pipas mudam a cada voo.
+  // No desafio, o caminho, o ceu e os aros sao os do dia. Na partida livre, a pessoa escolhe o caminho; o ceu se reveza e os aros mudam a cada voo.
   let caminho = Math.max(0, CAMINHOS.findIndex((_, i) => String(i) === ler(`${ID}.caminho`))), voos = 0;
   const sorteio = () => crypto.getRandomValues(new Uint32Array(1))[0]! % 1e6, plano = () => DIA ? planoDoDia(DIA) : { caminho, ceu: [0, 3, 1, 4, 2][voos % CEUS.length]!, semente: sorteio() };
   let atual = plano(), partida!: Partida;
-  /** Outro voo. A montanha e sempre a mesma; mudam o caminho, o ceu e as pipas. */
+  /** Outro voo. A montanha e sempre a mesma; mudam o caminho, o ceu e os aros. */
   const outra = () => { atual = plano(); partida = new Partida(mundo as Mundo, atual.caminho, atual.semente, atual.ceu); cena.iluminar(atual.ceu); parou = 0; $('veu').classList.remove('fechado'); };
   /** A abertura mostra o piloto ja la embaixo, perto do chao. */
   const vitrine = () => { outra(); for (let n = 0; n < 60 * 24; n++) partida.passo(1 / 60, null); };
@@ -72,10 +72,10 @@ async function comecar() {
   // --- recados
   let recadoAte = 0, falaEm = 0;
   function recado(texto: string, seg = 1.8) { const r = $('recado'); r.textContent = texto; r.className = 'vivo'; recadoAte = t + seg; }
-  let vistos = -1, kmh = -1, metros = -1, faixa = -1, ensinou = 0;
+  let vistos = -1, kmh = -1, metros = -1, faixa = -1, ensinou = 0, parado = 0, mexeu = false;
   function painel() {
     const s = partida.s, p = partida.pontos; if (p !== vistos) { vistos = p; $('pontos').textContent = String(p); }
-    $('falta').textContent = `${partida.falta} m`; $('pipas').textContent = String(partida.pegas); const v = Math.round(s.speed * 3.6), h = Math.max(0, Math.round(s.agl)), f = partida.faixa || (h < 8 ? 3 : 0); // 3: na largada, antes de voar
+    $('falta').textContent = `${partida.falta} m`; $('aros').textContent = String(partida.pegas); const v = Math.round(s.speed * 3.6), h = Math.max(0, Math.round(s.agl)), f = partida.faixa || (h < 8 ? 3 : 0); // 3: na largada, antes de voar
     if (v !== kmh) { kmh = v; $('kmh').textContent = String(v); } if (h !== metros) { metros = h; $('altura').textContent = String(h); }
     if (f !== faixa) { faixa = f; $('rente').textContent = ['Alto', 'Rasante', 'Rente!', 'Salto'][f]!; $('rente').parentElement!.dataset.faixa = String(f); }
     $('veu').classList.toggle('fechado', partida.volta > .16); ensinar();
@@ -84,7 +84,10 @@ async function comecar() {
   /** Nos primeiros segundos, o que fazer, um recado por vez. */
   function ensinar() {
     const s = partida.s; if (partida.acabou || partida.volta) return;
-    if (ensinou === 0 && s.t > 6.5) { ensinou = 1; dizer('Desça e voe rente ao chão!', 2.4); } else if (ensinou === 1 && s.t > 11) { ensinou = 2; dizer('Passe pelas pipas!', 1.8); }
+    // Quem ainda nao mexeu, ou parou de mexer, ve o que fazer antes de qualquer outra dica.
+    const chama = parado > (mexeu ? 9 : 2.6); $('manche').classList.toggle('chama', chama);
+    if (chama) { if (t > recadoAte) dizer(cmd.temControle && !cmd.toque ? 'Use o analógico para voar' : cmd.toque ? 'Arraste para voar' : 'Use as setas para voar', 2.6); return; }
+    if (ensinou === 0 && s.t > 6.5) { ensinou = 1; dizer('Desça e voe rente ao chão!', 2.4); } else if (ensinou === 1 && s.t > 11) { ensinou = 2; dizer('Passe pelos aros!', 1.8); }
     else if (ensinou === 2 && s.t > 24 && !partida.giros && s.agl > 9) { ensinou = 3; dizer(`Dê um giro! ${cmd.temControle ? 'Aperte A.' : cmd.toque ? 'Toque em Giro.' : 'Aperte Espaço.'}`, 2); }
   }
 
@@ -92,8 +95,8 @@ async function comecar() {
   const ranking = criarRanking(ID, $('ganhou'));
   function iniciar() {
     if (naTela()) return;
-    // Na partida livre, cada voo tem outro ceu e outras pipas.
-    if (!DIA && fase !== 'abertura') voos++; outra(); vale = DIA === diaDeHoje(); venceu = false; ensinou = 0;
+    // Na partida livre, cada voo tem outro ceu e outros aros.
+    if (!DIA && fase !== 'abertura') voos++; outra(); vale = DIA === diaDeHoje(); venceu = false; ensinou = 0; parado = 0; mexeu = false;
     fase = 'jogo'; pausado = false; falaEm = t + 3; cmd.soltar(); mostrarTelas(); som.unlock(); ouvir(0);
     comecou(ID); contarJogada(ID); ranking.comecar(DIA);
     if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
@@ -102,7 +105,7 @@ async function comecar() {
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   function avisar(a: Aviso) {
     switch (a) {
-      case 'pipa': som.effect('gate', 0, .6); break;
+      case 'aro': som.effect('gate', 0, .6); break;
       case 'giro': som.effect('gate'); recado(`Giro! +${POR_GIRO}`, 1.2); break;
       case 'rasante': recado('Rasante!', 1); break;
       case 'bateu': som.effect('brush'); recado('Encostou! Já volta ao ar.', 1.5); break;
@@ -118,7 +121,7 @@ async function comecar() {
   function guardarPontos() {
     const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }
     // Os feitos que as conquistas medem (o "mede" de jogos/comum/album.ts) vao no ultimo argumento.
-    const premio = registrar(ID, n, vale ? DIA : null, { pipas: partida.pegas, giros: partida.giros, rasante: Math.floor(partida.metrosRente), limpo: partida.chegou && !partida.quedas ? partida.pegas : 0 }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+    const premio = registrar(ID, n, vale ? DIA : null, { aros: partida.pegas, giros: partida.giros, rasante: Math.floor(partida.metrosRente), limpo: partida.chegou && !partida.quedas ? partida.pegas : 0 }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
   }
   const guardarNoMeio = () => { if (fase === 'jogo' && partida.pontos) guardarPontos(); };
   /** encerrou: a pessoa parou antes do fim, e isso nao pode aparecer como derrota. */
@@ -126,7 +129,7 @@ async function comecar() {
     fase = 'fim'; guardarTempo(); const { n, novo, premio } = guardarPontos(); ganhas = [];
     $('titulo').textContent = n ? valor(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou a marca de ${META}.` : `Faltou pouco: são mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
-      : encerrou ? 'Você encerrou antes da hora. Quando quiser, tente de novo!' : `${novo ? 'Novo recorde! ' : ''}${partida.pegas} de ${PIPAS} pipas, ${Math.floor(partida.metrosRente).toLocaleString('pt-BR')} metros rente ao chão e ${partida.giros} ${partida.giros === 1 ? 'giro' : 'giros'}.${partida.quedas ? ` Você encostou ${partida.quedas} ${partida.quedas === 1 ? 'vez' : 'vezes'}: suba um pouco antes das subidas.` : partida.chegou ? ' E sem encostar nenhuma vez!' : ''}`;
+      : encerrou ? 'Você encerrou antes da hora. Quando quiser, tente de novo!' : `${novo ? 'Novo recorde! ' : ''}${partida.pegas} de ${AROS} aros, ${Math.floor(partida.metrosRente).toLocaleString('pt-BR')} metros rente ao chão e ${partida.giros} ${partida.giros === 1 ? 'giro' : 'giros'}.${partida.quedas ? ` Você encostou ${partida.quedas} ${partida.quedas === 1 ? 'vez' : 'vezes'}: suba um pouco antes das subidas.` : partida.chegou ? ' E sem encostar nenhuma vez!' : ''}`;
     $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde || novo;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida(ID, n, DIA || null);
@@ -183,7 +186,7 @@ async function comecar() {
     document.body.dataset.controle = ''; if (desde < .5) return;
     if (el.id === 'tutorial' && b.fecha) { tutorial.fechar(); return; }
     if (el.id === 'pausa' && (b.pausa || b.fecha)) { pausar(false); return; }
-    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
+    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], .volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
     if (b.passo) l[(Math.max(0, i) + b.passo + l.length) % l.length]!.focus(); else if (b.confirma) (l[i] ?? l[0]!).click();
   }
 
@@ -193,7 +196,8 @@ async function comecar() {
     if (fase === 'abertura') { if (balanco) { partida.passo(dt, null); $('veu').classList.toggle('fechado', partida.volta > .16); if (partida.acabou) { partida.descer(dt); if ((parou += dt) > 3) vitrine(); } } return; }
     if (partida.acabou) { parou += dt; partida.descer(dt); if (fase === 'jogo' && parou > 3) terminar(); return; }
     if (fase !== 'jogo') return;
-    const c: Comando | null = robo ? null : cmd.ler(inverter), avisos = partida.passo(dt, c); for (const a of avisos) avisar(a);
+    const c: Comando | null = robo ? null : cmd.ler(inverter); if (!c || c.lado || c.sobe) { parado = 0; mexeu = true; } else parado += dt;
+    const avisos = partida.passo(dt, c); for (const a of avisos) avisar(a);
   }
   /** O som acompanha o voo: vento, tecido, chao perto e musica. Nas telas, so a musica, baixinha, e nada na abertura. */
   function ouvir(dt: number) {
@@ -208,7 +212,7 @@ async function comecar() {
     mover(dt); if (fase === 'jogo') painel();
     if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; }
   }
-  function desenhar() { cena.desenhar(partida.s, atual.caminho, partida.pipas, t, fase === 'abertura' && innerWidth > innerHeight ? 'pole' : 'chase', fase === 'jogo'); }
+  function desenhar() { cena.desenhar(partida.s, atual.caminho, partida.aros, t, fase === 'abertura' && innerWidth > innerHeight ? 'pole' : 'chase', fase === 'jogo'); }
   let ultimo = 0, andando = 0, par = false, soma = 0;
   const quadro = (agora: number) => {
     const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora;
@@ -236,12 +240,12 @@ async function comecar() {
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) { t += 1 / 30; mover(1 / 30); } robo = false; if (fase === 'jogo') painel(); },
     /** Um quadro com o piloto jogando, com imagem. */
     quadro(dt: number) { t += dt; robo = true; mover(dt); robo = false; if (fase === 'jogo') painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } desenhar(); },
-    estado: () => { const s = partida.s; return { fase, pausado, balanco, inverter, caminho: atual.caminho, ceu: atual.ceu, semente: atual.semente, d: s.d, x: s.x, y: s.y, rumo: s.heading, mergulho: s.angle, altura: s.agl, velocidade: s.speed, falta: partida.falta, pipas: partida.pegas, giros: partida.giros, quedas: partida.quedas, rente: partida.metrosRente, volta: partida.volta, limpo: partida.limpo, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, venceu, nivel: cena.nivel }; },
+    estado: () => { const s = partida.s; return { fase, pausado, balanco, inverter, caminho: atual.caminho, ceu: atual.ceu, semente: atual.semente, d: s.d, x: s.x, y: s.y, rumo: s.heading, mergulho: s.angle, altura: s.agl, velocidade: s.speed, falta: partida.falta, aros: partida.pegas, giros: partida.giros, quedas: partida.quedas, rente: partida.metrosRente, volta: partida.volta, limpo: partida.limpo, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, venceu, nivel: cena.nivel }; },
     partida: () => partida, cena, CAMINHOS,
     /** Para as fotos: outro voo, neste caminho e ceu, ja depois de `d` metros. */
     ir(n: number, ceu: number, semente: number, d = 0) { atual = { caminho: n, ceu, semente }; partida = new Partida(mundo, n, semente, ceu); cena.iluminar(ceu); parou = 0; fase = 'jogo'; for (let k = 0; k < 14000 && !partida.acabou && (partida.s.d < d || partida.volta); k++) { t += 1 / 60; partida.passo(1 / 60, null); } cena.recuar(false); $('veu').classList.remove('fechado'); painel(); },
     /** Muda o recorte da imagem (dx, dy e zoom, em partes da tela) e desenha. */
-    foto(dx = 0, dy = 0, zoom = 1, vista = 'chase', guia = false) { cena.enquadrar({ dx, dy, zoom }); cena.desenhar(partida.s, atual.caminho, partida.pipas, t, vista, guia); },
+    foto(dx = 0, dy = 0, zoom = 1, vista = 'chase', guia = false) { cena.enquadrar({ dx, dy, zoom }); cena.desenhar(partida.s, atual.caminho, partida.aros, t, vista, guia); },
   } });
   if (!(TESTE && HASH.has('manual'))) andando = requestAnimationFrame(girar);
 }

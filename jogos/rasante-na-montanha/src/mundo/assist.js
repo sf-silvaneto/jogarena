@@ -55,13 +55,15 @@ export function assist(s,u,level,line=0) {
   return {...u,pitch:pitch*smooth(6.3,8.2,s.t),steer:steer*smooth(3.6,6.4,s.t),assist:true}
 }
 
-// Da Jogarena: a ajuda de quem joga. Puxa de leve para o caminho e segura a queda, mas quem vira e mergulha manda.
-export function ajudar(s,u,line,forca=1){
+// Da Jogarena: a ajuda de quem joga. Quem vira e a pessoa: a direcao so recebe um empurrao pequeno, que some quando ela mexe.
+// O que sobra e a protecao: acompanha a descida da montanha e segura a queda perto do chao.
+const AJUDA={lado:.2,nivel:.6,manda:.85}
+export function ajudar(s,u,line){
   if(s.phase!=='flight')return u
   const trim=follow(s,line),vira=Math.abs(u.steer||0),puxa=Math.abs(u.pitch||0)
   const margem=clamp((9.5-s.agl)*.05,-.1,.36)
-  let steer=mix(clamp((trim.steer||0)*71/56,-1,1),u.steer||0,mix(1,.42+.28*vira,forca))
-  let pitch=mix((trim.pitch||0)+margem,u.pitch||0,mix(1,.4+.24*puxa,forca))
+  let steer=(u.steer||0)*AJUDA.manda+clamp((trim.steer||0)*71/56,-1,1)*AJUDA.lado*(1-vira)
+  let pitch=mix((trim.pitch||0)+margem,u.pitch||0,1-AJUDA.nivel*(1-.4*puxa))
   if(s.t>5){
     const gap=predict(s),perigo=smooth(3,-2,gap)*(1-.5*Math.max(0,-(u.pitch||0)))
     pitch=mix(pitch,Math.max(pitch,clamp((3-gap)*.093+.095)),perigo*.9)

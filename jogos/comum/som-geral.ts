@@ -7,11 +7,11 @@ export const comecaMudo = (): boolean => ler(CHAVE) === '1'
 
 // Ate dezembro de 2026 eram tres niveis com nome. O numero ao lado soa igual.
 const ANTIGOS: Record<string, number> = { alto: 100, 'médio': 65, baixo: 40 }
-const PASSO = 5
+const PASSO = 5, PADRAO = 50
 /** O zero nao fica guardado: ele e o som desligado, e ligar de novo volta ao volume de antes. */
 export function lerVolume(texto: string): number {
-  const n = ANTIGOS[texto] ?? (texto ? Number(texto) : 100)
-  return Number.isFinite(n) ? Math.min(100, Math.max(PASSO, Math.round(n))) : 100
+  const n = ANTIGOS[texto] ?? (texto ? Number(texto) : PADRAO)
+  return Number.isFinite(n) ? Math.min(100, Math.max(PASSO, Math.round(n))) : PADRAO
 }
 let volume = lerVolume(ler('jogarena.volume'))
 /** Quanto do som passa: 1 em 100%. Ao quadrado, porque o ouvido acha 50% quase igual a 100% quando a conta e direta. */
@@ -29,19 +29,21 @@ function amostraDoSom(): void {
   } catch { /* sem som */ }
 }
 
-/** Liga o volume da pausa, o botao de som da abertura e a tecla M. ajustar recebe se fica mudo; o volume sai de volumeGeral. */
+/** Liga o volume da abertura e o da pausa, que andam juntos, e a tecla M. ajustar recebe se fica mudo; o volume sai de volumeGeral. */
 export function ligarSom(som: { readonly mudo: boolean; ajustar(mudo: boolean): void }): { alternar(): void } {
-  const e = (id: string) => document.getElementById(id)!, campo = e('volume') as HTMLInputElement, botao = e('som'), inicio = e('som-inicio')
+  const e = (id: string) => document.getElementById(id)!, campos = ['volume', 'volume-inicio'].map(id => e(id) as HTMLInputElement), botoes = [e('som'), e('som-inicio')]
   const pintar = () => {
     const v = som.mudo ? 0 : volume
-    campo.value = String(v); campo.style.setProperty('--v', String(v)); campo.setAttribute('aria-valuetext', `${v}%`); e('volume-valor').textContent = `${v}%`
-    botao.setAttribute('aria-pressed', String(!som.mudo)); inicio.setAttribute('aria-pressed', String(!som.mudo)); inicio.textContent = `Som: ${som.mudo ? 'desligado' : `${v}%`}`
+    for (const c of campos) { c.value = String(v); c.style.setProperty('--v', String(v)); c.setAttribute('aria-valuetext', `${v}%`); e(`${c.id}-valor`).textContent = `${v}%` }
+    for (const b of botoes) b.setAttribute('aria-pressed', String(!som.mudo))
   }
   const mudar = (mudo: boolean) => { som.ajustar(mudo); gravar(CHAVE, mudo ? '1' : '0'); pintar() }
   const alternar = () => mudar(!som.mudo)
-  for (const b of [botao, inicio]) b.addEventListener('click', () => { alternar(); if (!som.mudo) amostraDoSom() })
-  campo.addEventListener('input', () => { const v = Number(campo.value); if (v) { volume = lerVolume(String(v)); gravar('jogarena.volume', String(volume)) } mudar(!v) })
-  campo.addEventListener('change', () => { if (!som.mudo) amostraDoSom() })
+  for (const b of botoes) b.addEventListener('click', () => { alternar(); if (!som.mudo) amostraDoSom() })
+  for (const campo of campos) {
+    campo.addEventListener('input', () => { const v = Number(campo.value); if (v) { volume = lerVolume(String(v)); gravar('jogarena.volume', String(volume)) } mudar(!v) })
+    campo.addEventListener('change', () => { if (!som.mudo) amostraDoSom() })
+  }
   addEventListener('keydown', ev => { if (ev.code !== 'KeyM' || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return; alternar() })
   pintar()
   return { alternar }
@@ -50,7 +52,7 @@ export function ligarSom(som: { readonly mudo: boolean; ajustar(mudo: boolean): 
 /** Direcional para os lados, com o volume escolhido: de 10 em 10. Falso se o foco esta em outro lugar. */
 export function passoNoVolume(lado: number): boolean {
   const campo = document.activeElement
-  if (!lado || !(campo instanceof HTMLInputElement) || campo.id !== 'volume') return false
+  if (!lado || !(campo instanceof HTMLInputElement) || !campo.classList.contains('volume')) return false
   campo.value = String(Number(campo.value) + lado * 10)
   for (const ev of ['input', 'change']) campo.dispatchEvent(new Event(ev))
   return true

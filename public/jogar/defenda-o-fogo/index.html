@@ -57,7 +57,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){display:flex;align-items:center;justify-content:flex-start;gap:14px;width:calc(100% + 40px);min-width:0;height:auto;min-height:clamp(44px,6.6vh,52px);margin:0 -20px 2px;padding:0 20px;border:0;border-radius:12px;background:none;color:#fff;font:650 21px/1.2 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus{outline:0!important;background:#ffc933;color:#1c0b28}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):active{transform:translateY(1px)}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) :is(#som,#som-inicio)::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-som::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 #continuar,#jogar,#tt-ok,#de-novo,#aviso-acao{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E")}
 #mais-tempo{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E")}
 #recomecar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5'/%3E%3C/svg%3E")}
@@ -67,8 +67,8 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #desafiar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11h-8l-5 4v-4H4z'/%3E%3C/svg%3E")}
 #ver-replay{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 6l-7 6 7 6zM20 6l-7 6 7 6z'/%3E%3C/svg%3E")}
 #tutorial:has(#tt-sair[hidden]) #tt-ok{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4M10 6l-6 6 6 6'/%3E%3C/svg%3E")}
-#som,#som-inicio{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}
-:is(#som,#som-inicio)[aria-pressed=false]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+.p-som{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}
+.p-som[aria-pressed=false]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
 
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista:not(:has(>:focus))>.p-um{background:#ffc933;color:#1c0b28}
 
@@ -104,22 +104,20 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 /* as opcoes: volume de 0 a 100% e chaves de liga e desliga */
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-ajustes{display:flex;flex:1 0 auto;flex-direction:column;margin-top:clamp(6px,1.6vh,14px);padding-top:clamp(4px,1vh,10px);border-top:1px solid #ffffff40}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-volume{display:flex;align-items:center;gap:14px;min-height:48px}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) :is(#som,.p-chave){display:flex;align-items:center;width:auto;height:auto;min-height:46px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#fff;font:600 17px/1.25 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) #som{flex:none;gap:10px}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) #volume{flex:1;width:0;min-width:80px;height:46px;margin:0;padding:0;border:0;border-radius:8px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-som,.p-chave){display:flex;align-items:center;width:auto;height:auto;min-height:46px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#fff;font:600 17px/1.25 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-som{flex:none;gap:10px}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) .volume{flex:1;width:0;min-width:80px;height:46px;margin:0;padding:0;border:0;border-radius:8px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) output{flex:none;width:3em;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
-:is(#volume,#rp-tempo)::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#ffc933 calc(12px + (100% - 24px)*var(--v,100)/100),#ffffff57 0)}
-:is(#volume,#rp-tempo)::-moz-range-track{height:8px;border-radius:9px;background:#ffffff57}
-:is(#volume,#rp-tempo)::-moz-range-progress{height:8px;border-radius:9px;background:#ffc933}
-:is(#volume,#rp-tempo)::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
-:is(#volume,#rp-tempo)::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) #som-inicio.p-chave{justify-content:flex-start;gap:10px}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) #som-inicio::after{margin-left:auto}
+:is(.volume,#rp-tempo)::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#ffc933 calc(12px + (100% - 24px)*var(--v,50)/100),#ffffff57 0)}
+:is(.volume,#rp-tempo)::-moz-range-track{height:8px;border-radius:9px;background:#ffffff57}
+:is(.volume,#rp-tempo)::-moz-range-progress{height:8px;border-radius:9px;background:#ffc933}
+:is(.volume,#rp-tempo)::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
+:is(.volume,#rp-tempo)::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave{justify-content:space-between;gap:14px;width:100%}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave small{display:block;font-size:14px;font-weight:500;opacity:.85}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave::after{content:"";flex:none;width:46px;height:26px;border-radius:99px;background:radial-gradient(circle at 13px 50%,#fff 9.5px,#fff0 10px),#ffffff2e;box-shadow:inset 0 0 0 1.5px #ffffff99}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave[aria-pressed=true]::after{background:radial-gradient(circle at 33px 50%,#1c0b28 9.5px,#1c0b2800 10px),#ffc933;box-shadow:none}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) :is(#som,#volume,.p-chave):focus-visible,body[data-controle] :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(#som,#volume,.p-chave):focus{outline:3px solid #fff;outline-offset:3px}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-som,.volume,.p-chave):focus-visible,body[data-controle] :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-som,.volume,.p-chave):focus{outline:3px solid #fff;outline-offset:3px}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-pe{display:grid;gap:6px;margin-top:auto;padding-top:clamp(6px,1.6vh,14px)}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-pe p{font-size:14px;line-height:1.35;opacity:.9}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-pe kbd{display:inline-block;padding:1px 8px;border:0;border-radius:6px;background:#ffffff2b;color:inherit;font:650 14px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -179,7 +177,7 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) #pausa-estado{margin:2px 0 6px;font-size:16px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){margin-bottom:0}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-ajustes{margin-top:4px;padding-top:2px}
-  :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-volume,.p-chave,#som){min-height:44px}
+  :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-volume,.p-chave,.p-som){min-height:44px}
 }
 /* celular deitado: a lista de um lado e as opcoes do outro */
 @media(max-height:480px) and (orientation:landscape){
@@ -200,10 +198,10 @@ body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(h1,h2){font-size:28px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) #pausa-estado{margin:0 0 6px;font-size:15px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){width:calc(100% + 28px);min-height:44px;margin:0 -14px 1px;padding:0 14px;font-size:18px}
-  :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-volume,.p-chave,#som){min-height:44px}
+  :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-volume,.p-chave,.p-som){min-height:44px}
 }
 @media(max-height:380px) and (orientation:landscape){#pausa h2,#tutorial #tt-mais{display:none}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-volume{gap:10px}}
-@media(forced-colors:active){:is(#pausa,#tela,#tutorial,#fim,#aviso){background:Canvas}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus{outline:3px solid Highlight!important}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) #som::before{background:CanvasText}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave::after{forced-color-adjust:none}}
+@media(forced-colors:active){:is(#pausa,#tela,#tutorial,#fim,#aviso){background:Canvas}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus{outline:3px solid Highlight!important}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-som::before{background:CanvasText}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave::after{forced-color-adjust:none}}
 #pausa{pointer-events:none}#pausa>div{pointer-events:auto}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b;outline-offset:3px}
 </style>
@@ -266,7 +264,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
       <a id="voltar" href="/">Voltar à Jogarena</a>
     </div>
     <div class="p-ajustes">
-      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>
+      <div class="p-volume"><button id="som-inicio" class="p-som" type="button" aria-pressed="true">Som</button><input id="volume-inicio" class="volume" type="range" min="0" max="100" step="5" value="50" aria-label="Volume"><output id="volume-inicio-valor" for="volume-inicio">50%</output></div>
       <div class="p-pe"><p id="tela-tempo" hidden></p></div>
     </div>
   </div>
@@ -286,7 +284,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
     <a id="sair" href="/">Sair para a Jogarena</a>
   </div>
   <div class="p-ajustes" role="group" aria-label="Opções">
-    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>
+    <div class="p-volume"><button id="som" class="p-som" type="button" aria-pressed="true">Som</button><input id="volume" class="volume" type="range" min="0" max="100" step="5" value="50" aria-label="Volume"><output id="volume-valor" for="volume">50%</output></div>
     <button id="claroes" class="p-chave" type="button" aria-pressed="false"><span>Clarões mais fracos</span></button>
     <button id="vibra" class="p-chave" type="button" aria-pressed="true" hidden><span>Vibração</span></button>
     <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p><p id="sair-aviso">Se você sair, esta partida termina.</p><p id="pausa-tempo"></p></div>
@@ -3644,7 +3642,7 @@ function explodeAt(x, y, z, dmg, splash, tower) {
 
 // Cartas e desafios do dia. O codigo vem de jogos/comum/album.ts, posto aqui na montagem.
 const ALBUM = (() => {
-const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[4,5,6,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250},"voo-na-costa":{"nome":"Voo na Costa","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[1400,1600,1800,1600],"passo":10,"teto":2800},"axolote-na-tinta":{"nome":"Axolote na Tinta","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[700,900,1100,900],"passo":10,"teto":9999},"bike-na-ladeira":{"nome":"Bike na Ladeira","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2900,3300,3700,3100],"passo":100,"teto":6500},"rasante-na-montanha":{"nome":"Rasante na Montanha","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3100,3400,3700,3300],"passo":100,"teto":7000},"manobras-na-neve":{"nome":"Manobras na Neve","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,2800,3100,2700],"passo":100,"teto":8000}}, IDS = Object.keys(REGRAS);
+const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[4,5,6,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250},"voo-na-costa":{"nome":"Voo na Costa","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[1400,1600,1800,1600],"passo":10,"teto":2800},"axolote-na-tinta":{"nome":"Axolote na Tinta","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[700,900,1100,900],"passo":10,"teto":9999},"bike-na-ladeira":{"nome":"Bike na Ladeira","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2900,3300,3700,3100],"passo":100,"teto":6500},"rasante-na-montanha":{"nome":"Rasante na Montanha","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2800,3100,3400,3000],"passo":100,"teto":7000},"manobras-na-neve":{"nome":"Manobras na Neve","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,2800,3100,2700],"passo":100,"teto":8000}}, IDS = Object.keys(REGRAS);
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
 // (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
@@ -3672,7 +3670,7 @@ const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária']
 /** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
  * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
                                                                                                                                       
-/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos; estrelas, manobras, limpa; pipas, giros, limpo; baloes, manobras, limpo. */
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos; estrelas, manobras, limpa; aros, giros, limpo; baloes, manobras, limpo. */
                                            
 const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome
 const CONQUISTAS              = [
@@ -3745,14 +3743,14 @@ const CONQUISTAS              = [
   { id: 'bike-na-ladeira-ouro', nome: 'Rei da ladeira', como: `Faça 4.500 pontos em ${BIKE}`, nivel: 3, valor: 4500, jogo: 'bike-na-ladeira' },
   { id: 'bike-na-ladeira-ceu', nome: 'Caçador de estrelas', como: `Pegue 90 estrelas na mesma descida de ${BIKE}`, nivel: 4, valor: 90, jogo: 'bike-na-ladeira', mede: 'estrelas' },
   { id: 'bike-na-ladeira-mestre', nome: 'Festa na praça', como: `Faça 5.500 pontos em ${BIKE}`, nivel: 4, valor: 5500, jogo: 'bike-na-ladeira' },
-  { id: 'rasante-na-montanha-bronze', nome: 'Primeiro salto', como: `Faça 2.600 pontos em ${RASANTE}`, nivel: 1, valor: 2600, jogo: 'rasante-na-montanha' },
-  { id: 'rasante-na-montanha-pipas', nome: 'Dono da rabiola', como: `Pegue 20 pipas no mesmo voo de ${RASANTE}`, nivel: 1, valor: 20, jogo: 'rasante-na-montanha', mede: 'pipas' },
+  { id: 'rasante-na-montanha-bronze', nome: 'Primeiro salto', como: `Faça 2.200 pontos em ${RASANTE}`, nivel: 1, valor: 2200, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-aros', nome: 'Boa mira', como: `Passe por 15 aros no mesmo voo de ${RASANTE}`, nivel: 1, valor: 15, jogo: 'rasante-na-montanha', mede: 'aros' },
   { id: 'rasante-na-montanha-giros', nome: 'Parafuso', como: `Dê 10 giros no mesmo voo de ${RASANTE}`, nivel: 2, valor: 10, jogo: 'rasante-na-montanha', mede: 'giros' },
-  { id: 'rasante-na-montanha-prata', nome: 'Vento no capacete', como: `Faça 3.600 pontos em ${RASANTE}`, nivel: 2, valor: 3600, jogo: 'rasante-na-montanha' },
-  { id: 'rasante-na-montanha-limpo', nome: 'Nem um floco', como: `Chegue ao fim sem encostar no chão, com 20 pipas ou mais, em ${RASANTE}`, nivel: 3, valor: 20, jogo: 'rasante-na-montanha', mede: 'limpo' },
-  { id: 'rasante-na-montanha-ouro', nome: 'Rei da montanha', como: `Faça 4.300 pontos em ${RASANTE}`, nivel: 3, valor: 4300, jogo: 'rasante-na-montanha' },
-  { id: 'rasante-na-montanha-ceu', nome: 'Céu de pipas', como: `Pegue 32 pipas no mesmo voo de ${RASANTE}`, nivel: 4, valor: 32, jogo: 'rasante-na-montanha', mede: 'pipas' },
-  { id: 'rasante-na-montanha-mestre', nome: 'Asas de ouro', como: `Faça 4.800 pontos em ${RASANTE}`, nivel: 4, valor: 4800, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-prata', nome: 'Vento no capacete', como: `Faça 3.300 pontos em ${RASANTE}`, nivel: 2, valor: 3300, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-limpo', nome: 'Nem um floco', como: `Chegue ao fim sem encostar no chão, com 20 aros ou mais, em ${RASANTE}`, nivel: 3, valor: 20, jogo: 'rasante-na-montanha', mede: 'limpo' },
+  { id: 'rasante-na-montanha-ouro', nome: 'Rei da montanha', como: `Faça 4.000 pontos em ${RASANTE}`, nivel: 3, valor: 4000, jogo: 'rasante-na-montanha' },
+  { id: 'rasante-na-montanha-colar', nome: 'Colar de aros', como: `Passe por 30 aros no mesmo voo de ${RASANTE}`, nivel: 4, valor: 30, jogo: 'rasante-na-montanha', mede: 'aros' },
+  { id: 'rasante-na-montanha-mestre', nome: 'Asas de ouro', como: `Faça 4.500 pontos em ${RASANTE}`, nivel: 4, valor: 4500, jogo: 'rasante-na-montanha' },
   { id: 'manobras-na-neve-bronze', nome: 'Primeira neve', como: `Faça 2.100 pontos em ${NEVE}`, nivel: 1, valor: 2100, jogo: 'manobras-na-neve' },
   { id: 'manobras-na-neve-baloes', nome: 'Festa na ladeira', como: `Estoure 25 balões na mesma descida de ${NEVE}`, nivel: 1, valor: 25, jogo: 'manobras-na-neve', mede: 'baloes' },
   { id: 'manobras-na-neve-manobras', nome: 'Pé de vento', como: `Faça 5 manobras na mesma descida de ${NEVE}`, nivel: 2, valor: 5, jogo: 'manobras-na-neve', mede: 'manobras' },
@@ -3776,7 +3774,7 @@ const CONQUISTAS              = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.300 em Rasante na Montanha ou 3.900 em Manobras na Neve', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.000 em Rasante na Montanha ou 3.900 em Manobras na Neve', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -4787,10 +4785,16 @@ function setasNasTelas() {
   addEventListener('keydown', e => {
     const passo = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, tela = passo ? telas.find(t => t.getClientRects().length) : undefined
     if (!tela) return
-    const l = [...tela.querySelectorAll             ('button, a[href], #volume, #rk-nome')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement               )
+    const l = [...tela.querySelectorAll             ('button, a[href], .volume, #rk-nome')].filter(b => b.offsetParent), i = l.indexOf(document.activeElement               )
     if (l.length < 2) return // so o Voltar: a seta rola o texto
     e.preventDefault()
     l[i < 0 ? 0 : (i + passo + l.length) % l.length]?.focus()
+  }, true)
+  // Fora da partida, o Esc volta para a Jogarena, como o botao da tela. Na captura: o Esc que fecha a pausa, o tutorial ou o replay encontra outra tela aberta e nao sai.
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement && e.target.type === 'text') return
+    const tela = telas.find(t => t.getClientRects().length), sair = tela?.querySelector             ('#voltar, #fim-sair')
+    if (sair) { e.preventDefault(); sair.click() }
   }, true)
 }
 
@@ -4819,7 +4823,7 @@ const MENU = (() => {
   /** A tela que esta na frente do jogo, ou null. */
   T.tela = () => ['tutorial', 'tela', 'pausa'].map($).find(e => !e.hidden) || null;
   // Links que abrem outra aba ficam de fora: sem toque ou clique, o navegador bloqueia.
-  const opcoes = el => [...el.querySelectorAll('button, a[href], #volume')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
+  const opcoes = el => [...el.querySelectorAll('button, a[href], .volume')].filter(e => e.target !== '_blank' && e.offsetParent !== null);
   const principal = lista => ['tt-ok', 'jogar', 'continuar', 'mais-tempo', 'encerrar', 'voltar'].map($).find(e => lista.includes(e)) || lista[0];
   /** passo: -1, 0 ou 1. Quem aperta botoes sem parar no fim da partida nao pula o resultado: a tela espera meio segundo. */
   T.usar = (el, dt, { passo, confirma, fecha }) => {
@@ -5393,11 +5397,11 @@ const comecaMudo = ()          => ler(CHAVE) === '1'
 
 // Ate dezembro de 2026 eram tres niveis com nome. O numero ao lado soa igual.
 const ANTIGOS                         = { alto: 100, 'médio': 65, baixo: 40 }
-const PASSO = 5
+const PASSO = 5, PADRAO = 50
 /** O zero nao fica guardado: ele e o som desligado, e ligar de novo volta ao volume de antes. */
 function lerVolume(texto        )         {
-  const n = ANTIGOS[texto] ?? (texto ? Number(texto) : 100)
-  return Number.isFinite(n) ? Math.min(100, Math.max(PASSO, Math.round(n))) : 100
+  const n = ANTIGOS[texto] ?? (texto ? Number(texto) : PADRAO)
+  return Number.isFinite(n) ? Math.min(100, Math.max(PASSO, Math.round(n))) : PADRAO
 }
 let volume = lerVolume(ler('jogarena.volume'))
 /** Quanto do som passa: 1 em 100%. Ao quadrado, porque o ouvido acha 50% quase igual a 100% quando a conta e direta. */
@@ -5415,19 +5419,21 @@ function amostraDoSom()       {
   } catch { /* sem som */ }
 }
 
-/** Liga o volume da pausa, o botao de som da abertura e a tecla M. ajustar recebe se fica mudo; o volume sai de volumeGeral. */
+/** Liga o volume da abertura e o da pausa, que andam juntos, e a tecla M. ajustar recebe se fica mudo; o volume sai de volumeGeral. */
 function ligarSom(som                                                          )                       {
-  const e = (id        ) => document.getElementById(id) , campo = e('volume')                    , botao = e('som'), inicio = e('som-inicio')
+  const e = (id        ) => document.getElementById(id) , campos = ['volume', 'volume-inicio'].map(id => e(id)                    ), botoes = [e('som'), e('som-inicio')]
   const pintar = () => {
     const v = som.mudo ? 0 : volume
-    campo.value = String(v); campo.style.setProperty('--v', String(v)); campo.setAttribute('aria-valuetext', `${v}%`); e('volume-valor').textContent = `${v}%`
-    botao.setAttribute('aria-pressed', String(!som.mudo)); inicio.setAttribute('aria-pressed', String(!som.mudo)); inicio.textContent = `Som: ${som.mudo ? 'desligado' : `${v}%`}`
+    for (const c of campos) { c.value = String(v); c.style.setProperty('--v', String(v)); c.setAttribute('aria-valuetext', `${v}%`); e(`${c.id}-valor`).textContent = `${v}%` }
+    for (const b of botoes) b.setAttribute('aria-pressed', String(!som.mudo))
   }
   const mudar = (mudo         ) => { som.ajustar(mudo); gravar(CHAVE, mudo ? '1' : '0'); pintar() }
   const alternar = () => mudar(!som.mudo)
-  for (const b of [botao, inicio]) b.addEventListener('click', () => { alternar(); if (!som.mudo) amostraDoSom() })
-  campo.addEventListener('input', () => { const v = Number(campo.value); if (v) { volume = lerVolume(String(v)); gravar('jogarena.volume', String(volume)) } mudar(!v) })
-  campo.addEventListener('change', () => { if (!som.mudo) amostraDoSom() })
+  for (const b of botoes) b.addEventListener('click', () => { alternar(); if (!som.mudo) amostraDoSom() })
+  for (const campo of campos) {
+    campo.addEventListener('input', () => { const v = Number(campo.value); if (v) { volume = lerVolume(String(v)); gravar('jogarena.volume', String(volume)) } mudar(!v) })
+    campo.addEventListener('change', () => { if (!som.mudo) amostraDoSom() })
+  }
   addEventListener('keydown', ev => { if (ev.code !== 'KeyM' || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return; alternar() })
   pintar()
   return { alternar }
@@ -5436,7 +5442,7 @@ function ligarSom(som                                                          )
 /** Direcional para os lados, com o volume escolhido: de 10 em 10. Falso se o foco esta em outro lugar. */
 function passoNoVolume(lado        )          {
   const campo = document.activeElement
-  if (!lado || !(campo instanceof HTMLInputElement) || campo.id !== 'volume') return false
+  if (!lado || !(campo instanceof HTMLInputElement) || !campo.classList.contains('volume')) return false
   campo.value = String(Number(campo.value) + lado * 10)
   for (const ev of ['input', 'change']) campo.dispatchEvent(new Event(ev))
   return true

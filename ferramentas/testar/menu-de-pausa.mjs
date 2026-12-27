@@ -5,14 +5,22 @@ export const lerMenu = p => p.evaluate(() => { const l = [...document.querySelec
 const seta = p => p.evaluate(() => ['body', 'canvas', '#pausar', '#continuar'].map(s => getComputedStyle(document.querySelector(s)).cursor));
 /** O volume vai de 0 a 100%, pelo teclado e pelo toque; o zero desliga, e a tecla M volta ao de antes. Com a pausa aberta. */
 export async function conferirVolume(p, exigir) {
-  const ler = () => p.evaluate(() => [document.getElementById('volume').value, document.getElementById('volume-valor').textContent, document.getElementById('som').getAttribute('aria-pressed'), document.getElementById('som-inicio').textContent, localStorage.getItem('jogarena.volume'), localStorage.getItem('jogarena.mudo')].join());
+  const ler = () => p.evaluate(() => [document.getElementById('volume').value, document.getElementById('volume-valor').textContent, document.getElementById('som').getAttribute('aria-pressed'), document.getElementById('volume-inicio').value, localStorage.getItem('jogarena.volume'), localStorage.getItem('jogarena.mudo')].join());
   const ver = async (certo, quando) => { const v = await ler(); exigir(v === certo, `volume ${quando}: esperava ${certo}, veio ${v}`); };
-  await p.focus('#volume'); await p.keyboard.press('Home'); await p.keyboard.press('End'); await ver('100,100%,true,Som: 100%,100,0', 'no fim'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await ver('90,90%,true,Som: 90%,90,0', 'com a seta');
-  await p.keyboard.press('Home'); await ver('0,0%,false,Som: desligado,90,1', 'no zero'); await p.keyboard.press('m'); await ver('90,90%,true,Som: 90%,90,0', 'com M'); await p.click('#som'); await ver('0,0%,false,Som: desligado,90,1', 'no botao');
+  await p.focus('#volume'); await p.keyboard.press('Home'); await p.keyboard.press('End'); await ver('100,100%,true,100,100,0', 'no fim'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await ver('90,90%,true,90,90,0', 'com a seta');
+  await p.keyboard.press('Home'); await ver('0,0%,false,0,90,1', 'no zero'); await p.keyboard.press('m'); await ver('90,90%,true,90,90,0', 'com M'); await p.click('#som'); await ver('0,0%,false,0,90,1', 'no botao');
   // O mouse andando escolhe; parado, um aviso que empurra a lista nao troca a escolha.
   const r = await p.locator('#sair').boundingBox(), x = r.x + 60; await p.mouse.move(x, r.y + 5); await p.mouse.move(x, r.y + 9); const foco = () => p.evaluate(() => document.activeElement.id); exigir(await foco() === 'sair', 'o mouse nao escolhe o item: ' + await foco());
   await p.focus('#continuar'); await p.evaluate(() => { document.getElementById('pausa-estado').style.marginTop = '60px'; }); await p.waitForTimeout(250); const ficou = await foco(); await p.evaluate(() => { document.getElementById('pausa-estado').style.marginTop = ''; }); exigir(ficou === 'continuar', 'o menu mudou de altura e a escolha pulou para ' + ficou);
-  const b = await p.locator('#volume').boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await ver('50,50%,true,Som: 50%,50,0', 'no meio da barra');
+  const b = await p.locator('#volume').boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await ver('50,50%,true,50,50,0', 'no meio da barra');
+}
+/** Na abertura: volume de 0 a 100%, com 50% para quem nunca mexeu, e o Esc usa a saida para a Jogarena. */
+export async function conferirAbertura(p, exigir, jogo) {
+  await p.locator('#volume-inicio').waitFor({ timeout: 90000 });
+  exigir(await p.evaluate(() => ['volume', 'volume-inicio'].every(i => document.getElementById(i).value === '50' && document.getElementById(`${i}-valor`).textContent === '50%')), `${jogo}: o volume nao comeca em 50%`);
+  await p.focus('#volume-inicio'); await p.keyboard.press('ArrowRight'); exigir(await p.evaluate(() => document.getElementById('volume').value === '55' && localStorage.getItem('jogarena.volume') === '55'), `${jogo}: o volume da abertura nao vale na pausa`);
+  await p.evaluate(() => { window.__saiu = ''; addEventListener('click', e => { const a = e.target.closest('a[href="/"]'); if (a) { e.preventDefault(); window.__saiu += a.id; } }, true); });
+  await p.keyboard.press('Escape'); exigir(await p.evaluate(() => window.__saiu) === 'voltar', `${jogo}: o Esc nao sai da abertura: ${await p.evaluate(() => window.__saiu)}`);
 }
 export async function conferirMenu(p, pausado, exigir) {
   exigir((await seta(p)).every(c => c === 'none'), 'a setinha do mouse aparece durante a partida');
