@@ -11,6 +11,18 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Os jogos recomendados entram sem pedir aprovação a cada um
+- **Decisão:** depois do Axolote na Tinta, o dono liberou seguir a fila dos recomendados e publicar cada um quando os testes passarem.
+- **Limite:** vale para Cota Cero, Lowtrace e Rimefall. Os outros da lista, serviço pago, dado pessoal, mudança em outro jogo e novidade do original continuam dependendo do sim dele.
+- **Consequência:** nome, desafio e adaptações são escolhidos por quem faz o jogo e contados ao dono no resumo.
+
+## 2026-12-27: Bike na Ladeira é o nono jogo, com estrelas e comandos mais simples (#193)
+- **Decisão:** o Cota Cero entra adaptado, com o nome Bike na Ladeira. O original só mede o tempo; o nosso tem cem estrelas, manobras e rapidez em uma pontuação só. O desafio do dia muda a ladeira, a luz e as estrelas.
+- **Motivo:** só pelo tempo, quem não fazia nada ia quase tão bem quanto quem jogava, porque a bicicleta já desce sozinha. As estrelas ficam nos lados da rua e dão o que fazer.
+- **Comandos:** a bicicleta pedala sozinha. Ficaram virar, frear e fazer manobra; saíram os cinco controles de peso e freio separados.
+- **Quedas:** bater de leve só atrasa, e portas estreitas só raspam. Mesmo assim, quem está começando ainda cai umas seis vezes por descida nas partidas simuladas.
+- **Mapa:** ruas e casas são do OpenStreetMap, na licença ODbL. O crédito fica na página do jogo e em `public/licencas.txt`, e a base adaptada continua aberta.
+
 ## 2026-12-27: Axolote na Tinta é o oitavo jogo, com percurso do dia e uma batida só (#191)
 - **Decisão:** o Pip & Pigment entra adaptado, com o nome Axolote na Tinta. O desafio do dia tem obstáculos e mundo inicial iguais para todos. Uma batida encerra a partida, como no original, e o botão de atirar tinta fica.
 - **Motivo:** o dono escolheu os quatro pontos. A sugestão era tropeçar e continuar, porque nas partidas simuladas quem erra 1 em cada 5 obstáculos dura uns 15 segundos; o dono preferiu a regra do original.

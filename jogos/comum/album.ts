@@ -25,9 +25,9 @@ export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
 /** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
  * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
 export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
-/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos. */
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos; estrelas, manobras, limpa. */
 export type Feitos = Record<string, number>
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome
 export const CONQUISTAS: Conquista[] = [
   { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
   { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
@@ -90,6 +90,14 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'axolote-na-tinta-ouro', nome: 'Pincel dourado', como: `Faça 2.500 pontos em ${AXOLOTE}`, nivel: 3, valor: 2500, jogo: 'axolote-na-tinta' },
   { id: 'axolote-na-tinta-mira', nome: 'Arco-íris completo', como: `Acerte 30 bichos com tinta na mesma partida de ${AXOLOTE}`, nivel: 4, valor: 30, jogo: 'axolote-na-tinta', mede: 'bichos' },
   { id: 'axolote-na-tinta-mestre', nome: 'Obra viva', como: `Faça 5 mil pontos em ${AXOLOTE}`, nivel: 4, valor: 5000, jogo: 'axolote-na-tinta' },
+  { id: 'bike-na-ladeira-bronze', nome: 'Primeira ladeira', como: `Faça 2.500 pontos em ${BIKE}`, nivel: 1, valor: 2500, jogo: 'bike-na-ladeira' },
+  { id: 'bike-na-ladeira-estrelas', nome: 'Bolso estrelado', como: `Pegue 50 estrelas na mesma descida de ${BIKE}`, nivel: 1, valor: 50, jogo: 'bike-na-ladeira', mede: 'estrelas' },
+  { id: 'bike-na-ladeira-manobras', nome: 'Mãos ao alto', como: `Faça 4 manobras na mesma descida de ${BIKE}`, nivel: 2, valor: 4, jogo: 'bike-na-ladeira', mede: 'manobras' },
+  { id: 'bike-na-ladeira-prata', nome: 'Roda quente', como: `Faça 3.500 pontos em ${BIKE}`, nivel: 2, valor: 3500, jogo: 'bike-na-ladeira' },
+  { id: 'bike-na-ladeira-limpa', nome: 'Sem um arranhão', como: `Chegue à praça sem cair, com 40 estrelas ou mais, em ${BIKE}`, nivel: 3, valor: 40, jogo: 'bike-na-ladeira', mede: 'limpa' },
+  { id: 'bike-na-ladeira-ouro', nome: 'Rei da ladeira', como: `Faça 4.500 pontos em ${BIKE}`, nivel: 3, valor: 4500, jogo: 'bike-na-ladeira' },
+  { id: 'bike-na-ladeira-ceu', nome: 'Caçador de estrelas', como: `Pegue 90 estrelas na mesma descida de ${BIKE}`, nivel: 4, valor: 90, jogo: 'bike-na-ladeira', mede: 'estrelas' },
+  { id: 'bike-na-ladeira-mestre', nome: 'Festa na praça', como: `Faça 5.500 pontos em ${BIKE}`, nivel: 4, valor: 5500, jogo: 'bike-na-ladeira' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -105,7 +113,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa ou 2.500 em Axolote na Tinta', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta ou 4.500 em Bike na Ladeira', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -196,7 +204,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
 type Marcas = Partial<Record<Jogo, number>>
-const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro', 'bike-na-ladeira-ouro']
 const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {

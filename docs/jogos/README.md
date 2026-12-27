@@ -13,7 +13,8 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Desenhe e Corra](desenhe-e-corra.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Samurai Saltador](samurai-saltador.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Voo na Costa](voo-na-costa.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
-| [Axolote na Tinta](axolote-na-tinta.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | Espera a aprovação do dono |
+| [Axolote na Tinta](axolote-na-tinta.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Bike na Ladeira](bike-na-ladeira.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -26,14 +27,13 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 ### Candidatos
 
-O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e descartou os outros até o 29. Foram analisados em 2026-12-27: todos têm licença MIT e foram abertos em tamanho de computador e de celular, só até a tela de abertura. O Pip & Pigment (12) virou [Axolote na Tinta](axolote-na-tinta.md). **Os outros só entram com o sim do dono.**
+O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e descartou os outros até o 29. Foram analisados em 2026-12-27: todos têm licença MIT e foram abertos em tamanho de computador e de celular, só até a tela de abertura. O Pip & Pigment (12) virou [Axolote na Tinta](axolote-na-tinta.md), e o Cota Cero (17), [Bike na Ladeira](bike-na-ladeira.md). O dono liberou os recomendados, 1 e 2 desta tabela, sem pedir aprovação a cada um. **Os outros só entram com o sim dele.**
 
 | Ordem | Nº | Original | O que é | Baixa | Cuidado |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 17 | Cota Cero | Descida de bicicleta em ruas de Valparaíso | 0,6 MB | Dados de mapa pedem crédito |
-| 2 | 13 | Lowtrace | Voo de wingsuit rente à montanha | 0,3 MB | Muitos comandos para simplificar |
-| 3 | 18 | Rimefall | Esqui e snowboard com manobras | 0,3 MB | Muitos comandos para simplificar |
-| Depois | 15 | Dustwake | Descida de bicicleta com saltos | | Parecido com Cota Cero |
+| 1 | 13 | Lowtrace | Voo de wingsuit rente à montanha | 0,3 MB | Muitos comandos para simplificar |
+| 2 | 18 | Rimefall | Esqui e snowboard com manobras | 0,3 MB | Muitos comandos para simplificar |
+| Depois | 15 | Dustwake | Descida de bicicleta com saltos | | Parecido com Bike na Ladeira |
 | Depois | 7 | Rainline | Rali na chuva | | Está em chinês; já há três corridas |
 | Depois | 5 | Turbo Kart Rally | Kart com itens | | Lembra demais Mario Kart; falta toque |
 | Depois | 21 | Puddlewick Isle | Vida em uma ilha | | Sem partida curta nem pontos; vale só um minijogo |

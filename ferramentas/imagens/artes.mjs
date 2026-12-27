@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
+import { descer } from './descer-bike-na-ladeira.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { voar } from './voar-voo-na-costa.mjs';
@@ -40,6 +41,7 @@ const cenas = {
   'samurai-saltador': { async abrir(p, base) { await pular(p, base, { de: 14 }); }, cena: celular => { __jogo.desenho.foto(...(celular ? [2.6, .08, 6.6, 0, .5, 48] : [2.6, .08, 6.4, -2.7, .4, 48])); } },
   'voo-na-costa': { async abrir(p, base) { await voar(p, base, { seg: 7 }); }, cena: celular => { const c = celular ? [.4, .02, 0, .04, 1.3] : [.5, .02, -.2, .02, 1.3]; __jogo.foto(...c); __jogo.foto(...c); } },
   'axolote-na-tinta': { async abrir(p, base) { await correrNaTinta(p, base, { de: 980, seg: 7.6 }); }, cena: celular => { const c = celular ? [0, .03, 1.05] : [-.32, 0, 1.15]; __jogo.foto(...c); __jogo.foto(...c); } },
+  'bike-na-ladeira': { async abrir(p, base) { await descer(p, base, { s: 386 }); }, cena: celular => { const c = celular ? [0, .02, 1.1] : [-.2, 0, 1.1]; __jogo.foto(...c); __jogo.foto(...c); } },
 };
 const escrever = async (p, png, nome, [w, h], q) => {
   const b = await p.evaluate(async ([b, w, h, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, w, h); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, w, h, q]);

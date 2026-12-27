@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
+import { descer } from './descer-bike-na-ladeira.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { voar } from './voar-voo-na-costa.mjs';
@@ -45,9 +46,10 @@ const jogos = {
   'samurai-saltador': { hash: '', async abrir(p, base) { await pular(p, base, { de: 26 }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'voo-na-costa': { hash: '', async abrir(p, base) { await voar(p, base, { de: 9, seg: 6, ceu: 'gold' }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar,#recado{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'axolote-na-tinta': { hash: '', async abrir(p, base) { await correrNaTinta(p, base, { de: 320, seg: 6 }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar,#recado{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
+  'bike-na-ladeira': { hash: '', taxa: 400_000, async abrir(p, base) { await descer(p, base, { s: 368 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
 };
 
-for (const [id, { hash, abrir, quadro }] of Object.entries(jogos).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {
+for (const [id, { hash, abrir, quadro, taxa = TAXA }] of Object.entries(jogos).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {
   const { nav, base, fechar } = await abrirTeste(id);
   try {
     const p = await nav.newPage({ viewport: TELA });
@@ -65,7 +67,7 @@ for (const [id, { hash, abrir, quadro }] of Object.entries(jogos).filter(([id]) 
       const fim = new Promise(ok => { r.onstop = ok; }); r.start(); const t0 = performance.now(), total = window.q.length;
       await new Promise(ok => { const pinta = () => { const i = Math.floor((performance.now() - t0) / 1000 * ritmo); if (i >= total) return ok(); x.drawImage(window.q[i], 0, 0, w, h); requestAnimationFrame(pinta); }; pinta(); });
       r.stop(); await fim; const b = new Uint8Array(await new Blob(partes).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s);
-    }, [RITMO, SAIDA, TAXA]);
+    }, [RITMO, SAIDA, taxa]);
     const dados = Buffer.from(mp4, 'base64'); writeFileSync(join(raiz, 'public', 'img', `${id}-trailer.mp4`), dados); console.log(id, Math.round(dados.length / 1024) + ' KB');
   } finally { await fechar(); }
 }
