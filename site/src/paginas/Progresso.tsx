@@ -2,6 +2,7 @@ import { Par, Realce } from '../Realce';
 import { useEffect, useRef, useState } from 'react';
 import { useJogar } from '../hoje';
 import { Recado } from '../Recado';
+import { Recorde } from '../Recorde';
 import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/comum/album';
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/comum/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
@@ -49,7 +50,7 @@ function Resumo({ p }: { p: Dados | null }) {
             <img src={j.imagem} alt="" width={1000} height={750} loading="lazy" />
             <div>
               <h3 translate="no">{j.nome}</h3>
-              <p>{p?.recordes[j.id] ? j.lerRecorde(p.recordes[j.id]!) : 'Ainda sem recorde'}</p>
+              {p?.recordes[j.id] ? <Recorde curto>{j.lerRecorde(p.recordes[j.id]!)}</Recorde> : <p>Ainda sem recorde</p>}
               {!j.onde.celular && <p className="miudo">Só no computador</p>}
             </div>
             <a className="cobre" {...jogar(j).link}>Jogar<span className="so-leitor"> {j.nome}</span></a>
