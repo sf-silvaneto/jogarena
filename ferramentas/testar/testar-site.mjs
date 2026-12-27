@@ -122,6 +122,12 @@ async function pagina(caminho, nome, viewport) {
     exigir(await p.getByText('Você procurava').count() === 0, `${onde}: sugeriu jogo sem motivo`);
     const q = await p.context().newPage(); await q.goto(base + '/jogos/drift-serra/').catch(() => {}); await q.locator('[role=status] a[href="/jogos/drift-na-serra/"]').waitFor({ timeout: 20000 }); await q.close();
   }
+  if (nome === 'inicio') {
+    // Cada miniatura mostra a meta de hoje. O menu some ao descer, volta preso no alto ao subir um pouco e solta no comeco da pagina.
+    exigir(await p.locator('.elenco .meta-curta').count() === 11 && (await p.locator('.elenco .meta-curta').allTextContents()).every(x => x.startsWith('Hoje:') || x === 'Desafio vencido'), `${onde}: miniatura sem a meta de hoje`);
+    const rolar = y => p.evaluate(async d => { scrollBy({ top: d, behavior: 'instant' }); for (let i = 0; i < 3; i++) await new Promise(f => requestAnimationFrame(f)); }, y), menu = (preso, quando) => p.waitForFunction(q => { const t = document.querySelector('.topo'); return t.classList.contains('preso') === q && (!q || Math.abs(t.getBoundingClientRect().top) < 1); }, preso, { timeout: 20000, polling: 100 }).catch(() => { throw new Error(`${onde}: o menu do topo ${quando}`); });
+    await rolar(-99999); await rolar(900); await menu(false, 'nao sai ao descer'); await rolar(-150); await menu(true, 'nao volta ao subir'); await rolar(200); await menu(false, 'nao some ao descer de novo'); await rolar(-5000); await menu(false, 'fica preso no comeco da pagina');
+  }
   if (nome === 'inicio') exigir(await p.locator('.combinado a[href="/tempo/"]').isVisible() && await p.locator('.topo a[href="/tempo/"]').isVisible() === viewport.width > 640, `${onde}: Tempo de jogo dificil de achar`);
   if (nome === 'inicio') {
     exigir(await p.locator('.procurar').count() === (muitosJogos ? 1 : 0), `${onde}: a busca aparece na hora errada`);
