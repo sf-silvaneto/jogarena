@@ -1,7 +1,8 @@
 // O que vai para o cadastro da Jogarena quando o jogo ficar pronto. Enquanto isso, o jogo le daqui e nao aparece no site.
 // Troque tudo o que fala de jabuticaba: sao os textos do jogo de exemplo. As regras de cada campo estao em docs/guias/padrao-dos-jogos.md.
-// Na fase 5: `regra`, `ficha` e `montagem` vao para jogos/cadastro.ts, `tutorial` vai para jogos/tutoriais.json, e este arquivo sai.
+// Na fase 5: `regra`, `ficha` e `montagem` vao para jogos/cadastro.ts, `tutorial` vai para jogos/tutoriais.json, `plano` vai para jogos/comum/missoes.ts, e este arquivo sai.
 import type { Ficha, Montagem, Regra } from '../cadastro.ts'
+import type { Plano } from '../comum/missoes.ts'
 import type tutoriais from '../tutoriais.json'
 
 const NOME = 'Nome do Molde'
@@ -15,6 +16,13 @@ export const regra: Regra = {
   metas: [18, 22, 26, 22],
   passo: 1,
   teto: 999,
+}
+
+// As estrelas do desafio e as missoes da partida livre. `mede` e um feito que o jogo conta (a funcao feitos, em src/jogo.ts), ou 'pontos'.
+export const plano: Plano = {
+  craque: 34,
+  doDia: [['sequencia', 8, 'Apanhe 8 seguidas'], ['sequencia', 12, 'Apanhe 12 seguidas'], ['sequencia', 10, 'Apanhe 10 seguidas'], ['sequencia', 14, 'Apanhe 14 seguidas'], ['sequencia', 9, 'Apanhe 9 seguidas']],
+  missoes: [['pontos', 5, 'Apanhe 5 jabuticabas'], ['sequencia', 4, 'Apanhe 4 seguidas'], ['pontos', 10, 'Apanhe 10 jabuticabas'], ['sequencia', 7, 'Apanhe 7 seguidas'], ['pontos', 16, 'Apanhe 16 jabuticabas'], ['sequencia', 11, 'Apanhe 11 seguidas'], ['pontos', 22, 'Apanhe 22 jabuticabas'], ['sequencia', 16, 'Apanhe 16 seguidas'], ['pontos', 28, 'Apanhe 28 jabuticabas'], ['sequencia', 24, 'Apanhe 24 seguidas']],
 }
 
 export const ficha: Ficha = {

@@ -23,7 +23,7 @@ import { renderScale } from './resolution.ts'
 import { roadStones } from './roadStones.ts'
 import type { sound } from './sound.ts'
 import { glassSpray } from './spray.ts'
-import { $, DESAFIO, DIA, META, numero, relogio, TESTE } from './telas.ts'
+import { $, DESAFIO, DIA, META, numero, missoes, relogio, TESTE } from './telas.ts'
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts'
 import { criarAvisoDoTeto, faltaParaMedalha, fraseDaVolta, medalha, porcento } from '../../comum/volta.ts'
 import { menosMovimento } from '../../comum/conforto.ts'
@@ -107,6 +107,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     vale = DIA === diaDeHoje()
     if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA)
     comecou('drift-no-lago')
+    missoes.comecar()
     fase = 'corrida'
     pausado = false
     som.unlock()
@@ -146,7 +147,9 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     painel()
   }
   const placar = (): Placar => ({ pontos: lap.result.points, combo: lap.combo, metros: lap.result.distance, andou: lap.progress, ms: lap.result.ms })
+  const feitos = () => ({ volta: Number(lap.finished), combo: maiorCombo, metros: lap.result.distance, limpa: lap.finished && !bateu ? lap.result.points : 0 })
   function painel(r = placar()) {
+    if (fase === 'corrida' && lap.ticks) { const m = missoes.ver(lap.result.points, feitos); if (m) mostrarAvisoDoTempo(m) }
     readout($('points'), numero(r.pontos))
     readout($('combo'), r.combo > 1 ? `${r.combo.toLocaleString('pt-BR')}×` : '')
     readout($('lap-clock'), relogio(r.ms))
@@ -162,7 +165,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   function guardarPontos() {
     const r = lap.result, novo = r.points > recorde
     if (novo) { recorde = r.points; gravar('drift-no-lago.recorde', String(recorde)) }
-    const premio = registrar('drift-no-lago', r.points, vale ? DIA : null, { volta: Number(lap.finished), combo: maiorCombo, limpa: lap.finished && !bateu ? r.points : 0 })
+    const premio = registrar('drift-no-lago', r.points, vale ? DIA : null, feitos())
+    missoes.ver(r.points, feitos, true)
     ganhas = premio.novas = [...ganhas, ...premio.novas]
     return { r, novo, premio }
   }

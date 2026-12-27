@@ -24,6 +24,7 @@ export const comRascunho = id => ({
   async transform(codigo, caminho) {
     const c = caminho.split('?')[0].replaceAll('\\', '/');
     if (c.endsWith('/jogos/cadastro.ts')) return { code: `import { regra as rascunho } from './${id}/rascunho.ts'\n${codigo}\nREGRAS['${id}'] = rascunho; IDS.push('${id}')\n`, map: null };
+    if (c.endsWith('/jogos/comum/missoes.ts')) return { code: `import { plano as rascunho } from '../${id}/rascunho.ts'\n${codigo}\nPLANOS['${id}'] = rascunho\n`, map: null };
     if (c.endsWith('/jogos/tutoriais.json')) return { code: JSON.stringify({ ...JSON.parse(codigo), [id]: (await carregarRascunho(id)).tutorial }), map: null };
   },
 });

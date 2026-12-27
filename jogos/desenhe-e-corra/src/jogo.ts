@@ -21,6 +21,7 @@ import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
+import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
@@ -105,12 +106,13 @@ function comecar() {
   sheet.prender(true);
 
   // --- partida
+  const missoes = criarMissoes(ID, DIA);
   const ranking = criarRanking(ID, $('ganhou'));
   let esperando = false, limpa = true, propria = false;
   /** O que se repete a cada largada, inclusive ao recomecar. */
   function largada() {
     vale = DIA > 0 && DIA === diaDeHoje(); fase = 'corrida'; pausado = false; limpa = true; falaEm = t + 14;
-    comecou(ID); contarJogada(ID); ranking.comecar(DIA); if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
+    comecou(ID); missoes.comecar(); contarJogada(ID); ranking.comecar(DIA); if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     mostrarTelas(); (document.activeElement as HTMLElement | null)?.blur();
   }
   async function correr(r: RaceRequest) {
@@ -141,7 +143,8 @@ function comecar() {
     const eu = r.state[0]!, p = pontosDaCorrida(r, referencia(r.track)), n = p.total, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }
     // Os feitos que as conquistas medem (o "mede" de jogos/comum/album.ts) vao no ultimo argumento. So valem na bandeirada.
     const fim = eu.finished, ganhou = fim && p.rivais === 7, ritmo = sheet.settings.pace;
-    const premio = registrar(ID, n, vale ? DIA : null, { propria: Number(fim && propria), ponte: Number(fim && r.track.bridges.length > 0), limpa: Number(fim && limpa && !eu.penalty), venceu: Number(ganhou), craque: Number(ganhou && ritmo === 'ace') });
+    const feitos = { chegou: Number(fim), rivais: fim ? p.rivais : 0, propria: Number(fim && propria), ponte: Number(fim && r.track.bridges.length > 0), limpa: Number(fim && limpa && !eu.penalty), venceu: Number(ganhou), craque: Number(ganhou && ritmo === 'ace') };
+    const premio = registrar(ID, n, vale ? DIA : null, feitos); missoes.ver(n, () => feitos, true);
     ganhas = premio.novas = [...ganhas, ...premio.novas]; return { ...p, n, novo, premio, fim, lugar: eu.pos, volta: eu.bestLap || eu.voltaSuja, suja: !eu.bestLap && eu.voltaSuja > 0 };
   }
   const guardarNoMeio = () => { const r = jogo?.corrida; if (fase === 'corrida' && r && pontosDaCorrida(r, referencia(r.track)).total) guardarPontos(r); };

@@ -1,5 +1,6 @@
 // Pecas comuns da abertura e do jogo.
 import { desafioDe } from '../../comum/album.ts'
+import { criarMissoes } from '../../comum/missoes.ts'
 
 export const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
 export const HASH = new URLSearchParams(location.hash.slice(1))
@@ -8,6 +9,7 @@ export const META = Math.min(999999, Math.max(0, Math.floor(Number(HASH.get('met
 /** Dia do desafio que veio no endereco, ou zero. O link de ontem ainda larga no mesmo lugar, mas nao vale carta. */
 export const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0))
 export const DESAFIO = desafioDe('drift-no-lago', DIA)
+export const missoes = criarMissoes('drift-no-lago', DIA)
 export const TESTE = import.meta.env.MODE === 'teste'
 export const numero = (n: number) => Math.round(n).toLocaleString('pt-BR')
 export const relogio = (ms: number) => {

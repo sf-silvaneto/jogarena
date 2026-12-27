@@ -60,7 +60,7 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 
 - Testar em computador sem placa de vídeo dedicada (#7)
 - Decidir se muda lanternas, aerofólio e cor, para o carro se afastar do modelo real
-- Saber se as metas do desafio (2,5 a 4,5 mil pontos) estão fáceis ou difíceis
+- Saber se as metas do desafio (4 a 6 mil pontos) estão fáceis ou difíceis
 
 ## Como funciona por dentro
 

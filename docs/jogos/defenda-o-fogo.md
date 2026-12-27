@@ -63,7 +63,7 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 
 - Testar em iPhone e em Android simples (#7)
 - Conferir se o mapa de neve está escuro demais no celular
-- Saber se as metas do desafio (ondas 5 a 7) estão fáceis ou difíceis
+- Saber se as metas do desafio (ondas 6 a 8) estão fáceis ou difíceis
 
 ## Como funciona por dentro
 

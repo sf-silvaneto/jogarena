@@ -77,7 +77,7 @@ Partidas simuladas em 25 desafios, com `node ferramentas/trechos-da-ladeira.mjs`
 | Bom | 92 s | 2 | 83 | 4.656 |
 | Ótimo | 87 s | 1 | 93 | 5.162 |
 
-As metas do dia (2.900 a 3.700) saíram daí. São estimativas: ainda não houve gente jogando. Na memória, o jogo usa de 108 a 128 MB no computador e não cresce ao trocar de ladeira.
+As metas do dia (3.200 a 3.900) saíram daí. São estimativas: ainda não houve gente jogando. Na memória, o jogo usa de 108 a 128 MB no computador e não cresce ao trocar de ladeira.
 
 ## Pendências
 

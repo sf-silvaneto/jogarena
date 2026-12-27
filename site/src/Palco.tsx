@@ -4,6 +4,7 @@ import { Par, Realce } from './Realce';
 import { useEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
 import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
+import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
 import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { alternarFavorito, useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
@@ -30,6 +31,19 @@ function useHoje(jogo: JogoPronto, dia: number | null) {
   const id = jogo.id as Jogo, [guardado, valor] = useGuardado(`${id}.desafio`).split(':').map(Number);
   const feito = dia !== null && guardado === dia ? valor ?? 0 : 0, meta = dia === null ? 0 : desafioDe(id, dia).meta;
   return { id, feito, venceu: feito > 0 && feito >= meta };
+}
+
+/** As estrelas do desafio de hoje e as missoes da partida livre. So aparece para quem ja comecou. */
+function Andamento({ id, dia }: { id: Jogo; dia: number | null }) {
+  const [quando, bits = 0] = useGuardado(`${id}.estrelas`).split(':').map(Number), feitas = Number(useGuardado(`${id}.missoes`)) || 0;
+  const ganhas = dia !== null && quando === dia ? bits & 7 : 0, total = PLANOS[id].missoes.length, missoes = PLANOS[id].missoes.filter((_, i) => feitas >> i & 1).length;
+  if (dia === null || !ganhas && !missoes) return null;
+  return (
+    <p className="andamento">
+      {ganhas > 0 && <span className="estrelas" role="img" aria-label={`Estrelas de hoje: ${[0, 1, 2].filter(i => ganhas >> i & 1).length} de 3`}>{estrelasDe(id, dia).map((a, i) => <i key={i} title={a[2]} data-ganha={ganhas >> i & 1 ? '' : undefined} />)}</span>}
+      {missoes > 0 && <Par nome="Missões">{`${missoes} de ${total}`}</Par>}
+    </p>
+  );
 }
 
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
@@ -65,6 +79,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         </button>
         <span className="recado-favorito" role="status">{recado}</span>
       </div>
+      <Andamento id={id} dia={dia} />
       {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
       <Selos onde={jogo.onde} soIcone />
     </div>

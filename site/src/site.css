@@ -800,3 +800,8 @@ details p+p{margin-top:10px}
 .pelo{fill:var(--pelo)}
 .texto .tempo-hoje strong{color:var(--titulo);font-weight:800}
 .texto .tempo-hoje{font-family:Rubik,system-ui,sans-serif}
+/* estrelas do desafio e missoes, no palco */
+.andamento{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0}
+.estrelas{display:inline-flex;gap:4px}
+.estrelas i{width:22px;height:22px;background:#ffffff59;clip-path:polygon(50% 2%,62% 36%,98% 37%,69% 59%,79% 94%,50% 73%,21% 94%,31% 59%,2% 37%,38% 36%)}
+.estrelas i[data-ganha]{background:#ffc933}

@@ -147,13 +147,13 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 }
 
 /* no computador, o tutorial completo abre mais: passos de um lado, comandos do outro */
-/* no computador, o resultado com o ranking fica em duas colunas: o que voce fez de um lado e os botoes do outro */
+/* no computador, o resultado fica em duas colunas: o que voce fez de um lado e os botoes do outro */
 @media(min-width:1000px) and (min-height:481px) and (max-height:900px){
-  :is(#tela,#fim):has(#ranking:not([hidden])){background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
-  :is(#tela,#fim):has(#ranking:not([hidden]))>div{flex-direction:row;gap:0 64px;width:900px}
-  :is(#tela,#fim):has(#ranking:not([hidden])) .p-topo{flex:1 1 0;min-width:0;margin:0}
-  :is(#tela,#fim):has(#ranking:not([hidden])) .p-acoes{display:flex;flex-direction:column;flex:0 1 340px;min-width:0;min-height:100%;height:max-content;padding-top:8px}
-  :is(#tela,#fim):has(#ranking:not([hidden])) .p-acoes>:is(.p-ajustes,.p-pe){margin-top:auto}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim){background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim)>div{flex-direction:row;gap:0 64px;width:900px}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-topo{flex:1 1 0;min-width:0;margin:0}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-acoes{display:flex;flex-direction:column;flex:0 1 340px;min-width:0;min-height:100%;height:max-content;padding-top:8px}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-acoes>:is(.p-ajustes,.p-pe){margin-top:auto}
 }
 @media(min-width:1000px) and (min-height:481px){
   #tutorial:has(#tt-sair[hidden]){background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
@@ -206,6 +206,20 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 }
 @media(max-height:380px) and (orientation:landscape){#pausa h2,#tutorial #tt-mais{display:none}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-volume{gap:10px}}
 @media(forced-colors:active){:is(#pausa,#tela,#tutorial,#fim,#aviso){background:Canvas}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus{outline:3px solid Highlight!important}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-som::before{background:CanvasText}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-chave::after{forced-color-adjust:none}}
+/* estrelas do dia e missoes da partida livre (missoes.ts) */
+.missoes{margin:12px 0 4px}
+.missoes p.missoes-titulo{margin:0 0 6px;font-size:15px;font-weight:750;color:#ffd76b}
+.missoes ul{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.missoes li{position:relative;padding-left:26px;font-size:15px;line-height:1.3;color:#fffffff0;text-wrap:pretty}
+.missoes li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;background:#ffffff59;clip-path:polygon(50% 2%,62% 36%,98% 37%,69% 59%,79% 94%,50% 73%,21% 94%,31% 59%,2% 37%,38% 36%)}
+.missoes li.feita{color:#ffffffb8}
+.missoes li.feita::before{background:#ffc933}
+.missoes .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:480px){.missoes{margin:6px 0 2px}.missoes li{font-size:14px}.missoes ul{gap:3px}}
+/* com o ranking aberto no celular em pe, saem as estrelas ja ganhas (o titulo diz quantas) e parte do espaco de cima */
+@media(max-width:700px) and (orientation:portrait){:is(#tela,#fim):has(#ranking:not([hidden]))>div{padding-top:32px}:is(#tela,#fim):has(#ranking:not([hidden])) .missoes li.feita{display:none}}
+/* deitado e muito baixo, a pausa fica so com os botoes */
+@media(max-height:380px) and (orientation:landscape){#pausa .missoes{display:none}}
 #pausa{pointer-events:none}#pausa>div{pointer-events:auto}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b;outline-offset:3px}
 </style>
@@ -3646,7 +3660,7 @@ function explodeAt(x, y, z, dmg, splash, tower) {
 
 // Cartas e desafios do dia. O codigo vem de jogos/comum/album.ts, posto aqui na montagem.
 const ALBUM = (() => {
-const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[5,6,7,6],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,5000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,3000,3500,4500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[4,5,6,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250},"voo-na-costa":{"nome":"Voo na Costa","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[1400,1600,1800,1600],"passo":10,"teto":2800},"axolote-na-tinta":{"nome":"Axolote na Tinta","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[700,900,1100,900],"passo":10,"teto":9999},"bike-na-ladeira":{"nome":"Bike na Ladeira","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2900,3300,3700,3100],"passo":100,"teto":6500},"rasante-na-montanha":{"nome":"Rasante na Montanha","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2800,3100,3400,3000],"passo":100,"teto":7000},"manobras-na-neve":{"nome":"Manobras na Neve","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2500,2800,3100,2700],"passo":100,"teto":8000}}, IDS = Object.keys(REGRAS);
+const REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[6,7,8,7],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[4500,5500,7000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[4000,5000,6000,5500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[5,6,8,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250},"voo-na-costa":{"nome":"Voo na Costa","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[1600,1800,2000,1700],"passo":10,"teto":2800},"axolote-na-tinta":{"nome":"Axolote na Tinta","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[700,900,1100,900],"passo":10,"teto":9999},"bike-na-ladeira":{"nome":"Bike na Ladeira","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3200,3500,3900,3400],"passo":100,"teto":6500},"rasante-na-montanha":{"nome":"Rasante na Montanha","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2800,3100,3400,3000],"passo":100,"teto":7000},"manobras-na-neve":{"nome":"Manobras na Neve","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2600,2900,3200,2800],"passo":100,"teto":8000}}, IDS = Object.keys(REGRAS);
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
 // (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
@@ -3941,6 +3955,110 @@ function fraseDoResultado(jogo      , r           )         {
 }
 
 return { diaDeHoje, BICHOS, NIVEIS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, colorir, metaDaPartida, conviteDoFogo, conviteDaPartida, conviteDoRanking, abrirGuardado, andamento, maisPerto, registrar, conferirRecordes, comecou, fraseDoResultado };
+})();
+// As estrelas do dia e as missoes da partida livre: jogos/comum/missoes.ts.
+const MISSOES = (() => {
+const { desafioDe, diaDeHoje, lerValor } = ALBUM, REGRAS = {"defenda-o-fogo":{"nome":"Defenda o Fogo","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["onda","ondas"],"verbo":["Chegue à","chegou à","Cheguei à"],"metas":[6,7,8,7],"passo":0,"teto":999},"drift-na-serra":{"nome":"Drift na Serra","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[4500,5500,7000,6000],"passo":1,"largadaMuda":true,"teto":999999},"drift-no-lago":{"nome":"Drift no Lago","onde":{"computador":"sim","controle":"sim"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[4000,5000,6000,5500],"passo":3,"largadaMuda":true,"teto":999999},"resgate-no-temporal":{"nome":"Resgate no Temporal","onde":{"celular":"sim","computador":"sim","controle":"sim"},"unidade":["pescador","pescadores"],"verbo":["Resgate","resgatou","Resgatei"],"metas":[5,6,8,7],"passo":2,"teto":999},"desenhe-e-corra":{"nome":"Desenhe e Corra","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3000,4000,3500,5000],"passo":3,"teto":10000},"samurai-saltador":{"nome":"Samurai Saltador","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["bambu","bambus"],"verbo":["Pule","pulou","Pulei"],"metas":[22,28,34,28],"passo":1,"teto":250},"voo-na-costa":{"nome":"Voo na Costa","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[1600,1800,2000,1700],"passo":10,"teto":2800},"axolote-na-tinta":{"nome":"Axolote na Tinta","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[700,900,1100,900],"passo":10,"teto":9999},"bike-na-ladeira":{"nome":"Bike na Ladeira","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[3200,3500,3900,3400],"passo":100,"teto":6500},"rasante-na-montanha":{"nome":"Rasante na Montanha","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2800,3100,3400,3000],"passo":100,"teto":7000},"manobras-na-neve":{"nome":"Manobras na Neve","onde":{"celular":"em-teste","computador":"sim","controle":"em-teste"},"unidade":["ponto","pontos"],"verbo":["Faça","fez","Fiz"],"metas":[2600,2900,3200,2800],"passo":100,"teto":8000}};
+// As tres estrelas do desafio do dia e as missoes da partida livre. Os onze jogos usam este arquivo; o Defenda o Fogo recebe uma copia na montagem.
+// Estrelas: a primeira e a meta que da a carta, a segunda e um feito que muda a cada dia, a terceira e uma marca dificil. Cada uma vale em qualquer tentativa do dia.
+// Missoes: tres abertas por vez, da mais facil para a mais dificil. Cumprir uma abre a proxima, que so conta na partida seguinte.
+// Os feitos sao os mesmos das conquistas (o "mede" de album.ts), mais os que cada jogo mandar a mais.
+                                          
+
+
+
+/** O que se mede ("pontos" e a marca da partida), quanto e a frase, que diz exatamente o que fazer. */
+                                                               
+                                                                                                                                                                                                                                                            
+
+const PLANOS                      = {
+  'defenda-o-fogo': { craque: 14,
+    doDia: [['abates', 90, 'Derrote 90 monstros'], ['chefes', 1, 'Derrote um chefe'], ['limpas', 3, 'Passe as 3 primeiras ondas sem deixar ninguém chegar ao fogo'], ['abates', 130, 'Derrote 130 monstros'], ['limpas', 4, 'Passe as 4 primeiras ondas sem deixar ninguém chegar ao fogo']],
+    missoes: [['pontos', 4, 'Chegue à onda 4'], ['abates', 40, 'Derrote 40 monstros'], ['limpas', 2, 'Passe as 2 primeiras ondas sem deixar ninguém chegar ao fogo'], ['chefes', 1, 'Derrote um chefe'], ['pontos', 8, 'Chegue à onda 8'], ['abates', 120, 'Derrote 120 monstros'], ['limpas', 4, 'Passe as 4 primeiras ondas sem deixar ninguém chegar ao fogo'], ['pontos', 12, 'Chegue à onda 12'], ['chefes', 2, 'Derrote 2 chefes'], ['abates', 250, 'Derrote 250 monstros'], ['pontos', 16, 'Chegue à onda 16'], ['chefes', 4, 'Derrote 4 chefes']] },
+  'drift-na-serra': { craque: 14000,
+    doDia: [['metros', 500, 'Derrape 500 metros'], ['combo', 2, 'Emende derrapadas até o x2'], ['volta', 1, 'Complete a volta'], ['metros', 700, 'Derrape 700 metros'], ['combo', 3, 'Emende derrapadas até o x3']],
+    missoes: [['volta', 1, 'Complete uma volta'], ['pontos', 3000, 'Faça 3.000 pontos'], ['metros', 300, 'Derrape 300 metros'], ['combo', 2, 'Emende derrapadas até o x2'], ['pontos', 6000, 'Faça 6.000 pontos'], ['metros', 600, 'Derrape 600 metros'], ['combo', 3, 'Emende derrapadas até o x3'], ['pontos', 10000, 'Faça 10.000 pontos'], ['metros', 900, 'Derrape 900 metros'], ['pontos', 15000, 'Faça 15.000 pontos'], ['metros', 1200, 'Derrape 1.200 metros'], ['pontos', 22000, 'Faça 22.000 pontos']] },
+  'drift-no-lago': { craque: 14000,
+    doDia: [['metros', 500, 'Derrape 500 metros'], ['combo', 2, 'Emende derrapadas até o x2'], ['volta', 1, 'Complete a volta'], ['limpa', 1500, 'Complete a volta sem bater, com 1.500 pontos'], ['combo', 3, 'Emende derrapadas até o x3']],
+    missoes: [['volta', 1, 'Complete uma volta'], ['pontos', 3000, 'Faça 3.000 pontos'], ['metros', 300, 'Derrape 300 metros'], ['combo', 2, 'Emende derrapadas até o x2'], ['pontos', 6000, 'Faça 6.000 pontos'], ['limpa', 2000, 'Complete a volta sem bater, com 2.000 pontos'], ['combo', 3, 'Emende derrapadas até o x3'], ['pontos', 10000, 'Faça 10.000 pontos'], ['metros', 900, 'Derrape 900 metros'], ['limpa', 6000, 'Complete a volta sem bater, com 6.000 pontos'], ['pontos', 15000, 'Faça 15.000 pontos'], ['pontos', 22000, 'Faça 22.000 pontos']] },
+  'resgate-no-temporal': { craque: 13,
+    doDia: [['cheias', 1, 'Leve 4 pescadores de uma só vez'], ['viagens', 3, 'Volte ao farol com gente 3 vezes'], ['noFim', 1, 'Entregue alguém com menos de 10 segundos no relógio'], ['cheias', 2, 'Encha o barco e volte ao farol 2 vezes'], ['viagens', 4, 'Volte ao farol com gente 4 vezes']],
+    missoes: [['pontos', 2, 'Resgate 2 pescadores'], ['viagens', 2, 'Volte ao farol com gente 2 vezes'], ['pontos', 5, 'Resgate 5 pescadores'], ['cheias', 1, 'Leve 4 pescadores de uma só vez'], ['viagens', 4, 'Volte ao farol com gente 4 vezes'], ['pontos', 9, 'Resgate 9 pescadores'], ['noFim', 1, 'Entregue alguém com menos de 10 segundos no relógio'], ['cheias', 2, 'Encha o barco e volte ao farol 2 vezes'], ['pontos', 13, 'Resgate 13 pescadores'], ['cheias', 3, 'Encha o barco e volte ao farol 3 vezes'], ['pontos', 18, 'Resgate 18 pescadores']] },
+  'desenhe-e-corra': { craque: 8000,
+    doDia: [['rivais', 4, 'Chegue na frente de 4 rivais'], ['chegou', 1, 'Termine a corrida'], ['rivais', 5, 'Chegue na frente de 5 rivais'], ['limpa', 1, 'Termine a corrida sem sair da pista'], ['rivais', 3, 'Chegue na frente de 3 rivais']],
+    missoes: [['propria', 1, 'Termine uma corrida na sua pista'], ['rivais', 1, 'Chegue na frente de um rival'], ['pontos', 3000, 'Faça 3.000 pontos'], ['ponte', 1, 'Termine uma corrida em uma pista com ponte'], ['rivais', 4, 'Chegue na frente de 4 rivais'], ['pontos', 6000, 'Faça 6.000 pontos'], ['limpa', 1, 'Termine uma corrida sem sair da pista'], ['venceu', 1, 'Vença a corrida'], ['pontos', 8500, 'Faça 8.500 pontos'], ['craque', 1, 'Vença no ritmo Craque'], ['pontos', 9500, 'Faça 9.500 pontos']] },
+  'samurai-saltador': { craque: 65,
+    doDia: [['lanternas', 2, 'Corte 2 lanternas'], ['sequencia', 12, 'Pule 12 bambus seguidos sem cair'], ['lanternas', 1, 'Corte uma lanterna'], ['sequencia', 18, 'Pule 18 bambus seguidos sem cair'], ['lanternas', 3, 'Corte 3 lanternas']],
+    missoes: [['pontos', 6, 'Pule 6 bambus'], ['sequencia', 6, 'Pule 6 bambus seguidos sem cair'], ['lanternas', 1, 'Corte uma lanterna'], ['pontos', 20, 'Pule 20 bambus'], ['sequencia', 15, 'Pule 15 bambus seguidos sem cair'], ['lanternas', 3, 'Corte 3 lanternas'], ['pontos', 45, 'Pule 45 bambus'], ['sequencia', 30, 'Pule 30 bambus seguidos sem cair'], ['lanternas', 6, 'Corte 6 lanternas'], ['pontos', 80, 'Pule 80 bambus'], ['sequencia', 50, 'Pule 50 bambus seguidos sem cair'], ['sino', 1, 'Toque o sino do templo']] },
+  'voo-na-costa': { craque: 2400,
+    doDia: [['centros', 4, 'Passe no centro de 4 aros'], ['limpa', 1, 'Termine sem bater nem perder aro'], ['centros', 6, 'Passe no centro de 6 aros'], ['seguidos', 8, 'Passe por 8 aros seguidos'], ['centros', 5, 'Passe no centro de 5 aros']],
+    missoes: [['seguidos', 4, 'Passe por 4 aros seguidos'], ['centros', 2, 'Passe no centro de 2 aros'], ['pontos', 1000, 'Faça 1.000 pontos'], ['limpa', 1, 'Complete uma etapa sem bater nem perder aro'], ['centros', 5, 'Passe no centro de 5 aros na mesma etapa'], ['pontos', 1700, 'Faça 1.700 pontos'], ['seguidos', 20, 'Passe por 20 aros seguidos'], ['centros', 8, 'Passe no centro de 8 aros na mesma etapa'], ['pontos', 2200, 'Faça 2.200 pontos'], ['percurso', 1, 'Voe o percurso completo'], ['pontos', 2500, 'Faça 2.500 pontos']] },
+  'axolote-na-tinta': { craque: 2200,
+    doDia: [['bichos', 5, 'Acerte 5 bichos com tinta'], ['cristais', 80, 'Pegue 80 cristais'], ['mundos', 3, 'Passe por 3 mundos'], ['bichos', 8, 'Acerte 8 bichos com tinta'], ['cristais', 120, 'Pegue 120 cristais']],
+    missoes: [['cristais', 20, 'Pegue 20 cristais'], ['bichos', 2, 'Acerte 2 bichos com tinta'], ['pontos', 400, 'Faça 400 pontos'], ['mundos', 3, 'Passe por 3 mundos'], ['bichos', 6, 'Acerte 6 bichos com tinta'], ['cristais', 100, 'Pegue 100 cristais'], ['pontos', 1200, 'Faça 1.200 pontos'], ['mundos', 5, 'Passe por 5 mundos'], ['bichos', 15, 'Acerte 15 bichos com tinta'], ['pontos', 2500, 'Faça 2.500 pontos'], ['cristais', 300, 'Pegue 300 cristais'], ['pontos', 4000, 'Faça 4.000 pontos']] },
+  'bike-na-ladeira': { craque: 4800,
+    doDia: [['estrelas', 60, 'Pegue 60 estrelas'], ['manobras', 3, 'Faça 3 manobras'], ['limpa', 1, 'Chegue à praça sem cair'], ['estrelas', 75, 'Pegue 75 estrelas'], ['manobras', 5, 'Faça 5 manobras']],
+    missoes: [['chegou', 1, 'Chegue à praça'], ['estrelas', 25, 'Pegue 25 estrelas'], ['manobras', 1, 'Faça uma manobra'], ['pontos', 2800, 'Faça 2.800 pontos'], ['estrelas', 55, 'Pegue 55 estrelas'], ['manobras', 4, 'Faça 4 manobras'], ['limpa', 1, 'Chegue à praça sem cair'], ['pontos', 3800, 'Faça 3.800 pontos'], ['estrelas', 80, 'Pegue 80 estrelas'], ['limpa', 60, 'Chegue à praça sem cair, com 60 estrelas'], ['pontos', 4800, 'Faça 4.800 pontos'], ['manobras', 8, 'Faça 8 manobras']] },
+  'rasante-na-montanha': { craque: 4000,
+    doDia: [['aros', 16, 'Passe por 16 aros'], ['giros', 6, 'Dê 6 giros'], ['limpo', 1, 'Chegue ao fim sem encostar no chão'], ['aros', 21, 'Passe por 21 aros'], ['giros', 9, 'Dê 9 giros']],
+    missoes: [['aros', 5, 'Passe por 5 aros'], ['giros', 2, 'Dê 2 giros'], ['pontos', 2200, 'Faça 2.200 pontos'], ['aros', 12, 'Passe por 12 aros'], ['limpo', 1, 'Chegue ao fim sem encostar no chão'], ['giros', 7, 'Dê 7 giros'], ['pontos', 3200, 'Faça 3.200 pontos'], ['aros', 20, 'Passe por 20 aros'], ['limpo', 15, 'Chegue ao fim sem encostar no chão, com 15 aros'], ['pontos', 3800, 'Faça 3.800 pontos'], ['giros', 12, 'Dê 12 giros'], ['pontos', 4300, 'Faça 4.300 pontos']] },
+  'manobras-na-neve': { craque: 4000,
+    doDia: [['baloes', 28, 'Estoure 28 balões'], ['manobras', 4, 'Faça 4 manobras'], ['limpo', 1, 'Chegue ao fim sem cair, com uma manobra ou mais'], ['baloes', 36, 'Estoure 36 balões'], ['manobras', 6, 'Faça 6 manobras']],
+    missoes: [['baloes', 10, 'Estoure 10 balões'], ['manobras', 1, 'Faça uma manobra'], ['pontos', 2000, 'Faça 2.000 pontos'], ['baloes', 25, 'Estoure 25 balões'], ['manobras', 4, 'Faça 4 manobras'], ['limpo', 1, 'Chegue ao fim sem cair, com uma manobra ou mais'], ['pontos', 2800, 'Faça 2.800 pontos'], ['baloes', 40, 'Estoure 40 balões'], ['limpo', 5, 'Chegue ao fim sem cair, com 5 manobras'], ['pontos', 3600, 'Faça 3.600 pontos'], ['manobras', 10, 'Faça 10 manobras'], ['pontos', 4300, 'Faça 4.300 pontos']] },
+}
+
+/** Os tres alvos do dia, na ordem das estrelas. */
+function estrelasDe(jogo      , dia        )         {
+  const { craque, doDia } = PLANOS[jogo], { meta } = desafioDe(jogo, dia), p = (n        )       => ['pontos', n, `${REGRAS[jogo].verbo[0]} ${lerValor(jogo, n)}`]
+  return [p(meta), doDia[(dia + REGRAS[jogo].passo) % doDia.length] , p(craque)]
+}
+const ler = (chave        )         => { try { return localStorage.getItem(chave) ?? '' } catch { return '' } }
+const gravar = (chave        , valor        )       => { try { localStorage.setItem(chave, valor) } catch { /* aba anonima */ } }
+/** As estrelas ganhas naquele dia, um bit para cada. */
+function estrelasGanhas(jogo      , dia        )         { const [d, bits] = ler(`${jogo}.estrelas`).split(':').map(Number); return d === dia ? bits  & 7 : 0 }
+/** As missoes cumpridas, um bit para cada. */
+const missoesFeitas = (jogo      )         => Math.max(0, Math.floor(Number(ler(`${jogo}.missoes`))) || 0) & (1 << PLANOS[jogo].missoes.length) - 1
+/** As tres primeiras que faltam. */
+const abertas = (jogo      , feitas        )           => PLANOS[jogo].missoes.map((_, i) => i).filter(i => !(feitas >> i & 1)).slice(0, 3)
+
+/** dia: o do desafio, ou zero na partida livre. Desafio de outro dia nao mostra nem guarda nada. */
+function criarMissoes(jogo      , dia        ) {
+  const vale = !dia || dia === diaDeHoje(), alvos = vale ? dia ? estrelasDe(jogo, dia) : PLANOS[jogo].missoes : [], chave = `${jogo}.${dia ? 'estrelas' : 'missoes'}`
+  let bits = dia ? estrelasGanhas(jogo, dia) : missoesFeitas(jogo), contam = dia ? [0, 1, 2] : abertas(jogo, bits), novas = 0, visto = 0
+  const listas = ['tela', 'fim', 'pausa'].flatMap(id => {
+    const topo = document.querySelector(id === 'pausa' ? '#pausa #pausa-estado' : `#${id} .p-topo > p`); if (!topo || !vale) return []
+    const s = document.createElement('div'); s.className = 'missoes'; topo.after(s); return [s]
+  })
+  const conta = (n        ) => { let c = 0; for (; n; n &= n - 1) c++; return c }
+  function mostrar() {
+    for (const s of listas) {
+      const h = document.createElement('p'), l = document.createElement('ul'), n = conta(bits); h.className = 'missoes-titulo'
+      h.textContent = dia ? `Estrelas de hoje: ${n} de 3` : n === alvos.length ? 'Todas as missões cumpridas!' : `Missões: ${n} de ${alvos.length}`
+      for (const i of contam) {
+        const li = document.createElement('li'), feito = (bits >> i & 1) === 1; li.className = feito ? 'feita' : ''; li.textContent = alvos[i] [2]
+        if (feito) { const f = document.createElement('span'); f.className = 'so-leitor'; f.textContent = ' (feito)'; li.append(f) }
+        l.append(li)
+      }
+      s.replaceChildren(h, l)
+    }
+  }
+  mostrar()
+  return {
+    /** Nova partida: abre as missoes seguintes e esquece o que foi ganho na anterior. */
+    comecar() { novas = 0; if (!dia) contam = abertas(jogo, bits); mostrar() },
+    /** Confere a partida e guarda na hora. Devolve o que dizer, ou vazio. Pode ser chamado a cada quadro: so olha quatro vezes por segundo, menos no fim. */
+    ver(pontos        , feitos                              , fim = false)         {
+      const agora = performance.now(); if (!vale || !fim && agora - visto < 250) return ''
+      visto = agora; const f                         = { ...feitos(), pontos }, ganhou = contam.filter(i => !(bits >> i & 1) && (f[alvos[i] [0]] ?? 0) >= alvos[i] [1]); if (!ganhou.length) return ''
+      for (const i of ganhou) { bits |= 1 << i; novas |= 1 << i }
+      gravar(chave, dia ? `${dia}:${bits}` : String(bits)); mostrar()
+      return dia ? (bits === 7 ? 'Três estrelas!' : ganhou.includes(0) ? 'Desafio vencido! Continue!' : `Estrela! ${alvos[ganhou[0] ] [2]}`) : `Missão cumprida! ${alvos[ganhou[0] ] [2]}`
+    },
+    get novas() { return conta(novas) },
+  }
+}
+
+return { PLANOS, estrelasDe, estrelasGanhas, missoesFeitas, abertas, criarMissoes };
 })();
 
 
@@ -4374,6 +4492,7 @@ function endWave() {
   G.gold += 24 + 9 * G.k + 10 * G.level;
 }
 function updateWaves(dt) {
+  verMissoes();
   if (G.phase !== 'play') return;
   const B = G.B;
   if (G.spawning) {
@@ -4568,9 +4687,16 @@ function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.
 // Desafio do dia: muda a meia-noite de Brasilia. A mesma conta existe em site/src/desafio.ts.
 function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 86400000); }
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
+const feitosDaPartida = () => ({ chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+let missoes = null;
+/** Confere as estrelas do dia ou as missoes. O recado e curto porque a letra em pixel e larga; o nome da missao aparece na pausa e no resultado. */
+function verMissoes(fim) {
+  if (!missoes || G.demo) return;
+  const m = missoes.ver(Math.max(1, waveNumber()), feitosDaPartida, fim); if (m && !fim) UI.banner(m.split('!')[0] + '!', 2.2);
+}
 // Chamada a cada onda, para nao perder o dia de quem sai antes do fim.
 function guardarDesafio(r) {
-  const a = ALBUM.registrar('defenda-o-fogo', r.onda, G.doDia ? r.semente : null, { chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+  const a = ALBUM.registrar('defenda-o-fogo', r.onda, G.doDia ? r.semente : null, feitosDaPartida()); verMissoes(true);
   G.album = Object.assign(a, { novas: G.album.novas.concat(a.novas) });
 }
 /** Semente de um desafio que ja passou. As sorteadas ficam longe destes numeros. */
@@ -4582,7 +4708,7 @@ function iniciarPartida() {
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou
   G.alvo = META ? META + 1 : G.doDia ? ALBUM.desafioDe('defenda-o-fogo', G.semente).meta : 0; // a onda que o painel mostra como meta
-  RANK.comecar(); RANK.contar(); ALBUM.comecou('defenda-o-fogo');
+  RANK.comecar(); RANK.contar(); ALBUM.comecou('defenda-o-fogo'); missoes.comecar();
   avisarPortal({ tipo: 'inicio', semente: G.semente });
   setPhase('rise');
 }
@@ -4604,7 +4730,7 @@ const TELA = (() => {
     // O jogo escuta a janela inteira; sem isto, tocar no botao tambem mexeria na camera.
     for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'wheel', 'dblclick']) for (const c of [el, $('pausa'), $('tutorial')]) c.addEventListener(ev, e => e.stopPropagation(), { passive: true });
     $('pausa').addEventListener('keydown', e => { if (!/^(p|m|escape)$/i.test(e.key)) e.stopPropagation(); });
-    RANK.init(); TEMPO.init(); setasNasTelas();
+    RANK.init(); TEMPO.init(); setasNasTelas(); missoes = MISSOES.criarMissoes('defenda-o-fogo', +HASH.seed === sementeDoDia() || deOutroDia() ? +HASH.seed : 0);
     $('continuar').addEventListener('click', () => { G.paused = false; });
     $('jogar').addEventListener('click', jogar);
     if (G.best > 0) { $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = false; }
