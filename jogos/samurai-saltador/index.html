@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Samurai Saltador. Versao modificada do Bamboozled, de Vladyslav Khrystych (MIT). Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312404a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc933'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Um samurai em um pula-pula, saltando de bambu em bambu sobre um lago"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">bambus</span></div>
+  <strong id="resta">2:30</strong>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="area" aria-hidden="true"><div id="manche"><i id="bola"></i></div></div>
+  <b id="corte" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20C13 17 18 12 20 4M5 13l3 3"/></svg>Cortar</b>
+  <b id="pulo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>Pulo alto</b>
+</div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>
