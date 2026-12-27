@@ -277,7 +277,6 @@ Também precisam de atenção, mas o teste não cobra um por um:
 - `servidor/ranking.ts`: o resultado impossível, em `suspeita`
 - `jogos/comum/conforto.ts`: a opção da pausa que mexe com luz ou movimento, em `DOS_JOGOS`
 - `jogos/comum/avatar.ts`, `site/src/pecas.tsx` e `ferramentas/imagens/desenhar-conquistas.mjs`: uma peça e um desenho por conquista (`testar-album.mjs` cobra)
-- `.github/workflows/testes.yml`: só se criar uma parte nova em `partes.mjs`
 - `public/licencas.txt` e `docs/originais/`
 - `CLAUDE.md`: o jogo e a regra de onde editar
 

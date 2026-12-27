@@ -4,25 +4,48 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Uma vez por semana, tudo: pega o que mudou fora do projeto, como uma versão nova do Chrome. Dá para pedir à mão também.
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
 
 # Um envio novo no mesmo PR cancela a execução anterior.
 concurrency:
-  group: testes-${{ github.event.pull_request.number || github.ref }}
+  group: testes-${{ github.event.pull_request.number || github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
+  # Só as partes que os arquivos mudados pedem, sem repetir na main o que o PR já testou. As regras estão em ferramentas/testar/partes.mjs.
+  escolher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      partes: ${{ steps.partes.outputs.partes }}
+    steps:
+      # No PR, o commit testado é a junção com a main: o anterior a ele (HEAD^1) é a main.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: Partes desta mudança
+        id: partes
+        run: node ferramentas/testar/escolher-partes.mjs ${{ github.event_name == 'pull_request' && 'pr' || github.event_name == 'push' && 'main' || '' }} | tee -a "$GITHUB_OUTPUT"
+
   partes:
     name: parte (${{ matrix.parte }})
+    needs: escolher
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        # As mesmas de ferramentas/testar/partes.mjs; o teste do fluxo confere.
-        parte: [fogo-e-serra, lago-e-site, desenhe-1, desenhe-2, samurai, temporal-1, temporal-2]
+        parte: ${{ fromJSON(needs.escolher.outputs.partes) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -30,10 +53,20 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      # A mesma letra dos aparelhos Android, para o tamanho dos textos valer.
-      - name: Letra Roboto
+      # A mesma letra dos aparelhos Android, para o tamanho dos textos valer. Guardada entre uma execução e outra.
+      - uses: actions/cache@v6
+        id: letra
+        with:
+          path: ~/.local/share/fonts/roboto
+          key: letra-roboto-1
+      - name: Baixar a letra Roboto
+        if: steps.letra.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-roboto
+          mkdir -p ~/.local/share/fonts/roboto
+          dpkg -L fonts-roboto fonts-roboto-unhinted 2>/dev/null | grep '\.ttf$' | xargs -I{} cp {} ~/.local/share/fonts/roboto/
+      - name: Letra Roboto
+        run: |
           mkdir -p ~/.config/fontconfig
           echo '<fontconfig><alias binding="same"><family>system-ui</family><prefer><family>Roboto</family></prefer></alias><alias binding="same"><family>sans-serif</family><prefer><family>Roboto</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
           fc-cache -f && fc-match system-ui | grep -i roboto
@@ -44,12 +77,12 @@ jobs:
       - name: Jogo gerado atualizado
         run: git diff --exit-code --stat -- public/jogar || { echo "Rode npm run construir e inclua public/jogar no commit."; exit 1; }
 
-  # O item que a main exige: so passa se todas as partes passarem.
+  # O item que a main exige: só passa se a escolha e todas as partes escolhidas passarem.
   testes:
-    needs: partes
+    needs: [escolher, partes]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Todas as partes passaram
-        run: test "${{ needs.partes.result }}" = success
+        run: test "${{ needs.escolher.result }} ${{ needs.partes.result }}" = "success success"

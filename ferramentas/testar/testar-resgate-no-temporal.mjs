@@ -3,6 +3,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
+import { escolherProvas } from './provas.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { LUGARES, Resgate } from '../../jogos/resgate-no-temporal/src/resgate.ts';
@@ -128,9 +129,6 @@ async function controle() {
   for (const [veio, quer] of [[diz([b(200, 100)], 0), 'Bote com 1, à direita, 200'], [diz([b(200, 100)], 0, Math.PI / 2), 'Bote com 1, em frente, 200'], [diz([b(-60, 40, 2), b(300, 100)], 1), 'Bote com 2, um pouco à esquerda, 80'], [diz([b(0, 300)], 0), 'Bote com 1, atrás, 200'], [diz([b(0, 90)], 4), 'Farol, em frente, 100'], [diz([], 0), null]]) exigir(veio === quer, `o rumo falado errou: ${veio}, e era ${quer}`);
 }
 try {
-  const parte = process.argv[2]; exigir(!parte || parte === '1' || parte === '2', 'parte desconhecida: ' + parte);
-  if (parte !== '2') regras();
-  const longas = [dia, pedras]; // no GitHub, a parte 2; todo o resto e a parte 1
-  const provas = [() => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio, erro].filter(f => !parte || longas.includes(f) === (parte === '2'));
-  if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 3).map(f => f())); await Promise.all(provas.slice(3).map(f => f())); }
+  const provas = escolherProvas([async () => regras(), () => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio, erro], process.argv[2]);
+  if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 4).map(f => f())); await Promise.all(provas.slice(4).map(f => f())); }
 } catch (e) { console.error('FALHOU: resgate-no-temporal: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

@@ -1,4 +1,4 @@
-// Roda as verificacoes. Sem argumento, todas; com o nome de uma parte (partes.mjs), so as dela, como faz o GitHub.
+// Roda as verificacoes. Sem argumento, todas; com o nome de uma parte (partes.mjs), so as dela, como faz o GitHub. Quais partes uma mudanca pede: escolher-partes.mjs.
 import { spawn } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,5 +21,5 @@ const partidas = process.env.SEM_GPU ? [emFila(pesados)] : [
   Promise.all(pesados.filter(n => n === 'defenda-o-fogo' || n === 'drift-na-serra').map(testar)).then(async r => await emFila(pesados.filter(n => !['defenda-o-fogo', 'drift-na-serra', 'site'].includes(n))) && r.every(Boolean)),
   tem('site') ? testar('site') : true,
 ];
-const r = await Promise.all([!parte || tem('fluxo') ? tipos() : true, ...nomes.filter(n => RAPIDOS.includes(n)).map(testar), ...partidas]);
+const r = await Promise.all([!parte || parte === 'base' ? tipos() : true, ...nomes.filter(n => RAPIDOS.includes(n)).map(testar), ...partidas]);
 process.exit(r.every(Boolean) ? 0 : 1);

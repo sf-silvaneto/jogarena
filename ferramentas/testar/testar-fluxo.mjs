@@ -1,7 +1,9 @@
 // Confere as regras de docs/guias/fluxo-git.md.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-import { PARTES } from './partes.mjs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { IDS } from '../../jogos/cadastro.ts';
+import { PARTES, partesDe } from './partes.mjs';
+import { escolhe } from './provas.mjs';
 import { ajustarMensagem, conferirPr } from '../conferir-fluxo.mjs';
 import { comNovaTentativa } from './tutorial-visto.mjs';
 
@@ -21,8 +23,28 @@ assert.equal(conferirPr('teste', '').length, 2);
 // Nenhum teste fica de fora do GitHub, e a rotina de la usa as mesmas partes.
 const nomes = Object.values(PARTES).flat(), arquivos = readdirSync('ferramentas/testar').flatMap(f => f.match(/^testar-(.+)\.mjs$/)?.[1] ?? []);
 assert.deepEqual([...new Set(nomes.map(n => n.split(' ')[0]))].sort(), arquivos.sort(), 'teste fora de ferramentas/testar/partes.mjs');
-assert.deepEqual(nomes.filter(n => n.startsWith('resgate-no-temporal')).sort(), ['resgate-no-temporal 1', 'resgate-no-temporal 2']);
-assert.deepEqual(readFileSync('.github/workflows/testes.yml', 'utf8').match(/parte: \[(.+)\]/)[1].split(', '), Object.keys(PARTES), 'as partes do GitHub nao batem');
+assert.equal(new Set(nomes).size, nomes.length, 'o mesmo teste em duas partes');
+// Teste dividido: cada prova roda uma vez, e so uma, inclusive as que ainda vao ser escritas.
+for (const t of new Set(nomes.map(n => n.split(' ')[0]))) {
+  const l = nomes.filter(n => n.split(' ')[0] === t).map(n => n.split(' ')[1]);
+  for (let i = 0; i < 60; i++) assert.equal(l.filter(p => escolhe(p, i)).length, 1, `a prova ${i} de ${t} nao roda exatamente uma vez`);
+}
+const rotina = readFileSync('.github/workflows/testes.yml', 'utf8');
+assert.ok(rotina.includes('escolher-partes.mjs') && rotina.includes('fromJSON(needs.escolher.outputs.partes)'), 'o GitHub nao usa as partes de partes.mjs');
+assert.match(rotina, /schedule:\n\s+- cron: '\d+ \d+ \* \* \d'/, 'falta a semana com todos os testes');
+// Que partes cada mudanca pede. Na duvida, todas.
+const TODAS = Object.keys(PARTES), pede = (...f) => partesDe(f).join();
+for (const f of ['jogos/cadastro.ts', 'jogos/comum/pausa.ts', 'jogos/tutoriais.json', 'package.json', 'package-lock.json', '.node-version', '.github/workflows/testes.yml', 'ferramentas/montar/telas.mjs', 'ferramentas/testar/jogo-de-teste.mjs', 'ferramentas/testar/partes.mjs', 'ferramentas/servidor.mjs', 'pasta-nova/x.ts', 'jogos/jogo-que-nao-existe/x.ts']) assert.deepEqual(partesDe(['docs/README.md', f]), TODAS, `${f} precisa rodar tudo`);
+assert.deepEqual(partesDe([]), TODAS);
+assert.equal(pede('docs/progresso.md', 'README.md', 'ferramentas/imagens/artes.mjs'), 'base');
+assert.equal(pede('site/src/site.css', 'servidor/ranking.ts', 'public/img/logo.svg'), 'base,site');
+assert.equal(pede('jogos/samurai-saltador/src/jogo.ts', 'docs/jogos/samurai-saltador.md'), 'base,site,tutorial,samurai');
+assert.equal(pede('ferramentas/testar/testar-tutorial.mjs'), 'base,tutorial');
+for (const id of IDS) { const l = partesDe([`jogos/${id}/src/x.ts`]); assert.ok(l.length > 3 && l.length < TODAS.length && Object.keys(PARTES).every(k => l.includes(k) === (['base', 'site', 'tutorial'].includes(k) || PARTES[k].some(n => n.split(' ')[0] === id))), `partes erradas para ${id}`); }
+// A escolha so vale porque um jogo nao usa codigo de outro, nem do portal ou do servidor. Se isso mudar, reveja partes.mjs.
+const codigo = pasta => readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && /\.(ts|tsx|js|mjs)$/.test(f.name) && !/[\\/](teste|assets|fotos)([\\/]|$)/.test(f.parentPath)).map(f => `${f.parentPath}/${f.name}`.replaceAll('\\', '/'));
+const importa = f => [...readFileSync(f, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)].map(m => new URL(m[1], `file:///${f}`).pathname.slice(1));
+for (const pasta of [...IDS.map(id => `jogos/${id}`), 'jogos/comum']) if (existsSync(pasta)) for (const f of codigo(pasta)) for (const alvo of importa(f)) assert.ok(alvo.startsWith(pasta + '/') || alvo.startsWith('jogos/comum/') || /^jogos\/[^/]+$/.test(alvo), `${f} importa ${alvo}: um jogo so pode usar a pasta dele e jogos/comum`);
 // A foto que o Chrome do GitHub nao entrega ganha outra chance; erro de verdade derruba na hora.
 const falhar = (vezes, msg) => { let n = 0; return { tirar: async () => { if (n++ < vezes) throw new Error(msg); return 'foto'; }, quantas: () => n }; };
 const chrome = 'Protocol error (Page.captureScreenshot): Unable to capture screenshot', falar = console.log;

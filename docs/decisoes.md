@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: o GitHub testa só o que a mudança alcança (#185)
+- **Decisão:** mexer em um jogo roda os testes dele, os do site e os do tutorial. Mexer no que todos usam roda tudo, assim como um arquivo que nenhuma regra conhece. A `main` não repete o que o PR acabou de testar, e toda segunda-feira roda tudo.
+- **Motivo:** pedido do dono. Todo envio testava os seis jogos, duas vezes, e isso cresceria a cada jogo novo.
+- **Consequência:** um jogo só pode usar código da pasta dele e de `jogos/comum/`; o teste `fluxo` confere. Cadastrar um jogo novo ainda roda tudo, porque a lista é de todos.
+
 ## 2026-12-26: Samurai Saltador é o sexto jogo, com volta ao último ponto e água no lugar das estacas (#183)
 - **Decisão:** o Bamboozled entra adaptado, com o nome Samurai Saltador. Quem cai volta ao último ponto de retorno, um a cada 11 bambus, e o relógio de 2 minutos e meio não para. O caminho muda a cada dia e é igual para todos. As estacas, a cena da morte e a palavra japonesa saíram; embaixo agora há um lago.
 - **Motivo:** o dono escolheu os quatro pontos. No original, um erro volta ao começo, e nas partidas simuladas quem começa caía em 6 segundos e nunca chegava ao sino. Crianças vão jogar.
