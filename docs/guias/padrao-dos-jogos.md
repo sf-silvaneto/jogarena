@@ -324,6 +324,7 @@ Também precisam de atenção, mas o teste não cobra um por um:
 | "Sair" aparecia atrás do tutorial, sem funcionar | Testar a saída em toda tela |
 | O painel novo cobriu a estrada, e não dava mais para clicar nela | Testar o clique no cenário depois de mexer em telas |
 | O placar encostou no botão de pausa em celular estreito | Conferir em 320 px sempre que mudar letra ou nome |
+| No iPhone, "Encerrar mesmo?" repetia a pergunta para sempre | Não usar a perda de foco como sinal de desistência: tocar em um botão já tira o foco dele |
 | A meta do dia sumia quando a partida começava | Meta também no placar e na pausa |
 | "Jogar" abria partida que não valia carta, sem avisar | Botão que diz qual partida é |
 | Tela preta em objetos de faces retas | `jogos/comum/normal-plana.ts`, em jogo com three.js |
