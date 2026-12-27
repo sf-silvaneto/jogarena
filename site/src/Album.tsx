@@ -4,16 +4,18 @@ import { alternarFavorito, useFavoritos, useFavoritosDaChegada } from './guardad
 import { useGuardado } from './desafio';
 import { useJogar } from './hoje';
 import { categorias, jogos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoFuturo, type JogoPronto, type Procura } from './jogos';
-import { Avisos } from './Selos';
+import { Selos } from './Selos';
+import { useTrailer } from './Trailer';
 
-function Figurinha({ jogo, numero, favoritos, abrir }: { jogo: JogoPronto; numero: number; favoritos: string[]; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
+function Figurinha({ jogo, favoritos, abrir }: { jogo: JogoPronto; favoritos: string[]; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
   const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, [recado, setRecado] = useState('');
+  const { video, mostrar, parar } = useTrailer(jogo.id);
   const favoritar = () => { setRecado(favoritos.includes(jogo.id) ? 'Saiu dos favoritos' : 'Vem primeiro na próxima visita'); alternarFavorito(favoritos, jogo.id); };
   return (
-    <li className={jogo.onde.celular ? 'figurinha' : 'figurinha so-no-computador'}>
+    <li className={jogo.onde.celular ? 'figurinha' : 'figurinha so-no-computador'} onPointerEnter={e => { if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <div className="arte">
         <img src={jogo.imagem} alt="" width={1000} height={750} loading="lazy" />
-        <span className="numero" aria-hidden="true">{numero}</span>
+        {video}
         <p className="recado-favorito" role="status">{recado && <span key={recado}>{recado}</span>}</p>
       </div>
       <button type="button" className="favorito" aria-pressed={favoritos.includes(jogo.id)} aria-label={`${jogo.nome} nos favoritos`} title="Favorito" onClick={favoritar}>
@@ -23,7 +25,7 @@ function Figurinha({ jogo, numero, favoritos, abrir }: { jogo: JogoPronto; numer
         <h3 translate="no">{jogo.nome}</h3>
         <p className="tipo">{jogo.genero}</p>
         <p className="resumo">{jogo.resumo}</p>
-        <Avisos jogo={jogo} />
+        <Selos onde={jogo.onde} soIcone />
         {recorde > 0 && <p className="recorde"><Par nome="Seu recorde">{jogo.lerRecorde(recorde)}</Par></p>}
         <div className="acoes">
           {/* o link cobre a figurinha inteira (ver .cobre no CSS) */}
@@ -36,12 +38,11 @@ function Figurinha({ jogo, numero, favoritos, abrir }: { jogo: JogoPronto; numer
   );
 }
 
-function Vaga({ jogo, numero }: { jogo: JogoFuturo; numero: number }) {
+function Vaga({ jogo }: { jogo: JogoFuturo }) {
   return (
     <li className="vaga">
       <div className="arte">
         <img src={jogo.imagem} alt="" width={120} height={90} loading="lazy" />
-        <span className="numero" aria-hidden="true">{numero}</span>
       </div>
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
@@ -90,8 +91,8 @@ export function Album() {
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
       <ul role="list" className={muitosJogos ? 'muitos' : [prontos.length % 3 === 0 && 'tres', vagas.length % 3 !== 0 && 'vagas-largas'].filter(Boolean).join(' ') || undefined}>
-        {prontos.map(({ jogo, numero }) => <Figurinha key={jogo.id} jogo={jogo} numero={numero} favoritos={favoritos} abrir={jogar(jogo)} />)}
-        {vagas.map(({ jogo, numero }) => <Vaga key={jogo.id} jogo={jogo} numero={numero} />)}
+        {prontos.map(jogo => <Figurinha key={jogo.id} jogo={jogo} favoritos={favoritos} abrir={jogar(jogo)} />)}
+        {vagas.map(jogo => <Vaga key={jogo.id} jogo={jogo} />)}
       </ul>
     </section>
   );

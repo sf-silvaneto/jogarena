@@ -27,7 +27,7 @@ let nav;
 
 // Busca e filtros ficam escondidos com poucos jogos, mas a regra continua conferida aqui.
 function album() {
-  const ver = (procura, favoritos = []) => { const { prontos, vagas } = montarAlbum(jogos, favoritos, favoritos, { ...semProcura, ...procura }); return [...prontos, ...vagas].map(({ jogo }) => jogo.nome).join(); };
+  const ver = (procura, favoritos = []) => { const { prontos, vagas } = montarAlbum(jogos, favoritos, favoritos, { ...semProcura, ...procura }); return [...prontos, ...vagas].map(jogo => jogo.nome).join(); };
   exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},Surfe,Ladeira`, 'album: sem procura faltou jogo');
   exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`, 'album: filtro de celular errado');
   exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${BIKE}`, 'album: categoria errada');
@@ -317,10 +317,11 @@ try {
   exigir(!errosRanking.length, `ranking: ${errosRanking.join(' | ')}`); await k.close();
   // Trailer: o mouse parado na miniatura mostra a partida; sair tira o video. Com as animacoes do aparelho desligadas ele ainda toca, so que demora mais; com "Menos movimento" no site, fica a foto.
   for (const [calmo, aparelho] of [[false, false], [false, true], [true, false]]) {
-    const c = await nav.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: aparelho ? 'reduce' : 'no-preference' }), v = await c.newPage(), baixou = []; if (calmo) await c.addInitScript(() => localStorage.setItem('jogarena.calmo', '1')); v.on('request', q => { if (q.url().endsWith('.mp4')) baixou.push(q.url()); });
+    const c = await nav.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: aparelho ? 'reduce' : 'no-preference' }), v = await c.newPage(), baixou = []; if (calmo) await c.addInitScript(() => localStorage.setItem('jogarena.calmo', '1')); v.on('request', q => { if (q.url().includes('.mp4')) baixou.push(q.url()); });
     await v.goto(base + '/', { waitUntil: 'networkidle' }); exigir(!baixou.length, 'o trailer baixou sem ninguem pedir'); const minis = v.locator('.elenco li');
     for (let i = 0; i < 11; i++) { await minis.nth(i).hover(); if (calmo) { await v.waitForTimeout(900); exigir(await v.locator('.trailer').count() === 0, 'trailer com menos movimento'); break; } await v.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.trailer').count() === 1 && await v.locator('.trailer').evaluate(e => e.muted && e.loop && !e.paused && e.videoWidth === 640), 'o trailer nao anda mudo'); if (aparelho) break; }
-    if (!calmo && !aparelho) { exigir(new Set(baixou).size === 11, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 }); }
+    if (!calmo && !aparelho) { exigir(new Set(baixou).size === 11, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 });
+      const f = v.locator('.figurinha').first(); await f.scrollIntoViewIfNeeded(); await f.hover(); await f.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.figurinha .numero').count() === 0 && !/Celular|Controle/.test(await f.locator('.selos').evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.so-leitor').forEach(s => s.remove()); return c.textContent; })), 'a figurinha voltou a ter numero ou o nome dos aparelhos'); }
     await c.close();
   }
   // Limite de tempo: escolhido no site, para a partida; cinco minutos a mais so uma vez.

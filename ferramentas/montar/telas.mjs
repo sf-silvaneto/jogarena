@@ -24,6 +24,8 @@ const resultado = j => [
 <a id="rk-ver" href="/jogos/defenda-o-fogo/#ranking" hidden>Ver o ranking</a>
 </section>`,
 ];
+/** A mesma barra de 0 a 100% na abertura e na pausa. */
+const volume = (onde = '') => `<div class="p-volume"><button id="som${onde}" class="p-som" type="button" aria-pressed="true">Som</button><input id="volume${onde}" class="volume" type="range" min="0" max="100" step="5" value="50" aria-label="Volume"><output id="volume${onde}-valor" for="volume${onde}">50%</output></div>`;
 const abertura = j => {
   const id = j.ids ? `${j.ids}-` : '';
   return linhas(
@@ -41,7 +43,7 @@ const abertura = j => {
     '      <a id="voltar" href="/">Voltar à Jogarena</a>',
     '    </div>',
     '    <div class="p-ajustes">',
-    '      <button id="som-inicio" class="p-chave" type="button" aria-pressed="true">Som</button>',
+    `      ${volume('-inicio')}`,
     `      <div class="p-pe">${j.pe}</div>`,
     '    </div>',
     '  </div>',
@@ -81,7 +83,7 @@ const pausa = j => linhas(
   '    <a id="sair" href="/">Sair para a Jogarena</a>',
   '  </div>',
   '  <div class="p-ajustes" role="group" aria-label="Opções">',
-  '    <div class="p-volume"><button id="som" type="button" aria-pressed="true">Som</button><input id="volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume"><output id="volume-valor" for="volume">100%</output></div>',
+  `    ${volume()}`,
   (j.opcoes ?? []).map(chave),
   `    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p>${j.aviso ? `<p id="sair-aviso">${j.aviso}</p>` : ''}<p id="pausa-tempo"></p></div>`,
   '  </div>',

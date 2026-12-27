@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Esc sai da abertura, som começa em 50% e álbum só com ícones (#204)
+- **Decisão:** em todos os jogos, o Esc na abertura e no resultado volta para a Jogarena. O volume de 0 a 100% aparece também na abertura e começa em 50%. O álbum perde os números, mostra só o desenho dos aparelhos e ganha trailer ao passar o mouse. Na página do jogo, o peso é só o símbolo e o número.
+- **Motivo:** pedido do dono. Os vídeos também paravam quase um segundo no começo, porque o gravador do navegador perdia quadros.
+- **Consequência:** os trailers são montados quadro a quadro por `ferramentas/imagens/mp4.mjs`. Ao gravar de novo, aumente `VERSAO` em `site/src/Trailer.tsx`. Continuam os dois lugares para escolher jogo: a tira, para o desafio, e o álbum, com busca e filtros.
+
 ## 2026-12-27: no Rasante na Montanha, quem voa é a pessoa (#203)
 - **Decisão:** a ajuda de direção caiu para um puxão leve, a proteção perto do chão continua, e aros entram no lugar das pipas. Se ninguém mexer nos primeiros segundos, aparece "Arraste para voar".
 - **Motivo:** o dono viu o jogo voar sozinho no celular. Quem não mexia em nada fazia 1.832 pontos; agora faz 1.061.

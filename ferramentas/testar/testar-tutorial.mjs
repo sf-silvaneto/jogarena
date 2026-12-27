@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
+import { conferirAbertura } from './menu-de-pausa.mjs';
 import { escolherProvas } from './provas.mjs';
 import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../../jogos/comum/album.ts';
 
@@ -28,6 +29,9 @@ async function caber(p, onde, curto) {
     return { fora, botao: b.top >= 0 && b.bottom <= innerHeight + 1 && b.height >= 44, itens: [...t.querySelectorAll('li')].filter(e => e.checkVisibility()).length, inteiro: [t, t.firstElementChild].every(e => e.scrollHeight <= e.clientHeight + 1), sair: (() => { const e = document.getElementById('tt-sair'), q = e.getBoundingClientRect(); return e.checkVisibility() && q.height >= 44 && q.bottom <= innerHeight + 1 && document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) === e && e.getAttribute('href') === '/'; })(), atras: ['tela', 'pausa'].some(i => { const e = document.getElementById(i); return e && e.checkVisibility({ visibilityProperty: true }); }), comandos: t.querySelectorAll('dt').length, frente: t.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) };
   });
   exigir(!r.fora.length && r.botao && r.frente && !r.atras && r.sair === !!curto && r.itens === (curto ? 0 : 4) && (!curto || r.inteiro) && r.comandos >= 2, `${onde}: ${JSON.stringify(r)}`);
+}
+async function abertura(jogo, nav, url) {
+  const p = await (await nav.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.goto(url); await conferirAbertura(p, exigir, jogo); await p.context().close();
 }
 async function primeira(jogo, viewport, celular) {
   const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
@@ -77,8 +81,8 @@ async function semArquivo() {
   }));
 }
 try {
-  const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); console.log(`ok  tutorial: ${j}`); });
-  provas.push(async () => { await lago(); console.log('ok  tutorial: drift-no-lago'); });
+  const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); await abertura(j, p1.nav, JOGOS[j].url.replace('&direto=1', '')); console.log(`ok  tutorial: ${j}`); });
+  provas.push(async () => { await lago(); await abertura('drift-no-lago', p2.nav, p2.base); console.log('ok  tutorial: drift-no-lago'); });
   provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
   const escolhidas = escolherProvas(provas, process.argv[2]);
   if (process.env.SEM_GPU) for (const f of escolhidas) await f(); else await Promise.all(escolhidas.map(f => f()));

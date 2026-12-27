@@ -11,6 +11,7 @@ import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { voar } from './voar-voo-na-costa.mjs';
+import { juntarMp4 } from './mp4.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
 const RITMO = 30, SEGUNDOS = 6, TELA = { width: 800, height: 450 }, SAIDA = [640, 360], TAXA = 620_000;
@@ -62,16 +63,17 @@ for (const [id, { hash, abrir, quadro, taxa = TAXA }] of Object.entries(jogos).f
     const quadros = [];
     for (let i = 0; i < RITMO * SEGUNDOS; i++) { await p.evaluate(quadro); quadros.push((await p.screenshot({ type: 'jpeg', quality: 92 })).toString('base64')); }
     await p.close();
-    // O proprio Chrome junta os quadros em um MP4 (H.264), que todo navegador abre.
-    const g = await nav.newPage(); await g.goto('about:blank'); await g.evaluate(() => { window.q = []; });
+    // O Chrome comprime em H.264, que todo navegador abre, um quadro de cada vez; quem escreve o arquivo e o mp4.mjs.
+    const g = await nav.newPage(); await g.goto(pathToFileURL(join(raiz, 'public', 'tema.js')).href); await g.evaluate(() => { window.q = []; });
     for (let i = 0; i < quadros.length; i += 30) await g.evaluate(async l => { window.q.push(...await Promise.all(l.map(async b => createImageBitmap(await (await fetch('data:image/jpeg;base64,' + b)).blob())))); }, quadros.slice(i, i + 30));
-    const mp4 = await g.evaluate(async ([ritmo, [w, h], taxa]) => {
-      const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(window.q[0], 0, 0, w, h);
-      const r = new MediaRecorder(c.captureStream(ritmo), { mimeType: 'video/mp4;codecs=avc1.4d401f', videoBitsPerSecond: taxa }), partes = []; r.ondataavailable = e => partes.push(e.data);
-      const fim = new Promise(ok => { r.onstop = ok; }); r.start(); const t0 = performance.now(), total = window.q.length;
-      await new Promise(ok => { const pinta = () => { const i = Math.floor((performance.now() - t0) / 1000 * ritmo); if (i >= total) return ok(); x.drawImage(window.q[i], 0, 0, w, h); requestAnimationFrame(pinta); }; pinta(); });
-      r.stop(); await fim; const b = new Uint8Array(await new Blob(partes).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s);
+    const { partes, avcC } = await g.evaluate(async ([ritmo, [w, h], taxa]) => {
+      const c = new OffscreenCanvas(w, h), x = c.getContext('2d'), partes = [], b64 = a => btoa(Array.from(new Uint8Array(a), n => String.fromCharCode(n)).join('')); x.imageSmoothingQuality = 'high'; let avcC = '', erro;
+      const e = new VideoEncoder({ error: m => { erro = m; }, output: (p, m) => { const a = new Uint8Array(p.byteLength); p.copyTo(a); partes.push({ t: p.timestamp, chave: p.type === 'key', dados: b64(a) }); if (m?.decoderConfig?.description) avcC = b64(m.decoderConfig.description); } });
+      e.configure({ codec: 'avc1.4d401f', width: w, height: h, bitrate: taxa, framerate: ritmo, avc: { format: 'avc' }, latencyMode: 'realtime' });
+      for (const [i, q] of window.q.entries()) { x.drawImage(q, 0, 0, w, h); const f = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / ritmo) }); e.encode(f, { keyFrame: i === 0 }); f.close(); while (e.encodeQueueSize > 4) await new Promise(ok => setTimeout(ok, 2)); }
+      await e.flush(); if (erro) throw erro; return { partes, avcC };
     }, [RITMO, SAIDA, taxa]);
-    const dados = Buffer.from(mp4, 'base64'); writeFileSync(join(raiz, 'public', 'img', `${id}-trailer.mp4`), dados); console.log(id, Math.round(dados.length / 1024) + ' KB');
+    if (partes.length !== quadros.length || partes.some((q, i) => i && q.t <= partes[i - 1].t)) throw new Error(`${id}: o video perdeu quadros: ${partes.length} de ${quadros.length}`);
+    const dados = juntarMp4(partes.map(q => ({ chave: q.chave, dados: Buffer.from(q.dados, 'base64') })), { largura: SAIDA[0], altura: SAIDA[1], ritmo: RITMO, avcC: Buffer.from(avcC, 'base64') }); writeFileSync(join(raiz, 'public', 'img', `${id}-trailer.mp4`), dados); console.log(id, Math.round(dados.length / 1024) + ' KB');
   } finally { await fechar(); }
 }

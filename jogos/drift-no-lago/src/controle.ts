@@ -47,7 +47,7 @@ export function vigiarControle() {
     if (tela.id === 'tutorial' && fecha) return naCorrida.fecharTutorial()
     if (tela.id === 'pausa' && (pausa || fecha)) return naCorrida.continuar()
     // O navegador pode barrar a abertura do WhatsApp pelo controle.
-    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank')
+    const l = [...tela.querySelectorAll<HTMLElement>('button, a[href], .volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank')
     const i = l.indexOf(document.activeElement as HTMLElement)
     if (passo) l[(Math.max(0, i) + passo + l.length) % l.length]?.focus()
     else if (confirma) (l[i] ?? l[0])?.click()

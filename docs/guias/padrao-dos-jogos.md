@@ -17,8 +17,8 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 | Telas | Carregamento, abertura, tutorial, pausa e resultado, com o desenho de `jogos/comum/telas.css` |
 | Botão amarelo | Um só por tela: a ação principal |
 | Meta do dia | À vista na abertura, no tutorial, na partida e na pausa |
-| Esc | Abre e fecha a pausa, sempre com a mesma ordem de itens |
-| Som | De 0 a 100%, com o mesmo volume em todos os jogos |
+| Esc | Abre e fecha a pausa, sempre com a mesma ordem de itens. Na abertura e no resultado, volta para a Jogarena |
+| Som | De 0 a 100%, na abertura e na pausa, com o mesmo volume em todos os jogos. Começa em 50% |
 | Conquistas | 7 ou 8, nos quatro níveis, cada uma com desenho e peça de avatar |
 | Nome | Em português, dizendo o que se faz, sem o nome do original |
 | Página do jogo | "Regras" com o que acontece em cada caso (fim da partida, erro, bônus), em `ListaDeRegras`. Cada tecla dos comandos diz o que faz; os números saem do código |
@@ -72,7 +72,7 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 | 3 | Encerrar | `encerrar` | Troca para "Encerrar mesmo?" e só encerra no segundo toque |
 | 4 | Como jogar | `como-pausa` | Volta para a pausa ao fechar |
 | 5 | Sair para a Jogarena | `sair` | |
-| 6 | Som de 0 a 100% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
+| 6 | Som de 0 a 100%, começando em 50% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
 | 7 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
 
 - Abre com Esc, P, Start, botão na tela, troca de aba e controle que desconecta. Esc de novo fecha.
@@ -170,7 +170,7 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 | --- | --- | --- |
 | `public/img/<id>-figurinha.webp` | 1000x750 | Miniaturas |
 | `public/img/<id>-figurinha-480.webp` | 480x360 | As mesmas, na lista da página inicial. Sai de `node ferramentas/imagens/miniaturas.mjs <id>` |
-| `public/img/<id>-trailer.mp4` | 640x360, 6 s, sem som | Miniatura da página inicial, ao passar o mouse. Sai de `node ferramentas/imagens/trailers.mjs <id>` |
+| `public/img/<id>-trailer.mp4` | 640x360, 6 s, sem som | Miniatura da página inicial, e álbum, ao passar o mouse. Sai de `node ferramentas/imagens/trailers.mjs <id>` |
 | `public/img/<id>-arte.webp` | 1600x900 | Página inicial e do jogo. O assunto fica à direita, porque o texto cobre a esquerda |
 | `public/img/<id>-arte-grande.webp` | 2560x1440 | As mesmas, em tela grande ou muito nítida |
 | `public/img/<id>-arte-celular.webp` | 1200x1200 | As mesmas, no celular, com o assunto no meio |

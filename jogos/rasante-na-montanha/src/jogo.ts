@@ -186,7 +186,7 @@ async function comecar() {
     document.body.dataset.controle = ''; if (desde < .5) return;
     if (el.id === 'tutorial' && b.fecha) { tutorial.fechar(); return; }
     if (el.id === 'pausa' && (b.pausa || b.fecha)) { pausar(false); return; }
-    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
+    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], .volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
     if (b.passo) l[(Math.max(0, i) + b.passo + l.length) % l.length]!.focus(); else if (b.confirma) (l[i] ?? l[0]!).click();
   }
 

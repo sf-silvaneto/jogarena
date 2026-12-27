@@ -240,7 +240,6 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .album h3{font-size:1.5rem;line-height:1.05}
 .album .legenda{overflow-wrap:break-word;hyphens:auto}
 .album .legenda p{margin-top:4px}
-.numero{position:absolute;top:8px;left:8px;display:grid;place-items:center;min-width:1.875rem;height:1.875rem;border-radius:6px;background:#ffc933;color:#2b0f3a;font-size:1.25rem;line-height:1}
 .figurinha{position:relative;grid-column:span 3;display:flex;flex-direction:column;gap:22px}
 .figurinha .arte{aspect-ratio:4/3;border:7px solid #fff;border-radius:14px;box-shadow:0 2px 3px #2b0f3a40,0 10px 22px -8px #2b0f3a80;transform:rotate(-1.2deg);transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .figurinha:nth-child(even) .arte{transform:rotate(1.1deg)}
@@ -259,7 +258,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 @media(hover:hover){.figurinha:hover .arte{transform:rotate(0) translateY(-4px)}}
 .vaga{grid-column:span 2}
 .vagas-largas .vaga{grid-column:span 3}
-@media(hover:none) and (pointer:coarse){.so-no-computador{order:1}.vaga{order:2}.album .numero{display:none}.so-no-computador .peso{display:none!important}} /* o que não abre aqui vai para o fim */
+@media(hover:none) and (pointer:coarse){.so-no-computador{order:1}.vaga{order:2}} /* o que não abre aqui vai para o fim */
 .procurar{display:grid;gap:8px;margin-top:16px}
 .procurar .filtros{margin:0}
 .procurar input{width:100%;max-width:420px;min-height:48px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:transparent;color:var(--tinta);font:inherit}
@@ -291,7 +290,6 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 @media(min-width:40.0625em) and (max-width:62.5em){.tres .figurinha:nth-child(3){grid-column:1/-1;flex-direction:row}.tres .figurinha:nth-child(3) .arte{flex:0 0 48%;align-self:start}}
 .vaga .arte{display:grid;place-items:center;height:170px;border:2px dashed var(--linha);background:var(--vaga)}
 .vaga .arte img{width:auto;height:112px}
-.vaga .numero{background:none;box-shadow:inset 0 0 0 2px var(--linha);color:var(--tinta)}
 .vaga .legenda{padding-top:12px}
 .album .em-breve{color:var(--suave);font-weight:700}
 
@@ -472,7 +470,6 @@ details p+p{margin-top:10px}
   .favorito{top:7px;right:7px;width:44px;height:44px}
   .vaga .arte{height:84px}
   .vaga .arte img{height:56px;margin-left:22px}
-  .vaga .numero{top:6px;left:6px;min-width:1.5rem;height:1.5rem;font-size:1rem}
   .vaga .legenda{padding-top:8px}
   .album .vaga .legenda p{margin-top:2px;font-size:0.9375rem;line-height:1.3}
   .rodape{grid-template-columns:minmax(0,1fr)}
@@ -717,7 +714,7 @@ details p+p{margin-top:10px}
 :root[data-calmo] :is(.palco picture,.adesivo,.chapeu){animation:none}
 :root[data-calmo] :is(.figurinha .arte,.elenco .foto){transition:none}
 @media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco li:hover .foto){transform:none}}
-@media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto{transition:none}.elenco li:hover .foto{transform:none}.elenco .trailer.rodando{transition:none}}
+@media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto{transition:none}.elenco li:hover .foto{transform:none}:is(.elenco,.figurinha) .trailer.rodando{transition:none}}
 @media(forced-colors:active){.elenco [aria-pressed=true] .foto img{outline:4px solid Highlight}}
 
 /* páginas sobre o site: Sobre, Contato, Denúncias, Termos e Privacidade */
@@ -757,8 +754,8 @@ details p+p{margin-top:10px}
 .elenco .coracao[data-ligado] svg{fill:currentColor}
 @media(hover:hover){.elenco .coracao:hover svg{background:#1c0b28;color:#ff8fae}}
 /* o trailer entra por cima da foto quando começa a andar */
-.elenco .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;pointer-events:none}
-.elenco .trailer.rodando{opacity:1;transition:opacity .25s}
+:is(.elenco,.figurinha) .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;pointer-events:none}.figurinha .trailer{border-radius:7px}
+:is(.elenco,.figurinha) .trailer.rodando{opacity:1;transition:opacity .25s}
 .elenco .trailer.rodando~.onde{opacity:0}
 /* com mouse, o coração só aparece na miniatura apontada, ou quando está ligado */
 @media(hover:hover){.elenco li:not(:hover,:focus-within) .coracao:not([data-ligado]){opacity:0}.elenco .coracao{transition:opacity .18s,transform .25s cubic-bezier(.16,1,.3,1)}.elenco li:hover .coracao{transform:translateY(-4px)}}
