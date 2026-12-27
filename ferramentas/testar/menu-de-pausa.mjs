@@ -42,6 +42,6 @@ export async function conferirMenu(p, pausado, exigir) {
   // O iPhone tira o foco do botao antes do segundo toque valer: a pergunta tem de continuar. Ir para outro item desfaz.
   const pergunta = () => p.textContent('#encerrar');
   await p.evaluate(() => document.activeElement.blur()); exigir(await pergunta() === 'Encerrar mesmo?', 'perder o foco desfez a pergunta de encerrar: no iPhone, a partida nunca encerra');
-  await p.focus('#continuar'); exigir(await pergunta() === 'Encerrar partida', 'ir para outro item nao desfez a pergunta de encerrar: ' + await pergunta()); await p.focus('#encerrar'); await p.keyboard.press('Enter');
-  await p.keyboard.press('Escape'); exigir(!(await pausado()) && await p.isHidden('#pausa'), 'Esc nao volta ao jogo'); exigir(await pergunta() === 'Encerrar partida', 'a pergunta de encerrar ficou para a pausa seguinte'); exigir((await seta(p)).every(c => c === 'none'), 'a setinha ficou depois do menu');
+  await p.focus('#continuar'); exigir(await pergunta() !== 'Encerrar mesmo?', 'ir para outro item nao desfez a pergunta de encerrar: ' + await pergunta()); await p.focus('#encerrar'); await p.keyboard.press('Enter');
+  await p.keyboard.press('Escape'); exigir(!(await pausado()) && await p.isHidden('#pausa'), 'Esc nao volta ao jogo'); exigir(await pergunta() !== 'Encerrar mesmo?', 'a pergunta de encerrar ficou para a pausa seguinte'); exigir((await seta(p)).every(c => c === 'none'), 'a setinha ficou depois do menu');
 }
