@@ -34,7 +34,7 @@ const ALVO = META ? META + 1 : DIA ? desafioDe(ID, DIA).meta : 0;
 const valor = (n: number) => lerValor(ID, n), [FACA] = REGRAS[ID].verbo;
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
-  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 async function comecar() {

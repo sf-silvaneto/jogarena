@@ -294,7 +294,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
       <button id="jogar" class="p-um" type="button">Jogar</button>
       <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
       <button id="como-jogar" type="button">Como jogar</button>
-      <a id="voltar" href="/">Voltar à Jogarena</a>
+      <a id="voltar" href="/">Sair</a>
     </div>
     <div class="p-ajustes">
       <div class="p-volume"><button id="som-inicio" class="p-som" type="button" aria-pressed="true">Som</button><input id="volume-inicio" class="volume" type="range" min="0" max="100" step="5" value="50" aria-label="Volume"><output id="volume-inicio-valor" for="volume-inicio">50%</output></div>
@@ -314,7 +314,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
     <button id="recomecar" type="button">Recomeçar</button>
     <button id="encerrar" type="button">Encerrar partida</button>
     <button id="como-pausa" type="button">Como jogar</button>
-    <a id="sair" href="/">Sair para a Jogarena</a>
+    <a id="sair" href="/">Sair</a>
   </div>
   <div class="p-ajustes" role="group" aria-label="Opções">
     <div class="p-volume"><button id="som" class="p-som" type="button" aria-pressed="true">Som</button><input id="volume" class="volume" type="range" min="0" max="100" step="5" value="50" aria-label="Volume"><output id="volume-valor" for="volume">50%</output></div>
@@ -333,7 +333,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
     <dl id="tt-comandos" aria-label="Comandos"></dl>
     <p id="tt-mais">Na pausa há mais dicas.</p>
   </div>
-  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
+  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Sair</a></div>
 </div></section>
 <script>var THREE=(function(){/**
  * @license
@@ -4907,7 +4907,7 @@ const { setasNasTelas } = (() => {
 
 // O que os menus dos jogos fazem em comum. O que aparece neles fica em ferramentas/montar/telas.mjs. Defenda o Fogo recebe este arquivo na montagem
 // e usa as setas; o estado e a pergunta antes de encerrar dele ficam em 65-tempo.js.
-// Todos mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho, comum à abertura, ao tutorial e ao resultado, fica em telas.css.
+// Todos mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair e as opções. O desenho, comum à abertura, ao tutorial e ao resultado, fica em telas.css.
 
 
 const $ = (id        ) => document.getElementById(id) 
@@ -6895,7 +6895,7 @@ function pararComAviso(motivo                  , guardar            )       {
   try { guardar(); } catch (e) { guardou = false; console.error(e); }
   const caixa = document.createElement('section'); caixa.id = 'deu-erro'; caixa.setAttribute('role', 'alert');
   caixa.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px max(24px,min(64px,6vw));box-sizing:border-box;overflow-y:auto;text-align:left;background:#0d0a14;color:#fff;font:500 17px/1.4 Rubik,system-ui,sans-serif;touch-action:manipulation';
-  caixa.innerHTML = '<h2 style="margin:0;max-width:11em;color:#fff;font:800 34px/1.05 Rubik,system-ui,sans-serif"></h2><p style="margin:10px 0 18px;max-width:24em"></p><button type="button" style="width:min(100%,380px);min-height:50px;padding:0 20px;border:0;border-radius:12px;background:#ffc933;color:#1c0b28;font:650 21px/1.2 Rubik,system-ui,sans-serif;text-align:left;cursor:pointer">Abrir de novo</button><a href="/" style="display:flex;align-items:center;box-sizing:border-box;width:min(100%,380px);min-height:50px;margin-top:2px;padding:0 20px;color:#fff;font:650 21px/1.2 Rubik,system-ui,sans-serif;text-decoration:none">Voltar à Jogarena</a>';
+  caixa.innerHTML = '<h2 style="margin:0;max-width:11em;color:#fff;font:800 34px/1.05 Rubik,system-ui,sans-serif"></h2><p style="margin:10px 0 18px;max-width:24em"></p><button type="button" style="width:min(100%,380px);min-height:50px;padding:0 20px;border:0;border-radius:12px;background:#ffc933;color:#1c0b28;font:650 21px/1.2 Rubik,system-ui,sans-serif;text-align:left;cursor:pointer">Abrir de novo</button><a href="/" style="display:flex;align-items:center;box-sizing:border-box;width:min(100%,380px);min-height:50px;margin-top:2px;padding:0 20px;color:#fff;font:650 21px/1.2 Rubik,system-ui,sans-serif;text-decoration:none">Sair</a>';
   caixa.querySelector('h2') .textContent = motivo === 'video' ? 'O aparelho parou de mostrar o jogo' : 'Algo deu errado nesta partida';
   caixa.querySelector('p') .textContent = (guardou ? 'Seus recordes e cartas estão guardados. ' : '') + (motivo === 'video' ? 'Feche outros aplicativos ou abas e abra o jogo de novo.' : 'Abra o jogo de novo para começar outra.');
   // Os jogos escutam a janela inteira; sem isto, eles pegariam o toque e as teclas destes botoes.
@@ -6978,7 +6978,7 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.classList.add('falhou'), ld.querySelector('div').innerHTML = '<h2>O jogo não abriu</h2><p>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</p><a href="/">Voltar à Jogarena</a>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.classList.add('falhou'), ld.querySelector('div').innerHTML = '<h2>O jogo não abriu</h2><p>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</p><a href="/">Sair</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
 

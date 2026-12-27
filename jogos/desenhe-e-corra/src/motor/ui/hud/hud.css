@@ -1,120 +1,91 @@
-/* Race interface: paper slips in the corners, nothing in the middle. */
-.pph { word-spacing: .06em; position: absolute; inset: 0; z-index: var(--z-hud); pointer-events: none; color: var(--graphite); font: var(--label); overflow: hidden; contain: strict; user-select: none; -webkit-user-select: none; }
-.pph-row b { font-weight: inherit; }
-.pph .slip { position: absolute; contain: layout style; }
-.pph-k { font: var(--small); color: var(--graphite-2); }
+/* Placar da corrida: vidro escuro e pouco texto nos cantos, nada no meio. Branco e o que muda; cinza, o nome da coisa. */
+.pph { --vidro: rgb(18 20 25 / .58); --suave: #c9cdd4; --amarelo: #ffd76b;
+  word-spacing: .06em; position: absolute; inset: 0; z-index: var(--z-hud); pointer-events: none; color: #fff; font: var(--label); overflow: hidden; contain: strict; user-select: none; -webkit-user-select: none; }
+.pph .slip { position: absolute; contain: layout style; background: var(--vidro); color: #fff; border-radius: 12px; box-shadow: none; }
+.pph-k { font: 500 14px/18px var(--draft); color: var(--suave); }
 .pph-cue { flex: none; }
-.pph [data-cue=best] { color: var(--best); } .pph [data-cue=personal] { color: var(--gain); } .pph [data-cue=slower] { color: var(--loss); }
 
-/* the slips are laid on the picture from their own corner */
 .pph-slips > .slip { transition: transform 280ms var(--out), opacity 160ms ease; }
 .pph.is-hidden .pph-slips > .slip { opacity: 0; transition-duration: 160ms, 120ms; }
-.pph.is-hidden .pph-order, .pph.is-hidden .pph-map, .pph.is-hidden .pph-posn { transform: translateX(-24px); }
-.pph.is-hidden .pph-lap, .pph.is-hidden .pph-speed { transform: translateX(24px); }
+.pph.is-hidden :is(.pph-order, .pph-map) { transform: translateX(-24px); }
+.pph.is-hidden :is(.pph-lap, .pph-speed) { transform: translateX(24px); }
 
-/* running order */
-.pph-order { left: var(--ml); top: var(--mt); width: 208px; padding: 10px 0 6px; }
-.pph-order header { padding: 0 14px 6px; font: var(--timing); font-weight: 750; }
-.pph-rows { position: relative; }
-.pph-row { position: absolute; left: 0; right: 0; top: 0; height: 32px; display: grid; grid-template-columns: 34px 4px 1fr auto; align-items: center; column-gap: 9px; padding-right: 14px;
-  font: var(--timing); font-variant-numeric: tabular-nums; letter-spacing: .01em; transition: transform 240ms var(--inout), opacity 160ms ease; background: var(--sheet); }
-.pph-pos { text-align: right; padding-right: 2px; }
-.pph-bar { width: 4px; height: 20px; background: var(--race-red); }
-.pph-gap { font-weight: 550; }
-/* your row is a white tab lying on the slip */
-.pph-row.is-you { z-index: 1; right: -8px; padding-right: 22px; background: var(--sheet-lift); box-shadow: 0 1px 0 rgb(0 0 0 / .14), 0 2px 6px rgb(0 0 0 / .16); }
-.is-you .pph-pos { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; padding-right: 9px; margin-right: -9px; background: var(--race-red); color: #fff; }
-.is-you .pph-bar { visibility: hidden; }
-.is-you .pph-code { font-weight: 800; }
+/* sua posicao, a volta e os vizinhos */
+.pph-order { left: var(--ml); top: var(--mt); width: 196px; padding: 10px 0 8px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.pph-order header { display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+.pph-order header div { display: grid; }
+.pph-place { font: 800 52px/.9 var(--print); padding-top: 4px; }
+.pph-lapno { font: 700 22px/22px var(--print); }
+.pph-rows { position: relative; margin-top: 8px; }
+.pph-row { position: absolute; left: 0; right: 0; top: 0; height: 32px; display: grid; grid-template-columns: 22px 4px 1fr auto; align-items: center; column-gap: 9px; padding: 0 14px;
+  font: 600 21px/32px var(--print); letter-spacing: .01em; color: var(--suave); transition: transform 240ms var(--inout), opacity 160ms ease; }
+.pph-pos { font-weight: inherit; text-align: right; }
+.pph-bar { width: 4px; height: 16px; border-radius: 2px; background: var(--amarelo); }
+.pph-row.is-you { color: #fff; background: rgb(255 255 255 / .12); }
+.is-you .pph-code { font-weight: 800; color: var(--amarelo); }
 
-.pph-posn { left: var(--ml); top: var(--mt); display: none; align-items: baseline; gap: 8px; padding: 12px 16px 6px; font-variant-numeric: tabular-nums; }
-
-/* lap slip */
-.pph-lap { right: calc(var(--mr) + 60px); top: var(--mt); width: 208px; padding: 12px 14px 0; font-variant-numeric: tabular-nums; }
-.pph-cur { font: var(--title); margin-bottom: 6px; }
-.pph-line { display: flex; align-items: center; gap: 7px; font: var(--timing); letter-spacing: .01em; }
+/* tempo, pontos e meta */
+.pph-lap { right: calc(var(--mr) + 60px); top: var(--mt); width: 176px; padding: 12px 14px 10px; font-variant-numeric: tabular-nums; }
+.pph-cur { font: 700 38px/1 var(--print); margin-bottom: 6px; }
+.pph-line { display: flex; align-items: baseline; gap: 7px; font: 650 22px/26px var(--print); }
 .pph-line .pph-k { margin-right: auto; }
-.pph-delta { font-weight: 750; }
-.is-void { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--loss); }
-.pph-line.is-void { text-decoration: none; } .pph-line.is-void span:last-child { text-decoration: line-through; text-decoration-thickness: 2px; }
-.pph-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 8px -14px 0; }
-.pph-cell { position: relative; height: 34px; display: flex; align-items: center; justify-content: center; gap: 4px; font: var(--timing); font-size: 20px; }
-.pph-cell::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: currentColor; opacity: .16; }
-.pph-cell[data-cue]:not([data-cue=""])::before { opacity: 1; }
-.pph-cell[data-cue]:not([data-cue=""]) .pph-k { display: none; }
-.pph-cell .pph-cue { display: none; } .pph-cell[data-cue]:not([data-cue=""]) .pph-cue { display: block; }
+.pph-goal > :last-child { color: var(--amarelo); }
+.pph-delta[data-cue=personal] { color: #7fe0a3; } .pph-delta[data-cue=slower] { color: #ffb48a; }
+.is-void { text-decoration: line-through; text-decoration-thickness: 2px; color: #ffb48a; }
 
+/* mapa e velocidade ficam direto na imagem, sem quadro */
+.pph .pph-map, .pph .pph-speed { background: none; border-radius: 0; }
 .pph-map { left: var(--ml); bottom: var(--mb); }
 .pph-map canvas { position: absolute; inset: 0; }
+.pph-speed { right: var(--mr); bottom: var(--mb); width: 176px; text-shadow: 0 1px 3px rgb(0 0 0 / .75), 0 0 14px rgb(0 0 0 / .4); }
+.pph-dial { display: block; width: 100%; height: 6px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
+.pph-nums { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; padding-top: 8px; font-variant-numeric: tabular-nums; }
+.pph-kmh { font: 800 72px/.85 var(--print); }
+.pph-gear { font: 700 30px/1 var(--print); margin-right: auto; color: var(--suave); }
+.pph-speed .pph-k { color: #fff; }
 
-/* speed slip */
-.pph-speed { right: var(--mr); bottom: var(--mb); width: 176px; padding: 0 14px 10px; }
-.pph-dial { width: calc(100% + 28px); height: 10px; margin: 0 -14px; }
-.pph-nums { display: flex; justify-content: space-between; padding-top: 14px; font-variant-numeric: tabular-nums; }
-.pph-kmh { font: var(--speed); min-width: 96px; }
-.pph-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; padding-bottom: 9px; }
-.pph-gear { font: var(--title); padding-top: 3px; }
-.pph-pedals { position: relative; display: grid; grid-template-rows: 16px 16px; margin-top: 4px; }
-.pph-pedals .pph-k { line-height: 16px; }
-.pph-pedals canvas { position: absolute; right: 0; top: 3px; width: 128px; height: 26px; }
-
-/* messages */
-.pph .pph-msg { left: 50%; top: var(--mt); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 1px; font: var(--button); white-space: nowrap; box-shadow: none; clip-path: inset(-40px 100% -40px -40px); opacity: 0; transition: opacity 120ms var(--out), clip-path 0s 120ms; filter: drop-shadow(0 4px 9px rgb(0 0 0 / .24)); }
-.pph .pph-msg.is-on { clip-path: inset(-40px); opacity: 1; transition: clip-path 200ms var(--out), opacity 0s; }
+/* avisos */
+.pph .pph-msg { left: 50%; top: var(--mt); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 18px; font: 700 26px/1.1 var(--print); white-space: nowrap; background: rgb(18 20 25 / .78); opacity: 0; transition: opacity 140ms var(--out); }
+.pph .pph-msg.is-on { opacity: 1; }
 .pph-msg svg:has(path:not([d])), .pph-msg svg:has(path[d=""]) { display: none; }
-.pph-msg[data-tone=best] { color: var(--best); } .pph-msg[data-tone=loss] { color: var(--loss); }
-.pph-msg[data-tone=flag] { background: var(--flag); }
+.pph-msg[data-tone=best] { color: var(--amarelo); } .pph-msg[data-tone=loss] { color: #ffb48a; }
+.pph .pph-msg[data-tone=flag] { background: var(--flag); color: #1c1a12; }
 
-/* H: minimal keeps speed and position, off keeps nothing. Keyboard toggles are instant. */
-.pph[data-mode=minimal] :is(.pph-order, .pph-map, .pph-lap), .pph[data-mode=off] :is(.pph-slips, .pph-msg) { display: none; }
-.pph[data-mode=minimal] .pph-posn { display: flex; }
+/* H: o minimo guarda posicao e velocidade; desligado nao guarda nada. */
+.pph[data-mode=minimal] :is(.pph-rows, .pph-map, .pph-lap), .pph[data-mode=off] :is(.pph-slips, .pph-msg) { display: none; }
+.pph[data-mode=minimal] .pph-order { width: auto; }
 
-
-/* phones: bottom corners belong to the thumbs */
-.is-compact .pph-order { width: 148px; padding: 4px 0 4px; }
-.is-compact .pph-order header { padding: 0 10px 2px; font-size: 20px; line-height: 26px; }
-.is-compact .pph-row { grid-template-columns: 26px 4px 1fr auto; column-gap: 7px; padding-right: 10px; font-size: 21px; }
-.is-compact .pph-row.is-you { right: -5px; padding-right: 15px; }
-.is-compact .is-you .pph-pos { padding-right: 7px; margin-right: -7px; }
-.is-compact .pph-map { left: calc(var(--ml) + 164px); top: var(--mt); bottom: auto; }
-.is-compact .pph-speed { top: var(--mt); right: calc(var(--mr) + 60px); bottom: auto; width: 120px; padding: 0 10px 6px; }
-.is-compact .pph-dial { width: calc(100% + 20px); margin: 0 -10px; height: 8px; }
-.is-compact .pph-nums { padding-top: 8px; }
-.is-compact .pph-kmh { font-size: 56px; min-width: 62px; }
-.is-compact .pph-gear { font-size: 28px; padding: 0; } .is-compact .pph-side { padding-bottom: 2px; }
-.is-compact .pph-pedals { display: none; }
-.is-compact .pph-lap { right: calc(var(--mr) + 192px); width: 138px; padding: 6px 10px 0; }
-.is-compact .pph-cur { font-size: 28px; margin: 0; }
-.is-compact .pph-line { display: none; }
-.is-compact .pph-beat:not([hidden]) { display: flex; font-size: 20px; line-height: 24px; } .is-compact .pph-beat .pph-delta { display: none; }
-.is-compact .pph-beat .pph-k { white-space: nowrap; }
-.is-compact .pph-cells { margin: 5px -10px 0; } .is-compact .pph-cell { height: 26px; font-size: 18px; gap: 3px; } .is-compact .pph-cell .pph-cue { width: 9px; }
-.is-compact .pph-msg { top: calc(var(--mt) + 124px); height: 38px; padding: 0 14px; font-size: 22px; }
-.is-compact .pph-posn { padding: 8px 12px 4px; } .is-compact .pph-posn .t-figure { font-size: 48px; }
+/* celular: os cantos de baixo sao dos polegares, e em cima fica so o que se le de relance */
+.is-compact .pph-rows, .is-compact .pph-dial, .is-compact .pph-gear, .is-compact .pph-line:not(.pph-pts, .pph-goal) { display: none; }
+.is-compact .pph-order { width: auto; padding: 8px 0; } .is-compact .pph-order header { padding: 0 12px; gap: 10px; }
+.is-compact .pph-place { font-size: 38px; } .is-compact .pph-lapno { font-size: 20px; line-height: 20px; } .is-compact .pph-k { font-size: 13px; line-height: 16px; }
+.is-compact .pph-lap { width: 122px; padding: 8px 12px 6px; }
+.is-compact .pph-cur { font-size: 26px; margin-bottom: 2px; } .is-compact .pph-line { font-size: 19px; line-height: 22px; }
+.is-compact .pph-map { left: calc(var(--ml) + 146px); top: var(--mt); bottom: auto; }
+.is-compact .pph-speed { right: calc(var(--mr) + 196px); top: calc(var(--mt) + 4px); bottom: auto; width: auto; }
+.is-compact .pph-nums { padding: 0; gap: 5px; } .is-compact .pph-kmh { font-size: 44px; }
+.is-compact .pph-msg { top: calc(var(--mt) + 104px); min-height: 38px; padding: 6px 14px; font-size: 21px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pph-slips > .slip, .pph.is-hidden .pph-slips > .slip { transform: none; }
   .pph-row { transition: none; }
-  .pph .pph-msg { clip-path: none; transition: opacity 120ms ease; } .pph .pph-msg.is-on { clip-path: none; transition: opacity 120ms ease; }
 }
 
-/* em pe: posicao e volta em cima, o mapa embaixo delas; a metade de baixo e dos polegares */
+/* em pe: posicao e tempo em cima, velocidade e mapa logo abaixo */
 @media (max-width: 640px) and (orientation: portrait) {
-  .is-compact .pph-order { width: 128px; } .is-compact .pph-row { grid-template-columns: 22px 4px 1fr; } .is-compact .pph-gap { display: none; }
-  .is-compact .pph-lap { width: 118px; right: calc(var(--mr) + 60px); }
-  .is-compact .pph-speed { top: calc(var(--mt) + 60px); right: var(--mr); width: 52px; padding: 0 4px 4px; } .is-compact .pph-dial, .is-compact .pph-gear { display: none; }
-  .is-compact .pph-nums { display: block; text-align: center; padding-top: 6px; } .is-compact .pph-kmh { min-width: 0; font-size: 30px; } .is-compact .pph-side { align-items: center; }
-  .is-compact .pph-map { left: auto; right: var(--mr); top: calc(var(--mt) + 176px); }
-  .is-compact .pph-msg { top: calc(var(--mt) + 300px); max-width: calc(100vw - 24px); height: auto; min-height: 38px; font-size: 20px; line-height: 1.15; white-space: normal; text-align: center; }
+  .is-compact .pph-lap { right: calc(var(--mr) + 60px); }
+  .is-compact .pph-speed { left: calc(var(--ml) + 4px); right: auto; top: calc(var(--mt) + 72px); }
+  .is-compact .pph-map { left: auto; right: var(--mr); top: calc(var(--mt) + 100px); }
+  .is-compact .pph-msg { top: calc(var(--mt) + 218px); width: max-content; max-width: calc(100vw - 24px); line-height: 1.15; white-space: normal; text-align: center; text-wrap: balance; }
 }
 /* a abertura, a pausa e o resultado ja dizem tudo */
 body:has(:is(#tela, #pausa, #tutorial):not([hidden])) :is(.pph, .pp-touch) { visibility: hidden; }
-/* Celular estreito: a ordem e o tempo dividem a largura com o botao de pausa. */
-@media (max-width: 359px) and (orientation: portrait) {
-  .is-compact .pph-order { width: 108px; } .is-compact .pph-row.is-you { right: 0; padding-right: 10px; }
-  .is-compact .pph-lap { width: 108px; padding: 6px 7px 0; } .is-compact .pph-beat:not([hidden]) { font-size: 18px; gap: 4px; } .is-compact .pph-cells { margin: 5px -7px 0; }
-}
-/* Celular pequeno deitado: o mapa desce para baixo da ordem. */
+/* Celular pequeno deitado: o mapa desce para baixo da posicao. */
 @media (max-width: 700px) and (orientation: landscape) {
-  .is-compact .pph-map { left: var(--ml); top: calc(var(--mt) + 138px); } .is-compact .pph-msg { top: calc(var(--mt) + 138px); max-width: calc(100vw - 230px); height: auto; min-height: 38px; font-size: 20px; line-height: 1.15; white-space: normal; text-align: center; }
+  .is-compact .pph-map { left: var(--ml); top: calc(var(--mt) + 72px); } .is-compact .pph-msg { width: max-content; max-width: calc(100vw - 230px); line-height: 1.15; white-space: normal; text-align: center; }
+}
+@media (prefers-contrast: more) { .pph { --vidro: rgb(0 0 0 / .9); --suave: #fff; } }
+/* celular estreito: posicao e tempo dividem a largura com o botao de pausa */
+@media (max-width: 359px) and (orientation: portrait) {
+  .is-compact .pph-order header { padding: 0 9px; gap: 7px; } .is-compact .pph-place { font-size: 34px; } .is-compact .pph-lap { width: 106px; padding: 8px 9px 6px; }
 }

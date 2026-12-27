@@ -155,7 +155,7 @@ async function teclado() {
   await tecla('Enter'); await tecla('Escape'); a = await e(); exigir(!a.menu && !a.pausado, 'teclado: Esc devia so fechar o menu'); await tecla('Escape'); exigir((await e()).pausado && await p.isVisible('#pausa'), 'teclado: Esc nao pausou');
   const sel = (await e()).sel; await p.keyboard.press('ArrowRight'); exigir((await e()).sel === sel, 'teclado: a seta mexeu no jogo pausado'); await tecla('Escape'); exigir(!(await e()).pausado, 'teclado: Esc nao voltou');
   // O mesmo menu dos outros jogos. Sair da tela cheia com Esc tambem pausa, porque o navegador gasta a tecla.
-  await p.evaluate(() => document.dispatchEvent(new Event('fullscreenchange'))); await tecla('Shift'); const menu = await lerMenu(p); exigir((await e()).pausado && menu.ids === ORDEM && menu.saida === 'Sair para a Jogarena', 'teclado: menu de pausa diferente dos outros jogos: ' + JSON.stringify(menu));
+  await p.evaluate(() => document.dispatchEvent(new Event('fullscreenchange'))); await tecla('Shift'); const menu = await lerMenu(p); exigir((await e()).pausado && menu.ids === ORDEM && menu.saida === 'Sair', 'teclado: menu de pausa diferente dos outros jogos: ' + JSON.stringify(menu));
   await tecla('ArrowDown'); exigir((await lerMenu(p)).foco === 'recomecar', 'teclado: as setas nao andam no menu'); await p.click('#recomecar'); exigir(await p.isVisible('#certeza') && (await e()).torres > 0, 'teclado: recomecar nao perguntou antes');
   await p.click('#recomecar'); await tecla('Shift'); a = await e(); exigir(!a.pausado && !a.demo && !a.torres && await p.isHidden('#pausa') && await p.isHidden('#tela'), 'teclado: recomecar nao abriu outra partida: ' + JSON.stringify(a)); await p.close(); console.log('ok  defenda-o-fogo: partida so com o teclado');
 }

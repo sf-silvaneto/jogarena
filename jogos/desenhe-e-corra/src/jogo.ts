@@ -45,7 +45,7 @@ function ajustesDoLink(): RaceSettings { const [l, r, p] = (HASH.get('jeito') ??
 
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
-  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 function comecar() {

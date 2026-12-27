@@ -39,7 +39,7 @@ const PAINEL = '.placar, .volta, #mapa, .painel, #pausar, #volante b, .pedais bu
 
 async function corrida(nome, viewport, celular) {
   const { p, fim } = await abrir(viewport, celular), clicar = s => tocar(p, s, celular);
-  if (!celular) { const t = await p.evaluate(() => __serra.tapados(5)); exigir(!t.length, 'o chao tapa o carro nos metros ' + t.join(', ')); }
+  if (!celular) { const t = await p.evaluate(() => __serra.tapados(5)); exigir(!t.length, 'o chao tapa o carro nos metros ' + t.join(', ')); const m = await p.evaluate(() => __serra.morroNaPista(3)); exigir(!m.length, 'o morro passa por cima da estrada nos metros ' + m.join(', ')); }
   await passar(p, 1); await p.screenshot({ path: join(fotos, `drift-na-serra-${nome}-1-abertura.png`) });
   await clicar('#jogar'); await passar(p, 3.2);
   let e = await estado(p); exigir(e.fase === 'corrida' && e.pontos === 0, 'a corrida nao comecou');

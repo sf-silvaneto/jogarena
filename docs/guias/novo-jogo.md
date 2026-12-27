@@ -128,8 +128,8 @@ Cada jogo tem o próprio visual, mas quem joga precisa sentir que está no mesmo
 - [ ] Nome curto, que combine com os outros
 - [ ] Fala como amigo: direto, sem gíria forçada, sem pressão e sem culpa por parar
 - [ ] Algo de próprio: cenário, humor ou personagem que não seja o do original
-- [ ] Tela de início, pausa e resultado com os mesmos botões dos outros: Jogar, Continuar, Como jogar, Desafiar no WhatsApp e Voltar à Jogarena
-- [ ] Menu de pausa igual ao dos outros (`jogos/comum/menu-de-pausa.ts`): Esc abre e fecha, na ordem Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e opções, conferido por `ferramentas/testar/menu-de-pausa.mjs`
+- [ ] Tela de início, pausa e resultado com os mesmos botões dos outros: Jogar, Continuar, Como jogar, Desafiar no WhatsApp e Sair
+- [ ] Menu de pausa igual ao dos outros (`jogos/comum/menu-de-pausa.ts`): Esc abre e fecha, na ordem Continuar, Recomeçar, Encerrar, Como jogar, Sair e opções, conferido por `ferramentas/testar/menu-de-pausa.mjs`
 - [ ] Abertura, tutorial, pausa e resultado montados por `ferramentas/montar/telas.mjs`, com o desenho de `jogos/comum/telas.css`: o jogo só escolhe a cor, os textos e as opções
 - [ ] Setinha do mouse escondida na partida, se o jogo não usa o mouse
 - [ ] Resumo e tutorial em `jogos/tutoriais.json`, que abre sozinho só na primeira vez, em versão curta (`primeira` e `essenciais`), e a meta do dia à vista durante a partida

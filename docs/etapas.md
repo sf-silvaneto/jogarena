@@ -28,6 +28,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Nono jogo: Bike na Ladeira, no ar (#193)
 - [x] Décimo jogo: Rasante na Montanha, no ar (#195)
 - [x] Imagem mais nítida no celular em Bike, Neve e Rasante, e no molde (#228)
+- [x] Placar limpo no Desenhe e Corra, morro fora da pista na Serra e botão Sair (#232)
 - [x] A mesma nitidez em Drift na Serra, Samurai, Resgate, Desenhe e Axolote (#230)
 - [ ] Conferir em celular de verdade se os oito jogos mais nítidos andam lisos (#7)
 - [x] Site: menu que volta ao subir, meta de hoje nas miniaturas e textos corrigidos (#224)
