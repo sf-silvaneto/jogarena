@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Duelo de Dragoes. Versao modificada do Dragon Aces (https://github.com/abouchedidxcode/public-dragon-aces). Copyright (c) 2026 abouchedidxcode, licenca MIT. Musicas de Matthew Pablo (CC BY 3.0). three.js, de seus autores (MIT). Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23241a2e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc933'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Um dragão voando em volta de um castelo gigante"></canvas>
+<!--CARGA-->
+<svg hidden aria-hidden="true">
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M9.5 6.2C6.7 9.5 4.4 14.4 3 21c6.6-1.4 11.5-3.7 14.8-6.5"/><circle cx="14.5" cy="9.5" r="6"/><path d="M12 11a2.5 2.5 0 0 1 2.5-4"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 11.5a6 6 0 0 1-12 0C6 11 7 9.500 8.500 8.500 8.500 10.500 9.500 11.500 10.500 11.500 10.500 8 10 5 12 2Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></symbol>
+<symbol id="i-roll" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.200"/><path d="M20.500 3v5.500H15"/></symbol>
+<symbol id="i-boost" viewBox="0 0 24 24"><path d="M5 18l7-7 7 7M5 11l7-7 7 7"/></symbol>
+<symbol id="i-heat" viewBox="0 0 24 24"><path d="M9.500 14.500V5a2.500 2.500 0 0 1 5 0v9.500a4.500 4.500 0 1 1-5 0Z"/><path d="M12 9v8"/></symbol>
+<symbol id="i-wing" viewBox="0 0 24 24"><path d="M2 7c5.500 0 8.500 3 10 9 1.500-6 4.500-9 10-9-2.200 3-3 6.500-3 11-3-2.500-5.500-2.500-7 .5-1.500-3-4-3-7-.5 0-4.500-.8-8-3-11Z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><rect x="3.5" y="8" width="9" height="13.5" rx="1.8"/><path d="M7 18.5h2"/><path d="M14 3.5a7 7 0 0 1 6.5 6.5"/><path d="M17.5 10h3V7"/></symbol>
+<symbol id="i-b-ember" viewBox="0 0 24 24"><path d="M21 3c-5 1-8.8 3.8-11.4 7.8"/><circle cx="7.2" cy="14.6" r="2.6"/><circle cx="3.9" cy="20.1" r="1.6"/><circle cx="12.6" cy="16.4" r="1.5"/></symbol>
+<symbol id="i-b-frost" viewBox="0 0 24 24"><path d="M12 2v20M3.300 7 20.700 17M3.300 17 20.700 7M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500"/></symbol>
+<symbol id="i-b-storm" viewBox="0 0 24 24"><path d="M13.500 2 5 13.500h6L9.500 22 19 10h-6.500Z"/></symbol>
+<symbol id="i-b-venom" viewBox="0 0 24 24"><path d="M12 2c4 5 6.500 8.500 6.500 12.500a6.500 6.500 0 0 1-13 0C5.500 10.500 8 7 12 2Z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+</svg>
+<canvas id="overlay" aria-hidden="true"></canvas>
+<div id="vignette" class="vignette"></div><div id="cut" class="cut"></div><div id="flash" class="flash"></div>
+
+<div id="hud" class="hidden" hidden>
+    <div class="hud-top">
+      <div class="plaque">
+        <div id="timer" class="timer">3:00</div>
+        <div class="soma-agora"><b id="pontos">0</b> <span id="rotulo">pontos</span></div>
+        <div id="leader" class="leader"></div>
+        <div id="team-score" class="team-score hidden"></div>
+      </div>
+    </div>
+    <div class="hud-tr">
+      <div class="radar-wrap"><canvas id="radar" width="200" height="200"></canvas></div>
+      <div id="feed" class="feed"></div>
+    </div>
+    <div class="hud-bl">
+      <div id="breed-tag" class="breed-tag"></div>
+      <div id="status-tag" class="status-tag"></div>
+      <div class="gauge hp" title="Vida"><svg class="hi" aria-hidden="true"><use href="#i-heart"/></svg><span id="hp-text" class="hp-num">100</span><div class="track"><i id="hp-lag"></i><i id="hp-fill"></i></div></div>
+      <div class="gauge stam" title="Fôlego"><svg class="gi" aria-hidden="true"><use href="#i-wing"/></svg><div class="track"><i id="stam-fill"></i></div></div>
+      <div class="gauge heat" title="Calor"><svg class="gi" aria-hidden="true"><use href="#i-heat"/></svg><div class="track"><i id="heat-fill"></i></div><label id="heat-text"></label></div>
+      <div class="kit">
+        <div id="ab-seek" class="ab" title="Teleguiado (F)"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="17"/><circle class="rp" cx="20" cy="20" r="17" pathLength="100"/></svg><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><kbd>F</kbd></div>
+        <div id="ab-abil" class="ab" title="Poder (R)"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="17"/><circle class="rp" cx="20" cy="20" r="17" pathLength="100"/></svg><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg><kbd>R</kbd></div>
+      </div>
+      <div id="abil-tag" class="abil-tag" hidden></div>
+    </div>
+    <div class="hud-br">
+      <div class="readout spd"><b id="spd">0</b><small>km/h</small></div>
+      <div class="readout alt"><b id="alt">0</b><small>m</small></div>
+      <div class="throttle"><i id="thr-fill"></i></div>
+    </div>
+    <div id="warn" class="warn"></div>
+    <div id="lockwarn" class="lockwarn"></div>
+    <div id="center-msg" class="center-msg"></div>
+    <div id="banner" class="banner"></div>
+    <div id="respawn" class="respawn hidden"></div>
+    <div id="cloud-tag" class="cloud-tag">Na nuvem, ninguém vê você</div>
+    <div id="click-hint" class="click-hint">Clique para mirar com o mouse</div>
+    <div id="hints" class="hints"></div>
+    <div id="turn-card" class="turn-card" hidden><svg aria-hidden="true"><use href="#i-rotate"/></svg><b>Vire o celular de lado</b><span>Dá para ver mais céu</span></div>
+    <p id="recado" role="status"></p>
+    <p id="falado" role="status"></p>
+</div>
+  <div id="touch" class="touch hidden">
+    <div class="stick"><div class="knob"></div></div>
+    <button type="button" class="tb b-fire" aria-label="Bola de fogo"><svg aria-hidden="true"><use href="#i-fire"/></svg><span>Fogo</span></button>
+    <button type="button" class="tb b-breath" aria-label="Sopro"><svg aria-hidden="true"><use href="#i-flame"/></svg><span>Sopro</span></button>
+    <button type="button" class="tb b-boost" aria-label="Correr"><svg aria-hidden="true"><use href="#i-boost"/></svg><span>Correr</span></button>
+    <button type="button" class="tb b-seek" aria-label="Tiro teleguiado"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Mirar</span></button>
+    <button type="button" class="tb b-dodge" aria-label="Girar para desviar"><svg aria-hidden="true"><use href="#i-roll"/></svg><span>Girar</span></button>
+    <button type="button" class="tb b-abil" aria-label="Poder do dragão"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>Poder</span></button>
+  </div>
+<button id="pausar" type="button" aria-label="Pausar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

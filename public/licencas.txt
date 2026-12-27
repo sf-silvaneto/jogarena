@@ -325,6 +325,36 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
+Duelo de Dragões é uma versão modificada de Dragon Aces (https://github.com/abouchedidxcode/public-dragon-aces): ganhou desafio do dia, ranking, conquistas, missões, telas em português e ajustes para celular, e ficou sem a parte online. Os dragões, o castelo, o voo, os efeitos e os sons vêm do original.
+
+Músicas de Duelo de Dragões: "The Fall of Arcana" (abertura) e "Dream Raid", partes I e III (batalha e resultado), de Matthew Pablo (https://matthewpablo.com), na licença Creative Commons Atribuição 3.0 (https://creativecommons.org/licenses/by/3.0/). Os trechos foram cortados e convertidos pelo autor de Dragon Aces.
+Sons de Duelo de Dragões, em domínio público (CC0): Darsycho, trazzz123, rubberduck, AntumDeluge, VishwaJai, Julien Matthey, artisticdude, Kenney, PagDev e qubodup.
+Texturas e céu de Duelo de Dragões, em domínio público (CC0): Poly Haven, de Greg Zaal, Jarod Guest, Rob Tuytel, Dimitrios Savva e Rico Cilliers. Foram comprimidas.
+
+
+MIT License
+
+Copyright (c) 2026 abouchedidxcode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------
 Robôs no Subsolo é uma versão modificada de Hollowcore (https://github.com/kevintngo/hollowcore): ganhou desafio do dia, ranking, conquistas, missões, telas em português e ajustes para celular. Os andares, os robôs, as armas, as imagens, a música e os sons vêm do original.
 
 Partes do desenho da imagem são adaptadas destes trabalhos, também na licença MIT:

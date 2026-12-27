@@ -20,6 +20,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'robos-no-subsolo': <>Baseado em <a href="https://github.com/kevintngo/hollowcore">Hollowcore</a>, de Kevin Ngo.</>,
   'do-lago-ao-farol': <>Baseado em <a href="https://github.com/Leonxlnx/Strada">Strada</a>, de Leonxlnx e colaboradores.</>,
   'saltos-no-canion': <>Baseado em <a href="https://github.com/ammosu/dustwake">Dustwake</a>, de ammosu.</>,
+  'duelo-de-dragoes': <>Baseado em <a href="https://github.com/abouchedidxcode/public-dragon-aces">Dragon Aces</a>, de abouchedidxcode. Músicas de <a href="https://matthewpablo.com">Matthew Pablo</a>, na licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt-br">CC BY 3.0</a>.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

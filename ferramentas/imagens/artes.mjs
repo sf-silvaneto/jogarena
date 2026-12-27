@@ -12,6 +12,7 @@ import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
+import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
@@ -51,6 +52,7 @@ const cenas = {
   'bike-na-ladeira': { async abrir(p, base) { await descer(p, base, { s: 386 }); }, cena: celular => { const c = celular ? [0, .02, 1.1] : [-.2, 0, 1.1]; __jogo.foto(...c); __jogo.foto(...c); } },
   'rasante-na-montanha': { async abrir(p, base) { await voarRente(p, base, { d: 4600 }); }, cena: celular => { const c = celular ? [0, .06, 1.05] : [-.2, 0, 1.05]; __jogo.foto(...c); __jogo.foto(...c); } },
   'manobras-na-neve': { async abrir(p, base) { await descerNaNeve(p, base, { n: 2, d: 600, ar: 1 }); }, cena: celular => { const c = celular ? [-.02, .02, 1.7, 'drone'] : [-.13, -.02, 1.8, 'drone']; __jogo.foto(...c); __jogo.foto(...c); } },
+  'duelo-de-dragoes': { async abrir(p, base) { await abrirDuelo(p, base); }, cena: cenaDoDuelo, com: celular => [{ dragao: 0, rugido: .8 }, { desvio: celular ? 0 : .16 }] },
   'saltos-no-canion': { async abrir(p, base) { await abrirCanion(p, base); }, cena: cenaDoCanion, com: celular => [{ trilha: 2, de: 12, quando: 'alto' }, { cam: 'pole', desvio: celular ? 0 : .2 }] },
   'do-lago-ao-farol': { async abrir(p, base) { await abrirLago(p, base); }, cena: cenaDoLago, com: celular => [celular ? { percurso: 2, carro: 0, clima: 1, de: 22, quando: 'atras' } : { percurso: 2, carro: 1, clima: 1, de: 26, quando: 'atras' }] },
   'robos-no-subsolo': { async abrir(p, base) { await abrirRobos(p, base); }, cena: cenaDosRobos, com: celular => [{ semente: celular ? 12 : 11, andar: 7, de: 4, quando: 'tombo', mais: 4 }, celular ? [12, 0, 2] : [14, -4]] },

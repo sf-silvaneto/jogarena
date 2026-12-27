@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Duelo de Dragões fica sem a parte online (#252)
+- **Decisão:** a pessoa luta só contra dragões do computador. Saíram as salas online e o convite por código do original.
+- **Motivo:** partidas ao vivo precisam de um servidor ligado o tempo todo, e o site precisa caber no plano gratuito da Cloudflare. Também evita contato entre desconhecidos, já que menores de idade vão jogar.
+- **Consequência:** a sala da batalha roda no aparelho de quem joga. Por isso, agora a pausa para tudo de verdade, o que não acontecia no original.
+
 ## 2026-12-27: em Saltos no Cânion, a trilha difícil vem com a meta mais baixa (#249)
 - **Decisão:** a trilha do dia segue uma ordem fixa (Colmeia, Lasca, Colmeia, Ventania), casada com as quatro metas. A Ventania sempre tem a menor.
 - **Motivo:** nas simulações, quem está começando faz 4.800 pontos na Colmeia e 1.100 na Ventania. Com a mesma meta, um dia seria fácil e outro quase impossível.

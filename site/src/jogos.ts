@@ -28,7 +28,7 @@ const pronto = (id: Id): JogoPronto => ({
 });
 export const prontos = IDS.map(pronto);
 const jogo = (id: Id) => prontos.find(j => j.id === id)!;
-export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal'), desenhe = jogo('desenhe-e-corra'), samurai = jogo('samurai-saltador'), voo = jogo('voo-na-costa'), axolote = jogo('axolote-na-tinta'), bike = jogo('bike-na-ladeira'), rasante = jogo('rasante-na-montanha'), neve = jogo('manobras-na-neve'), kart = jogo('kart-dos-bichos'), rali = jogo('rali-na-chuva'), robos = jogo('robos-no-subsolo'), farol = jogo('do-lago-ao-farol'), canion = jogo('saltos-no-canion');
+export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal'), desenhe = jogo('desenhe-e-corra'), samurai = jogo('samurai-saltador'), voo = jogo('voo-na-costa'), axolote = jogo('axolote-na-tinta'), bike = jogo('bike-na-ladeira'), rasante = jogo('rasante-na-montanha'), neve = jogo('manobras-na-neve'), kart = jogo('kart-dos-bichos'), rali = jogo('rali-na-chuva'), robos = jogo('robos-no-subsolo'), farol = jogo('do-lago-ao-farol'), canion = jogo('saltos-no-canion'), duelo = jogo('duelo-de-dragoes');
 
 /** A busca, os filtros e os mais jogados só aparecem com esta quantidade de jogos prontos. Com menos, é mais rápido olhar o álbum. */
 export const JOGOS_PARA_FILTRAR = 10;
