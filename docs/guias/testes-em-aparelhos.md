@@ -50,6 +50,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Kart dos Bichos | Se roda lisa com os oito carros na tela, se dá para virar, derrapar e usar o objeto com os dois polegares e se os rivais estão no ponto |
 | Rali na Chuva | Se roda liso com a chuva e os reflexos, se dá para ver a estrada com o celular em pé, se a voz do copiloto fala em português e se a ajuda está no ponto |
 | Robôs no Subsolo | Quanto demora para abrir na internet do celular, se roda liso com muitos robôs, se os dois polegares alcançam os botões e se a ajuda na mira está no ponto |
+| Do Lago ao Farol | Quanto demora para abrir na internet do celular, se roda liso com chuva, se o volante e os pedais da tela são confortáveis e se o celular esquenta |
 
 ## Controle
 

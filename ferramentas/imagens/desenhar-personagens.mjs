@@ -56,6 +56,9 @@ const P = {
   // Robôs no Subsolo.
   'agente-rin': { contorno: '<path d="M100 22q54 0 62 56 6 40-8 74l-14-8q-8 44-40 44t-40-44l-14 8q-14-34-8-74 8-56 62-56z"/><path d="M52 200q4-26 34-30h28q30 4 34 30z"/>',
     dentro: forma('#23262f', 'M52 200q4-26 34-30h28q30 4 34 30z') + linha('M80 176l20 20 20-20', '#4fe3c9', 5) + forma('#c9d3dc', 'M100 22q54 0 62 56 6 40-8 74l-14-8q-8 10-40 10t-40-10l-14 8q-14-34-8-74 8-56 62-56z') + forma('#ffe3cf', 'M60 92q40-16 80 0 4 44-14 66-12 14-26 14t-26-14q-18-22-14-66z') + forma('#e6edf2', 'M54 104q-2-66 46-70 48 4 46 70-10-6-14-24-4 14-16 18 2-14-4-24-10 24-34 28 4-8 2-16-14 6-26 18z') + olhos(116, 20, 10) + linha('M72 100q8-5 16-1M112 99q8-4 16 1', '#8b97a3', 5) + linha('M92 148q8 5 16 0', '#b56a55', 4) + forma('#4fe3c9', 'M140 116l12-4v22l-12-4z') },
+  // Do Lago ao Farol.
+  'capacete-de-corrida': { contorno: '<path d="M100 18q72 0 74 78 0 40-14 62-6 10-22 10H62q-16 0-22-10-14-22-14-62 2-78 74-78z"/><path d="M54 200q2-30 30-34h32q28 4 30 34z"/>',
+    dentro: forma('#1f3a4d', 'M54 200q2-30 30-34h32q28 4 30 34z') + forma('#f3f0e6', 'M100 18q72 0 74 78 0 40-14 62-6 10-22 10H62q-16 0-22-10-14-22-14-62 2-78 74-78z') + forma('#c8412f', 'M84 19q16-3 32 0l4 54H80z') + forma('#ffc933', 'M27 84q-2 18 2 36l12-4V80zM173 84q2 18-2 36l-12-4V80z') + forma('#23262b', 'M40 78q60-18 120 0 6 34-6 60H46q-12-26-6-60z') + forma('#ffe3cf', 'M50 88q50-14 100 0 3 24-6 42H56q-9-18-6-42z') + olhos(108, 24, 11) + linha('M66 92q8-5 16-1M118 91q8-4 16 1', '#6a4632', 5) + forma('#c8412f', 'M46 138h108q-2 16-16 30H62q-14-14-16-30z') + linha('M82 150h36M86 158h28', '#7d2419', 4) },
 };
 mkdirSync(pasta, { recursive: true });
 for (const [id, { contorno, dentro }] of Object.entries(P)) writeFileSync(join(pasta, `${id}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">${contorno}</g>${dentro}</svg>`);

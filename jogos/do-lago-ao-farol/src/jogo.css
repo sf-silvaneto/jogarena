@@ -1,0 +1,376 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#0f1c24;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+#pausar{position:absolute;right:var(--d);top:var(--c);z-index:3;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.soma-agora{position:absolute;z-index:2;right:calc(var(--d) + 60px);top:var(--c);display:grid;align-content:center;min-height:48px;margin:0;padding:2px 12px;border-radius:12px;background:#0d0a14a6;font-size:13px;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums}
+#pontos{display:block;color:var(--ipe);font-size:22px;font-weight:800}
+.sem-pontos .soma-agora{display:none}
+#recado{position:absolute;z-index:2;left:50%;top:22%;width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14b8;color:var(--ipe);font-size:clamp(19px,2.4vw,28px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .25s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* escolha do percurso, do carro e do clima na abertura */
+#escolha{display:grid;gap:6px;margin:0 0 10px}
+#escolha:empty{display:none}
+#escolha>div{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:3px;border-radius:12px;background:#ffffff1f;color:#fff;text-align:center}
+#escolha button{display:grid;place-items:center;width:48px;height:46px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:#ffffff2e;color:inherit;cursor:pointer}
+#escolha svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#escolha>div p{margin:0;text-align:center;font-size:14px;line-height:1.25;text-wrap:balance}
+#escolha strong{display:block;font-size:18px;color:var(--ipe)}
+/* de onde vieram os pontos, no resultado */
+#soma{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;padding:0;list-style:none}
+#soma li{padding:6px 4px;border-radius:10px;background:#ffffff1f;font-size:13px;line-height:1.2;text-align:center}
+#soma b{display:block;color:var(--ipe);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+@media(max-height:430px){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
+@media(max-width:380px) and (orientation:portrait),(max-height:700px) and (orientation:portrait){#escolha{gap:4px;margin-bottom:6px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
+
+/* Daqui para baixo, o painel da corrida e os comandos de toque do Strada (style.css e controls.css), so com os seletores presos a #painel. */
+#painel{--ease:cubic-bezier(.23,1,.32,1);--edge:clamp(20px,3.55vw,96px);--bottom:clamp(17px,4.35vh,80px);position:absolute;inset:0;font-family:Bahnschrift,"Arial Narrow",Rubik,"Segoe UI",Arial,sans-serif;line-height:normal}
+#painel button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+#painel button svg,#painel button span{pointer-events:none}
+#painel svg{display:block;flex-shrink:0}
+#painel{position:absolute;inset:0;width:100%;height:100%}
+#world{z-index:0;display:block}
+#world:focus{outline:none}
+#load{
+ --margin:clamp(23px,4.7vw,140px);
+ position:absolute;z-index:5;pointer-events:none;overflow:hidden;
+ background:#0b0f12;transition:opacity .42s ease;isolation:isolate;
+ font-family:Bahnschrift,"Segoe UI",Arial,sans-serif;
+}
+#plates,#plates:after,.plate{position:absolute;inset:0;width:100%;height:100%}
+#plates{z-index:-1;background:#0b0f12}
+#plates:after{content:"";background:
+ linear-gradient(180deg,rgba(5,9,13,.39),transparent 30%,transparent 66%,rgba(4,6,9,.71) 100%),
+ radial-gradient(ellipse 52% 38% at 0% 6%,rgba(8,10,14,.62),transparent)}
+.plate{object-fit:cover;object-position:47% 50%;opacity:0;transition:opacity 1.07s ease;will-change:opacity}
+.plate.visible{opacity:1}
+#load.done{opacity:0}
+.bootBlock,.photoNote{position:absolute;top:calc(6.7vh + env(safe-area-inset-top,0px))}
+.bootBlock{left:var(--margin);display:flex;flex-direction:column;align-items:flex-start}
+.brand{display:inline-flex;color:#fafaf7}
+.brand svg{height:.88em;width:auto}
+#load .brand{width:clamp(188px,min(22.5vw,39vh),525px)}
+#load .brand svg{width:100%;height:auto}
+#load .routeName{letter-spacing:.427em;text-transform:uppercase;font-size:clamp(10px,min(.93vw,1.56vh),21px);font-weight:500;
+ margin:.8em 0 0 .11em;color:#eeeeea;line-height:1}
+.photoNote{right:var(--margin);text-align:right;color:#fff;line-height:1.28}
+#plateName{font-weight:500;font-size:clamp(16px,min(1.43vw,2.4vh),32px)}
+#platePlace{display:block;color:#fffcf0dc;font-size:clamp(13px,min(1.03vw,1.83vh),24px);margin-top:.24em}
+.loadFooter{position:absolute;left:var(--margin);right:var(--margin);bottom:calc(6.4vh + env(safe-area-inset-bottom,0px));display:flex;gap:3vw;align-items:flex-end;justify-content:space-between}
+.loadMeter{width:clamp(225px,23.5vw,520px);margin-left:auto;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.68em 1.3em;font-size:clamp(14px,min(1.12vw,2.18vh),24px)}
+#loadMessage,.loadNumber{margin:0;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.008em}
+#loadMessage{font-weight:380;color:#f5f4ed}
+.loadNumber{counter-reset:progress calc(var(--loaded,.03)*100);font-weight:540}
+.loadNumber:after{content:counter(progress) "%"}
+#bar{grid-column:1/-1;height:2px;background:#ffffff45}
+#bar:after{content:"";display:block;width:100%;height:100%;background:#ffbf42;transform:scaleX(var(--loaded,.03));transition:transform .32s ease;transform-origin:left}
+#load.error .loadMeter{width:min(100%,36em);margin:0}
+#load.error #loadMessage{font-size:17px;font-weight:420;line-height:1.5;color:#ffdf9a}
+#load.error :is(.boarding,#bar,.loadNumber,.photoNote){display:none}
+.boarding,.boarding span{display:flex;justify-content:center;align-items:center}
+.boarding{gap:1.58em;color:#f0f0ef;font-size:clamp(13px,min(1.03vw,1.89vh),22px);font-weight:380}
+.boarding span{gap:.62em}
+.boarding kbd+kbd{margin-left:-.39em}
+.boarding kbd{font-size:.928em;font-weight:520;border-color:#efefeb99;border-radius:.2em}
+@media (pointer:coarse),(max-width:828px){
+ .boarding{display:none}
+ .loadMeter{width:min(350px,100%);margin:0}
+}
+@media (max-width:590px) and (orientation:portrait){
+ #load{--margin:7vw}
+ .photoNote{top:auto;bottom:calc(18vh + env(safe-area-inset-bottom,0px));left:var(--margin);text-align:left}
+ #plates:after{background:linear-gradient(180deg,#04091199,transparent 35%,transparent 56%,#040812c9 94%)}
+ .loadMeter{width:100%}
+ #load .brand{width:53vw}
+ #plateName{font-size:21px}
+ #platePlace{font-size:15px}
+}
+@media(max-height:500px){
+ #load .brand{width:clamp(119px,26vw,190px)}
+ #load .routeName{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ #load,.plate,#bar:after{transition:none}
+}
+/* Instruments sit over a very soft falloff so they stay readable against the sun. */
+#painel{
+ --dial:clamp(164px,min(15.05vw,27.1vh),398px);--map:calc(.893 * var(--dial));
+ --type:clamp(16px,min(1.412vw,2.52vh),34px);--shade:0 1px 3px #01070bc9,0 1px 11px #10181d88;
+ --chrome:#f9fbfc;--accent:#ffd164;
+ z-index:1;isolation:isolate;pointer-events:none;color:var(--chrome);font-variant-numeric:tabular-nums;
+ text-shadow:var(--shade);font-weight:350;
+}
+#painel:before{content:"";position:absolute;inset:0 auto auto 0;width:min(49vw,39em);height:calc(6em + var(--bottom));font-size:var(--type);background:radial-gradient(ellipse at 12% 9%,#07111ac2 0%,#09111882 31%,#09111833 60%,transparent 73%);z-index:-1}
+#painel button{pointer-events:auto}
+.objective{position:absolute;top:var(--bottom);left:var(--edge);font-size:var(--type);display:flex;align-items:flex-start;gap:1.22em;white-space:nowrap;line-height:1.16}
+.routeUnit{position:relative;min-width:11.4em}
+.objectiveTitle{display:flex;align-items:center;gap:1.08em}
+#place,#standing span,#discipline,#units,#driveMode{text-transform:uppercase;letter-spacing:.158em}
+#place,#standing span,#discipline{font-size:.586em;font-weight:450;line-height:1.2;color:#ffffffe3}
+.trackRule{height:1px;flex:1;background:#ffffff4f;min-width:2em}
+#progress{width:100%;height:100%;display:block;background:var(--accent);box-shadow:0 0 4px #ffcd5944;transform:scaleX(0);transform-origin:left center}
+.nextLeg{display:flex;align-items:center;gap:.56em;margin-top:.37em}
+#next{font-weight:380;letter-spacing:.009em}
+.waypoint{width:.9em;height:.9em;color:var(--accent);transform:translateY(-.014em);filter:drop-shadow(0 1px 2px #000b)}
+#remain{margin-left:auto;font-size:.742em;font-weight:360;letter-spacing:.026em;color:#edf2f2f0;padding-left:.52em}
+#standing{border-right:1px solid #ffffff66;padding-right:1.18em;display:grid;gap:.08em}
+#standing strong{font-size:1.51em;font-weight:350}
+#field{font-size:.84em;color:#ffffffcb;margin-left:.32em}
+#now{position:absolute;top:calc(100% + .61em);font-size:.75em;font-weight:380;letter-spacing:.022em;line-height:1.35;color:#ffe1a0;opacity:0;transform:translateY(-3px);transition:transform .28s var(--ease),opacity .26s ease;white-space:normal;width:max-content;max-width:min(53vw,30em)}
+#now.in{opacity:1;transform:none}
+.corner{position:absolute;right:var(--edge);top:var(--bottom);display:flex;gap:1.86em;font-size:var(--type);isolation:isolate;line-height:1}
+.corner:before{content:"";position:absolute;inset:calc(-1 * var(--bottom)) calc(-1 * var(--edge)) -2em -4em;z-index:-1;background:radial-gradient(ellipse at 80% 34%,#06090c63 2%,transparent 67%)}
+.inEvent .corner:before{background:radial-gradient(ellipse at 73% 31%,#06090c98 7%,#06090c55 41%,transparent 70%)}
+.quick{display:flex;align-items:center;gap:.24em;margin-top:-.46em;margin-right:-.45em;height:2.08em;filter:drop-shadow(0 1px 3px #0a1013aa);transition:opacity .28s ease}
+.quick i{height:.84em;width:1px;background:#ffffff73}
+.quick button{display:grid;place-items:center;width:2em;height:2.08em;transition:scale .16s var(--ease),color .16s ease;pointer-events:auto}
+.quick button svg{width:1em;height:1em}
+.quick button:last-of-type svg{width:.91em;height:.91em}
+.quick .tapCamera{display:none}
+@media(hover:hover){.rolling .quick:not(:hover):not(:focus-within){opacity:.61}}
+#timer{display:grid;justify-items:end;font-variant-numeric:tabular-nums;gap:.27em;position:relative}
+#chrono{font-size:1.4em;font-weight:340;letter-spacing:.021em}
+#penalty,#rival{font-size:.71em;font-weight:400;line-height:1.16;white-space:pre;letter-spacing:.016em;color:#ffdd91}
+#penalty:empty,#rival:empty{display:none}
+#rival.ahead{color:#99efda}
+.navigator,.instruments{position:absolute;aspect-ratio:1/1}
+.navigator{width:var(--map);height:var(--map);left:calc(var(--edge)*.87);bottom:calc(var(--bottom)*.83)}
+#map{display:block;width:100%;height:100%}
+.instruments{width:1em;height:1em;bottom:calc(var(--bottom)*.52);right:calc(var(--edge)*.75);font-size:var(--dial);text-align:center;line-height:1;isolation:isolate}
+.instruments:before{content:"";position:absolute;inset:-15%;background:radial-gradient(circle,#080e14a6 0%,#0d131892 30%,#0e121763 45%,transparent 61%);z-index:-1}
+.rpm{position:absolute;inset:0;width:100%;height:100%;font-family:Bahnschrift,"Segoe UI",sans-serif}
+#speed{position:absolute;width:1px;height:1px;white-space:nowrap;clip-path:inset(50%);overflow:hidden}
+#gear,#speedFace,#units,.assists{position:absolute;left:50%;transform:translate(-50%,-50%)}
+#gear{top:29.9%;min-width:1.34em;height:1.28em;padding:.089em .17em 0;font-weight:350;font-size:.093em;border:1px solid #ffffff91;border-radius:.15em;display:grid;place-items:center}
+#speedFace{top:54.3%;width:.644em;height:.29723em;color:#fff;filter:drop-shadow(0 1px 3px #0008)}
+#units{top:73.75%;font-weight:360;font-size:max(.056em,10px);color:#ffffffce;white-space:nowrap}
+.assists{display:flex;align-items:center;justify-content:center;top:89%;width:92%;line-height:1.24;font-size:max(.048em,9px);font-weight:440;letter-spacing:.11em}
+#abs,#tcs{position:absolute;color:#ffcf61;opacity:0;transition:opacity .2s ease}
+#abs{left:10%}#tcs{right:10%}
+#tcs.active,#abs.active{opacity:1;transition:none}
+#driveMode{color:#ffffffdc}
+#signal{position:absolute;top:calc(var(--bottom)*1.24);left:50%;transform:translateX(-50%);font-size:calc(var(--type)*.75);font-weight:450;letter-spacing:.03em;color:#ffd782;white-space:pre;text-shadow:0 1px 3px #000,0 2px 9px #000}
+#signal:empty{display:none}
+.compact .navigator,.compact .rpm,.compact .objectiveTitle,.compact .assists{display:none}
+.compact .instruments{font-size:calc(var(--dial)*.68);right:var(--edge);bottom:var(--bottom)}
+.compact .nextLeg{margin-top:0}
+.compact #gear{top:26%}
+.compact #units{top:78%}
+@media(max-width:980px),(max-height:550px){
+ #painel{--type:14px;--dial:clamp(108px,min(20vw,30vh),174px)}
+ #signal{top:calc(var(--bottom) + 71px)}
+ .objective{gap:.8em}#standing{padding-right:.82em}
+ .quick{font-size:1.13em}
+}
+@media(max-width:590px){
+ .corner{font-size:12px;gap:1em}
+ .objective{gap:.62em}.routeUnit{min-width:9.1em}
+ #standing{padding-right:.62em}
+ .inEvent .objectiveTitle,.inEvent .waypoint{display:none}
+ .inEvent .nextLeg{display:grid;gap:.28em;margin-top:0}
+ .inEvent #remain{margin:0;padding:0}
+ .inEvent #timer{font-size:10px}
+ .inEvent .quick{position:absolute;right:0;top:3.98em}
+ .inEvent #now{left:-3.86em}
+ #painel:before{width:83vw}
+ #signal{font-size:11px}
+}
+@media (max-height:415px){
+ .objective{font-size:12px}.corner{font-size:11px}
+ #painel.inEvent #signal{top:23vh}
+ #painel:not(.inEvent) #signal{top:calc(var(--bottom) + 48px)}
+ #driveMode{font-size:.89em}
+}
+
+
+#gear.sequential{min-width:2.06em;letter-spacing:.025em}
+/* Each control has a gloved-thumb sized hit area. Its drawn face is
+   smaller so that the road stays visible between the controls. */
+#touch{display:none}
+@media (pointer:coarse){
+  #painel:is([data-size]){
+    --u:clamp(48px,min(7.6vw,15vh),82px);
+    --foot:max(13px,min(2.4vw,4.2vh));
+    --safeL:max(env(safe-area-inset-left),var(--foot));
+    --safeR:max(env(safe-area-inset-right),var(--foot));
+    --safeB:max(calc(env(safe-area-inset-bottom) + 3px),var(--foot));
+    --opacity:.88;
+    --edge:max(env(safe-area-inset-left),16px);
+    --bottom:max(calc(env(safe-area-inset-top) + 5px),16px);
+    --dial:clamp(104px,min(17vw,29vh),200px);
+    --map:calc(.89 * var(--dial));
+  }
+  #painel[data-size="0"]{--u:clamp(44px,min(6.7vw,13.3vh),73px)}
+  #painel[data-size="2"]{--u:clamp(52px,min(8.7vw,17.35vh),93px)}
+  #painel[data-contrast="0"]{--opacity:.62}
+  #painel[data-contrast="2"]{--opacity:1}
+  #painel #touch{display:block;color:#fffcf2;isolation:isolate}
+  #touch>div{display:flex;position:absolute;align-items:flex-end;bottom:var(--safeB);gap:clamp(5px,.9vw,13px);line-height:1}
+  #touch .touchSteer{left:var(--safeL)}
+  #touch .touchDrive{right:var(--safeR)}
+  #touch button{
+    width:var(--u);height:var(--u);display:grid;place-items:center;position:relative;
+    background:linear-gradient(168deg,#293137ba,#0a0f14cf);box-shadow:inset 0 0 0 1px #eff4f45c,0 3px 14px #06141b46;
+    border-radius:.8rem;touch-action:none;opacity:var(--opacity);
+    transition:background .12s,box-shadow .12s,opacity .12s,scale .1s;isolation:isolate;
+    -webkit-touch-callout:none;
+  }
+  #touch button.pressed,#touch button:active{
+    color:#fff;opacity:1;background:#151d22e8;box-shadow:inset 0 0 0 1.6px #ffcf69,0 2px 8px #11181436;scale:.976
+  }
+  #touch button[data-hold="left"],#touch button[data-hold="right"]{display:none;height:calc(var(--u)*1.23);width:calc(var(--u)*1.13)}
+  .steerButtons #touch button[data-hold="left"],.steerButtons #touch button[data-hold="right"]{display:grid}
+  .steerButtons #touch .handSlide{display:none}
+  #touch .handSlide{width:calc(var(--u)*2.91);height:calc(var(--u)*1.23);border-radius:calc(var(--u)*.67);position:relative;
+    background:radial-gradient(ellipse at 50% 20%,#2e373aaa,#0c131ac9 70%);scale:1}
+  #touch .handSlide.pressed{scale:1;background:#0a1119c4;box-shadow:inset 0 0 0 1.5px #faf2db99}
+  #touch .handSlide>svg{position:absolute;width:calc(var(--u)*.37);height:calc(var(--u)*.37);stroke-width:2.1;opacity:.92}
+  #touch .handSlide>svg:first-of-type{left:8%}
+  #touch .handSlide>svg:last-of-type{right:8%}
+  .handSlide .meter{width:52%;height:2px;background:#d3d5d745;border-radius:1px}
+  .handSlide .meter i{position:absolute;height:11%;width:2px;left:calc(50% - 1px);background:#ffd878;top:3%;border-radius:2px}
+  #touch .slideGrip{display:grid;place-items:center;position:absolute;z-index:1;aspect-ratio:1;width:calc(var(--u)*.94);
+    background:linear-gradient(155deg,#41494dee,#1d262bfa);box-shadow:inset 0 0 0 1px #f1f3eb7a,0 2px 5px #05090b8a;
+    border-radius:50%;color:#fff;transform:translateX(var(--shift,0)) rotate(var(--twist,0deg));transition:transform .19s var(--ease),color .12s}
+  #touch .pressed .slideGrip{transition:none;background:#ffc345;color:#201c13;box-shadow:0 1px 5px #05090b6e}
+  #touch .slideGrip svg{height:61%;width:61%;stroke-width:1.8}
+  #touch button[data-hold="hand"]{align-self:flex-end;height:max(44px,calc(var(--u)*.83));width:max(44px,calc(var(--u)*.83));border-radius:50%}
+  #touch button.pedal{width:calc(var(--u)*1.18);height:calc(var(--u)*1.34);color:#e0e6ea;overflow:hidden}
+  #touch button[data-hold="throttle"]{width:calc(var(--u)*1.03);height:calc(var(--u)*1.74);color:#ffcd64;
+    background:linear-gradient(163deg,#443713b8,#171913db);box-shadow:inset 0 0 0 1.5px #ffcd649c,0 3px 14px #0c121952}
+  .pedal svg{width:72%;max-height:80%;stroke-width:1.7;stroke-linecap:round}
+  .pedal svg path{stroke-width:2.35}
+  .pedal:before{content:'';position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(0);background:#ec6a53;transition:transform .11s var(--ease);z-index:-1}
+  .pedal[data-hold="throttle"]:before{background:#ffbf39}
+  #touch .pedal.pressed[data-hold]{color:#151712}
+  .pedal.pressed:before{transform:scaleY(var(--travel,1))}
+  #touch .pedal[data-hold="brake"].pressed{box-shadow:inset 0 0 0 1.5px #ff8774}
+  #touch .touchShift{left:50%;transform:translateX(-50%);gap:.5rem}
+  #touch .touchShift button{border-radius:35%;font-size:1.6rem;width:max(44px,calc(var(--u)*.83));height:max(44px,calc(var(--u)*.83))}
+  #painel.leftPedals .touchSteer{right:var(--safeR);left:auto}
+  #painel.leftPedals .touchDrive{left:var(--safeL);right:auto;flex-direction:row-reverse}
+  #painel .instruments,#painel.compact .instruments{bottom:calc(var(--safeB) + var(--u)*1.74 + 6px);right:var(--safeR)}
+  #painel .navigator{bottom:calc(var(--safeB) + var(--u)*1.23 + 9px);left:var(--safeL)}
+  #painel.leftPedals .instruments{bottom:calc(var(--safeB) + var(--u)*1.23 + 9px)}
+  #painel.leftPedals .navigator{bottom:calc(var(--safeB) + var(--u)*1.74 + 6px)}
+  #painel .corner{right:var(--safeR)}
+  #painel .quick{margin-right:0;border-radius:2rem;height:42px;padding:0 4px;gap:0;align-items:center;margin-top:-6px;background:#0e151d75;filter:none}
+  #painel .quick button{height:42px;width:42px;color:#fff}
+  #painel .quick button svg{width:1.18rem;height:1.18rem}
+  #painel .quick button.pressed{color:#ffbf31}
+  #painel .quick i{opacity:.5}
+  #painel .objective{left:var(--safeL)}
+  #painel .objectiveTitle{line-height:1}
+  #painel .nextLeg{margin-top:.31em}
+  #painel #place{font-size:.77em;letter-spacing:.1em}
+  #painel #remain{font-size:.86em}
+  #painel .instruments #gear{font-size:max(12px,.107em)}
+  #painel .assists{font-size:max(.053em,10px)}
+  #painel #signal{font-size:max(13px,.8em);max-width:85vw;white-space:normal;line-height:1.22}
+  #painel .touchDrive, #painel .touchSteer{touch-action:none}
+}
+@media(pointer:coarse) and (max-width:645px){
+  #painel:is([data-size]){--u:clamp(44px,12.7vw,58px);--type:14px}
+  #painel[data-size="0"]{--u:clamp(42px,11vw,49px)}
+  #painel[data-size="2"]{--u:clamp(45px,13.4vw,65px)}
+  #touch .touchShift{bottom:calc(var(--safeB) + 1.85 * var(--u))}
+  #touch>div{gap:.3rem}
+  #painel .quick{margin-right:-5px}
+  #painel .quick button{width:38px}
+  #painel .routeUnit{min-width:0}
+  #painel .nextLeg{gap:.4em}
+  #painel #remain{padding-left:.2em}
+  #painel .trackRule{min-width:1.4em}
+  #painel.inEvent .routeUnit{display:none}
+  #painel.inEvent .quick{top:3.24rem}
+}
+@media(pointer:coarse) and (max-width:358px){
+  #painel:is([data-size]){--u:43px;--type:13px;--foot:10px}
+  #touch button.pedal{width:46px}
+  #touch .handSlide{width:119px}
+  #painel .quick button{width:35px}
+  #painel .quick{margin-right:0;padding-inline:0}
+  #painel .objectiveTitle{gap:.47em}
+}
+@media(pointer:coarse) and (max-height:410px) and (orientation:landscape){
+  #painel:is([data-size]){--type:15px;--dial:clamp(86px,26.8vh,118px)}
+  #painel #signal{top:var(--bottom);font-size:13px;max-width:31vw}
+  #painel.inEvent #timer{font-size:13px}
+  #painel.inEvent .quick{top:3.5rem}
+  #painel .instruments .assists{display:none}
+}
+
+
+@media (pointer:coarse) and (orientation:landscape) and (min-width:540px){
+  #touch .touchShift{bottom:var(--safeB)}
+  #touch .touchShift button{border-radius:12px;width:max(44px,calc(var(--u)*.88))}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:350px){
+  #painel[data-size="2"]{--u:43px}
+  #touch .touchShift{gap:.25rem}
+  #touch .touchShift button{width:42px}
+}
+
+
+/* Damage and repair stay one action. No pointer-capture surface across the road. */
+#painel #signal:not([hidden]){
+  --warning:#ffcd62;display:flex;align-items:center;gap:.72em;justify-content:center;padding:.5em .84em;
+  min-height:44px;background:linear-gradient(112deg,#0d151bf0,#111920c9);
+  box-shadow:inset 2px 0 var(--warning),0 3px 12px #0207072b;border:0;border-radius:2px 6px 6px 2px;
+  color:var(--warning);text-shadow:none;text-align:left;white-space:normal;line-height:1.16;letter-spacing:0;
+  touch-action:manipulation;margin-top:0;font-size:clamp(13px,1.56vmin,16px)
+}
+#painel #signal.severe{--warning:#ff8865}
+#painel #signal .axle{height:2.1em;width:1.54em;flex:none}
+#painel #signal b{display:block;color:white;font-weight:600;letter-spacing:.01em}
+#painel #signal small{display:block;font-size:.88em;color:var(--warning);line-height:1.25;margin-top:.12em}
+#painel #signal:enabled:active{background:#121c24}
+@media (pointer:coarse) and (max-height:430px) and (orientation:landscape){
+  #painel:not(.inEvent) #signal:not([hidden]){top:max(env(safe-area-inset-top),8px);max-width:31vw}
+  #painel.inEvent #signal:not([hidden]){top:calc(var(--bottom) + 52px)}
+}
+@media (pointer:coarse) and (max-width:460px){
+  #painel:not(.inEvent) #signal:not([hidden]){top:calc(var(--bottom) + 86px);min-width:51vw}
+  #painel.inEvent #signal:not([hidden]){top:calc(var(--bottom) + 113px)}
+}
+@media(max-height:360px) and (max-width:670px){
+  #painel #signal:not([hidden]){padding:.32em .52em .32em .69em;gap:.48em;max-width:30vw}
+}
+
+/* O botao de pausa e os pontos da Jogarena ocupam o canto: o relogio e a camera do original descem. */
+#painel .corner{top:calc(var(--c) + 62px);right:var(--d)}
+#painel .corner:before{display:none}
+#painel #timer,#painel .objective{padding:8px 12px;border-radius:12px;background:#0d0a1494;text-shadow:none}
+#painel .objective{top:var(--c);left:var(--e)}
+#painel:before{display:none}
+#painel .now{display:none}
+/* celular em pe: do trecho, so quanto falta; os dois botoes de camera ficam embaixo do relogio */
+@media(pointer:coarse){#painel .quick{height:46px;pointer-events:auto}#painel .quick .tapCamera{display:grid;place-items:center;width:44px;height:44px}}
+@media(pointer:coarse) and (max-width:645px){#painel.inEvent .routeUnit{display:block}#painel .objectiveTitle,#painel .waypoint,#painel #next{display:none}#painel.inEvent .nextLeg{display:block;margin:0}#painel #remain{padding:0;font-size:16px;font-weight:600}#painel .objective{align-items:center;gap:.7em}}
+@media(pointer:coarse) and (orientation:portrait){#recado{top:max(22%,calc(var(--c) + 176px))}}
+/* celular deitado: o recado cabe entre o mapa do trecho e o relogio */
+@media(pointer:coarse) and (orientation:landscape){#recado{top:max(33%,calc(var(--c) + 114px));max-width:calc(100% - 260px)}}
+/* quatro opcoes na pausa: no celular em pe, linhas mais justas para nao rolar */
+@media(max-width:645px) and (orientation:portrait){#pausa#pausa .p-lista>:is(button,a),#pausa#pausa .p-chave{min-height:44px;margin-bottom:0;padding-block:0}}
+/* carro e clima lado a lado no celular: a abertura e o resultado cabem sem rolar */
+@media(max-width:645px) and (orientation:portrait),(max-height:430px){#escolha{grid-template-columns:1fr 1fr}#escolha>div{min-width:0;padding:0;gap:2px;grid-template-columns:44px minmax(0,1fr) 44px}#escolha button{width:44px;height:44px}#percurso{grid-column:1/-1}#escolha>:not(#percurso) p{font-size:0}#escolha>:not(#percurso) strong{font-size:14px;line-height:1.1}}
+@media(max-height:430px){#escolha>div{grid-template-columns:44px minmax(0,1fr) 44px}#escolha>:not(#percurso) strong{font-size:13px}}
+/* celular pequeno deitado: carro e clima trocam por uma seta so, para o nome caber */
+@media(max-height:430px) and (max-width:700px){#escolha>:not(#percurso){grid-template-columns:minmax(0,1fr) 44px}#escolha>:not(#percurso) button:first-of-type{display:none}#escolha>:not(#percurso) strong{font-size:12px}}
+/* tela muito baixa: o relogio sobe para o lado dos pontos, longe do velocimetro */
+@media(pointer:coarse) and (max-height:350px) and (orientation:landscape){#painel .corner{top:var(--c);right:calc(var(--d) + 164px)}}

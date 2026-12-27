@@ -53,6 +53,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'robos-no-subsolo': { craque: 15000,
     doDia: [['robos', 40, 'Destrua 40 robôs'], ['sequencia', 10, 'Destrua 10 robôs em sequência'], ['salas', 5, 'Limpe 5 salas'], ['armas', 1, 'Ache uma arma nova'], ['intactas', 2, 'Limpe 2 salas sem levar dano']],
     missoes: [['salas', 2, 'Limpe 2 salas'], ['robos', 25, 'Destrua 25 robôs'], ['andar', 2, 'Chegue ao andar 2'], ['sequencia', 8, 'Destrua 8 robôs em sequência'], ['armas', 1, 'Ache uma arma nova'], ['intactas', 3, 'Limpe 3 salas sem levar dano'], ['andar', 3, 'Chegue ao andar 3'], ['descarga', 5, 'Acerte 5 robôs com uma Descarga'], ['guardioes', 1, 'Derrote um guardião'], ['andar', 6, 'Chegue ao andar 6']] },
+  'do-lago-ao-farol': { craque: 6500,
+    doDia: [['atras', 1, 'Deixe 1 rival para trás'], ['atras', 2, 'Deixe 2 rivais para trás'], ['limpa', 1, 'Chegue sem bater'], ['rapido', 160, 'Passe de 160 km/h'], ['passadas', 2, 'Faça 2 ultrapassagens']],
+    missoes: [['chegou', 1, 'Chegue ao fim de um trecho'], ['rapido', 140, 'Passe de 140 km/h'], ['passadas', 1, 'Ultrapasse um rival'], ['limpa', 1, 'Chegue sem bater'], ['atras', 2, 'Deixe 2 rivais para trás'], ['rapido', 180, 'Passe de 180 km/h'], ['podio', 1, 'Chegue entre os três primeiros'], ['passadas', 4, 'Faça 4 ultrapassagens'], ['vitoria', 1, 'Vença uma corrida'], ['pontos', 8500, 'Faça 8.500 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

@@ -11,6 +11,7 @@ import { descer } from './descer-bike-na-ladeira.mjs';
 import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
 import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
+import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -38,6 +39,11 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'do-lago-ao-farol': { abrir: abrirLago, cenas: (() => {
+    const c = (cena, foto) => [cenaDoLago, [cena, foto]];
+    return { chegada: c({ percurso: 0, carro: 0, clima: 1, de: 95, quando: 'chegando', mais: 2 }), cabine: c({ percurso: 1, carro: 1, clima: 1, de: 30, camera: 4 }), podio: c({ percurso: 1, carro: 1, clima: 2, de: 40, quando: 'lado', mais: 2, h: 1.2 }), limpa: c({ percurso: 4, carro: 0, clima: 1, de: 70 }),
+      vitoria: c({ percurso: 2, carro: 1, clima: 1, de: 85, quando: 'chegou', mais: 14, h: 1.4 }), chuva: c({ percurso: 3, carro: 0, clima: 3, de: 50, quando: 'atras' }), ouro: c({ percurso: 5, carro: 2, clima: 2, de: 30, quando: 'atras' }), farol: c({ percurso: 5, carro: 1, clima: 2, de: 100, quando: 'chegou', mais: 20 }) };
   })() },
   'robos-no-subsolo': { abrir: abrirRobos, cenas: (() => {
     const c = (cena, ...foto) => [cenaDosRobos, [cena, foto]];

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: em Do Lago ao Farol, a estrada de 24 km vira seis trechos (#246)
+- **Decisão:** a corrida normal e o desafio do dia têm um trecho de 4 km, de uns 2 minutos. A viagem inteira e o passeio sem rivais, como no original, ficam na partida livre.
+- **Motivo:** a estrada inteira leva mais de 10 minutos, tempo demais para uma partida rápida.
+- **Consequência:** os pontos valem igual nos dois casos, com máximo de 10.000. Vencer a viagem inteira dá a conquista mais difícil.
+
 ## 2026-12-27: os jogos adaptados ficam como no original (#244)
 - **Decisão:** jogabilidade, imagens, tiros, inimigos e mortes do original ficam. A adaptação traduz, põe as telas da Jogarena e melhora imagem, desempenho e celular. Vale para os próximos jogos.
 - **Motivo:** o dono não quer versões infantis dos jogos.

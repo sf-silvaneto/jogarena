@@ -283,5 +283,46 @@
       ]
     },
     "essenciais": ["Polegar esquerdo", "Polegar direito", "Botão Rolar", "WASD", "Mouse", "Espaço", "Analógico esquerdo", "Analógico direito", "RT", "A ou LT"]
+  },
+  "do-lago-ao-farol": {
+    "resumo": "Uma estrada de serra e cinco rivais. Largue em último, passe quem puder e chegue inteiro.",
+    "primeira": "Acelere, freie antes das curvas e passe os rivais até a chegada.",
+    "passos": [
+      ["Largue quando quiser.", "A corrida começa quando você acelera."],
+      ["Freie antes da curva.", "Entre devagar e acelere na saída."],
+      ["Passe com espaço.", "Troque de lado antes de encostar no rival."],
+      ["Chegue inteiro.", "Posição, ritmo e direção limpa só valem na chegada."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Volante na tela", "Arraste para virar"],
+        ["Pedal da direita", "Acelera; o do lado freia"],
+        ["Botão redondo", "Freio de mão"],
+        ["Botão da câmera", "Troca a câmera"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["← → ou A D", "Viram o carro"],
+        ["↑ ↓ ou W S", "Aceleram e freiam"],
+        ["Espaço", "Freio de mão"],
+        ["C", "Troca a câmera"],
+        ["Q E", "Olham para os lados"],
+        ["B", "Olha para trás"],
+        ["R", "Conserta e volta à pista"],
+        ["X Z", "Sobem e reduzem a marcha manual"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico", "Vira o carro"],
+        ["RT e LT", "Aceleram e freiam"],
+        ["A", "Freio de mão"],
+        ["Y", "Troca a câmera"],
+        ["X", "Conserta e volta à pista"],
+        ["LB e RB", "Reduzem e sobem a marcha manual"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Volante na tela", "Pedal da direita", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico", "RT e LT"]
   }
 }

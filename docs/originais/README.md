@@ -18,6 +18,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Kart dos Bichos](../jogos/kart-dos-bichos.md) | [Turbo Kart Rally](turbo-kart-rally.md) | `c52aca3` | 2026-12-27 | Não | Não que se saiba: mesma pista, física e sons. Falta comparar em fotos |
 | [Rali na Chuva](../jogos/rali-na-chuva.md) | [Rainline](rainline.md) | `4f2ebce` | 2026-12-27 | Não | Não que se saiba: mesma estrada, chuva, física e sons. Falta comparar em fotos |
 | [Robôs no Subsolo](../jogos/robos-no-subsolo.md) | [Hollowcore](hollowcore.md) | `7d97fb5` | 2026-12-27 | Não | Não que se saiba: mesmas imagens, andares e sons. Falta comparar em fotos |
+| [Do Lago ao Farol](../jogos/do-lago-ao-farol.md) | [Strada](strada.md) | `49c6e86` | 2026-12-27 | Não | Não que se saiba: mesmos carros, estrada e luz. As imagens foram comprimidas de novo |
 
 ## Conferência a cada 7 dias
 
