@@ -80,7 +80,7 @@ As cores ficam no começo de `site/src/site.css`. O teste do site mede o contras
 - **Rubik:** títulos (800), botões e menus (600), no portal e em todas as telas dos jogos.
 - **Atkinson Hyperlegible Next:** textos corridos do portal. Foi feita para quem tem dificuldade de ler: l, I e 1 não se confundem. Não entra nos jogos.
 
-Sobre a arte dos jogos, o texto é branco ou lavanda, nunca creme. Só o placar de Defenda o Fogo usa a letra de pixel do próprio jogo.
+Sobre a arte dos jogos, o texto é branco ou lavanda, nunca creme. O placar de todos os jogos usa a Rubik ou a letra do próprio jogo, sempre lisa.
 
 ## Voz
 

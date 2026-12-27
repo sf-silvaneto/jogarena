@@ -86,7 +86,7 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 | `65-tempo.js` | Tempo de jogo e limite do dia |
 | `66-controle.js` | Controle nas telas de início, pausa e resultado; as setas do teclado vêm de `jogos/comum/menu-de-pausa.ts` |
 | `67-tutorial.js` | Tutorial: o código vem de `jogos/comum/tutorial.ts`, na montagem |
-| `70-pixelfont.js` | Letras (com acentos) e ícones |
+| `70-letras.js` | Letras (Rubik) e ícones do placar, desenhados em código |
 | `72-ui.js` | Painéis, menus, toque, teclado e controle. Pausa se o controle em uso some (nas corridas, `jogos/comum/controle-caiu.ts`) |
 | `80-audio.js` | Sons sintetizados |
 | `90-main.js` | Câmera, laço principal e ajuste de qualidade |
@@ -170,3 +170,4 @@ Hoje a página inicial leva direto a `/jogar/defenda-o-fogo/`, sem `iframe`, ent
 | 2026-12-26 | #123 | Menu de pausa redesenhado ao lado do mapa, com a onda, a meta e volume de 0 a 100% |
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
 | 2026-12-26 | #142 | Oito conquistas com níveis: chefes, abates e ondas sem perder fogo passam a contar |
+| 2026-12-27 | #234 | Imagem nítida no lugar dos pontos grandes, bordas lisas, cores um pouco mais vivas, letra Rubik, ícones novos e placar em vidro escuro. Regras, mapas, monstros e pontos não mudaram |

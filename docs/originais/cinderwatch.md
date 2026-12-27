@@ -17,7 +17,7 @@ Nada até a última conferência.
 | --- | --- |
 | Chão, plantas, clima, monstros e versão do three.js | Código igual ao do original |
 | Torres e monstros | Mesmo código e mesmos números; só os textos mudaram |
-| Nitidez e efeitos de imagem | Iguais, também em 4K |
+| Nitidez e efeitos de imagem | A nossa é mais nítida desde a #234: um ponto desenhado por ponto da tela, sem a grade de pontos grandes. Os efeitos são os mesmos, com menos desfoque |
 | Tempo por quadro | Parecido: de 5 a 7 ms nos dois, no computador do dono |
 | Celular em pé | **Melhor no nosso:** o mapa cabe inteiro e o fogo aparece. No original, na mesma cena, ele fica fora da tela |
 | Neve | As bases escuras se destacam; no original, somem no branco |

@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #234 | Defenda o Fogo com imagem nítida, letras lisas, ícones novos e fotos refeitas |
 | 2026-12-27 | #235 | "Encerrar mesmo?" volta a encerrar no iPhone, em dez jogos |
 | 2026-12-27 | #232 | Placar limpo no Desenhe e Corra, morro fora da pista no Drift na Serra e botão "Sair" curto em todos os jogos |
 | 2026-12-27 | #230 | Drift na Serra, Samurai Saltador, Resgate no Temporal, Desenhe e Corra e Axolote na Tinta também mais nítidos no celular, com bordas suaves e nitidez que cai e volta sozinha |

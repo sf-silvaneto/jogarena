@@ -45,7 +45,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 - Defenda o Fogo: edite `jogos/defenda-o-fogo/src/`. Nunca edite `public/jogar/defenda-o-fogo/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
 - Os arquivos de `jogos/defenda-o-fogo/src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
 - Celular primeiro: teste em 390x844, alvos de toque com 44 px ou mais, e cuide do desempenho em aparelhos simples.
-- Português do Brasil em textos, commits e documentação. Letra nova na tela do jogo precisa existir em `70-pixelfont.js`.
+- Português do Brasil em textos, commits e documentação.
 - Atalhos que mudam a partida só existem com `DEV`. Não os libere na versão publicada.
 - Tudo precisa caber no plano gratuito da Cloudflare. Pergunte antes de adotar algo pago.
 - Jogo, código ou arte de terceiros só entra com licença conferida e aviso em `public/licencas.txt`. O aviso do Cinderwatch e o do three.js não podem sair.
