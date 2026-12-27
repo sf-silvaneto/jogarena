@@ -13,7 +13,7 @@ export interface Aviso { type: string; [k: string]: any }
 
 export class Partida {
   readonly caminho; readonly sim; readonly total: number;
-  resta = DURACAO; quedas = 0; lanternas = 0; seguidos = 0; maiorSequencia = 0; maior = 0; chegou = false; sobra = 0; comecou = false;
+  resta = DURACAO; quedas = 0; lanternas = 0; /** Para as conquistas: cercas cortadas, tambores e pandas em que pulou. */ cercas = 0; tambores = 0; pandas = 0; seguidos = 0; maiorSequencia = 0; maior = 0; chegou = false; sobra = 0; comecou = false;
   private resto = 0; private molhado = 0; private esperou = 0; private piloto_?: Bot;
   private mao = { x: 0, z: 0, hi: false, dash: false, fx: 0, fz: -1 };
   /** `caminho`: o de uma partida anterior, para jogar de novo no mesmo lugar sem montar o cenario outra vez. */
@@ -45,8 +45,9 @@ export class Partida {
       if (c) { this.guiar({ ...c, corte }); s.step(PASSO, this.mao); if (corte && s.d) corte = false; }
       else s.step(PASSO, (this.piloto_ ??= new Bot(s)).update(PASSO));
       for (const e of s.events.splice(0) as Aviso[]) {
-        if (e.type === 'land') { const n = e.q.i as number; e.novo = n > this.maior; if (e.novo) { this.seguidos += n - this.maior; this.maior = n; this.maiorSequencia = Math.max(this.maiorSequencia, this.seguidos); e.ponto = n % RETORNO === 0; } }
+        if (e.type === 'land') { const n = e.q.i as number; if (e.q.kind === 'panda') this.pandas++; else if (e.q.kind === 'drum') this.tambores++; e.novo = n > this.maior; if (e.novo) { this.seguidos += n - this.maior; this.maior = n; this.maiorSequencia = Math.max(this.maiorSequencia, this.seguidos); e.ponto = n % RETORNO === 0; } }
         else if (e.type === 'lantern') this.lanternas++;
+        else if (e.type === 'gate') this.cercas++;
         else if (e.type === 'dead') { this.quedas++; this.seguidos = 0; }
         else if (e.type === 'win') { this.seguidos += this.total - this.maior; this.maiorSequencia = Math.max(this.maiorSequencia, this.seguidos); this.maior = this.total; this.sobra = Math.floor(this.resta); this.chegou = true; }
         fora.push(e);

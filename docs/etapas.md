@@ -28,6 +28,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Nono jogo: Bike na Ladeira, no ar (#193)
 - [x] Décimo jogo: Rasante na Montanha, no ar (#195)
 - [x] Imagem mais nítida no celular em Bike, Neve e Rasante, e no molde (#228)
+- [x] Conquistas e prêmios com a cara de cada jogo (#238)
 - [x] Defenda o Fogo mais bonito, sem mudar as regras (#234)
 - [x] Encerrar partida confirma no iPhone (#235)
 - [x] Placar limpo no Desenhe e Corra, morro fora da pista na Serra e botão Sair (#232)

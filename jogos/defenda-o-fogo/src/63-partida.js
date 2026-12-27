@@ -10,7 +10,7 @@ function sortearSemente() { return HASH.seed ? +HASH.seed : 1 + Math.floor(Math.
 // Desafio do dia: muda a meia-noite de Brasilia. A mesma conta existe em site/src/desafio.ts.
 function sementeDoDia() { return Math.floor((Date.now() - 3 * 3600000) / 86400000); }
 const META = Math.min(999, Math.max(0, Math.floor(+HASH.meta) || 0));
-const feitosDaPartida = () => ({ chefes: G.chefes, abates: G.slain, limpas: G.limpas });
+const feitosDaPartida = () => ({ chefes: G.chefes, abates: G.slain, limpas: G.limpas, voadores: G.voadores || 0, torres: G.tipos ? G.tipos.size : 0, maximas: G.maximas || 0 });
 let missoes = null;
 /** Confere as estrelas do dia ou as missoes. O recado e curto porque a letra em pixel e larga; o nome da missao aparece na pausa e no resultado. */
 function verMissoes(fim) {
@@ -26,7 +26,7 @@ function guardarDesafio(r) {
 function deOutroDia() { const s = +HASH.seed, hoje = sementeDoDia(); return s < hoje && s > hoje - 400; }
 function iniciarPartida() {
   if (G.phase !== 'crumble' && G.phase !== 'rise') startCrumble();
-  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false; G.chefes = G.limpas = 0; G.vazou = false;
+  G.demo = false; G.paused = false; G.speed = 1; G.slowmo = 0; G.level = 0; G.press = 1; G.advance = false; G.slain = 0; G.novoRecorde = false; G.seen = {}; G.ultima = null; G.encerrou = false; G.chefes = G.limpas = G.voadores = G.maximas = 0; G.tipos = new Set(); G.vazou = false;
   G.album = { novas: [] }; G.semente = sortearSemente(); G.boardSeed = G.semente; G.boardIndex = 0; BIOME.start = G.semente % BIOMES.length;
   G.lives = G.maxLives; G.gold = 300; UI.novaPartida(); G.k = 0;
   G.inicioMs = Date.now(); G.doDia = G.semente === sementeDoDia(); // vale o dia em que a partida comecou

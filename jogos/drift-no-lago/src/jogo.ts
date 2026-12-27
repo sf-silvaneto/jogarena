@@ -16,7 +16,11 @@ import { readout, updateInstruments } from './instruments.ts'
 import { harbourMirror } from './lake.ts'
 import { filmFormat, lens } from './lens.ts'
 import { valley } from './light.ts'
-import { at, frame, lookoutDistance, meters } from './map.ts'
+import { at, bridges, frame, length, lookoutDistance, meters, nearby, views, wrap } from './map.ts'
+import { FeitosDoDrift } from '../../comum/feitos-do-drift.ts'
+
+/** A alameda das cerejeiras, a "Cherry lane" do original. */
+const alameda = nearby(views[7]![1], views[7]![2]).s
 import { bed, carShadow } from './materials.ts'
 import { cameraDaPista, Gravacao, type Placar } from './replay.ts'
 import { renderScale } from './resolution.ts'
@@ -88,12 +92,13 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
 
   // --- corrida
   /** Para as conquistas: o maior multiplicador e se o carro encostou ou voltou para a pista. */
-  let maiorCombo = 1, bateu = false
+  let maiorCombo = 1, bateu = false, extras = new FeitosDoDrift()
   function zerar(s = largada) {
     car = spawn(s)
     previous = { ...car }
     lap = new Lap(s)
     maiorCombo = 1
+    extras = new FeitosDoDrift()
     bateu = false
     gravacao = new Gravacao()
     elapsed = giro = 0
@@ -135,6 +140,8 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     const antes = previous = { ...car }, hit = drive(car, input)
     lap.advance(car, hit)
     maiorCombo = Math.max(maiorCombo, lap.combo)
+    const perto = (s: number, meio: number) => Math.abs(wrap(car.s - s + length / 2) - length / 2) < meio
+    extras.passo({ angulo: driftAngle(car), metros: lap.distance, combo: lap.combo, nitro: car.nitroTicks > 0, bateu: hit || !!car.recovered, ponte: bridges.some(b => perto(b.s, b.half)), lugar: perto(alameda, 90) })
     bateu ||= hit || !!car.recovered
     gravacao.gravar(antes, input, placar)
     if (car.recovered) { previous = { ...car }; dust.clear() }
@@ -147,7 +154,7 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     painel()
   }
   const placar = (): Placar => ({ pontos: lap.result.points, combo: lap.combo, metros: lap.result.distance, andou: lap.progress, ms: lap.result.ms })
-  const feitos = () => ({ volta: Number(lap.finished), combo: maiorCombo, metros: lap.result.distance, limpa: lap.finished && !bateu ? lap.result.points : 0 })
+  const feitos = () => ({ volta: Number(lap.finished), combo: maiorCombo, metros: lap.result.distance, ...extras.ver(), limpa: lap.finished && !bateu ? lap.result.points : 0 })
   function painel(r = placar()) {
     if (fase === 'corrida' && lap.ticks) { const m = missoes.ver(lap.result.points, feitos); if (m) mostrarAvisoDoTempo(m) }
     readout($('points'), numero(r.pontos))

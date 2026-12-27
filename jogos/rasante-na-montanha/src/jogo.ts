@@ -122,7 +122,7 @@ async function comecar() {
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [], venceu = false;
   /** O que as conquistas, as estrelas e as missoes medem. */
-  const feitos = () => ({ aros: partida.pegas, giros: partida.giros, rasante: Math.floor(partida.metrosRente), limpo: partida.chegou && !partida.quedas ? partida.pegas : 0 });
+  const feitos = () => ({ aros: partida.pegas, giros: partida.giros, rasante: Math.floor(partida.metrosRente), rente: Math.floor(partida.maiorRente), chegou: Number(partida.chegou), agulhas: partida.chegou && partida.caminho === 2 ? partida.pegas : 0, limpo: partida.chegou && !partida.quedas ? partida.pegas : 0 });
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
   function guardarPontos() {
     const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }

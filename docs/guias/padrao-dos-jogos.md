@@ -145,17 +145,22 @@ Solte todos os comandos ao pausar ou trocar de aba, para nada continuar apertado
 
 **Conquistas**, em `CONQUISTAS` (`jogos/comum/album.ts`)
 
+São **oito por jogo**:
+
 | Nível | Quantas | Referência |
 | --- | --- | --- |
-| Fácil | 1 ou 2 | Sai no primeiro dia |
+| Fácil | 2 | Sai no primeiro dia |
 | Média | 2 | Alguns dias jogando |
-| Difícil | 2 ou 3 | Pede treino |
+| Difícil | 3 | Pede treino |
 | Lendária | 1 | Poucos conseguem, mas alguém já chegou perto |
 
-- Cerca de metade, e nunca menos de três, mede **habilidade**, e não só pontos: "uma volta sem bater", "três chefes". O jogo conta o feito e passa a `registrar('<id>', valor, dia, { feito: n })`.
-- O texto diz exatamente o que fazer e nunca muda de regra depois de publicado.
-- Cada conquista ganha um desenho em `ferramentas/imagens/desenhar-conquistas.mjs` e **uma peça nova** em `jogos/comum/avatar.ts`, desenhada em `site/src/pecas.tsx`. Peça difícil vem de conquista difícil.
+- **Feito do jogo, e não número:** só uma, a `<id>-ouro`, é de pontos. As outras pedem algo que só existe naquele jogo, como derrubar um chefe, cruzar a ponte de lado ou passar rente ao morro. Se o texto serviria para outro jogo, está fraco.
+- O jogo conta o feito e passa a `registrar('<id>', valor, dia, { feito: n })`. O texto diz exatamente o que fazer e nunca muda de regra depois de publicado.
+- **Imagem:** uma cena real do jogo no momento do feito, tirada por `ferramentas/imagens/cenas-conquistas.mjs`, em `public/img/conquistas/<id>.webp` (400x400). Nada de medalha genérica. Só as conquistas gerais são desenho, em `desenhar-conquistas.mjs`.
+- **Prêmios:** formam um conjunto do jogo, em `jogos/comum/avatar.ts`: fundo, enfeite e moldura no mesmo tema, desenhados em `site/src/pecas.tsx`. A lendária dá também o **personagem** do jogo, em `PERSONAGENS`, desenhado em `ferramentas/imagens/desenhar-personagens.mjs`.
 - Jogo que não abre no celular: a peça também sai vencendo desafios do dia (`ou`), para ninguém depender de computador.
+- Antes de publicar, jogue ou simule até ganhar cada uma: feito que o jogo não conta não aparece em teste de texto.
+- **Aposentar:** conquista que sai vai para `APOSENTADAS`, no mesmo arquivo. Quem já ganhou não perde a peça.
 - Nunca troque um `id` publicado: ele está guardado nos aparelhos.
 
 ## 6. Ranking
@@ -311,7 +316,7 @@ Também precisam de atenção, mas o teste não cobra um por um:
 - `site/src/paginas/<Nome>.tsx`: a página, que o molde deixa em `jogos/<id>/Pagina.tsx`, com uma linha em `site/src/paginas.ts` (sem ela, a montagem para)
 - `servidor/ranking.ts`: o resultado impossível, em `suspeita`
 - `jogos/comum/conforto.ts`: a opção da pausa que mexe com luz ou movimento, em `DOS_JOGOS`
-- `jogos/comum/avatar.ts`, `site/src/pecas.tsx` e `ferramentas/imagens/desenhar-conquistas.mjs`: uma peça e um desenho por conquista (`testar-album.mjs` cobra)
+- `jogos/comum/avatar.ts`, `site/src/pecas.tsx`, `ferramentas/imagens/cenas-conquistas.mjs` e `desenhar-personagens.mjs`: uma peça e uma cena por conquista, e o personagem da lendária (`testar-album.mjs` cobra)
 - `public/licencas.txt` e `docs/originais/`
 - `CLAUDE.md`: o jogo e a regra de onde editar
 

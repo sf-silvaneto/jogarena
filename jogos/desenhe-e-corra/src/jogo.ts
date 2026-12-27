@@ -108,10 +108,10 @@ function comecar() {
   // --- partida
   const missoes = criarMissoes(ID, DIA);
   const ranking = criarRanking(ID, $('ganhou'));
-  let esperando = false, limpa = true, propria = false;
+  let esperando = false, limpa = true, propria = false, passados = 0, lugarAntes = 0;
   /** O que se repete a cada largada, inclusive ao recomecar. */
   function largada() {
-    vale = DIA > 0 && DIA === diaDeHoje(); fase = 'corrida'; pausado = false; limpa = true; falaEm = t + 14;
+    vale = DIA > 0 && DIA === diaDeHoje(); fase = 'corrida'; pausado = false; limpa = true; passados = lugarAntes = 0; falaEm = t + 14;
     comecou(ID); missoes.comecar(); contarJogada(ID); ranking.comecar(DIA); if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     mostrarTelas(); (document.activeElement as HTMLElement | null)?.blur();
   }
@@ -143,7 +143,8 @@ function comecar() {
     const eu = r.state[0]!, p = pontosDaCorrida(r, referencia(r.track)), n = p.total, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }
     // Os feitos que as conquistas medem (o "mede" de jogos/comum/album.ts) vao no ultimo argumento. So valem na bandeirada.
     const fim = eu.finished, ganhou = fim && p.rivais === 7, ritmo = sheet.settings.pace;
-    const feitos = { chegou: Number(fim), rivais: fim ? p.rivais : 0, propria: Number(fim && propria), ponte: Number(fim && r.track.bridges.length > 0), limpa: Number(fim && limpa && !eu.penalty), venceu: Number(ganhou), craque: Number(ganhou && ritmo === 'ace') };
+    const feitos = { chegou: Number(fim), rivais: fim ? p.rivais : 0, propria: Number(fim && propria), ponte: Number(fim && r.track.bridges.length > 0), limpa: Number(fim && limpa && !eu.penalty), venceu: Number(ganhou), craque: Number(ganhou && ritmo === 'ace'),
+      passados, maisRapida: Number(fim && eu.bestLap > 0 && r.state.every((c, i) => !i || !c.bestLap || c.bestLap >= eu.bestLap)) };
     const premio = registrar(ID, n, vale ? DIA : null, feitos); missoes.ver(n, () => feitos, true);
     ganhas = premio.novas = [...ganhas, ...premio.novas]; return { ...p, n, novo, premio, fim, lugar: eu.pos, volta: eu.bestLap || eu.voltaSuja, suja: !eu.bestLap && eu.voltaSuja > 0 };
   }
@@ -246,6 +247,7 @@ function comecar() {
     }
     if (fase === 'corrida') { const r = jogo?.corrida, eu = r?.state[0]; if (eu && jogo!.phase === 'race') {
       if (eu.offTrack) limpa = false;
+      { if (lugarAntes > eu.pos) passados += lugarAntes - eu.pos; lugarAntes = eu.pos; }
       // O que so esta desenhado tambem e dito, com pausa entre as frases, para quem usa leitor de tela.
       if (t > falaEm) { falaEm = t + 14; $('falado').textContent = `Você está em ${eu.pos}º. ${valor(pontosAgora(r!, referencia(r!.track)))}`; }
     } }

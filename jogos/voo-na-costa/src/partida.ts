@@ -2,7 +2,7 @@
 // Vale a melhor etapa, para o recorde e o ranking compararem sempre a mesma coisa.
 import { aircraft, distance, Flight, gates, regionAt, step, total } from './motor/flight.js';
 
-export const AROS = 12, POR_ARO = 100, NO_CENTRO = 50, RAPIDEZ = 1000;
+export const AROS = 12, POR_ARO = 100, NO_CENTRO = 50, RAPIDEZ = 1000, /** Metros do chao ou da agua que contam como voo baixo. */ BAIXO = 25;
 /** O maximo de uma etapa: todos os aros no centro e no menor tempo que conta. */
 export const TETO = AROS * (POR_ARO + NO_CENTRO) + RAPIDEZ;
 export type Ceu = 'clear' | 'gold' | 'dusk' | 'haze';
@@ -35,6 +35,7 @@ export class Partida {
   /** Pontos das etapas prontas. */ readonly feitas: number[] = [];
   passou = 0; centros = 0; seguidos = 0; maiorSeguidos = 0; batidas = 0; perdidos = 0; private inicioDaEtapa = 0; private resto = 0; private avisos: Aviso[] = [];
   /** Os feitos da melhor etapa, para as conquistas. */ melhorEtapa = { centros: 0, limpa: false };
+  /** Mais segundos seguidos voando baixo, e aros da melhor etapa com o jato. */ baixo = 0; jato = 0; private rente = 0;
   private batidasNaEtapa = 0; private perdidosNaEtapa = 0; acabou = false;
   constructor(plano: Plano, chao: (x: number, z: number) => number, obstaculos: unknown, arvores: unknown) {
     this.plano = plano;
@@ -52,6 +53,7 @@ export class Partida {
     else if (regionAt(v.index) !== regionAt(v.index - 1)) this.avisos.push({ tipo: 'lugar', nome: String(regionAt(v.index)) });
   }
   private fecharEtapa() {
+    if (this.plano.aviao === 'vector') this.jato = Math.max(this.jato, this.passou);
     const p = this.agora + this.rapidez(); if (!this.feitas.length || p > Math.max(...this.feitas)) this.melhorEtapa = { centros: this.centros, limpa: !this.batidasNaEtapa && !this.perdidosNaEtapa };
     this.feitas.push(p); this.avisos.push({ tipo: 'etapa', numero: this.feitas.length, pontos: p });
     if (this.voo.finished) { this.acabou = true; return; }
@@ -73,7 +75,10 @@ export class Partida {
   get aro() { return (this.voo.index - this.plano.inicio) % AROS + 1; }
   get etapa() { return Math.min(this.plano.etapas, this.feitas.length + 1); }
   passo(dt: number, c: Comando): Aviso[] {
-    this.resto += dt; while (this.resto >= step && !this.acabou) { this.voo.advance(step, c); this.resto -= step; }
+    this.resto += dt; while (this.resto >= step && !this.acabou) {
+      this.voo.advance(step, c); this.resto -= step;
+      this.rente = this.voo.recovery > 0 || this.voo.clearance > BAIXO ? 0 : this.rente + step; this.baixo = Math.max(this.baixo, this.rente);
+    }
     const l = this.avisos; this.avisos = []; return l;
   }
 }

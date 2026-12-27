@@ -171,3 +171,4 @@ Hoje a página inicial leva direto a `/jogar/defenda-o-fogo/`, sem `iframe`, ent
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
 | 2026-12-26 | #142 | Oito conquistas com níveis: chefes, abates e ondas sem perder fogo passam a contar |
 | 2026-12-27 | #234 | Imagem nítida no lugar dos pontos grandes, bordas lisas, cores um pouco mais vivas, letra Rubik, ícones novos e placar em vidro escuro. Regras, mapas, monstros e pontos não mudaram |
+| 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: Rei Enterrado |

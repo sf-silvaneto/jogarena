@@ -141,7 +141,7 @@ async function comecar() {
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [], venceu = false, festa = 0;
   /** O que as conquistas, as estrelas e as missoes medem. */
-  const feitos = () => ({ centros: partida.melhorEtapa.centros, limpa: partida.melhorEtapa.limpa ? 1 : 0, percurso: !DIA && partida.acabou ? 1 : 0, seguidos: partida.maiorSeguidos });
+  const feitos = () => ({ centros: partida.melhorEtapa.centros, limpa: partida.melhorEtapa.limpa ? 1 : 0, percurso: !DIA && partida.acabou ? 1 : 0, seguidos: partida.maiorSeguidos, baixo: Math.floor(partida.baixo), jato: partida.jato });
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
   function guardarPontos() {
     const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }

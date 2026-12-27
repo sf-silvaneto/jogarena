@@ -12,7 +12,7 @@ import { Recado, type Tom } from './Recado';
 
 const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const SEM_GUARDAR = 'Este navegador não deixou guardar. Saia do modo anônimo e tente de novo.';
-const TITULOS: Record<Parte, string> = { bicho: 'Bicho', fundo: 'Fundo', enfeite: 'Enfeite', moldura: 'Moldura' };
+const TITULOS: Record<Parte, string> = { bicho: 'Personagem', fundo: 'Fundo', enfeite: 'Enfeite', moldura: 'Moldura' };
 function guardar(pares: Record<string, string>): boolean {
   try { for (const [k, v] of Object.entries(pares)) localStorage.setItem(k, v); } catch { return false; }
   window.dispatchEvent(new Event('jogarena:guardado'));
@@ -122,7 +122,7 @@ export function EditorAvatar() {
         {faltam.length > 0 && <><h4>Para ganhar</h4><p className="miudo">Toque em uma para ver como fica e como ganhar.</p><ul className="pecas" role="list">{faltam.map(x => botao(x, true))}</ul></>}
       </div>
       {prova && <Provando peca={prova} valor={fecharAvatar({ ...avatar, [parte]: prova.id })} fechar={() => setProva(null)} />}
-      <p className="miudo">Cada <a href="/cartas/#conquistas">conquista</a> dá uma peça, e cada desafio do dia, um bicho. As outras já vêm liberadas. Nenhuma peça é vendida nem ganha por sorte: “Sortear avatar” só mistura as que você já tem. O avatar é salvo assim que muda.</p>
+      <p className="miudo">Cada <a href="/cartas/#conquistas">conquista</a> dá uma peça do tema do jogo, e a lendária, também o personagem dele. Cada desafio do dia dá um bicho. As outras já vêm liberadas. Nenhuma peça é vendida nem ganha por sorte: “Sortear avatar” só mistura as que você já tem. O avatar é salvo assim que muda.</p>
     </section>
   );
 }

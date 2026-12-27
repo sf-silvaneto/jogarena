@@ -110,3 +110,4 @@ O teste é `ferramentas/testar/testar-desenhe-e-corra.mjs`; com números no fim,
 | 2026-12-27 | #230 | Imagem mais nítida no celular (até 780x1688 em tela de 390x844); a nitidez também volta a subir em tela de 60 Hz |
 | 2026-12-27 | #222 | O programa que desenha a torcida (`motor/world/people.ts`) chama `body()` em um lugar só: a página parava por até 7 segundos antes da corrida, e agora leva menos de 1. O desenho é o mesmo |
 | 2026-12-26 | #181 | Fases 0 a 5 e testes automáticos: o jogo completo. O dono liberou para o site principal |
+| 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: lápis corredor |

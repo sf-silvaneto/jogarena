@@ -104,3 +104,4 @@ Em `jogos/voo-na-costa/src/`:
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-26 | #189 | Fases 0 a 5 e testes automáticos: o jogo completo |
+| 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: aviadora |

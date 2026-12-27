@@ -8,7 +8,8 @@ import { criarEfeitos } from './efeitos.ts';
 import { criarMundo } from './mundo.ts';
 import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
-import { at, clamp, frame, length, meters, roadProfile, smooth, wrap } from './nucleo/map.ts';
+import { at, bridges, clamp, frame, length, meters, roadProfile, smooth, wrap } from './nucleo/map.ts';
+import { FeitosDoDrift } from '../../comum/feitos-do-drift.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { ligarSom, passoNoVolume } from '../../comum/som-geral.ts';
@@ -111,16 +112,16 @@ function comecar() {
   }
 
   // --- partida
-  function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
+  function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; extras = new FeitosDoDrift(); ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
     zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('drift-na-serra'); missoes.comecar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('drift-na-serra'); ranking.comecar(DIA); parado = 0; andou = false; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
-  const missoes = criarMissoes('drift-na-serra', DIA), feitos = () => ({ volta: Number(volta.finished), combo: maiorCombo, metros: volta.result.distance });
+  const missoes = criarMissoes('drift-na-serra', DIA), feitos = () => ({ volta: Number(volta.finished), combo: maiorCombo, metros: volta.result.distance, ...extras.ver() });
   const ranking = criarRanking('drift-na-serra', $('ganhou'));
-  let parado = 0, andou = false, ultimoNumero = 0, vale = false, maiorCombo = 1;
+  let parado = 0, andou = false, ultimoNumero = 0, vale = false, maiorCombo = 1, extras = new FeitosDoDrift();
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('drift-na-serra', META ? META + 1 : DESAFIO.meta)}`;
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [];
@@ -230,7 +231,7 @@ function comecar() {
     if (fase === 'corrida') {
       const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i);
       // O relogio espera a pessoa acelerar: quem ainda esta lendo os comandos nao perde tempo.
-      andou ||= Number(i.throttle) > 0 || Math.abs(car.forward) > .5; if (andou) volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); comentar();
+      andou ||= Number(i.throttle) > 0 || Math.abs(car.forward) > .5; if (andou) volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); if (andou) extras.passo({ angulo: driftAngle(car), metros: volta.distance, combo: volta.combo, nitro: car.nitroTicks > 0, bateu: !!bateu, ponte: bridges.some(b => Math.abs(wrap(car.s - b.s + length / 2) - length / 2) < b.half) }); comentar();
       // Quem nao sabe como andar ve a tecla, e nao so o relogio correndo.
       parado = Math.abs(car.forward) < .5 && !Number(i.throttle) ? parado + step : 0; if (parado > (andou ? 4 : 1)) { parado = -6; recado(cmd.temControle ? 'Aperte o gatilho direito para acelerar' : 'Segure ↑ ou W para acelerar', 3); }
       if (car.recovered) recado('Era para o outro lado', 1.6);
@@ -284,7 +285,7 @@ function comecar() {
   if (TESTE) Object.assign(window, { __serra: {
     avancar, desenhar, ir(s: number) { zerar(s); car.forward = 18; },
     /** Corre sozinho, com ou sem derrapar, pelo mesmo caminho de quem joga. */
-    robo(seg: number, derrapar = false) { cmd.entrada = () => robo(derrapar); for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); },
+    robo(seg: number, derrapar = false, nitro = false) { cmd.entrada = () => ({ ...robo(derrapar), nitro }); for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); },
     estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, nivel: nitidez.nivel, toque: cmd.toque, quadros: pintor.info.render.frame, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
     foto(giro: number, dist: number, alt: number, mira: number, lado: number) { desenhar(1 / 60); const v = car, a = v.yaw + giro, y = carro.raiz.position.y; cam.position.set(v.x + Math.sin(a) * dist, y + alt, v.z - Math.cos(a) * dist); cam.up.set(0, 1, 0); cam.lookAt(v.x - Math.cos(a) * lado, y + mira, v.z - Math.sin(a) * lado); cam.updateProjectionMatrix(); mundo.atualizar(cam.position, 0, 900); pintor.render(cena, cam); },
     /** O chao tapa o carro, visto da camera? Confere a volta inteira, de tantos em tantos metros. */
@@ -299,6 +300,8 @@ function comecar() {
       for (let s = 0; s < length; s += cada) { const { p, right } = frame(s); for (let l = -7; l <= 7; l += 2) { raio.set(de.set(p.x + right.x * l, p.y + 60, p.z + right.z * l), baixo); const t = raio.intersectObjects(mundo.terrenos, false)[0]; if (t && t.point.y > p.y + roadProfile(wrap(s), l) + .01) { ruins.push(Math.round(s)); break; } } }
       return ruins;
     },
+    /** Para as fotos: o nitro aceso. */
+    turbo() { car.nitroTicks = 40; },
     /** Sem piloto e sem comando: o carro para. */
     solto() { cmd.entrada = () => ({ steer: 0, throttle: 0, brake: 0, nitro: false, handbrake: false }); },
     ligarGuia(derrapar: boolean) { cmd.entrada = () => robo(derrapar); },
