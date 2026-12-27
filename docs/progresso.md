@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #216 | Favoritos: coração vermelho, jogo sobe na hora e aviso com Desfazer |
 | 2026-12-27 | #214 | Álbum com descrições de três frases, gênero e recorde em cor e aparelhos sobre a foto; listas com os dez primeiros |
 | 2026-12-27 | #212 | A imagem do jogo no álbum abre a página dele; só o botão abre a partida |
 | 2026-12-27 | #210 | Surfe e Ladeira, que estavam como "Em breve", saem da página inicial |
