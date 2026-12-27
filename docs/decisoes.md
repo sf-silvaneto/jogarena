@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: telas dos jogos em escuro transparente, controles menores e neutros (#206)
+- **Decisão:** abertura, tutorial, pausa e resultado usam o mesmo fundo quase preto e transparente em todos os jogos, no lugar da cor cheia de cada um. Durante a partida, o placar e os botões de toque usam o mesmo tom, com desenho branco; botão apertado fica branco. O amarelo fica para os recados e os ícones do que se junta. No celular, o manche passa de 132 para 104 px e os botões redondos, de 96 para 76 px.
+- **Motivo:** a cor cheia brigava com o cenário em vários jogos, e os controles tapavam um terço da largura do celular.
+- **Consequência:** a cor de cada jogo continua na página dele e no carregamento. A área que responde ao dedo no manche não mudou: vale o lado esquerdo inteiro. O Defenda o Fogo mantém os botões em pixel, que já eram neutros. Substitui a parte de cor do menu de pausa de #123.
+
 ## 2026-12-27: Esc sai da abertura, som começa em 50% e álbum só com ícones (#204)
 - **Decisão:** em todos os jogos, o Esc na abertura e no resultado volta para a Jogarena. O volume de 0 a 100% aparece também na abertura e começa em 50%. O álbum perde os números, mostra só o desenho dos aparelhos e ganha trailer ao passar o mouse. Na página do jogo, o peso é só o símbolo e o número.
 - **Motivo:** pedido do dono. Os vídeos também paravam quase um segundo no começo, porque o gravador do navegador perdia quadros.

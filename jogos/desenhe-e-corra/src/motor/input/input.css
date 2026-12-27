@@ -8,8 +8,8 @@
 .pp-t-wheel.is-on { opacity: 1; }
 .pp-t-wheel i { position: absolute; left: 50px; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--sheet); }
 .pp-t-right { right: 0; bottom: 0; top: 34%; width: 34%; min-width: 150px; padding: 0 var(--mr) var(--mb) 0; pointer-events: auto; touch-action: none; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 8px; }
-.pp-t-pad { position: relative; width: 104px; min-height: 88px; border: 2px solid #fff; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .35), inset 0 0 0 1px rgb(0 0 0 / .25); }
-.pp-t-gas { height: min(136px, 34vh); } .pp-t-stop { height: 88px; }
+.pp-t-pad { position: relative; width: 92px; min-height: 76px; border: 2px solid #fff; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .35), inset 0 0 0 1px rgb(0 0 0 / .25); }
+.pp-t-gas { height: min(116px, 30vh); } .pp-t-stop { height: 76px; }
 .pp-t-pad i { position: absolute; inset: 0; background: var(--sheet); transform: scaleY(0); transform-origin: bottom; }
 .pp-t-stop i { transform-origin: top; }
 .pp-t-pad span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: var(--label); color: #fff; mix-blend-mode: difference; }

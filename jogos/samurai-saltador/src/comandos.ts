@@ -2,14 +2,14 @@
 // Os botoes do controle nos menus tambem saem daqui.
 const TECLAS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyJ', 'KeyK']), CORTE = new Set(['ShiftLeft', 'ShiftRight', 'KeyJ', 'KeyK']);
 /** Quem aperta um pouco antes de tocar no bambu tambem acerta: o pedido espera este tempo. */
-const ESPERA_PULO = .16, ESPERA_CORTE = .14, RAIO = 52;
+const ESPERA_PULO = .16, ESPERA_CORTE = .14, RAIO = 52, DESENHO = 32; // o dedo anda RAIO; a bolinha anda menos, para caber no circulo
 export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean; lado: number }
 
 export function criarComandos(jogando: () => boolean) {
   const $ = (id: string) => document.getElementById(id)!, manche = $('manche'), bola = $('bola'), pulo = $('pulo'), corte = $('corte');
   const teclas = new Set<string>(); let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, dedo = -1, x0 = 0, y0 = 0, dx = 0, dy = 0, puloAte = 0, corteAte = 0, segura = false, antesCorte = false;
   const agora = () => performance.now() / 1000;
-  const pintar = () => { bola.style.transform = `translate(${dx * RAIO}px,${dy * RAIO}px)`; manche.classList.toggle('aceso', dedo >= 0); pulo.classList.toggle('aceso', segura); };
+  const pintar = () => { bola.style.transform = `translate(${dx * DESENHO}px,${dy * DESENHO}px)`; manche.classList.toggle('aceso', dedo >= 0); pulo.classList.toggle('aceso', segura); };
   const soltar = () => { teclas.clear(); dedo = -1; dx = dy = 0; puloAte = corteAte = 0; segura = false; pintar(); };
   addEventListener('keydown', e => {
     if (!TECLAS.has(e.code)) return; tocou = false; if (!jogando() || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (e.repeat) return;

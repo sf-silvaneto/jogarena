@@ -8,12 +8,12 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 h1,.placar strong,.painel strong,#recado,#combo{font-weight:800;letter-spacing:-.02em}
 
 /* durante a corrida */
-#hud,#toque{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 0 #2b0f3a,0 0 10px #2b0f3acc}
+#hud,#toque{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 0 #0d0a14,0 0 10px #0d0a14cc}
 .placar{position:absolute;left:var(--e);top:var(--c);display:flex;align-items:baseline;gap:8px}
 .placar strong{font-size:42px;line-height:.9;font-variant-numeric:tabular-nums}
 #combo{padding:2px 10px;border-radius:8px;background:var(--ipe);color:var(--roxo);font-size:21px;line-height:1.1;font-style:normal;text-shadow:none}
 .volta{position:absolute;left:50%;top:calc(var(--c) + 8px);display:flex;align-items:center;gap:10px;width:min(34vw,320px);transform:translateX(-50%);font-weight:700;font-variant-numeric:tabular-nums}
-.trilho{flex:1;height:8px;overflow:hidden;border-radius:4px;background:#2b0f3aaa}
+.trilho{flex:1;height:8px;overflow:hidden;border-radius:4px;background:#0d0a14a6}
 .trilho i{display:block;width:100%;height:100%;border-radius:4px;background:var(--ipe);transform:scaleX(0);transform-origin:0 0}
 #mapa{position:absolute;right:calc(var(--d) + 60px);top:var(--c);width:122px;height:100px}
 #recado{position:absolute;left:0;right:0;top:19%;margin:0;padding:0 16px;color:var(--ipe);font-size:clamp(28px,4.8vw,48px);line-height:1;text-align:center;opacity:0;transition:opacity .2s}
@@ -23,19 +23,19 @@ h1,.placar strong,.painel strong,#recado,#combo{font-weight:800;letter-spacing:-
 .painel strong{font-size:54px;line-height:.85;font-variant-numeric:tabular-nums}
 .painel .trilho{align-self:center;min-width:110px}
 .painel .cheio{color:var(--ipe);font-weight:700}
-#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#2b0f3a99;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
 #pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
 
 /* celular */
 #volante,.pedais{position:absolute;bottom:var(--b);display:flex;pointer-events:auto;touch-action:none}
 #volante{left:var(--e);gap:10px}
-#volante b,.pedais button{display:grid;place-items:center;border:2px solid #ffffff59;background:#2b0f3a80;color:#fff;touch-action:none}
-#volante b{width:88px;height:104px;border-radius:20px}
-#volante svg{width:44px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#volante b,.pedais button{display:grid;place-items:center;border:2px solid #ffffff59;background:#0d0a1494;color:#fff;touch-action:none}
+#volante b{width:76px;height:80px;border-radius:20px}
+#volante svg{width:34px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .pedais{right:var(--d);align-items:flex-end;gap:10px}
-.pedais button{width:72px;height:72px;padding:0;border-radius:50%;font:700 15px/1 Rubik,system-ui,-apple-system,Roboto,sans-serif}
-.pedais [data-acao=mao]{width:104px;height:104px;border-color:#fff;background:#d41f4cd9;font-size:18px}
-#toque .aceso{background:var(--ipe);color:var(--roxo);text-shadow:none}
+.pedais button{width:60px;height:60px;padding:0;border-radius:50%;font:700 14px/1 Rubik,system-ui,-apple-system,Roboto,sans-serif}
+.pedais [data-acao=mao]{width:84px;height:84px;border-color:#fffc;font-size:16px}
+#toque .aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
 .com-toque .painel{display:flex;flex-wrap:wrap;gap:4px 6px;width:136px;bottom:auto;top:calc(var(--c) + 56px);left:var(--e);right:auto;text-align:left}
 .com-toque .painel strong{font-size:26px}
 .com-toque .painel strong+span{flex:1 1 60px}
@@ -45,18 +45,18 @@ h1,.placar strong,.painel strong,#recado,#combo{font-weight:800;letter-spacing:-
 :focus{outline:none}
 :focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
 
-@media(max-width:700px) and (orientation:landscape){#mapa,.placar span{display:none}.volta{left:auto;right:calc(var(--d) + 62px);width:150px;transform:none}.placar strong{font-size:32px}#combo{font-size:17px}#volante b{width:76px;height:84px}}
+@media(max-width:700px) and (orientation:landscape){#mapa,.placar span{display:none}.volta{left:auto;right:calc(var(--d) + 62px);width:150px;transform:none}.placar strong{font-size:32px}#combo{font-size:17px}#volante b{width:68px;height:72px}}
 @media(max-width:640px) and (orientation:portrait){
   .volta{top:calc(var(--c) + 62px);left:auto;right:var(--d);width:122px;transform:none}
   #mapa{top:calc(var(--c) + 88px);right:var(--d)}
   #recado{top:29%}
   .placar strong{font-size:clamp(25px,8.6vw,36px)}
   .placar{gap:6px}
-  .pedais{display:grid;grid-template-columns:repeat(2,64px);justify-items:end}
-  .pedais button{width:64px;height:64px}
+  .pedais{display:grid;grid-template-columns:repeat(2,58px);justify-items:end}
+  .pedais button{width:58px;height:58px}
   .pedais [data-acao=mao]{grid-column:1/-1}
-  /* o que sobra depois dos pedais (138 px), com folga entre os dois */
-  #volante b{width:clamp(44px,calc((100vw - var(--e) - var(--d) - 162px)/2),88px)}
+  /* o que sobra depois dos pedais (126 px), com folga entre os dois */
+  #volante b{width:clamp(44px,calc((100vw - var(--e) - var(--d) - 150px)/2),76px)}
 }
 @media(max-height:480px){
   #recado{top:15%}#recado.grande{top:12%;font-size:76px}

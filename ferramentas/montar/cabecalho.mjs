@@ -25,7 +25,7 @@ export function porCabecalho(html, id) {
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${endereco}">
-<style>:root{--pausa:${m.cor};--pausa-meio:${m.cor}b8}</style>`).replace(/\{\{nome(?::([a-z0-9-]+))?\}\}/g, (_, outro) => {
+<style>:root{--pausa:${m.cor}}</style>`).replace(/\{\{nome(?::([a-z0-9-]+))?\}\}/g, (_, outro) => {
     const r = REGRAS[outro ?? id];
     if (!r) throw new Error(`cabecalho: ${outro} nao esta em jogos/cadastro.ts`);
     return esc(r.nome);

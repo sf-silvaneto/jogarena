@@ -100,6 +100,7 @@ Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado;
 | | Regra |
 | --- | --- |
 | Toque | Alvos de 44 px ou mais; dois polegares, sem gesto escondido; nada debaixo da câmera ou da barra do celular (`env(safe-area-inset-*)`) |
+| Tamanho e cor dos controles | Manche de 104 px (96 deitado) e botões de 76 px (72 deitado); fundo `#0d0a14` transparente, desenho branco, branco cheio ao apertar. Nenhuma cor viva em botão ou caixa de placar |
 | Teclado | Setas **e** WASD; P ou Esc pausa; M liga e desliga o som |
 | Controle | Analógico e botões na partida, setas e A nos menus, Start pausa |
 | Mouse | Só entra na partida se o jogo precisa dele |

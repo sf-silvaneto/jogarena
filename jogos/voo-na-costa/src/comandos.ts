@@ -1,12 +1,12 @@
 // Teclado, mouse, toque e controle viram a mesma coisa: para onde virar, subir ou descer, e quanto acelerar.
 // Os botoes do controle nos menus tambem saem daqui.
-const TECLAS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight']), RAIO = 52;
+const TECLAS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight']), RAIO = 52, DESENHO = 32; // o dedo anda RAIO; a bolinha anda menos, para caber no circulo
 export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean; lado: number }
 
 export function criarComandos(jogando: () => boolean) {
   const $ = (id: string) => document.getElementById(id)!, manche = $('manche'), bola = $('bola'), mais = $('mais'), menos = $('menos');
   const teclas = new Set<string>(); let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, dedo = -1, x0 = 0, y0 = 0, dx = 0, dy = 0, acelera = 0;
-  const pintar = () => { bola.style.transform = `translate(${dx * RAIO}px,${dy * RAIO}px)`; manche.classList.toggle('aceso', dedo >= 0); mais.classList.toggle('aceso', acelera > 0); menos.classList.toggle('aceso', acelera < 0); };
+  const pintar = () => { bola.style.transform = `translate(${dx * DESENHO}px,${dy * DESENHO}px)`; manche.classList.toggle('aceso', dedo >= 0); mais.classList.toggle('aceso', acelera > 0); menos.classList.toggle('aceso', acelera < 0); };
   const soltar = () => { teclas.clear(); dedo = -1; dx = dy = 0; acelera = 0; pintar(); };
   addEventListener('keydown', e => {
     if (!TECLAS.has(e.code)) return; tocou = false; if (!jogando() || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (e.repeat) return;
