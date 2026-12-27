@@ -133,6 +133,12 @@ async function pagina(caminho, nome, viewport) {
     await p.goto(base + '/'); await p.getByText('Seu recorde: onda 7').first().waitFor({ timeout: 20000 });
     // Todos os jogos em uma linha so, que corre para o lado; no celular, com o que nao abre nele por ultimo.
     const tira = await p.evaluate(() => { const c = [...document.querySelectorAll('.elenco li')].map(e => e.getBoundingClientRect()), u = document.querySelector('.elenco ul'), pc = document.querySelector('.elenco .so-no-computador').getBoundingClientRect(); return { linhas: new Set(c.map(r => Math.round(r.top))).size, corre: u.scrollWidth > u.clientWidth + 1, ultimo: c.every(r => r.left <= pc.left), pagina: document.documentElement.scrollWidth > innerWidth }; });
+    if (!celular) {
+      const seta = nome => p.locator('.setas').getByRole('button', { name: nome }), rolou = () => p.evaluate(() => document.querySelector('.elenco ul').scrollLeft);
+      exigir(await p.evaluate(() => document.querySelector('.elenco .foto').offsetWidth) >= 236, `${onde}: miniatura pequena demais`); await p.evaluate(() => { document.querySelector('.elenco ul').scrollTo({ left: 0, behavior: 'instant' }); }); await p.locator('.setas [aria-disabled=true]').first().waitFor();
+      for (let i = 0; i < 9 && await seta('Avançar').getAttribute('aria-disabled') !== 'true'; i++) { const antes = await rolou(); await seta('Avançar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft > a, antes); await p.waitForTimeout(700); }
+      exigir(await seta('Avançar').getAttribute('aria-disabled') === 'true' && await p.evaluate(() => document.querySelector('.elenco li:last-child').getBoundingClientRect().right <= innerWidth), `${onde}: a seta nao chega ao ultimo jogo`); const fim = await rolou(); await seta('Voltar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft < a, fim);
+    }
     exigir(tira.linhas === 1 && tira.corre && tira.ultimo === celular && !tira.pagina, `${onde}: as miniaturas sairam do lugar: ${JSON.stringify(tira)}`);
     exigir(await p.locator('.premio-do-dia img').count() === 1 && await p.locator('.proximos li:visible').count() === (celular ? 3 : 5), `${onde}: carta de hoje ou proximos bichos errados`);
     const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), cartas: document.querySelector('.topo a[href="/cartas/"]').checkVisibility() }; });
@@ -309,12 +315,12 @@ try {
   exigir(await k.locator('.ranking, .ranking-vago').count() === 0, 'sem banco, a pagina inicial mostrou o ranking');
   await perder(k); exigir(await k.locator('#ranking').isHidden(), 'sem banco, o jogo ofereceu o ranking');
   exigir(!errosRanking.length, `ranking: ${errosRanking.join(' | ')}`); await k.close();
-  // Trailer: o mouse parado na miniatura mostra a partida; sair tira o video, e quem pediu menos movimento fica com a foto.
-  for (const calmo of [false, true]) {
-    const c = await nav.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: calmo ? 'reduce' : 'no-preference' }), v = await c.newPage(), baixou = []; v.on('request', q => { if (q.url().endsWith('.mp4')) baixou.push(q.url()); });
+  // Trailer: o mouse parado na miniatura mostra a partida; sair tira o video. Com as animacoes do aparelho desligadas ele ainda toca, so que demora mais; com "Menos movimento" no site, fica a foto.
+  for (const [calmo, aparelho] of [[false, false], [false, true], [true, false]]) {
+    const c = await nav.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: aparelho ? 'reduce' : 'no-preference' }), v = await c.newPage(), baixou = []; if (calmo) await c.addInitScript(() => localStorage.setItem('jogarena.calmo', '1')); v.on('request', q => { if (q.url().endsWith('.mp4')) baixou.push(q.url()); });
     await v.goto(base + '/', { waitUntil: 'networkidle' }); exigir(!baixou.length, 'o trailer baixou sem ninguem pedir'); const minis = v.locator('.elenco li');
-    for (let i = 0; i < 11; i++) { await minis.nth(i).hover(); if (calmo) { await v.waitForTimeout(450); exigir(await v.locator('.trailer').count() === 0, 'trailer com menos movimento'); break; } await v.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.trailer').count() === 1 && await v.locator('.trailer').evaluate(e => e.muted && e.loop && !e.paused && e.videoWidth === 640), 'o trailer nao anda mudo'); }
-    if (!calmo) { exigir(new Set(baixou).size === 11, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 }); }
+    for (let i = 0; i < 11; i++) { await minis.nth(i).hover(); if (calmo) { await v.waitForTimeout(900); exigir(await v.locator('.trailer').count() === 0, 'trailer com menos movimento'); break; } await v.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.trailer').count() === 1 && await v.locator('.trailer').evaluate(e => e.muted && e.loop && !e.paused && e.videoWidth === 640), 'o trailer nao anda mudo'); if (aparelho) break; }
+    if (!calmo && !aparelho) { exigir(new Set(baixou).size === 11, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 }); }
     await c.close();
   }
   // Limite de tempo: escolhido no site, para a partida; cinco minutos a mais so uma vez.

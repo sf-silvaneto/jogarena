@@ -1,6 +1,6 @@
 // O palco da página inicial: um jogo por vez, com a arte grande, no mesmo desenho dos menus dos jogos (jogos/comum/telas.css).
 // Junta o que antes eram o desafio do dia e o álbum: a meta de hoje, o recorde, o favorito e o convite ao amigo.
-import { Par } from './Realce';
+import { Par, Realce } from './Realce';
 import { useEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
 import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
@@ -71,8 +71,9 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
 }
 
 const Coracao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5L4.3 13a5 5 0 0 1 7-7.1l.7.7.7-.7a5 5 0 0 1 7 7.1z" /></svg>;
-/** Quem pediu menos movimento, no aparelho ou no site, ou para poupar internet, fica com a foto. */
-const semTrailer = () => document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+const Seta = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>;
+/** Quem escolheu "Menos movimento" no site, ou poupar internet, fica com a foto. */
+const semTrailer = () => document.documentElement.dataset.calmo !== undefined || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 
 function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; dia: number | null; ligada: boolean; escolher: () => void; avisar: (texto: string) => void }) {
   const { venceu } = useHoje(jogo, dia), favoritos = useFavoritos(), favorito = favoritos.includes(jogo.id);
@@ -80,7 +81,8 @@ function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; di
   // A arte grande começa a baixar quando o dedo ou o mouse chega perto.
   const adiantar = () => { const i = new Image(), capa = capaDe(jogo); if (matchMedia('(max-width:40em)').matches) i.src = `${capa}-celular.webp`; else { i.sizes = '100vw'; i.srcset = tamanhosDaArte(capa); } };
   // O trailer só baixa se o mouse parar na miniatura: quem passa direto não gasta nada.
-  const mostrar = () => { clearTimeout(espera.current); if (!semTrailer()) espera.current = window.setTimeout(() => setTrailer(true), 220); };
+  // Com as animações do aparelho desligadas, a pessoa precisa parar por mais tempo: assim o vídeo nunca começa sem querer.
+  const mostrar = () => { clearTimeout(espera.current); if (!semTrailer()) espera.current = window.setTimeout(() => setTrailer(true), matchMedia('(prefers-reduced-motion:reduce)').matches ? 600 : 220); };
   const parar = () => { clearTimeout(espera.current); setTrailer(false); setRodando(false); };
   useEffect(() => () => clearTimeout(espera.current), []);
   const favoritar = () => { avisar(favorito ? `${jogo.nome} saiu dos favoritos.` : `${jogo.nome} agora vem primeiro na lista de jogos.`); alternarFavorito(favoritos, jogo.id); };
@@ -88,13 +90,13 @@ function Escolha({ jogo, dia, ligada, escolher, avisar }: { jogo: JogoPronto; di
     <li className={jogo.onde.celular ? undefined : 'so-no-computador'} onPointerEnter={e => { adiantar(); if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <button type="button" aria-pressed={ligada} onClick={escolher} onFocus={e => { adiantar(); if (e.currentTarget.matches(':focus-visible')) mostrar(); }} onBlur={parar}>
         <span className="foto">
-          <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 156px, 22vw" alt="" width={1000} height={750} />
+          <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 208px, 300px" alt="" width={1000} height={750} />
           {trailer && <video className={rodando ? 'trailer rodando' : 'trailer'} src={`/img/${jogo.id}-trailer.mp4`} muted loop autoPlay playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1} onPlaying={() => setRodando(true)} onError={parar} />}
+          {!(jogo.onde.celular && jogo.onde.computador) && <span className="onde">{lerAparelhos(jogo.onde)}</span>}
           {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
         </span>
         <span className="nome" translate="no">{jogo.nome}</span>
         <span className="tipo">{jogo.genero}{venceu && <span className="so-leitor">, desafio vencido</span>}{favorito && <span className="so-leitor">, favorito</span>}</span>
-        {!(jogo.onde.celular && jogo.onde.computador) && <span className="tipo onde">{lerAparelhos(jogo.onde)}</span>}
       </button>
       <button type="button" className="coracao" data-ligado={favorito || undefined} aria-label={favorito ? `Tirar ${jogo.nome} dos favoritos` : `Pôr ${jogo.nome} nos favoritos`} title={favorito ? 'Tirar dos favoritos' : 'Pôr nos favoritos'} onClick={favoritar}><Coracao /></button>
     </li>
@@ -114,6 +116,11 @@ export function Palco() {
     const u = tira.current, r = u?.querySelector('[aria-pressed=true]')?.getBoundingClientRect(), c = u?.getBoundingClientRect();
     if (u && r && c && (r.left < c.left || r.right > c.right)) u.scrollLeft += r.left - c.left - 20;
   }, [ordem, jogo.id]);
+  // As setas correm quase uma tela de miniaturas e se apagam no fim de cada lado.
+  const [pontas, setPontas] = useState({ inicio: true, fim: false });
+  const medir = () => { const u = tira.current; if (!u) return; const inicio = u.scrollLeft < 8, fim = u.scrollLeft + u.clientWidth > u.scrollWidth - 8; setPontas(p => (p.inicio === inicio && p.fim === fim ? p : { inicio, fim })); };
+  useEffect(() => { medir(); addEventListener('resize', medir); return () => removeEventListener('resize', medir); }, []);
+  const correr = (lado: 1 | -1) => { const u = tira.current; if (u) u.scrollBy({ left: lado * u.clientWidth * 0.8, behavior: document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
   // O jogo escolhido fica no endereço, para recarregar ou mandar o link sem perder a escolha.
   useEffect(() => { const pasta = /^#jogo=([\w-]+)$/.exec(location.hash)?.[1], j = pasta && provas.find(p => p.id === pasta); if (j) escolher(j); }, []);
   const trocar = (j: JogoPronto) => {
@@ -132,8 +139,15 @@ export function Palco() {
         <p className="so-leitor" role="status">{escolhido ? `${jogo.nome} escolhido. ${metaDoDia(jogo.id as Jogo, dia)}` : ''}</p>
         <Painel key={jogo.id} jogo={jogo} dia={dia} />
       </section>
-      <section className="elenco" id="jogos" aria-label="Escolher o jogo">
-        <ul role="list" ref={tira}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} avisar={avisar} />)}</ul>
+      <section className="elenco" id="jogos" aria-labelledby="escolha-o-jogo">
+        <div className="cabeca-da-tira">
+          <h2 id="escolha-o-jogo"><Realce texto="Escolha *seu jogo*" /></h2>
+          <div className="setas">
+            <button type="button" aria-label="Voltar na lista de jogos" aria-disabled={pontas.inicio} onClick={() => correr(-1)}><Seta /></button>
+            <button type="button" aria-label="Avançar na lista de jogos" aria-disabled={pontas.fim} onClick={() => correr(1)}><Seta /></button>
+          </div>
+        </div>
+        <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} avisar={avisar} />)}</ul>
         <p className="recado-da-lista" role="status">{recado}</p>
         <p>Sem cadastro nem instalação. <Par nome="Em breve">{listar.format(emBreve)}.</Par></p>
         <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um: {provas.map(j => <a key={j.id} href={j.detalhes}>{j.nome}</a>)}</p></noscript>

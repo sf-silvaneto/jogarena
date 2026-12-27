@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: miniaturas grandes, com setas, e trailer mesmo sem as animações do Windows (#199)
+- **Decisão:** a lista da página inicial ganha o título "Escolha seu jogo" e miniaturas grandes, umas quatro por vez no computador, que correm com setas. Com mouse, o coração só aparece na miniatura apontada ou já favoritada. O trailer toca também quando as animações do aparelho estão desligadas, depois de o mouse parar por mais tempo (0,6 s).
+- **Motivo:** com dez jogos, as miniaturas encolheram demais, e o dono achou feio. O trailer não aparecia para ele porque o Windows dele está com as animações desligadas.
+- **Consequência:** a lista serve para qualquer número de jogos. "Menos movimento e luzes", em Meu progresso, e a economia de dados continuam tirando o trailer. Substitui, nessa parte, a decisão da #171.
+
 ## 2026-12-27: Manobras na Neve é o décimo primeiro jogo, com um botão só (#197)
 - **Decisão:** o Rimefall entra adaptado, com o nome Manobras na Neve e só com snowboard. Quem cai volta de pé, sem perder a partida. O desafio do dia muda a descida, o tempo e os balões.
 - **Motivo:** no original, uma queda acaba a descida, e cada giro, mortal e pegada tem um comando próprio. É demais para o celular.
