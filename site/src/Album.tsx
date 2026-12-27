@@ -89,7 +89,7 @@ export function Album() {
         </div>
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
-      <ul role="list" className={[prontos.length % 3 === 0 && 'tres', vagas.length % 3 !== 0 && 'vagas-largas'].filter(Boolean).join(' ') || undefined}>
+      <ul role="list" className={muitosJogos ? 'muitos' : [prontos.length % 3 === 0 && 'tres', vagas.length % 3 !== 0 && 'vagas-largas'].filter(Boolean).join(' ') || undefined}>
         {prontos.map(({ jogo, numero }) => <Figurinha key={jogo.id} jogo={jogo} numero={numero} favoritos={favoritos} abrir={jogar(jogo)} />)}
         {vagas.map(({ jogo, numero }) => <Vaga key={jogo.id} jogo={jogo} numero={numero} />)}
       </ul>

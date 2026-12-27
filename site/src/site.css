@@ -275,6 +275,19 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .filtros button{min-height:44px;padding:0 16px;border:2px solid var(--suave);border-radius:12px;background:none;color:var(--tinta);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;cursor:pointer}
 .filtros [aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--folha)}
 @media(min-width:62.5625em){.tres .figurinha{grid-column:span 2}}
+/* Com muitos jogos, figurinhas menores: quatro por linha no computador e três no tablet. */
+@media(min-width:40.0625em){
+  .album .muitos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .muitos :is(.figurinha,.vaga){grid-column:auto}.muitos .figurinha{gap:14px}
+  .muitos .figurinha h3{font-size:1.375rem}
+  .muitos .legenda .tipo{display:block;margin-top:4px;color:var(--suave);font-size:1rem}
+  .muitos .legenda .resumo{display:none}
+  .muitos .legenda .recorde{margin-top:6px;font-size:1rem}
+  .muitos .selos{gap:4px 12px;margin-top:10px;font-size:.9375rem}
+  .muitos .legenda,.muitos .legenda .peso,.muitos .acoes>*{min-width:0;overflow-wrap:anywhere}
+  .muitos .acoes{padding-top:14px}.muitos .botao{padding-inline:16px}
+}
+@media(min-width:62.5625em){.album .muitos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:40.0625em) and (max-width:62.5em){.tres .figurinha:nth-child(3){grid-column:1/-1;flex-direction:row}.tres .figurinha:nth-child(3) .arte{flex:0 0 48%;align-self:start}}
 .vaga .arte{display:grid;place-items:center;height:170px;border:2px dashed var(--linha);background:var(--vaga)}
 .vaga .arte img{width:auto;height:112px}
@@ -284,7 +297,7 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 
 /* onde o jogo funciona */
 .selos,.album .selos{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:1rem;font-weight:600;line-height:1.3}
-.selos li{display:flex;align-items:center;gap:6px}
+.selos li{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 .selos svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* barras cheias = mais pesado */
 .peso,.album .peso{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:1rem;font-weight:600;line-height:1.3}
@@ -557,7 +570,7 @@ details p+p{margin-top:10px}
 /* as miniaturas trocam o jogo do palco */
 .elenco{padding:28px max(20px,5vw,calc((100% - 1240px)/2)) 0}
 /* uma linha só, com qualquer número de jogos: quando não cabem, a tira corre de lado */
-.elenco ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(6.5rem,1fr);gap:clamp(12px,1.4vw,24px);margin:0 -5px;padding:5px 5px 10px;overflow-x:auto;scroll-padding:5px;list-style:none;scrollbar-width:thin;scrollbar-color:var(--suave) transparent}
+.elenco ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(5.75rem,1fr);gap:clamp(12px,1.4vw,24px);margin:0 -5px;padding:5px 5px 10px;overflow-x:auto;scroll-padding:5px;list-style:none;scrollbar-width:thin;scrollbar-color:var(--suave) transparent}
 .elenco button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
 .elenco .foto{position:relative;display:block}
 .elenco .foto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #ffffff3d;transition:box-shadow .18s,transform .25s cubic-bezier(.16,1,.3,1)}

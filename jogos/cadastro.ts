@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -34,6 +34,7 @@ const regras = {
   'voo-na-costa': { nome: VOO, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1400, 1600, 1800, 1600], passo: 10, teto: 2800 },
   'axolote-na-tinta': { nome: AXOLOTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [700, 900, 1100, 900], passo: 10, teto: 9999 },
   'bike-na-ladeira': { nome: BIKE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2900, 3300, 3700, 3100], passo: 100, teto: 6500 },
+  'rasante-na-montanha': { nome: RASANTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3100, 3400, 3700, 3300], passo: 100, teto: 7000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -131,6 +132,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${BIKE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${BIKE}: uma bicicleta descendo entre casas coloridas, com o mar ao fundo`,
+  },
+  'rasante-na-montanha': {
+    categoria: 'Aventura', genero: 'Voo rente ao chão', peso: 0.5,
+    resumo: 'Desça a montanha voando com uma roupa de asas. Quanto mais perto do chão, mais pontos.',
+    paraPais: 'É um voo pela montanha. Quem encosta no chão volta ao ar, sem machucado. Não tem violência nem outras pessoas.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
+    descricao: `Comandos e dicas de ${RASANTE}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${RASANTE}: uma pessoa com roupa de asas voa rente à neve, perto de pipas coloridas`,
   },
 }
 
@@ -290,6 +299,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+    },
+  },
+  'rasante-na-montanha': {
+    cor: '#1f4a34',
+    titulo: 'voe rente ao chão',
+    busca: `${RASANTE} é um jogo grátis de voo, direto no navegador. Desça a montanha com uma roupa de asas, passe rente ao chão e pegue as pipas.`,
+    link: 'Desça a montanha voando rente ao chão e pegue as pipas. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma pessoa com roupa de asas voando rente à montanha',
+    capa: { nome: 'Rasante<br>na Montanha', frase: 'Voe rente ao chão e passe a marca dos amigos' },
+    dicas: ['Abaixo de 8 metros já vale ponto. Abaixo de 4, vale o dobro.', 'As pipas ficam perto do chão: siga a cor delas de longe.', 'Dê o giro quando estiver um pouco mais alto: ele faz você descer.', 'Suba antes de uma lombada, e não em cima dela.'],
+    telas: {
+      texto: 'Desça a montanha voando. Quanto mais perto do chão, mais pontos.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }, { id: 'inverter', nome: 'Inverter subir e descer', ligada: false }],
     },
   },
 }

@@ -11,6 +11,13 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Rasante na Montanha é o décimo jogo, sem queda e com pipas (#195)
+- **Decisão:** o Lowtrace entra adaptado, com o nome Rasante na Montanha. Encostar no chão não acaba a partida: a tela escurece por um instante e a pessoa volta ao ar. O desafio do dia muda o caminho, o céu e as pipas.
+- **Motivo:** no original, quem estava começando batia por volta dos 35 segundos e recomeçava do alto. Além disso, crianças vão jogar, e aqui ninguém se machuca.
+- **Pontos:** 0,25 por metro abaixo de 8 metros e 0,5 abaixo de 4, mais 60 por pipa, 80 por giro e até 500 por não encostar. O salto do começo vale até 400.
+- **Página inicial:** com dez jogos, voltam a busca, os filtros, o álbum e "Mais jogados", como combinado. O álbum passa a quatro figurinhas por linha no computador e três no tablet, para a página não dobrar de altura.
+- **Comandos:** virar, subir, descer e girar. Uma ajuda leve segura o voo no caminho.
+
 ## 2026-12-27: Os jogos recomendados entram sem pedir aprovação a cada um
 - **Decisão:** depois do Axolote na Tinta, o dono liberou seguir a fila dos recomendados e publicar cada um quando os testes passarem.
 - **Limite:** vale para Cota Cero, Lowtrace e Rimefall. Os outros da lista, serviço pago, dado pessoal, mudança em outro jogo e novidade do original continuam dependendo do sim dele.

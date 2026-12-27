@@ -23,6 +23,7 @@ No ar em https://jogarena.pages.dev.
 | Voo na Costa | Voo por dentro de aros, 11 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/voo-na-costa/` |
 | Axolote na Tinta | Corrida sem fim por mundos de tinta, 0,5 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/axolote-na-tinta/` |
 | Bike na Ladeira | Descida de bicicleta por ruas de Valparaíso, 0,9 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/bike-na-ladeira/` |
+| Rasante na Montanha | Voo com traje de asas, rente à montanha, 0,5 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/rasante-na-montanha/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -98,6 +99,9 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `axolote-na-tinta.balanco` | Câmera que balança |
 | `bike-na-ladeira.balanco` | Câmera que balança |
 | `bike-na-ladeira.ladeira` | A ladeira escolhida na partida livre |
+| `rasante-na-montanha.balanco` | Câmera que balança |
+| `rasante-na-montanha.inverter` | Trocar subir e descer |
+| `rasante-na-montanha.caminho` | O caminho escolhido na partida livre |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

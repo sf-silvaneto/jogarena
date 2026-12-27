@@ -1,0 +1,57 @@
+import { CapaDoJogo, FinalDoJogo } from '../Chamada';
+import { Creditos } from '../Creditos';
+import { Rodape } from '../Moldura';
+import { rasante } from '../jogos';
+import { ListaDeRegras } from '../ListaDeRegras';
+import { RankingDoJogo } from '../Ranking';
+import { Realce } from '../Realce';
+import { ParaPais } from '../Selos';
+import { Tutorial } from '../Tutorial';
+
+const cenas = [
+  { arquivo: 'rasante-na-montanha-gelo', nome: 'Paredes de gelo', alt: 'O piloto voa rente à neve, ao lado de um paredão de gelo azul' },
+  { arquivo: 'rasante-na-montanha-agulhas', nome: 'Entre as rochas', alt: 'O piloto passa por um vale estreito e nevado, entre rochas altas' },
+  { arquivo: 'rasante-na-montanha-mata', nome: 'Mata dourada', alt: 'O piloto desce sobre a grama, entre pinheiros amarelos e verdes' },
+];
+
+// Os números saem de jogos/rasante-na-montanha/src/partida.ts. Mudou lá, mude aqui.
+const regras = [
+  { nome: 'Rasante', texto: 'Abaixo de 8 metros do chão, cada 4 metros voados valem 1 ponto. Abaixo de 4 metros, vale o dobro.' },
+  { nome: 'Pipas', texto: 'São 40 em cada voo, perto do chão. Cada uma vale 60 pontos.' },
+  { nome: 'Giros', texto: 'Cada giro completo vale 80. É preciso esperar 8 segundos para dar outro.' },
+  { nome: 'Toques no chão', texto: 'Quem encosta volta ao ar. O voo limpo vale 500 pontos no fim, e cada toque tira 100.' },
+  { nome: 'Tempo', texto: 'Um voo leva cerca de 3 minutos. O caminho inteiro vale 400 pontos.' },
+  { nome: 'Desafio do dia', texto: 'O caminho, o céu e as pipas são iguais para todo mundo e mudam no dia seguinte.' },
+];
+
+export function RasanteNaMontanha() {
+  return (
+    <>
+      <CapaDoJogo jogo={rasante} />
+
+      <Tutorial jogo="rasante-na-montanha" />
+
+      <ListaDeRegras titulo="Regras *do voo*" regras={regras} />
+
+      <section className="faixa">
+        <h2><Realce texto="Três caminhos, *uma montanha*" /></h2>
+        <p className="intro">Você salta do alto da neve e chega ao vale com paraquedas. A Encosta Branca é larga, o Vale do Riacho tem curvas e o Passo das Agulhas é estreito. Na partida livre, você escolhe.</p>
+        <div className="terras tres">
+          {cenas.map(c => (
+            <figure key={c.arquivo}>
+              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
+              <figcaption>{c.nome}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <RankingDoJogo jogo={rasante} />
+
+      <FinalDoJogo jogo={rasante} titulo="Desce sem encostar?" />
+      <ParaPais jogo={rasante} />
+      <Creditos jogo="rasante-na-montanha" />
+      <Rodape />
+    </>
+  );
+}

@@ -63,6 +63,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'axolote-na-tinta') return pontos > 9999 || segundos < pontos / 45;
   // Cem estrelas, nove saltos, o caminho e a rapidez somam 6.350. Quem joga muito bem faz uns 70 pontos por segundo.
   if (jogo === 'bike-na-ladeira') return pontos > 6500 || segundos < pontos / 90;
+  // Quarenta pipas, um giro a cada 8 segundos, o voo inteiro rente ao chao e sem encostar. Quem joga muito bem faz uns 32 pontos por segundo.
+  if (jogo === 'rasante-na-montanha') return pontos > 7000 || segundos < pontos / 50;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */
