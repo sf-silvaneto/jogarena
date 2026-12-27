@@ -59,6 +59,8 @@ const PAINEL = '.placar, .meio, .painel, #recado, #pausar, #toque b', TELA = '#t
 
 async function partida(nome, viewport, celular) {
   const { p, fim } = await abrir(viewport, celular), tocar = s => celular ? p.tap(s) : p.click(s), foto = n => p.screenshot({ path: join(fotos, `${ID}-${nome}-${n}.png`) });
+  // A partida livre e sorteada, e em algumas o robo fica preso em um muro, coisa que ninguem que joga faz: aqui ela e sempre a mesma.
+  await p.evaluate(() => { crypto.getRandomValues = l => l.fill(7); });
   await passar(p, 3); await conferirTela(p, nome + ' abertura', TELA); await foto('1-abertura');
   const ladeira = await p.textContent('#ladeira strong'); await tocar('#ladeira button:last-child'); await p.waitForFunction(a => document.getElementById('carga').hidden && document.querySelector('#ladeira strong').textContent !== a, ladeira, { timeout: 90000 }); await foto('1-outra-ladeira');
   await tocar('#jogar'); await passar(p, .3); let e = await estado(p); exigir(e.fase === 'jogo' && e.trecho === 1 && e.pontos < 40 && e.velocidade > 1, 'a partida comecou errada, ou em outra ladeira: ' + JSON.stringify(e));
