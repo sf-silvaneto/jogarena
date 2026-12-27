@@ -47,6 +47,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Bike na Ladeira | Se roda lisa e não esquenta em celular simples, se arrastar vira na medida certa, se dá para entender quando fazer a manobra, se cai demais e se a meta está justa |
 | Rasante na Montanha | Se roda lisa e não esquenta em celular simples, quanto demora para abrir, se dá para controlar a altura com o dedo, se subir e descer estão do lado esperado e se a meta está justa |
 | Manobras na Neve | Se roda lisa e não esquenta em celular simples, quanto demora para abrir, se dá para pular e girar com o polegar e se a meta está justa |
+| Kart dos Bichos | Se roda lisa com os oito carros na tela, se dá para virar, derrapar e usar o objeto com os dois polegares e se os rivais estão no ponto |
 
 ## Controle
 

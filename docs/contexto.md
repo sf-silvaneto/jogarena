@@ -25,6 +25,7 @@ No ar em https://jogarena.pages.dev.
 | Bike na Ladeira | Descida de bicicleta por ruas de Valparaíso, 0,9 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/bike-na-ladeira/` |
 | Rasante na Montanha | Voo com traje de asas, rente à montanha, 0,5 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/rasante-na-montanha/` |
 | Manobras na Neve | Descida de snowboard com saltos e balões, 0,5 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/manobras-na-neve/` |
+| Kart dos Bichos | Corrida de kart com bichos e objetos, 0,4 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/kart-dos-bichos/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -106,6 +107,8 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `rasante-na-montanha.caminho` | O caminho escolhido na partida livre |
 | `manobras-na-neve.balanco` | Câmera que balança |
 | `manobras-na-neve.descida` | A descida escolhida na partida livre |
+| `kart-dos-bichos.balanco` | Balanço da câmera |
+| `kart-dos-bichos.bicho`, `.percurso` | O bicho e o percurso escolhidos na partida livre |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { voar as voarRente } from './voar-rasante-na-montanha.mjs';
+import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
@@ -46,16 +47,17 @@ const cenas = {
   'bike-na-ladeira': { async abrir(p, base) { await descer(p, base, { s: 386 }); }, cena: celular => { const c = celular ? [0, .02, 1.1] : [-.2, 0, 1.1]; __jogo.foto(...c); __jogo.foto(...c); } },
   'rasante-na-montanha': { async abrir(p, base) { await voarRente(p, base, { d: 4600 }); }, cena: celular => { const c = celular ? [0, .06, 1.05] : [-.2, 0, 1.05]; __jogo.foto(...c); __jogo.foto(...c); } },
   'manobras-na-neve': { async abrir(p, base) { await descerNaNeve(p, base, { n: 2, d: 600, ar: 1 }); }, cena: celular => { const c = celular ? [-.02, .02, 1.7, 'drone'] : [-.13, -.02, 1.8, 'drone']; __jogo.foto(...c); __jogo.foto(...c); } },
+  'kart-dos-bichos': { async abrir(p, base) { await abrirKart(p, base); }, cena: cenaDoKart, com: celular => [{ percurso: 0, bicho: 0, semente: 5, de: 14, juntos: true }, celular ? [0, 0, 1, [.3, 5.8, 2.1, .9]] : [-.17, 0, 1, [.3, 6.2, 2.2, .9]]] },
 };
 const escrever = async (p, png, nome, [w, h], q) => {
   const b = await p.evaluate(async ([b, w, h, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, w, h); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, w, h, q]);
   const d = Buffer.from(b, 'base64'); writeFileSync(join(raiz, 'public/img', nome), d); console.log(nome, Math.round(d.length / 1024) + ' KB');
 };
-for (const [id, { abrir, cena }] of Object.entries(cenas).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {
+for (const [id, { abrir, cena, com = c => c }] of Object.entries(cenas).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {
   const { nav, base, fechar } = await abrirTeste(id);
   try {
     for (const viewport of [GRANDE, CELULAR]) {
-      const p = await nav.newPage({ viewport }), celular = viewport === CELULAR; await abrir(p, base); await p.evaluate(cena, celular);
+      const p = await nav.newPage({ viewport }), celular = viewport === CELULAR; await abrir(p, base); await p.evaluate(cena, com(celular));
       const png = (await p.screenshot()).toString('base64'); await p.close(); const f = await nav.newPage(); // folha em branco: o jogo aberto pesa e tem regras proprias
       if (celular) await escrever(f, png, `${id}-arte-celular.webp`, [1200, 1200], .8); else { await escrever(f, png, `${id}-arte-grande.webp`, [2560, 1440], .8); await escrever(f, png, `${id}-arte.webp`, [1600, 900], .84); }
       await f.close();

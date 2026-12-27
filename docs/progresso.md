@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Onze no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Doze no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #240 | Décimo segundo jogo, [Kart dos Bichos](jogos/kart-dos-bichos.md): corrida contra sete rivais, com oito bichos, seis objetos e quatro percursos. Os outros sete jogos da lista do dono estão liberados, e os que ele não escolheu, descartados |
 | 2026-12-27 | #238 | Conquistas refeitas nos onze jogos: oito por jogo, só uma de pontos, com cena real na carta. Os prêmios formam um conjunto por jogo, e a lendária dá um personagem para o perfil |
 | 2026-12-27 | #234 | Defenda o Fogo com imagem nítida, letras lisas, ícones novos e fotos refeitas |
 | 2026-12-27 | #235 | "Encerrar mesmo?" volta a encerrar no iPhone, em dez jogos |

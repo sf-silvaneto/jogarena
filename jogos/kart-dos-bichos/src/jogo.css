@@ -1,0 +1,63 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#12314a;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+/* cinza-escuro transparente em todos os jogos: nada de cor viva por cima da partida; o amarelo fica para os recados */
+#hud,#toque{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+.placar{position:absolute;left:var(--e);top:var(--c);padding:6px 12px 8px;border-radius:12px;background:#0d0a14a6;font-weight:700;line-height:1.1}
+#lugar{display:block;font-size:44px;font-weight:800;line-height:.95;letter-spacing:-.03em}
+.placar p{margin:3px 0 0;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pontos{font-weight:800}
+/* o objeto que a pessoa tem; no celular, ele aparece dentro do botao de usar */
+#objeto{position:absolute;left:50%;top:var(--c);width:72px;height:72px;padding:9px;transform:translateX(-50%);border-radius:14px;background:#0d0a14a6}
+#objeto:empty{opacity:.55}
+#objeto svg,#usar svg{display:block;width:100%;height:100%}
+#objeto.girando svg{opacity:.7}
+#objeto i,#usar i{position:absolute;right:4px;bottom:3px;min-width:20px;border-radius:7px;background:#0d0a14;color:var(--ipe);font:800 15px/20px Rubik,system-ui,sans-serif;text-align:center}
+body:has(#toque:not([hidden])) #objeto{display:none}
+.painel{position:absolute;left:50%;bottom:var(--b);display:flex;gap:14px;align-items:baseline;transform:translateX(-50%);margin:0;padding:4px 14px;border-radius:12px;background:#0d0a1494;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.painel b{font-size:22px;font-weight:800}
+#mapa{position:absolute;right:var(--d);top:calc(var(--c) + 66px);width:110px;height:110px}
+/* escolha do bicho e do percurso na abertura */
+#escolha{display:grid;gap:8px;margin:0 0 10px}
+#escolha>div{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:4px;border-radius:12px;background:#ffffff1f;color:#fff;text-align:center}
+#escolha button{display:grid;place-items:center;width:48px;height:48px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:#ffffff2e;color:inherit;cursor:pointer}
+#escolha svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#escolha>div p{margin:0;text-align:center;font-size:14px;line-height:1.25;text-wrap:balance}
+#escolha strong{display:block;font-size:18px;color:var(--ipe)}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#recado{position:absolute;left:50%;top:calc(var(--c) + 92px);width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14a6;color:var(--ipe);font-size:clamp(20px,3vw,30px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* o lado esquerdo inteiro leva; o desenho so mostra onde comecar */
+#area{position:absolute;left:0;bottom:0;width:50%;height:62%;pointer-events:auto;touch-action:none}
+#manche{position:absolute;left:calc(var(--e) + 6px);bottom:calc(var(--b) + 6px);display:grid;place-items:center;width:124px;height:64px;border:2px solid #ffffff66;border-radius:34px;background:#0d0a1466}
+#manche svg{position:absolute;width:108px;fill:none;stroke:#ffffffa6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#bola{position:relative;width:44px;height:44px;border-radius:50%;background:#ffffffd9}
+#manche.aceso #bola{background:#fff}
+#toque b{position:absolute;right:var(--d);display:grid;place-items:center;align-content:center;gap:2px;width:76px;height:76px;border:2px solid #ffffff66;border-radius:50%;background:#0d0a1494;color:#fff;font-size:13px;font-weight:700;line-height:1.1;pointer-events:auto;touch-action:none}
+#derrapar{bottom:var(--b);width:84px!important;height:84px!important}
+#usar{bottom:calc(var(--b) + 96px);padding:12px;opacity:.55}
+#usar.tem{opacity:1;border-color:#fffc}
+#usar span{display:block;width:100%;height:100%}
+#frear{right:calc(var(--d) + 96px)!important;bottom:var(--b);width:56px!important;height:56px!important}
+#toque b>svg{width:26px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#toque b.aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:480px){#recado{top:calc(var(--c) + 78px)}#mapa{width:92px;height:92px}#lugar{font-size:36px}}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+@media(max-width:640px) and (orientation:portrait){.painel{bottom:auto;top:var(--c);left:calc(50% + 6px);padding:6px 10px;font-size:14px;flex-direction:column;gap:0;align-items:center}.painel b{font-size:19px}#recado{top:calc(var(--c) + 176px)}}
+@media(max-height:360px){#usar{bottom:calc(var(--b) + 90px);width:64px!important;height:64px!important}#derrapar{width:76px!important;height:76px!important}#mapa{display:none}.painel{bottom:auto;top:var(--c)}#recado{top:calc(var(--c) + 74px);font-size:18px}}
+@media(max-width:360px) and (orientation:portrait){.painel{left:auto;right:calc(var(--d) + 54px);transform:none;padding:6px 8px}#mapa{width:96px;height:96px;top:calc(var(--c) + 78px)}}
+@media(max-height:360px){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha span{display:none}}

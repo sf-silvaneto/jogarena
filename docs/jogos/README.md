@@ -17,6 +17,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Bike na Ladeira](bike-na-ladeira.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Rasante na Montanha](rasante-na-montanha.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Manobras na Neve](manobras-na-neve.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Kart dos Bichos](kart-dos-bichos.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -29,18 +30,24 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 ### Candidatos
 
-O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e descartou os outros até o 29. Foram analisados em 2026-12-27: todos têm licença MIT e foram abertos em tamanho de computador e de celular, só até a tela de abertura. O Pip & Pigment (12) virou [Axolote na Tinta](axolote-na-tinta.md), o Cota Cero (17), [Bike na Ladeira](bike-na-ladeira.md), o Lowtrace (13), [Rasante na Montanha](rasante-na-montanha.md), e o Rimefall (18), [Manobras na Neve](manobras-na-neve.md). Eram os quatro recomendados, já liberados pelo dono. **Os outros só entram com o sim dele.**
+O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e, em 2026-12-27, liberou todos, **na ordem dos números**. Todos têm licença MIT. O que não serve para criança é trocado na adaptação.
 
-| Ordem | Nº | Original | O que é | Baixa | Cuidado |
-| --- | --- | --- | --- | --- | --- |
-| Depois | 15 | Dustwake | Descida de bicicleta com saltos | | Parecido com Bike na Ladeira |
-| Depois | 7 | Rainline | Rali na chuva | | Está em chinês; já há três corridas |
-| Depois | 5 | Turbo Kart Rally | Kart com itens | | Lembra demais Mario Kart; falta toque |
-| Depois | 21 | Puddlewick Isle | Vida em uma ilha | | Sem partida curta nem pontos; vale só um minijogo |
-| Depois | 20 | Dragon Aces | Combate aéreo em dragão | 13,5 MB | Feito para computador; tirar a parte online |
-| Não | 9 | Hollowcore | Tiro visto de cima | | Armas e mortes, e crianças vão jogar |
-| Não | 11 | Strada — Passo Sera | Estrada de 24 km | 72 MB | Caiu em tamanho de celular |
-| Não | 29 | Tidewater | Pesca em uma ilha | Mais de 32 MB | Sem toque; pede placa de vídeo boa |
+| Nº | Original | O que é | Situação | Cuidado |
+| --- | --- | --- | --- | --- |
+| 5 | Turbo Kart Rally | Kart com objetos | Virou [Kart dos Bichos](kart-dos-bichos.md) | |
+| 7 | Rainline | Rali na chuva | **O próximo** | Está em chinês; já há corridas de carro |
+| 9 | Hollowcore | Tiro visto de cima | Na fila | Trocar armas e mortes |
+| 11 | Strada — Passo Sera | Estrada de 24 km | Na fila | Baixa 72 MB e caiu em tamanho de celular |
+| 12 | Pip & Pigment | Corrida sem fim | Virou [Axolote na Tinta](axolote-na-tinta.md) | |
+| 13 | Lowtrace | Voo rente ao chão | Virou [Rasante na Montanha](rasante-na-montanha.md) | |
+| 15 | Dustwake | Descida de bicicleta com saltos | Na fila | Parecido com Bike na Ladeira |
+| 17 | Cota Cero | Descida de bicicleta | Virou [Bike na Ladeira](bike-na-ladeira.md) | |
+| 18 | Rimefall | Snowboard | Virou [Manobras na Neve](manobras-na-neve.md) | |
+| 20 | Dragon Aces | Combate aéreo em dragão | Na fila | Feito para computador, 13,5 MB; tirar a parte online |
+| 21 | Puddlewick Isle | Vida em uma ilha | Na fila | Sem partida curta nem pontos; vale um minijogo |
+| 29 | Tidewater | Pesca em uma ilha | Na fila | Mais de 32 MB, sem toque |
+
+**Descartados pelo dono, de vez:** 4, 6, 8, 10, 14, 16, 19 e do 22 ao 28. Não analise nem sugira de novo. Os números de 1 a 3 já viraram jogos, e os depois do 29 ainda não foram vistos.
 
 ## Abrir uma ficha
 

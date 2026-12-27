@@ -8,6 +8,7 @@ import { CONQUISTAS } from '../../jogos/comum/album.ts';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
+import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -35,6 +36,12 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'kart-dos-bichos': { abrir: abrirKart, cenas: (() => {
+    const c = (cena, ...foto) => [cenaDoKart, [cena, foto]];
+    return { turbos: c({ bicho: 0, semente: 4, de: 8, quando: 'derrapa' }, 0, 0, 1, [2.6, 5, 1.7, .8]), acertos: c({ percurso: 2, bicho: 2, semente: 9, de: 12, quando: 'acertou', mais: 14 }, 0, 0, 1, [Math.PI, 5.5, 2.4, 1]), podio: c({ percurso: 1, ceu: 1, bicho: 3, semente: 5, de: 12, juntos: true }, 0, 0, 1, [.4, 5.4, 1.7, .9]),
+      largada: c({ bicho: 5, semente: 3, de: 0, mais: 24 }, 0, 0, 1, [2.75, 6, 2, 1.2]), vitoria: c({ bicho: 1, semente: 7, de: 60, quando: 'chegou', mais: 20 }, 0, 0, 1, [.3, 5, 1.5, 1]), ouro: c({ percurso: 3, ceu: 1, bicho: 6, semente: 6, de: 5, quando: 'superturbo' }, 0, 0, 1, [2.4, 5, 1.6, .8]),
+      ileso: c({ percurso: 1, bicho: 4, semente: 8, de: 20, juntos: true }, 0, 0, 1, [-.5, 5.2, 1.6, .9]), semajuda: c({ bicho: 7, percurso: 2, semente: 5, de: 22, juntos: true }, 0, 0, 1, [.55, 4.8, 1.5, .9]) };
   })() },
   'manobras-na-neve': { abrir: (p, base) => descerNaNeve(p, base), cenas: (() => {
     // jeito: o que o dedo faz no ar

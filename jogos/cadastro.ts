@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -36,6 +36,7 @@ const regras = {
   'bike-na-ladeira': { nome: BIKE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3200, 3500, 3900, 3400], passo: 100, teto: 6500 },
   'rasante-na-montanha': { nome: RASANTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2800, 3100, 3400, 3000], passo: 100, teto: 7000 },
   'manobras-na-neve': { nome: NEVE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2600, 2900, 3200, 2800], passo: 100, teto: 8000 },
+  'kart-dos-bichos': { nome: KART, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2700, 3000, 3300, 2900], passo: 100, teto: 9000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -149,6 +150,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos, dicas e recordes de ${NEVE}, jogo grátis de snowboard no navegador.`,
     capaTexto: `Cena do jogo ${NEVE}: uma pessoa de snowboard salta sobre a neve, perto de balões coloridos`,
+  },
+  'kart-dos-bichos': {
+    categoria: 'Corrida', genero: 'Corrida de kart', peso: 0.4,
+    resumo: 'Corra de kart contra sete bichos em duas voltas. Pegue presentes na pista e use coco, jaca ou caldo de cana na hora certa. Derrapar, acertar os rivais e chegar na frente dão pontos.',
+    paraPais: 'Os bichos jogam frutas e brinquedos uns nos outros. Quem é atingido roda e volta a correr: não há armas nem machucados.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
+    descricao: `Bichos, objetos e dicas de ${KART}, corrida grátis no navegador.`,
+    capaTexto: `Cena do jogo ${KART}: bichos brasileiros disputam uma curva de kart na praia`,
   },
 }
 
@@ -338,6 +347,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+    },
+  },
+  'kart-dos-bichos': {
+    cor: '#12314a',
+    titulo: 'corra com os bichos',
+    busca: `${KART} é um jogo grátis de corrida, direto no navegador. Escolha um bicho, derrape nas curvas e passe sete rivais.`,
+    link: 'Escolha um bicho e passe sete rivais na pista da praia. Grátis, no celular ou no computador.',
+    linkTexto: 'Bichos brasileiros disputando uma curva de kart na praia',
+    capa: { nome: 'Kart dos<br>Bichos', frase: 'Passe sete rivais em duas voltas' },
+    dicas: ['Segure a derrapagem até a faísca mudar de cor: o turbo fica maior.', 'Quem está atrás ganha objetos melhores.', 'O caldo de cana corta caminho pela grama.', 'Acelere no número 1 da contagem para largar com turbo.', 'Passe por cima das setas da pista para ganhar velocidade.'],
+    telas: {
+      texto: 'Escolha um bicho, derrape nas curvas e passe os sete rivais.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar corrida',
+      opcoes: [{ id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
     },
   },
 }

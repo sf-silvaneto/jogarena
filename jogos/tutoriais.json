@@ -173,5 +173,41 @@
       "teclado": [["← → ou A D", "Viram"], ["↑ ↓ ou W S", "Aceleram e freiam"], ["Espaço", "Segure e solte: pula. No ar, segure: gira"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico", "Vira, acelera e freia"], ["A ou X", "Segure e solte: pula. No ar, segure: gira"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "kart-dos-bichos": {
+    "resumo": "Duas voltas contra sete rivais. Você larga em último.",
+    "primeira": "Passe os rivais em duas voltas. Derrape nas curvas para ganhar turbo.",
+    "passos": [
+      ["Derrape.", "Segure a derrapagem na curva e solte na saída. Quanto mais longa, maior o turbo."],
+      ["Pegue os presentes.", "Cada um traz um objeto: caldo de cana, jaca, coco, pião, confete ou chuva."],
+      ["Use na hora certa.", "O coco vai reto, o pião persegue quem está na frente e a jaca fica na pista."],
+      ["Some pontos.", "O caminho todo vale 1.000, e cada rival para trás vale 500. Turbos e acertos somam mais."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Lado esquerdo", "Arraste para virar; o carro acelera sozinho"],
+        ["Derrapar", "Segure na curva e solte: turbo"],
+        ["Objeto", "Usa o que você pegou"],
+        ["Seta para baixo", "Freia e dá ré"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["Setas ou W A S D", "Dirigem o carro"],
+        ["Espaço", "Segure na curva e solte: turbo"],
+        ["E", "Usa o objeto"],
+        ["C", "Olha para trás"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico", "Vira"],
+        ["A ou RT", "Acelera"],
+        ["B ou LT", "Freia e dá ré"],
+        ["RB", "Segure na curva e solte: turbo"],
+        ["X", "Usa o objeto"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Lado esquerdo", "Derrapar", "Objeto", "Setas ou W A S D", "Espaço", "E", "Analógico", "A ou RT", "RB", "X"]
   }
 }
