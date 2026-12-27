@@ -85,7 +85,7 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 
 ### Resultado (`#tela` ou `#fim`)
 
-Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Sair do outro. O recorde tem linha própria (`recorde`): "Novo recorde neste aparelho!" ou "Seu recorde". O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
+Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Sair do outro. O recorde tem linha própria (`recorde`): "Novo recorde!" ou "Seu recorde". O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
 
 ### Quando algo dá errado
 

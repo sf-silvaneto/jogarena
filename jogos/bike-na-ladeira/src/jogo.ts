@@ -136,7 +136,7 @@ async function comecar() {
     $('titulo').textContent = n ? valor(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou a marca de ${META}.` : `Faltou pouco: são mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
       : encerrou ? 'Você encerrou antes da hora. Quando quiser, tente de novo!' : `${partida.pegas} de 100 estrelas, ${partida.manobras} ${partida.manobras === 1 ? 'manobra' : 'manobras'} e ${partida.chegou ? `${partida.rapidez} pontos pela rapidez` : 'o tempo acabou antes da praça'}.${partida.quedas ? ` Você caiu ${partida.quedas} ${partida.quedas === 1 ? 'vez' : 'vezes'}: freie antes das curvas.` : ' E sem cair nenhuma vez!'}`;
-    $('recorde').textContent = novo ? 'Novo recorde neste aparelho!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
+    $('recorde').textContent = novo ? 'Novo recorde!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida(ID, n, DIA || null);
     ranking.oferecer(n); mostrarTelas();

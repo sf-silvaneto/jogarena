@@ -129,7 +129,7 @@ function comecar() {
     $('titulo').textContent = n ? valor(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
     $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou a marca de ${META}.` : `Faltou pouco: são mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
       : partida.chegou ? `Você tocou o sino e ainda sobraram ${partida.sobra} segundos. Cada um valeu mais um bambu!` : novo ? 'Você nunca tinha ido tão longe.' : encerrou ? 'Você encerrou antes do fim. Quando quiser, tente de novo!' : `O tempo acabou. Sua maior sequência sem cair foi de ${valor(partida.maiorSequencia)}.`;
-    $('recorde').textContent = novo ? 'Novo recorde neste aparelho!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
+    $('recorde').textContent = novo ? 'Novo recorde!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida(ID, n, DIA || null);
     ranking.oferecer(n); mostrarTelas(); if (!partida.chegou) som.fim();
