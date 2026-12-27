@@ -43,7 +43,7 @@ export class Partida {
   /** Segundos que faltam para voltar ao ar depois de encostar. Zero em voo. */
   volta = 0; ultimaBatida = '';
   readonly caminho: number; readonly ceu: number; private mundo: Mundo;
-  private sobra = 0; private soma = 0; private quer = 0; private proxima = 0; private girouEm = -99; private contados = 0; private longe = 0; private colado = 0;
+  private sobra = 0; private soma = 0; private quer = 0; private proxima = 0; private girouEm = -99; private contados = 0; private longe = 0; private colado = 0; /** Mais segundos seguidos rente ao chao, para as conquistas. */ maiorRente = 0;
   constructor(mundo: Mundo, caminho: number, semente: number, ceu = 0) {
     this.mundo = mundo; this.caminho = caminho; this.ceu = ceu; this.s = newPilot(EXIT + 1, 0); this.s.winter = ceu === 4; launch(this.s); this.aros = porAros(mundo, caminho, semente);
   }
@@ -73,7 +73,7 @@ export class Partida {
     if (bateu && bateu !== 'brush') { this.bater(bateu); a.push('bateu'); return; }
     if ((s.tricks || 0) > this.contados) { this.contados = s.tricks; this.giros++; a.push('giro'); }
     const anda = Math.max(0, Math.min(s.d, PULL) - this.longe); this.longe += anda;
-    if (this.faixa) { this.rasantes += anda * (this.faixa === 2 ? .5 : .25); this.metrosRente += anda; const era = this.colado; this.colado += DT; if (era < 3 && this.colado >= 3) a.push('rasante'); } else this.colado = 0;
+    if (this.faixa) { this.rasantes += anda * (this.faixa === 2 ? .5 : .25); this.metrosRente += anda; const era = this.colado; this.colado += DT; this.maiorRente = Math.max(this.maiorRente, this.colado); if (era < 3 && this.colado >= 3) a.push('rasante'); } else this.colado = 0;
     for (let i = this.proxima; i < this.aros.length && this.aros[i]!.d < s.d + 1; i++) {
       const q = this.aros[i]!; if (!q.pega && q.d >= antes - 2 && Math.hypot(q.x - s.x, q.y - s.y) < PEGA) { q.pega = true; this.pegas++; a.push('aro'); }
     }

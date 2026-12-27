@@ -43,7 +43,7 @@ export function porEstrelas(line: number, inicio: number, semente: number): Estr
 }
 
 export class Partida {
-  b: any; estrelas: Estrela[]; pegas = 0; manobras = 0; saltos = 0; quedas = 0; acabou = false; chegou = false; pico = 0; eventos: Evento[] = [];
+  b: any; estrelas: Estrela[]; pegas = 0; manobras = 0; saltos = 0; quedas = 0; acabou = false; chegou = false; pico = 0; /** Para as conquistas: o maior salto, em segundos no ar. */ ar = 0; eventos: Evento[] = [];
   readonly numero: number; readonly luz: Luz; readonly trecho: (typeof TRECHOS)[number]; readonly inicio: number; readonly fim: number;
   private sobra = 0; private quer = 0; private solta = 0; private ajuda = 0; private noAr = 0; private guia = 0; private proxima = 0;
   constructor(numero: number, semente: number, luz: Luz = 'day') {
@@ -79,7 +79,7 @@ export class Partida {
       this.eventos.push({ ...e });
       if (e.type === 'style') { this.noAr = 1; this.quer = 0; }
       else if (e.type === 'jump' && e.lip !== undefined) this.saltos++;
-      else if (e.type === 'land') { if (this.noAr && e.grade !== 'crash') { this.manobras++; a.push('manobra'); } this.noAr = 0; }
+      else if (e.type === 'land') { if (e.grade !== 'crash') this.ar = Math.max(this.ar, e.air); if (this.noAr && e.grade !== 'crash') { this.manobras++; a.push('manobra'); } this.noAr = 0; }
       else if (e.type === 'crash') { this.quedas++; this.noAr = 0; a.push('bateu'); }
       else if (e.type === 'recover') { this.ajuda = 4; this.guia = 0; }
       else if (e.type === 'finish') { this.acabou = this.chegou = true; a.push('chegou'); }

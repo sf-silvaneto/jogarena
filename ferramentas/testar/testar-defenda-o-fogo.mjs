@@ -105,9 +105,12 @@ async function descanso() {
   // Conta quadros desenhados em 1,5 s. O limite da pausa e fixo, porque sem placa de video (GitHub) a partida ja anda a poucos quadros.
   await p.evaluate(() => { const d = __cw.UI.draw; window.__q = 0; __cw.UI.draw = function () { window.__q++; return d.apply(this, arguments); }; });
   const ritmo = async mexer => { const a = await p.evaluate(() => window.__q); for (let i = 0; i < 15; i++) { if (mexer) await p.mouse.move(300 + i * 5, 300); await p.waitForTimeout(100); } return await p.evaluate(() => window.__q) - a; };
-  const jogando = await ritmo(); await p.evaluate(() => { __cw.G.paused = true; }); await p.waitForTimeout(1300);
+  // Os primeiros quadros preparam a imagem e demoram: mede so depois deles.
+  const jogando = await p.waitForFunction(() => window.__q >= 3, null, { timeout: 60000 }).then(async () => Math.max(1, await ritmo()), () => 0); await p.evaluate(() => { __cw.G.paused = true; }); await p.waitForTimeout(1300);
   const parado = await ritmo(), mexendo = await ritmo(true);
-  exigir(jogando > 0 && parado > 0 && parado <= 9, `pausa desenhou ${parado} vezes em 1,5 s; jogando, ${jogando}`);
+  // Sem placa de video, um quadro pode levar mais de 1,5 s: a pausa precisa desenhar, mas sem pressa.
+  const antes = await p.evaluate(() => window.__q), desenha = await p.waitForFunction(n => window.__q > n, antes, { timeout: 30000 }).then(() => true, () => false);
+  exigir(jogando > 0 && desenha && parado <= 9, `pausa desenhou ${parado} vezes em 1,5 s; jogando, ${jogando}`);
   if (jogando > 40) exigir(mexendo > parado * 2, `mexer no mapa pausado desenhou so ${mexendo}`);
   await p.close(); console.log(`ok  pausa: a placa de video descansa (${jogando}, ${parado} e ${mexendo} ao mexer)`);
 }
@@ -233,7 +236,7 @@ try {
     desafio, controle, chefe, descanso, erro, teclado, aparelho, narrador,
   ];
   const r = [];
-  if (process.env.SEM_GPU) for (const f of provas) r.push(...await Promise.allSettled([f()])); else r.push(...await Promise.allSettled(provas.map(f => f())));
+  if (process.env.SEM_GPU) for (const f of provas) { r.push(...await Promise.allSettled([f()])); for (const c of nav.contexts()) await c.close().catch(() => {}); /* prova que falha nao deixa pagina aberta pesando nas outras */ } else r.push(...await Promise.allSettled(provas.map(f => f())));
   const falhas = r.filter(x => x.status === 'rejected').map(x => x.reason.message);
   exigir(!falhas.length, falhas.join(' | '));
 } catch (e) { console.error('FALHOU:', e.message); process.exitCode = 1; }

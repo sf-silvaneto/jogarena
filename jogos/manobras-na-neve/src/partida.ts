@@ -34,7 +34,7 @@ export function porBaloes(descida: number, semente: number): Balao[] {
 }
 
 export class Partida {
-  s: any; baloes: Balao[]; pegos = 0; manobras = 0; estilo = 0; quedas = 0; maior = 0; acabou = false; chegou = false; pico = 0; ultima = ''; valeu = 0;
+  s: any; baloes: Balao[]; pegos = 0; manobras = 0; estilo = 0; quedas = 0; maior = 0; acabou = false; chegou = false; pico = 0; ultima = ''; valeu = 0; /** Para as conquistas: o maior giro, em graus, e os mortais do melhor salto. */ giro = 0; mortais = 0;
   /** Segundos que faltam para voltar de pe depois de cair. */
   volta = 0; tempo = 0;
   readonly descida: number;
@@ -75,7 +75,7 @@ export class Partida {
   private pousar(e: any, a: Aviso[]) {
     const meias = Math.abs(e.spin) / 180, mortais = Math.abs(e.flip) / 360, n = meias * POR_MEIA_VOLTA + mortais * POR_MORTAL + (e.grabs?.length && (meias || mortais) ? POR_PEGADA : 0); this.maior = Math.max(this.maior, e.airTime);
     if (!n) { if (e.airTime > .9) a.push('salto'); return; }
-    this.manobras++; this.estilo += n; this.valeu = n; this.ultima = mortais ? (mortais > 1 ? 'Mortal duplo' : 'Mortal') + (meias ? ` com ${meias * 180}` : '') : `Giro de ${meias * 180}`; a.push('manobra');
+    this.giro = Math.max(this.giro, Math.round(meias * 180)); this.mortais = Math.max(this.mortais, Math.round(mortais)); this.manobras++; this.estilo += n; this.valeu = n; this.ultima = mortais ? (mortais > 1 ? 'Mortal duplo' : 'Mortal') + (meias ? ` com ${meias * 180}` : '') : `Giro de ${meias * 180}`; a.push('manobra');
   }
   /** Um botao so. No chao, segurar abaixa e soltar pula. No ar, segurar faz a manobra, e ela so comeca se der tempo de pousar. */
   private traduzir(c: Comando): any {

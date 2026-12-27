@@ -28,9 +28,9 @@ try {
   exigir(!r.venceu && !album().cartas.capivara && guardado.get('defenda-o-fogo.desafio') === `${D}:${meta - 1}`, 'perder deu carta');
   A.registrar('defenda-o-fogo', 1, D); exigir(guardado.get('defenda-o-fogo.desafio') === `${D}:${meta - 1}`, 'um resultado pior apagou o melhor');
   r = A.registrar('defenda-o-fogo', 4, null); exigir(!r.meta && !r.novas.length && !album().vencidos, 'a partida livre contou como desafio');
-  r = A.registrar('defenda-o-fogo', meta, D); exigir(r.venceu && r.novas.join() === 'Capivara,Topei' && album().cartas['defenda-o-fogo-5'], `cartas da primeira vitoria: ${r.novas}`);
+  r = A.registrar('defenda-o-fogo', meta, D); exigir(r.venceu && r.novas.join() === 'Capivara,Topei' && !album().cartas['defenda-o-fogo-20'], `cartas da primeira vitoria: ${r.novas}`);
   r = A.registrar('defenda-o-fogo', meta + 1, D); exigir(r.venceu && !r.novas.length && album().vencidos === 1, 'a mesma vitoria contou duas vezes');
-  r = A.registrar('drift-na-serra', 7000, D); exigir(r.novas.join() === 'Bronze na serra,Dose dupla' && album().vencidos === 2, `segunda vitoria do dia: ${r.novas}`);
+  r = A.registrar('drift-na-serra', 7000, D); exigir(r.novas.join() === 'Dose dupla' && album().vencidos === 2, `segunda vitoria do dia: ${r.novas}`);
 
   // Dias seguidos: faltar recomeca a conta, mas nenhuma carta some.
   A.registrar('drift-na-serra', 7000, D + 1); r = A.registrar('drift-na-serra', 7000, D + 2); exigir(r.novas.includes('Três dias'), 'tres dias nao contaram');
@@ -52,24 +52,27 @@ try {
   { const V = await import('../../jogos/comum/avatar.ts'), ids = new Set([...A.BICHOS, ...A.CONQUISTAS].map(c => c.id));
     for (const p of Object.values(V.PARTES)) { exigir(!p[0].carta && new Set(p.map(x => x.id)).size === p.length, 'peca inicial presa ou repetida'); for (const x of p) exigir(!x.carta || ids.has(x.carta), `peca sem carta: ${x.id}`); }
     for (const [parte, p] of Object.entries(V.PARTES)) if (parte !== 'bicho') for (const x of p) exigir(!x.carta || V.premioDe(x.carta), `a carta de ${x.id} nao diz o que libera`);
-    // Justica: toda conquista da uma peca, e so uma; e o que so sai no computador tem outro caminho, contado em desafios.
-    for (const c of A.CONQUISTAS) exigir(Object.values(V.PARTES).flat().filter(x => x.carta === c.id).length === 1, `a conquista ${c.id} nao da exatamente uma peca`);
+    // Justica: toda conquista da uma peca, e a lendaria de um jogo da tambem o personagem dele; e o que so sai no computador tem outro caminho, contado em desafios.
+    for (const c of A.CONQUISTAS) exigir(Object.values(V.PARTES).flat().filter(x => x.carta === c.id).length === (c.jogo && c.nivel === 4 ? 2 : 1) && V.premioDe(c.id).includes(' e ') === !!(c.jogo && c.nivel === 4), `a conquista ${c.id} da pecas de mais ou de menos`);
+    exigir(V.PERSONAGENS.length === IDS.length && V.PERSONAGENS.every(x => A.CONQUISTAS.find(c => c.id === x.carta)?.nivel === 4 && existsSync(join(raiz, 'public/img/personagens', `${x.id}.svg`))), 'falta personagem de algum jogo, ou ele nao sai da lendaria');
+    // Carta aposentada continua valendo a peca que deu, e nao volta a ser oferecida.
+    exigir(A.APOSENTADAS.every(id => !ids.has(id)) && Object.values(V.PARTES).flat().filter(x => x.antes).every(x => A.APOSENTADAS.includes(x.antes) && V.liberada(x, { cartas: { [x.antes]: 1 }, vencidos: 0 })), 'quem ja tinha a peca perdeu');
     for (const x of Object.values(V.PARTES).flat()) { const so = x.carta?.startsWith('drift-no-lago-'), nada = { cartas: {}, vencidos: 0 }; exigir(!!x.ou === !!so, `${x.id}: falta ou sobra o caminho sem computador`); exigir(V.liberada(x, nada) === !x.carta && (!x.ou || V.liberada(x, { cartas: {}, vencidos: x.ou }) && !V.liberada(x, { cartas: {}, vencidos: x.ou - 1 })) && (!x.carta || V.comoLiberar(x).length > 20), `${x.id} libera errado`); }
     for (const x of ['', null, 7, 'x.y.z', '<b>', 'a'.repeat(500)]) exigir(V.limparAvatar(x) === 'caramelo.uva.nada.papel', `avatar estranho: ${x}`); exigir(V.limparAvatar('onca.mar.coroa.ouro') === 'onca.mar.coroa.ouro', 'avatar bom mudou'); }
 
   // Conquistas: cada uma com desenho e nivel, todo jogo do facil ao lendario, e um valor maior nunca em nivel mais facil.
   { const doJogo = j => A.CONQUISTAS.filter(c => c.jogo === j);
-    for (const c of A.CONQUISTAS) exigir(existsSync(join(raiz, 'public/img/conquistas', `${c.id}.svg`)) && A.NIVEIS[c.nivel] && c.valor > 0 && (c.jogo || c.mede), `conquista sem desenho, nivel ou alvo: ${c.id}`);
-    for (const j of [...IDS, undefined]) { const l = doJogo(j); exigir(l.length >= 7 && [1, 2, 3, 4].every(n => l.some(c => c.nivel === n)), `faltam niveis em ${j}`);
+    for (const c of A.CONQUISTAS) exigir(existsSync(join(raiz, 'public/img/conquistas', `${c.id}.${c.jogo ? 'webp' : 'svg'}`)) && A.NIVEIS[c.nivel] && c.valor > 0 && (c.jogo || c.mede), `conquista sem desenho, nivel ou alvo: ${c.id}`);
+    for (const j of [...IDS, undefined]) { const l = doJogo(j); exigir(l.length >= 8 && (!j || l.filter(c => !c.mede).length === 1) && [1, 2, 3, 4].every(n => l.some(c => c.nivel === n)), `faltam niveis em ${j}`);
       for (const a of l) for (const b of l) exigir(!(a.mede === b.mede && a.valor < b.valor && a.nivel > b.nivel), `${a.id} e mais facil que ${b.id}, mas tem nivel maior`); }
     // Os feitos so contam para o jogo da partida, e o andamento nao inventa numero.
     guardado.clear(); guardado.set('jogarena.album', '{}'); r = A.registrar('drift-na-serra', 500, null, { volta: 1, combo: 2.5, metros: 999 }); exigir(r.novas.join() === 'Bandeirada', `feitos da serra: ${r.novas}`);
     r = A.registrar('drift-na-serra', 500, null, { volta: 1, combo: 3, metros: 1000, limpa: 9999, chefes: 9 }); exigir(r.novas.join() === 'Zigue-zague,Pneu fumegante', `feitos trocados de jogo: ${r.novas}`);
     r = A.registrar('drift-no-lago', 5000, null, { volta: 1, combo: 1, limpa: 3999 }); exigir(!r.novas.includes('Sem um arranhão') && r.novas.includes('Passeio no lago'), `lago: ${r.novas}`);
-    r = A.registrar('defenda-o-fogo', 6, null, { chefes: 1, abates: 149, limpas: 5 }); exigir(r.novas.join() === 'Fogo aceso,Tombo de chefe,Lampião inteiro', `feitos do fogo: ${r.novas}`);
+    r = A.registrar('defenda-o-fogo', 6, null, { chefes: 1, abates: 149, limpas: 5 }); exigir(r.novas.join() === 'Tombo de chefe,Lampião inteiro', `feitos do fogo: ${r.novas}`);
     exigir(!album().cartas.explorador, 'sem recorde guardado, tres jogos nao contam'); for (const [j, n] of [['drift-na-serra', 18000], ['resgate-no-temporal', 16], ['defenda-o-fogo', 20]]) guardado.set(`${j}.recorde`, String(n));
-    exigir(A.conferirRecordes() && ['explorador', 'dono', 'drift-na-serra-ouro', 'resgate-no-temporal-ouro', 'defenda-o-fogo-20'].every(c => album().cartas[c]) && !album().cartas['resgate-no-temporal-lenda'] && !album().cartas['resgate-no-temporal-cheio'], 'os recordes nao deram as cartas de tres jogos');
-    const g = { cartas: { 'desafio-1': 1 }, dias: [1, 2], vencidos: 9, hoje: { dia: 0, jogos: [] }, meses: {} }, perto = A.maisPerto(g, { 'defenda-o-fogo': 4, 'drift-no-lago': 3999 }, 3).map(x => x.c.id); exigir(perto.join() === 'drift-no-lago-bronze,desafio-10,defenda-o-fogo-5' && !A.maisPerto(g, { 'drift-no-lago': 3999 }, 45, 'drift-no-lago').some(x => x.c.jogo === 'drift-no-lago'), `as mais perto: ${perto}`);
+    exigir(A.conferirRecordes() && ['explorador', 'dono', 'drift-na-serra-ouro', 'resgate-no-temporal-ouro', 'defenda-o-fogo-20'].every(c => album().cartas[c]) && !album().cartas['resgate-no-temporal-cinco'] && !album().cartas['resgate-no-temporal-cheio'], 'os recordes nao deram as cartas de tres jogos');
+    const g = { cartas: { 'desafio-1': 1 }, dias: [1, 2], vencidos: 9, hoje: { dia: 0, jogos: [] }, meses: {} }, perto = A.maisPerto(g, { 'defenda-o-fogo': 4, 'drift-no-lago': 3999 }, 3).map(x => x.c.id); exigir(perto.join() === 'desafio-10,explorador,dias-3' && !A.maisPerto(g, { 'drift-no-lago': 3999 }, 45, 'drift-no-lago').some(x => x.c.jogo === 'drift-no-lago'), `as mais perto: ${perto}`);
     exigir(A.andamento(A.CONQUISTAS.find(c => c.id === 'drift-na-serra-combo'), g, {}) === null && A.maisPerto({ ...g, cartas: Object.fromEntries(A.CONQUISTAS.map(c => [c.id, 1])) }, {}, 3).length === 0, 'andamento inventado');
     exigir(A.fraseDoResultado('defenda-o-fogo', { novas: ['a', 'b', 'c', 'd', 'e'], meta: 0, venceu: false }) === 'Cartas novas: a, b, c e mais 2.', 'a lista de cartas novas ficou comprida');
     // No mar: barco cheio e entrega no fim do tempo, medidos pela propria regra do jogo.
@@ -94,7 +97,7 @@ try {
     guardado.set('samurai-saltador.missoes', 'x'); exigir(M.missoesFeitas('samurai-saltador') === 0, 'lixo guardado virou missao'); guardado.clear(); }
 
   // Recorde antigo vira carta; texto guardado estragado nao quebra; sem acesso ao aparelho, segue na memoria.
-  guardado.set('drift-no-lago.recorde', '12000'); exigir(A.conferirRecordes() && album().cartas['drift-no-lago-prata'] && !album().cartas['drift-no-lago-ouro'] && !A.conferirRecordes(), 'o recorde antigo nao virou carta');
+  guardado.set('drift-no-lago.recorde', '18000'); exigir(A.conferirRecordes() && album().cartas['drift-no-lago-ouro'] && !A.conferirRecordes(), 'o recorde antigo nao virou carta');
   for (const t of ['{', 'null', '[]', '7', '{"cartas":[],"dias":"x","hoje":3,"vencidos":"a"}', '{"hoje":{"dia":1}}']) { guardado.set('jogarena.album', t); exigir(A.registrar('defenda-o-fogo', 9, D).venceu, `quebrou com ${t}`); }
   quebrado = true; exigir(A.registrar('defenda-o-fogo', 9, D + 1).venceu, 'quebrou sem acesso ao aparelho'); quebrado = false;
   exigir(A.fraseDoResultado('defenda-o-fogo', { novas: [], meta: 0, venceu: false }) === '' && A.fraseDoResultado('drift-na-serra', { novas: [], meta: 4000, venceu: false }).includes('faça 4.000 pontos'), 'frase do resultado errada');

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: conquistas com a cara de cada jogo (#238)
+- **Decisão:** cada jogo tem oito conquistas, e só uma é de pontos. A imagem é uma cena real do jogo. Os prêmios formam um conjunto por jogo, e a lendária dá um personagem para o perfil.
+- **Motivo:** o dono achou que as conquistas não davam a cara do jogo: metade só pedia pontos, e 27 usavam a mesma medalha.
+- **Consequência:** 33 conquistas antigas saíram da lista. Quem já tinha ganhado não perde as peças. Os bichos do dia continuam.
+
 ## 2026-12-27: Defenda o Fogo sem pontos grandes (#234)
 - **Decisão:** o jogo deixa o visual de pontos grandes do original e passa a desenhar em resolução cheia, com a letra Rubik no placar.
 - **Motivo:** o dono achou a imagem muito inferior à dos outros jogos.

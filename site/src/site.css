@@ -163,10 +163,14 @@ a.botao:active{transform:translateY(2px)}
 /* conquistas: cada uma com a sua arte; o nível vai escrito, e não só na cor */
 .cartas .conquistas .carta{position:relative;display:flex;flex-direction:column;padding:0 0 16px;overflow:hidden}
 .conquistas .carta>:is(h4,p){margin-right:12px;margin-left:12px}
-.conquistas .carta img{aspect-ratio:1;border-radius:0;filter:none}
+.conquistas .carta img{aspect-ratio:1;border-radius:0;border-bottom:5px solid var(--nivel);filter:none}
+.conquistas .carta{--nivel:#2f9a5b;border:3px solid color-mix(in srgb,var(--nivel) 55%,var(--vaga));background:var(--folha)}
+.conquistas .do-nivel-2{--nivel:#3f8fe0}.conquistas .do-nivel-3{--nivel:#b04ac0}.conquistas .do-nivel-4{--nivel:#ffc933}
+.conquistas .ganha{border-color:var(--nivel)}
+.conquistas .premio{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:10px;margin-top:auto;padding-top:12px;text-align:left}
 .cartas .conquistas{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .conquistas .carta h4{margin-top:10px;margin-bottom:0;font-size:1.1875rem;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
-.conquistas .carta .andou{margin:auto 12px 0;padding-top:12px}
+.conquistas .carta .andou{margin:0 12px 0;padding-top:12px}
 .conquistas .ganha::before{content:"";position:absolute;top:8px;right:8px;z-index:1;width:34px;height:34px;border-radius:50%;background:#ffc933;box-shadow:0 0 0 3px #1c0b28}
 .conquistas .ganha::after{content:"";position:absolute;top:14px;right:20px;z-index:1;width:10px;height:17px;border:solid #1c0b28;border-width:0 4px 4px 0;transform:rotate(42deg)}
 .cartas .grupo{height:0;margin:0}

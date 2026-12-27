@@ -19,6 +19,7 @@ export interface Comando { passo: number; pulo: boolean; tinta: boolean }
 export class Partida {
   readonly run: any; mundo = ''; mundos = new Set<string>(); acabou = false; chegou = false; resto = 0;
   private bichos = 0; piloto: any;
+  /** Para as conquistas: planadores pintados e a maior fila de tiros certos, sem errar nenhum. */ planadores = 0; certos = 0; private fila = 0; private voando = false;
   /** percurso: qualquer numero inteiro, e o mesmo numero da sempre os mesmos obstaculos. Ou a semente e o metro da pista, nas fotos. */
   constructor(percurso: number | [number, number]) {
     const [semente, inicio] = typeof percurso !== 'number' ? percurso : PERCURSOS[percurso % PERCURSOS.length] as [number, number];
@@ -32,15 +33,17 @@ export class Partida {
   /** O que acabou com a partida: a dobra, a mao ou um dos tres bichos. */
   get motivo(): string { return this.run.impact?.species ?? this.run.impact?.kind ?? ''; }
   private trocouDeMundo() { const m = MUNDOS[regionAt(this.run.s % cycle)]!; if (m === this.mundo) return false; this.mundo = m; this.mundos.add(m); return true; }
+  /** Um tiro novo com o anterior ainda sem acertar: a fila recomeca. */
+  private atirou() { if (this.voando) this.fila = 0; this.voando = true; }
   /** Anda dt segundos. Sem comando, o piloto joga. */
   passo(dt: number, c: Comando | null, aoPegar?: (item: any) => void): Aviso[] {
     const l: Aviso[] = [], r = this.run; if (this.acabou) return l;
-    if (c) { if (c.passo) r.steer(c.passo); if (c.tinta && r.fire()) l.push('tinta'); if (c.pulo && r.jump()) l.push('salto'); }
+    if (c) { if (c.passo) r.steer(c.passo); if (c.tinta && r.fire()) { l.push('tinta'); this.atirou(); } if (c.pulo && r.jump()) l.push('salto'); }
     this.resto += dt;
     while (this.resto >= tick && !this.acabou) {
-      this.resto -= tick; if (!c) { const v = r.jumpTime, t = r.shot; this.piloto.passo(); if (r.jumpTime > v) l.push('salto'); if (r.shot !== t) l.push('tinta'); }
+      this.resto -= tick; if (!c) { const v = r.jumpTime, t = r.shot; this.piloto.passo(); if (r.jumpTime > v) l.push('salto'); if (r.shot !== t && r.shot) { l.push('tinta'); this.atirou(); } }
       r.advance(tick, (item: any) => { l.push('cristal'); aoPegar?.(item); });
-      if (r.blasts > this.bichos) { this.bichos = r.blasts; l.push('bicho'); }
+      if (r.blasts > this.bichos) { this.bichos = r.blasts; l.push('bicho'); this.voando = false; this.certos = Math.max(this.certos, ++this.fila); if (r.shot?.hit?.species === 'glider') this.planadores++; }
       if (r.impact) { this.acabou = true; l.push('bateu'); } else if (this.pontos >= MAXIMO) { this.acabou = this.chegou = true; l.push('chegou'); }
     }
     if (!this.acabou && this.trocouDeMundo()) l.push('mundo');

@@ -133,7 +133,7 @@ function comecar() {
     oceano.wash.clear(); respingos.resetSurface(); mar.force = suave ? .42 : .8;
     for (let i = 0; i < 10; i++) { mar.update(t, .05); navio.step(.05, mar, { thrust: .5, turn: 0 }); olho.update(navio, mar, .05); t += .05; }
   }
-  const missoes = criarMissoes('resgate-no-temporal', DIA), feitos = () => ({ cheias: partida!.cheias, noFim: partida!.noFim, viagens: partida!.viagens });
+  const missoes = criarMissoes('resgate-no-temporal', DIA), feitos = () => ({ cheias: partida!.cheias, noFim: partida!.noFim, viagens: partida!.viagens, triz: partida!.triz, longe: partida!.longe });
   const ranking = criarRanking('resgate-no-temporal', $('ganhou'));
   function iniciar() {
     if (naTela()) return;

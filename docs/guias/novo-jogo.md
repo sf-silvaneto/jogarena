@@ -157,8 +157,8 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts`. O rodapé não lista jogos
 - [ ] `paraPais` em `jogos/cadastro.ts`: uma ou duas frases sobre o que aparece no jogo, para os pais decidirem
 - [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e as dicas em `jogos/cadastro.ts`
-- [ ] Desafio do dia: meta e conquistas em `jogos/comum/album.ts`, com os quatro níveis e o desenho de cada uma em `ferramentas/imagens/desenhar-conquistas.mjs`
-- [ ] Uma peça de avatar nova por conquista, em `jogos/comum/avatar.ts` e `site/src/pecas.tsx`
+- [ ] Desafio do dia: meta e conquistas em `jogos/comum/album.ts`, oito por jogo e só uma de pontos, com a cena de cada uma em `ferramentas/imagens/cenas-conquistas.mjs`
+- [ ] Uma peça de avatar nova por conquista e o personagem da lendária, em `jogos/comum/avatar.ts`, `site/src/pecas.tsx` e `ferramentas/imagens/desenhar-personagens.mjs`
 - [ ] `verbo` em `jogos/cadastro.ts`: com ele saem sozinhas as frases de meta e de convite, como "Resgate 5 pescadores"
 - [ ] `teto` em `jogos/cadastro.ts`: o maior recorde que faz sentido, para o progresso ir a outros aparelhos
 - [ ] Imagens em `public/img/`: figurinha 1000x750 e a pequena, de `ferramentas/imagens/miniaturas.mjs`, capa 1600x900, capa de celular e capa do link 1200x630

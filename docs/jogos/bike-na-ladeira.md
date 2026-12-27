@@ -108,3 +108,4 @@ Em `jogos/bike-na-ladeira/src/`:
 | --- | --- | --- |
 | 2026-12-27 | #228 | Imagem mais nítida no celular (775x1677 em tela de 390x844) e bordas suaves; a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-27 | #193 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
+| 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: ciclista |

@@ -113,3 +113,4 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | 2026-12-26 | #123 | Menu de pausa redesenhado ao lado da corrida, com os pontos, a meta e volume de 0 a 100% |
 | 2026-12-26 | #125 | Abertura, tutoriais e resultado no mesmo desenho do menu de pausa |
 | 2026-12-26 | #142 | Sete conquistas com níveis: volta completa, x3 e metros derrapando passam a contar |
+| 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: Piloto da Serra |

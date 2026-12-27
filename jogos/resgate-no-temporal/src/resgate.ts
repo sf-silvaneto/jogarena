@@ -12,7 +12,7 @@ export class Resgate {
   readonly botes: Bote[] = [];
   resta = DURACAO; passou = 0; aBordo = 0; salvos = 0; viagem = 0; extra = 0;
   /** Para as conquistas: entregas com o barco cheio e entregas nos ultimos 10 segundos. */
-  cheias = 0; noFim = 0; viagens = 0;
+  cheias = 0; noFim = 0; viagens = 0; /** E botes alcancados nos ultimos segundos de espera ou bem longe do farol. */ triz = 0; longe = 0;
   private sorte: () => number; private proximo = 1; private avisouCheio = 0;
   constructor(semente: number) { this.sorte = randomStream(semente); while (this.botes.length < BOTES) this.novo(0, 0); }
   get acabou() { return this.resta <= 0; }
@@ -35,7 +35,7 @@ export class Resgate {
       const b = this.botes[i]; b.resta -= dt; b.idade += dt;
       if (Math.hypot(b.x - x, b.z - z) < ALCANCE) {
         const n = Math.min(b.gente, LUGARES - this.aBordo);
-        if (n) { this.aBordo += n; b.gente -= n; avisos.push({ tipo: 'subiu', n }); }
+        if (n) { if (b.resta < 8) this.triz++; if (Math.hypot(b.x, b.z) > 280) this.longe++; this.aBordo += n; b.gente -= n; avisos.push({ tipo: 'subiu', n }); }
         else if (this.avisouCheio <= 0) { this.avisouCheio = 5; avisos.push({ tipo: 'cheio' }); }
       }
       // Ninguem se machuca: quem espera demais e buscado por outro barco e so nao conta.

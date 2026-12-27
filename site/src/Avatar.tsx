@@ -1,8 +1,8 @@
-import { abrirAvatar } from '../../jogos/comum/avatar';
+import { abrirAvatar, PERSONAGENS } from '../../jogos/comum/avatar';
 import { useGuardado } from './desafio';
 import { ANEL, BAIXOS, CHAPEU, CORPOS, FoneDeLado, FUNDO, Oculos } from './pecas';
 
-const INICIAIS: Record<string, string> = { caramelo: '/img/caramelo.svg', gato: '/img/bichos/gato.svg', galinha: '/img/bichos/galinha.svg' };
+const INICIAIS: Record<string, string> = { caramelo: '/img/caramelo.svg', gato: '/img/bichos/gato.svg', galinha: '/img/bichos/galinha.svg', ...Object.fromEntries(PERSONAGENS.map(p => [p.id, `/img/personagens/${p.id}.svg`])) };
 
 /** Só enfeite: quem usa escreve o nome da pessoa ao lado. */
 export function Avatar({ valor, tamanho = 96, solto }: { valor: string; tamanho?: number; solto?: boolean }) {

@@ -1,6 +1,6 @@
 // O progresso de uma pessoa: ler do aparelho, juntar dois sem perder nada e virar código. O site e o servidor usam este arquivo.
 // O limite de tempo e o tempo jogado ficam de fora de propósito: são um combinado do aparelho.
-import { abrirGuardado, BICHOS, CONQUISTAS, diaDeHoje } from './album.ts'
+import { abrirGuardado, APOSENTADAS, BICHOS, CONQUISTAS, diaDeHoje } from './album.ts'
 import { limparAvatar } from './avatar.ts'
 import { IDS, REGRAS } from '../cadastro.ts'
 
@@ -11,7 +11,7 @@ export interface Progresso {
 }
 /** Até quanto um recorde faz sentido, em cada jogo. */
 export const TETOS: Record<string, number> = Object.fromEntries(IDS.map(j => [j, REGRAS[j].teto]))
-const JOGOS: string[] = IDS, CARTAS = [...BICHOS, ...CONQUISTAS].map(c => c.id), PRIMEIRO_DIA = 20000
+const JOGOS: string[] = IDS, CARTAS = [...BICHOS.map(b => b.id), ...CONQUISTAS.map(c => c.id), ...APOSENTADAS], PRIMEIRO_DIA = 20000
 
 const objeto = (v: unknown): Record<string, unknown> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {}
 const inteiro = (v: unknown, de: number, ate: number): number => typeof v === 'number' && Number.isInteger(v) && v >= de && v <= ate ? v : 0
