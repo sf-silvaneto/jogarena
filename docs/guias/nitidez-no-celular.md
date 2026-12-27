@@ -25,7 +25,7 @@ Tamanho desenhado em uma tela de 390x844 com 3 pontos, simulada no Chrome do com
 | Bike na Ladeira | 488x1055 | 17% | Não | **Não** | Ruim; corrigido na #228 |
 | Manobras na Neve | 488x1055 | 17% | Não | **Não** | Ruim; corrigido na #228 |
 | Rasante na Montanha | 488x1055 | 17% | Sim | **Não** | Ruim; corrigido na #228 |
-| Defenda o Fogo | 480x1039 | 17% | Não | Sim | De propósito: o visual é de pontos grandes |
+| Defenda o Fogo | 480x1039 | 17% | Não | Sim | Era de propósito; desde a #234, desenha 775x1677 |
 
 Drift no Lago só abre no computador e ficou fora. Drift na Serra e Samurai estavam abaixo do próprio teto na hora da medida, porque o jogo baixou a nitidez no começo. Outros jogos rodavam ao mesmo tempo no computador, e isso pode ter ajudado na queda.
 
@@ -35,7 +35,7 @@ Desde a #228 (Bike, Neve e Rasante) e a #230 (Resgate, Axolote, Desenhe, Drift n
 
 ## A regra
 
-Já pronta no molde dos jogos novos (`criarNitidez`, em `jogos/comum/nitidez.ts`) e usada em Bike, Neve, Rasante, Drift na Serra, Samurai e Axolote. Dois jogos seguem a mesma ideia com controle próprio: o Resgate no Temporal, que também poupa o processador, e o Desenhe e Corra (`src/motor/render/governor.ts`). Voo na Costa já era nítido, e o Defenda o Fogo tem pontos grandes de propósito: os dois ficaram como estavam.
+Já pronta no molde dos jogos novos (`criarNitidez`, em `jogos/comum/nitidez.ts`) e usada em Bike, Neve, Rasante, Drift na Serra, Samurai, Axolote e Defenda o Fogo. Dois jogos seguem a mesma ideia com controle próprio: o Resgate no Temporal, que também poupa o processador, e o Desenhe e Corra (`src/motor/render/governor.ts`). Voo na Costa já era nítido, e o Defenda o Fogo tem pontos grandes de propósito: os dois ficaram como estavam.
 
 1. **Começar melhor e deixar cair.** Teto de 2 pontos no celular, com limite de cerca de 1,3 milhão de pontos no total (perto de 780x1688). Aparelho fraco desce sozinho.
 2. **Ignorar o começo.** Não medir nos primeiros 3 segundos: a carga engasga e não diz nada sobre o aparelho.

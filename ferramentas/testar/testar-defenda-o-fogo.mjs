@@ -216,7 +216,9 @@ async function controle() {
 
 /** Leitor de tela: o teclado diz a base e a torre escolhidas, a onda e o ouro, e o Tab nunca fica preso no jogo. */
 async function narrador() {
-  const p = await nav.newPage({ viewport: { width: 640, height: 480 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&direto=1&noscale=1'); await p.waitForFunction(() => window.__cw?.G.phase === 'play' && !__cw.G.demo, null, { timeout: 90000 });
+  const p = await nav.newPage({ viewport: { width: 640, height: 480 } });
+  // Em tempo real: comeca no degrau mais leve, que e onde um aparelho sem placa de video chega sozinho.
+  await p.addInitScript(() => localStorage.setItem('defenda-o-fogo.nitidez', '5')); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&direto=1'); await p.waitForFunction(() => window.__cw?.G.phase === 'play' && !__cw.G.demo, null, { timeout: 90000 });
   const ouvir = async parte => { await p.waitForFunction(t => document.getElementById('narrador').textContent.includes(t), parte, { timeout: 20000 }).catch(async () => { throw new Error(`o narrador nao disse "${parte}": ${await p.textContent('#narrador')}`); }); };
   await p.keyboard.press('ArrowRight'); await ouvir('Base '); await p.keyboard.press('Enter'); await ouvir('Torre de arqueiros, 70 de ouro'); await p.keyboard.press('ArrowRight'); await ouvir('Canhão, 120 de ouro'); await p.keyboard.press('Enter'); await ouvir('Canhão, nível 1');
   await p.keyboard.press('Space'); await ouvir('Onda 1.'); // sem esperar o preparo, que em maquina lenta passa de 20 s

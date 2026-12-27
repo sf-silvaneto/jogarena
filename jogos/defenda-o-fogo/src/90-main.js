@@ -124,7 +124,7 @@ function step(rdt) {
   if (AU.ready) { let lit = 0; for (const t of G.towers) if (t.alive && t.em.on > .5 && t.kind !== 'spire') lit++; AU.setAmbience(sat((.3 + lit * .06) * LT.beaconOn + .05), sat((G.phase === 'play' ? .5 : .85) * B.bio.wind), G.bossAlive && G.phase === 'play' ? 1 : 0); AU.update(rdt); }
 }
 
-let _abrindo = true, _last = 0, _acc = 0, _frames = 0, _slow = 0, _fast = 0, _hold = 0, _back = 12;
+let _abrindo = true, _last = 0, _acc = 0, _frames = 0;
 // Tudo do quadro, menos o desenho. raw e o tempo real; rdt, o tempo do jogo.
 function avancar(raw, rdt) {
   TEMPO.contar(raw); TELA.pausa();
@@ -150,24 +150,30 @@ function quadro(now) {
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
   if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
-  if (document.hidden || raw > .25 || G.paused || (G.demo && raw < .04)) { _acc = 0; _frames = 0; return; }
+  if (R.degraus) R.degraus.quadro(document.hidden || G.paused || G.demo ? 0 : raw * 1000);
+  if (document.hidden || raw > .25 || G.paused || G.demo) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;
   if (_acc >= 2) {
     const ms = _acc / _frames * 1000;
     R.fpsText = (1000 / ms).toFixed(0) + ' fps  ' + R.iw + 'x' + R.ih + '  calls ' + R.renderer.info.render.calls + '  mons ' + G.mons.length;
-    if (ms > 22.5) { _slow++; _fast = 0; } else { _slow = 0; _fast = ms < 18.6 ? _fast + 1 : 0; }
-    _hold -= _acc;
-    if (!HASH.noscale) {
-      if (_slow >= 3 && R.quality <= .55 && !R.lite) { R.lite = 1; _slow = 0; LT.moon.shadow.mapSize.set(1024, 1024); if (LT.moon.shadow.map) { LT.moon.shadow.map.dispose(); LT.moon.shadow.map = null; } }
-      if (_slow >= 2 && R.quality > .55) { R.quality = Math.max(.55, R.quality - .15); resizeRenderer(); _slow = 0; _hold = _back; _back = Math.min(480, _back * 2); }
-      else if (_fast >= 3 && R.quality < 1 && _hold <= 0) { R.quality = Math.min(1, R.quality + .15); resizeRenderer(); _fast = 0; }
-    }
     _acc = 0; _frames = 0;
   }
 }
 
+// A imagem comeca nitida e baixa em degraus so se o jogo nao andar liso. O ultimo tambem tira o desfoque e metade da sombra. A regra e a mesma dos outros jogos.
+const NITIDEZ = /*__NITIDEZ__*/null, DEGRAUS = [1, .85, .72, .6, .5, .4];
+function ligarNitidez() {
+  const chave = 'defenda-o-fogo.nitidez', aplicar = n => {
+    const leve = n === DEGRAUS.length - 1 ? 1 : 0, sombra = LT.moon.shadow;
+    if (leve !== R.lite) { R.lite = leve; R.sombra = R.sombra || sombra.mapSize.x; sombra.mapSize.setScalar(leve ? 1024 : R.sombra); if (sombra.map) { sombra.map.dispose(); sombra.map = null; } }
+    R.quality = DEGRAUS[n]; resizeRenderer();
+  };
+  R.degraus = NITIDEZ.criarNitidez({ ultimo: DEGRAUS.length - 1, aplicar, ler: () => { try { return localStorage.getItem(chave); } catch (e) { return null; } }, gravar: v => { try { localStorage.setItem(chave, v); } catch (e) {} } });
+  if (R.degraus.nivel) aplicar(R.degraus.nivel);
+}
+
 function boot() {
-  if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !HASH.noscale) R.quality = .85;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) { R.maxPix = 1.3e6; R.bordas = 2; }
   if (CONFORTO.menosMovimento()) FX.shakeK = .25;
   initRenderer(); initMaterials(); resizeRenderer(); initLights(); initFX(); initWeather(); initKits(); UI.init();
   KIT.marker = new PartBatch(S => {
@@ -181,6 +187,7 @@ function boot() {
   { const bi = HASH.biome === undefined ? -1 : BIOMES.findIndex(b => b.key === HASH.biome || b.name.toLowerCase() === String(HASH.biome).toLowerCase()); BIOME.start = (bi >= 0 ? bi : HASH.biome !== undefined && isFinite(+HASH.biome) ? +HASH.biome : HASH.seed ? 0 : Math.floor(Math.random() * BIOMES.length)) - G.boardIndex; }
   const B = G.B = buildBoard(G.boardSeed++, G.boardIndex++);
   R.scene.add(B.group); activateBoard(B, true);
+  if (!HASH.noscale) ligarNitidez();
   beginBattle(true);
   window.addEventListener('resize', resizeRenderer);
   window.addEventListener('orientationchange', () => setTimeout(resizeRenderer, 120));

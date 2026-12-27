@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Defenda o Fogo sem pontos grandes (#234)
+- **Decisão:** o jogo deixa o visual de pontos grandes do original e passa a desenhar em resolução cheia, com a letra Rubik no placar.
+- **Motivo:** o dono achou a imagem muito inferior à dos outros jogos.
+- **Consequência:** a imagem pede mais da placa de vídeo. Em aparelho fraco, ela baixa em seis degraus, até um custo parecido com o de antes. Regras, mapas, monstros, preços e pontos não mudaram.
+
 ## 2026-12-27: placar de corrida escuro e botão "Sair" (#232)
 - **Decisão:** o placar do Desenhe e Corra usa vidro escuro e mostra só o que se lê de relance. Em todos os jogos, o botão de sair diz só "Sair".
 - **Motivo:** o dono achou o placar "todo brancão" e "Sair para a Jogarena" feio.

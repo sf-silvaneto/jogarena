@@ -109,10 +109,10 @@ function makeDetailTextures() {
   const mk = (linear) => {
     const t = new THREE.DataArrayTexture(data, N, N, TEX_LAYERS);
     t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.magFilter = linear ? THREE.LinearFilter : THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = linear ? THREE.LinearFilter : THREE.NearestFilter; t.anisotropy = 4; t.minFilter = THREE.LinearMipmapLinearFilter;
     t.generateMipmaps = true; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; return t;
   };
-  return { albedo: mk(false), height: mk(true) };
+  return { albedo: mk(true), height: mk(true) };
 }
 
 THREE.ShaderChunk.lights_pars_begin = THREE.ShaderChunk.lights_pars_begin.replace('max( pow( lightDistance, decayExponent ), 0.01 )', '( pow( lightDistance, decayExponent ) + 1.6 )');
