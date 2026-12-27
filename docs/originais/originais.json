@@ -6,5 +6,6 @@
   { "id": "bamboozled", "repo": "vkhrystych/bamboozled", "jogos": ["samurai-saltador"], "partida": "30e661e", "conferido": "30e661e", "em": "2026-12-26" },
   { "id": "flyby", "repo": "RafalOfficial/Flyby-Game", "jogos": ["voo-na-costa"], "partida": "882af48", "conferido": "882af48", "em": "2026-12-26" },
   { "id": "pip-and-pigment", "repo": "LinusKon/pip-and-pigment", "jogos": ["axolote-na-tinta"], "partida": "e1e594f", "conferido": "e1e594f", "em": "2026-12-27" },
-  { "id": "cota-cero", "repo": "ammosu/cota-cero", "jogos": ["bike-na-ladeira"], "partida": "d742e89", "conferido": "d742e89", "em": "2026-12-27" }
+  { "id": "cota-cero", "repo": "ammosu/cota-cero", "jogos": ["bike-na-ladeira"], "partida": "d742e89", "conferido": "d742e89", "em": "2026-12-27" },
+  { "id": "lowtrace", "repo": "ammosu/lowtrace", "jogos": ["rasante-na-montanha"], "partida": "f980850", "conferido": "f980850", "em": "2026-12-27" }
 ]

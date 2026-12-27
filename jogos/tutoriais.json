@@ -141,5 +141,21 @@
       "teclado": [["← → ou A D", "Viram a bicicleta"], ["Espaço", "Faz a manobra no salto"], ["↓ ou S", "Freia"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico ou direcional", "Vira a bicicleta"], ["A ou X", "Faz a manobra no salto"], ["B ou gatilhos", "Freiam"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "rasante-na-montanha": {
+    "primeira": "Voe rente ao chão para ganhar pontos e pegue as pipas no caminho.",
+    "essenciais": ["Arrastar à esquerda", "Botão Giro", "Setas ou WASD", "Espaço", "Analógico ou direcional", "A ou X"],
+    "resumo": "Você salta do alto da montanha com uma roupa de asas e voa até o vale, em uns 3 minutos.",
+    "passos": [
+      ["Voe rente ao chão.", "Abaixo de 8 metros, cada trecho vale pontos. Abaixo de 4 metros, vale o dobro."],
+      ["Pegue as pipas.", "São 40 pelo caminho, e cada uma vale 60 pontos."],
+      ["Dê giros.", "Cada giro completo vale 80 pontos. Espere 8 segundos para dar outro."],
+      ["Não encoste.", "Quem encosta volta ao ar mais alto. O voo limpo vale 500 pontos no fim, e cada toque tira 100."]
+    ],
+    "comandos": {
+      "toque": [["Arrastar à esquerda", "Vira, sobe e desce"], ["Botão Giro", "Dá um giro no ar"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["Setas ou WASD", "Viram, sobem e descem"], ["Espaço", "Dá um giro no ar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico ou direcional", "Vira, sobe e desce"], ["A ou X", "Dá um giro no ar"], ["Start ou Options", "Pausa"]]
+    }
   }
 }

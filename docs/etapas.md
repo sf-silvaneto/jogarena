@@ -8,8 +8,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
-- [ ] Jogar Desenhe e Corra, Samurai Saltador, Voo na Costa, Axolote na Tinta e Bike na Ladeira em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
-- [ ] Conferir no INPI os nomes dos nove jogos e o do site
+- [ ] Jogar Desenhe e Corra, Samurai Saltador, Voo na Costa, Axolote na Tinta, Bike na Ladeira e Rasante na Montanha em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
+- [ ] Conferir no INPI os nomes dos dez jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
@@ -26,7 +26,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Analisar os [12 jogos que o dono escolheu](jogos/README.md#candidatos)
 - [x] Oitavo jogo: Axolote na Tinta, no ar (#191)
 - [x] Nono jogo: Bike na Ladeira, no ar (#193)
-- [ ] Próximos, já liberados pelo dono: Lowtrace e Rimefall, nesta ordem
+- [x] Décimo jogo: Rasante na Montanha, no ar (#195)
+- [ ] Próximo, já liberado pelo dono: Rimefall
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras
 

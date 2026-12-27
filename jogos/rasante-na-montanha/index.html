@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Rasante na Montanha. Versao modificada do Lowtrace (https://github.com/ammosu/lowtrace). Copyright (c) 2026 ammosu, licenca MIT. three.js, de seus autores (MIT). Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4a34'/%3E%3Cpath d='M2 27l9-15 5 8 4-6 10 13z' fill='%23fff'/%3E%3Cpath d='M12 9l13-4-6 9-2-4z' fill='%23ffc933'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Uma pessoa de roupa de voo descendo rente a uma montanha"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">pontos</span></div>
+  <div class="meio"><strong id="falta">0 m</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l7 8-7 10-7-10zM12 19l-2 4M12 19l2 4"/></svg><b id="pipas">0</b></span></div>
+  <p class="painel"><span id="rente">Alto</span><span><b id="altura">0</b> m do chão</span><span class="veloz"><b id="kmh">0</b> km/h</span></p>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="area"></div>
+  <div id="manche" aria-hidden="true"><i id="bola"></i></div>
+  <b id="giro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg>Giro</b>
+</div>
+
+<div id="veu" aria-hidden="true"></div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>
