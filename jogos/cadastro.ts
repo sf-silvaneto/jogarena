@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -32,6 +32,7 @@ const regras = {
   'desenhe-e-corra': { nome: DESENHE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 3500, 5000], passo: 3, teto: 10000 },
   'samurai-saltador': { nome: SAMURAI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['bambu', 'bambus'], verbo: ['Pule', 'pulou', 'Pulei'], metas: [22, 28, 34, 28], passo: 1, teto: 250 },
   'voo-na-costa': { nome: VOO, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1400, 1600, 1800, 1600], passo: 10, teto: 2800 },
+  'axolote-na-tinta': { nome: AXOLOTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [700, 900, 1100, 900], passo: 10, teto: 9999 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -113,6 +114,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     descricao: `Comandos e dicas de ${VOO}, jogo grátis de avião no navegador.`,
     capaTexto: `Cena do jogo ${VOO}: um avião vermelho a caminho de um aro dourado, sobre uma baía com ponte`,
+  },
+  'axolote-na-tinta': {
+    categoria: 'Aventura', genero: 'Corrida sem fim', peso: 0.5,
+    resumo: 'Corra por mundos de tinta, desvie, pule e pinte os bichos. Uma batida encerra a partida.',
+    paraPais: 'O axolote atira tinta em bichinhos de desenho, que viram um borrão colorido. Não tem sangue nem armas de verdade. As cores são fortes e se mexem o tempo todo.',
+    sentidos: 'Tem cores fortes, velocidade, câmera que balança e som.',
+    descricao: `Comandos e dicas de ${AXOLOTE}, jogo de corrida sem fim, grátis no navegador.`,
+    capaTexto: `Cena do jogo ${AXOLOTE}: um axolote corre por uma pista de tinta colorida`,
   },
 }
 
@@ -242,6 +251,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
         { id: 'longe', nome: 'Câmera mais longe' },
         { id: 'inverter', nome: 'Inverter subir e descer' },
       ],
+    },
+  },
+  'axolote-na-tinta': {
+    cor: '#331a5e',
+    titulo: 'corra por 14 mundos de tinta',
+    busca: `${AXOLOTE} é um jogo grátis de corrida sem fim, direto no navegador. Desvie, pule e atire tinta por 14 mundos coloridos.`,
+    link: 'Desvie, pule e atire tinta por 14 mundos coloridos. Grátis, no celular ou no computador.',
+    linkTexto: 'Um axolote correndo por uma pista de tinta colorida',
+    capa: { nome: 'Axolote<br>na Tinta', frase: 'Corra mais longe que os seus amigos' },
+    dicas: ['Os cristais mostram o caminho livre.', 'O escudo dourado segura a tinta: desvie dele.', 'Antes de a mão bater, vá para a ponta livre.', 'A tinta leva um segundo e meio para recarregar.', 'Dá para pular por cima do bicho que quica.'],
+    telas: {
+      texto: 'Corra por mundos de tinta fresca. Desvie, pule e pinte os bichos do caminho.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
     },
   },
 }

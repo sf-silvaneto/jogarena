@@ -11,6 +11,18 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Axolote na Tinta é o oitavo jogo, com percurso do dia e uma batida só (#191)
+- **Decisão:** o Pip & Pigment entra adaptado, com o nome Axolote na Tinta. O desafio do dia tem obstáculos e mundo inicial iguais para todos. Uma batida encerra a partida, como no original, e o botão de atirar tinta fica.
+- **Motivo:** o dono escolheu os quatro pontos. A sugestão era tropeçar e continuar, porque nas partidas simuladas quem erra 1 em cada 5 obstáculos dura uns 15 segundos; o dono preferiu a regra do original.
+- **Consequência:** as metas do dia contam com várias tentativas, e recomeçar leva um toque. Se muita gente desistir cedo, a regra volta para conversa.
+
+## 2026-12-27: Ordem dos 12 jogos escolhidos, depois da análise
+- **Análise:** os 12 têm licença MIT. Todos foram abertos em tamanho de computador e de celular, só até a tela de abertura.
+- **Recomendados, nesta ordem:** Pip & Pigment (virou o oitavo jogo), Cota Cero, Lowtrace e Rimefall.
+- **Para depois:** Dustwake, Rainline, Turbo Kart Rally, Puddlewick Isle e Dragon Aces.
+- **Não recomendados:** Hollowcore, pelas armas; Strada, por baixar 72 MB e cair em tamanho de celular; Tidewater, por passar de 32 MB sem abrir e não ter toque.
+- **Situação:** é recomendação. Cada jogo ainda precisa do sim do dono.
+
 ## 2026-12-26: Voo na Costa é o sétimo jogo, com trecho do dia e sem destruição (#189)
 - **Decisão:** o Flyby · Solara Coast entra adaptado, com o nome Voo na Costa. O desafio do dia são 12 aros, em uns 2 minutos, com lugar, avião e céu iguais para todos. Os 60 aros ficam na partida livre, onde vale a melhor etapa. Quem bate volta inteiro ao último aro. Os cinco aviões ficam, e o de caça virou só "jato".
 - **Motivo:** o dono escolheu os quatro pontos. O percurso inteiro leva de 6 a 12 minutos, longo para uma partida rápida, e no original o avião se despedaça em um replay. Crianças vão jogar.

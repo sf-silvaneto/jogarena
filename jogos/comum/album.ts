@@ -25,9 +25,9 @@ export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
 /** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
  * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
 export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
-/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso. */
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque; lanternas, sequencia, sino; centros, limpa, percurso; cristais, bichos, mundos. */
 export type Feitos = Record<string, number>
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome
 export const CONQUISTAS: Conquista[] = [
   { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
   { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
@@ -82,6 +82,14 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'voo-na-costa-ouro', nome: 'Asa dourada', como: `Faça 2.300 pontos em ${VOO}`, nivel: 3, valor: 2300, jogo: 'voo-na-costa' },
   { id: 'voo-na-costa-mira', nome: 'Mira de harpia', como: `Passe no centro de 10 aros na mesma etapa de ${VOO}`, nivel: 4, valor: 10, jogo: 'voo-na-costa', mede: 'centros' },
   { id: 'voo-na-costa-mestre', nome: 'Dono do céu', como: `Faça 2.600 pontos em ${VOO}`, nivel: 4, valor: 2600, jogo: 'voo-na-costa' },
+  { id: 'axolote-na-tinta-bronze', nome: 'Primeiro pingo', como: `Faça 300 pontos em ${AXOLOTE}`, nivel: 1, valor: 300, jogo: 'axolote-na-tinta' },
+  { id: 'axolote-na-tinta-cristais', nome: 'Bolso brilhante', como: `Pegue 60 cristais na mesma partida de ${AXOLOTE}`, nivel: 1, valor: 60, jogo: 'axolote-na-tinta', mede: 'cristais' },
+  { id: 'axolote-na-tinta-bichos', nome: 'Pintor de bichos', como: `Acerte 10 bichos com tinta na mesma partida de ${AXOLOTE}`, nivel: 2, valor: 10, jogo: 'axolote-na-tinta', mede: 'bichos' },
+  { id: 'axolote-na-tinta-prata', nome: 'Pé na tinta', como: `Faça mil pontos em ${AXOLOTE}`, nivel: 2, valor: 1000, jogo: 'axolote-na-tinta' },
+  { id: 'axolote-na-tinta-mundos', nome: 'Passaporte colorido', como: `Passe por 7 mundos na mesma partida de ${AXOLOTE}`, nivel: 3, valor: 7, jogo: 'axolote-na-tinta', mede: 'mundos' },
+  { id: 'axolote-na-tinta-ouro', nome: 'Pincel dourado', como: `Faça 2.500 pontos em ${AXOLOTE}`, nivel: 3, valor: 2500, jogo: 'axolote-na-tinta' },
+  { id: 'axolote-na-tinta-mira', nome: 'Arco-íris completo', como: `Acerte 30 bichos com tinta na mesma partida de ${AXOLOTE}`, nivel: 4, valor: 30, jogo: 'axolote-na-tinta', mede: 'bichos' },
+  { id: 'axolote-na-tinta-mestre', nome: 'Obra viva', como: `Faça 5 mil pontos em ${AXOLOTE}`, nivel: 4, valor: 5000, jogo: 'axolote-na-tinta' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -97,7 +105,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus ou 2.300 pontos em Voo na Costa', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores, 9 mil pontos em Desenhe e Corra, 70 bambus, 2.300 pontos em Voo na Costa ou 2.500 em Axolote na Tinta', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -188,7 +196,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
 type Marcas = Partial<Record<Jogo, number>>
-const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro']
 const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {

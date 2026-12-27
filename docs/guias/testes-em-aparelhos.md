@@ -43,6 +43,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Desenhe e Corra | Se desenhar com o dedo é fácil, se a corrida roda lisa, se arrastar para virar responde bem e se as pistas do dia estão difíceis demais |
 | Samurai Saltador | Se dá para entender em poucos segundos que ele pula sozinho, se o lado esquerdo da tela leva bem, se a imagem roda lisa e se cair cansa |
 | Voo na Costa | Se abre em celular simples e em quanto tempo, se a imagem roda lisa, se o lado esquerdo da tela pilota bem, se o avião esquenta o aparelho e se a meta está justa |
+| Axolote na Tinta | Se roda lisa em celular simples, se arrastar e tocar respondem na hora, se dá tempo de ver o obstáculo, se acabar em uma batida frustra e se a meta está justa |
 
 ## Controle
 
