@@ -54,7 +54,7 @@ function comecar() {
   const DEGRAUS = [{ pontos: 1.3e6, teto: 2 }, { pontos: 9.5e5, teto: 1.6 }, { pontos: 6.5e5, teto: 1.25 }, { pontos: 4.2e5, teto: 1 }, { pontos: 2.4e5, teto: .8 }];
   const nitidez = criarNitidez({ ultimo: DEGRAUS.length - 1, aplicar: () => medir(), ler: () => ler(`${ID}.nitidez`), gravar: n => gravar(`${ID}.nitidez`, n) });
   function medir() {
-    const l = Math.max(1, document.documentElement.clientWidth), a = Math.max(1, document.documentElement.clientHeight), d = DEGRAUS[nitidez.nivel]!, pontos = d.pontos * (leve ? 1 : 1.75);
+    const l = Math.max(1, document.documentElement.clientWidth), a = Math.max(1, document.documentElement.clientHeight), d = DEGRAUS[nitidez.nivel]!, pontos = d.pontos * (leve ? 1 : 3);
     desenho.medir(l, a, Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(pontos / (l * a))));
   }
   addEventListener('resize', () => { medir(); if (pausado) desenhar(); }); medir();

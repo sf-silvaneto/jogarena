@@ -155,3 +155,4 @@ O teste é `ferramentas/testar/testar-resgate-no-temporal.mjs`. Na versão de te
 | 2026-12-26 | #142 | Sete conquistas com níveis: barco cheio e entrega nos últimos 10 segundos passam a contar |
 | 2026-12-26 | #156 | Encerrar antes do fim tem mensagem própria, direção e distância do bote mais perto ditas a leitores de tela, menos movimento pelo site. Pasta e endereço com o nome atual |
 | 2026-12-26 | #156 | Aviso em desafio de outro dia e regras do resgate na página, com o 193 para o mar de verdade |
+| 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844); o começo da partida não conta, e a nitidez fica lembrada pelo aparelho |

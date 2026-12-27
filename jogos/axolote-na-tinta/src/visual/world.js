@@ -11,7 +11,6 @@ import { buildLanterns, buildSurf, buildOrrery, buildFalls } from './horizons.js
 import { buildHand } from './hand.js'
 import { buildCurrents } from './currents.js'
 import { updateFlow } from './flow.js'
-import { Resolution } from './resolution.js'
 import { slamDistance } from '../motor/race.js'
 import { buildDuo } from './duo.js'
 import { buildRelics } from './relics.js'
@@ -109,7 +108,11 @@ export async function makeWorld(renderer, mobile, calm) {
   const pose=buildDuo(scene,paint,trail), field=buildRelics(scene,paint)
   const near=V(),far=V(),path=V(),lead=V(),actor=uniforms.feet.value
   const hand=buildHand(scene,paint)
-  const resolution=new Resolution()
+  // Do melhor ao mais leve. Quem escolhe o degrau e criarNitidez, em jogos/comum/nitidez.ts.
+  const degraus=mobile
+    ? [[1_300_000,2,2],[950_000,1.6,2],[650_000,1.25,0],[420_000,1,0],[240_000,.8,0]]
+    : [[1_640_000,2,2],[1_200_000,2,2],[820_000,1.5,0],[540_000,1.2,0],[300_000,1,0]]
+  let degrau=0
   let portrait=0, previous=0, followX=0, bank=0
   // Com um menu aberto, a cena sai de tras dele: para a direita na tela larga, para cima na tela em pe.
   let aside=0, slip=1, view=null
@@ -121,11 +124,11 @@ export async function makeWorld(renderer, mobile, calm) {
     const w=renderer.domElement.clientWidth, h=renderer.domElement.clientHeight
     camera.aspect=w/h
     portrait=1-smoothstep(camera.aspect,.55,1.32)
-    const budget=view ? 9_000_000 : mobile ? 950_000 : 1_640_000
-    const scale=resolution.scale*Math.min(devicePixelRatio,2,Math.sqrt(budget/(w*h)))
+    const [budget,cap,samples]=view ? [9_000_000,2,2] : degraus[degrau]
+    const scale=Math.min(devicePixelRatio,cap,Math.sqrt(budget/(w*h)))
     const pw=Math.max(1,Math.round(w*scale)), ph=Math.max(1,Math.round(h*scale))
     if (renderer.domElement.width!==pw || renderer.domElement.height!==ph) renderer.setSize(pw,ph,false)
-    lens.resize(pw,ph)
+    lens.resize(pw,ph,samples)
   }
   function light() {
     for (const {group} of pieces) {
@@ -140,7 +143,6 @@ export async function makeWorld(renderer, mobile, calm) {
     const frame=remainder ? run.project(remainder,subframe) : run
     const s=frame.s%cycle, x=frame.x, air=frame.height*(1-fall)
     const dt=frame.seconds-previous
-    if (dt>0 && !run.impact && resolution.sample(dt)) resize()
     if (dt<0 || !frame.seconds) {
       followX=x
       bank=0
@@ -229,5 +231,6 @@ export async function makeWorld(renderer, mobile, calm) {
   light()
   shadows(scene)
   await lens.prepare(scene)
-  return {render,recuar,enquadrar,camera,resize,light,field,pose}
+  const nitidez=n=>{ degrau=n; resize() }
+  return {render,recuar,enquadrar,camera,resize,nitidez,ultimoDegrau:degraus.length-1,light,field,pose}
 }

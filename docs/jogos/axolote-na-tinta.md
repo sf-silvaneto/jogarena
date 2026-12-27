@@ -97,7 +97,7 @@ Em `jogos/axolote-na-tinta/src/`:
 | `motor/` | Pista, obstáculos, batida e o piloto automático, vindos do Pip & Pigment |
 | `visual/` | Mundos, personagem, tinta e câmera, vindos do Pip & Pigment |
 
-- **Nitidez:** `visual/resolution.js` baixa a resolução em aparelho lento e devolve quando sobra folga.
+- **Nitidez:** `criarNitidez`, em `jogos/comum/nitidez.ts`, baixa a resolução em aparelho lento e devolve quando sobra folga. Os degraus ficam em `visual/world.js`.
 - **Percursos:** `percursos.json` sai de `ferramentas/percursos-do-dia.mjs`, que só aceita percurso que dá para vencer com e sem tinta. Mudar a lista, os pontos ou a física muda o desafio de quem já jogou hoje: faça de um dia para o outro.
 - **Imagens:** `npm run construir:teste` e depois `fotos-axolote-na-tinta.mjs`, `artes.mjs`, `trailers.mjs` e `miniaturas.mjs`, em `ferramentas/imagens/`.
 - **Teste:** `ferramentas/testar/testar-axolote-na-tinta.mjs`; com números no fim, roda só essas provas. Na versão de teste, `__jogo.robo(segundos)` corre sozinho.
@@ -106,4 +106,5 @@ Em `jogos/axolote-na-tinta/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844), com bordas suaves; a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-27 | #191 | Fases 0 a 5 e testes automáticos: o jogo completo |

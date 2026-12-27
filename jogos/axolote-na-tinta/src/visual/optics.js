@@ -22,7 +22,7 @@ export function optics(renderer, view, uniforms) {
   const lens = new OrthographicCamera(-1,1,1,-1,0,1)
   const mirror=reflectedScene(renderer,view,uniforms)
   const mobile=matchMedia('(pointer:coarse)').matches
-  const samples=mobile ? 0 : Math.min(2,renderer.capabilities.maxSamples)
+  const samples=Math.min(2,renderer.capabilities.maxSamples)
   const target = new WebGLRenderTarget(1,1,{samples,depthTexture:new DepthTexture(1,1)})
   const light = new WebGLRenderTarget(1,1,{depthBuffer:false,generateMipmaps:true,minFilter:LinearMipmapLinearFilter})
   const params = {
@@ -217,7 +217,9 @@ export function optics(renderer, view, uniforms) {
     const radius=(shot ? 4.9 : 11)*phase*view.projectionMatrix.elements[5]*.5/depth
     ripple.set(.5+.5*centre.x,.5+.5*centre.y,radius,(1-phase)*(shot ? 1 : .87))
   }
-  function resize(w,h) {
+  function resize(w,h,wanted=2) {
+    const n=Math.min(wanted,renderer.capabilities.maxSamples)
+    if (target.samples!==n) { target.dispose(); target.samples=n }
     target.setSize(w,h)
     mirror.resize(w,h)
     light.setSize(Math.ceil(w/4),Math.ceil(h/4))

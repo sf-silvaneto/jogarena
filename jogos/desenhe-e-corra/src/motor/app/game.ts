@@ -53,7 +53,7 @@ export function createGame(o: GameOptions) {
   const title = document.createElement('div'); title.className = 'app-title slip'; title.setAttribute('aria-hidden', 'true'); const tName = document.createElement('b'), tFacts = document.createElement('span'); title.append(tName, tFacts);
   root.prepend(stage); root.append(title);
 
-  const pipe = createPipeline(canvas, quality, phone), gov = createGovernor(pipe, { locked: !!o.quality || coarse, onChange: q => setTier(q, true) });
+  const pipe = createPipeline(canvas, quality, phone), gov = createGovernor(pipe, { locked: !!o.quality || coarse, floor: coarse ? 0.5 : undefined, onChange: q => setTier(q, true) });
   const input = createInput(root); let cars: CarModelEx[] = [];
   const makeCars = () => { cars = NUMBERS.map((number, i) => createCarModel({ colour: i ? RIVALS[i - 1].colour : '#D7141A', number, code: i ? RIVALS[i - 1].code : 'EU', isPlayer: i === 0, quality })); };
 

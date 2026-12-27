@@ -7,12 +7,12 @@ export interface Tier {
 export const TIERS: Record<Quality, Tier> = {
   high: { pixelRatioCap: 1.5, msaa: 4, ao: 'Low', bloom: true, blur: true, haze: true, smoke: 600, debris: 400, sparks: 200 },
   medium: { pixelRatioCap: 1.25, msaa: 4, ao: 'Performance', bloom: true, blur: false, haze: false, smoke: 300, debris: 200, sparks: 120 },
-  low: { pixelRatioCap: 1.6, msaa: 2, ao: null, bloom: false, blur: false, haze: false, smoke: 100, debris: 80, sparks: 48 },
+  low: { pixelRatioCap: 2, msaa: 2, ao: null, bloom: false, blur: false, haze: false, smoke: 100, debris: 80, sparks: 48 },
 };
 /** What a touch device was measured to manage. `rich`: room for smoother light and more detail than plain Low. `pixels`: how many it can draw. */
 export interface Phone { rich: boolean; pixels: number }
 /** Picture size grows with the measured speed (GFLOPS). A chip nobody could measure gets a cautious one. */
-export const phoneOf = (speed: number, safe = false): Phone => ({ rich: !safe && speed >= PHONE_GFLOPS, pixels: safe || !speed ? 500_000 : Math.min(1_350_000, Math.max(330_000, speed * 1000)) });
+export const phoneOf = (speed: number, safe = false): Phone => ({ rich: !safe && speed >= PHONE_GFLOPS, pixels: safe ? 500_000 : !speed ? 800_000 : Math.min(1_350_000, Math.max(650_000, speed * 1500)) });
 /** An iPhone 13 or later, or an Android phone of that class. */
 const PHONE_GFLOPS = 600;
 export const RICH: Tier = { ...TIERS.low, pixelRatioCap: 2, bloom: true, smoke: 160, debris: 120 };

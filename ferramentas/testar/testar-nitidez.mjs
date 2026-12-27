@@ -20,5 +20,10 @@ try {
   { const n = novo({ topo: 1, inicio: 0, ler: undefined }); jogar(n, 30, x => x ? 16 : 40); jogar(n, 90, () => 16); exigir(n.nivel === 1, 'no computador, o detalhe nao volta no meio da partida'); }
   { const n = novo(); jogar(n, 30, x => [1500, 900, 700, 500, 300][x]); exigir(n.nivel === 4, `aparelho lento demais deveria ir ao ultimo degrau, e ficou no ${n.nivel}`); const m = novo(); for (let i = 0; i < 40; i++) { jogar(m, 2, () => 16); m.quadro(1200); } exigir(m.nivel === 0, 'uma parada sozinha nao deveria baixar a nitidez'); }
   { const n = novo({ guardado: '9' }); exigir(n.nivel === 0, 'degrau guardado que nao existe deveria ser ignorado'); }
+  // Desenhe e Corra tem controle proprio: tambem precisa descer, voltar em tela de 60 Hz e parar onde o aparelho aguenta.
+  const { createGovernor } = await import('../../jogos/desenhe-e-corra/src/motor/render/governor.ts'), p = { renderScale: 1, quality: 'low', gpuMs: 0, gpuTimer: false, contextLost: false, setQuality() {} }, g = createGovernor(p, { locked: true, floor: .5 });
+  const correr = (seg, peso) => { for (let t = 0; t < seg;) { const dt = peso(p.renderScale) / 1000; g.frame(dt, 'race'); t += dt; } };
+  correr(30, () => 60); exigir(p.renderScale === .5, `Desenhe e Corra nao desceu em aparelho lento: ${p.renderScale}`); correr(100, () => 16.7); exigir(p.renderScale === 1, `Desenhe e Corra nao devolveu a nitidez: ${p.renderScale}`);
+  correr(60, e => e > .7 ? 26 : 16.7); exigir(p.renderScale <= .8, `Desenhe e Corra insistiu em uma nitidez pesada: ${p.renderScale}`);
   console.log('ok nitidez volta em 60 Hz, e a espera dobra quando a tentativa pesa');
 } catch (e) { console.error('Falhou:', e.message); process.exitCode = 1; }

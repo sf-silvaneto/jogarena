@@ -67,23 +67,26 @@ function comecar() {
   som.set(comecaMudo(), volumeGeral());
 
   // --- tamanho e qualidade: em aparelho lento, a imagem perde pontos ate o jogo andar liso
-  const cheio = celular ? 1.0e6 : 2.3e6, limite = Math.min(devicePixelRatio || 1, 2);
-  let escala = 1, media = 16, folga = 3000, larg = 1, alt = 1; mar.thrift = celular ? 1 : 0;
+  const cheio = celular ? 1.3e6 : 2.3e6, limite = Math.min(devicePixelRatio || 1, 2);
+  // O celular lembra a nitidez que aguentou. Os 3 primeiros segundos de cada partida nao contam: a carga engasga.
+  const guardada = celular ? Number(ler('resgate-no-temporal.nitidez')) : 0; let naFase: Fase | '' = '';
+  let escala = guardada >= .2 && guardada < 1 ? guardada : 1, media = 16, folga = 3000, larg = 1, alt = 1; mar.thrift = celular ? 1 : 0;
   function medir() {
     const l = larg = Math.max(1, document.documentElement.clientWidth), a = alt = Math.max(1, document.documentElement.clientHeight), k = Math.min(limite, Math.sqrt(cheio * escala / (l * a)));
     lente.resize(Math.round(l * k), Math.round(a * k)); olho.resize(l / a);
   }
   addEventListener('resize', () => { medir(); if (pausado) desenhar(0); }); medir();
-  const subida = criarSubida(); let conta = 0;
+  const subida = criarSubida(), guardar = () => { if (celular) gravar('resgate-no-temporal.nitidez', String(escala)); }; let conta = 0; if (escala < .5) chuva.visible = false;
   /** ms: o quadro inteiro. trabalho: a parte que o processador levou. */
   function cuidarDoQuadro(ms: number, trabalho: number) {
+    if (naFase !== fase) { naFase = fase; folga = 3000; media = 16; }
     media += (Math.min(ms, 120) - media) * .04; conta += (Math.min(trabalho, 120) - conta) * .04; folga -= ms; if (folga > 0) return;
     if (media > 23) {
       // Com o processador no limite, tirar nitidez quase nao ajuda: poupa as contas do mar primeiro e nao borra tanto.
       const processador = conta > media * .6, piso = processador ? .5 : .2, poupar = processador && mar.thrift < 2; mar.thrift = 2;
-      if (!poupar && escala > piso) { escala = Math.max(piso, escala * (media > 40 ? .5 : .72)); if (escala < .5) chuva.visible = false; medir(); subida.caiu(); }
+      if (!poupar && escala > piso) { escala = Math.max(piso, escala * (media > 40 ? .5 : .72)); if (escala < .5) chuva.visible = false; medir(); guardar(); subida.caiu(); }
       folga = 1600; media = 18;
-    } else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala * 1.2); chuva.visible = escala >= .5; medir(); folga = 1600; }
+    } else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala * 1.2); chuva.visible = escala >= .5; medir(); guardar(); folga = 1600; }
   }
 
   // --- recados e placas que apontam o caminho
