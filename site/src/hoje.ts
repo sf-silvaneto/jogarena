@@ -1,11 +1,18 @@
 // O desafio de hoje visto deste aparelho: o que falta vencer e para onde vai cada botão "Jogar".
 import { conviteDaPartida, conviteDoFogo, desafioDe, type Jogo } from '../../jogos/comum/album';
+import { useSyncExternalStore } from 'react';
 import { useSoToque } from './aparelho';
 import { linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { useAlbum } from './guardados';
 import { prontos, type JogoPronto } from './jogos';
 
 export const provas = prontos;
+
+// O jogo que está no alto da página inicial, para o convite do fim da página falar do mesmo.
+let noAlto = '';
+const ouvintes = new Set<() => void>();
+export const porNoAlto = (id: string) => { if (id !== noAlto) { noAlto = id; ouvintes.forEach(f => f()); } };
+export const useNoAlto = () => useSyncExternalStore(f => { ouvintes.add(f); return () => ouvintes.delete(f); }, () => noAlto, () => '');
 
 /** Só conta o que dá para jogar neste aparelho: no celular, ninguém pode vencer o que não abre. */
 export function useDesafiosDeHoje() {

@@ -14,7 +14,7 @@ export function Selos({ onde, soIcone, dentroDeBotao }: { onde: Compatibilidade;
   const Lista = dentroDeBotao ? 'span' : 'ul', Item = dentroDeBotao ? 'span' : 'li';
   return (
     <Lista className={soIcone ? 'selos so-icones' : 'selos'} role={dentroDeBotao ? undefined : 'list'} aria-label={dentroDeBotao ? undefined : 'Funciona em'}>
-      {(Object.keys(desenhos) as Entrada[]).filter(e => onde[e]).map(e => [e, `${desenhos[e].nome}${onde[e] === 'em-teste' ? ' (em teste)' : ''}`] as const).map(([e, nome]) => (
+      {(Object.keys(desenhos) as Entrada[]).filter(e => onde[e]).map(e => [e, desenhos[e].nome] as const).map(([e, nome]) => (
         <Item key={e} className="selo-do-aparelho">
           <svg viewBox="0 0 24 24" aria-hidden="true">{desenhos[e].icone}</svg>
           {soIcone ? <span className="so-leitor">{dentroDeBotao ? `, ${nome}` : nome}</span> : nome}

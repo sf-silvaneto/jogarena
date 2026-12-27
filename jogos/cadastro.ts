@@ -119,7 +119,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${VOO}: um avião vermelho a caminho de um aro dourado, sobre uma baía com ponte`,
   },
   'axolote-na-tinta': {
-    categoria: 'Aventura', genero: 'Corrida sem fim', peso: 0.5,
+    categoria: 'Corrida', genero: 'Corrida sem fim', peso: 0.5,
     resumo: 'Corra por 14 mundos de tinta sem bater em nada. Troque de faixa, pule as dobras da pista e pinte os bichos que aparecem. Uma batida encerra tudo, e a próxima corrida começa na hora.',
     paraPais: 'O axolote atira tinta em bichinhos de desenho, que viram um borrão colorido. Não tem sangue nem armas de verdade. As cores são fortes e se mexem o tempo todo.',
     sentidos: 'Tem cores fortes, velocidade, câmera que balança e som.',

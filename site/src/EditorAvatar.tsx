@@ -122,7 +122,7 @@ export function EditorAvatar() {
         {faltam.length > 0 && <><h4>Para ganhar</h4><p className="miudo">Toque em uma para ver como fica e como ganhar.</p><ul className="pecas" role="list">{faltam.map(x => botao(x, true))}</ul></>}
       </div>
       {prova && <Provando peca={prova} valor={fecharAvatar({ ...avatar, [parte]: prova.id })} fechar={() => setProva(null)} />}
-      <p className="miudo">Cada <a href="/cartas/#conquistas">conquista</a> dá uma peça, e cada desafio do dia, um bicho. Nenhuma peça é vendida nem sorteada, e a que você ganhou é sua para sempre. O avatar é salvo assim que muda.</p>
+      <p className="miudo">Cada <a href="/cartas/#conquistas">conquista</a> dá uma peça, e cada desafio do dia, um bicho. As outras já vêm liberadas. Nenhuma peça é vendida nem ganha por sorte: “Sortear avatar” só mistura as que você já tem. O avatar é salvo assim que muda.</p>
     </section>
   );
 }

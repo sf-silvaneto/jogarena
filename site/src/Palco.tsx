@@ -9,9 +9,9 @@ import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { AvisoDeFavorito, Coracao, useDeslizar } from './Favoritos';
 import { useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
-import { abrirDesafio, conviteDe, provas, useDesafiosDeHoje } from './hoje';
+import { abrirDesafio, conviteDe, porNoAlto, provas, useDesafiosDeHoje } from './hoje';
 import { lugarDoFavorito, tamanhosDaArte, type JogoPronto } from './jogos';
-import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
+import { lerJunto, metaCurta, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Recorde } from './Recorde';
 import { Selos } from './Selos';
 import { useTrailer } from './Trailer';
@@ -99,7 +99,8 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
           {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
         </span>
         <span className="nome" translate="no">{jogo.nome}</span>
-        <span className="tipo">{jogo.genero}{venceu && <span className="so-leitor">, desafio vencido</span>}{favorito && <span className="so-leitor">, favorito</span>}</span>
+        <span className="tipo">{jogo.genero}{favorito && <span className="so-leitor">, favorito</span>}</span>
+        <span className={venceu ? 'meta-curta venceu' : 'meta-curta'}>{dia === null ? '\u00a0' : venceu ? 'Desafio vencido' : <><span className="rotulo">Hoje:</span> {metaCurta(jogo.id as Jogo, dia)}</>}</span>
       </button>
       <Coracao jogo={jogo} classe="coracao" />
     </li>
@@ -127,6 +128,7 @@ export function Palco() {
   const medir = () => { const u = tira.current; if (!u) return; const inicio = u.scrollLeft < 8, fim = u.scrollLeft + u.clientWidth > u.scrollWidth - 8; setPontas(p => (p.inicio === inicio && p.fim === fim ? p : { inicio, fim })); };
   useEffect(() => { medir(); addEventListener('resize', medir); return () => removeEventListener('resize', medir); }, []);
   const correr = (lado: 1 | -1) => { const u = tira.current; if (u) u.scrollBy({ left: lado * u.clientWidth * 0.8, behavior: document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  useEffect(() => porNoAlto(jogo.id), [jogo.id]);
   // O jogo escolhido fica no endereço, para recarregar ou mandar o link sem perder a escolha.
   useEffect(() => { const pasta = /^#jogo=([\w-]+)$/.exec(location.hash)?.[1], j = pasta && provas.find(p => p.id === pasta); if (j) escolher(j); }, []);
   const trocar = (j: JogoPronto) => {

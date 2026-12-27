@@ -3,7 +3,7 @@ import { RESPONSAVEL } from '../responsavel';
 
 export function Termos() {
   return (
-    <Regras endereco="/termos/" titulo="Termos de uso" bicho="jabuti" atualizada="26 de dezembro de 2026"
+    <Regras endereco="/termos/" titulo="Termos de uso" bicho="jabuti" atualizada="27 de dezembro de 2026"
       texto="As regras para jogar e participar da Jogarena, em português simples. Ao usar o site, você concorda com elas."
       resumo={[
         { titulo: 'Jogue de verdade', texto: 'Nada de robô, programa ou falha do jogo para subir no ranking.' },
@@ -27,6 +27,11 @@ export function Termos() {
           <li>jogue de verdade: não use programa, robô ou falha do jogo para aumentar o resultado.</li>
         </ul>
         <p>Podemos esconder ou retirar um nome ou uma pontuação que quebre estas regras. Não concorda? Escreva em até 30 dias: explicamos o motivo, uma pessoa olha de novo e a resposta sai em até 15 dias. Se vir algo errado, <a href="/denuncias/">faça uma denúncia</a>.</p>
+        </> },
+        { id: 'conta', titulo: 'Conta com Google e código', corpo: <>
+        <p>Ninguém precisa de conta para jogar. Se você quiser, pode entrar com a sua conta Google para ter o mesmo progresso em outros aparelhos. Com menos de 16 anos, entre junto com um responsável.</p>
+        <p>Você apaga a conta quando quiser em <a href="/progresso/">Meu progresso</a>. O que estava guardado nela sai do servidor, e o progresso continua no aparelho em que você está. Isso não tira você do ranking, que tem um botão próprio.</p>
+        <p>O código para levar o progresso é para você mudar de aparelho. Quem recebe o código fica com uma cópia de tudo, então não mande para outra pessoa. O que guardamos em cada caso está em <a href="/privacidade/#conta">Privacidade</a>.</p>
         </> },
         { id: 'limites', titulo: 'Limites de uso', corpo: <>
         <p>Para o site continuar rápido e justo para todos, algumas ações têm uma espera ou um limite:</p>

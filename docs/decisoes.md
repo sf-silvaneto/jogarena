@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: menu que volta ao subir, metas na tira e fim do "em teste" no site (#224)
+- **Decisão:** o menu do topo some ao descer a página e volta quando a pessoa rola um pouco para cima. Cada miniatura da página inicial mostra a meta de hoje e um sinal quando ela já foi vencida. O site não escreve mais "em teste" ao lado de celular e controle.
+- **Motivo:** o dono escolheu as três opções ao analisar a lista de problemas do site. Uma página só de desafios repetiria a lista de jogos.
+- **Consequência:** o cadastro ainda guarda quais aparelhos não foram testados de verdade (#7), para uso interno.
+
 ## 2026-12-27: tela cheia na pausa e menu em duas colunas (#222)
 - **Decisão:** a chave Tela cheia fica no menu do Esc de todos os jogos, e não na partida. Em janela baixa de computador, o som e as opções vão para uma segunda coluna. O convite para o WhatsApp continua sem aviso para crianças no resultado.
 - **Motivo:** em telas de 600 px de altura, o som ficava escondido embaixo. O dono escolheu as duas mudanças e dispensou o aviso no resultado, porque ele já está nas dúvidas da página inicial.

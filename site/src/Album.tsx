@@ -61,6 +61,7 @@ function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Proc
 export function Album() {
   const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), jogar = useJogar(), ul = useRef<HTMLUListElement>(null);
   const lista = montarAlbum(prontos, favoritos, procura), total = lista.length;
+  const filtros = [tipos.find(([t]) => t && t === procura.tipo)?.[1], aparelhos.find(([a]) => a && a === procura.aparelho)?.[1]].filter(f => f !== undefined);
   useDeslizar(ul, favoritos);
   return (
     <section className="album" aria-labelledby="album">
@@ -69,7 +70,7 @@ export function Album() {
       {muitosJogos && <Procurar procura={procura} mudar={setProcura} total={total} />}
       {total === 0 && (
         <div className="nada">
-          <p>{procura.tipo === 'favoritos' && !favoritos.length ? 'Você ainda não tem favoritos. Toque no coração de um jogo para guardar aqui.' : 'Nenhum jogo combina com essa busca.'}</p>
+          <p>{procura.tipo === 'favoritos' && !favoritos.length ? 'Você ainda não tem favoritos. Toque no coração de um jogo para guardar aqui.' : `Nenhum jogo combina${procura.busca.trim() ? ` com “${procura.busca.trim()}”` : ''}${filtros.length ? ` com o filtro ${listar.format(filtros)} ligado` : ''}.`}</p>
           <button type="button" className="botao escuro" onClick={() => setProcura(semProcura)}>Ver todos os jogos</button>
         </div>
       )}
