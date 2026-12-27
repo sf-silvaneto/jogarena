@@ -86,6 +86,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-27 | #220 | A camada larga do terreno cobria a estrada em uma das sete largadas. O relógio só corre depois que a pessoa acelera |
 | 2026-12-26 | #156 | Aviso de movimento antes de jogar e menos movimento pelo site. Pasta e endereço com o nome atual |
 | 2026-12-26 | #156 | Quem fica parado na largada vê como acelerar, aviso em desafio de outro dia e regras da volta na página |
 | 2026-12-24 | #29 | Pausa quando o controle desconecta |

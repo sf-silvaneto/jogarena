@@ -118,13 +118,13 @@ function comecar() {
   function zerar(s = 0) { car = spawn(s); anterior = { ...car }; volta = new Lap(s); maiorCombo = 1; ajudar = ajuda(); fx.limpar(); derrapada = pontosAntes = ladoAntes = 0; sobra = 0; cmd.soltar(); }
   function iniciar() {
     if (naTela()) return;
-    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('drift-na-serra'); missoes.comecar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('drift-na-serra'); ranking.comecar(DIA); parado = 0; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
+    zerar(DIA ? DESAFIO.largada * length : 0); vale = DIA === diaDeHoje(); comecou('drift-na-serra'); missoes.comecar(); fase = 'largada'; contagem = 3; pausado = false; camera(car, 0, true); mostrarTelas(); som.ligar(); contarJogada('drift-na-serra'); ranking.comecar(DIA); parado = 0; andou = false; if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
     ultimoNumero = 0; (document.activeElement as HTMLElement | null)?.blur();
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   const missoes = criarMissoes('drift-na-serra', DIA), feitos = () => ({ volta: Number(volta.finished), combo: maiorCombo, metros: volta.result.distance });
   const ranking = criarRanking('drift-na-serra', $('ganhou'));
-  let parado = 0, ultimoNumero = 0, vale = false, maiorCombo = 1;
+  let parado = 0, andou = false, ultimoNumero = 0, vale = false, maiorCombo = 1;
   $('meta').hidden = !META && !DIA; $('meta').textContent = `Meta: ${lerValor('drift-na-serra', META ? META + 1 : DESAFIO.meta)}`;
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [];
@@ -232,9 +232,11 @@ function comecar() {
   function passo() {
     anterior = { ...car };
     if (fase === 'corrida') {
-      const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i); volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); comentar();
+      const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i);
+      // O relogio espera a pessoa acelerar: quem ainda esta lendo os comandos nao perde tempo.
+      andou ||= Number(i.throttle) > 0 || Math.abs(car.forward) > .5; if (andou) volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); comentar();
       // Quem nao sabe como andar ve a tecla, e nao so o relogio correndo.
-      parado = Math.abs(car.forward) < .5 && !Number(i.throttle) ? parado + step : 0; if (parado > 4) { parado = -6; recado(cmd.temControle ? 'Aperte o gatilho direito para acelerar' : 'Segure ↑ ou W para acelerar', 3); }
+      parado = Math.abs(car.forward) < .5 && !Number(i.throttle) ? parado + step : 0; if (parado > (andou ? 4 : 1)) { parado = -6; recado(cmd.temControle ? 'Aperte o gatilho direito para acelerar' : 'Segure ↑ ou W para acelerar', 3); }
       if (car.recovered) recado('Era para o outro lado', 1.6);
       mostrarAvisoDoTempo(avisoDoTeto(volta.ticks * step));
       if (volta.finished || volta.ticks * step >= TETO) terminar();
@@ -289,6 +291,12 @@ function comecar() {
     robo(seg: number, derrapar = false) { cmd.entrada = () => robo(derrapar); for (let n = 0; n < seg / step && fase === 'corrida'; n++) passo(); },
     estado: () => ({ fase, pausado, pontos: Math.round(volta.points), progresso: volta.progress, s: car.s, v: car.forward, angulo: driftAngle(car), giro: car.yaw, media, escala, toque: cmd.toque, quadros: pintor.info.render.frame, chamadas: pintor.info.render.calls, tri: pintor.info.render.triangles }),
     foto(giro: number, dist: number, alt: number, mira: number, lado: number) { desenhar(1 / 60); const v = car, a = v.yaw + giro, y = carro.raiz.position.y; cam.position.set(v.x + Math.sin(a) * dist, y + alt, v.z - Math.cos(a) * dist); cam.up.set(0, 1, 0); cam.lookAt(v.x - Math.cos(a) * lado, y + mira, v.z - Math.sin(a) * lado); cam.updateProjectionMatrix(); mundo.atualizar(cam.position, 0, 900); pintor.render(cena, cam); },
+    /** O chao tapa o carro, visto da camera? Confere a volta inteira, de tantos em tantos metros. */
+    tapados(cada: number) {
+      const raio = new T.Raycaster(), ruins: number[] = [], volta0 = fase; fase = 'corrida';
+      for (let s = 0; s < length; s += cada) { zerar(s); carro.atualizar(car, 0); camera(car, 0, true); cena.updateMatrixWorld(); const m = new T.Vector3(car.x, carro.raiz.position.y + 1, car.z), d = m.distanceTo(olho); raio.set(olho, m.sub(olho).normalize()); raio.far = d - .5; if (raio.intersectObjects(mundo.terrenos, false).length) ruins.push(Math.round(s)); }
+      fase = volta0; zerar(0); return ruins;
+    },
     /** Sem piloto e sem comando: o carro para. */
     solto() { cmd.entrada = () => ({ steer: 0, throttle: 0, brake: 0, nitro: false, handbrake: false }); },
     ligarGuia(derrapar: boolean) { cmd.entrada = () => robo(derrapar); },

@@ -39,10 +39,12 @@ const PAINEL = '.placar, .volta, #mapa, .painel, #pausar, #volante b, .pedais bu
 
 async function corrida(nome, viewport, celular) {
   const { p, fim } = await abrir(viewport, celular), clicar = s => tocar(p, s, celular);
+  if (!celular) { const t = await p.evaluate(() => __serra.tapados(5)); exigir(!t.length, 'o chao tapa o carro nos metros ' + t.join(', ')); }
   await passar(p, 1); await p.screenshot({ path: join(fotos, `drift-na-serra-${nome}-1-abertura.png`) });
   await clicar('#jogar'); await passar(p, 3.2);
   let e = await estado(p); exigir(e.fase === 'corrida' && e.pontos === 0, 'a corrida nao comecou');
   exigir(e.toque === celular && (await p.isVisible('#volante')) === celular, 'botoes de toque errados');
+  if (!celular) { await passar(p, 3); exigir(/^0:00/.test(await p.textContent('#relogio')), 'o relogio correu com o carro parado'); }
   await conferirTela(p, nome, PAINEL);
   if (celular) { // o carro acelera sozinho e o dedo na esquerda vira para a esquerda
     const toque = await p.context().newCDPSession(p), r = await p.locator('#volante').boundingBox();
@@ -114,7 +116,7 @@ async function noMeio() { // recomecar ou sair guarda os pontos, e o limite do d
   const { p, fim } = await abrir({ width: 640, height: 360 }, false), guardado = () => p.evaluate(() => Number(localStorage.getItem('drift-na-serra.recorde')));
   await p.click('#jogar'); await passar(p, 3.2); await p.evaluate(() => __serra.robo(40, true)); const a = (await estado(p)).pontos; exigir(a > 0, 'o piloto nao fez pontos');
   await p.keyboard.press('Control+p'); exigir(!(await estado(p)).pausado, 'Ctrl+P mexeu na corrida'); await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('p'); await p.click('#recomecar'); exigir(Math.abs(await guardado() - a) <= 1 && (await estado(p)).pontos === 0, `recomecar perdeu os pontos: ${await guardado()} de ${a}`);
-  await passar(p, 3.2); await p.evaluate(() => { localStorage.setItem('drift-na-serra.recorde', '0'); __serra.robo(60, true); }); await p.reload(); await p.waitForFunction(() => window.__serra, null, { timeout: 90000 }); exigir(await guardado() >= a, 'sair no meio perdeu os pontos');
+  await passar(p, 3.2); await p.evaluate(() => { localStorage.setItem('drift-na-serra.recorde', '0'); __serra.robo(110, true); }); await p.reload(); await p.waitForFunction(() => window.__serra, null, { timeout: 90000 }); exigir(await guardado() >= a, 'sair no meio perdeu os pontos');
   const jogado = () => p.evaluate(() => { dispatchEvent(new Event('pagehide')); return Number((localStorage.getItem('jogarena.tempo') || '').split(':')[1]) || 0; });
   await p.click('#jogar'); const t = await jogado(); await p.evaluate(() => { for (let i = 0; i < 40; i++) __serra.avancar(.1, .5); }); const d = await jogado() - t; exigir(d >= 19 && d <= 21, `aparelho lento contou ${d} de 20 segundos`); 
   // Avisa a 5 minutos e a 1 minuto do limite, uma vez cada.
