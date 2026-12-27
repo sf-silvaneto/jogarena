@@ -16,7 +16,7 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export async function montarJogo(id, dev = process.argv.includes('--dev')) {
   const rascunho = await carregarRascunho(id), saida = dev ? join(raiz, 'jogos', id, 'teste') : join(raiz, 'public', 'jogar', id);
   await build({
-    root: join(raiz, 'jogos', id), base: './', configFile: false, publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production',
+    root: join(raiz, 'jogos', id), base: './', worker: { format: 'es' }, configFile: false, publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production',
     plugins: [rascunho && comRascunho(id), comCabecalho(id), comTelas(id), comTelaDeCarga(id), avisoDeCarga],
     build: { outDir: saida, emptyOutDir: true, target: 'safari14', minify: !process.env.LEGIVEL, chunkSizeWarningLimit: 1000, assetsInlineLimit: 0 },
   });

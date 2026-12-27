@@ -16,7 +16,7 @@ Todos os públicos, no Brasil. O dono do projeto não definiu uma faixa principa
 
 ## Product Purpose
 
-Portal de jogos grátis de navegador, em português, com quatro jogos no ar. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
+Portal de jogos grátis de navegador, em português, com cinco jogos. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
 
 ## Positioning
 
@@ -35,7 +35,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 
 **Existe hoje**
 
-- Quatro jogos em 3D:
+- Cinco jogos em 3D:
 
 | Jogo | O que é | O que pontua | Onde funciona |
 | --- | --- | --- | --- |
@@ -43,8 +43,9 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 | Drift na Serra | Derrapagem na estrada de terra da serra | Pontos em uma volta | Celular, computador e controle |
 | Drift no Lago | Derrapagem em volta de um lago, com cenário realista | Pontos em uma volta | Computador e controle; baixa cerca de 60 MB |
 | Resgate no Temporal | Resgate de pescadores em um temporal | Pescadores levados ao farol | Celular, computador e controle |
+| Desenhe e Corra | Corrida na pista que a pessoa desenha | Rivais que chegam atrás e melhor volta | Celular, computador e controle |
 
-- Desafio do dia nos quatro jogos, cartas do mês, conquistas e avatar.
+- Desafio do dia em todos os jogos, cartas do mês, conquistas e avatar.
 - Ranking por jogo e geral, por dia, semana, mês e desde o começo.
 - Convite pelo WhatsApp, limite de tempo por dia, progresso em outro aparelho por código e modo claro e escuro.
 - Login opcional com Google, só para guardar o progresso, e até quatro perfis no mesmo navegador.
@@ -80,7 +81,7 @@ O visual de hoje está descrito em `docs/marca/README.md`.
 
 ## Evidence on Hand
 
-- Imagens dos quatro jogos em `public/img/`, tiradas deles mesmos.
+- Imagens dos jogos em `public/img/`, tiradas deles mesmos.
 - Créditos e licenças em `public/licencas.txt`.
 - **Não existem:** depoimentos, número de jogadores, notas, prêmios ou imprensa. Não invente.
 - **Já testado pelo dono:** Defenda o Fogo e Resgate no Temporal no celular dele; Defenda o Fogo, Drift no Lago e Resgate no Temporal com controle.

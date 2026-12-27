@@ -40,13 +40,14 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Drift na Serra | Virar e derrapar ao mesmo tempo, em pé e deitado |
 | Drift no Lago | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
 | Resgate no Temporal | Se o mar roda liso, se o balanço enjoa e se dá para ler as placas dos botes |
+| Desenhe e Corra | Se desenhar com o dedo é fácil, se a corrida roda lisa, se arrastar para virar responde bem e se as pistas do dia estão difíceis demais |
 
 ## Controle
 
 - [ ] O jogo reconhece ao apertar qualquer botão
 - [ ] Começar, pausar, continuar e jogar de novo sem usar o mouse
 - [ ] Drift no Lago: o replay abre pelo resultado, com som e sem travar
-- [ ] Esc abre o mesmo menu nos quatro jogos, também em tela cheia, e a setinha do mouse some na partida (menos em Defenda o Fogo)
+- [ ] Esc abre o mesmo menu em todos os jogos, também em tela cheia, e a setinha do mouse some na partida (menos em Defenda o Fogo)
 - [ ] Desligar o controle no meio da partida pausa e mostra o aviso; ligar de novo deixa continuar
 - [ ] Os botões fazem o que o tutorial diz
 

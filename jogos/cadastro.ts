@@ -23,12 +23,13 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
   'drift-no-lago': { nome: LAGO, onde: { computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2500, 3000, 3500, 4500], passo: 3, largadaMuda: true, teto: 999999 },
   'resgate-no-temporal': { nome: TEMPORAL, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['pescador', 'pescadores'], verbo: ['Resgate', 'resgatou', 'Resgatei'], metas: [4, 5, 6, 7], passo: 2, teto: 999 },
+  'desenhe-e-corra': { nome: DESENHE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 3500, 5000], passo: 3, teto: 10000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -86,6 +87,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem relâmpagos fracos, balanço do mar e som.',
     descricao: `Comandos e dicas de ${TEMPORAL}, jogo grátis de resgate no mar em 3D no navegador.`,
     capaTexto: `Cena do jogo ${TEMPORAL}: um barco azul e vermelho em um temporal, com um farol ao fundo`,
+  },
+  'desenhe-e-corra': {
+    categoria: 'Corrida', genero: 'Corrida na pista que você desenha', peso: 0.9,
+    resumo: 'Desenhe uma volta no papel, e ela vira uma pista em 3D. Depois, corra nela contra sete rivais até a bandeirada.',
+    paraPais: 'É desenho e corrida de carros. Não tem violência nem conversa com outras pessoas.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
+    descricao: `Comandos e dicas de ${DESENHE}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${DESENHE}: carros de corrida em uma pista à beira do mar`,
   },
 }
 
@@ -167,6 +176,20 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'raios', nome: 'Relâmpagos', ligada: true }, { id: 'suave', nome: 'Mar mais calmo', explica: 'Vale a partir da próxima partida' }],
+    },
+  },
+  'desenhe-e-corra': {
+    cor: '#1d3a5c',
+    titulo: 'desenhe a pista e corra nela',
+    busca: `${DESENHE} é um jogo grátis de corrida, direto no navegador. Desenhe a sua pista no papel e corra nela contra sete rivais.`,
+    link: 'Desenhe uma pista no papel e corra nela em 3D. Grátis, no celular ou no computador.',
+    linkTexto: 'Carros de corrida em uma pista desenhada à mão',
+    capa: { nome: 'Desenhe<br>e Corra', frase: 'Desenhe a pista e passe a marca dos amigos' },
+    dicas: ['Freie antes da curva e acelere na saída.', 'Ande colado no carro da frente para pegar o vácuo na reta.', 'Curvas abertas deixam a pista mais rápida.', 'Cruzar o próprio traço cria uma ponte.', 'Deixe a ajuda para dirigir ligada até conhecer a pista.'],
+    telas: {
+      texto: 'Desenhe uma volta no papel e corra nela contra sete rivais.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar a corrida', encerrar: 'Encerrar corrida',
     },
   },
 }

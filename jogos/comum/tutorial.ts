@@ -1,4 +1,4 @@
-// Tutorial dentro dos quatro jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
+// Tutorial dentro dos jogos; Defenda o Fogo recebe este arquivo na montagem. Abre sozinho so na primeira vez, curto: a meta, o essencial e a saida.
 // O texto completo abre em "Como jogar", no inicio e na pausa.
 // Os textos ficam em tutoriais.json, que o site tambem usa.
 import { colorir, metaDaPartida, type Jogo } from './album.ts'

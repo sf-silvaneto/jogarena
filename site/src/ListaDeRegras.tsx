@@ -1,5 +1,5 @@
 import { Realce } from './Realce';
-/** As regras de um jogo em blocos curtos. O mesmo formato nas páginas dos quatro jogos. */
+/** As regras de um jogo em blocos curtos. O mesmo formato nas páginas dos jogos. */
 export function ListaDeRegras({ titulo, regras }: { titulo: string; regras: readonly { nome: string; texto: string }[] }) {
   return (
     <section className="faixa torres" id="regras">

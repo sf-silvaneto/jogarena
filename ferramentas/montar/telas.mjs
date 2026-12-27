@@ -1,4 +1,4 @@
-// As telas dos quatro jogos: abertura, menu do Esc, resultado e tutorial. Mudou aqui, muda em todos.
+// As telas dos jogos: abertura, menu do Esc, resultado e tutorial. Mudou aqui, muda em todos.
 // Entram na pagina na montagem, no lugar das marcas <!--ABERTURA-->, <!--PAUSA-->, <!--FIM--> e <!--TUTORIAL-->.
 // O desenho fica em jogos/comum/telas.css e o que os botoes fazem, no codigo de cada jogo. A tela de carregamento e a de tela-de-carga.mjs.
 // Os textos e as opcoes de cada jogo ficam em jogos/cadastro.ts. Sem `fim`, o resultado aparece na abertura, com os mesmos botoes.

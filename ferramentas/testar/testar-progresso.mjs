@@ -9,7 +9,7 @@ const H = diaDeHoje();
 try {
   exigir(IDS.length > 3 && IDS.every(j => P.TETOS[j] > 0), 'jogo sem teto de recorde');
   // Um aparelho com de tudo vira codigo e volta igual.
-  for (const [k, v] of [['defenda-o-fogo.recorde', 12], ['drift-na-serra.recorde', 18450], ['resgate-no-temporal.recorde', 9], ['jogarena.favoritos', 'drift-na-serra,defenda-o-fogo'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30], ['jogarena.avatar', 'onca.mar.coroa.ouro'], ['jogarena.avatar-em', H * 86400]]) localStorage.setItem(k, v);
+  for (const [k, v] of [['defenda-o-fogo.recorde', 12], ['drift-na-serra.recorde', 18450], ['resgate-no-temporal.recorde', 9], ['desenhe-e-corra.recorde', 6100], ['jogarena.favoritos', 'drift-na-serra,defenda-o-fogo'], ['jogarena.favoritos-em', H * 86400], ['jogarena.limite', 30], ['jogarena.avatar', 'onca.mar.coroa.ouro'], ['jogarena.avatar-em', H * 86400]]) localStorage.setItem(k, v);
   for (const d of [H - 2, H - 1, H]) { registrar('defenda-o-fogo', 12, d); registrar('drift-na-serra', 18450, d); }
   const a = P.lerDoAparelho(), cod = P.paraCodigo(a);
   exigir(a.vencidos === 6 && a.dias.length === 3 && a.cartas['dias-3'] && a.favoritos.join() === 'drift-na-serra,defenda-o-fogo', `leitura do aparelho: ${JSON.stringify(a)}`);

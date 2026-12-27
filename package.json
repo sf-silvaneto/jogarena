@@ -7,8 +7,8 @@
   "type": "module",
   "description": "Jogos de navegador em português, com ranking e desafio do dia",
   "scripts": {
-    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/drift-na-serra && tsc -p jogos/drift-no-lago && tsc -p jogos/resgate-no-temporal && node ferramentas/montar/construir-defenda-o-fogo.mjs && node ferramentas/montar/construir-drift-na-serra.mjs && node ferramentas/montar/construir-drift-no-lago.mjs && node ferramentas/montar/construir-resgate-no-temporal.mjs && node ferramentas/montar/construir-rascunhos.mjs && node ferramentas/montar/construir-site.mjs",
-    "construir:teste": "node ferramentas/montar/construir-defenda-o-fogo.mjs --dev && node ferramentas/montar/construir-drift-na-serra.mjs --dev && node ferramentas/montar/construir-drift-no-lago.mjs --dev && node ferramentas/montar/construir-resgate-no-temporal.mjs --dev && node ferramentas/montar/construir-rascunhos.mjs --dev",
+    "construir": "tsc -p site && tsc -p servidor && tsc -p jogos/drift-na-serra && tsc -p jogos/drift-no-lago && tsc -p jogos/resgate-no-temporal && tsc -p jogos/desenhe-e-corra && node ferramentas/montar/construir-defenda-o-fogo.mjs && node ferramentas/montar/construir-drift-na-serra.mjs && node ferramentas/montar/construir-drift-no-lago.mjs && node ferramentas/montar/construir-resgate-no-temporal.mjs && node ferramentas/montar/construir-desenhe-e-corra.mjs && node ferramentas/montar/construir-rascunhos.mjs && node ferramentas/montar/construir-site.mjs",
+    "construir:teste": "node ferramentas/montar/construir-defenda-o-fogo.mjs --dev && node ferramentas/montar/construir-drift-na-serra.mjs --dev && node ferramentas/montar/construir-drift-no-lago.mjs --dev && node ferramentas/montar/construir-resgate-no-temporal.mjs --dev && node ferramentas/montar/construir-desenhe-e-corra.mjs --dev && node ferramentas/montar/construir-rascunhos.mjs --dev",
     "testar": "npm run construir && npm run construir:teste && node ferramentas/testar/testar.mjs",
     "testar:site": "node ferramentas/montar/construir-site.mjs && node ferramentas/testar/testar-site.mjs",
     "testar:api": "node ferramentas/testar/testar-api.mjs",
@@ -21,6 +21,8 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
+    "n8ao": "2.1.2",
+    "postprocessing": "6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"

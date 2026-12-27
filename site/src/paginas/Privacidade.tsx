@@ -23,6 +23,7 @@ export function Privacidade() {
           <li>os outros perfis deste navegador, se vocês criaram: são só seus, não têm senha e nunca vêm para nós;</li>
           <li>se você escolheu o tema claro ou o escuro;</li>
           <li>quais tutoriais você já viu;</li>
+          <li>a última pista que você desenhou em Desenhe e Corra e a qualidade de imagem que funcionou no seu aparelho;</li>
           <li>o volume do som, se ele está desligado e se você pediu menos movimento e luzes;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>

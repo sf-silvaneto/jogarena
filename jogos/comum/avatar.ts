@@ -13,6 +13,7 @@ export const PARTES = {
     { id: 'chegada', nome: 'Chegada', carta: 'drift-na-serra-volta' }, { id: 'lago', nome: 'Lago', carta: 'drift-no-lago-volta', ou: 3 },
     { id: 'noite', nome: 'Noite estrelada', carta: 'desafio-10' }, { id: 'mata', nome: 'Mata', carta: 'mes-10' }, { id: 'neve', nome: 'Montanha nevada', carta: 'drift-no-lago-combo', ou: 12 },
     { id: 'confete', nome: 'Confete', carta: 'desafio-50' }, { id: 'pista', nome: 'Pista', carta: 'drift-na-serra-metros' }, { id: 'castelo', nome: 'Castelo', carta: 'defenda-o-fogo-intacto' }, { id: 'farol', nome: 'Farol', carta: 'resgate-no-temporal-frota' }, { id: 'pegadas', nome: 'Pegadas', carta: 'colecao' },
+    { id: 'caderno', nome: 'Caderno', carta: 'desenhe-e-corra-traco' }, { id: 'ponte', nome: 'Ponte', carta: 'desenhe-e-corra-ponte' }, { id: 'traco', nome: 'Traço de ouro', carta: 'desenhe-e-corra-craque' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -20,12 +21,14 @@ export const PARTES = {
     { id: 'flor', nome: 'Flor do lago', carta: 'drift-no-lago-prata', ou: 20 }, { id: 'faixa', nome: 'Faixa de ninja', carta: 'dias-7' }, { id: 'arqueiro', nome: 'Chapéu de arqueiro', carta: 'defenda-o-fogo-abates' }, { id: 'laco', nome: 'Laço', carta: 'reencontro' },
     { id: 'coroa', nome: 'Coroa', carta: 'mes-20' }, { id: 'mago', nome: 'Chapéu de mago', carta: 'defenda-o-fogo-chefes' }, { id: 'floral', nome: 'Coroa de flores', carta: 'drift-no-lago-limpa', ou: 30 }, { id: 'fone', nome: 'Fone de ouvido', carta: 'dias-30' },
     { id: 'elmo', nome: 'Elmo', carta: 'defenda-o-fogo-30' }, { id: 'capacete', nome: 'Capacete de piloto', carta: 'drift-na-serra-mestre' }, { id: 'quepe', nome: 'Quepe de capitão', carta: 'resgate-no-temporal-lenda' },
+    { id: 'lapis', nome: 'Lápis na orelha', carta: 'desenhe-e-corra-bronze' }, { id: 'viseira', nome: 'Viseira', carta: 'desenhe-e-corra-prata' }, { id: 'louros', nome: 'Coroa de louros', carta: 'desenhe-e-corra-venceu' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
     { id: 'tracos', nome: 'Costura', carta: 'tripla' }, { id: 'pneu', nome: 'Pneu', carta: 'drift-na-serra-combo' }, { id: 'boia', nome: 'Boia', carta: 'resgate-no-temporal-tarde' },
-    { id: 'brasas', nome: 'Brasas', carta: 'defenda-o-fogo-20' }, { id: 'ouro', nome: 'Ouro', carta: 'drift-na-serra-ouro' }, { id: 'ondas', nome: 'Ondas', carta: 'resgate-no-temporal-ouro' }, { id: 'rosa', nome: 'Drift no Lago', carta: 'drift-no-lago-ouro', ou: 40 }, { id: 'trevos', nome: 'Trevos', carta: 'quatro', ou: 60 },
+    { id: 'brasas', nome: 'Brasas', carta: 'defenda-o-fogo-20' }, { id: 'ouro', nome: 'Ouro', carta: 'drift-na-serra-ouro' }, { id: 'ondas', nome: 'Ondas', carta: 'resgate-no-temporal-ouro' }, { id: 'rosa', nome: 'Drift no Lago', carta: 'drift-no-lago-ouro', ou: 40 }, { id: 'trevos', nome: 'Trevos', carta: 'quatro' },
     { id: 'arco', nome: 'Arco-íris', carta: 'mes-cheio' }, { id: 'jardim', nome: 'Jardim', carta: 'drift-no-lago-mestre', ou: 100 }, { id: 'estrelas', nome: 'Estrelas', carta: 'dono' },
+    { id: 'zebra', nome: 'Zebra', carta: 'desenhe-e-corra-limpa' }, { id: 'regua', nome: 'Régua', carta: 'desenhe-e-corra-ouro' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

@@ -8,38 +8,38 @@ As que todo jogo novo preenche, `cadastro.ts` e `tutoriais.json`, ficam em `jogo
 
 | Arquivo | Cuida de | Quem usa |
 | --- | --- | --- |
-| `cadastro.ts` | Nome, cor, textos, metas e peso de cada jogo. É o único lugar para mudar qualquer um deles | O site, os quatro jogos, o servidor, a montagem e os testes |
-| `ferramentas/montar/cabecalho.mjs` | Título, descrição, imagem do link e cor da página de cada jogo, tirados de `cadastro.ts` | Os quatro |
-| `ferramentas/montar/telas.mjs` | O que aparece na abertura, no tutorial, no menu do Esc e no resultado. Entra na página na montagem, no lugar das marcas `<!--ABERTURA-->`, `<!--PAUSA-->`, `<!--FIM-->` e `<!--TUTORIAL-->` | Os quatro |
-| `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Os quatro e o site; Defenda o Fogo recebe pela montagem |
+| `cadastro.ts` | Nome, cor, textos, metas e peso de cada jogo. É o único lugar para mudar qualquer um deles | O site, os jogos, o servidor, a montagem e os testes |
+| `ferramentas/montar/cabecalho.mjs` | Título, descrição, imagem do link e cor da página de cada jogo, tirados de `cadastro.ts` | Todos |
+| `ferramentas/montar/telas.mjs` | O que aparece na abertura, no tutorial, no menu do Esc e no resultado. Entra na página na montagem, no lugar das marcas `<!--ABERTURA-->`, `<!--PAUSA-->`, `<!--FIM-->` e `<!--TUTORIAL-->` | Todos |
+| `tutoriais.json`, `tutorial.ts` | Resumo, passos e comandos | Todos e o site; Defenda o Fogo recebe pela montagem |
 | `album.ts` | Desafio do dia, cartas e conquistas | Os jogos e o site |
 | `progresso.ts` | Juntar progressos e o código para outro aparelho | O site e o servidor |
-| `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Drift na Serra, Drift no Lago e Resgate no Temporal |
-| `som-geral.ts` | Volume de 0 a 100%, som desligado e tecla M, iguais em todos | Os quatro |
+| `aviso-de-tempo.ts` | Mostrar que o limite do dia está perto | Todos, menos Defenda o Fogo |
+| `som-geral.ts` | Volume de 0 a 100%, som desligado e tecla M, iguais em todos | Todos |
 | `volta.ts` | Medalhas, porcentagem da volta e aviso do tempo máximo | Drift na Serra e Drift no Lago |
-| `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Os quatro; Defenda o Fogo recebe pela montagem |
-| `tempo.ts` | Tempo jogado no dia e limite | Drift na Serra, Drift no Lago e Resgate no Temporal; Defenda o Fogo tem a cópia dele em `65-tempo.js` |
-| `contar.ts` | Avisar o servidor que uma partida começou | Drift na Serra, Drift no Lago e Resgate no Temporal |
-| `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `erro-no-meio.ts` | Guardar o resultado e avisar quando o jogo quebra no meio | Todos; Defenda o Fogo recebe pela montagem |
+| `tempo.ts` | Tempo jogado no dia e limite | Todos; Defenda o Fogo tem a cópia dele em `65-tempo.js` |
+| `contar.ts` | Avisar o servidor que uma partida começou | Todos, menos Defenda o Fogo |
+| `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Todos, menos Defenda o Fogo |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
-| `menu-de-pausa.ts` | Setas e mouse escolhendo itens em todas as telas, "Encerrar mesmo?" e setinha do mouse escondida na partida | Os quatro; Defenda o Fogo recebe pela montagem e usa só as setas e o mouse |
-| `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. A cor, `--pausa`, vem de `cadastro.ts` | Os quatro; em Defenda o Fogo entra na montagem |
+| `menu-de-pausa.ts` | Setas e mouse escolhendo itens em todas as telas, "Encerrar mesmo?" e setinha do mouse escondida na partida | Todos; Defenda o Fogo recebe pela montagem e usa só as setas e o mouse |
+| `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. A cor, `--pausa`, vem de `cadastro.ts` | Todos; em Defenda o Fogo entra na montagem |
 | `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
 | `nitidez.ts` | Quando devolver a nitidez tirada para o jogo andar liso | Drift na Serra e Resgate no Temporal; Defenda o Fogo faz algo parecido no código dele |
-| `controle-caiu.ts` | Pausar quando o controle em uso some | Drift na Serra, Drift no Lago e Resgate no Temporal |
-| `ferramentas/montar/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Drift na Serra, Drift no Lago e Resgate no Temporal |
+| `controle-caiu.ts` | Pausar quando o controle em uso some | Todos, menos Defenda o Fogo |
+| `ferramentas/montar/aviso-de-carga.mjs` | Avisar quando o programa do jogo não baixa. Entra na página na montagem; o jogo marca `data-abriu` ao começar a rodar | Todos, menos Defenda o Fogo |
 
 Defenda o Fogo não usa módulos: recebe os textos e as regras na montagem e tem a própria versão do resto. Mudou uma peça? Veja o comentário no começo do arquivo, que diz onde está a cópia.
 
 ## Resumo e tutorial
 
-Os textos dos quatro jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), e os quatro jogos (`jogos/comum/tutorial.ts`) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
+Os textos dos jogos ficam em `jogos/tutoriais.json`. A página de cada jogo (`site/src/Tutorial.tsx`), e os jogos (`jogos/comum/tutorial.ts`) leem o mesmo arquivo. No jogo, abre sozinho só na primeira partida (`<jogo>.tutorial` no aparelho), em versão curta: a meta (`metaDaPartida`, em `album.ts`), a frase `primeira`, os comandos listados em `essenciais` e a saída para o site. O texto completo abre pelo botão "Como jogar", no início e na pausa.
 
 ## Desafios do dia e cartas
 
-As regras ficam em `jogos/comum/album.ts`, usado pelo site, pelo servidor e pelos quatro jogos (em Defenda o Fogo, a montagem tira os tipos e põe o código em `61-album.js`).
+As regras ficam em `jogos/comum/album.ts`, usado pelo site, pelo servidor e pelos jogos (em Defenda o Fogo, a montagem tira os tipos e põe o código em `61-album.js`).
 
-- **Desafio:** cada jogo tem uma meta por dia. Em Defenda o Fogo, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). Em Resgate no Temporal, os botes nascem nos mesmos lugares (`#dia=`). Link de outro dia abre o mesmo desafio, mas não vale carta.
+- **Desafio:** cada jogo tem uma meta por dia. Em Defenda o Fogo, o mapa é o do dia (`#semente=`). Nas corridas, a largada muda entre sete pontos da mesma pista (`#dia=`). Em Desenhe e Corra, a pista inteira muda. Em Resgate no Temporal, os botes nascem nos mesmos lugares (`#dia=`). Link de outro dia abre o mesmo desafio, mas não vale carta.
 - **Álbum do mês:** são 31 bichos, um para cada dia do mês (`cartaDoDia`). A primeira vitória do dia dá o bicho do dia; cada outra, em outro jogo, recupera o último que ficou para trás (`proximaCarta`). Quatro desafios por dia fecham o mês em oito dias.
 - **Brilho:** o bicho ganho em 2 meses vira prata, em 3 ouro e em 6 lendária. Os meses ficam em `meses`, com um bit por bicho.
 - **Conquistas e avatar:** a tabela `CONQUISTAS`, em `jogos/comum/album.ts`, diz nível, valor e o que medir: a marca da partida, um feito que o jogo passa a `registrar` ou uma conta do álbum. O desenho de cada uma sai de `ferramentas/imagens/desenhar-conquistas.mjs`, em `public/img/conquistas/`; o teste cobra desenho e os quatro níveis em cada jogo. Cada uma libera exatamente uma peça (`jogos/comum/avatar.ts`), e cada bicho ganho pode virar o avatar.

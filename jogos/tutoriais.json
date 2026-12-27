@@ -61,5 +61,21 @@
       "teclado": [["↑ ou W", "Acelera"], ["← → ou A e D", "Viram o barco"], ["S, ↓ ou Espaço", "Freia e, parado, dá ré"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico esquerdo", "Vira o barco"], ["Gatilho direito ou A", "Acelera"], ["Gatilho esquerdo", "Freia e, parado, dá ré"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "desenhe-e-corra": {
+    "primeira": "Cada rival que chega atrás de você vale 1.000 pontos. Freie antes das curvas.",
+    "essenciais": ["Arrastar à esquerda", "Acelerar e Frear", "← → ou A D", "↑ ou W", "↓ ou S", "Analógico esquerdo", "RT ou R2", "LT ou L2"],
+    "resumo": "Desenhe uma volta fechada no papel, e ela vira uma pista. Depois, corra nela contra os rivais.",
+    "passos": [
+      ["Desenhe a volta.", "Aperte, arraste e solte perto de onde começou. Se preferir, escolha uma pista pronta."],
+      ["Espere as luzes.", "A corrida começa quando as luzes vermelhas se apagam. Aí é só acelerar."],
+      ["Passe os rivais.", "Cada um que chega atrás de você vale 1.000 pontos."],
+      ["Faça uma volta rápida.", "A sua melhor volta vale até 3.000 pontos. Se o carro sair da pista, ela vale metade."]
+    ],
+    "comandos": {
+      "toque": [["Arrastar à esquerda", "Vira o carro"], ["Acelerar e Frear", "Botões à direita"], ["Câmera", "Muda a visão"], ["Voltar à pista", "Se o carro ficou preso"]],
+      "teclado": [["← → ou A D", "Viram o carro"], ["↑ ou W", "Acelera"], ["↓ ou S", "Freia"], ["C", "Muda a câmera"], ["R", "Volta à pista"], ["Q e E", "Trocam a marcha"], ["H", "Muda o placar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico esquerdo", "Vira o carro"], ["RT ou R2", "Acelera"], ["LT ou L2", "Freia"], ["Y ou △", "Muda a câmera"], ["X ou □", "Volta à pista"], ["Start ou Options", "Pausa"]]
+    }
   }
 }

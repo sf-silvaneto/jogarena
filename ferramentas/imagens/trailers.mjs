@@ -4,6 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
 const RITMO = 30, SEGUNDOS = 6, TELA = { width: 800, height: 450 }, SAIDA = [640, 360], TAXA = 620_000;
@@ -37,6 +38,7 @@ const jogos = {
     console.log('drift-no-lago', await p.evaluate(acharDerrapagem, ['__lago', 'correr', SEGUNDOS]));
     await p.evaluate(() => { window.__lago.ligarRobo(true); for (let i = 0; i < 30; i++) window.__passo(); });
   }, quadro: () => { window.__passo(); } },
+  'desenhe-e-corra': { hash: '', async abrir(p, base) { await largar(p, base, 'dia=3'); await p.addStyleTag({ content: '#pausar,#recado,.touch{visibility:hidden!important}' }); await correr(p, 3.2); await p.evaluate(() => __andar(20)); }, quadro: () => { const r = __jogo.jogo.corrida; r.autopilot = true; __andar(1); } },
 };
 
 for (const [id, { hash, abrir, quadro }] of Object.entries(jogos).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {
@@ -44,7 +46,7 @@ for (const [id, { hash, abrir, quadro }] of Object.entries(jogos).filter(([id]) 
   try {
     const p = await nav.newPage({ viewport: TELA });
     await p.goto((id === 'defenda-o-fogo' ? pathToFileURL(join(raiz, 'jogos', id, 'dev.html')).href : base) + hash);
-    await p.addStyleTag({ content: '#toque,#pausar,header{visibility:hidden!important}' }); await abrir(p);
+    await p.addStyleTag({ content: '#toque,#pausar,header{visibility:hidden!important}' }); await abrir(p, base);
     const quadros = [];
     for (let i = 0; i < RITMO * SEGUNDOS; i++) { await p.evaluate(quadro); quadros.push((await p.screenshot({ type: 'jpeg', quality: 92 })).toString('base64')); }
     await p.close();

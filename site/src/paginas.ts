@@ -1,7 +1,8 @@
 import type { ComponentType } from 'react';
-import { fogo, lago, temporal, serra, type JogoPronto } from './jogos';
+import { desenhe, fogo, lago, temporal, serra, type JogoPronto } from './jogos';
 import { DefendaOFogo } from './paginas/DefendaOFogo';
 import { Cartas } from './paginas/Cartas';
+import { DesenheECorra } from './paginas/DesenheECorra';
 import { DriftNoLago } from './paginas/DriftNoLago';
 import { Contato } from './paginas/Contato';
 import { Denuncias } from './paginas/Denuncias';
@@ -48,6 +49,7 @@ export const paginas: Record<string, Pagina> = {
   serra: doJogo(DriftNaSerra, serra),
   lago: doJogo(DriftNoLago, lago),
   temporal: doJogo(ResgateNoTemporal, temporal),
+  desenhe: doJogo(DesenheECorra, desenhe),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

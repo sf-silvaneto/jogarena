@@ -25,9 +25,9 @@ export const NIVEIS = ['', 'Fácil', 'Média', 'Difícil', 'Lendária'] as const
 /** Com jogo e sem "mede", vale a marca da partida, que e a mesma do recorde. Com "mede", um feito da partida (Feitos) ou uma das contas do album (contas).
  * O nivel de pontos vem de volta.ts; carta ganha nunca se perde, entao mudar um valor so vale para quem ainda nao tem. */
 export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 2 | 3 | 4; valor: number; jogo?: Jogo; mede?: string }
-/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim. */
+/** O que cada jogo conta alem da marca: chefes, abates, limpas; volta, combo, metros, limpa; cheias, noFim; propria, ponte, limpa, venceu, craque. */
 export type Feitos = Record<string, number>
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome
 export const CONQUISTAS: Conquista[] = [
   { id: 'defenda-o-fogo-5', nome: 'Fogo aceso', como: `Chegue à onda 5 em ${FOGO}`, nivel: 1, valor: 5, jogo: 'defenda-o-fogo' },
   { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
@@ -58,6 +58,14 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'resgate-no-temporal-frota', nome: 'Lotação total', como: `Encha o barco e volte ao farol 3 vezes na mesma partida de ${TEMPORAL}`, nivel: 3, valor: 3, jogo: 'resgate-no-temporal', mede: 'cheias' },
   { id: 'resgate-no-temporal-ouro', nome: 'Dono do temporal', como: `Leve 16 pescadores ao farol em ${TEMPORAL}`, nivel: 3, valor: 16, jogo: 'resgate-no-temporal' },
   { id: 'resgate-no-temporal-lenda', nome: 'Lenda do farol', como: `Leve 20 pescadores ao farol em ${TEMPORAL}`, nivel: 4, valor: 20, jogo: 'resgate-no-temporal' },
+  { id: 'desenhe-e-corra-traco', nome: 'Primeiro traço', como: `Termine uma corrida em uma pista que você desenhou em ${DESENHE}`, nivel: 1, valor: 1, jogo: 'desenhe-e-corra', mede: 'propria' },
+  { id: 'desenhe-e-corra-bronze', nome: 'Lápis apontado', como: `Faça 4 mil pontos em ${DESENHE}`, nivel: 1, valor: 4000, jogo: 'desenhe-e-corra' },
+  { id: 'desenhe-e-corra-ponte', nome: 'Por cima e por baixo', como: `Termine uma corrida em uma pista com ponte em ${DESENHE}`, nivel: 2, valor: 1, jogo: 'desenhe-e-corra', mede: 'ponte' },
+  { id: 'desenhe-e-corra-prata', nome: 'Mão firme', como: `Faça 7 mil pontos em ${DESENHE}`, nivel: 2, valor: 7000, jogo: 'desenhe-e-corra' },
+  { id: 'desenhe-e-corra-limpa', nome: 'Dentro da linha', como: `Termine uma corrida de ${DESENHE} sem sair da pista`, nivel: 3, valor: 1, jogo: 'desenhe-e-corra', mede: 'limpa' },
+  { id: 'desenhe-e-corra-venceu', nome: 'Primeiro da folha', como: `Passe os sete rivais em uma corrida de ${DESENHE}`, nivel: 3, valor: 1, jogo: 'desenhe-e-corra', mede: 'venceu' },
+  { id: 'desenhe-e-corra-ouro', nome: 'Nota dez', como: `Faça 9 mil pontos em ${DESENHE}`, nivel: 3, valor: 9000, jogo: 'desenhe-e-corra' },
+  { id: 'desenhe-e-corra-craque', nome: 'Obra-prima', como: `Passe os sete rivais no ritmo Craque em ${DESENHE}`, nivel: 4, valor: 1, jogo: 'desenhe-e-corra', mede: 'craque' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -67,13 +75,13 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'dias-7', nome: 'Semana cheia', como: 'Vença desafios em sete dias, seguidos ou não', nivel: 2, valor: 7, mede: 'dias' },
   { id: 'mes-10', nome: 'Bando reunido', como: 'Junte 10 bichos no mesmo mês', nivel: 2, valor: 10, mede: 'noMes' },
   { id: 'reencontro', nome: 'Velho amigo', como: 'Ganhe o mesmo bicho em dois meses diferentes', nivel: 2, valor: 2, mede: 'repetido' },
-  { id: 'quatro', nome: 'Trevo da sorte', como: 'Vença os quatro desafios no mesmo dia. Um deles precisa de computador', nivel: 3, valor: 4, mede: 'noDia' },
+  { id: 'quatro', nome: 'Trevo da sorte', como: 'Vença quatro desafios no mesmo dia', nivel: 3, valor: 4, mede: 'noDia' },
   { id: 'mes-20', nome: 'Mata viva', como: 'Junte 20 bichos no mesmo mês', nivel: 3, valor: 20, mede: 'noMes' },
   { id: 'dias-30', nome: 'Trinta dias', como: 'Vença desafios em trinta dias, seguidos ou não', nivel: 3, valor: 30, mede: 'dias' },
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos ou 16 pescadores', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em três jogos: onda 20, 18 mil pontos de derrapagem, 16 pescadores ou 9 mil pontos em Desenhe e Corra', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -137,7 +145,7 @@ export function conviteDaPartida(jogo: Jogo, valor: number, dia: number | null):
   return paraWhatsApp(`${REGRAS[jogo].verbo[2]} ${lerValor(jogo, valor)} no jogo ${REGRAS[jogo].nome}. Duvido você passar! ${avisoDeAparelho(jogo)}https://jogarena.pages.dev/jogar/${jogo}/#meta=${valor}${dia ? `&dia=${dia}` : ''}`)
 }
 
-/** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os quatro jogos. */
+/** Para chamar amigos depois de entrar no ranking: o lugar de hoje e o mesmo desafio. Vale para os jogos. */
 export function conviteDoRanking(jogo: Jogo, posicao: number, pontos: number, dia: number): string {
   const link = `https://jogarena.pages.dev/jogar/${jogo}/#${jogo === 'defenda-o-fogo' ? `semente=${dia}&meta=${pontos}` : `meta=${pontos}&dia=${dia}`}`
   return paraWhatsApp(`Estou em ${posicao}º lugar hoje no ranking do jogo ${REGRAS[jogo].nome}, com ${jogo === 'defenda-o-fogo' ? 'a ' : ''}${lerValor(jogo, pontos)}. Duvido você passar! ${avisoDeAparelho(jogo)}${link}`)
@@ -164,7 +172,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
 type Marcas = Partial<Record<Jogo, number>>
-const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro']
 const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {
