@@ -31,7 +31,7 @@ for (const id of prontos) for (const { arquivo, existe } of faltaCadastrar(id)) 
 // O que so baixa quando a pessoa escolhe nao entra na conta do peso.
 const DEPOIS = { 'voo-na-costa': /^(finch|marlin|moth|vector)-/ };
 // Robos no Subsolo baixa cada zona quando a pessoa chega nela, e a imagem pela metade so no celular. Conta so ate o segundo andar.
-const ZONAS_DEPOIS = { 'robos-no-subsolo': /-meia\.|^tex\/(hydro|core|servers|labs)\/|^audio\/music\/(hydro|core|servers|labs|boss|market)\./ };
+const ZONAS_DEPOIS = { 'do-lago-ao-farol': /-meia\.|musicas\/highline/, 'robos-no-subsolo': /-meia\.|^tex\/(hydro|core|servers|labs)\/|^audio\/music\/(hydro|core|servers|labs|boss|market)\./ };
 const pesoDe = (pasta, serve) => readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && serve(f)).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
 for (const id of prontos) {

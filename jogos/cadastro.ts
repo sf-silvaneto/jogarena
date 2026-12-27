@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -39,6 +39,7 @@ const regras = {
   'kart-dos-bichos': { nome: KART, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2700, 3000, 3300, 2900], passo: 100, teto: 9000 },
   'rali-na-chuva': { nome: RALI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3800, 4200, 4600, 4000], passo: 100, teto: 8000 },
   'robos-no-subsolo': { nome: ROBOS, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4000, 5000, 6000, 5000], passo: 500, teto: 999999 },
+  'do-lago-ao-farol': { nome: FAROL, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3500, 3700, 4000, 3600], passo: 100, teto: 10000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -176,6 +177,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem muita ação na tela, clarões, tremor e som.',
     descricao: `Comandos e dicas de ${ROBOS}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${ROBOS}: a agente Rin atira em robôs em um corredor alagado`,
+  },
+  'do-lago-ao-farol': {
+    categoria: 'Corrida', genero: 'Corrida na serra', peso: 40,
+    resumo: 'Corra na serra, do lago até o farol, contra cinco rivais. A chuva molha o asfalto, e há túneis, pontes e vilas no caminho. Deixe rivais para trás e chegue sem bater para somar mais.',
+    paraPais: 'É corrida em estrada, com batidas que amassam o carro e soltam fumaça. Ninguém aparece ferido, e não há conversa com outras pessoas.',
+    sentidos: 'Tem velocidade, batidas com barulho forte, chuva e som.',
+    descricao: `Comandos e dicas de ${FAROL}, jogo de corrida grátis no navegador.`,
+    capaTexto: `Cena do jogo ${FAROL}: um carro esportivo em uma estrada de serra à beira de um lago`,
   },
 }
 
@@ -410,6 +419,17 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'mira', nome: 'Ajuda na mira', ligada: true }, { id: 'tremor', nome: 'Tremor', ligada: true }],
+    },
+  },
+  'do-lago-ao-farol': {
+    cor: '#0f1c24', titulo: 'corrida na estrada da serra',
+    busca: `${FAROL} é um jogo grátis de corrida em 3D, direto no navegador. Cruze a serra contra cinco rivais, com chuva, túneis e pontes.`,
+    link: 'Corra do lago até o farol contra cinco rivais. Grátis, no celular ou no computador.', linkTexto: 'Um carro esportivo em uma estrada de serra à beira de um lago',
+    capa: { nome: FAROL, frase: 'Cruze a serra e deixe os rivais para trás' },
+    dicas: ['Freie antes da curva e acelere na saída.', 'Rival na frente? Troque de lado antes de encostar.', 'No molhado, o carro demora mais para parar.', 'Terminar sem bater vale 1.000 pontos.'],
+    telas: {
+      texto: 'Corra pela serra, passe os rivais e chegue sem bater.', pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>', recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'manual', nome: 'Marcha manual', ligada: false }, { id: 'fortes', nome: 'Rivais fortes na próxima', ligada: false }, { id: 'balanco', nome: 'Desfoque da velocidade', ligada: true }],
     },
   },
 }
