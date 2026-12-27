@@ -23,7 +23,7 @@ As que todo jogo novo preenche, `cadastro.ts` e `tutoriais.json`, ficam em `jogo
 | `ranking.ts`, `ranking.css` | Entrar no ranking e chamar amigos, na tela de resultado | Todos, menos Defenda o Fogo |
 | `avatar.ts` | Peças do avatar e o que libera cada uma | O site e o servidor |
 | `menu-de-pausa.ts` | Setas e mouse escolhendo itens em todas as telas, "Encerrar mesmo?" e setinha do mouse escondida na partida | Todos; Defenda o Fogo recebe pela montagem e usa só as setas e o mouse |
-| `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. A cor, `--pausa`, vem de `cadastro.ts` | Todos; em Defenda o Fogo entra na montagem |
+| `telas.css` | O desenho das telas: abertura, tutorial, pausa e resultado, no computador e no celular. O fundo escuro e transparente é o mesmo em todos | Todos; em Defenda o Fogo entra na montagem |
 | `normal-plana.ts` | Correção de tela preta em objetos de faces retas, trazida do Fuji Drift | Drift na Serra e Drift no Lago |
 | `nitidez.ts` | Quando devolver a nitidez tirada para o jogo andar liso | Drift na Serra e Resgate no Temporal; Defenda o Fogo faz algo parecido no código dele |
 | `controle-caiu.ts` | Pausar quando o controle em uso some | Todos, menos Defenda o Fogo |

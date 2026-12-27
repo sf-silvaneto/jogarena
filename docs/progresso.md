@@ -2,7 +2,7 @@
 
 Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](etapas.md); o porquê das escolhas, em [decisoes.md](decisoes.md).
 
-Última atualização: 2026-12-26
+Última atualização: 2026-12-27
 
 ## Onde estamos
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-27 | #206 | Abertura, tutorial, pausa e resultado com o mesmo fundo escuro e transparente nos onze jogos; placar e botões de toque neutros, e controles do celular menores |
 | 2026-12-27 | #204 | Esc na abertura volta para a Jogarena, volume de 0 a 100% também na abertura e com 50% de padrão, trailers sem trava na tira e no álbum, e álbum sem números, só com o ícone dos aparelhos |
 | 2026-12-27 | #203 | Rasante na Montanha: a pessoa sente que é ela quem voa, aparece "Arraste para voar" quando ninguém mexe, aros no lugar das pipas e metas refeitas |
 | 2026-12-26 | #185 | Testes do GitHub mais rápidos: cada mudança roda só o que alcança, as partes longas foram divididas e tudo roda uma vez por semana. Nenhum teste saiu |
