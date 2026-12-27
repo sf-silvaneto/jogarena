@@ -6,6 +6,8 @@ export const RAPIDOS = ['api', 'progresso', 'fluxo', 'docs', 'originais', 'album
 export const PARTES = {
   'fogo-e-serra': [...RAPIDOS, 'defenda-o-fogo', 'drift-na-serra'],
   'lago-e-site': ['drift-no-lago', 'tutorial', 'site', 'molde', ...RASCUNHOS],
+  'desenhe-1': ['desenhe-e-corra 0,1,2,3,4'],
+  'desenhe-2': ['desenhe-e-corra 5,6,7,8,9'],
   'temporal-1': ['resgate-no-temporal 1'],
   'temporal-2': ['resgate-no-temporal 2'],
 };

@@ -1,0 +1,4 @@
+// O nome de cada pista desenhada, sorteado pela semente dela: a mesma pista tem sempre o mesmo nome. Todos cabem em 24 letras.
+const A = ['do Ipê', 'da Garça', 'do Sabiá', 'da Jaca', 'do Caju', 'da Arara', 'do Buriti', 'da Capivara', 'do Tucano', 'da Pitanga', 'do Tatu', 'da Seriema', 'do Cajueiro', 'da Cutia', 'do Umbuzeiro', 'da Paineira', 'do Juazeiro', 'da Mangueira', 'do Quero-quero', 'da Coruja', 'do Boto', 'da Araucária', 'do Lobo-guará', 'da Onça', 'do Jacaré', 'da Sucuri', 'do Pequi', 'da Goiabeira', 'do Bem-te-vi', 'da Saracura', 'do Jatobá', 'da Preguiça'];
+const B = ['Circuito', 'Volta', 'Curva', 'Anel', 'Reta', 'Pista', 'Serra', 'Morro', 'Parque', 'Ladeira', 'Estrada', 'Vale', 'Ponte', 'Campo', 'Trilha', 'Rota'];
+export const nameFor = (seed: number) => { const h = Math.imul(seed + 1, 0x9e3779b1) >>> 0; return `${B[(h >>> 20) & 15]} ${A[h >>> 27]}`; };

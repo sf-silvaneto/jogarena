@@ -9,8 +9,8 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Quatro no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
-| Desafio do dia e cartas | No ar nos quatro jogos | Ajustar as metas depois de gente jogar |
+| Jogos | Cinco no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
 | Login com Google | Aberto e opcional desde 2026-12-26 | Revisão jurídica recomendada (#6), por causa das contas de menores |
@@ -21,7 +21,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 1. Chamar os primeiros amigos para jogar e entrar no ranking.
 2. Testar em iPhone e em Android simples de verdade (#7).
 3. Corrigir o que as pessoas não entenderem e ajustar as metas do desafio e a dificuldade de [Resgate no Temporal](jogos/resgate-no-temporal.md).
-4. Decidir se o carro de [Drift no Lago](jogos/drift-no-lago.md) muda, e conferir no INPI os nomes dos quatro jogos.
+4. Decidir se o carro de [Drift no Lago](jogos/drift-no-lago.md) muda, e conferir no INPI os nomes dos jogos.
 
 ## Entregas
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #181 | Quinto jogo, [Desenhe e Corra](jogos/desenhe-e-corra.md): desenhe uma pista no papel e corra nela contra sete rivais. Pista do dia igual para todos, ranking, convite que leva o desenho, oito conquistas e oito peças de avatar. A carta dos quatro desafios no mesmo dia já dá para ganhar só no celular |
 | 2026-12-26 | #179 | Página de cada jogo: etiquetas para onde funciona e quanto baixa, e dois atalhos com desenho, para movimento e som e para os pais |
 | 2026-12-26 | #177 | E-mail de contato próprio da Jogarena em todas as páginas e no aviso de segurança |
 | 2026-12-26 | #175 | Pasta [marca/](marca/README.md): logo para fundo escuro, claro e em uma cor, símbolo, ícone e mascote em SVG e PNG, com cores, letras e regras de uso |

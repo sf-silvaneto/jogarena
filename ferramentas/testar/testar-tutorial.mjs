@@ -7,10 +7,12 @@ import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../../jogos/comu
 
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const p1 = await abrirTeste(), p2 = await abrirTeste('drift-no-lago'), p3 = await abrirTeste('resgate-no-temporal');
+const p1 = await abrirTeste(), p2 = await abrirTeste('drift-no-lago'), p3 = await abrirTeste('resgate-no-temporal'), p4 = await abrirTeste('desenhe-e-corra');
 const JOGOS = {
   'defenda-o-fogo': { url: pathToFileURL(join(raiz, 'jogos/defenda-o-fogo/dev.html')).href + '#manual=1&noscale=1&direto=1', pronto: () => window.__cw, jogando: () => !__cw.G.demo, andar: () => { for (let i = 0; i < 20; i++) __cw.avancar(1 / 30, 1 / 30); } },
   'resgate-no-temporal': { url: p3.base + '#manual=1&direto=1', pronto: () => window.__mar, jogando: () => __mar.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __mar.avancar(1 / 30); } },
+  // A partida livre comeca no papel; a pausa e com o carro na pista, e quem a confere e testar-desenhe-e-corra.mjs.
+  'desenhe-e-corra': { url: p4.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase !== 'abertura', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'drift-na-serra': { url: p1.base + '#manual=1&direto=1', pronto: () => window.__serra, jogando: () => ['largada', 'corrida'].includes(__serra.estado().fase), andar: () => { for (let i = 0; i < 20; i++) __serra.avancar(1 / 30); } },
 };
 async function caber(p, onde, curto) {
@@ -24,13 +26,15 @@ async function primeira(jogo, viewport, celular) {
   const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
   p.on('pageerror', e => erros.push(e.message)); const tocar = s => celular ? p.tap(s) : p.click(s), carregar = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.evaluate(andar); };
   await carregar(); exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
-  exigir((await p.textContent('#tt-comandos')).includes(celular ? { 'defenda-o-fogo': 'Move o mapa', 'drift-na-serra': 'acelera sozinho', 'resgate-no-temporal': 'anda sozinho' }[jogo] : 'Espaço'), `${onde}: comandos de outro aparelho`);
+  exigir((await p.textContent('#tt-comandos')).includes(celular ? { 'defenda-o-fogo': 'Move o mapa', 'drift-na-serra': 'acelera sozinho', 'resgate-no-temporal': 'anda sozinho', 'desenhe-e-corra': 'Acelerar' }[jogo] : jogo === 'desenhe-e-corra' ? '↑ ou W' : 'Espaço'), `${onde}: comandos de outro aparelho`);
   await caber(p, onde, true); exigir(await p.textContent('#tt-titulo') === 'Como jogar' && await p.isHidden('#tt-meta'), `${onde}: partida livre com meta`); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}.png`) });
   await p.locator('#tutorial').press('p'); exigir(await p.isVisible('#tutorial'), `${onde}: uma tecla fechou o tutorial`);
   const foco = () => p.evaluate(() => document.activeElement.id); await p.focus('#tt-ok'); await p.keyboard.press('ArrowDown'); exigir(await foco() === 'tt-sair', `${onde}: a seta nao anda no tutorial: ${await foco()}`); await p.keyboard.press('ArrowUp'); exigir(await foco() === 'tt-ok', `${onde}: a seta nao volta no tutorial`);
   await tocar('#tt-ok'); await p.waitForFunction(jogando, null, { timeout: 8000 }); exigir(await p.isHidden('#tutorial'), `${onde}: o tutorial nao fechou`);
+  if (jogo !== 'desenhe-e-corra') {
   await p.evaluate(andar); await p.evaluate(j => { if (j === 'defenda-o-fogo') __cw.G.paused = true; }, jogo); if (jogo !== 'defenda-o-fogo') await p.keyboard.press('p'); await p.evaluate(andar);
   await tocar('#como-pausa'); await p.locator('#tutorial').waitFor(); await caber(p, onde + ' completo'); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}-completo.png`) }); await p.keyboard.press('Escape'); exigir(await p.isHidden('#tutorial') && await p.isVisible('#pausa'), `${onde}: fechar o tutorial saiu da pausa`);
+  }
   await carregar(); exigir(await p.isHidden('#tutorial') && await p.evaluate(jogando), `${onde}: o tutorial voltou na segunda vez`);
   exigir(!erros.length, `${onde}: ${erros.join(' | ')}`); await ctx.close();
 }
@@ -57,7 +61,7 @@ async function lago() {
 }
 /** O programa do jogo nao chega: aparece o aviso com as duas saidas, e tentar de novo abre o jogo. */
 async function semArquivo() {
-  await Promise.all([['drift-na-serra', p1], ['drift-no-lago', p2], ['resgate-no-temporal', p3]].map(async ([jogo, s]) => {
+  await Promise.all([['drift-na-serra', p1], ['drift-no-lago', p2], ['resgate-no-temporal', p3], ['desenhe-e-corra', p4]].map(async ([jogo, s]) => {
     const p = await (await s.nav.newContext({ viewport: { width: 320, height: 568 } })).newPage(); await p.route('**/assets/*.js', r => r.abort()); await p.goto(s.base + '#manual=1');
     await p.getByText('O jogo não abriu').waitFor({ timeout: 8000 }).catch(() => { throw new Error(jogo + ': sem o arquivo do jogo, nada avisa'); });
     exigir(await p.evaluate(() => [...document.querySelectorAll('#sem-abrir button, #sem-abrir a')].every(e => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })), jogo + ': o aviso nao cabe');
@@ -66,8 +70,8 @@ async function semArquivo() {
   }));
 }
 try {
-  const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); console.log(`ok  tutorial: ${j}`); });
+  const provas = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra'].map(j => async () => { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); console.log(`ok  tutorial: ${j}`); });
   provas.push(async () => { await lago(); console.log('ok  tutorial: drift-no-lago'); });
   provas.push(async () => { await semArquivo(); console.log('ok  aviso quando o jogo nao baixa'); });
   if (process.env.SEM_GPU) for (const f of provas) await f(); else await Promise.all(provas.map(f => f()));
-} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar()]); }
+} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar(), p4.fechar()]); }

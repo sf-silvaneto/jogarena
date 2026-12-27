@@ -8,18 +8,20 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
-- [ ] Conferir no INPI os nomes dos quatro jogos e o do site
+- [ ] Jogar Desenhe e Corra em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
+- [ ] Conferir no INPI os nomes dos cinco jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
 **Depois que mais gente jogar**
 
-- [ ] Ajustar as metas do desafio nos quatro jogos e a dificuldade de Resgate no Temporal
+- [ ] Ajustar as metas do desafio nos jogos e a dificuldade de Resgate no Temporal
 - [ ] Medir visitas e retorno (as partidas já são contadas)
 
 **Jogos e ideias**
 
-- [ ] Quinto jogo: escolher entre os [candidatos](jogos/README.md)
+- [x] Quinto jogo: Desenhe e Corra, no ar (#181)
+- [ ] Sexto jogo: escolher entre os [candidatos](jogos/README.md)
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras
 

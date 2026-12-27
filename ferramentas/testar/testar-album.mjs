@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const guardado = new Map(); let quebrado = false;
 globalThis.localStorage = { getItem: k => { if (quebrado) throw new Error('bloqueado'); return guardado.get(k) ?? null; }, setItem: (k, v) => { if (quebrado) throw new Error('bloqueado'); guardado.set(k, String(v)); } };
 const A = await import('../../jogos/comum/album.ts');
-const { REGRAS } = await import('../../jogos/cadastro.ts');
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome;
+const { IDS, REGRAS } = await import('../../jogos/cadastro.ts');
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome;
 const { diaDeHoje: doServidor } = await import('../../servidor/ranking.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const album = () => A.abrirGuardado(guardado.get('jogarena.album') ?? ''), D = 20819; // 1 de janeiro de 2027, dia da capivara
@@ -19,7 +19,7 @@ try {
   for (const [d, x] of [[D, '202701 1 31'], [D + 30, '202701 31 31'], [D + 31, '202702 1 28'], [D - 1, '202612 31 31']]) { const t = A.dataDe(d); exigir(`${t.chave} ${t.diaDoMes} ${t.tamanho}` === x, `data errada: ${JSON.stringify(t)}`); }
   for (let d = D; d < D + 60; d++) {
     exigir(A.cartaDoDia(d) === A.BICHOS[new Date(d * 86400000).getUTCDate() - 1], 'a carta nao e a do dia do mes');
-    for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal']) { const x = A.desafioDe(j, d); exigir(x.meta > 0 && x.largada >= 0 && x.largada < 1, `desafio de ${j} sem meta`); }
+    for (const j of IDS) { const x = A.desafioDe(j, d); exigir(x.meta > 0 && x.largada >= 0 && x.largada < 1, `desafio de ${j} sem meta`); }
   }
   exigir(new Set([...Array(7)].map((_, i) => A.desafioDe('drift-na-serra', D + i).largada)).size === 7, 'as largadas da semana se repetem');
 
@@ -54,13 +54,13 @@ try {
     for (const [parte, p] of Object.entries(V.PARTES)) if (parte !== 'bicho') for (const x of p) exigir(!x.carta || V.premioDe(x.carta), `a carta de ${x.id} nao diz o que libera`);
     // Justica: toda conquista da uma peca, e so uma; e o que so sai no computador tem outro caminho, contado em desafios.
     for (const c of A.CONQUISTAS) exigir(Object.values(V.PARTES).flat().filter(x => x.carta === c.id).length === 1, `a conquista ${c.id} nao da exatamente uma peca`);
-    for (const x of Object.values(V.PARTES).flat()) { const so = x.carta?.startsWith('drift-no-lago-') || x.carta === 'quatro', nada = { cartas: {}, vencidos: 0 }; exigir(!!x.ou === !!so, `${x.id}: falta ou sobra o caminho sem computador`); exigir(V.liberada(x, nada) === !x.carta && (!x.ou || V.liberada(x, { cartas: {}, vencidos: x.ou }) && !V.liberada(x, { cartas: {}, vencidos: x.ou - 1 })) && (!x.carta || V.comoLiberar(x).length > 20), `${x.id} libera errado`); }
+    for (const x of Object.values(V.PARTES).flat()) { const so = x.carta?.startsWith('drift-no-lago-'), nada = { cartas: {}, vencidos: 0 }; exigir(!!x.ou === !!so, `${x.id}: falta ou sobra o caminho sem computador`); exigir(V.liberada(x, nada) === !x.carta && (!x.ou || V.liberada(x, { cartas: {}, vencidos: x.ou }) && !V.liberada(x, { cartas: {}, vencidos: x.ou - 1 })) && (!x.carta || V.comoLiberar(x).length > 20), `${x.id} libera errado`); }
     for (const x of ['', null, 7, 'x.y.z', '<b>', 'a'.repeat(500)]) exigir(V.limparAvatar(x) === 'caramelo.uva.nada.papel', `avatar estranho: ${x}`); exigir(V.limparAvatar('onca.mar.coroa.ouro') === 'onca.mar.coroa.ouro', 'avatar bom mudou'); }
 
   // Conquistas: cada uma com desenho e nivel, todo jogo do facil ao lendario, e um valor maior nunca em nivel mais facil.
   { const doJogo = j => A.CONQUISTAS.filter(c => c.jogo === j);
     for (const c of A.CONQUISTAS) exigir(existsSync(join(raiz, 'public/img/conquistas', `${c.id}.svg`)) && A.NIVEIS[c.nivel] && c.valor > 0 && (c.jogo || c.mede), `conquista sem desenho, nivel ou alvo: ${c.id}`);
-    for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', undefined]) { const l = doJogo(j); exigir(l.length >= 7 && [1, 2, 3, 4].every(n => l.some(c => c.nivel === n)), `faltam niveis em ${j}`);
+    for (const j of [...IDS, undefined]) { const l = doJogo(j); exigir(l.length >= 7 && [1, 2, 3, 4].every(n => l.some(c => c.nivel === n)), `faltam niveis em ${j}`);
       for (const a of l) for (const b of l) exigir(!(a.mede === b.mede && a.valor < b.valor && a.nivel > b.nivel), `${a.id} e mais facil que ${b.id}, mas tem nivel maior`); }
     // Os feitos so contam para o jogo da partida, e o andamento nao inventa numero.
     guardado.clear(); guardado.set('jogarena.album', '{}'); r = A.registrar('drift-na-serra', 500, null, { volta: 1, combo: 2.5, metros: 999 }); exigir(r.novas.join() === 'Bandeirada', `feitos da serra: ${r.novas}`);
@@ -82,9 +82,9 @@ try {
   quebrado = true; exigir(A.registrar('defenda-o-fogo', 9, D + 1).venceu, 'quebrou sem acesso ao aparelho'); quebrado = false;
   exigir(A.fraseDoResultado('defenda-o-fogo', { novas: [], meta: 0, venceu: false }) === '' && A.fraseDoResultado('drift-na-serra', { novas: [], meta: 4000, venceu: false }).includes('faça 4.000 pontos'), 'frase do resultado errada');
   exigir(decodeURIComponent(A.conviteDaPartida('drift-na-serra', 5000, D)).endsWith(`/jogar/drift-na-serra/#meta=5000&dia=${D}`), 'convite sem o dia');
-  for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal']) { const hoje = A.diaDeHoje(), t = A.cartaNoConvite(j, hoje); exigir(t.includes(A.lerValor(j, A.desafioDe(j, hoje).meta)) && t.includes(A.cartaDoDia(hoje).nome) && !A.cartaNoConvite(j, hoje - 1) && !A.cartaNoConvite(j, 0), 'a carta no convite esta errada: ' + j + t); }
+  for (const j of IDS) { const hoje = A.diaDeHoje(), t = A.cartaNoConvite(j, hoje); exigir(t.includes(A.lerValor(j, A.desafioDe(j, hoje).meta)) && t.includes(A.cartaDoDia(hoje).nome) && !A.cartaNoConvite(j, hoje - 1) && !A.cartaNoConvite(j, 0), 'a carta no convite esta errada: ' + j + t); }
   exigir(A.fraseDoResultado('resgate-no-temporal', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('resgate-no-temporal', 1) === '1 pescador' && decodeURIComponent(A.conviteDaPartida('resgate-no-temporal', 5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Resgate no Temporal errados');
-  for (const [texto, nome] of [[A.conviteDaPartida('drift-na-serra', 9, D), SERRA], [A.conviteDaPartida('drift-no-lago', 9, D), LAGO], [A.conviteDaPartida('resgate-no-temporal', 5, D), TEMPORAL], [A.conviteDoRanking('defenda-o-fogo', 1, 9, D), FOGO]]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
+  for (const [texto, nome] of [[A.conviteDaPartida('drift-na-serra', 9, D), SERRA], [A.conviteDaPartida('drift-no-lago', 9, D), LAGO], [A.conviteDaPartida('resgate-no-temporal', 5, D), TEMPORAL], [A.conviteDaPartida('desenhe-e-corra', 5000, D), DESENHE], [A.conviteDoRanking('defenda-o-fogo', 1, 9, D), FOGO]]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
   // As frases da volta, iguais no Drift na Serra e no Drift no Lago.
 {
   const v = await import('../../jogos/comum/volta.ts'), frase = o => v.fraseDaVolta({ pontos: 5000, meta: 0, novo: false, parte: 1, terminou: true, ...o });

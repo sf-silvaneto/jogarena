@@ -34,7 +34,7 @@ const pronto = (id: Id): JogoPronto => ({
 });
 export const prontos = IDS.map(pronto);
 const jogo = (id: Id) => prontos.find(j => j.id === id)!;
-export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal');
+export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal'), desenhe = jogo('desenhe-e-corra');
 
 export const jogos: Jogo[] = [
   ...prontos,

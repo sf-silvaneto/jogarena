@@ -10,6 +10,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Drift na Serra](drift-na-serra.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Drift no Lago](drift-no-lago.md) | Pronto | Pronto | Em parte: cenário e carro são do original | Pronto | Faltam outros computadores | No ar |
 | [Resgate no Temporal](resgate-no-temporal.md) | Pronto | Pronto | Pronto | Pronto | Faltam iPhone e Android simples | No ar |
+| [Desenhe e Corra](desenhe-e-corra.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -31,7 +32,6 @@ Escolhidos entre os 56 da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-par
 | 3 | Cafe Rush | Atender clientes antes que percam a paciência | Culinária; pontuação clara | Virar padaria ou lanchonete brasileira |
 | 4 | Lamplight | Acertar o tempo com um botão só | Partida de 1 a 2 minutos, bom em celular simples | Mecânica simples: precisa de variedade |
 | 5 | Disc Dogs | Frisbee de cachorros contra gatos | Esporte; dá para usar o Caramelo | Vitória por placar: criar uma pontuação que se compare |
-| 6 | Paper Prix | Desenhar a pista e correr nela | Ideia única e desafio por link | Seria o terceiro de corrida |
 
 ## Abrir uma ficha
 

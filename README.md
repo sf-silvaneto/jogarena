@@ -1,6 +1,6 @@
 # Jogarena
 
-Jogos de navegador em português, com ranking e desafio do dia. São quatro: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, e **Resgate no Temporal**, um resgate no mar.
+Jogos de navegador em português, com ranking e desafio do dia. São cinco: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, **Resgate no Temporal**, um resgate no mar, e **Desenhe e Corra**, uma corrida na pista que a pessoa desenha.
 
 **No ar:** https://jogarena.pages.dev
 
@@ -28,13 +28,13 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 | `npm run testar:api` | Confere só o servidor |
 | `npm run novo-jogo <id> "Nome"` | Começa um jogo no padrão, com um exemplo que já roda ([passo a passo](docs/guias/novo-jogo.md)) |
 | `npm run originais` | Vê se os donos dos jogos originais mudaram algo |
-| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/defenda-o-fogo/dev.html` e a pasta `teste/` dos outros três) |
+| `npm run construir:teste` | Monta os jogos com atalhos de teste (`jogos/defenda-o-fogo/dev.html` e a pasta `teste/` dos outros) |
 
 ## Pastas
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago` e `resgate-no-temporal` |
+| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago`, `resgate-no-temporal` e `desenhe-e-corra` |
 | `jogos/comum/` | O que os jogos dividem: cartas, ranking, som, pausa, tutorial e tempo |
 | `site/` | Portal em React e TypeScript |
 | `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |

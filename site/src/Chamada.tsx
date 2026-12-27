@@ -1,4 +1,4 @@
-// O alto e o fim da página de cada jogo. Os quatro e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
+// O alto e o fim da página de cada jogo. Os jogos e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
 import { useState } from 'react';
 import type { Jogo } from '../../jogos/cadastro';
 import { AntesDeJogar } from './Conforto';

@@ -1,4 +1,4 @@
-// O texto por cima das imagens de link dos jogos (1200 x 630): logo, nome e convite, iguais nos quatro.
+// O texto por cima das imagens de link dos jogos (1200 x 630): logo, nome e convite, iguais em todos.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

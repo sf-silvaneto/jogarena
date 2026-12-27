@@ -8,10 +8,11 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Drift na Serra](../jogos/drift-na-serra.md) | [Fuji Drift](fuji-drift.md) | `aca04c3` | 2026-12-25 | A mesma correção, já trazida | Não se compara: o visual é outro, de propósito |
 | [Defenda o Fogo](../jogos/defenda-o-fogo.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Não; no celular em pé ficou melhor |
 | [Resgate no Temporal](../jogos/resgate-no-temporal.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Pouco: céu, barco e espuma foram refeitos e chegam perto |
+| [Desenhe e Corra](../jogos/desenhe-e-corra.md) | [Paper Prix](paper-prix.md) | `5c20155` | 2026-12-26 | Não | Não que se saiba: usa o mesmo código. Falta comparar em fotos |
 
 ## Conferência a cada 7 dias
 
-Toda segunda, às 9h, o GitHub confere sozinho os três originais (`.github/workflows/originais.yml`). Se o dono mudou algo, abre uma tarefa com a lista de mudanças e o selo "decisão do dono". Sem novidade, não avisa.
+Toda segunda, às 9h, o GitHub confere sozinho os originais (`.github/workflows/originais.yml`). Se o dono mudou algo, abre uma tarefa com a lista de mudanças e o selo "decisão do dono". Sem novidade, não avisa.
 
 **Nada é aplicado sozinho.** A tarefa serve para analisar se a mudança é melhor para nós; quem decide é o dono da Jogarena.
 

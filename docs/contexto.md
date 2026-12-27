@@ -18,8 +18,9 @@ No ar em https://jogarena.pages.dev.
 | Drift na Serra | Derrapagem na serra | Celular, computador, controle | TypeScript, `jogos/drift-na-serra/` |
 | Drift no Lago | Derrapagem com cenário realista, cerca de 60 MB | Computador, controle | TypeScript, `jogos/drift-no-lago/` |
 | Resgate no Temporal | Resgate no mar, menos de 1 MB | Celular, computador, controle | TypeScript, `jogos/resgate-no-temporal/` |
+| Desenhe e Corra | Corrida na pista que a pessoa desenha, menos de 1 MB | Celular, computador, controle, em teste | TypeScript, `jogos/desenhe-e-corra/` |
 
-Até 2026-12-25 eles se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
+Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
 O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com controle de verdade; em Drift na Serra, o controle só foi testado imitado. Defenda o Fogo e Resgate no Temporal funcionaram no celular dele. iPhone ainda não foi testado.
 
@@ -86,6 +87,8 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `jogarena.calmo` | Menos movimento e luzes, para todos os jogos |
 | `defenda-o-fogo.vibra`, `defenda-o-fogo.claroes` | Vibração desligada e clarões suaves em Defenda o Fogo |
 | `drift-na-serra.ajuda`, `resgate-no-temporal.raios`, `resgate-no-temporal.suave` | Opções de cada jogo |
+| `desenhe-e-corra.folha`, `.virou`, `.comando` | Última pista desenhada e ajustes da corrida, se já inverteu o sentido, último tipo de comando |
+| `desenhe-e-corra.imagem`, `.rodando`, `.leve` | Qualidade de imagem e câmera; se a última corrida travou o aparelho, para abrir mais leve por 14 dias |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

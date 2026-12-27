@@ -1,4 +1,4 @@
-// Quebra o jogo de proposito, no quadro, e confere o aviso de jogos/comum/erro-no-meio.ts. Vale para os quatro jogos.
+// Quebra o jogo de proposito, no quadro, e confere o aviso de jogos/comum/erro-no-meio.ts. Vale para os jogos.
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 /** quebrar(n): os proximos n quadros dao erro. A leitura do controle roda em todo quadro, e e por ali que o erro entra. */
 export async function erroNoMeio(p, foto) {

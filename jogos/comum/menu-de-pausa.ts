@@ -1,6 +1,6 @@
 // O que os menus dos jogos fazem em comum. O que aparece neles fica em ferramentas/montar/telas.mjs. Defenda o Fogo recebe este arquivo na montagem
 // e usa as setas; o estado e a pergunta antes de encerrar dele ficam em 65-tempo.js.
-// Os quatro mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho, comum à abertura, ao tutorial e ao resultado, fica em telas.css.
+// Todos mostram, na ordem: Continuar, Recomeçar, Encerrar, Como jogar, Sair para a Jogarena e as opções. O desenho, comum à abertura, ao tutorial e ao resultado, fica em telas.css.
 import './telas.css'
 
 const $ = (id: string) => document.getElementById(id)!

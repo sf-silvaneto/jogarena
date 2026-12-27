@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-26: Desenhe e Corra é o quinto jogo, com pista do dia pronta (#181)
+- **Decisão:** o Paper Prix entra adaptado inteiro, com o nome Desenhe e Corra. No desafio, todos correm na mesma pista, que já vem pronta; desenhar a sua fica na partida livre. A pontuação é 1.000 por rival que chega atrás mais até 3.000 pela melhor volta.
+- **Motivo:** o dono escolheu o jogo, o nome, a pista pronta e os pontos. Com cada um desenhando a sua, quem fizesse uma pista fácil ganharia o ranking; só tempo ou posição não se comparam entre pistas.
+- **Consequência:** 366 pistas geradas e conferidas em `pistas.json`. No ritmo Calmo, o do desafio, o carro ajuda a frear e a virar, porque sem isso quem começa não passava ninguém. O pacote de sombras e luz soma duas bibliotecas livres, postprocessing e n8ao. As peças da carta dos quatro desafios deixam de ter o caminho sem computador, que não faz mais falta.
+
 ## 2026-12-26: artes grandes tiradas de momentos do jogo (#173)
 - **Decisão:** as artes da página inicial e do alto de cada jogo são cenas de partida gravadas em 2560x1440, com o assunto à direita. O navegador escolhe entre 1600 e 2560 px; o celular tem uma própria, quadrada.
 - **Motivo:** as antigas eram esticadas em telas grandes, escuras ou cortadas, e o jogo é mais bonito do que elas mostravam.

@@ -1,4 +1,4 @@
-// A tela de carregamento dos quatro jogos: a arte, o nome, a barra e uma dica, no mesmo desenho dos menus (jogos/comum/telas.css).
+// A tela de carregamento dos jogos: a arte, o nome, a barra e uma dica, no mesmo desenho dos menus (jogos/comum/telas.css).
 // Vai dentro da pagina, com o proprio estilo, para aparecer antes do programa do jogo. As imagens sao jogos/<id>/carga.webp e carga-celular.webp.
 // O nome, a cor e as dicas ficam em jogos/cadastro.ts.
 import { FICHAS, MONTAGEM, REGRAS } from '../../jogos/cadastro.ts';
