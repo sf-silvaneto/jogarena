@@ -51,6 +51,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Rali na Chuva | Se roda liso com a chuva e os reflexos, se dá para ver a estrada com o celular em pé, se a voz do copiloto fala em português e se a ajuda está no ponto |
 | Robôs no Subsolo | Quanto demora para abrir na internet do celular, se roda liso com muitos robôs, se os dois polegares alcançam os botões e se a ajuda na mira está no ponto |
 | Do Lago ao Farol | Quanto demora para abrir na internet do celular, se roda liso com chuva, se o volante e os pedais da tela são confortáveis e se o celular esquenta |
+| Saltos no Cânion | Se roda liso, se dá tempo de tocar nas manobras no ar, se a câmera de dentro do capacete enjoa e se a barra de virar é confortável |
 
 ## Controle
 

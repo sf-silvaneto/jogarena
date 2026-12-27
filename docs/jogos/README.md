@@ -21,6 +21,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Rali na Chuva](rali-na-chuva.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Robôs no Subsolo](robos-no-subsolo.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Do Lago ao Farol](do-lago-ao-farol.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Saltos no Cânion](saltos-no-canion.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -43,10 +44,10 @@ O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-p
 | 11 | Strada — Passo Sera | Estrada de 24 km | Virou [Do Lago ao Farol](do-lago-ao-farol.md) | Baixa 72 MB e caiu em tamanho de celular |
 | 12 | Pip & Pigment | Corrida sem fim | Virou [Axolote na Tinta](axolote-na-tinta.md) | |
 | 13 | Lowtrace | Voo rente ao chão | Virou [Rasante na Montanha](rasante-na-montanha.md) | |
-| 15 | Dustwake | Descida de bicicleta com saltos | **O próximo** | Parecido com Bike na Ladeira |
+| 15 | Dustwake | Descida de bicicleta com saltos | Virou [Saltos no Cânion](saltos-no-canion.md) | Parecido com Bike na Ladeira |
 | 17 | Cota Cero | Descida de bicicleta | Virou [Bike na Ladeira](bike-na-ladeira.md) | |
 | 18 | Rimefall | Snowboard | Virou [Manobras na Neve](manobras-na-neve.md) | |
-| 20 | Dragon Aces | Combate aéreo em dragão | Na fila | Feito para computador, 13,5 MB; tirar a parte online |
+| 20 | Dragon Aces | Combate aéreo em dragão | **O próximo** | Feito para computador, 13,5 MB; tirar a parte online |
 | 21 | Puddlewick Isle | Vida em uma ilha | Na fila | Sem partida curta nem pontos; vale um minijogo |
 | 29 | Tidewater | Pesca em uma ilha | Na fila | Mais de 32 MB, sem toque |
 

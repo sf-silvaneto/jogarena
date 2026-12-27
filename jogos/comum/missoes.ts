@@ -56,6 +56,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'do-lago-ao-farol': { craque: 6500,
     doDia: [['atras', 1, 'Deixe 1 rival para trás'], ['atras', 2, 'Deixe 2 rivais para trás'], ['limpa', 1, 'Chegue sem bater'], ['rapido', 160, 'Passe de 160 km/h'], ['passadas', 2, 'Faça 2 ultrapassagens']],
     missoes: [['chegou', 1, 'Chegue ao fim de um trecho'], ['rapido', 140, 'Passe de 140 km/h'], ['passadas', 1, 'Ultrapasse um rival'], ['limpa', 1, 'Chegue sem bater'], ['atras', 2, 'Deixe 2 rivais para trás'], ['rapido', 180, 'Passe de 180 km/h'], ['podio', 1, 'Chegue entre os três primeiros'], ['passadas', 4, 'Faça 4 ultrapassagens'], ['vitoria', 1, 'Vença uma corrida'], ['pontos', 8500, 'Faça 8.500 pontos']] },
+  'saltos-no-canion': { craque: 7000,
+    doDia: [['davez', 1, 'Acerte a manobra da vez'], ['limpos', 4, 'Faça 4 pousos limpos'], ['diferentes', 3, 'Faça 3 manobras diferentes'], ['davez', 2, 'Acerte a manobra da vez 2 vezes'], ['mortal', 1, 'Acerte um mortal']],
+    missoes: [['manobras', 1, 'Faça uma manobra'], ['limpos', 3, 'Faça 3 pousos limpos'], ['chegou', 1, 'Chegue ao fim da trilha'], ['davez', 1, 'Acerte a manobra da vez'], ['diferentes', 3, 'Faça 3 manobras diferentes'], ['mortal', 1, 'Acerte um mortal'], ['combo', 2, 'Junte 2 manobras em um salto'], ['semcair', 1, 'Desça sem cair'], ['diferentes', 6, 'Faça 6 manobras diferentes'], ['pontos', 8000, 'Faça 8.000 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

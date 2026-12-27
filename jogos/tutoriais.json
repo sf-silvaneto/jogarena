@@ -324,5 +324,49 @@
       ]
     },
     "essenciais": ["Volante na tela", "Pedal da direita", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico", "RT e LT"]
+  },
+  "saltos-no-canion": {
+    "resumo": "Uma montanha de 340 metros, três trilhas e cinco juízes. Chegue ao fim com estilo.",
+    "primeira": "Pedale, vire com calma e solte a manobra antes de pousar.",
+    "passos": [
+      ["Escolha a velocidade.", "Antes de cada salto, o painel diz se é para pedalar ou frear."],
+      ["Embale na rampa.", "Segure o embalo na subida para voar mais alto."],
+      ["Faça a manobra.", "No ar, segure um botão. A manobra da vez vale 500 a mais."],
+      ["Pouse reto.", "Solte tudo antes do chão. Quem cai volta ao último ponto."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Barra", "Vira. No ar, gira"],
+        ["Pedalar", "Ganha velocidade"],
+        ["Embalo", "Segure na rampa"],
+        ["Botões no ar", "Fazem as manobras"],
+        ["Botão da câmera", "Troca a câmera"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["W ou ↑", "Pedala"],
+        ["A D ou ← →", "Viram. No ar, dão o giro 360"],
+        ["S ou ↓", "Freia"],
+        ["Espaço", "Segure na rampa"],
+        ["Q E", "Mortal para trás e para a frente"],
+        ["J K L", "Sem as mãos, pé solto e giro do guidão"],
+        ["U I", "Giro da bike e voo esticado"],
+        ["Z X", "Deitam a bike no ar"],
+        ["C", "Troca a câmera"],
+        ["R", "Volta ao último ponto"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico", "Vira. No ar, dá giros e mortais"],
+        ["RT e LT", "Pedala e freia"],
+        ["RB", "Segure na rampa"],
+        ["A B X Y", "Manobras no ar"],
+        ["Apertar o analógico direito", "Voo esticado"],
+        ["Apertar o analógico esquerdo", "Troca a câmera"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Barra", "Pedalar", "Embalo", "Botões no ar", "W ou ↑", "A D ou ← →", "Espaço", "Q E", "Analógico", "RT e LT", "RB", "A B X Y"]
   }
 }

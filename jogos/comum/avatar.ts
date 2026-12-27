@@ -22,6 +22,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'coruja-copiloto', nome: 'Coruja copiloto', carta: 'rali-na-chuva-perfeita' },
   { id: 'agente-rin', nome: 'Agente Rin', carta: 'robos-no-subsolo-matriarca' },
   { id: 'capacete-de-corrida', nome: 'Capacete de corrida', carta: 'do-lago-ao-farol-farol' },
+  { id: 'piloto-do-canion', nome: 'Piloto do cânion', carta: 'saltos-no-canion-ventania' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -43,6 +44,7 @@ export const PARTES = {
     { id: 'estrada-molhada', nome: 'Estrada molhada', carta: 'rali-na-chuva-curvas' }, { id: 'serra-de-noite', nome: 'Serra de noite', carta: 'rali-na-chuva-noite' },
     { id: 'estacao-alagada', nome: 'Estação alagada', carta: 'robos-no-subsolo-descida' }, { id: 'laboratorio', nome: 'Laboratório', carta: 'robos-no-subsolo-guardiao' },
     { id: 'lago-da-serra', nome: 'Lago da serra', carta: 'do-lago-ao-farol-chegada' }, { id: 'vila-do-lago', nome: 'Vila do lago', carta: 'do-lago-ao-farol-limpa' },
+    { id: 'canion-vermelho', nome: 'Cânion vermelho', carta: 'saltos-no-canion-chegada' }, { id: 'ceu-do-salto', nome: 'Céu do salto', carta: 'saltos-no-canion-mortal' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -62,6 +64,7 @@ export const PARTES = {
     { id: 'guarda-chuva', nome: 'Guarda-chuva', carta: 'rali-na-chuva-chegada' }, { id: 'fone-do-copiloto', nome: 'Fone do copiloto', carta: 'rali-na-chuva-seguidas' },
     { id: 'visor-de-combate', nome: 'Visor de combate', carta: 'robos-no-subsolo-sequencia' }, { id: 'antena-de-robo', nome: 'Antena de robô', carta: 'robos-no-subsolo-choque' },
     { id: 'oculos-de-corrida', nome: 'Óculos de corrida', carta: 'do-lago-ao-farol-cabine' }, { id: 'bone-de-piloto', nome: 'Boné de piloto', carta: 'do-lago-ao-farol-podio' },
+    { id: 'oculos-de-poeira', nome: 'Óculos de poeira', carta: 'saltos-no-canion-manobra' }, { id: 'lenco-do-deserto', nome: 'Lenço do deserto', carta: 'saltos-no-canion-semcair' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -80,6 +83,7 @@ export const PARTES = {
     { id: 'gotas', nome: 'Gotas de chuva', carta: 'rali-na-chuva-veloz' }, { id: 'setas', nome: 'Setas do copiloto', carta: 'rali-na-chuva-semajuda' }, { id: 'trofeus', nome: 'Troféus', carta: 'rali-na-chuva-ouro' }, { id: 'limpador', nome: 'Para-brisa', carta: 'rali-na-chuva-perfeita' },
     { id: 'faixas-de-perigo', nome: 'Faixas de perigo', carta: 'robos-no-subsolo-intactas' }, { id: 'descargas', nome: 'Descargas', carta: 'robos-no-subsolo-descarga' }, { id: 'engrenagens', nome: 'Engrenagens', carta: 'robos-no-subsolo-ouro' }, { id: 'nucleo-verde', nome: 'Núcleo', carta: 'robos-no-subsolo-matriarca' },
     { id: 'volante', nome: 'Volante', carta: 'do-lago-ao-farol-vitoria' }, { id: 'asfalto-molhado', nome: 'Asfalto molhado', carta: 'do-lago-ao-farol-chuva' }, { id: 'taca-da-serra', nome: 'Taça da serra', carta: 'do-lago-ao-farol-ouro' }, { id: 'luz-do-farol', nome: 'Luz do farol', carta: 'do-lago-ao-farol-farol' },
+    { id: 'guidoes', nome: 'Guidões', carta: 'saltos-no-canion-variado' }, { id: 'rampas', nome: 'Rampas', carta: 'saltos-no-canion-combo' }, { id: 'sol-do-canion', nome: 'Sol do cânion', carta: 'saltos-no-canion-ouro' }, { id: 'ventania', nome: 'Ventania', carta: 'saltos-no-canion-ventania' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES
