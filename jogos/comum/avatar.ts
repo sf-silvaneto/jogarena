@@ -19,6 +19,7 @@ export const PARTES = {
     { id: 'tinta', nome: 'Rio de tinta', carta: 'axolote-na-tinta-bronze' }, { id: 'coral', nome: 'Bosque de coral', carta: 'axolote-na-tinta-mundos' },
     { id: 'casario', nome: 'Casas na ladeira', carta: 'bike-na-ladeira-bronze' }, { id: 'telhados', nome: 'Telhados ao entardecer', carta: 'bike-na-ladeira-limpa' },
     { id: 'cordilheira', nome: 'Montanha nevada', carta: 'rasante-na-montanha-bronze' }, { id: 'outono', nome: 'Mata dourada', carta: 'rasante-na-montanha-limpo' },
+    { id: 'nevasca', nome: 'Neve caindo', carta: 'manobras-na-neve-bronze' }, { id: 'amanhecer', nome: 'Amanhecer na serra', carta: 'manobras-na-neve-limpo' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -32,6 +33,7 @@ export const PARTES = {
     { id: 'guelras', nome: 'Guelras de axolote', carta: 'axolote-na-tinta-prata' }, { id: 'boina', nome: 'Boina de pintor', carta: 'axolote-na-tinta-mestre' },
     { id: 'ciclista', nome: 'Capacete de ciclista', carta: 'bike-na-ladeira-prata' }, { id: 'gaivota', nome: 'Gaivota folgada', carta: 'bike-na-ladeira-mestre' },
     { id: 'visor', nome: 'Capacete de voo', carta: 'rasante-na-montanha-prata' }, { id: 'pipeiro', nome: 'Pipa presa no cabelo', carta: 'rasante-na-montanha-pipas' },
+    { id: 'gorro', nome: 'Gorro de lã', carta: 'manobras-na-neve-baloes' }, { id: 'snowboard', nome: 'Óculos de neve', carta: 'manobras-na-neve-prata' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -44,6 +46,7 @@ export const PARTES = {
     { id: 'cristais', nome: 'Cristais', carta: 'axolote-na-tinta-cristais' }, { id: 'pingos', nome: 'Pingos', carta: 'axolote-na-tinta-bichos' }, { id: 'pinceis', nome: 'Pincéis', carta: 'axolote-na-tinta-ouro' }, { id: 'mistura', nome: 'Mistura de tintas', carta: 'axolote-na-tinta-mira' },
     { id: 'raios', nome: 'Roda de bicicleta', carta: 'bike-na-ladeira-estrelas' }, { id: 'corrente', nome: 'Corrente', carta: 'bike-na-ladeira-manobras' }, { id: 'bandeirinhas', nome: 'Bandeirinhas', carta: 'bike-na-ladeira-ouro' }, { id: 'cadentes', nome: 'Estrelas cadentes', carta: 'bike-na-ladeira-ceu' },
     { id: 'rabiola', nome: 'Rabiola', carta: 'rasante-na-montanha-giros' }, { id: 'pipas', nome: 'Roda de pipas', carta: 'rasante-na-montanha-ceu' }, { id: 'pinheiros', nome: 'Pinheiros na neve', carta: 'rasante-na-montanha-ouro' }, { id: 'asas-de-ouro', nome: 'Asas de ouro', carta: 'rasante-na-montanha-mestre' },
+    { id: 'flocos', nome: 'Flocos de neve', carta: 'manobras-na-neve-manobras' }, { id: 'baloes', nome: 'Balões', carta: 'manobras-na-neve-festa' }, { id: 'pranchas', nome: 'Pranchas', carta: 'manobras-na-neve-ouro' }, { id: 'neve-de-ouro', nome: 'Neve de ouro', carta: 'manobras-na-neve-mestre' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { voar as voarRente } from './voar-rasante-na-montanha.mjs';
+import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { voar } from './voar-voo-na-costa.mjs';
@@ -49,6 +50,7 @@ const jogos = {
   'axolote-na-tinta': { hash: '', async abrir(p, base) { await correrNaTinta(p, base, { de: 320, seg: 6 }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar,#recado{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'bike-na-ladeira': { hash: '', taxa: 400_000, async abrir(p, base) { await descer(p, base, { s: 368 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'rasante-na-montanha': { hash: '', taxa: 400_000, async abrir(p, base) { await voarRente(p, base, { semente: 3, d: 4180 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
+  'manobras-na-neve': { hash: '', taxa: 400_000, async abrir(p, base) { await descerNaNeve(p, base, { n: 2, d: 520 }); }, quadro: () => { const q = __jogo.partida(); for (let i = 0; i < 2; i++) q.passo(1 / 60, q.noAr ? { lado: 0, frente: 0, botao: q.s.airTime > .2 } : null); __jogo.desenhar(); } },
 };
 
 for (const [id, { hash, abrir, quadro, taxa = TAXA }] of Object.entries(jogos).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {

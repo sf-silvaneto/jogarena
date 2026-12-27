@@ -11,6 +11,13 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Manobras na Neve é o décimo primeiro jogo, com um botão só (#197)
+- **Decisão:** o Rimefall entra adaptado, com o nome Manobras na Neve e só com snowboard. Quem cai volta de pé, sem perder a partida. O desafio do dia muda a descida, o tempo e os balões.
+- **Motivo:** no original, uma queda acaba a descida, e cada giro, mortal e pegada tem um comando próprio. É demais para o celular.
+- **Pontos:** 30 por balão, 60 por meia volta, 150 por mortal, 300 por não cair e até 600 pela rapidez.
+- **Comandos:** virar, acelerar, frear e um botão. No chão, ele pula; no ar, faz a manobra, que termina sozinha quando dá tempo.
+- **Placas:** as marcas inventadas do original deram lugar a Jogarena e aos nossos bichos.
+
 ## 2026-12-27: Rasante na Montanha é o décimo jogo, sem queda e com pipas (#195)
 - **Decisão:** o Lowtrace entra adaptado, com o nome Rasante na Montanha. Encostar no chão não acaba a partida: a tela escurece por um instante e a pessoa volta ao ar. O desafio do dia muda o caminho, o céu e as pipas.
 - **Motivo:** no original, quem estava começando batia por volta dos 35 segundos e recomeçava do alto. Além disso, crianças vão jogar, e aqui ninguém se machuca.

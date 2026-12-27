@@ -157,5 +157,21 @@
       "teclado": [["Setas ou WASD", "Viram, sobem e descem"], ["Espaço", "Dá um giro no ar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico ou direcional", "Vira, sobe e desce"], ["A ou X", "Dá um giro no ar"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "manobras-na-neve": {
+    "primeira": "Estoure os balões. Segure o botão e solte para pular; no ar, segure para girar.",
+    "essenciais": ["Lado esquerdo", "Botão Pular", "← → ou A D", "Espaço", "Analógico", "A ou X"],
+    "resumo": "Uma descida de uns 70 segundos, de prancha, até a chegada lá embaixo.",
+    "passos": [
+      ["Siga os balões.", "São 60, em fileiras de cinco. Cada um vale 30 pontos."],
+      ["Pule.", "Segure o botão para abaixar e solte para pular. Na beirada de um salto, você voa mais alto."],
+      ["Faça manobras.", "No ar, segure o botão para girar: cada meia volta vale 60. Com o comando para cima ou para baixo, é um mortal, que vale 150."],
+      ["Pouse de pé.", "A manobra termina sozinha se der tempo. Quem cai volta de pé, mas perde tempo e parte do bônus."]
+    ],
+    "comandos": {
+      "toque": [["Lado esquerdo", "Arraste para virar, acelerar e frear"], ["Botão Pular", "Segure e solte: pula. No ar, segure: gira"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["← → ou A D", "Viram"], ["↑ ↓ ou W S", "Aceleram e freiam"], ["Espaço", "Segure e solte: pula. No ar, segure: gira"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico", "Vira, acelera e freia"], ["A ou X", "Segure e solte: pula. No ar, segure: gira"], ["Start ou Options", "Pausa"]]
+    }
   }
 }

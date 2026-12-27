@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [5, 6, 7, 6], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 4000, 5000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -35,6 +35,7 @@ const regras = {
   'axolote-na-tinta': { nome: AXOLOTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [700, 900, 1100, 900], passo: 10, teto: 9999 },
   'bike-na-ladeira': { nome: BIKE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2900, 3300, 3700, 3100], passo: 100, teto: 6500 },
   'rasante-na-montanha': { nome: RASANTE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3100, 3400, 3700, 3300], passo: 100, teto: 7000 },
+  'manobras-na-neve': { nome: NEVE, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [2500, 2800, 3100, 2700], passo: 100, teto: 8000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -140,6 +141,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${RASANTE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${RASANTE}: uma pessoa com roupa de asas voa rente à neve, perto de pipas coloridas`,
+  },
+  'manobras-na-neve': {
+    categoria: 'Aventura', genero: 'Snowboard e manobras', peso: 0.5,
+    resumo: 'Desça a montanha de snowboard, estoure os balões e faça giros e mortais nos saltos. Se cair, você volta de pé.',
+    paraPais: 'É uma descida de snowboard. Quem cai se levanta e continua, sem sangue nem ferimento. Não tem outras pessoas.',
+    sentidos: 'Tem velocidade, câmera que balança e som.',
+    descricao: `Comandos, dicas e recordes de ${NEVE}, jogo grátis de snowboard no navegador.`,
+    capaTexto: `Cena do jogo ${NEVE}: uma pessoa de snowboard salta sobre a neve, perto de balões coloridos`,
   },
 }
 
@@ -314,6 +323,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }, { id: 'inverter', nome: 'Inverter subir e descer', ligada: false }],
+    },
+  },
+  'manobras-na-neve': {
+    cor: '#1f4a34',
+    titulo: 'desça de snowboard e faça manobras',
+    busca: `${NEVE} é um jogo grátis de snowboard, direto no navegador. Desça a montanha, estoure balões e faça giros e mortais.`,
+    link: 'Desça de snowboard, estoure balões e faça manobras. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma pessoa de snowboard saltando sobre a neve, perto de balões coloridos',
+    capa: { nome: NEVE, frase: 'Faça manobras e passe a marca dos amigos' },
+    dicas: ['Segure o botão antes do salto e solte na beirada: você voa mais alto.', 'No ar, segure o botão para girar. A manobra termina sozinha.', 'Para dar um mortal, segure para cima ou para baixo junto com o botão.', 'Os balões vêm de cinco em cinco: mire no primeiro e siga a fileira.'],
+    telas: {
+      texto: 'Desça a montanha, estoure os balões e faça manobras nos saltos.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
     },
   },
 }

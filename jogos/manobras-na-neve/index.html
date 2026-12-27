@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Manobras na Neve. Versao modificada do Rimefall (https://github.com/ammosu/rimefall). Copyright (c) 2026 ammosu, licenca MIT. three.js, de seus autores (MIT). Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4a34'/%3E%3Cpath d='M0 32V21l32-9v20z' fill='%23fff'/%3E%3Cpath d='M5 17l19-6' stroke='%23ffc933' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Uma pessoa de snowboard descendo uma montanha de neve"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">pontos</span></div>
+  <div class="meio"><strong id="falta">0 m</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 0 6.500 3 6.500 6.500S15.500 16 12 17c-3.500-1-6.500-5-6.500-8.500S8 2 12 2z"/><path d="M12 17v6" fill="none"/></svg><b id="baloes">0</b></span></div>
+  <p class="painel"><span><b id="manobras">0</b> <i id="nome-manobras">manobras</i></span><span class="veloz"><b id="kmh">0</b> km/h</span></p>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="area"></div>
+  <div id="manche" aria-hidden="true"><i id="bola"></i></div>
+  <b id="pulo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg><span>Pular</span></b>
+</div>
+
+<div id="veu" aria-hidden="true"></div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>
