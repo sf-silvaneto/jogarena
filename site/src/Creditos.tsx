@@ -9,6 +9,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'drift-no-lago': <>Baseado em <a href="https://github.com/diffusionstudio/fuji-drift">Fuji Drift</a>, da Diffusion Studio.</>,
   'resgate-no-temporal': <>Baseado em <a href="https://github.com/heldeneye/storm-passage">Storm Passage</a>, de Heldeneye.</>,
   'desenhe-e-corra': <>Baseado em <a href="https://github.com/harshpreet931/paper-prix">Paper Prix</a>, de Harshpreet Singh.</>,
+  'samurai-saltador': <>Baseado em <a href="https://github.com/vkhrystych/bamboozled">Bamboozled</a>, de Vladyslav Khrystych.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

@@ -41,6 +41,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Drift no Lago | No celular, só o aviso. No computador, tempo da primeira carga e fluidez |
 | Resgate no Temporal | Se o mar roda liso, se o balanço enjoa e se dá para ler as placas dos botes |
 | Desenhe e Corra | Se desenhar com o dedo é fácil, se a corrida roda lisa, se arrastar para virar responde bem e se as pistas do dia estão difíceis demais |
+| Samurai Saltador | Se dá para entender em poucos segundos que ele pula sozinho, se o lado esquerdo da tela leva bem, se a imagem roda lisa e se cair cansa |
 
 ## Controle
 

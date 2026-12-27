@@ -8,8 +8,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
-- [ ] Jogar Desenhe e Corra em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
-- [ ] Conferir no INPI os nomes dos cinco jogos e o do site
+- [ ] Jogar Desenhe e Corra e Samurai Saltador em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
+- [ ] Conferir no INPI os nomes dos seis jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
@@ -21,7 +21,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 **Jogos e ideias**
 
 - [x] Quinto jogo: Desenhe e Corra, no ar (#181)
-- [ ] Sexto jogo: escolher entre os [candidatos](jogos/README.md)
+- [x] Sexto jogo: Samurai Saltador, no ar (#183)
+- [ ] Sétimo jogo: o terceiro da pesquisa do dono, ou um dos [candidatos](jogos/README.md)
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras
 

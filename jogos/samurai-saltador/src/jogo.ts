@@ -1,0 +1,242 @@
+// Samurai Saltador, versao modificada do Bamboozled, de Vladyslav Khrystych (MIT). Este arquivo liga a partida as pecas comuns da Jogarena:
+// telas, tutorial, pausa, som, ranking, desafio do dia, limite de tempo, controle e aviso de erro. As regras estao em partida.ts e a imagem, em desenho.ts.
+import './jogo.css';
+import { criarComandos } from './comandos.ts';
+import { criarDesenho } from './desenho.ts';
+import CAMINHOS from './caminhos.json';
+import { DURACAO, Partida, ZONES, type Aviso, type Comando } from './partida.ts';
+import { Sound } from './som.js';
+import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
+import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
+import { REGRAS } from '../../cadastro.ts';
+import { menosMovimento } from '../../comum/conforto.ts';
+import { contarJogada } from '../../comum/contar.ts';
+import { vigiarQueda } from '../../comum/controle-caiu.ts';
+import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
+import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
+import { criarSubida, LISO } from '../../comum/nitidez.ts';
+import { criarRanking } from '../../comum/ranking.ts';
+import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
+import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
+import { criarTutorial } from '../../comum/tutorial.ts';
+
+/** O mesmo da pasta, do endereco e do que fica guardado. */
+const ID = 'samurai-saltador' satisfies Jogo;
+const TESTE = import.meta.env.MODE === 'teste';
+const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
+const HASH = new URLSearchParams(location.hash.slice(1)), numero = (nome: string, teto: number) => Math.min(teto, Math.max(0, Math.floor(Number(HASH.get(nome))) || 0));
+/** A marca do amigo e o dia do desafio que vieram no endereco, ou zero. */
+const META = numero('meta', REGRAS[ID].teto), DIA = numero('dia', 99999);
+/** Quanto e preciso fazer: passar o amigo ou chegar a meta do dia. */
+const ALVO = META ? META + 1 : DIA ? desafioDe(ID, DIA).meta : 0;
+const valor = (n: number) => lerValor(ID, n), [FACA] = REGRAS[ID].verbo;
+const relogio = (s: number) => { const t = Math.ceil(s); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+
+function semJogo(motivo: string) {
+  const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
+}
+
+function comecar() {
+  const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches, desenho = criarDesenho($<HTMLCanvasElement>('cena'), leve), som = new Sound(comecaMudo(), volumeGeral());
+  type Fase = 'abertura' | 'jogo' | 'fim';
+  let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, robo = false, t = 0;
+  // O desafio tem um caminho por dia, igual para todos; a partida livre sorteia um dos mesmos caminhos ja conferidos.
+  const sorteado = () => crypto.getRandomValues(new Uint32Array(1))[0]!, semente = (n: number) => CAMINHOS[n % CAMINHOS.length]!;
+  // A partida que fica ao fundo da abertura, com ele pulando no lugar. A da pessoa nasce em iniciar().
+  let numeroDoCaminho = DIA || sorteado(), partida = new Partida(semente(numeroDoCaminho)); desenho.usar(partida);
+  let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo, recorde = Math.max(0, Math.floor(Number(ler(`${ID}.recorde`))) || 0);
+  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
+  const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
+
+  // --- tamanho e nitidez: em aparelho lento a imagem perde pontos ate o jogo andar liso, e volta quando sobra folga
+  const limite = Math.min(devicePixelRatio || 1, leve ? 1.75 : 2), subida = criarSubida(); let escala = 1, media = 16, folga = 3000;
+  const medir = () => desenho.medir(Math.max(1, document.documentElement.clientWidth), Math.max(1, document.documentElement.clientHeight), limite * escala);
+  addEventListener('resize', () => { medir(); if (pausado) desenhar(); }); medir();
+  function cuidarDoQuadro(ms: number) {
+    media += (Math.min(ms, 120) - media) * .04; folga -= ms; if (folga > 0) return;
+    if (media > 23 && escala > .45) { escala = Math.max(.45, escala * .72); medir(); subida.caiu(); folga = 1600; media = 18; }
+    else if (media < LISO && escala < 1 && subida.liso(ms)) { escala = Math.min(1, escala * 1.2); medir(); folga = 1600; }
+  }
+
+  // --- recados
+  let recadoAte = 0, falaEm = 0;
+  function recado(texto: string, seg = 1.8) { const r = $('recado'); r.textContent = texto; r.className = 'vivo'; recadoAte = t + seg; }
+  function painel() {
+    $('pontos').textContent = String(partida.pontos); $('resta').textContent = relogio(partida.resta); $('resta').classList.toggle('pouco', partida.resta < 15);
+    // O que so esta desenhado tambem e dito, com pausa entre as frases, para quem usa leitor de tela.
+    if (t > falaEm) { falaEm = t + 12; $('falado').textContent = `${valor(partida.pontos)}, faltam ${Math.ceil(partida.resta)} segundos`; }
+  }
+
+  // --- partida
+  const ranking = criarRanking(ID, $('ganhou'));
+  /** A parte do caminho em que ele esta, e quantas vezes ainda explicar cada novidade. */
+  let zona = 0, dicas = { alto: 2, cerca: 2, lanterna: 2 };
+  function iniciar() {
+    if (naTela()) return;
+    // O caminho da abertura serve para a primeira partida; no desafio, para todas. Na partida livre, cada nova tentativa muda o caminho.
+    if (DIA || fase === 'abertura') partida = new Partida(semente(numeroDoCaminho), partida.caminho); else { let n = sorteado(); if (semente(n) === semente(numeroDoCaminho)) n++; numeroDoCaminho = n; partida = new Partida(semente(n)); }
+    desenho.usar(partida); zona = 0; dicas = { alto: 2, cerca: 2, lanterna: 2 }; vale = DIA === diaDeHoje(); venceu = false; festa = 0;
+    fase = 'jogo'; pausado = false; falaEm = t + 12; cmd.soltar(); mostrarTelas(); som.abrir(); som.pausar(false);
+    comecou(ID); contarJogada(ID); ranking.comecar(DIA);
+    if (DIA && !vale) mostrarAvisoDoTempo(OUTRO_DIA);
+    recado(ALVO ? `${FACA} ${valor(ALVO)}!` : 'Pule de bambu em bambu!', 2.6); (document.activeElement as HTMLElement | null)?.blur();
+  }
+  function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
+  function avisar(a: Aviso) {
+    desenho.avisar(a, !balanco || calmo);
+    switch (a.type) {
+      case 'land': {
+        const n = a.q.i as number; som.land(a.q, a.novo, a.center, a.imp); if (!a.novo) break;
+        if (ALVO && !venceu && partida.pontos >= ALVO) { venceu = true; recado('Desafio vencido! Continue!', 2.4); som.venceu(); }
+        else if (a.q.zone > zona) { zona = a.q.zone; recado(ZONES[zona]!.name, 2); som.zone(); }
+        else if (a.ponto) { recado('Ponto de retorno!'); som.retorno(); } else ensinar(n);
+        break; }
+      case 'jump': som.jump(a.hi, a.auto); break;
+      case 'dash': cmd.cortou(); som.dash(); break;
+      case 'lantern': som.lantern(); break;
+      case 'gate': som.slice(6); break;
+      case 'bonk': som.bonk(a.power); if (a.gate) recado('Corte a cerca!', 1.4); break;
+      case 'crack': som.crack(); break;
+      case 'fall': som.fall(); break;
+      case 'dead': som.agua(); $('falado').textContent = partida.retorno ? `Caiu na água. Volta ao bambu ${partida.retorno}.` : 'Caiu na água. Volta ao começo.'; falaEm = t + 12; break;
+      case 'volta': som.volta(); break;
+      case 'win': som.bell(); recado('O sino tocou!', 3); break;
+    }
+  }
+  /** Diz o que fazer no proximo salto quando ele pede algo novo. Cada dica aparece duas vezes por partida. */
+  function ensinar(n: number) {
+    const F = partida.caminho.plats, q = F[n]!, p = F[n + 1]; if (!p || q.auto) return;
+    const cerca = partida.caminho.gates.some((g: any) => g.to === n + 1), qual = cerca ? 'cerca' : p.lans.length ? 'lanterna' : p.y - q.y > 1.2 ? 'alto' : null; if (!qual || !dicas[qual]) return;
+    dicas[qual]--; recado(qual === 'alto' ? 'Pulo alto!' : `Corte a ${qual}!`, 1.6);
+  }
+  /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
+  let ganhas: string[] = [], venceu = false, festa = 0;
+  /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
+  function guardarPontos() {
+    const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }
+    // Os feitos que as conquistas medem (o "mede" de jogos/comum/album.ts) vao no ultimo argumento.
+    const premio = registrar(ID, n, vale ? DIA : null, { sequencia: partida.maiorSequencia, lanternas: partida.lanternas, sino: partida.chegou ? 1 : 0 }); ganhas = premio.novas = [...ganhas, ...premio.novas]; return { n, novo, premio };
+  }
+  const guardarNoMeio = () => { if (fase === 'jogo' && partida.pontos) guardarPontos(); };
+  /** encerrou: a pessoa parou antes do fim, e isso nao pode aparecer como derrota. */
+  function terminar(encerrou = false) {
+    fase = 'fim'; guardarTempo(); const { n, novo, premio } = guardarPontos(); ganhas = [];
+    $('titulo').textContent = n ? valor(n) : encerrou ? 'Partida encerrada' : 'Quase!'; $('titulo').className = 'fim';
+    $('texto').textContent = META ? (n > META ? `Desafio vencido! Você passou a marca de ${META}.` : `Faltou pouco: são mais ${META - n + 1} para vencer o desafio. Tente de novo!`)
+      : partida.chegou ? `Você tocou o sino e ainda sobraram ${partida.sobra} segundos. Cada um valeu mais um bambu!` : novo ? 'Novo recorde! Você nunca tinha ido tão longe.' : encerrou ? 'Você encerrou antes do fim. Quando quiser, tente de novo!' : `O tempo acabou. Sua maior sequência sem cair foi de ${valor(partida.maiorSequencia)}.`;
+    $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde || novo;
+    const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
+    $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida(ID, n, DIA || null);
+    ranking.oferecer(n); mostrarTelas(); if (!partida.chegou) som.fim();
+  }
+  /** Prepara a abertura e o resultado conforme o limite do dia. Verdadeiro se nao pode mais jogar hoje. */
+  function naTela() {
+    guardarTempo(); const fim = tempoAcabou();
+    $('jogar').hidden = fim; $('tela-tempo').hidden = !fim && jogouHoje() < 60; $('tela-tempo').textContent = fraseDoTempo() + (fim ? ' O limite de hoje acabou. Até amanhã!' : '');
+    return fim;
+  }
+  function mostrarTelas() {
+    const menu = fase !== 'jogo', fim = menu && naTela();
+    $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; esconderSeta(!menu && !pausado);
+    $('dica').textContent = cmd.temControle ? 'Analógico: direção. A: pulo alto. X: corte.' : cmd.toque ? 'O lado esquerdo da tela leva. Os botões pulam alto e cortam.' : 'WASD ou setas: direção. Espaço: pulo alto. Shift ou clique: corte.';
+    if (pausado) {
+      $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
+      mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));
+      $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
+    } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
+  }
+  function opcoes() { $('balanco').setAttribute('aria-pressed', String(balanco)); }
+  function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); som.pausar(x); mostrarTelas(); }
+
+  // --- botoes, teclas e troca de aba
+  $('jogar').addEventListener('click', jogar);
+  for (const id of ['como-jogar', 'como-pausa']) $(id).addEventListener('click', () => tutorial.abrir(() => $(id).focus({ preventScroll: true })));
+  for (const ev of ['pointerdown', 'click'] as const) $('pausar').addEventListener(ev, () => pausar(true));
+  $('continuar').addEventListener('click', () => pausar(false));
+  $('recomecar').addEventListener('click', () => { guardarNoMeio(); pausado = false; iniciar(); });
+  $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
+  encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; som.pausar(false); terminar(true); });
+  setasNasTelas();
+  ligarSom({ get mudo() { return som.mudo; }, ajustar(mudo) { som.ajustar(mudo, volumeGeral()); if (jogando()) som.abrir(); } });
+  $('balanco').addEventListener('click', () => { balanco = !balanco; gravar(`${ID}.balanco`, balanco ? 'sim' : 'nao'); opcoes(); });
+  addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
+  for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.abrir(); }, { passive: true });
+  // Girar o celular muda os botoes de lugar no meio da partida: pausa, e a pessoa volta quando estiver pronta.
+  matchMedia('(orientation:portrait)').addEventListener?.('change', () => { if (cmd.toque && jogando()) { pausar(true); desenhar(); } });
+  document.addEventListener('visibilitychange', () => { guardarTempo(); if (document.hidden) { if (jogando()) pausar(true); else som.pausar(true); } else if (pausado) desenhar(); else som.pausar(false); });
+  addEventListener('pagehide', () => { guardarTempo(); guardarNoMeio(); });
+  addEventListener('pointerdown', () => { delete document.body.dataset.controle; if (jogando()) $('toque').hidden = !cmd.toque; }, true);
+
+  // --- controle nas telas: meio segundo de espera para ninguem pular o resultado sem querer
+  let telaAberta: HTMLElement | null = null, desde = 0; const queda = vigiarQueda();
+  function menus(dt: number) {
+    const q = queda(pausado); if (q.caiu && jogando()) pausar(true); $('sem-controle').hidden = !(q.avisa && pausado);
+    const b = cmd.botoes(dt), el = tutorial.aberto ? $('tutorial') : !$('pausa').hidden ? $('pausa') : !$('tela').hidden ? $('tela') : null;
+    if (el !== telaAberta) { telaAberta = el; desde = 0; } desde += dt;
+    if (!el) { if (b.pausa) pausar(true); return; }
+    if (passoNoVolume(b.lado)) return;
+    if (!b.passo && !b.confirma && !b.fecha && !b.pausa) return;
+    document.body.dataset.controle = ''; if (desde < .5) return;
+    if (el.id === 'tutorial' && b.fecha) { tutorial.fechar(); return; }
+    if (el.id === 'pausa' && (b.pausa || b.fecha)) { pausar(false); return; }
+    const l = [...el.querySelectorAll<HTMLElement>('button, a[href], #volume')].filter(e => e.offsetParent && (e as HTMLAnchorElement).target !== '_blank'), i = l.indexOf(document.activeElement as HTMLElement);
+    if (b.passo) l[(Math.max(0, i) + b.passo + l.length) % l.length]!.focus(); else if (b.confirma) (l[i] ?? l[0]!).click();
+  }
+
+  // --- cada quadro
+  const QUIETO: Comando = { x: 0, y: 0, alto: false, corte: false, olha: 0 };
+  function mover(dt: number) {
+    if (fase === 'jogo') {
+      if (!partida.acabou) for (const a of partida.passo(dt, robo ? null : { ...cmd.ler(), olha: desenho.olha })) avisar(a);
+      // Quem toca o sino ve a festa antes do resultado.
+      if (partida.acabou && (!partida.chegou || (festa += dt) > 2.4)) terminar();
+    } else if (fase === 'abertura') { if (partida.acabou) { partida = new Partida(semente(numeroDoCaminho), partida.caminho); desenho.usar(partida); } partida.passo(dt, QUIETO); }
+    if (!robo) desenho.mover(dt, fase === 'abertura', !balanco || calmo);
+  }
+  /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
+  function avancar(dt: number, real = dt) {
+    menus(dt); if (pausado || tutorial.aberto) return;
+    t += dt;
+    if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); pausar(true); return; } mostrarAvisoDoTempo(avisoDoTempo()); }
+    mover(dt); som.update(partida.sim, fase === 'jogo'); if (fase === 'jogo') painel();
+    if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; }
+  }
+  function desenhar() { desenho.desenhar(); }
+  let ultimo = 0, andando = 0;
+  const quadro = (agora: number) => {
+    const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora;
+    avancar(dt, real / 1000); if (pausado) return;
+    desenhar(); if (real) cuidarDoQuadro(real);
+  };
+  /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
+  const pararJogo = () => { cancelAnimationFrame(andando); andando = -1; pararComAviso('erro', () => { guardarNoMeio(); fase = 'fim'; som.pausar(true); }); };
+  const protegido = protegerQuadro(quadro, pararJogo), girar = (agora: number) => { protegido(agora); if (andando >= 0) andando = requestAnimationFrame(girar); };
+
+  if (META) $('texto').textContent = `Você foi desafiado! ${FACA} mais de ${valor(META)}.${cartaNoConvite(ID, DIA)}`;
+  else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: ${FACA.toLowerCase()} ${valor(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: ${FACA.toLowerCase()} ${valor(ALVO)}. Este não dá mais carta.`;
+  colorir($('texto'));
+  if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
+  if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }
+  avancar(1 / 60); desenhar(); $('carga').hidden = true; mostrarTelas();
+  if (HASH.has('direto') && !tempoAcabou()) jogar();
+  // Atalhos que mudam a partida so existem na versao de teste.
+  if (TESTE) Object.assign(window, { __jogo: {
+    avancar, desenhar,
+    /** Joga sozinho, pelo mesmo caminho de quem joga, sem desenhar. */
+    robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) mover(1 / 30); robo = false; if (fase === 'jogo') painel(); },
+    estado: () => ({ fase, pausado, p: { ...partida.sim.p }, v: { ...partida.sim.v }, situacao: partida.sim.state, pe: partida.sim.foot, retorno: partida.retorno, quedas: partida.quedas, chegou: partida.chegou, pontos: partida.pontos, resta: partida.resta, dura: DURACAO, caminho: partida.caminho.plats.slice(0, 40).map((q: any) => [q.kind, Math.round(q.bx * 10), Math.round(q.bz * 10)].join()).join(' '), toque: cmd.toque, balanco, escala, ...desenho.info }),
+    /** Um quadro com o piloto jogando, com imagem. Devolve o que aconteceu. */
+    quadro(dt: number) { t += dt; const l = partida.passo(dt, null); for (const a of l) avisar(a); desenho.mover(dt, false, true); painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } return l.map(a => a.type); },
+    /** Poe a pessoa em um bambu. */
+    ir(n: number) { partida.maior = n; partida.sim.from = n; partida.sim.reset(); partida.sim.events.length = 0; desenho.usar(partida); },
+    partida: () => partida, desenho,
+  } });
+  if (!(TESTE && HASH.has('manual'))) andando = requestAnimationFrame(girar);
+}
+
+document.documentElement.dataset.abriu = '1'; // ver ferramentas/montar/aviso-de-carga.mjs
+// Um respiro antes do trabalho pesado, para a tela de carregamento aparecer.
+requestAnimationFrame(() => setTimeout(() => {
+  try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo.'); }
+}, 30));

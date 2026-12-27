@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
+import { pular } from './pular-samurai-saltador.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
 const GRANDE = { width: 2560, height: 1440 }, CELULAR = { width: 1200, height: 1200 };
@@ -34,6 +35,7 @@ const cenas = {
     const e = j.estado(), g = .6, l = celular ? 0 : 3.4; j.foto(g, celular ? 21 : 17.5, 4.4, e.x - Math.cos(g) * l, e.z + Math.sin(g) * l, 4, true);
   } },
   'desenhe-e-corra': { async abrir(p, base) { await largar(p, base, 'dia=3'); await limpar(p); await correr(p, 4.5); }, cena: celular => { __jogo.foto(...(celular ? [2.62, 11, 2, -.6, 1.4, 44] : [2.75, 11, 2, -2.6])); __andar(8); } },
+  'samurai-saltador': { async abrir(p, base) { await pular(p, base, { de: 14 }); }, cena: celular => { __jogo.desenho.foto(...(celular ? [2.6, .08, 6.6, 0, .5, 48] : [2.6, .08, 6.4, -2.7, .4, 48])); } },
 };
 const escrever = async (p, png, nome, [w, h], q) => {
   const b = await p.evaluate(async ([b, w, h, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, w, h); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, w, h, q]);

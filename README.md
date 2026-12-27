@@ -1,6 +1,6 @@
 # Jogarena
 
-Jogos de navegador em português, com ranking e desafio do dia. São cinco: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, **Resgate no Temporal**, um resgate no mar, e **Desenhe e Corra**, uma corrida na pista que a pessoa desenha.
+Jogos de navegador em português, com ranking e desafio do dia. São seis: **Defenda o Fogo**, uma defesa de torre, **Drift na Serra**, uma corrida de derrapagem na terra, **Drift no Lago**, outra corrida, só para computador, **Resgate no Temporal**, um resgate no mar, **Desenhe e Corra**, uma corrida na pista que a pessoa desenha, e **Samurai Saltador**, pulos de bambu em bambu.
 
 **No ar:** https://jogarena.pages.dev
 
@@ -34,7 +34,7 @@ O terminal mostra um endereço para o computador e outro para testar no celular,
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago`, `resgate-no-temporal` e `desenhe-e-corra` |
+| `jogos/` | Uma pasta por jogo: `defenda-o-fogo`, `drift-na-serra`, `drift-no-lago`, `resgate-no-temporal`, `desenhe-e-corra` e `samurai-saltador` |
 | `jogos/comum/` | O que os jogos dividem: cartas, ranking, som, pausa, tutorial e tempo |
 | `site/` | Portal em React e TypeScript |
 | `servidor/`, `functions/` | Servidor do ranking, dos mais jogados e do progresso, na Cloudflare |

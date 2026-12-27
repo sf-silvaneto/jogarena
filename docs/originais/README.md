@@ -9,6 +9,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Defenda o Fogo](../jogos/defenda-o-fogo.md) | [Cinderwatch](cinderwatch.md) | `6640b81` | 2026-12-25 | Não | Não; no celular em pé ficou melhor |
 | [Resgate no Temporal](../jogos/resgate-no-temporal.md) | [Storm Passage](storm-passage.md) | `d19e7d5` | 2026-12-25 | Não | Pouco: céu, barco e espuma foram refeitos e chegam perto |
 | [Desenhe e Corra](../jogos/desenhe-e-corra.md) | [Paper Prix](paper-prix.md) | `5c20155` | 2026-12-26 | Não | Não que se saiba: usa o mesmo código. Falta comparar em fotos |
+| [Samurai Saltador](../jogos/samurai-saltador.md) | [Bamboozled](bamboozled.md) | `30e661e` | 2026-12-26 | Não | Não que se saiba: mesmo cenário e física. No celular há menos folhas. Falta comparar em fotos |
 
 ## Conferência a cada 7 dias
 

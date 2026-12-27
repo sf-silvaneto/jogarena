@@ -77,5 +77,21 @@
       "teclado": [["← → ou A D", "Viram o carro"], ["↑ ou W", "Acelera"], ["↓ ou S", "Freia"], ["C", "Muda a câmera"], ["R", "Volta à pista"], ["Q e E", "Trocam a marcha"], ["H", "Muda o placar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico esquerdo", "Vira o carro"], ["RT ou R2", "Acelera"], ["LT ou L2", "Freia"], ["Y ou △", "Muda a câmera"], ["X ou □", "Volta à pista"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "samurai-saltador": {
+    "primeira": "Ele pula sozinho: leve até o próximo bambu e solte para cair em cima.",
+    "essenciais": ["Lado esquerdo", "Pulo alto", "Cortar", "WASD ou setas", "Espaço", "Shift ou clique", "Analógico ou direcional", "A ou ✕", "X ou □"],
+    "resumo": "O samurai pula sem parar. Você escolhe a direção para ele cair sempre em cima de um bambu.",
+    "passos": [
+      ["Leve e solte.", "Aponte para o próximo bambu e solte quando estiver em cima. A sombra redonda mostra onde ele vai cair."],
+      ["Pule alto.", "Segure o pulo alto ao tocar no bambu para alcançar os que estão longe ou mais em cima."],
+      ["Corte no ar.", "O corte abre cercas, parte lanternas e joga o samurai para a frente."],
+      ["Passe pelas bandeiras.", "Elas são os pontos de retorno. Quem cai na água volta à última, e o relógio não para."]
+    ],
+    "comandos": {
+      "toque": [["Lado esquerdo", "Leva o samurai"], ["Pulo alto", "Segure para subir mais"], ["Cortar", "Cercas e lanternas"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["WASD ou setas", "Levam o samurai"], ["Espaço", "Segure para subir mais"], ["Shift ou clique", "Cercas e lanternas"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico ou direcional", "Leva o samurai"], ["A ou ✕", "Segure para subir mais"], ["X ou □", "Cercas e lanternas"], ["Start ou Options", "Pausa"]]
+    }
   }
 }

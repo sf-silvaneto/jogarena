@@ -1,6 +1,6 @@
 # Jogarena
 
-Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com cinco jogos: **Defenda o Fogo**, defesa de torre em 3D (JavaScript com three.js em `jogos/defenda-o-fogo/`), **Drift na Serra**, corrida de derrapagem (TypeScript com three.js em `jogos/drift-na-serra/`), **Drift no Lago**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/drift-no-lago/`), **Resgate no Temporal**, resgate no mar (TypeScript com three.js em `jogos/resgate-no-temporal/`), e **Desenhe e Corra**, corrida na pista que a pessoa desenha (TypeScript com three.js em `jogos/desenhe-e-corra/`). O portal é React com TypeScript em `site/`.
+Site de jogos grátis de navegador, em português, para o público brasileiro. No ar em https://jogarena.pages.dev, com seis jogos: **Defenda o Fogo**, defesa de torre em 3D (JavaScript com three.js em `jogos/defenda-o-fogo/`), **Drift na Serra**, corrida de derrapagem (TypeScript com three.js em `jogos/drift-na-serra/`), **Drift no Lago**, o Fuji Drift original adaptado, só para computador (TypeScript com three.js em `jogos/drift-no-lago/`), **Resgate no Temporal**, resgate no mar (TypeScript com three.js em `jogos/resgate-no-temporal/`), **Desenhe e Corra**, corrida na pista que a pessoa desenha (TypeScript com three.js em `jogos/desenhe-e-corra/`), e **Samurai Saltador**, pulos de bambu em bambu (TypeScript com three.js em `jogos/samurai-saltador/`). O portal é React com TypeScript em `site/`.
 
 ## Antes de começar
 
@@ -36,6 +36,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 - Drift no Lago: edite `jogos/drift-no-lago/src/`; `public/jogar/drift-no-lago/` é gerado e fica fora do Git. Nenhuma marca de carro em modelo, imagem, texto ou nome de arquivo; o teste confere. Arquivo novo em `jogos/drift-no-lago/assets/` precisa ser comprimido e ter menos de 25 MiB.
 - Resgate no Temporal: edite `jogos/resgate-no-temporal/src/`; `public/jogar/resgate-no-temporal/` é gerado e fica fora do Git. Não traga de volta as quatro imagens do original.
 - Desenhe e Corra: edite `jogos/desenhe-e-corra/src/`; `public/jogar/desenhe-e-corra/` é gerado e fica fora do Git. `pistas.json` sai de `ferramentas/pistas-do-dia.mjs`: não edite à mão.
+- Samurai Saltador: edite `jogos/samurai-saltador/src/`; `public/jogar/samurai-saltador/` é gerado e fica fora do Git. `caminhos.json` sai de `ferramentas/caminhos-do-dia.mjs`: não edite à mão.
 - Defenda o Fogo: edite `jogos/defenda-o-fogo/src/`. Nunca edite `public/jogar/defenda-o-fogo/index.html`, que é gerado; depois de construir, inclua esse arquivo no commit.
 - Os arquivos de `jogos/defenda-o-fogo/src/` dividem um só escopo, unidos em ordem alfabética, sem import/export.
 - Celular primeiro: teste em 390x844, alvos de toque com 44 px ou mais, e cuide do desempenho em aparelhos simples.

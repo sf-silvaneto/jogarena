@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Cinco no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Seis no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-26 | #183 | Sexto jogo, [Samurai Saltador](jogos/samurai-saltador.md): um samurai em um pula-pula vai de bambu em bambu até o sino do templo, em 2 minutos e meio. Caminho novo a cada dia, igual para todos, volta ao último ponto depois da queda, ranking, oito conquistas e oito peças de avatar |
 | 2026-12-26 | #181 | Quinto jogo, [Desenhe e Corra](jogos/desenhe-e-corra.md): desenhe uma pista no papel e corra nela contra sete rivais. Pista do dia igual para todos, ranking, convite que leva o desenho, oito conquistas e oito peças de avatar. A carta dos quatro desafios no mesmo dia já dá para ganhar só no celular |
 | 2026-12-26 | #179 | Página de cada jogo: etiquetas para onde funciona e quanto baixa, e dois atalhos com desenho, para movimento e som e para os pais |
 | 2026-12-26 | #177 | E-mail de contato próprio da Jogarena em todas as páginas e no aviso de segurança |
