@@ -39,7 +39,7 @@ assert.deepEqual(partesDe([]), TODAS);
 assert.equal(pede('docs/progresso.md', 'README.md', 'ferramentas/imagens/artes.mjs'), 'base');
 assert.equal(pede('site/src/site.css', 'servidor/ranking.ts', 'public/img/logo.svg'), 'base,site');
 assert.equal(pede('jogos/samurai-saltador/src/jogo.ts', 'docs/jogos/samurai-saltador.md'), 'base,site,tutorial-1,samurai');
-assert.equal(pede('ferramentas/testar/testar-tutorial.mjs'), 'base,tutorial-1,tutorial-2,tutorial-3');
+assert.equal(pede('ferramentas/testar/testar-tutorial.mjs'), 'base,tutorial-1,tutorial-2,tutorial-3,tutorial-4,tutorial-5');
 for (const id of IDS) { const l = partesDe([`jogos/${id}/src/x.ts`]); assert.ok(l.length > 3 && l.length < TODAS.length && Object.keys(PARTES).every(k => l.includes(k) === (['base', 'site'].includes(k) || PARTES[k].some(n => n.split(' ')[0] === 'tutorial' && escolhe(n.split(' ')[1], TUTORIAIS.indexOf(id))) || PARTES[k].some(n => n.split(' ')[0] === id))), `partes erradas para ${id}`); }
 assert.deepEqual([...TUTORIAIS].sort(), [...IDS].sort(), 'jogo sem prova de tutorial em partes.mjs');
 // Jogo novo: so ele, o site e o Defenda o Fogo. Se tambem mexe no que os jogos usam para rodar, tudo.
