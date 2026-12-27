@@ -109,5 +109,21 @@
       "teclado": [["WASD ou setas", "Viram, sobem e descem"], ["Espaço", "Acelera"], ["Shift", "Desacelera"], ["Q e E", "Giram o avião devagar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
       "controle": [["Analógico ou direcional", "Vira, sobe e desce"], ["A ou RT", "Acelera"], ["LT", "Desacelera"], ["LB e RB", "Giram o avião devagar"], ["Start ou Options", "Pausa"]]
     }
+  },
+  "axolote-na-tinta": {
+    "primeira": "Siga os cristais e não bata. Uma batida encerra a partida.",
+    "essenciais": ["Arrastar para os lados", "Tocar na cena ou Pular", "Botão Tinta", "← → ou A D", "Espaço, ↑ ou W", "E ou Shift", "Analógico ou direcional", "A", "X, B ou RT"],
+    "resumo": "Vá o mais longe que conseguir. Uma batida encerra a partida, e a próxima começa na hora.",
+    "passos": [
+      ["Mude de faixa.", "São três. Os cristais mostram a que está livre."],
+      ["Pule as dobras.", "São os degraus vermelhos que atravessam a pista."],
+      ["Pinte os bichos.", "Cada um vale 10. O escudo dourado segura a tinta: desvie dele."],
+      ["Olho na mão!", "Quando ela vier, corra para a ponta livre."]
+    ],
+    "comandos": {
+      "toque": [["Arrastar para os lados", "Muda de faixa"], ["Tocar na cena ou Pular", "Pula"], ["Botão Tinta", "Atira tinta"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "teclado": [["← → ou A D", "Mudam de faixa"], ["Espaço, ↑ ou W", "Pula"], ["E ou Shift", "Atira tinta"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico ou direcional", "Muda de faixa"], ["A", "Pula"], ["X, B ou RT", "Atira tinta"], ["Start ou Options", "Pausa"]]
+    }
   }
 }

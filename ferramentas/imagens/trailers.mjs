@@ -4,6 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { correr as correrNaTinta } from './correr-axolote-na-tinta.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { voar } from './voar-voo-na-costa.mjs';
@@ -43,6 +44,7 @@ const jogos = {
   'desenhe-e-corra': { hash: '', async abrir(p, base) { await largar(p, base, 'dia=3'); await p.addStyleTag({ content: '#pausar,#recado,.touch{visibility:hidden!important}' }); await correr(p, 3.2); await p.evaluate(() => __andar(20)); }, quadro: () => { const r = __jogo.jogo.corrida; r.autopilot = true; __andar(1); } },
   'samurai-saltador': { hash: '', async abrir(p, base) { await pular(p, base, { de: 26 }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'voo-na-costa': { hash: '', async abrir(p, base) { await voar(p, base, { de: 9, seg: 6, ceu: 'gold' }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar,#recado{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
+  'axolote-na-tinta': { hash: '', async abrir(p, base) { await correrNaTinta(p, base, { de: 320, seg: 6 }); await p.addStyleTag({ content: '#hud{visibility:visible!important}#pausar,#recado{visibility:hidden!important}' }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
 };
 
 for (const [id, { hash, abrir, quadro }] of Object.entries(jogos).filter(([id]) => !process.argv[2] || id.includes(process.argv[2]))) {

@@ -59,6 +59,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'samurai-saltador') return pontos > 150 || segundos < Math.min(pontos, 106) * 0.8;
   // O piloto automatico, a toda, leva mais de um minuto nos 12 aros e chega perto do maximo, 2800.
   if (jogo === 'voo-na-costa') return pontos > 2800 || segundos < pontos / 60;
+  // O piloto perfeito soma uns 38 pontos por segundo na velocidade maxima, e a partida acaba em 9999.
+  if (jogo === 'axolote-na-tinta') return pontos > 9999 || segundos < pontos / 45;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

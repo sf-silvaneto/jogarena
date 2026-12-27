@@ -11,6 +11,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Desenhe e Corra](../jogos/desenhe-e-corra.md) | [Paper Prix](paper-prix.md) | `5c20155` | 2026-12-26 | Não | Não que se saiba: usa o mesmo código. Falta comparar em fotos |
 | [Samurai Saltador](../jogos/samurai-saltador.md) | [Bamboozled](bamboozled.md) | `30e661e` | 2026-12-26 | Não | Não que se saiba: mesmo cenário e física. No celular há menos folhas. Falta comparar em fotos |
 | [Voo na Costa](../jogos/voo-na-costa.md) | [Flyby · Solara Coast](flyby.md) | `882af48` | 2026-12-26 | Não | Não que se saiba: mesmo cenário, aviões e voo. Falta comparar em fotos |
+| [Axolote na Tinta](../jogos/axolote-na-tinta.md) | [Pip & Pigment](pip-and-pigment.md) | `e1e594f` | 2026-12-27 | Não | Não que se saiba: mesmos mundos, personagem e música. Falta comparar em fotos |
 
 ## Conferência a cada 7 dias
 

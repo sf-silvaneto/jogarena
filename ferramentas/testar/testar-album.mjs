@@ -7,7 +7,7 @@ const guardado = new Map(); let quebrado = false;
 globalThis.localStorage = { getItem: k => { if (quebrado) throw new Error('bloqueado'); return guardado.get(k) ?? null; }, setItem: (k, v) => { if (quebrado) throw new Error('bloqueado'); guardado.set(k, String(v)); } };
 const A = await import('../../jogos/comum/album.ts');
 const { IDS, REGRAS } = await import('../../jogos/cadastro.ts');
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome;
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome;
 const { diaDeHoje: doServidor } = await import('../../servidor/ranking.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const album = () => A.abrirGuardado(guardado.get('jogarena.album') ?? ''), D = 20819; // 1 de janeiro de 2027, dia da capivara
@@ -84,7 +84,7 @@ try {
   exigir(decodeURIComponent(A.conviteDaPartida('drift-na-serra', 5000, D)).endsWith(`/jogar/drift-na-serra/#meta=5000&dia=${D}`), 'convite sem o dia');
   for (const j of IDS) { const hoje = A.diaDeHoje(), t = A.cartaNoConvite(j, hoje); exigir(t.includes(A.lerValor(j, A.desafioDe(j, hoje).meta)) && t.includes(A.cartaDoDia(hoje).nome) && !A.cartaNoConvite(j, hoje - 1) && !A.cartaNoConvite(j, 0), 'a carta no convite esta errada: ' + j + t); }
   exigir(A.fraseDoResultado('resgate-no-temporal', { novas: [], meta: 5, venceu: false }).includes('resgate 5 pescadores') && A.lerValor('resgate-no-temporal', 1) === '1 pescador' && decodeURIComponent(A.conviteDaPartida('resgate-no-temporal', 5, D)).endsWith(`#meta=5&dia=${D}`), 'textos do Resgate no Temporal errados');
-  for (const [texto, nome] of [[A.conviteDaPartida('drift-na-serra', 9, D), SERRA], [A.conviteDaPartida('drift-no-lago', 9, D), LAGO], [A.conviteDaPartida('resgate-no-temporal', 5, D), TEMPORAL], [A.conviteDaPartida('desenhe-e-corra', 5000, D), DESENHE], [A.conviteDaPartida('samurai-saltador', 30, D), SAMURAI], [A.conviteDaPartida('voo-na-costa', 1500, D), VOO], [A.conviteDoRanking('defenda-o-fogo', 1, 9, D), FOGO]]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
+  for (const [texto, nome] of [[A.conviteDaPartida('drift-na-serra', 9, D), SERRA], [A.conviteDaPartida('drift-no-lago', 9, D), LAGO], [A.conviteDaPartida('resgate-no-temporal', 5, D), TEMPORAL], [A.conviteDaPartida('desenhe-e-corra', 5000, D), DESENHE], [A.conviteDaPartida('samurai-saltador', 30, D), SAMURAI], [A.conviteDaPartida('voo-na-costa', 1500, D), VOO], [A.conviteDaPartida('axolote-na-tinta', 900, D), AXOLOTE], [A.conviteDoRanking('defenda-o-fogo', 1, 9, D), FOGO]]) exigir(decodeURIComponent(texto).includes(`no jogo ${nome}.`) || decodeURIComponent(texto).includes(`do jogo ${nome},`), `o convite nao diz ${nome}`);
   // As frases da volta, iguais no Drift na Serra e no Drift no Lago.
 {
   const v = await import('../../jogos/comum/volta.ts'), frase = o => v.fraseDaVolta({ pontos: 5000, meta: 0, novo: false, parte: 1, terminou: true, ...o });

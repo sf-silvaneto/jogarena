@@ -13,6 +13,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Desenhe e Corra](desenhe-e-corra.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Samurai Saltador](samurai-saltador.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Voo na Costa](voo-na-costa.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Axolote na Tinta](axolote-na-tinta.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | Espera a aprovação do dono |
 
 ## Na fila
 
@@ -25,22 +26,21 @@ Quem for escolhido ganha uma ficha e começa pela fase 0.
 
 ### Candidatos
 
-O dono escolheu estes 12 da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) em 2026-12-26 e descartou os outros até o 29. **Nenhum foi testado nem aprovado para entrar**: licença, peso e aparelhos são os da pesquisa e precisam ser conferidos na fase 1.
+O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-para-a-Jogarena.docx) e descartou os outros até o 29. Foram analisados em 2026-12-27: todos têm licença MIT e foram abertos em tamanho de computador e de celular, só até a tela de abertura. O Pip & Pigment (12) virou [Axolote na Tinta](axolote-na-tinta.md). **Os outros só entram com o sim do dono.**
 
-| Nº | Original | O que é | Cuidado |
-| --- | --- | --- | --- |
-| 5 | Turbo Kart Rally | Kart com 8 corredores e itens | Parecido com Mario Kart: itens e nomes precisam mudar. Sem celular |
-| 7 | Rainline | Rali na chuva, visto de dentro do carro | Está em chinês; celular a confirmar |
-| 9 | Hollowcore | Tiro visto de cima, com chefes | Violência com armas, e crianças vão jogar; muitos arquivos |
-| 11 | Strada — Passo Sera | Estrada de 24 km com três carros | 74 MB, só para computador; tirar a parte online |
-| 12 | Pip & Pigment | Corrida sem fim por mundos de tinta | Leve (0,3 MB) e fácil de entender |
-| 13 | Lowtrace | Voo de wingsuit rente à montanha | Celular e controle a confirmar |
-| 15 | Dustwake | Descida de bicicleta com saltos e juízes | Parecido com o Rimefall por dentro: escolher um primeiro |
-| 17 | Cota Cero | Descida de bicicleta em ruas de Valparaíso | Dados de mapa pedem crédito; celular a confirmar |
-| 18 | Rimefall | Esqui e snowboard com saltos e juízes | Celular a confirmar |
-| 20 | Dragon Aces | Combate aéreo montado em dragão | 17 MB; tirar a parte online |
-| 21 | Puddlewick Isle | Vida em uma ilha: pesca, insetos, casa | Homenagem a jogos conhecidos: afastar o visual; falta pontuação do dia |
-| 29 | Tidewater | Pesca em uma ilha tropical | 45 MB, sem toque e pede placa de vídeo nova |
+| Ordem | Nº | Original | O que é | Baixa | Cuidado |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 17 | Cota Cero | Descida de bicicleta em ruas de Valparaíso | 0,6 MB | Dados de mapa pedem crédito |
+| 2 | 13 | Lowtrace | Voo de wingsuit rente à montanha | 0,3 MB | Muitos comandos para simplificar |
+| 3 | 18 | Rimefall | Esqui e snowboard com manobras | 0,3 MB | Muitos comandos para simplificar |
+| Depois | 15 | Dustwake | Descida de bicicleta com saltos | | Parecido com Cota Cero |
+| Depois | 7 | Rainline | Rali na chuva | | Está em chinês; já há três corridas |
+| Depois | 5 | Turbo Kart Rally | Kart com itens | | Lembra demais Mario Kart; falta toque |
+| Depois | 21 | Puddlewick Isle | Vida em uma ilha | | Sem partida curta nem pontos; vale só um minijogo |
+| Depois | 20 | Dragon Aces | Combate aéreo em dragão | 13,5 MB | Feito para computador; tirar a parte online |
+| Não | 9 | Hollowcore | Tiro visto de cima | | Armas e mortes, e crianças vão jogar |
+| Não | 11 | Strada — Passo Sera | Estrada de 24 km | 72 MB | Caiu em tamanho de celular |
+| Não | 29 | Tidewater | Pesca em uma ilha | Mais de 32 MB | Sem toque; pede placa de vídeo boa |
 
 ## Abrir uma ficha
 
