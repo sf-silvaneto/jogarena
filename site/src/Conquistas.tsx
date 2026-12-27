@@ -5,7 +5,7 @@ import { premioDe } from '../../jogos/comum/avatar';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
 import { useAlbum } from './guardados';
-import { jogos, prontos } from './jogos';
+import { prontos } from './jogos';
 
 const arte = (c: Conquista) => `/img/conquistas/${`${c.id}.svg`}`;
 const conta = (tem: number, c: Conquista) => `${tem.toLocaleString('pt-BR')} de ${c.valor.toLocaleString('pt-BR')}`;
@@ -13,7 +13,7 @@ const conta = (tem: number, c: Conquista) => `${tem.toLocaleString('pt-BR')} de 
 const semNome = (texto: string, nome: string) => texto.replace(` em ${nome}`, '').replace(` de ${nome}`, '');
 /** Um grupo por jogo, na ordem do site, e o das conquistas que valem para todos. */
 const GRUPOS: { id: Jogo | 'geral'; nome: string; lista: Conquista[] }[] = [
-  ...jogos.filter(j => j.situacao === 'pronto').map(j => ({ id: j.id as Jogo, nome: j.nome, lista: CONQUISTAS.filter(c => c.jogo === j.id).sort((a, b) => a.nivel - b.nivel) })),
+  ...prontos.map(j => ({ id: j.id, nome: j.nome, lista: CONQUISTAS.filter(c => c.jogo === j.id).sort((a, b) => a.nivel - b.nivel) })),
   { id: 'geral' as const, nome: 'Desafios e álbum', lista: CONQUISTAS.filter(c => !c.jogo).sort((a, b) => a.nivel - b.nivel) },
 ];
 
