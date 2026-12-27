@@ -13,8 +13,10 @@ type Qual = 'geral' | Jogo;
 type Estado = { fase: 'carregando' } | { fase: 'falhou' } | { fase: 'pronto'; dados: RespostaRanking };
 const periodos: [PeriodoDoRanking, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['tudo', 'Desde o começo']];
 
+/** Toda lista mostra dez. Quem está fora dela vê a própria linha embaixo, com a posição. */
+const PRIMEIROS = 10;
 /** Busca um período por vez e guarda o que já veio, para trocar sem esperar. */
-function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 50) {
+function useRanking(qual: Qual, periodo: PeriodoDoRanking) {
   const [vindos, setVindos] = useState<Partial<Record<PeriodoDoRanking, Estado>>>({});
   const [vez, setVez] = useState(0);
   useEffect(() => {
@@ -23,7 +25,7 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 5
     const buscar = () => {
       // Quem entrou no ranking manda o código do aparelho, para o servidor dizer em que lugar está.
       const codigo = ler('jogarena.jogador');
-      fetch(`/api/ranking?lista=${qual}&periodo=${periodo}&primeiros=${primeiros}`, codigo ? { headers: { 'x-jogador': codigo } } : undefined)
+      fetch(`/api/ranking?lista=${qual}&periodo=${periodo}&primeiros=${PRIMEIROS}`, codigo ? { headers: { 'x-jogador': codigo } } : undefined)
         .then(async r => {
           if (!r.ok) throw new Error(String(r.status));
           return (await r.json()) as RespostaRanking;
@@ -37,7 +39,7 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking, primeiros: 5 | 10 | 5
       vale = false;
       window.removeEventListener('pageshow', voltou);
     };
-  }, [vez, qual, periodo, primeiros]);
+  }, [vez, qual, periodo]);
   const estado: Estado = vindos[periodo] ?? { fase: 'carregando' };
   return { estado, atualizar: useCallback(() => { setVindos({}); setVez(v => v + 1); }, []) };
 }
@@ -129,7 +131,7 @@ function useAberto(estado: Estado) {
  * abaixo da tela, para nada pular sob o dedo. Com o dia vazio, mostra a semana.
  */
 export function RankingGeral() {
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo, 5);
+  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo);
   const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLElement>(null), titulo = useRef<HTMLHeadingElement>(null);
   const [tentou, setTentou] = useState(false), pediu = useRef(false);
   const { dia, faltam, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
@@ -159,7 +161,7 @@ export function RankingGeral() {
         {hojeVago && <p className="regra">{vago} {jogar}</p>}
       </div>
       <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
-      <a className="ajuda" href="/ranking/">Ver o ranking completo</a>
+      <a className="ajuda" href="/ranking/">Ver o ranking de cada jogo</a>
     </section>
   );
 }
@@ -167,7 +169,7 @@ export function RankingGeral() {
 /** Na página de cada jogo: só a lista dele. */
 export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
   const id = jogo.id as Jogo, dia = useSementeDoDia(), ancora = useRef<HTMLDivElement>(null);
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking(id, periodo, 10), aberto = useAberto(estado);
+  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking(id, periodo), aberto = useAberto(estado);
   // Quem vem do jogo pelo "Ver o ranking" chega antes de a lista existir.
   useEffect(() => { if (aberto && window.location.hash === '#ranking') ancora.current?.scrollIntoView(); }, [aberto]);
   // A âncora existe mesmo com o ranking fechado, para o link nunca apontar para o nada.
@@ -218,7 +220,7 @@ export function RankingCompleto() {
   // O período fica no endereço, para recarregar ou mandar o link sem voltar para hoje.
   useEffect(() => { const p = periodos.find(([p]) => location.hash === `#${p}`); if (p) escolher(p[0]); }, []);
   const mudar = (p: PeriodoDoRanking) => { escolher(p); history.replaceState(history.state, '', `#${p}`); };
-  const { estado, atualizar } = useRanking('geral', periodo, 50);
+  const { estado, atualizar } = useRanking('geral', periodo);
   if (estado.fase === 'pronto' && !estado.dados.ligado) return <p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p>;
   return (
     <>

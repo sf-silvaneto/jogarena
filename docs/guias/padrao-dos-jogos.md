@@ -184,7 +184,13 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 
 - **Nome:** duas ou três palavras que dizem o que se faz, como "Defenda o Fogo". Sem o nome do original e conferido em busca e no INPI.
 - **`<id>`:** curto, sem acento e **definitivo**: é com ele que recordes, cartas e ranking ficam guardados. É também o nome da pasta, do endereço, das imagens e da ficha.
-- **Resumo:** duas frases, de 70 a 120 letras. A primeira diz o que se faz; a segunda, o que pontua ou dá graça. Sem falar de aparelho ou peso. O teste confere.
+- **Resumo:** três frases, de 140 a 190 letras. Sem falar de aparelho ou peso. O teste confere.
+  1. O que se faz, começando por um verbo. Precisa fazer sentido sozinha: no álbum do celular, no topo da página inicial e com o celular deitado, só ela aparece.
+  2. O que há no caminho: lugar, perigo ou o que torna este jogo diferente dos outros.
+  3. O que faz pontuar ou ir mais longe.
+  - Exemplo: "Desça de bicicleta as ladeiras coloridas de Valparaíso. Passe por escadarias, vielas e telhados até a praça. Junte estrelas, acerte manobras nos saltos e freie antes das curvas."
+  - Só entra o que existe no jogo. Evite "divertido", "incrível" e frase que serviria para qualquer jogo.
+- **Cartão do álbum:** é montado sozinho por `site/src/Album.tsx`. Nome em branco, gênero em cor, resumo mais claro, recorde em destaque com troféu e aparelhos em ícones sobre a foto. O botão amarelo joga; o resto do cartão abre a página do jogo.
 - **Para os pais:** uma ou duas frases sobre o que aparece no jogo, inclusive o que pode preocupar.
 - **Voz:** a de [identidade visual](../marca/README.md). Botão começa com verbo; erro diz o que fazer.
 - Outros jogos e originais só são citados na página do próprio jogo.

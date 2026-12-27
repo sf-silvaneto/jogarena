@@ -27,7 +27,7 @@ export const plano: Plano = {
 
 export const ficha: Ficha = {
   categoria: 'Aventura', genero: 'Reflexo no quintal', peso: 0.1,
-  resumo: 'Leve o cesto até as jabuticabas antes que elas caiam no chão. Quem não deixa cair nenhuma faz a maior sequência.',
+  resumo: 'Leve o cesto até as jabuticabas antes que elas caiam no chão. No fim da partida, elas caem mais juntas e mais rápido. Quem não deixa cair nenhuma faz a maior sequência.',
   paraPais: 'É só um cesto e frutas caindo. Não tem violência nem outras pessoas.',
   sentidos: 'Tem movimento leve e som.',
   descricao: `Comandos e dicas de ${NOME}, jogo grátis no navegador.`,

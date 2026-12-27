@@ -157,7 +157,6 @@ export function Palco() {
         </div>
         <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} avisar={avisar} />)}</ul>
         <p className="recado-da-lista" role="status">{recado}</p>
-        <p>Sem cadastro nem instalação.</p>
         <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um: {provas.map(j => <a key={j.id} href={j.detalhes}>{j.nome}</a>)}</p></noscript>
       </section>
     </>
