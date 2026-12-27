@@ -65,12 +65,14 @@ export function encerrarComCerteza(direto: () => boolean, encerrar: () => void) 
   let perguntou = false
   const desistir = () => { perguntou = false; b.textContent = nome }
   b.addEventListener('click', () => {
-    // O foco e posto aqui porque o iPhone nao foca botao tocado, e sem foco a pergunta nunca seria desfeita.
-    if (!direto() && !perguntou) { perguntou = true; b.textContent = 'Encerrar mesmo?'; b.focus({ preventScroll: true }); return }
+    if (!direto() && !perguntou) { perguntou = true; b.textContent = 'Encerrar mesmo?'; return }
     desistir()
     encerrar()
   })
-  b.addEventListener('blur', desistir)
+  // Perder o foco nao serve de sinal: no iPhone, o segundo toque tira o foco do botao antes de valer, e a pergunta voltava ao comeco.
+  const outro = (e: Event) => { if (perguntou && !b.contains(e.target as Node)) desistir() }
+  addEventListener('pointerdown', outro, true); addEventListener('focusin', outro, true)
+  new MutationObserver(() => { if (perguntou && $('pausa').hidden) desistir() }).observe($('pausa'), { attributes: true, attributeFilter: ['hidden'] })
 }
 
 /** Nos jogos que nao usam o mouse, a setinha some na partida e volta na pausa, no resultado e em qualquer aviso. */
