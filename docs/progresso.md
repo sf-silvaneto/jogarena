@@ -32,6 +32,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | 2026-12-27 | #204 | Esc na abertura volta para a Jogarena, volume de 0 a 100% também na abertura e com 50% de padrão, trailers sem trava na tira e no álbum, e álbum sem números, só com o ícone dos aparelhos |
 | 2026-12-27 | #203 | Rasante na Montanha: a pessoa sente que é ela quem voa, aparece "Arraste para voar" quando ninguém mexe, aros no lugar das pipas e metas refeitas |
 | 2026-12-26 | #185 | Testes do GitHub mais rápidos: cada mudança roda só o que alcança, as partes longas foram divididas e tudo roda uma vez por semana. Nenhum teste saiu |
+| 2026-12-27 | #201 | Testes do GitHub: a entrada de um jogo novo não testa mais os outros jogos |
 | 2026-12-27 | #199 | Miniaturas grandes na página inicial, que correm com setas, e trailer ao passar o mouse também para quem está com as animações do Windows desligadas |
 | 2026-12-27 | #197 | Décimo primeiro jogo, [Manobras na Neve](jogos/manobras-na-neve.md): uma descida de snowboard com balões, giros e mortais. Descida, tempo e balões do dia, ranking, oito conquistas e oito peças de avatar. Com ele, acabou a fila de jogos liberados |
 | 2026-12-27 | #195 | Décimo jogo, [Rasante na Montanha](jogos/rasante-na-montanha.md): um voo com traje de asas em que perto do chão vale mais. Caminho, céu e pipas do dia, ranking, oito conquistas e oito peças de avatar. Com dez jogos, a página inicial volta a mostrar busca, filtros e "Mais jogados" |
