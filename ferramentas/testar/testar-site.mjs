@@ -9,7 +9,7 @@ import { jogos, montarAlbum, muitosJogos, semProcura } from '../../site/src/jogo
 import { diaDeHoje } from '../../jogos/comum/album.ts';
 import { REGRAS } from '../../jogos/cadastro.ts';
 
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome;
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome;
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
@@ -28,8 +28,8 @@ let nav;
 // Busca e filtros ficam escondidos com poucos jogos, mas a regra continua conferida aqui.
 function album() {
   const ver = (procura, favoritos = []) => { const { prontos, vagas } = montarAlbum(jogos, favoritos, favoritos, { ...semProcura, ...procura }); return [...prontos, ...vagas].map(({ jogo }) => jogo.nome).join(); };
-  exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},Surfe,Ladeira`, 'album: sem procura faltou jogo');
-  exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE}`, 'album: filtro de celular errado');
+  exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},Surfe,Ladeira`, 'album: sem procura faltou jogo');
+  exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`, 'album: filtro de celular errado');
   exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${BIKE}`, 'album: categoria errada');
   exigir(ver({ busca: ' ESTRATEGIA ' }) === FOGO && ver({ busca: 'defesa' }) === FOGO, 'album: a busca nao ignora acentos ou nao olha o tipo do jogo');
   exigir(ver({ busca: 'xadrez' }) === '' && ver({ tipo: 'favoritos' }) === '', 'album: achou o que nao existe');
@@ -38,7 +38,7 @@ function album() {
 
 // Efeito de passar o mouse fica preso depois do toque no celular: so pode existir em aparelho com mouse.
 function semToquePreso() {
-  for (const p of ['site/src/site.css', 'jogos/comum/ranking.css', 'jogos/comum/telas.css', 'jogos/drift-na-serra/src/jogo.css', 'jogos/resgate-no-temporal/src/jogo.css', 'jogos/desenhe-e-corra/src/jogo.css', 'jogos/samurai-saltador/src/jogo.css', 'jogos/voo-na-costa/src/jogo.css', 'jogos/axolote-na-tinta/src/jogo.css', 'jogos/bike-na-ladeira/src/jogo.css', 'jogos/rasante-na-montanha/src/jogo.css', 'jogos/defenda-o-fogo/src/shell.html']) {
+  for (const p of ['site/src/site.css', 'jogos/comum/ranking.css', 'jogos/comum/telas.css', 'jogos/drift-na-serra/src/jogo.css', 'jogos/resgate-no-temporal/src/jogo.css', 'jogos/desenhe-e-corra/src/jogo.css', 'jogos/samurai-saltador/src/jogo.css', 'jogos/voo-na-costa/src/jogo.css', 'jogos/axolote-na-tinta/src/jogo.css', 'jogos/bike-na-ladeira/src/jogo.css', 'jogos/rasante-na-montanha/src/jogo.css', 'jogos/manobras-na-neve/src/jogo.css', 'jogos/defenda-o-fogo/src/shell.html']) {
     let css = readFileSync(join(raiz, p), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); if (p.endsWith('.html')) css = css.match(/<style>([\s\S]*?)<\/style>/)[1];
     const pilha = [];
     for (const [, antes, sinal] of css.matchAll(/([^{}]*)([{}])/g)) {
@@ -100,7 +100,7 @@ async function pagina(caminho, nome, viewport) {
     const hoje = diaDeHoje(), escolher = n => p.locator('.elenco button', { hasText: n }).click(), abre = () => p.locator('.painel .jogar').getAttribute('href');
     exigir(await p.locator('.palco h2').textContent() === FOGO && await abre() === `/jogar/defenda-o-fogo/#semente=${hoje}&direto=1`, `${onde}: o palco nao comeca no desafio de ${FOGO}`);
     exigir(await p.locator('.outras a', { hasText: 'Partida livre' }).getAttribute('href') === '/jogar/defenda-o-fogo/#direto=1' && await p.locator('.painel .jogar').textContent() === `Jogar o desafio de ${FOGO}`, `${onde}: partida livre ou nome do botao errado`);
-    for (const [n, id, capa] of [[SERRA, 'drift-na-serra', 'drift-na-serra-arte'], [TEMPORAL, 'resgate-no-temporal', 'resgate-no-temporal-arte'], [DESENHE, 'desenhe-e-corra', 'desenhe-e-corra-arte'], [SAMURAI, 'samurai-saltador', 'samurai-saltador-arte'], [VOO, 'voo-na-costa', 'voo-na-costa-arte'], [AXOLOTE, 'axolote-na-tinta', 'axolote-na-tinta-arte'], [BIKE, 'bike-na-ladeira', 'bike-na-ladeira-arte'], [RASANTE, 'rasante-na-montanha', 'rasante-na-montanha-arte'], [LAGO, 'drift-no-lago', 'drift-no-lago-arte']]) {
+    for (const [n, id, capa] of [[SERRA, 'drift-na-serra', 'drift-na-serra-arte'], [TEMPORAL, 'resgate-no-temporal', 'resgate-no-temporal-arte'], [DESENHE, 'desenhe-e-corra', 'desenhe-e-corra-arte'], [SAMURAI, 'samurai-saltador', 'samurai-saltador-arte'], [VOO, 'voo-na-costa', 'voo-na-costa-arte'], [AXOLOTE, 'axolote-na-tinta', 'axolote-na-tinta-arte'], [BIKE, 'bike-na-ladeira', 'bike-na-ladeira-arte'], [RASANTE, 'rasante-na-montanha', 'rasante-na-montanha-arte'], [NEVE, 'manobras-na-neve', 'manobras-na-neve-arte'], [LAGO, 'drift-no-lago', 'drift-no-lago-arte']]) {
       await escolher(n); exigir(await p.locator('.palco h2').textContent() === n && await abre() === `/jogar/${id}/#dia=${hoje}&direto=1` && await p.locator('.elenco [aria-pressed=true]').count() === 1 && await p.locator('.elenco button', { hasText: n }).getAttribute('aria-pressed') === 'true', `${onde}: a miniatura de ${n} nao trocou o palco`);
       await p.waitForFunction(c => { const i = document.querySelector('.palco picture img'); return i.currentSrc.includes(c) && i.complete && i.naturalWidth > 0; }, capa, { timeout: 25000, polling: 100 }).catch(async () => { throw new Error(`${onde}: a arte de ${n} nao apareceu: ${await p.evaluate(() => { const i = document.querySelector('.palco picture img'); return `${i.currentSrc} ${i.complete} ${i.naturalWidth}`; })}`); });
       if (id === 'drift-na-serra') await p.getByText('Seu recorde: 12.345 pontos').first().waitFor({ timeout: 20000 });
@@ -112,7 +112,7 @@ async function pagina(caminho, nome, viewport) {
   }
   if (nome === 'inicio') exigir(await p.locator('.mais-jogados').count() === (muitosJogos ? 1 : 0), `${onde}: mais jogados aparece na hora errada`);
   if (nome === 'erro') { // quem errou o endereco ja escolhe um jogo; no celular, so os que funcionam nele
-    const l = p.locator('.atalhos a:visible'); exigir(await l.count() === (celular ? 9 : 10) && (await l.first().getAttribute('href')) === '/jogos/defenda-o-fogo/', `${onde}: atalhos de jogos errados`);
+    const l = p.locator('.atalhos a:visible'); exigir(await l.count() === (celular ? 10 : 11) && (await l.first().getAttribute('href')) === '/jogos/defenda-o-fogo/', `${onde}: atalhos de jogos errados`);
   }
   if (nome === 'erro') { // endereco quase certo sugere o jogo, e o que nao parece com nada nao sugere
     exigir(await p.getByText('Você procurava').count() === 0, `${onde}: sugeriu jogo sem motivo`);
@@ -124,16 +124,22 @@ async function pagina(caminho, nome, viewport) {
     exigir(await p.getByText('Em breve: Surfe e Ladeira').isVisible(), `${onde}: faltam os jogos que virao`);
     // O favorito fica parado ao toque, para nao fugir da tela, e passa para a frente na proxima visita.
     const nomes = async () => (await p.locator('.elenco .nome').allTextContents()).join(), serra = (ligado, onde = '.painel') => p.locator(onde).getByRole('button', { name: ligado ? `Tirar ${SERRA} dos favoritos` : `Pôr ${SERRA} nos favoritos` });
-    await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Agora vem primeiro na lista de jogos' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === (celular ? `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${LAGO}` : `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE}`) && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
+    await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(false).click(); exigir(await p.locator('.recado-favorito', { hasText: 'Agora vem primeiro na lista de jogos' }).count() === 1, `${onde}: o coracao nao explica o que faz`); exigir(await nomes() === (celular ? `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${LAGO}` : `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE}`) && await serra(true).count() === 1 && new URL(p.url()).pathname === '/', `${onde}: o favorito saiu do lugar ou nao foi marcado`);
     await p.reload(); await p.waitForFunction(nome => document.querySelector('.elenco .nome').textContent === nome, SERRA, { timeout: 25000, polling: 100 }).catch(() => { throw new Error(`${onde}: o favorito nao veio para a frente depois de recarregar`); }); exigir(await p.locator('.palco h2').textContent() === SERRA && await p.evaluate(() => { const r = document.querySelector('.elenco [aria-pressed=true]').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && document.querySelector('.elenco ul').scrollLeft === 0; }), `${onde}: o favorito nao abriu no palco, ou a tira comecou rolada`); await p.locator('.elenco button', { hasText: SERRA }).click(); await serra(true).click(); exigir(await serra(false).count() === 1 && await p.evaluate(() => localStorage.getItem('jogarena.favoritos')) === '', `${onde}: o favorito nao saiu`);
     // O coracao da miniatura guarda o jogo sem trocar o palco, e conta o que fez.
     { const antes = await p.locator('.palco h2').textContent(), outro = nome => p.locator('.elenco').getByRole('button', { name: nome }); await outro(`Pôr ${TEMPORAL} nos favoritos`).click(); exigir(await outro(`Tirar ${TEMPORAL} dos favoritos`).count() === 1 && await p.locator('.palco h2').textContent() === antes && (await p.locator('.recado-da-lista').textContent()).startsWith(TEMPORAL), `${onde}: a miniatura nao favorita direto`); await outro(`Tirar ${TEMPORAL} dos favoritos`).click(); exigir(await p.evaluate(() => localStorage.getItem('jogarena.favoritos')) === '', `${onde}: a miniatura nao desfaz o favorito`); }
     // O jogo escolhido fica no endereco: recarregar volta nele, e o endereco limpo volta ao do dia.
     exigir(p.url().endsWith('/#jogo=drift-na-serra'), `${onde}: a escolha nao foi para o endereco`); await p.reload(); await p.locator('.palco h2', { hasText: SERRA }).waitFor({ timeout: 20000 });
     await p.goto(base + '/'); await p.getByText('Seu recorde: onda 7').first().waitFor({ timeout: 20000 });
-    // Todos os jogos a vista: em linha no computador; no tablet e no celular, uma tira que corre, no celular com o que nao abre nele por ultimo.
+    // Todos os jogos em uma linha so, que corre para o lado; no celular, com o que nao abre nele por ultimo.
     const tira = await p.evaluate(() => { const c = [...document.querySelectorAll('.elenco li')].map(e => e.getBoundingClientRect()), u = document.querySelector('.elenco ul'), pc = document.querySelector('.elenco .so-no-computador').getBoundingClientRect(); return { linhas: new Set(c.map(r => Math.round(r.top))).size, corre: u.scrollWidth > u.clientWidth + 1, ultimo: c.every(r => r.left <= pc.left), pagina: document.documentElement.scrollWidth > innerWidth }; });
-    exigir(tira.linhas === 1 && tira.corre === viewport.width < 1200 && tira.ultimo === celular && !tira.pagina, `${onde}: as miniaturas sairam do lugar: ${JSON.stringify(tira)}`);
+    if (!celular) {
+      const seta = nome => p.locator('.setas').getByRole('button', { name: nome }), rolou = () => p.evaluate(() => document.querySelector('.elenco ul').scrollLeft);
+      exigir(await p.evaluate(() => document.querySelector('.elenco .foto').offsetWidth) >= 236, `${onde}: miniatura pequena demais`); await p.evaluate(() => { document.querySelector('.elenco ul').scrollTo({ left: 0, behavior: 'instant' }); }); await p.locator('.setas [aria-disabled=true]').first().waitFor();
+      for (let i = 0; i < 9 && await seta('Avançar').getAttribute('aria-disabled') !== 'true'; i++) { const antes = await rolou(); await seta('Avançar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft > a, antes); await p.waitForTimeout(700); }
+      exigir(await seta('Avançar').getAttribute('aria-disabled') === 'true' && await p.evaluate(() => document.querySelector('.elenco li:last-child').getBoundingClientRect().right <= innerWidth), `${onde}: a seta nao chega ao ultimo jogo`); const fim = await rolou(); await seta('Voltar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft < a, fim);
+    }
+    exigir(tira.linhas === 1 && tira.corre && tira.ultimo === celular && !tira.pagina, `${onde}: as miniaturas sairam do lugar: ${JSON.stringify(tira)}`);
     exigir(await p.locator('.premio-do-dia img').count() === 1 && await p.locator('.proximos li:visible').count() === (celular ? 3 : 5), `${onde}: carta de hoje ou proximos bichos errados`);
     const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), cartas: document.querySelector('.topo a[href="/cartas/"]').checkVisibility() }; });
     exigir(topo.linhas && topo.cartas, `${onde}: o topo quebrou em duas linhas ou perdeu as cartas`);
@@ -191,7 +197,7 @@ try {
   // O site nao tem link para as licencas, mas a MIT dos originais exige o aviso no ar e apontado no HTML de cada jogo.
   { const { readFileSync } = await import('node:fs'), ler = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8'), avisos = ler('public/licencas.txt');
     for (const dono of ['kevintngo', 'Heldeneye', 'Diffusion Studio Inc.', 'three.js authors', 'Meta Platforms']) exigir(avisos.includes(dono), `o aviso de ${dono} saiu de licencas.txt`);
-    for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha']) exigir(/<!--[^>]*Copyright[^>]*licencas\.txt/.test(ler(`public/jogar/${j}/index.html`)), `${j}: o HTML perdeu o aviso do original`);
+    for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve']) exigir(/<!--[^>]*Copyright[^>]*licencas\.txt/.test(ler(`public/jogar/${j}/index.html`)), `${j}: o HTML perdeu o aviso do original`);
     for (const p of ['index.html', 'sobre/index.html', 'termos/index.html']) { const h = ler('public/' + p); exigir(!h.includes('href="/licencas.txt"') && h.includes('Todos os direitos reservados') && h.includes('href="https://github.com/sf-silvaneto" target="_blank"') && !h.includes('Feito no Brasil'), `${p}: rodape sem direitos ou com o link antigo`); } }
   album(); semToquePreso(); dadosDoGoogle();
   await Promise.race([
@@ -202,7 +208,7 @@ try {
   // Em um so, a imitacao cai depois de muitas paginas: as fotos param de sair e os jogos nao abrem mais.
   const abrirChrome = async (...opcoes) => comTutorialVisto(await chromium.launch({ channel: 'chrome', args: process.env.SEM_GPU ? ['--no-sandbox', ...opcoes] : opcoes.filter(o => o.startsWith('--blink')) }));
   nav = await abrirChrome('--disable-gpu');
-  const paginas = [['/', 'inicio'], ['/jogos/defenda-o-fogo/', 'defenda-o-fogo'], ['/jogos/drift-na-serra/', 'drift-na-serra'], ['/jogos/drift-no-lago/', 'drift-no-lago'], ['/jogos/resgate-no-temporal/', 'resgate-no-temporal'], ['/jogos/desenhe-e-corra/', 'desenhe-e-corra'], ['/jogos/samurai-saltador/', 'samurai-saltador'], ['/jogos/voo-na-costa/', 'voo-na-costa'], ['/jogos/axolote-na-tinta/', 'axolote-na-tinta'], ['/jogos/bike-na-ladeira/', 'bike-na-ladeira'], ['/jogos/rasante-na-montanha/', 'rasante-na-montanha'], ['/sobre/', 'sobre'], ['/contato/', 'contato'], ['/denuncias/', 'denuncias'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
+  const paginas = [['/', 'inicio'], ['/jogos/defenda-o-fogo/', 'defenda-o-fogo'], ['/jogos/drift-na-serra/', 'drift-na-serra'], ['/jogos/drift-no-lago/', 'drift-no-lago'], ['/jogos/resgate-no-temporal/', 'resgate-no-temporal'], ['/jogos/desenhe-e-corra/', 'desenhe-e-corra'], ['/jogos/samurai-saltador/', 'samurai-saltador'], ['/jogos/voo-na-costa/', 'voo-na-costa'], ['/jogos/axolote-na-tinta/', 'axolote-na-tinta'], ['/jogos/bike-na-ladeira/', 'bike-na-ladeira'], ['/jogos/rasante-na-montanha/', 'rasante-na-montanha'], ['/jogos/manobras-na-neve/', 'manobras-na-neve'], ['/sobre/', 'sobre'], ['/contato/', 'contato'], ['/denuncias/', 'denuncias'], ['/termos/', 'termos'], ['/cartas/', 'cartas'], ['/progresso/', 'progresso'], ['/privacidade/', 'privacidade'], ['/ranking/', 'ranking'], ['/tempo/', 'tempo'], ['/endereco-errado', 'erro']], links = new Set();
   const telas = [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }, { width: 1280, height: 720 }];
   // Pelo total: o de hoje zera se o teste passar pela meia-noite de Brasilia.
   const jogadas = async () => Object.fromEntries((await (await fetch(base + '/api/jogadas')).json()).periodos.tudo.map(l => [l.jogo, l.vezes]));
@@ -217,7 +223,7 @@ try {
     exigir(!ancora || ancora.includes('=') || corpo.includes(`id="${ancora}"`), `ancora nao encontrada: ${l}`);
   }
   // O credito do projeto original fica so na pagina do proprio jogo.
-  const original = { 'defenda-o-fogo': ['Cinderwatch'], 'drift-na-serra': ['Fuji Drift'], 'drift-no-lago': ['Fuji Drift'], 'resgate-no-temporal': ['Storm Passage'], 'desenhe-e-corra': ['Paper Prix'], 'samurai-saltador': ['Bamboozled'], 'voo-na-costa': ['Flyby'], 'axolote-na-tinta': ['Pip & Pigment'], 'bike-na-ladeira': ['Cota Cero', 'OpenStreetMap', 'ODbL'], 'rasante-na-montanha': ['Lowtrace'] };
+  const original = { 'defenda-o-fogo': ['Cinderwatch'], 'drift-na-serra': ['Fuji Drift'], 'drift-no-lago': ['Fuji Drift'], 'resgate-no-temporal': ['Storm Passage'], 'desenhe-e-corra': ['Paper Prix'], 'samurai-saltador': ['Bamboozled'], 'voo-na-costa': ['Flyby'], 'axolote-na-tinta': ['Pip & Pigment'], 'bike-na-ladeira': ['Cota Cero', 'OpenStreetMap', 'ODbL'], 'rasante-na-montanha': ['Lowtrace'], 'manobras-na-neve': ['Rimefall'] };
   for (const [c, nome] of paginas) { const h = await (await fetch(base + c)).text(); for (const o of ['Cinderwatch', 'Fuji Drift', 'Storm Passage']) exigir(h.includes(o) === !!original[nome]?.includes(o), `${c}: ${original[nome]?.includes(o) ? 'falta o credito de' : 'cita'} ${o}`); }
   // O jogo publicado precisa abrir com a politica de seguranca ligada.
   const p = await nav.newPage(), erros = [];
@@ -244,6 +250,7 @@ try {
   await p.goto(`${base}/jogar/axolote-na-tinta/#dia=${diaDeHoje()}`); await p.locator('#jogar').waitFor({ timeout: 90000 }); await p.locator('#carga').waitFor({ state: 'hidden', timeout: 90000 }); exigir(await p.evaluate(() => !('__jogo' in window)), 'axolote-na-tinta publicado com atalhos de teste'); exigir(!erros.length, `axolote-na-tinta publicado: ${erros.join(' | ')}`);
   await p.goto(`${base}/jogar/bike-na-ladeira/#dia=${diaDeHoje()}`); await p.locator('#jogar').waitFor({ timeout: 90000 }); await p.locator('#carga').waitFor({ state: 'hidden', timeout: 90000 }); exigir(await p.evaluate(() => !('__jogo' in window)), 'bike-na-ladeira publicado com atalhos de teste'); exigir(!erros.length, `bike-na-ladeira publicado: ${erros.join(' | ')}`);
   await p.goto(`${base}/jogar/rasante-na-montanha/#dia=${diaDeHoje()}`); await p.locator('#jogar').waitFor({ timeout: 90000 }); await p.locator('#carga').waitFor({ state: 'hidden', timeout: 90000 }); exigir(await p.evaluate(() => !('__jogo' in window)), 'rasante-na-montanha publicado com atalhos de teste'); exigir(!erros.length, `rasante-na-montanha publicado: ${erros.join(' | ')}`);
+  await p.goto(`${base}/jogar/manobras-na-neve/#dia=${diaDeHoje()}`); await p.locator('#jogar').waitFor({ timeout: 90000 }); await p.locator('#carga').waitFor({ state: 'hidden', timeout: 90000 }); exigir(await p.evaluate(() => !('__jogo' in window)), 'manobras-na-neve publicado com atalhos de teste'); exigir(!erros.length, `manobras-na-neve publicado: ${erros.join(' | ')}`);
   // O Drift no Lago publicado: todos os arquivos existem e, com placa de video, a pista abre com as regras do site.
   const listaDoLago = readdirSync(join(raiz, 'public/jogar/drift-no-lago/assets')); exigir(listaDoLago.length > 150, 'faltam arquivos do drift-no-lago');
   if (!process.env.SEM_GPU) {
@@ -308,12 +315,12 @@ try {
   exigir(await k.locator('.ranking, .ranking-vago').count() === 0, 'sem banco, a pagina inicial mostrou o ranking');
   await perder(k); exigir(await k.locator('#ranking').isHidden(), 'sem banco, o jogo ofereceu o ranking');
   exigir(!errosRanking.length, `ranking: ${errosRanking.join(' | ')}`); await k.close();
-  // Trailer: o mouse parado na miniatura mostra a partida; sair tira o video, e quem pediu menos movimento fica com a foto.
-  for (const calmo of [false, true]) {
-    const c = await nav.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: calmo ? 'reduce' : 'no-preference' }), v = await c.newPage(), baixou = []; v.on('request', q => { if (q.url().endsWith('.mp4')) baixou.push(q.url()); });
+  // Trailer: o mouse parado na miniatura mostra a partida; sair tira o video. Com as animacoes do aparelho desligadas ele ainda toca, so que demora mais; com "Menos movimento" no site, fica a foto.
+  for (const [calmo, aparelho] of [[false, false], [false, true], [true, false]]) {
+    const c = await nav.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: aparelho ? 'reduce' : 'no-preference' }), v = await c.newPage(), baixou = []; if (calmo) await c.addInitScript(() => localStorage.setItem('jogarena.calmo', '1')); v.on('request', q => { if (q.url().endsWith('.mp4')) baixou.push(q.url()); });
     await v.goto(base + '/', { waitUntil: 'networkidle' }); exigir(!baixou.length, 'o trailer baixou sem ninguem pedir'); const minis = v.locator('.elenco li');
-    for (let i = 0; i < 10; i++) { await minis.nth(i).hover(); if (calmo) { await v.waitForTimeout(450); exigir(await v.locator('.trailer').count() === 0, 'trailer com menos movimento'); break; } await v.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.trailer').count() === 1 && await v.locator('.trailer').evaluate(e => e.muted && e.loop && !e.paused && e.videoWidth === 640), 'o trailer nao anda mudo'); }
-    if (!calmo) { exigir(new Set(baixou).size === 10, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 }); }
+    for (let i = 0; i < 11; i++) { await minis.nth(i).hover(); if (calmo) { await v.waitForTimeout(900); exigir(await v.locator('.trailer').count() === 0, 'trailer com menos movimento'); break; } await v.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.trailer').count() === 1 && await v.locator('.trailer').evaluate(e => e.muted && e.loop && !e.paused && e.videoWidth === 640), 'o trailer nao anda mudo'); if (aparelho) break; }
+    if (!calmo && !aparelho) { exigir(new Set(baixou).size === 11, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 }); }
     await c.close();
   }
   // Limite de tempo: escolhido no site, para a partida; cinco minutos a mais so uma vez.
@@ -348,7 +355,7 @@ try {
   // Progresso: o codigo leva tudo a outro aparelho, e o login (com um Google de mentira) mantem dois iguais.
   { // Luzes, movimento e som: duas chaves para todos os jogos, e a pagina do jogo avisa antes
     const c = await nav.newContext({ viewport: { width: 390, height: 844 } }), g = await c.newPage(); await g.addInitScript(() => { if (!localStorage.getItem('jogarena.calmo')) { localStorage.setItem('resgate-no-temporal.raios', 'sim'); localStorage.setItem('defenda-o-fogo.claroes', 'fortes'); } });
-    for (const id of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha']) { await g.goto(base + `/jogos/${id}/`); await g.locator('.chamada .meta-de-hoje', { hasText: 'Desafio de hoje:' }).waitFor({ timeout: 20000 }); exigir(/^Ajustar movimento e som Tem .* e som\.$/.test(await g.locator('.chamada .aviso-de-conforto').textContent()), `${id}: a pagina nao avisa de luz, movimento e som`); }
+    for (const id of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve']) { await g.goto(base + `/jogos/${id}/`); await g.locator('.chamada .meta-de-hoje', { hasText: 'Desafio de hoje:' }).waitFor({ timeout: 20000 }); exigir(/^Ajustar movimento e som Tem .* e som\.$/.test(await g.locator('.chamada .aviso-de-conforto').textContent()), `${id}: a pagina nao avisa de luz, movimento e som`); }
     await g.locator('.chamada .aviso-de-conforto').click(); await g.waitForURL('**/progresso/#conforto'); const calmo = g.getByRole('button', { name: /^Menos movimento/ }), mudo = g.getByRole('button', { name: /^Começar sem som/ });
     await calmo.click(); await mudo.click(); exigir(await calmo.getAttribute('aria-pressed') === 'true' && await mudo.getAttribute('aria-pressed') === 'true' && await g.evaluate(() => localStorage.getItem('jogarena.calmo') === '1' && localStorage.getItem('jogarena.mudo') === '1' && !localStorage.getItem('resgate-no-temporal.raios') && !localStorage.getItem('defenda-o-fogo.claroes')), 'as chaves de conforto nao guardam, ou a escolha antiga do jogo fica por cima');
     await g.goto(base + '/'); exigir(await g.evaluate(() => document.documentElement.hasAttribute('data-calmo')), 'o site nao segue menos movimento'); await c.close();
@@ -432,7 +439,7 @@ try {
   }
   // No celular, quem venceu os quatro que abrem nele venceu tudo: ninguem pede o Drift no Lago, que so roda no computador.
   const t3 = await nav.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
-  await t3.addInitScript(d => { localStorage['jogarena.album'] = JSON.stringify({ cartas: {}, dias: [d], vencidos: 4, hoje: { dia: d, jogos: ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha'], cartas: ['anta', 'sabia', 'x'] }, meses: {} }); }, dia);
+  await t3.addInitScript(d => { localStorage['jogarena.album'] = JSON.stringify({ cartas: {}, dias: [d], vencidos: 4, hoje: { dia: d, jogos: ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve'], cartas: ['anta', 'sabia', 'x'] }, meses: {} }); }, dia);
   await t3.goto(base + '/'); await t3.getByRole('heading', { name: 'Você venceu todos!' }).waitFor({ timeout: 20000 });
   exigir(await t3.locator('.final a').getAttribute('href') === '#desafio' && await t3.locator('.final').getByText('Ver os desafios de hoje').isVisible() && await t3.locator('.chapeu').count() === 1, 'o fim da pagina pede desafio a quem venceu todos');
   // Com o resultado neste aparelho, o fim da pagina manda a vitoria que mais passou da meta.

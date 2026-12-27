@@ -8,7 +8,9 @@ export const RAPIDOS = ['api', 'progresso', 'fluxo', 'docs', 'originais', 'album
 export const PARTES = {
   base: [...RAPIDOS, 'molde', ...RASCUNHOS],
   site: ['site'],
-  tutorial: ['tutorial'],
+  'tutorial-1': ['tutorial 0,1,2,3,4,5,6'],
+  'tutorial-2': ['tutorial 7,8'],
+  'tutorial-3': ['tutorial 9+'],
   fogo: ['defenda-o-fogo'],
   serra: ['drift-na-serra'],
   lago: ['drift-no-lago'],
@@ -25,6 +27,8 @@ export const PARTES = {
   'bike-2': ['bike-na-ladeira 2,4,5,6,8+'],
   'rasante-1': ['rasante-na-montanha 0,1,3,7'],
   'rasante-2': ['rasante-na-montanha 2,4,5,6,8+'],
+  'neve-1': ['manobras-na-neve 0,1,3,7'],
+  'neve-2': ['manobras-na-neve 2,4,5,6,8+'],
 };
 const TODAS = Object.keys(PARTES), doTeste = nome => TODAS.filter(k => PARTES[k].some(n => n.split(' ')[0] === nome));
 
@@ -38,7 +42,7 @@ export function partesDe(arquivos) {
   const pede = new Set(['base']);
   for (const f of arquivos) {
     const jogo = IDS.find(id => f.startsWith(`jogos/${id}/`) || f.startsWith(`public/jogar/${id}/`) || f === `ferramentas/montar/construir-${id}.mjs`), teste = /^ferramentas\/testar\/testar-(.+)\.mjs$/.exec(f)?.[1];
-    if (jogo) for (const p of [...doTeste(jogo), 'site', 'tutorial']) pede.add(p);
+    if (jogo) for (const p of [...doTeste(jogo), 'site', ...doTeste('tutorial')]) pede.add(p);
     else if (teste && doTeste(teste).length) for (const p of doTeste(teste)) pede.add(p);
     else if (SO_SITE.some(r => r.test(f))) pede.add('site');
     else if (!SO_BASE.some(r => r.test(f)) && !RASCUNHOS.some(id => f.startsWith(`jogos/${id}/`))) return TODAS;

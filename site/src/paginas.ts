@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, type JogoPronto } from './jogos';
+import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, type JogoPronto } from './jogos';
 import { DefendaOFogo } from './paginas/DefendaOFogo';
 import { Cartas } from './paginas/Cartas';
 import { DesenheECorra } from './paginas/DesenheECorra';
@@ -8,6 +8,7 @@ import { VooNaCosta } from './paginas/VooNaCosta';
 import { AxoloteNaTinta } from './paginas/AxoloteNaTinta';
 import { BikeNaLadeira } from './paginas/BikeNaLadeira';
 import { RasanteNaMontanha } from './paginas/RasanteNaMontanha';
+import { ManobrasNaNeve } from './paginas/ManobrasNaNeve';
 import { DriftNoLago } from './paginas/DriftNoLago';
 import { Contato } from './paginas/Contato';
 import { Denuncias } from './paginas/Denuncias';
@@ -60,6 +61,7 @@ export const paginas: Record<string, Pagina> = {
   axolote: doJogo(AxoloteNaTinta, axolote),
   bike: doJogo(BikeNaLadeira, bike),
   rasante: doJogo(RasanteNaMontanha, rasante),
+  neve: doJogo(ManobrasNaNeve, neve),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

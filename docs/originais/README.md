@@ -14,6 +14,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Axolote na Tinta](../jogos/axolote-na-tinta.md) | [Pip & Pigment](pip-and-pigment.md) | `e1e594f` | 2026-12-27 | Não | Não que se saiba: mesmos mundos, personagem e música. Falta comparar em fotos |
 | [Bike na Ladeira](../jogos/bike-na-ladeira.md) | [Cota Cero](cota-cero.md) | `d742e89` | 2026-12-27 | Não | Não que se saiba: mesma cidade, bicicleta e sons. Falta comparar em fotos |
 | [Rasante na Montanha](../jogos/rasante-na-montanha.md) | [Lowtrace](lowtrace.md) | `f980850` | 2026-12-27 | Não | Não que se saiba: mesma montanha, roupa e sons. Falta comparar em fotos |
+| [Manobras na Neve](../jogos/manobras-na-neve.md) | [Rimefall](rimefall.md) | `8ac6164` | 2026-12-27 | Não | Não que se saiba: mesma montanha, pessoa e sons. Falta comparar em fotos |
 
 ## Conferência a cada 7 dias
 

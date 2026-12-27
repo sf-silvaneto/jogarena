@@ -46,6 +46,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Axolote na Tinta | Se roda lisa em celular simples, se arrastar e tocar respondem na hora, se dá tempo de ver o obstáculo, se acabar em uma batida frustra e se a meta está justa |
 | Bike na Ladeira | Se roda lisa e não esquenta em celular simples, se arrastar vira na medida certa, se dá para entender quando fazer a manobra, se cai demais e se a meta está justa |
 | Rasante na Montanha | Se roda lisa e não esquenta em celular simples, quanto demora para abrir, se dá para controlar a altura com o dedo, se subir e descer estão do lado esperado e se a meta está justa |
+| Manobras na Neve | Se roda lisa e não esquenta em celular simples, quanto demora para abrir, se dá para pular e girar com o polegar e se a meta está justa |
 
 ## Controle
 

@@ -569,19 +569,29 @@ details p+p{margin-top:10px}
 
 /* as miniaturas trocam o jogo do palco */
 .elenco{padding:28px max(20px,5vw,calc((100% - 1240px)/2)) 0}
-/* uma linha só, com qualquer número de jogos: quando não cabem, a tira corre de lado */
-.elenco ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(5.75rem,1fr);gap:clamp(12px,1.4vw,24px);margin:0 -5px;padding:5px 5px 10px;overflow-x:auto;scroll-padding:5px;list-style:none;scrollbar-width:thin;scrollbar-color:var(--suave) transparent}
+.cabeca-da-tira{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}
+.cabeca-da-tira h2{margin:0}
+.elenco .setas{display:flex;gap:10px}
+.elenco .setas button{display:grid;place-items:center;place-content:center;width:48px;height:48px;border:2px solid var(--linha);border-radius:50%;color:var(--tinta);transition:background .18s,color .18s,opacity .18s}
+.setas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.setas button:first-child svg{transform:scaleX(-1)}
+.elenco .setas [aria-disabled=true]{opacity:.35;cursor:default}
+@media(hover:hover){.elenco .setas button:not([aria-disabled=true]):hover{border-color:var(--botao);background:var(--botao);color:var(--botao-letra)}}
+/* uma linha só, com qualquer número de jogos: a tira corre de lado, e a última miniatura cortada mostra que há mais */
+.elenco ul{display:flex;gap:20px;margin:0 -5px;padding:8px 5px 10px;overflow-x:auto;scroll-padding:5px;scroll-snap-type:x proximity;list-style:none;scrollbar-width:none}
+.elenco ul::-webkit-scrollbar{display:none}
+.elenco li{flex:0 0 clamp(15rem,21.6%,19rem);scroll-snap-align:start}
 .elenco button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
-.elenco .foto{position:relative;display:block}
-.elenco .foto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #ffffff3d;transition:box-shadow .18s,transform .25s cubic-bezier(.16,1,.3,1)}
+.elenco .foto{position:relative;display:block;border-radius:16px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.elenco .foto img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px #ffffff3d;transition:box-shadow .18s}
 .elenco [aria-pressed=true] .foto img{box-shadow:0 0 0 4px var(--anel)}
 :root{--anel:#2b0f3a}
 :root[data-tema=escuro]{--anel:#ffc933}
-@media(hover:hover){.elenco button:hover .foto img{transform:translateY(-3px)}}
+@media(hover:hover){.elenco li:hover .foto{transform:translateY(-4px)}.elenco li:hover button:not([aria-pressed=true]) .foto img{box-shadow:0 0 0 3px #fff9}}
 .elenco .nome{display:block;margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
 .elenco .tipo{margin-top:4px;color:var(--suave);font-size:.9375rem;line-height:1.3}
 .elenco span.tipo{display:block}
-.elenco .onde{font-weight:600}
+.elenco .onde{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:#1c0b28;color:#fff;font-size:.8125rem;font-weight:600;line-height:1.3}
 .elenco>p{margin-top:20px;color:var(--suave)}
 .elenco noscript p{margin:14px 20px}.elenco noscript a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
 
@@ -661,11 +671,11 @@ details p+p{margin-top:10px}
   .painel .acoes{gap:10px;margin-top:14px}
   .painel .botao,.painel .botao.desafiar,.painel .botao.desafiar+.jogar{flex:1 1 100%;max-width:none}
   .outras{gap:0 20px;margin-top:6px}
-  /* tira que corre de lado: a última miniatura cortada mostra que há mais */
   .elenco{padding:18px 0 0}
-  .elenco ul{display:flex;gap:14px;margin:0;padding:5px 20px 10px;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}
-  .elenco ul::-webkit-scrollbar{display:none}
-  .elenco li{flex:0 0 9.75rem;scroll-snap-align:start}
+  .cabeca-da-tira{margin:0 20px 10px}
+  .elenco .setas{display:none} /* no celular, o dedo corre a tira */
+  .elenco ul{gap:14px;margin:0;padding:5px 20px 10px;scroll-padding:20px}
+  .elenco li{flex-basis:min(13rem,72vw)}
   .elenco .foto img{aspect-ratio:4/3}
   .elenco .nome{margin-top:10px;font-size:1.0625rem}
   .elenco>p{margin:8px 20px 0}
@@ -705,9 +715,9 @@ details p+p{margin-top:10px}
   .painel .acoes{margin-top:14px}
 }
 :root[data-calmo] :is(.palco picture,.adesivo,.chapeu){animation:none}
-:root[data-calmo] :is(.figurinha .arte,.elenco .foto img){transition:none}
-@media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco button:hover .foto img){transform:none}}
-@media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto img{transition:none}.elenco button:hover .foto img{transform:none}}
+:root[data-calmo] :is(.figurinha .arte,.elenco .foto){transition:none}
+@media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco li:hover .foto){transform:none}}
+@media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto{transition:none}.elenco li:hover .foto{transform:none}.elenco .trailer.rodando{transition:none}}
 @media(forced-colors:active){.elenco [aria-pressed=true] .foto img{outline:4px solid Highlight}}
 
 /* páginas sobre o site: Sobre, Contato, Denúncias, Termos e Privacidade */
@@ -741,15 +751,18 @@ details p+p{margin-top:10px}
 .intervalo{margin:2px 0 12px;color:var(--suave)}
 .sem-memoria{padding-block:14px;font-weight:600}
 .elenco li{position:relative}
-.elenco .coracao{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
-.elenco .coracao svg{box-sizing:border-box;width:36px;height:36px;padding:7px;border-radius:50%;background:#1c0b28d9;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.elenco .coracao{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
+.elenco .coracao svg{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:50%;background:#1c0b28b3;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
 .elenco .coracao[data-ligado]{color:#ff8fae}
 .elenco .coracao[data-ligado] svg{fill:currentColor}
 @media(hover:hover){.elenco .coracao:hover svg{background:#1c0b28;color:#ff8fae}}
 /* o trailer entra por cima da foto quando começa a andar */
-.elenco .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;opacity:0;pointer-events:none}
+.elenco .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;pointer-events:none}
 .elenco .trailer.rodando{opacity:1;transition:opacity .25s}
-@media(hover:hover){.elenco button:hover .trailer{transform:translateY(-3px)}}
+.elenco .trailer.rodando~.onde{opacity:0}
+/* com mouse, o coração só aparece na miniatura apontada, ou quando está ligado */
+@media(hover:hover){.elenco li:not(:hover,:focus-within) .coracao:not([data-ligado]){opacity:0}.elenco .coracao{transition:opacity .18s,transform .25s cubic-bezier(.16,1,.3,1)}.elenco li:hover .coracao{transform:translateY(-4px)}}
+@media(hover:hover) and (prefers-reduced-motion:reduce){.elenco li:hover .coracao{transform:none}}
 .elenco .recado-da-lista{color:var(--certo);font-weight:600}
 .elenco .recado-da-lista:empty{display:none}
 .atalhos small{display:block;font-size:.875rem;font-weight:500}

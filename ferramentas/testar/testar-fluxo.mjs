@@ -38,9 +38,9 @@ for (const f of ['jogos/cadastro.ts', 'jogos/comum/pausa.ts', 'jogos/tutoriais.j
 assert.deepEqual(partesDe([]), TODAS);
 assert.equal(pede('docs/progresso.md', 'README.md', 'ferramentas/imagens/artes.mjs'), 'base');
 assert.equal(pede('site/src/site.css', 'servidor/ranking.ts', 'public/img/logo.svg'), 'base,site');
-assert.equal(pede('jogos/samurai-saltador/src/jogo.ts', 'docs/jogos/samurai-saltador.md'), 'base,site,tutorial,samurai');
-assert.equal(pede('ferramentas/testar/testar-tutorial.mjs'), 'base,tutorial');
-for (const id of IDS) { const l = partesDe([`jogos/${id}/src/x.ts`]); assert.ok(l.length > 3 && l.length < TODAS.length && Object.keys(PARTES).every(k => l.includes(k) === (['base', 'site', 'tutorial'].includes(k) || PARTES[k].some(n => n.split(' ')[0] === id))), `partes erradas para ${id}`); }
+assert.equal(pede('jogos/samurai-saltador/src/jogo.ts', 'docs/jogos/samurai-saltador.md'), 'base,site,tutorial-1,tutorial-2,tutorial-3,samurai');
+assert.equal(pede('ferramentas/testar/testar-tutorial.mjs'), 'base,tutorial-1,tutorial-2,tutorial-3');
+for (const id of IDS) { const l = partesDe([`jogos/${id}/src/x.ts`]); assert.ok(l.length > 3 && l.length < TODAS.length && Object.keys(PARTES).every(k => l.includes(k) === (['base', 'site', 'tutorial-1', 'tutorial-2', 'tutorial-3'].includes(k) || PARTES[k].some(n => n.split(' ')[0] === id))), `partes erradas para ${id}`); }
 // A escolha so vale porque um jogo nao usa codigo de outro, nem do portal ou do servidor. Se isso mudar, reveja partes.mjs.
 const codigo = pasta => readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && /\.(ts|tsx|js|mjs)$/.test(f.name) && !/[\\/](teste|assets|fotos)([\\/]|$)/.test(f.parentPath)).map(f => `${f.parentPath}/${f.name}`.replaceAll('\\', '/'));
 const importa = f => [...readFileSync(f, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)].map(m => new URL(m[1], `file:///${f}`).pathname.slice(1));

@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Dez no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Onze no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
@@ -30,6 +30,8 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
 | 2026-12-26 | #185 | Testes do GitHub mais rápidos: cada mudança roda só o que alcança, as partes longas foram divididas e tudo roda uma vez por semana. Nenhum teste saiu |
+| 2026-12-27 | #199 | Miniaturas grandes na página inicial, que correm com setas, e trailer ao passar o mouse também para quem está com as animações do Windows desligadas |
+| 2026-12-27 | #197 | Décimo primeiro jogo, [Manobras na Neve](jogos/manobras-na-neve.md): uma descida de snowboard com balões, giros e mortais. Descida, tempo e balões do dia, ranking, oito conquistas e oito peças de avatar. Com ele, acabou a fila de jogos liberados |
 | 2026-12-27 | #195 | Décimo jogo, [Rasante na Montanha](jogos/rasante-na-montanha.md): um voo com traje de asas em que perto do chão vale mais. Caminho, céu e pipas do dia, ranking, oito conquistas e oito peças de avatar. Com dez jogos, a página inicial volta a mostrar busca, filtros e "Mais jogados" |
 | 2026-12-27 | #193 | Nono jogo, [Bike na Ladeira](jogos/bike-na-ladeira.md): uma descida de bicicleta por ruas de Valparaíso, com estrelas, manobras e cinco ladeiras. Ladeira, luz e estrelas do dia, ranking, oito conquistas e oito peças de avatar |
 | 2026-12-27 | #191 | Oitavo jogo, [Axolote na Tinta](jogos/axolote-na-tinta.md): um axolote corre por 14 mundos de tinta, desvia, pula e pinta bichos. Percurso novo por dia, ranking, oito conquistas e oito peças de avatar. Os 12 jogos escolhidos pelo dono foram analisados |
