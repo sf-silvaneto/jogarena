@@ -68,9 +68,10 @@ O GitHub roda só o que a mudança alcança:
 | Mudou | Roda |
 | --- | --- |
 | Documentos ou imagens de divulgação | A base: tipos, servidor, cartas, documentos, regras e o molde |
-| Um jogo | A base, os testes desse jogo, o site e o tutorial |
+| Um jogo | A base, os testes e o tutorial desse jogo e o site |
+| Entrada de um jogo novo | A base, os testes e o tutorial dele, o site e o Defenda o Fogo, que guarda uma cópia da lista de jogos |
 | Site ou servidor | A base e o site |
-| O que todos os jogos usam (`jogos/comum/`, cadastro, telas, pacotes) ou um arquivo que nenhuma regra conhece | Tudo |
+| O que todos os jogos usam (`jogos/comum/`, cadastro, telas, pacotes), sem ser a entrada de um jogo novo, ou um arquivo que nenhuma regra conhece | Tudo |
 
 As regras ficam em `partesDe`, em `partes.mjs`. Na dúvida, roda tudo. O teste `fluxo` confere que nenhuma prova fica de fora e que nenhum jogo usa código de outro.
 
