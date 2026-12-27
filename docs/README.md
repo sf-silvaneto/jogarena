@@ -32,6 +32,7 @@ O que vale agora. Fica nesta pasta.
 | --- | --- | --- |
 | [novo-jogo.md](guias/novo-jogo.md) | Colocar um jogo no site, em oito fases | Aprendermos algo que valha para o próximo |
 | [padrao-dos-jogos.md](guias/padrao-dos-jogos.md) | Saber como cada tela, som e conquista deve ser, e onde cadastrar o jogo | Mudar uma tela comum ou um lugar de cadastro |
+| [nitidez-no-celular.md](guias/nitidez-no-celular.md) | Medir e melhorar a imagem e os quadros no celular | Medir um jogo ou mudar a regra de nitidez |
 | [testes-em-aparelhos.md](guias/testes-em-aparelhos.md) | Testar em celular, computador e controle | Testar em um aparelho ou criar um recurso |
 | [fluxo-git.md](guias/fluxo-git.md) | Abrir tarefa, branch, commit e PR | Mudar o processo |
 | [publicar.md](guias/publicar.md) | Pôr no ar ou voltar uma versão | Mudar a hospedagem |

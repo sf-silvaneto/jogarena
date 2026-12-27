@@ -112,7 +112,8 @@ Escolha um caminho e registre em [decisoes.md](../decisoes.md):
 
 **Desempenho**
 - [ ] Tela de carregamento com a arte do jogo, até ele aparecer
-- [ ] A qualidade cai sozinha em aparelho fraco
+- [ ] A qualidade cai sozinha em aparelho fraco e volta quando sobra folga
+- [ ] Imagem nítida no celular: faça o passo a passo de [nitidez-no-celular.md](nitidez-no-celular.md) e anote na ficha
 - [ ] Mensagem clara quando o navegador não consegue abrir
 
 **Texto**

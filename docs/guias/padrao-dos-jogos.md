@@ -229,6 +229,7 @@ Os alvos de peso e de quadros são nossa referência; os quatro jogos atuais cab
 
 - Meça com o processador 6 vezes mais lento, em 390x844, antes e depois de cada melhoria.
 - A nitidez cai sozinha quando o jogo pesa e volta quando sobra folga (`criarSubida`, em `jogos/comum/nitidez.ts`).
+- A análise de imagem no celular, jogo por jogo, e o passo a passo estão em [nitidez-no-celular.md](nitidez-no-celular.md).
 - Prefira cenário, textura e som gerados em código. Imagem pesada: AVIF ou WebP; modelo 3D: comprimido sem perda.
 - Pare de desenhar na pausa e com a aba escondida.
 
