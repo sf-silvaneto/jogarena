@@ -26,7 +26,6 @@ h3{font-size:1.25rem;line-height:1.25}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:14px;background:var(--botao);color:var(--botao-letra);font-size:1.125rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
 @media(hover:hover){a.botao:hover,a:hover .botao{background:var(--botao-vivo)}}
 a.botao:active{transform:translateY(2px)}
-a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio do clique */
 .botao.claro{background:#fff;color:#2b0f3a}
 @media(hover:hover){a.botao.claro:hover{background:#fff}}
 .botao.ipe{background:#ffc933;color:#2b0f3a}
@@ -253,6 +252,8 @@ a.botao.cobre:active{transform:none} /* senão a área do toque encolhe no meio 
 .figurinha .acoes{align-items:center;gap:8px 20px;margin-top:auto;padding-top:20px}
 .figurinha .botao{min-width:170px}
 .cobre::after{content:"";position:absolute;inset:0}
+.figurinha .acoes .botao{position:relative;z-index:1} /* acima do link que cobre a figurinha */
+.figurinha .ajuda{position:static;z-index:auto}
 .ajuda{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .figurinha:active .arte{transform:rotate(0) scale(.985)}
 @media(hover:hover){.figurinha:hover .arte{transform:rotate(0) translateY(-4px)}}

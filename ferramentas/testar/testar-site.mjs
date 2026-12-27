@@ -109,6 +109,9 @@ async function pagina(caminho, nome, viewport) {
       if (id === 'drift-no-lago') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.palco').getByText(/ MB/).count() === 0, `${onde}: ${LAGO} oferecido no aparelho errado, ou peso fora da pagina do jogo`);
     }
     await escolher(FOGO);
+    // A figurinha do album abre a pagina do jogo; so o botao abre a partida.
+    { const alvos = await p.evaluate(() => [...document.querySelectorAll('.figurinha')].map(f => { f.scrollIntoView({ block: 'center', behavior: 'instant' }); const em = (e, y = .5) => { const r = e.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height * y)?.closest('a')?.getAttribute('href') ?? ''; }, b = f.querySelector('.botao'); return [em(f.querySelector('.arte')), em(f.querySelector('h3')), b.checkVisibility() ? em(b) : '/jogar/']; }));
+      exigir(alvos.length === 11 && alvos.every(([foto, nome, botao]) => foto.startsWith('/jogos/') && nome === foto && botao.startsWith('/jogar/')), `${onde}: a figurinha do album nao abre a pagina do jogo: ${JSON.stringify(alvos)}`); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
   }
   if (nome === 'inicio') exigir(await p.locator('.mais-jogados').count() === (muitosJogos ? 1 : 0), `${onde}: mais jogados aparece na hora errada`);
   if (nome === 'erro') { // quem errou o endereco ja escolhe um jogo; no celular, so os que funcionam nele

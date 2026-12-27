@@ -27,6 +27,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Oitavo jogo: Axolote na Tinta, no ar (#191)
 - [x] Nono jogo: Bike na Ladeira, no ar (#193)
 - [x] Décimo jogo: Rasante na Montanha, no ar (#195)
+- [x] Imagem do álbum abre a página do jogo (#212)
 - [x] Página inicial sem jogos "Em breve" (#210)
 - [x] Três estrelas no desafio e missões na partida livre (#208)
 - [x] Telas escuras e transparentes nos onze jogos, com controles de toque menores e neutros (#206)
