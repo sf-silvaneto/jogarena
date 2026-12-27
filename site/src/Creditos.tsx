@@ -19,6 +19,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'rali-na-chuva': <>Baseado em <a href="https://github.com/ammosu/rainline">Rainline</a>, de ammosu.</>,
   'robos-no-subsolo': <>Baseado em <a href="https://github.com/kevintngo/hollowcore">Hollowcore</a>, de Kevin Ngo.</>,
   'do-lago-ao-farol': <>Baseado em <a href="https://github.com/Leonxlnx/Strada">Strada</a>, de Leonxlnx e colaboradores.</>,
+  'saltos-no-canion': <>Baseado em <a href="https://github.com/ammosu/dustwake">Dustwake</a>, de ammosu.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

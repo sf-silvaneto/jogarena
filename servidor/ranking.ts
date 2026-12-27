@@ -75,6 +75,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'robos-no-subsolo') return pontos > 300_000 || segundos < pontos / 200;
   // Correr muito bem um trecho leva uns 110 segundos e vale perto de 10.000; quem para no meio leva so o caminho andado.
   if (jogo === 'do-lago-ao-farol') return pontos > 10_000 || segundos < pontos / 120;
+  // Uma descida perfeita leva uns 78 segundos e vale perto de 10.000; quem para no meio leva so a nota do que ja fez.
+  if (jogo === 'saltos-no-canion') return pontos > 10_000 || segundos < pontos / 160;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

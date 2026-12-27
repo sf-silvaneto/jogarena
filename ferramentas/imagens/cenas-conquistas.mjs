@@ -12,6 +12,7 @@ import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
 import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
+import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -39,6 +40,11 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'saltos-no-canion': { abrir: abrirCanion, cenas: (() => {
+    const c = (cena, cam) => [cenaDoCanion, [cena, cam && { cam }]];
+    return { chegada: c({ trilha: 2, de: 60, quando: 'chegou' }, 'track'), manobra: c({ trilha: 2, de: 40, quando: 'manobra' }, 'track'), mortal: c({ trilha: 0, de: 30, quando: 'mortal' }, 'track'), semcair: c({ trilha: 1, roupa: 1, de: 14 }),
+      variado: c({ trilha: 0, de: 30, quando: 'mortal' }, 'chase'), combo: c({ trilha: 1, de: 20, quando: 'alto' }, 'track'), ouro: c({ trilha: 2, de: 60, quando: 'alto' }, 'pole'), ventania: c({ trilha: 2, de: 12, quando: 'alto' }, 'pole') };
   })() },
   'do-lago-ao-farol': { abrir: abrirLago, cenas: (() => {
     const c = (cena, foto) => [cenaDoLago, [cena, foto]];

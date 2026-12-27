@@ -19,6 +19,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Rali na Chuva](../jogos/rali-na-chuva.md) | [Rainline](rainline.md) | `4f2ebce` | 2026-12-27 | Não | Não que se saiba: mesma estrada, chuva, física e sons. Falta comparar em fotos |
 | [Robôs no Subsolo](../jogos/robos-no-subsolo.md) | [Hollowcore](hollowcore.md) | `7d97fb5` | 2026-12-27 | Não | Não que se saiba: mesmas imagens, andares e sons. Falta comparar em fotos |
 | [Do Lago ao Farol](../jogos/do-lago-ao-farol.md) | [Strada](strada.md) | `49c6e86` | 2026-12-27 | Não | Não que se saiba: mesmos carros, estrada e luz. As imagens foram comprimidas de novo |
+| [Saltos no Cânion](../jogos/saltos-no-canion.md) | [Dustwake](dustwake.md) | `f76814c` | 2026-12-27 | Não | Não que se saiba: mesma montanha, física e som |
 
 ## Conferência a cada 7 dias
 

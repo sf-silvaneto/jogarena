@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -40,6 +40,7 @@ const regras = {
   'rali-na-chuva': { nome: RALI, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3800, 4200, 4600, 4000], passo: 100, teto: 8000 },
   'robos-no-subsolo': { nome: ROBOS, onde: { celular: 'em-teste', computador: 'sim', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4000, 5000, 6000, 5000], passo: 500, teto: 999999 },
   'do-lago-ao-farol': { nome: FAROL, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3500, 3700, 4000, 3600], passo: 100, teto: 10000 },
+  'saltos-no-canion': { nome: CANION, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3000, 4000, 2600], passo: 100, teto: 10000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -185,6 +186,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem velocidade, batidas com barulho forte, chuva e som.',
     descricao: `Comandos e dicas de ${FAROL}, jogo de corrida grátis no navegador.`,
     capaTexto: `Cena do jogo ${FAROL}: um carro esportivo em uma estrada de serra à beira de um lago`,
+  },
+  'saltos-no-canion': {
+    categoria: 'Corrida', genero: 'Descida com manobras', peso: 0.5,
+    resumo: 'Desça um cânion de bicicleta, vendo tudo de dentro do capacete. Há três trilhas, com rampas, degraus e vãos enormes. Acerte manobras no ar e pouse reto para ganhar nota dos juízes.',
+    paraPais: 'É esporte radical. Quem erra o salto cai e rola no chão, sem sangue, e volta ao último ponto. Não há conversa com outras pessoas.',
+    sentidos: 'Tem altura, câmera que balança e som.',
+    descricao: `Comandos e manobras de ${CANION}, jogo de bicicleta grátis no navegador.`,
+    capaTexto: `Cena do jogo ${CANION}: um ciclista no ar, com as pedras vermelhas do cânion ao fundo`,
   },
 }
 
@@ -430,6 +439,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
     telas: {
       texto: 'Corra pela serra, passe os rivais e chegue sem bater.', pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>', recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'manual', nome: 'Marcha manual', ligada: false }, { id: 'fortes', nome: 'Rivais fortes na próxima', ligada: false }, { id: 'balanco', nome: 'Desfoque da velocidade', ligada: true }],
+    },
+  },
+  'saltos-no-canion': {
+    cor: '#3a1a12',
+    titulo: 'manobras de bicicleta',
+    busca: `${CANION} é um jogo grátis de bicicleta em 3D, direto no navegador. Desça o cânion, salte os vãos e acerte as manobras.`,
+    link: 'Desça o cânion de bicicleta e acerte as manobras. Grátis, no celular ou no computador.',
+    linkTexto: 'Um ciclista no ar, com as pedras vermelhas do cânion ao fundo',
+    capa: { nome: CANION, frase: 'Salte os vãos e impressione os juízes' },
+    dicas: ['Solte a manobra antes de tocar no chão.', 'Segure o embalo e solte na ponta da rampa.', 'Vãos grandes pedem a velocidade certa.', 'Misture manobras: repetir vale menos.'],
+    telas: {
+      texto: 'Desça o cânion, salte os vãos e acerte manobras no ar.',
+      pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'guia', nome: 'Piloto guia na frente', ligada: false }, { id: 'setas', nome: 'Setas e velocidade certa', ligada: true }, { id: 'balanco', nome: 'Câmera balança', ligada: true }],
     },
   },
 }

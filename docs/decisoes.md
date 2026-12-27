@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: em Saltos no Cânion, a trilha difícil vem com a meta mais baixa (#249)
+- **Decisão:** a trilha do dia segue uma ordem fixa (Colmeia, Lasca, Colmeia, Ventania), casada com as quatro metas. A Ventania sempre tem a menor.
+- **Motivo:** nas simulações, quem está começando faz 4.800 pontos na Colmeia e 1.100 na Ventania. Com a mesma meta, um dia seria fácil e outro quase impossível.
+- **Consequência:** quem mudar as metas em `jogos/cadastro.ts` precisa conferir `DO_DIA`, em `partida.ts`. O teste do jogo avisa se os dois saírem do passo.
+
 ## 2026-12-27: em Do Lago ao Farol, a estrada de 24 km vira seis trechos (#246)
 - **Decisão:** a corrida normal e o desafio do dia têm um trecho de 4 km, de uns 2 minutos. A viagem inteira e o passeio sem rivais, como no original, ficam na partida livre.
 - **Motivo:** a estrada inteira leva mais de 10 minutos, tempo demais para uma partida rápida.

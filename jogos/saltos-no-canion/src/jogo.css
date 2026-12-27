@@ -1,0 +1,96 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#3a1a12;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+#pausar{position:absolute;right:var(--d);top:var(--c);z-index:3;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.soma-agora{position:absolute;z-index:2;right:calc(var(--d) + 60px);top:var(--c);display:grid;align-content:center;min-height:48px;margin:0;padding:2px 12px;border-radius:12px;background:#0d0a14a6;font-size:13px;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums}
+#pontos{display:block;color:var(--ipe);font-size:22px;font-weight:800}
+.sem-pontos .soma-agora{display:none}
+#recado{position:absolute;z-index:2;left:50%;top:22%;width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14b8;color:var(--ipe);font-size:clamp(19px,2.4vw,28px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .25s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* escolha do percurso, do carro e do clima na abertura */
+#escolha{display:grid;gap:6px;margin:0 0 10px}
+#escolha:empty{display:none}
+#escolha>div{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:3px;border-radius:12px;background:#ffffff1f;color:#fff;text-align:center}
+#escolha button{display:grid;place-items:center;width:48px;height:46px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:#ffffff2e;color:inherit;cursor:pointer}
+#escolha svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#escolha>div p{margin:0;text-align:center;font-size:14px;line-height:1.25;text-wrap:balance}
+#escolha strong{display:block;font-size:18px;color:var(--ipe)}
+/* de onde vieram os pontos, no resultado */
+#soma{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;padding:0;list-style:none}
+#soma li{padding:6px 4px;border-radius:10px;background:#ffffff1f;font-size:13px;line-height:1.2;text-align:center}
+#soma b{display:block;color:var(--ipe);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+@media(max-height:430px){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
+@media(max-width:380px) and (orientation:portrait),(max-height:700px) and (orientation:portrait){#escolha{gap:4px;margin-bottom:6px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
+
+/* o painel da descida: o que vem a seguir, a velocidade certa e a manobra */
+#proximo{position:absolute;left:var(--e);top:var(--c);display:grid;gap:1px;max-width:min(46vw,320px);min-height:48px;padding:6px 12px;border-radius:12px;background:#0d0a14a6;line-height:1.2}
+#tipo{color:#ffffffc4;font-size:14px;font-variant-numeric:tabular-nums}
+#salto{font-size:20px;font-weight:800;letter-spacing:-.01em}
+#conselho{color:#9fe6d4;font-size:15px;font-weight:700}
+#conselho:empty{display:none}
+#proximo.freie #conselho{color:#ffb199}
+#davez{position:absolute;right:var(--d);top:calc(var(--c) + 54px);margin:0;padding:3px 10px;border-radius:9px;background:#0d0a1480;color:#ffffffd9;font-size:14px;font-weight:600}
+#davez:empty{display:none}
+#davez.feita{color:#9fe6d4}
+#velocidade{position:absolute;left:var(--e);bottom:var(--b);min-width:148px;padding:8px 12px;border-radius:12px;background:#0d0a14a6;color:#ffffffc4;font-size:14px;line-height:1.1;font-variant-numeric:tabular-nums}
+#kmh{color:#fff;font-size:34px;font-weight:800;letter-spacing:-.02em}
+#velocidade i{position:relative;display:block;height:6px;margin:6px 0;border-radius:3px;background:#ffffff33;overflow:hidden}
+#velocidade s,#velocidade u{position:absolute;top:0;bottom:0;text-decoration:none}
+#velocidade u{background:#9fe6d4}
+#velocidade s{inset:1px 0;border-radius:3px;background:var(--ipe);transform-origin:left;transform:scaleX(0)}
+#manobra{position:absolute;left:50%;bottom:19%;display:grid;gap:2px;width:max-content;max-width:calc(100% - 28px);margin:0;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums}
+#manobra strong{font-size:clamp(22px,3vw,36px);font-weight:850;line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 8px #0d0a14cc}
+#manobra span{color:#ffe08a;font-size:17px;font-weight:700}
+#manobra.clean span{color:#9fe6d4}
+#manobra.sketchy span{color:#ffb199}
+
+/* toque: virar com o polegar esquerdo; pedalar, frear e embalar com o direito. As manobras aparecem perto da rampa. */
+#toque{display:none}
+@media(pointer:coarse){#toque{display:block}}
+#toque button{position:absolute;display:grid;place-items:center;min-width:48px;height:48px;padding:0;border:2px solid #ffffff59;border-radius:16px;background:#0d0a147a;color:#fff;font:700 14px/1.05 Rubik,system-ui,sans-serif;text-shadow:none;pointer-events:auto;touch-action:none}
+#toque button.held{background:#fff;color:#1c0b28;border-color:#fff}
+#toque svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#guidao#guidao{left:var(--e);bottom:var(--b);display:flex;align-items:center;justify-content:space-between;width:min(43vw,230px);height:64px;padding:0 12px;border-radius:32px}
+#guidao#guidao.held{background:#0d0a147a;color:#fff}
+#guidao i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffffd9;transform:translateX(calc(var(--steer,0)*min(14vw,74px)));pointer-events:none}
+#no-chao button{bottom:var(--b);width:min(21vw,84px);height:64px}
+#no-chao button:last-child{right:var(--d);height:88px;border-color:#ffc933b3}
+#no-chao button:nth-child(2){right:calc(var(--d) + min(21vw,84px) + 8px)}
+#no-chao button:first-child{right:calc(var(--d) + min(21vw,84px) + 8px);bottom:calc(var(--b) + 72px);height:48px}
+#no-ar{position:absolute;right:var(--d);bottom:calc(var(--b) + 130px);display:grid;grid-template-columns:repeat(2,minmax(74px,auto));gap:8px;opacity:0;visibility:hidden;transition:opacity .15s}
+.voando #no-ar{opacity:1;visibility:visible}
+#no-ar button{position:static;padding:0 9px}
+#no-ar button:nth-child(5){grid-column:1/-1}
+#ver#ver{left:var(--e);top:calc(var(--c) + 92px)}
+@media(pointer:coarse){#velocidade{bottom:calc(var(--b) + 76px);min-width:112px;padding:6px 10px}#kmh{font-size:26px}#manobra{bottom:auto;top:31%}}
+@media(pointer:coarse) and (orientation:landscape){#manobra{top:42%}#no-ar{bottom:calc(var(--b) + 132px);grid-template-columns:repeat(4,auto)}#no-ar button:nth-child(5){grid-column:auto}#guidao#guidao{width:min(30vw,230px)}#guidao i{transform:translateX(calc(var(--steer,0)*min(9vw,74px)))}#no-chao button{width:84px}#no-chao button:nth-child(2){right:calc(var(--d) + 92px)}#no-chao button:first-child{right:calc(var(--d) + 92px)}#ver#ver{top:var(--c);left:calc(var(--e) + 330px)}}
+@media(orientation:portrait) and (max-width:645px){#proximo{max-width:calc(100vw - 210px)}#salto{font-size:17px}#tipo,#conselho{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#no-ar{transition:none}}
+/* quatro opcoes na pausa: no celular em pe, linhas mais justas para nao rolar */
+@media(max-width:645px) and (orientation:portrait){#pausa#pausa .p-lista>:is(button,a),#pausa#pausa .p-chave{min-height:44px;margin-bottom:0;padding-block:0}}
+@media(max-width:645px) and (orientation:portrait){#tela:has(#titulo.fim) :is(#roupa,#dica){display:none}#tela:has(#titulo.fim):not(.treinou) #treino{display:none}#tela:has(#titulo.fim) #escolha{gap:4px;margin-bottom:6px}#tela:has(#titulo.fim) #escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#tela:has(#titulo.fim) #escolha button{width:44px;height:44px}#tela:has(#titulo.fim) #escolha>div p{font-size:0}#tela:has(#titulo.fim) #escolha strong{font-size:16px}}
+/* em pe, a camera fica em cima da velocidade; em tela baixa, recado e manobra sobem para dar lugar aos botoes */
+@media(pointer:coarse) and (orientation:portrait){#ver#ver{top:auto;bottom:calc(var(--b) + 162px)}}
+@media(max-height:700px) and (orientation:portrait){#recado{top:calc(var(--c) + 90px);font-size:17px}#manobra{bottom:auto;top:calc(var(--c) + 146px);gap:0}#manobra strong{font-size:20px}#manobra span{font-size:15px}#velocidade{min-width:98px}#kmh{font-size:22px}#no-ar{grid-template-columns:repeat(2,minmax(68px,auto));gap:4px;bottom:calc(var(--b) + 126px)}#no-ar button{height:44px;padding:0 5px;font-size:13px}}
+/* deitado e baixo: as manobras ficam entre a barra e os pedais, e o recado da lugar ao nome da manobra */
+@media(max-height:700px) and (orientation:portrait),(max-height:480px){.mostra #recado{display:none}}
+@media(max-height:480px){#davez{right:auto;left:var(--e);top:calc(var(--c) + 76px)}#recado{top:calc(var(--c) + 58px);max-width:calc(100% - 380px);font-size:17px}#manobra{bottom:auto;top:calc(var(--c) + 56px);gap:0;max-width:calc(100% - 380px)}#manobra strong{font-size:18px}#manobra span{font-size:14px}}
+@media(max-height:480px) and (pointer:coarse){#proximo{max-width:min(36vw,320px)}#salto{font-size:17px}#manobra{top:calc(var(--c) + 56px)}#velocidade{min-width:98px;padding:4px 10px}#kmh{font-size:20px}#no-ar#no-ar{right:calc(var(--d) + 184px);bottom:var(--b);gap:6px}#ver#ver{left:calc(var(--e) + min(36vw,320px) + 8px)}}
+@media(max-height:480px) and (max-width:700px) and (pointer:coarse){#no-ar#no-ar{grid-template-columns:repeat(2,auto);gap:4px}#no-ar#no-ar button{height:44px;padding:0 4px;font-size:13px}#no-ar#no-ar button:nth-child(5){grid-column:1/-1}}
+@media(max-height:360px){#escolha #roupa{display:none}}

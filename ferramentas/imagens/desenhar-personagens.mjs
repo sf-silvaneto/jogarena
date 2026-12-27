@@ -59,6 +59,9 @@ const P = {
   // Do Lago ao Farol.
   'capacete-de-corrida': { contorno: '<path d="M100 18q72 0 74 78 0 40-14 62-6 10-22 10H62q-16 0-22-10-14-22-14-62 2-78 74-78z"/><path d="M54 200q2-30 30-34h32q28 4 30 34z"/>',
     dentro: forma('#1f3a4d', 'M54 200q2-30 30-34h32q28 4 30 34z') + forma('#f3f0e6', 'M100 18q72 0 74 78 0 40-14 62-6 10-22 10H62q-16 0-22-10-14-22-14-62 2-78 74-78z') + forma('#c8412f', 'M84 19q16-3 32 0l4 54H80z') + forma('#ffc933', 'M27 84q-2 18 2 36l12-4V80zM173 84q2 18-2 36l-12-4V80z') + forma('#23262b', 'M40 78q60-18 120 0 6 34-6 60H46q-12-26-6-60z') + forma('#ffe3cf', 'M50 88q50-14 100 0 3 24-6 42H56q-9-18-6-42z') + olhos(108, 24, 11) + linha('M66 92q8-5 16-1M118 91q8-4 16 1', '#6a4632', 5) + forma('#c8412f', 'M46 138h108q-2 16-16 30H62q-14-14-16-30z') + linha('M82 150h36M86 158h28', '#7d2419', 4) },
+  // Saltos no Cânion.
+  'piloto-do-canion': { contorno: '<path d="M100 14q70 0 76 66 2 26-8 46l4 26q-20 28-72 28t-72-28l4-26q-10-20-8-46 6-66 76-66z"/><path d="M52 200q4-26 30-28h36q26 2 30 28z"/>',
+    dentro: forma('#d8492f', 'M52 200q4-26 30-28h36q26 2 30 28z') + forma('#d8492f', 'M100 14q70 0 76 66 2 26-8 46H32q-10-20-8-46 6-66 76-66z') + forma('#23262b', 'M30 62q70-34 140 0l-8 14Q100 52 38 76z') + forma('#fff', 'M88 16q12-2 24 0l6 34q-18-3-36 0z') + forma('#2fc4b2', 'M34 122h132l6 30q-20 28-72 28t-72-28z') + forma('#ffd9b8', 'M40 80q60-22 120 0 4 22-4 46H44q-8-24-4-46z') + olhos(104, 24, 11) + linha('M64 88q9-6 18-1M118 87q9-5 18 1', '#5a3320', 5) + forma('#23262b', 'M70 146h60l-6 14H76z') + linha('M84 148v10M100 148v10M116 148v10', '#2fc4b2', 4) },
 };
 mkdirSync(pasta, { recursive: true });
 for (const [id, { contorno, dentro }] of Object.entries(P)) writeFileSync(join(pasta, `${id}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">${contorno}</g>${dentro}</svg>`);
