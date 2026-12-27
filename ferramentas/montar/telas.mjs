@@ -40,7 +40,7 @@ const abertura = j => {
     '      <button id="jogar" class="p-um" type="button">Jogar</button>',
     !j.fim && '      <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>',
     '      <button id="como-jogar" type="button">Como jogar</button>',
-    '      <a id="voltar" href="/">Voltar à Jogarena</a>',
+    '      <a id="voltar" href="/">Sair</a>',
     '    </div>',
     '    <div class="p-ajustes">',
     `      ${volume('-inicio')}`,
@@ -61,7 +61,7 @@ const fim = j => linhas(
   '      <button id="de-novo" class="p-um" type="button">Jogar de novo</button>',
   '      <button id="ver-replay" type="button">Ver o replay</button>',
   '      <a id="desafiar" target="_blank" rel="noopener">Desafiar no WhatsApp</a>',
-  '      <a id="fim-sair" href="/">Voltar à Jogarena</a>',
+  '      <a id="fim-sair" href="/">Sair</a>',
   '    </div>',
   '    <div class="p-pe"><p id="fim-tempo" hidden></p></div>',
   '  </div>',
@@ -80,7 +80,7 @@ const pausa = j => linhas(
   `    <button id="recomecar" type="button">${j.recomecar}</button>`,
   `    <button id="encerrar" type="button">${j.encerrar}</button>`,
   '    <button id="como-pausa" type="button">Como jogar</button>',
-  '    <a id="sair" href="/">Sair para a Jogarena</a>',
+  '    <a id="sair" href="/">Sair</a>',
   '  </div>',
   '  <div class="p-ajustes" role="group" aria-label="Opções">',
   `    ${volume()}`,
@@ -98,7 +98,7 @@ const tutorial = () => `<section id="tutorial" role="dialog" aria-labelledby="tt
     <dl id="tt-comandos" aria-label="Comandos"></dl>
     <p id="tt-mais">Na pausa há mais dicas.</p>
   </div>
-  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Voltar à Jogarena</a></div>
+  <div class="p-lista"><button id="tt-ok" class="p-um" type="button">Começar</button><a id="tt-sair" href="/">Sair</a></div>
 </div></section>`;
 
 /** Troca as marcas da pagina pelas telas do jogo. Falta de marca, ou marca repetida, para a montagem. */

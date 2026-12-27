@@ -47,7 +47,7 @@ O conteúdo delas fica em `ferramentas/montar/telas.mjs`, e o desenho, em `jogos
 
 ### Abertura (`#tela`)
 
-Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 0". Botões, nesta ordem: **Jogar**, Desafiar no WhatsApp (só com resultado), Como jogar, Voltar à Jogarena. O som pode ser mudado ali.
+Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 0". Botões, nesta ordem: **Jogar**, Desafiar no WhatsApp (só com resultado), Como jogar, Sair. O som pode ser mudado ali.
 
 ### Tutorial (`#tutorial`)
 
@@ -58,7 +58,7 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 
 ### Partida (`#hud`)
 
-- Placar, tempo ou progresso, e a meta do dia quando houver.
+- Placar, tempo ou progresso, e a meta do dia quando houver. Caixas em vidro escuro (`rgb(18 20 25 / .58)`), nunca brancas, e só o que se lê de relance.
 - Botão de pausa com 44 px ou mais, longe das bordas e sem encostar no placar em 320 px.
 - Setinha do mouse escondida (`esconderSeta`), menos em jogo que usa o mouse para escolher.
 - Aviso importante em `role="status"`.
@@ -71,7 +71,7 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 | 2 | Recomeçar | `recomecar` | |
 | 3 | Encerrar | `encerrar` | Troca para "Encerrar mesmo?" e só encerra no segundo toque. A pergunta fica até a pessoa ir para outro item |
 | 4 | Como jogar | `como-pausa` | Volta para a pausa ao fechar |
-| 5 | Sair para a Jogarena | `sair` | |
+| 5 | Sair | `sair` | |
 | 6 | Som de 0 a 100%, começando em 50% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
 | 7 | Tela cheia | `tela-cheia` | Já vem pronta. Some onde o navegador não permite, como no iPhone. Sair dela com Esc pausa a partida |
 | 8 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
@@ -85,7 +85,7 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 
 ### Resultado (`#tela` ou `#fim`)
 
-Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Voltar à Jogarena do outro. O recorde tem linha própria (`recorde`): "Novo recorde neste aparelho!" ou "Seu recorde". O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
+Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado; **Jogar de novo** (amarelo), Desafiar no WhatsApp e Sair do outro. O recorde tem linha própria (`recorde`): "Novo recorde neste aparelho!" ou "Seu recorde". O ranking só aparece no desafio de hoje. Cabe no computador sem rolar.
 
 ### Quando algo dá errado
 
@@ -321,7 +321,7 @@ Também precisam de atenção, mas o teste não cobra um por um:
 | --- | --- |
 | O visual do original foi trocado sem mostrar ao dono, e o jogo virou outro | Mostrar antes e depois, na prévia |
 | Nome do original ficou em uma placa da pista e nas imagens de link | Procurar o nome antigo em textos, texturas e imagens |
-| "Voltar à Jogarena" aparecia atrás do tutorial, sem funcionar | Testar a saída em toda tela |
+| "Sair" aparecia atrás do tutorial, sem funcionar | Testar a saída em toda tela |
 | O painel novo cobriu a estrada, e não dava mais para clicar nela | Testar o clique no cenário depois de mexer em telas |
 | O placar encostou no botão de pausa em celular estreito | Conferir em 320 px sempre que mudar letra ou nome |
 | A meta do dia sumia quando a partida começava | Meta também no placar e na pausa |

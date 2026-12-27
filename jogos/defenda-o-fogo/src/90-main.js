@@ -203,6 +203,6 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.classList.add('falhou'), ld.querySelector('div').innerHTML = '<h2>O jogo não abriu</h2><p>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</p><a href="/">Voltar à Jogarena</a>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.classList.add('falhou'), ld.querySelector('div').innerHTML = '<h2>O jogo não abriu</h2><p>Este aparelho não conseguiu mostrar o jogo. Atualize o navegador ou tente em outro aparelho.</p><a href="/">Sair</a>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));

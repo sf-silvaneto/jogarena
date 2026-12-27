@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: placar de corrida escuro e botão "Sair" (#232)
+- **Decisão:** o placar do Desenhe e Corra usa vidro escuro e mostra só o que se lê de relance. Em todos os jogos, o botão de sair diz só "Sair".
+- **Motivo:** o dono achou o placar "todo brancão" e "Sair para a Jogarena" feio.
+- **Consequência:** a folha de desenhar continua sendo papel branco, porque é a ideia do jogo. O placar de jogo novo segue o vidro escuro.
+
 ## 2026-12-27: a mesma nitidez nos outros jogos (#230)
 - **Decisão:** Drift na Serra, Samurai, Resgate, Desenhe e Axolote seguem a regra da #228. Voo na Costa e Defenda o Fogo ficam como estavam.
 - **Motivo:** o dono pediu para levar a melhoria aos demais, sem esperar o teste em aparelho. O Voo já desenhava 62% da tela, e o Defenda o Fogo tem pontos grandes de propósito.

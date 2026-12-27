@@ -35,7 +35,7 @@ export async function conferirAbertura(p, exigir, jogo) {
 export async function conferirMenu(p, pausado, exigir) {
   exigir((await seta(p)).every(c => c === 'none'), 'a setinha do mouse aparece durante a partida');
   await p.keyboard.press('Escape'); await p.locator('#pausa').waitFor({ timeout: 5000 }).catch(() => { throw new Error('Esc nao abre o menu de pausa'); });
-  let m = await lerMenu(p); exigir(await pausado() && m.ids === ORDEM && m.saida === 'Sair para a Jogarena' && m.foco === 'continuar', 'menu de pausa diferente dos outros jogos: ' + JSON.stringify(m));
+  let m = await lerMenu(p); exigir(await pausado() && m.ids === ORDEM && m.saida === 'Sair' && m.foco === 'continuar', 'menu de pausa diferente dos outros jogos: ' + JSON.stringify(m));
   exigir(!(await seta(p)).includes('none'), 'a setinha do mouse nao volta no menu');
   await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); m = await lerMenu(p); exigir(m.foco === 'encerrar', 'as setas nao andam no menu: ' + m.foco);
   await p.keyboard.press('Enter'); exigir(await pausado() && await p.textContent('#encerrar') === 'Encerrar mesmo?', 'encerrar nao perguntou antes');

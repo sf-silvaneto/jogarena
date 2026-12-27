@@ -86,6 +86,7 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-27 | #232 | O morro passava até 20 cm acima da estrada perto do metro 1.170; agora o terreno desce onde encosta na pista, e um teste confere a volta inteira |
 | 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844), com bordas suaves; a nitidez fica lembrada pelo aparelho |
 | 2026-12-27 | #220 | A camada larga do terreno cobria a estrada em uma das sete largadas. O relógio só corre depois que a pessoa acelera |
 | 2026-12-26 | #156 | Aviso de movimento antes de jogar e menos movimento pelo site. Pasta e endereço com o nome atual |

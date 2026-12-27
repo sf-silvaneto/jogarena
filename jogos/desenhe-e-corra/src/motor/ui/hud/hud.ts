@@ -1,9 +1,9 @@
 import type { CarRace, CarView, PathSample, RaceEvent, RacePhase, Track } from '../../contracts';
-import { CueIcon, h, loadFonts, type Cue } from './dom';
-import { drawGraphite, fitLine, roadHalf, worldFit, type Fit } from './drawing';
+import { CueIcon, h, loadFonts } from './dom';
+import { fitLine, worldFit, type Fit } from './drawing';
 import { fmtGap, fmtLap, safeColour } from './format';
 import { Coach, MessageQueue, type Msg, type Tone } from './messages';
-import { INK, paintPaper } from './pencil';
+import { INK } from './pencil';
 
 /** What the HUD reads each frame. `Race` from src/race satisfies it as it is. */
 export interface HudSource { phase: RacePhase; time: number; state: readonly CarRace[]; views: readonly CarView[] }
@@ -42,9 +42,9 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
   const compactMq = matchMedia('(max-height: 479px), (max-width: 899px), (pointer: coarse)');
   let compact = compactMq.matches, mode: HudMode = 'full', shown = false;
 
-  // ---- running order
-  const lapText = new Text(h('span', 'pph-lapno')), list = h('div', 'pph-rows');
-  const order = h('section', 'pph-order slip', h('header', '', lapText.el), list); order.setAttribute('aria-label', 'Classificação');
+  // ---- running order: your place first, then who is just ahead and just behind
+  const posBig = new Text(h('b', 'pph-place')), posOf = new Text(h('span', 'pph-k')), lapText = new Text(h('span', 'pph-lapno')), list = h('div', 'pph-rows');
+  const order = h('section', 'pph-order slip', h('header', '', posBig.el, h('div', '', lapText.el, posOf.el)), list); order.setAttribute('aria-label', 'Classificação');
   const rows = new Map<number, Row>(); let sorted: CarRace[] = [];
   const makeRow = (c: CarRace): Row => {
     const bar = h('i', 'pph-bar'); if (!c.isPlayer) bar.style.background = safeColour(c.colour);
@@ -52,17 +52,11 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
     const el = h('div', 'pph-row' + (c.isPlayer ? ' is-you' : ''), pos.el, bar, h('span', 'pph-code', c.code), gap.el);
     list.append(el); const r: Row = { el, pos, gap, idx: -1, shown: true }; rows.set(c.id, r); return r;
   };
-  // position on its own, for minimal mode
-  const posBig = new Text(h('b', 't-figure')), posOf = new Text(h('span', 't-timing'));
-  const posSlip = h('section', 'pph-posn slip', posBig.el, posOf.el);
-
   // ---- lap slip
-  const cur = new Text(h('div', 'pph-cur')), last = new Text(h('span', '')), best = new Text(h('span', '')), beat = new Text(h('span', '')), delta = new Text(h('span', 'pph-delta'));
-  const lastCue = new CueIcon(), lastRow = h('div', 'pph-line', h('span', 'pph-k', 'Última'), lastCue.el, last.el);
-  const beatRow = h('div', 'pph-line pph-beat', h('span', 'pph-k', 'Meta'), delta.el, beat.el); beatRow.hidden = !opts.meta; beat.set(opts.meta ?? '');
-  const pts = new Text(h('span', '')), ptsRow = h('div', 'pph-line pph-beat', h('span', 'pph-k', 'Pontos'), pts.el); ptsRow.hidden = !opts.pontos;
-  const cells = [0, 1, 2].map(i => { const icon = new CueIcon(), t = new Text(h('span', 'pph-sv')); const el = h('div', 'pph-cell', h('span', 'pph-k', 'S' + (i + 1)), icon.el, t.el); return { el, icon, t }; });
-  const lapSlip = h('section', 'pph-lap slip', cur.el, lastRow, h('div', 'pph-line', h('span', 'pph-k', 'Melhor'), best.el), ptsRow, beatRow, h('div', 'pph-cells', ...cells.map(c => c.el)));
+  const cur = new Text(h('div', 'pph-cur')), best = new Text(h('span', '')), delta = new Text(h('span', 'pph-delta')), pts = new Text(h('span', ''));
+  const line = (k: string, ...v: HTMLElement[]) => h('div', 'pph-line', h('span', 'pph-k', k), ...v);
+  const bestRow = line('Melhor', delta.el, best.el), ptsRow = line('Pontos', pts.el), beatRow = line('Meta', h('span', '', opts.meta ?? '')); bestRow.hidden = true; ptsRow.hidden = !opts.pontos; beatRow.hidden = !opts.meta; ptsRow.classList.add('pph-pts'); beatRow.classList.add('pph-goal');
+  const lapSlip = h('section', 'pph-lap slip', cur.el, ptsRow, beatRow, bestRow);
   lapSlip.setAttribute('aria-label', 'Tempos de volta');
   // time at distance on the challenge lap, every 10 m
   const ref = refTable(opts.challenge, track.length);
@@ -71,18 +65,20 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
   const mapBase = h('canvas'), mapDots = h('canvas'), map = h('section', 'pph-map slip', mapBase, mapDots);
   map.setAttribute('aria-label', 'Mapa da pista'); let mapFit: Fit = { k: 1, ox: 0, oy: 0 }, mg: CanvasRenderingContext2D, mu = 1;
   function layoutMap() {
-    const long = compact ? 112 : 200, pad = compact ? 12 : 18, xs = track.sheetLine.map(p => p[0]), ys = track.sheetLine.map(p => p[1]);
+    const long = compact ? 92 : 168, pad = compact ? 8 : 12, xs = track.sheetLine.map(p => p[0]), ys = track.sheetLine.map(p => p[1]);
     const w0 = Math.max(...xs) - Math.min(...xs), h0 = Math.max(...ys) - Math.min(...ys), k = (long - 2 * pad) / Math.max(w0, h0);
     // never a sliver: the short side keeps at least 40% of the long one
     const W = Math.round(Math.max(long * .4, w0 * k + 2 * pad)), H = Math.round(Math.max(long * .4, h0 * k + 2 * pad));
     for (const c of [mapBase, mapDots]) { c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px'; }
     map.style.width = W + 'px'; map.style.height = H + 'px';
-    const g = mapBase.getContext('2d')!; paintPaper(g, 0, 0, W * dpr, H * dpr, dpr);
+    const g = mapBase.getContext('2d')!;
     const f = fitLine(track.sheetLine, { x: pad * dpr, y: pad * dpr, w: (W - 2 * pad) * dpr, h: (H - 2 * pad) * dpr });
-    drawGraphite(g, track.sheetLine, f, Math.min(roadHalf(track.sheet, f, dpr), 1.9 * dpr), .82);
+    // a light line with a dark edge: reads over sky, grass and asphalt without a panel behind it
+    g.lineJoin = g.lineCap = 'round'; g.beginPath(); track.sheetLine.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * f.k + f.ox, y * f.k + f.oy)); g.closePath();
+    for (const [w, c] of [[6, 'rgb(14 16 20 / .55)'], [3, '#fff']] as const) { g.lineWidth = w * dpr; g.strokeStyle = c; g.stroke(); }
     mapFit = worldFit(track.sheet, f);
     const x = track.x[0] * mapFit.k + mapFit.ox, y = track.z[0] * mapFit.k + mapFit.oy, L = 7 * dpr;
-    g.strokeStyle = INK.graphite; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(x + track.tz[0] * L, y - track.tx[0] * L); g.lineTo(x - track.tz[0] * L, y + track.tx[0] * L); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(x + track.tz[0] * L, y - track.tx[0] * L); g.lineTo(x - track.tz[0] * L, y + track.tx[0] * L); g.stroke();
     mg = mapDots.getContext('2d')!; mu = dpr;
   }
   const TAU = Math.PI * 2;
@@ -91,34 +87,26 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
     const g = mg, v = src.views; g.clearRect(0, 0, mapDots.width, mapDots.height);
     for (let pass = 0; pass < 2; pass++) for (let i = 0; i < v.length; i++) {
       const c = v[i]; if (c.isPlayer !== (pass === 1)) continue;
-      const x = c.pos.x * mapFit.k + mapFit.ox, y = c.pos.z * mapFit.k + mapFit.oy, r = (pass ? 6 : 4) * mu * (compact ? .8 : 1);
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r + 1.5 * mu, 0, TAU); g.fill();
+      const x = c.pos.x * mapFit.k + mapFit.ox, y = c.pos.z * mapFit.k + mapFit.oy, r = (pass ? 5.5 : 3) * mu * (compact ? .8 : 1);
+      g.fillStyle = pass ? '#fff' : 'rgb(14 16 20 / .8)'; g.beginPath(); g.arc(x, y, r + 1.5 * mu, 0, TAU); g.fill();
       g.fillStyle = pass ? INK.red : colours[c.id] ?? INK.graphite2; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
     }
   }
 
-  // ---- speed slip: numbers are text, the strip and bars are one small canvas
-  const speed = new Text(h('b', 'pph-kmh')), gear = new Text(h('b', 'pph-gear')), dial = h('canvas', 'pph-dial'), bars = h('canvas', 'pph-bars');
-  const speedSlip = h('section', 'pph-speed slip', dial, h('div', 'pph-nums', speed.el, h('div', 'pph-side', gear.el, h('span', 'pph-k', 'km/h'))),
-    h('div', 'pph-pedals', h('span', 'pph-k', 'A'), h('span', 'pph-k', 'F'), bars));
+  // ---- speed: numbers are text, the rev strip is one small canvas
+  const speed = new Text(h('b', 'pph-kmh')), gear = new Text(h('b', 'pph-gear')), dial = h('canvas', 'pph-dial');
+  const speedSlip = h('section', 'pph-speed slip', dial, h('div', 'pph-nums', gear.el, speed.el, h('span', 'pph-k', 'km/h')));
   speedSlip.setAttribute('aria-label', 'Velocidade');
-  let dg: CanvasRenderingContext2D, bg: CanvasRenderingContext2D, dw = 0, bw = 0, lit = -1, thr = -1, brk = -1;
+  let dg: CanvasRenderingContext2D, dw = 0, lit = -1;
   function layoutDial() {
-    dw = (compact ? 120 : 176) * dpr; dial.width = dw; dial.height = 10 * dpr; dg = dial.getContext('2d')!;
-    bw = (compact ? 84 : 128) * dpr; bars.width = bw; bars.height = 26 * dpr; bg = bars.getContext('2d')!; lit = thr = brk = -1;
+    dw = (compact ? 120 : 176) * dpr; dial.width = dw; dial.height = 6 * dpr; dg = dial.getContext('2d')!; lit = -1;
   }
   function drawDial(v: CarView) {
     const red = v.rpm >= shiftRpm ? 1 : 0, n = Math.max(0, Math.min(9, Math.floor((v.rpm - 6500) / (shiftRpm - 6500) * 9.999))), l = red ? 12 : n;
     if (l !== lit) {
-      lit = l; const g = dg, gap = 2 * dpr, w = (dw - 11 * gap) / 12; g.clearRect(0, 0, dw, 10 * dpr);
-      for (let i = 0; i < 12; i++) { g.globalAlpha = i < l ? 1 : .16; g.fillStyle = i > 8 && red ? INK.red : INK.graphite; g.fillRect(i * (w + gap), 0, w, 10 * dpr); }
+      lit = l; const g = dg, gap = 2 * dpr, w = (dw - 11 * gap) / 12; g.clearRect(0, 0, dw, 6 * dpr);
+      for (let i = 0; i < 12; i++) { g.globalAlpha = i < l ? 1 : .28; g.fillStyle = red ? '#ff5148' : '#fff'; g.fillRect(i * (w + gap), 0, w, 6 * dpr); }
       g.globalAlpha = 1;
-    }
-    const a = Math.round(v.throttle * bw), b = Math.round(v.brake * bw);
-    if (a !== thr || b !== brk) {
-      thr = a; brk = b; const g = bg, t = 6 * dpr; g.clearRect(0, 0, bw, 26 * dpr);
-      g.fillStyle = INK.graphite; g.globalAlpha = .16; g.fillRect(0, 2 * dpr, bw, t); g.fillRect(0, 18 * dpr, bw, t);
-      g.globalAlpha = 1; g.fillRect(0, 2 * dpr, a, t); g.fillStyle = INK.graphite2; g.fillRect(0, 18 * dpr, b, t);
     }
   }
 
@@ -127,7 +115,7 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
   msg.dataset.tone = 'plain';
   const live = h('div', 'sr-only'); live.setAttribute('aria-live', 'polite'); let say = '', sayT = 0;
 
-  const clip = h('div', 'pph-slips', order, posSlip, map, lapSlip, speedSlip);
+  const clip = h('div', 'pph-slips', order, map, lapSlip, speedSlip);
   root.append(clip, msg, live); parent.append(root);
   layoutMap(); layoutDial(); loadFonts();
 
@@ -135,7 +123,7 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
   compactMq.addEventListener('change', onCompact);
   root.classList.toggle('is-compact', compact);
 
-  let tText = 1, tSpeed = 1, tDelta = 1, lastPos = 0, deleted = false; const coach = new Coach(knowsSteering());
+  let tText = 1, tSpeed = 1, tDelta = 1, lastPos = 0; const coach = new Coach(knowsSteering());
   const byPos = (a: CarRace, b: CarRace) => a.pos - b.pos;
 
   function updateTiming(src: HudSource) {
@@ -145,19 +133,19 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
     const running = src.phase === 'racing' || src.phase === 'finished', n = sorted.length;
     let me = 0; for (let i = 0; i < n; i++) if (sorted[i].id === playerId) me = i;
     const p = sorted[me]; if (!p) return;
-    const visible = compact ? Math.min(3, n) : n, first = compact ? Math.max(0, Math.min(me - 1, n - visible)) : 0;
+    const visible = Math.min(3, n), first = Math.max(0, Math.min(me - 1, n - visible));
     for (let i = 0; i < n; i++) {
       const c = sorted[i], r = rows.get(c.id)!, slot = i - first, on = slot >= 0 && slot < visible;
       if (r.idx !== slot) { r.el.style.transform = `translateY(${Math.max(-1, Math.min(visible, slot)) * ROW}px)`; r.idx = slot; }
       if (r.shown !== on) { r.el.style.opacity = on ? '' : '0'; r.shown = on; }
       r.pos.set(INTS[i + 1]);
-      r.gap.set(!running ? '' : compact ? (i === me ? '' : fmtGap(c.gap - p.gap, 1)) : i === 0 || c.gap < .05 ? '' : fmtGap(c.gap, 1));
+      r.gap.set(!running || i === me ? '' : fmtGap(c.gap - p.gap, 1));
     }
     list.style.height !== visible * ROW + 'px' && (list.style.height = visible * ROW + 'px');
-    lapText.set(`Volta ${Math.max(1, Math.min(laps, p.lap))} de ${laps}`);
+    lapText.set(`Volta ${Math.max(1, Math.min(laps, p.lap))}/${laps}`);
     posBig.set((me + 1) + 'º'); posOf.set('de ' + n);
     cur.set(running && !p.finished ? fmtLap(Math.max(.001, p.lapTime)) : p.finished ? fmtLap(p.lastLap) : '0:00,000');
-    last.set(fmtLap(p.lastLap)); best.set(fmtLap(p.bestLap));
+    bestRow.hidden = !(p.bestLap > 0 && isFinite(p.bestLap)); if (!bestRow.hidden) best.set(fmtLap(p.bestLap));
     if (running && src.time > 3 && me + 1 !== lastPos && lastPos) say = `Você está em ${me + 1}º lugar.`;
     lastPos = me + 1; if (opts.pontos) pts.set(opts.pontos().toLocaleString('pt-BR'));
   }
@@ -190,14 +178,8 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
     },
     event(e) {
       switch (e.t) {
-        case 'sector': {
-          if (e.car !== playerId) return;
-          if (e.index === 0) for (const c of cells) { c.el.dataset.cue = ''; c.icon.set(''); c.t.set(''); }
-          const c = cells[e.index]; c.el.dataset.cue = e.cue; c.icon.set(e.cue); c.t.set(e.time.toFixed(1).replace('.', ',')); return;
-        }
         case 'lap': {
           if (e.car === playerId) {
-            const cue: Cue | '' = e.valid ? e.cue : ''; deleted = !e.valid; lastRow.dataset.cue = cue; lastRow.classList.toggle('is-void', deleted); lastCue.set(cue);
             cur.el.classList.remove('is-void'); tText = 1; say = e.valid ? `Tempo da volta: ${fmtLap(e.time)}.` : 'Volta anulada.';
             if (e.valid && e.cue === 'best') mq.push('Melhor volta da corrida', 'best');
           } return;

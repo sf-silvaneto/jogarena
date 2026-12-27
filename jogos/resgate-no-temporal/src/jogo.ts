@@ -45,7 +45,7 @@ const relogio = (s: number) => { const t = Math.ceil(s); return `${Math.floor(t 
 
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
-  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 function comecar() {

@@ -8,7 +8,7 @@ import { criarEfeitos } from './efeitos.ts';
 import { criarMundo } from './mundo.ts';
 import { circuit, driftAngle, Lap } from './nucleo/competition.ts';
 import { drive, nitroCooldown, nitroDuration, slip, spawn, step, type Car, type Input } from './nucleo/driving.ts';
-import { at, clamp, frame, length, meters, smooth, wrap } from './nucleo/map.ts';
+import { at, clamp, frame, length, meters, roadProfile, smooth, wrap } from './nucleo/map.ts';
 import { estilos, piloto } from './nucleo/piloto.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { ligarSom, passoNoVolume } from '../../comum/som-geral.ts';
@@ -39,7 +39,7 @@ const DIA = Math.min(99999, Math.max(0, Math.floor(Number(HASH.get('dia'))) || 0
 document.documentElement.dataset.abriu = '1'; // ver ferramentas/montar/aviso-de-carga.mjs
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
-  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 function comecar() {
@@ -292,6 +292,12 @@ function comecar() {
       const raio = new T.Raycaster(), ruins: number[] = [], volta0 = fase; fase = 'corrida';
       for (let s = 0; s < length; s += cada) { zerar(s); carro.atualizar(car, 0); camera(car, 0, true); cena.updateMatrixWorld(); const m = new T.Vector3(car.x, carro.raiz.position.y + 1, car.z), d = m.distanceTo(olho); raio.set(olho, m.sub(olho).normalize()); raio.far = d - .5; if (raio.intersectObjects(mundo.terrenos, false).length) ruins.push(Math.round(s)); }
       fase = volta0; zerar(0); return ruins;
+    },
+    /** Lugares da volta em que o morro passa por cima da estrada, em metros. */
+    morroNaPista(cada: number) {
+      const raio = new T.Raycaster(), baixo = new T.Vector3(0, -1, 0), de = new T.Vector3(), ruins: number[] = []; cena.updateMatrixWorld();
+      for (let s = 0; s < length; s += cada) { const { p, right } = frame(s); for (let l = -7; l <= 7; l += 2) { raio.set(de.set(p.x + right.x * l, p.y + 60, p.z + right.z * l), baixo); const t = raio.intersectObjects(mundo.terrenos, false)[0]; if (t && t.point.y > p.y + roadProfile(wrap(s), l) + .01) { ruins.push(Math.round(s)); break; } } }
+      return ruins;
     },
     /** Sem piloto e sem comando: o carro para. */
     solto() { cmd.entrada = () => ({ steer: 0, throttle: 0, brake: 0, nitro: false, handbrake: false }); },

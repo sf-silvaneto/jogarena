@@ -37,7 +37,7 @@ const relogio = (s: number) => { const t = Math.floor(s); return `${Math.floor(t
 
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
-  h.textContent = motivo; a.href = '/'; a.textContent = 'Voltar à Jogarena'; c.querySelector('div')!.replaceChildren(h, a);
+  h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
 const carga = $('carga'), fracao = (f: number) => { carga.style.setProperty('--ready', String(f)); const p = carga.querySelector('.c-parte'); if (p) p.textContent = Math.round(f * 100) + '%'; };

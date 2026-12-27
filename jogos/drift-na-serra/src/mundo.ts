@@ -60,6 +60,15 @@ export function criarMundo(): Mundo {
       const x = x0 + i * passo, z = z0 + j * passo, r = nearby(x, z), d = r.d;
       ds[i * nz + j] = d; h[i * nz + j] = ground(x, z, r) - baixar - (larga && x > -80 && x < 1456 && z > -50 && z < 934 ? 60 : 0) - .9 * (1 - smooth(d, 5.5, 8.6)) * vergeFade(r.s);
     }
+    // A malha e mais larga que a estrada: entre dois pontos, o morro podia passar por cima dela. Onde encosta, desce.
+    for (let volta = 0; volta < 3; volta++) for (let s = 0; s < length; s += 1.5) {
+      const { p, right } = frame(s);
+      for (let l = -8.4; l <= 8.5; l += 1.2) {
+        const a = (p.x + right.x * l - x0) / passo, b = (p.z + right.z * l - z0) / passo, i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j; if (i < 0 || j < 0 || i >= nx - 1 || j >= nz - 1) continue;
+        const k = i * nz + j, c = u + v <= 1 ? k : k + nz + 1, y = u + v <= 1 ? h[k] + (h[k + nz] - h[k]) * u + (h[k + 1] - h[k]) * v : h[c] + (h[k + 1] - h[c]) * (1 - u) + (h[k + nz] - h[c]) * (1 - v), sobra = y - (p.y + roadProfile(wrap(s), l) - .05);
+        if (sobra > 0) for (const q of [c, k + 1, k + nz]) h[q] -= sobra;
+      }
+    }
     const parte = 32;
     for (let a = 0; a < nx - 1; a += parte) for (let b = 0; b < nz - 1; b += parte) {
       const n = Math.min(parte, nx - 1 - a) + 1, m = Math.min(parte, nz - 1 - b) + 1;
