@@ -69,11 +69,16 @@ O GitHub roda só o que a mudança alcança:
 | --- | --- |
 | Documentos ou imagens de divulgação | A base: tipos, servidor, cartas, documentos, regras e o molde |
 | Um jogo | A base, os testes e o tutorial desse jogo e o site |
+| `testar.mjs`, que roda as partes | A base |
 | Entrada de um jogo novo | A base, os testes e o tutorial dele, o site e o Defenda o Fogo, que guarda uma cópia da lista de jogos |
 | Site ou servidor | A base e o site |
 | O que todos os jogos usam (`jogos/comum/`, cadastro, telas, pacotes), sem ser a entrada de um jogo novo, ou um arquivo que nenhuma regra conhece | Tudo |
 
-As regras ficam em `partesDe`, em `partes.mjs`. Na dúvida, roda tudo. O teste `fluxo` confere que nenhuma prova fica de fora e que nenhum jogo usa código de outro.
+Cada jogo é uma parte só, com todas as provas dele juntas. Um jogo muito pesado, que passe de uns 12 minutos no GitHub sem placa de vídeo, vira duas partes (ex.: `'moto-a-mil 0,1,7'` e `'moto-a-mil 2,4,5,6,8+'`); cada parte tem até 25 minutos no GitHub.
+
+As regras ficam em `partesDe`, em `partes.mjs`. Na dúvida, roda tudo. O teste `fluxo` confere que nenhuma prova fica de fora e que nenhum jogo usa código de outro. A lista de tipos e a de jogos para rodar tudo saem de `IDS`, em `jogos/cadastro.ts`: jogo novo no cadastro já entra sozinho.
+
+`jogos/comum/missoes.ts` só acrescenta a missão do jogo novo: mexe nele junto com a entrada de um jogo, que a escolha fica a dos jogos novos.
 
 `npm install` liga a conferência do commit. As branches antigas, sem número, não precisam ser renomeadas. Os PRs do Dependabot, que atualizam pacotes, não precisam de tarefa.
 

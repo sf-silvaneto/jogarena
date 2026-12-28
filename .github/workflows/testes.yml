@@ -41,7 +41,8 @@ jobs:
     name: parte (${{ matrix.parte }})
     needs: escolher
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Um jogo inteiro (todas as provas) roda sozinho numa parte: sem placa de video, os mais pesados levam uns 12 minutos.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:

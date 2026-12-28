@@ -23,53 +23,37 @@ export const PARTES = {
   'tutorial-4': ['tutorial 12,13'],
   'tutorial-5': ['tutorial 14,15,16,17'],
   'tutorial-6': ['tutorial 18+'],
+  // Um jogo, uma parte: todas as provas dele juntas. So um jogo pesado, que passe de uns 12 minutos no GitHub sem placa de video, vira duas partes (ex.: 'moto-a-mil 0,1,7' e 'moto-a-mil 2,4,5,6,8+'). Cada parte tem ate 25 minutos no GitHub.
   fogo: ['defenda-o-fogo'],
   serra: ['drift-na-serra'],
   lago: ['drift-no-lago'],
-  'temporal-1': ['resgate-no-temporal 0,1,2,3'],
-  'temporal-2': ['resgate-no-temporal 4,6,7'],
-  'temporal-3': ['resgate-no-temporal 5,8+'],
-  'desenhe-1': ['desenhe-e-corra 0,1,2,6'],
-  'desenhe-2': ['desenhe-e-corra 3,4,7'],
-  'desenhe-3': ['desenhe-e-corra 5,8+'],
+  temporal: ['resgate-no-temporal'],
+  desenhe: ['desenhe-e-corra'],
   samurai: ['samurai-saltador'],
   voo: ['voo-na-costa'],
   axolote: ['axolote-na-tinta'],
-  'bike-1': ['bike-na-ladeira 0,1,3,7'],
-  'bike-2': ['bike-na-ladeira 2,4,5,6,8+'],
-  'rasante-1': ['rasante-na-montanha 0,1,3,7'],
-  'rasante-2': ['rasante-na-montanha 2,4,5,6,8+'],
-  'neve-1': ['manobras-na-neve 0,1,3,7'],
-  'neve-2': ['manobras-na-neve 2,4,5,6,8+'],
-  'kart-1': ['kart-dos-bichos 0,1,3,7'],
-  'kart-2': ['kart-dos-bichos 2,4,5,6,8+'],
-  'rali-1': ['rali-na-chuva 0,1,3,7'],
-  'rali-2': ['rali-na-chuva 2,4,5,6,8+'],
-  'robos-1': ['robos-no-subsolo 0,1,3,7'],
-  'robos-2': ['robos-no-subsolo 2,4,5,6,8+'],
-  'farol-1': ['do-lago-ao-farol 0,1,3,7'],
-  'farol-2': ['do-lago-ao-farol 2,4,5,6,8+'],
-  'canion-1': ['saltos-no-canion 0,1,3,7'],
-  'canion-2': ['saltos-no-canion 2,4,5,6,8+'],
-  'duelo-1': ['duelo-de-dragoes 0,1,3,7'],
-  'duelo-2': ['duelo-de-dragoes 2,4,5,6,8+'],
-  'ilha-1': ['vida-na-ilha 0,1,3,7'],
-  'ilha-2': ['vida-na-ilha 2,4,5,6,8+'],
-  'mar-1': ['pesca-em-alto-mar 0,1,3,7'],
-  'mar-2': ['pesca-em-alto-mar 2,4,5,6,8+'],
-  'moto-1': ['moto-a-mil 0,1,7'],
-  'moto-2': ['moto-a-mil 2,4,5'],
-  'moto-3': ['moto-a-mil 3,6,8+'],
+  bike: ['bike-na-ladeira'],
+  rasante: ['rasante-na-montanha'],
+  neve: ['manobras-na-neve'],
+  kart: ['kart-dos-bichos'],
+  rali: ['rali-na-chuva'],
+  robos: ['robos-no-subsolo'],
+  farol: ['do-lago-ao-farol'],
+  canion: ['saltos-no-canion'],
+  duelo: ['duelo-de-dragoes'],
+  ilha: ['vida-na-ilha'],
+  mar: ['pesca-em-alto-mar'],
+  moto: ['moto-a-mil'],
 };
 const TODAS = Object.keys(PARTES), doTeste = nome => TODAS.filter(k => PARTES[k].some(n => n.split(' ')[0] === nome));
 
 // So escrita, imagens de divulgacao e scripts que nenhuma partida usa: basta a base, que roda sempre.
-const SO_BASE = [/^docs\//, /^[^/]+\.md$/, /^LICENSE$/, /^\.githooks\//, /^\.github\/(?!workflows\/testes\.yml)/, /^ferramentas\/(imagens|molde)\//, /^ferramentas\/[a-z-]*(originais|fluxo|novo-jogo|falta|dia)\.mjs$/];
+const SO_BASE = [/^docs\//, /^[^/]+\.md$/, /^LICENSE$/, /^\.githooks\//, /^\.github\/(?!workflows\/testes\.yml)/, /^ferramentas\/(imagens|molde)\//, /^ferramentas\/[a-z-]*(originais|fluxo|novo-jogo|falta|dia)\.mjs$/, /^ferramentas\/testar\/partes\.mjs$/, /^ferramentas\/testar\/testar\.mjs$/];
 // O portal, o servidor e o que e publicado junto. Nenhum jogo importa daqui; testar-fluxo.mjs confere.
 const SO_SITE = [/^site\//, /^servidor\//, /^functions\//, /^public\/(?!jogar\/)/, /^ferramentas\/montar\/construir-site\.mjs$/];
 
 // Onde um jogo novo so acrescenta o nome, as cartas e os textos dele. Os outros jogos nao mudam: basta o site e o Defenda o Fogo, que guarda uma copia da lista.
-const LISTAS = ['jogos/cadastro.ts', 'jogos/tutoriais.json', 'jogos/comum/album.ts', 'jogos/comum/avatar.ts', 'jogos/comum/conforto.ts', 'package.json', 'public/jogar/defenda-o-fogo/index.html', 'ferramentas/testar/partes.mjs', 'ferramentas/testar/testar.mjs', 'ferramentas/testar/testar-tutorial.mjs'];
+const LISTAS = ['jogos/cadastro.ts', 'jogos/tutoriais.json', 'jogos/comum/album.ts', 'jogos/comum/avatar.ts', 'jogos/comum/conforto.ts', 'jogos/comum/missoes.ts', 'package.json', 'public/jogar/defenda-o-fogo/index.html', 'ferramentas/testar/partes.mjs', 'ferramentas/testar/testar.mjs', 'ferramentas/testar/testar-tutorial.mjs'];
 const comProva = (teste, i) => i < 0 ? [] : doTeste(teste).filter(k => PARTES[k].some(n => escolhe(n.split(' ')[1], i)));
 /** O tutorial e a versao publicada de um jogo. */
 const doJogo = id => [...comProva('tutorial', TUTORIAIS.indexOf(id)), ...comProva('publicados', PUBLICADOS.indexOf(id))];

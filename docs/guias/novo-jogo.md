@@ -170,7 +170,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 
 ## Fase 6: testes
 
-- [ ] `ferramentas/testar/testar-<id>.mjs`, criado pelo molde e ajustado às suas regras, incluído em `partes.mjs` e na lista de `testar.mjs`, com partida até o fim no computador e no celular
+- [ ] `ferramentas/testar/testar-<id>.mjs`, criado pelo molde e ajustado às suas regras, incluído em `partes.mjs` numa parte só (`'<id>': ['<id>']`), com partida até o fim no computador e no celular. A lista de `testar.mjs` e a dos tipos saem de `jogos/cadastro.ts`
 - [ ] O jogo em `testar-tutorial.mjs`, no fim de `TUTORIAIS` (`partes.mjs`) e nas contagens de `testar-site.mjs`. A versão publicada ele abre sozinho, em `testar-publicados.mjs`
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros

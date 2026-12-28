@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-28 | #266 | No GitHub, cada jogo roda numa parte só de testes, com todas as provas juntas: um PR de jogo novo caiu de 49 conferências para cerca de 8, e mexer só nos testes pede só a base |
 | 2026-12-28 | #260 | Vigésimo jogo, [Moto a Mil](jogos/moto-a-mil.md): corrida de moto vista do capacete, com doze trechos, volta inteira de 60 km e três rivais |
 | 2026-12-28 | #256 | Décimo nono jogo, [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md), só para computador: 18 espécies, barco, loja e uma pescaria de 4 minutos com ranking. A fila dos próximos jogos ficou decidida |
 | 2026-12-28 | #261 | Em Do Lago ao Farol, quem só acelera e não vira o volante não passa mais da meta: a ajuda nas curvas caiu de 89% para 40%. Três testes deixam de falhar conforme o dia em que rodam. O teste que abre os jogos publicados saiu do teste do site: agora abre um por aba, em três partes, porque a lista cresceu demais para uma só. |
