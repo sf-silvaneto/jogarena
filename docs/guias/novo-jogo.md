@@ -174,6 +174,8 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 - [ ] O jogo em `testar-tutorial.mjs`, no fim de `TUTORIAIS` (`partes.mjs`) e nas contagens de `testar-site.mjs`
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros
+- [ ] As regras passam nos desafios de vários dias, e não só no de hoje: o plano muda com a data, e um limite apertado falha semanas depois
+- [ ] Quem só acelera, ou fica parado, não chega à menor meta em quase nenhum desafio
 - [ ] [Aparelhos de verdade](testes-em-aparelhos.md): Android simples, iPhone e controle
 - [ ] Alguém que nunca viu o jogo jogou sem ajuda. Anote onde a pessoa travou
 

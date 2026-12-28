@@ -19,6 +19,8 @@ export const CLIMAS = [
 export const planoDoDia = (dia: number): Plano => ({ percurso: dia % 6, carro: (dia + Math.floor(dia / 6)) % 3, clima: (dia * 3 + Math.floor(dia / 4)) % CLIMAS.length });
 
 export const CAMINHO = 2000, POR_RIVAL = 1000, RITMO = 2000, LIMPEZA = 1000, POR_BATIDA = 200;
+/** Quanto de cada curva o carro faz sozinho na corrida. No original era .889, e segurar so o acelerador passava da meta em quase metade dos desafios. */
+const GUIA = .4;
 export interface Comando { turn: number; throttle: number; brake: number; hand: number; look?: number; back?: number }
 export interface Aviso { tipo: string; dado?: any }
 /** O tempo de quem anda no limite da aderencia, sem errar. */
@@ -36,7 +38,7 @@ export class Partida {
   /** `carro` e o Drive do original. A imagem guarda referencia dele: na mesma pagina, e sempre o mesmo. `cinema`: na batida forte do passeio, a camera sai do carro. */
   constructor(plano: Plano, carro: any = new Drive(), { fortes = false, manual = false, cinema = false } = {}) {
     this.plano = plano; this.passeio = plano.percurso === PASSEIO; const inteira = plano.percurso >= VIAGEM, saida = inteira ? 0 : plano.percurso * STAGE;
-    Object.assign(carro, { saida, chegada: inteira ? LENGTH : saida + STAGE, difficulty: fortes ? 1 : 0, manual, weather: CLIMAS[plano.clima]!.tempo, trafficEnabled: this.passeio, assist: 'tour', request: 0, incident: null });
+    Object.assign(carro, { saida, chegada: inteira ? LENGTH : saida + STAGE, difficulty: fortes ? 1 : 0, manual, weather: CLIMAS[plano.clima]!.tempo, trafficEnabled: this.passeio, assist: 'tour', guia: this.passeio ? undefined : GUIA, request: 0, incident: null });
     carro.event = (tipo: string, dado: any) => {
       if (tipo === 'impact') { if (dado.deltaV >= 1) this.batidas++; if (dado.critical) { this.fortes++; if (cinema && this.passeio) carro.incident = captureImpact(carro, dado, true); } }
       if (tipo === 'pass') this.passadas++;
