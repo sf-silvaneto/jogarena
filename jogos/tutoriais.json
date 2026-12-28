@@ -491,5 +491,35 @@
       ]
     },
     "essenciais": ["Clique", "Mouse", "W A S D ou setas", "RT", "Analógico direito", "Analógico esquerdo"]
+  },
+  "moto-a-mil": {
+    "resumo": "Uma estrada de ilha e três rivais. Largue em último, passe quem puder e chegue sem cair.",
+    "primeira": "Acelere na luz verde, freie antes das curvas e passe os rivais.",
+    "passos": [
+      ["Espere a luz verde.", "As três luzes acendem, e a corrida começa quando ficam verdes."],
+      ["Freie com a moto em pé.", "A seta no alto mostra a próxima curva, a distância e a velocidade certa."],
+      ["Vire com calma.", "Muito freio ou muita curva derruba a moto."],
+      ["Chegue sem cair.", "Cada queda custa tempo e 250 pontos. Posição e ritmo só valem na chegada."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Setas na tela", "Viram a moto; deslize o dedo de uma para a outra"],
+        ["Botão Acelera", "Acelera; o do lado freia"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["← → ou A D", "Viram a moto"],
+        ["↑ ↓ ou W S", "Aceleram e freiam"],
+        ["Q E", "Viram só um pouco"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico ou direcional", "Vira a moto"],
+        ["RT e LT", "Aceleram e freiam"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Setas na tela", "Botão Acelera", "← → ou A D", "↑ ↓ ou W S", "Analógico ou direcional", "RT e LT"]
   }
 }

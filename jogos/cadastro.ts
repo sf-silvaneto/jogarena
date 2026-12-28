@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -44,6 +44,7 @@ const regras = {
   'duelo-de-dragoes': { nome: DUELO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 2500, 3500, 2000], passo: 1, teto: 40000 },
   'vida-na-ilha': { nome: ILHA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [450, 400, 700, 500], passo: 1, teto: 9000 },
   'pesca-em-alto-mar': { nome: PESCA, onde: { computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [260, 280, 380, 270], passo: 1, teto: 9000 },
+  'moto-a-mil': { nome: MOTO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3900, 4300, 3700], passo: 2, teto: 8000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -221,6 +222,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem movimento de câmera, balanço do mar e som.',
     descricao: `Comandos e dicas de ${PESCA}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${PESCA}: um píer de madeira, um barco e o mar ao entardecer`,
+  },
+  'moto-a-mil': {
+    categoria: 'Corrida', genero: 'Corrida de moto', peso: 24,
+    resumo: 'Corra de moto pelas estradas de uma ilha, vendo tudo de dentro do capacete. Há vilas, muros de pedra e uma serra, a mais de 250 km/h. Passe os três rivais e chegue sem cair.',
+    paraPais: 'É corrida de moto em estrada fechada. Quem cai vê a tela escurecer e volta à pista, sem sangue. Não há conversa com outras pessoas.',
+    sentidos: 'Tem muita velocidade, câmera que balança e som.',
+    descricao: `Comandos e trechos de ${MOTO}, jogo de corrida de moto grátis no navegador.`,
+    capaTexto: `Cena do jogo ${MOTO}: o painel de uma moto em uma estrada estreita, com um rival na frente`,
   },
 }
 
@@ -524,6 +533,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar pescaria', fim: true, ids: 'inicio',
       opcoes: [{ id: 'dia-passa', nome: 'O dia passa', ligada: true }, { id: 'mouse-leve', nome: 'Câmera mais lenta', ligada: false }],
+    },
+  },
+  'moto-a-mil': {
+    cor: '#16202c',
+    titulo: 'corrida de moto em uma ilha',
+    busca: `${MOTO} é um jogo grátis de corrida de moto em 3D, direto no navegador. Cruze vilas e serra a mais de 250 km/h contra três rivais.`,
+    link: 'Corra de moto a mais de 250 km/h, vendo tudo de dentro do capacete. Grátis, no celular ou no computador.',
+    linkTexto: 'O painel de uma moto em uma estrada estreita, com um rival na frente',
+    capa: { nome: MOTO, frase: 'Passe os rivais e chegue sem cair' },
+    dicas: ['Freie antes da curva, com a moto em pé.', 'Olhe a seta: ela mostra a curva e a velocidade certa.', 'Atrás de um rival, a moto corre mais.', 'Chegar sem cair vale 1.000 pontos.'],
+    telas: {
+      texto: 'Cruze vilas e serra de moto, passe os rivais e chegue sem cair.',
+      pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'dicas', nome: 'Curva e freio na tela', ligada: true }, { id: 'mapa', nome: 'Mapa', ligada: true }],
     },
   },
 }

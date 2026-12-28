@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, kart, rali, robos, farol, canion, duelo, ilha, pesca, type JogoPronto } from './jogos';
+import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, kart, rali, robos, farol, canion, duelo, ilha, pesca, moto, type JogoPronto } from './jogos';
 import { DefendaOFogo } from './paginas/DefendaOFogo';
 import { Cartas } from './paginas/Cartas';
 import { DesenheECorra } from './paginas/DesenheECorra';
@@ -17,6 +17,7 @@ import { SaltosNoCanion } from './paginas/SaltosNoCanion';
 import { DueloDeDragoes } from './paginas/DueloDeDragoes';
 import { VidaNaIlha } from './paginas/VidaNaIlha';
 import { PescaEmAltoMar } from './paginas/PescaEmAltoMar';
+import { MotoAMil } from './paginas/MotoAMil';
 import { DriftNoLago } from './paginas/DriftNoLago';
 import { Contato } from './paginas/Contato';
 import { Denuncias } from './paginas/Denuncias';
@@ -78,6 +79,7 @@ export const paginas: Record<string, Pagina> = {
   duelo: doJogo(DueloDeDragoes, duelo),
   ilha: doJogo(VidaNaIlha, ilha),
   pesca: doJogo(PescaEmAltoMar, pesca),
+  moto: doJogo(MotoAMil, moto),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

@@ -1,0 +1,94 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#16202c;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+#pausar{position:absolute;right:var(--d);top:var(--c);z-index:3;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.soma-agora{position:absolute;z-index:2;right:calc(var(--d) + 60px);top:var(--c);display:grid;align-content:center;min-height:48px;margin:0;padding:2px 12px;border-radius:12px;background:#0d0a14a6;font-size:13px;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums}
+#pontos{display:block;color:var(--ipe);font-size:22px;font-weight:800}
+#recado{position:absolute;z-index:2;left:50%;top:22%;width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14b8;color:var(--ipe);font-size:clamp(19px,2.4vw,28px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .25s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* escolha do trecho e dos rivais na abertura */
+#escolha{display:grid;gap:6px;margin:0 0 10px}
+#escolha:empty{display:none}
+#escolha>div{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:3px;border-radius:12px;background:#ffffff1f;color:#fff;text-align:center}
+#escolha button{display:grid;place-items:center;width:48px;height:46px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:#ffffff2e;color:inherit;cursor:pointer}
+#escolha svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#escolha>div p{margin:0;text-align:center;font-size:14px;line-height:1.25;text-wrap:balance}
+#escolha strong{display:block;font-size:18px;color:var(--ipe)}
+/* de onde vieram os pontos, no resultado */
+#soma{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;padding:0;list-style:none}
+#soma li{padding:6px 4px;border-radius:10px;background:#ffffff1f;font-size:13px;line-height:1.2;text-align:center}
+#soma b{display:block;color:var(--ipe);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+@media(max-height:430px){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
+@media(max-width:380px) and (orientation:portrait),(max-height:700px) and (orientation:portrait){#escolha{gap:4px;margin-bottom:6px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
+
+#queda{position:fixed;inset:0;background:#0b1016;opacity:0;pointer-events:none;transition:opacity .35s}
+#queda.caido{opacity:.94;transition:opacity .7s .25s}
+.preparando #jogar{opacity:.6}
+
+/* a corrida: cinza-escuro transparente em tudo, e cor so na curva que vem e no freio */
+#painel p{margin:0}
+#painel>*{position:absolute}
+.lugar{left:var(--e);top:var(--c);display:flex;align-items:baseline;gap:6px;height:48px;padding:7px 12px;border-radius:12px;background:#0d0a14a6;line-height:1}
+.lugar b{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.lugar span{font-size:14px;color:#d5dbe4}
+.rival{left:var(--e);top:calc(var(--c) + 53px);padding:4px 10px;border-radius:10px;background:#0d0a14a6;font-size:14px;line-height:1.3;color:#d5dbe4;font-variant-numeric:tabular-nums}
+.rival:empty{display:none}
+.tempo{left:50%;top:var(--c);overflow:hidden;min-width:112px;height:48px;padding:9px 12px;border-radius:12px;background:#0d0a14a6;font-size:24px;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;transform:translateX(-50%)}
+.tempo b{font-weight:700}
+.tempo i{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--ipe);transform:scaleX(0);transform-origin:left}
+.curva{left:50%;top:calc(var(--c) + 58px);display:flex;align-items:center;gap:10px;padding:5px 14px 5px 8px;border-radius:12px;background:#0d0a14a6;transform:translateX(-50%)}
+.curva svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round}
+.curva p{min-width:74px;line-height:1.15;font-variant-numeric:tabular-nums}
+.curva b{display:block;font-size:20px;font-weight:800;white-space:nowrap}
+.curva span{font-size:14px;color:#d5dbe4;white-space:nowrap}
+.curva.vira svg{stroke:var(--ipe)}
+.sinal{left:50%;top:calc(var(--c) + 118px);padding:4px 14px;border-radius:10px;background:#0d0a14a6;font-size:17px;font-weight:700;white-space:nowrap;transform:translateX(-50%)}
+.sinal[data-tipo=freia]{background:#b3202ee6;font-weight:800}
+.luzes{left:50%;top:26%;display:flex;gap:12px;padding:12px 16px;border-radius:16px;background:#0d0a14cc;transform:translateX(-50%)}
+.luzes i{width:34px;height:34px;border-radius:50%;background:#ffffff26}
+.luzes[data-acesas="1"] i:first-child,.luzes[data-acesas="2"] i:nth-child(-n+2),.luzes[data-acesas="3"] i{background:#e5383b}
+.luzes[data-acesas="0"] i{background:#3ddc84}
+.mini{left:var(--e);bottom:var(--b);width:clamp(104px,17vh,168px);border-radius:14px;overflow:hidden;background:#0d0a1480}
+.mini canvas{display:block;width:100%;aspect-ratio:1}
+.vel{right:var(--d);bottom:var(--b);display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:12px;background:#0d0a14a6;line-height:1;font-variant-numeric:tabular-nums}
+.vel b{min-width:1.8em;font-size:36px;font-weight:800;text-align:right;letter-spacing:-.03em}
+.vel span{font-size:13px;color:#d5dbe4}
+.vel i{display:grid;place-items:center;width:28px;height:32px;border-radius:7px;background:#ffffff2e;font-size:21px;font-style:normal;font-weight:800}
+.perto{top:38%;width:22px;height:24vh;background:linear-gradient(90deg,#ffc933b3,#ffc93300);border-radius:0 40px 40px 0}
+.perto.esq{left:0}
+.perto.dir{right:0;transform:scaleX(-1)}
+#recado{top:34%}
+
+/* toque: setas a esquerda, pedais a direita; o mapa e a velocidade sobem */
+#toque{position:absolute;inset:0;display:none}
+@media(hover:none) and (pointer:coarse){#toque{display:block}}
+#toque b{display:grid;place-items:center;border:2px solid #ffffff59;border-radius:18px;background:#0d0a147a;color:#fff;font-size:14px;font-weight:700}
+#toque .setas{position:absolute;left:var(--e);bottom:var(--b);display:flex;gap:10px;pointer-events:auto;touch-action:none}
+#toque .setas b{width:min(20vw,84px);height:84px}
+#toque svg{width:30px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#toque [data-pedal]{position:absolute;bottom:var(--b);width:min(20vw,80px);height:84px;pointer-events:auto;touch-action:none}
+#toque [data-pedal=gas]{right:var(--d);height:112px}
+#toque [data-pedal=brake]{right:calc(var(--d) + min(20vw,80px) + 10px)}
+#toque .aceso{background:#ffffffd9;color:#0d0a14;text-shadow:none}
+@media(hover:none) and (pointer:coarse){.mini{bottom:calc(var(--b) + 96px);width:104px}.vel{bottom:calc(var(--b) + 124px);padding:6px 10px}.vel b{font-size:28px}}
+@media(max-width:560px){.soma-agora{top:calc(var(--c) + 53px);right:var(--d);min-height:0;padding:4px 10px}#pontos{display:inline;font-size:17px}.tempo{left:auto;right:calc(var(--d) + 56px);min-width:96px;font-size:20px;padding:12px 10px;transform:none}.curva{top:calc(var(--c) + 92px)}.sinal{top:calc(var(--c) + 152px)}#recado{top:38%}}
+@media(max-height:480px){#recado{max-width:calc(100% - 350px)}.curva{top:calc(var(--c) + 52px);padding-block:2px}.curva svg{width:32px;height:32px}.sinal{top:calc(var(--c) + 98px);font-size:15px}#toque .setas b,#toque [data-pedal]{height:72px}#toque [data-pedal=gas]{height:84px}.mini{bottom:auto;top:calc(var(--c) + 84px);width:92px}.vel{bottom:calc(var(--b) + 92px)}#recado{top:44%;font-size:16px}}
+@media(prefers-reduced-motion:reduce){#queda,#queda.caido{transition:none}}
+/* no resultado em pe, as escolhas ficam em uma linha cada, para o som caber na tela */
+@media(max-width:560px) and (orientation:portrait){#tela:has(.fim) #escolha{gap:4px;margin-bottom:6px}#tela:has(.fim) #escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#tela:has(.fim) #escolha button{width:44px;height:44px}#tela:has(.fim) #escolha>div p{font-size:0}#tela:has(.fim) #escolha strong{font-size:16px}}
