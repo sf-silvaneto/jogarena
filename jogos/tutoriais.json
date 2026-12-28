@@ -455,5 +455,41 @@
       ]
     },
     "essenciais": ["Direcional na tela", "A", "🔧", "Setas ou WASD", "Espaço", "Q e R", "Analógico", "A ou ✕", "LB e RB"]
+  },
+  "pesca-em-alto-mar": {
+    "resumo": "Lance a linha, fisgue quando a boia afundar e puxe sem deixar arrebentar.",
+    "primeira": "Espere a boia afundar para fisgar. Depois, recolha e solte quando a linha apertar.",
+    "passos": [
+      ["Lance a linha.", "Segure o botão para puxar a vara e solte para lançar. Quanto mais segurar, mais longe vai."],
+      ["Espere afundar.", "Boia mexendo é só beliscada. Quando ela afundar e aparecer o !, fisgue na hora."],
+      ["Puxe com calma.", "Segure para recolher e solte quando a agulha chegar no vermelho."],
+      ["Venda e melhore.", "Na vida de pescador, o Joe compra os peixes, e a Marta vende equipamento e diesel para o barco."]
+    ],
+    "comandos": {
+      "teclado": [
+        ["Clique", "Lança, fisga e recolhe"],
+        ["Mouse", "Olha em volta"],
+        ["W A S D ou setas", "Andam e dirigem o barco"],
+        ["R", "Pega ou guarda a vara"],
+        ["E", "Fala, sobe no barco e pega o timão"],
+        ["Botão direito", "Recolhe a linha vazia"],
+        ["Shift e Espaço", "Corre e pula"],
+        ["I", "Abre a caixa e o caderno"],
+        ["L e V", "Lanterna, e câmera do barco"],
+        ["P ou Esc", "Pausa"]
+      ],
+      "controle": [
+        ["RT", "Lança, fisga e recolhe"],
+        ["Analógico direito", "Olha em volta"],
+        ["Analógico esquerdo", "Anda e dirige o barco"],
+        ["Y", "Pega ou guarda a vara"],
+        ["A", "Fala, sobe no barco e pega o timão"],
+        ["B", "Recolhe a linha vazia"],
+        ["LB", "Corre"],
+        ["Select", "Abre a caixa e o caderno"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Clique", "Mouse", "W A S D ou setas", "RT", "Analógico direito", "Analógico esquerdo"]
   }
 }

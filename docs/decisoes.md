@@ -11,6 +11,15 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-28: Pesca em Alto-Mar é só para computador (#256)
+- **Decisão:** o jogo fica com o mar e a luz do original e não abre no celular. São dois modos: a vida de pescador, salva no aparelho e sem fim, e a pescaria rápida de 4 minutos, que vale o desafio do dia e o ranking.
+- **Motivo:** a imagem usa WebGPU e pede placa de vídeo. Para caber no celular, o mar teria de ser refeito, e o dono pediu para manter os originais.
+- **Consequência:** a primeira abertura leva perto de 20 segundos, porque o navegador prepara a imagem. Quem não tem WebGPU recebe um aviso com a saída.
+
+## 2026-12-28: a próxima fila de jogos (#256)
+- **Decisão:** depois da Pesca em Alto-Mar vem o Blind Crest, escolha do dono, e então a ordem que está em [jogos/README.md](jogos/README.md). Cinco da lista saíram: 34, 47, 82, 95 e 98. O FishSlop entrou.
+- **Motivo:** a ordem dá preferência ao que o site ainda não tem, porque já há muitas corridas.
+
 ## 2026-12-27: Vida na Ilha ganha uma gincana e perde as apostas (#254)
 - **Decisão:** o jogo tem dois modos. Na ilha da pessoa, tudo fica guardado e não há pontos. Na gincana de 3 minutos, todos jogam na mesma ilha, e é ela que vale o desafio do dia e o ranking. Saíram o fliperama e as máquinas de aposta do original.
 - **Motivo:** o original não tem fim nem pontos, então não dava para fazer desafio nem ranking. Aposta, mesmo com moeda de mentira, não combina com um site em que menores de idade jogam.

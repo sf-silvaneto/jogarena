@@ -29,7 +29,7 @@ export interface Conquista { id: string; nome: string; como: string; nivel: 1 | 
 export type Feitos = Record<string, number>
 /** Conquistas que sairam em dezembro de 2026, quando as de pontos deram lugar a feitos. Ninguem ganha mais, mas quem ja tinha continua com a peca (o "antes" de avatar.ts). */
 export const APOSENTADAS = ['defenda-o-fogo-5', 'defenda-o-fogo-10', 'defenda-o-fogo-abates', 'defenda-o-fogo-30', 'drift-na-serra-bronze', 'drift-na-serra-prata', 'drift-na-serra-mestre', 'drift-no-lago-bronze', 'drift-no-lago-prata', 'drift-no-lago-mestre', 'resgate-no-temporal-bronze', 'resgate-no-temporal-prata', 'resgate-no-temporal-lenda', 'desenhe-e-corra-bronze', 'desenhe-e-corra-prata', 'samurai-saltador-bronze', 'samurai-saltador-prata', 'samurai-saltador-mestre', 'voo-na-costa-bronze', 'voo-na-costa-prata', 'voo-na-costa-mestre', 'axolote-na-tinta-bronze', 'axolote-na-tinta-prata', 'axolote-na-tinta-mestre', 'bike-na-ladeira-bronze', 'bike-na-ladeira-prata', 'bike-na-ladeira-mestre', 'rasante-na-montanha-bronze', 'rasante-na-montanha-prata', 'rasante-na-montanha-mestre', 'manobras-na-neve-bronze', 'manobras-na-neve-prata', 'manobras-na-neve-mestre']
-const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome, KART = REGRAS['kart-dos-bichos'].nome, RALI = REGRAS['rali-na-chuva'].nome, ROBOS = REGRAS['robos-no-subsolo'].nome, FAROL = REGRAS['do-lago-ao-farol'].nome, CANION = REGRAS['saltos-no-canion'].nome, DUELO = REGRAS['duelo-de-dragoes'].nome, ILHA = REGRAS['vida-na-ilha'].nome
+const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome, KART = REGRAS['kart-dos-bichos'].nome, RALI = REGRAS['rali-na-chuva'].nome, ROBOS = REGRAS['robos-no-subsolo'].nome, FAROL = REGRAS['do-lago-ao-farol'].nome, CANION = REGRAS['saltos-no-canion'].nome, DUELO = REGRAS['duelo-de-dragoes'].nome, ILHA = REGRAS['vida-na-ilha'].nome, PESCA = REGRAS['pesca-em-alto-mar'].nome
 export const CONQUISTAS: Conquista[] = [
   { id: 'defenda-o-fogo-torres', nome: 'Muralha completa', como: `Construa os quatro tipos de torre na mesma partida de ${FOGO}`, nivel: 1, valor: 4, jogo: 'defenda-o-fogo', mede: 'torres' },
   { id: 'defenda-o-fogo-chefe', nome: 'Tombo de chefe', como: `Derrote um chefe em ${FOGO}`, nivel: 1, valor: 1, jogo: 'defenda-o-fogo', mede: 'chefes' },
@@ -175,6 +175,14 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'vida-na-ilha-amigos', nome: 'Amizade de ilha', como: `Chegue a três corações com um vizinho em ${ILHA}`, nivel: 3, valor: 1, jogo: 'vida-na-ilha', mede: 'amigos' },
   { id: 'vida-na-ilha-ouro', nome: 'Gincana dourada', como: `Faça 1.500 pontos em ${ILHA}`, nivel: 3, valor: 1500, jogo: 'vida-na-ilha' },
   { id: 'vida-na-ilha-estrelas', nome: 'Ilha cinco estrelas', como: `Chegue a 5 estrelas na nota da ilha em ${ILHA}`, nivel: 4, valor: 5, jogo: 'vida-na-ilha', mede: 'estrelas' },
+  { id: 'pesca-em-alto-mar-fisgada', nome: 'Primeira fisgada', como: `Pesque 3 peixes em uma pescaria rápida de ${PESCA}`, nivel: 1, valor: 3, jogo: 'pesca-em-alto-mar', mede: 'peixes' },
+  { id: 'pesca-em-alto-mar-anotado', nome: 'Caderno aberto', como: `Anote 5 espécies no caderno de ${PESCA}`, nivel: 1, valor: 5, jogo: 'pesca-em-alto-mar', mede: 'especies' },
+  { id: 'pesca-em-alto-mar-variados', nome: 'Mar variado', como: `Pesque 6 espécies em uma pescaria rápida de ${PESCA}`, nivel: 2, valor: 6, jogo: 'pesca-em-alto-mar', mede: 'variados' },
+  { id: 'pesca-em-alto-mar-baleia', nome: 'Vizinha gigante', como: `Encontre a baleia em ${PESCA}`, nivel: 2, valor: 1, jogo: 'pesca-em-alto-mar', mede: 'baleia' },
+  { id: 'pesca-em-alto-mar-barco', nome: 'Barco equipado', como: `Compre 8 melhorias em ${PESCA}`, nivel: 3, valor: 8, jogo: 'pesca-em-alto-mar', mede: 'melhorias' },
+  { id: 'pesca-em-alto-mar-camurupim', nome: 'Rei da prata', como: `Pesque um camurupim de 20 kg em ${PESCA}`, nivel: 3, valor: 20, jogo: 'pesca-em-alto-mar', mede: 'camurupim' },
+  { id: 'pesca-em-alto-mar-ouro', nome: 'Pescaria de ouro', como: `Faça 700 pontos em ${PESCA}`, nivel: 3, valor: 700, jogo: 'pesca-em-alto-mar' },
+  { id: 'pesca-em-alto-mar-caderno', nome: 'Caderno completo', como: `Anote as 18 espécies de ${PESCA}`, nivel: 4, valor: 18, jogo: 'pesca-em-alto-mar', mede: 'especies' },
   { id: 'desafio-1', nome: 'Topei', como: 'Vença um desafio do dia', nivel: 1, valor: 1, mede: 'vencidos' },
   { id: 'explorador', nome: 'Bom de bússola', como: 'Marque pontos em três jogos diferentes', nivel: 1, valor: 3, mede: 'jogos' },
   { id: 'dupla', nome: 'Dose dupla', como: 'Vença dois desafios no mesmo dia', nivel: 1, valor: 2, mede: 'noDia' },
@@ -190,7 +198,7 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'desafio-50', nome: 'Meia centena', como: 'Vença 50 desafios do dia', nivel: 3, valor: 50, mede: 'vencidos' },
   { id: 'colecao', nome: 'De olho em todos', como: 'Conheça os 31 bichos, em qualquer mês', nivel: 3, valor: 31, mede: 'colecao' },
   { id: 'mes-cheio', nome: 'Página completa', como: 'Junte todos os bichos de um mês', nivel: 4, valor: 1, mede: 'mesCheio' },
-  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em quaisquer três destes jogos: onda 20 em Defenda o Fogo, 18 mil pontos em um Drift, 16 pescadores em Resgate no Temporal, 9 mil pontos em Desenhe e Corra, 70 bambus em Samurai Saltador, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.000 em Rasante na Montanha, 3.900 em Manobras na Neve, 5.000 em Kart dos Bichos, 7.000 em Rali na Chuva, 25.000 em Robôs no Subsolo, 8.000 em Do Lago ao Farol, 8.000 em Saltos no Cânion, 8.000 em Duelo de Dragões ou 1.500 em Vida na Ilha', nivel: 4, valor: 3, mede: 'ouros' },
+  { id: 'dono', nome: 'Dono da Jogarena', como: 'Ganhe a carta Difícil de pontos em quaisquer três destes jogos: onda 20 em Defenda o Fogo, 18 mil pontos em um Drift, 16 pescadores em Resgate no Temporal, 9 mil pontos em Desenhe e Corra, 70 bambus em Samurai Saltador, 2.300 pontos em Voo na Costa, 2.500 em Axolote na Tinta, 4.500 em Bike na Ladeira, 4.000 em Rasante na Montanha, 3.900 em Manobras na Neve, 5.000 em Kart dos Bichos, 7.000 em Rali na Chuva, 25.000 em Robôs no Subsolo, 8.000 em Do Lago ao Farol, 8.000 em Saltos no Cânion, 8.000 em Duelo de Dragões, 1.500 em Vida na Ilha ou 700 em Pesca em Alto-Mar', nivel: 4, valor: 3, mede: 'ouros' },
 ]
 
 /** Ano, mes (1 a 12), dia do mes, tamanho do mes e a chave usada em "meses". */
@@ -281,7 +289,7 @@ const carregar = () => abrirGuardado(ler('jogarena.album') || memoria)
 function salvar(g: Guardado) { memoria = JSON.stringify(g); gravar('jogarena.album', memoria) }
 
 type Marcas = Partial<Record<Jogo, number>>
-const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro', 'bike-na-ladeira-ouro', 'rasante-na-montanha-ouro', 'manobras-na-neve-ouro', 'kart-dos-bichos-ouro', 'rali-na-chuva-ouro', 'robos-no-subsolo-ouro', 'do-lago-ao-farol-ouro', 'saltos-no-canion-ouro', 'duelo-de-dragoes-ouro', 'vida-na-ilha-ouro']
+const OUROS = ['defenda-o-fogo-20', 'drift-na-serra-ouro', 'drift-no-lago-ouro', 'resgate-no-temporal-ouro', 'desenhe-e-corra-ouro', 'samurai-saltador-ouro', 'voo-na-costa-ouro', 'axolote-na-tinta-ouro', 'bike-na-ladeira-ouro', 'rasante-na-montanha-ouro', 'manobras-na-neve-ouro', 'kart-dos-bichos-ouro', 'rali-na-chuva-ouro', 'robos-no-subsolo-ouro', 'do-lago-ao-farol-ouro', 'saltos-no-canion-ouro', 'duelo-de-dragoes-ouro', 'vida-na-ilha-ouro', 'pesca-em-alto-mar-ouro']
 const recordes = (): Marcas => Object.fromEntries(IDS.map(j => [j, Number(ler(`${j}.recorde`)) || 0]))
 /** Os numeros das conquistas que nao sao de um jogo so. */
 function contas(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas): Record<string, number> {
@@ -307,8 +315,8 @@ export function andamento(c: Conquista, g: Pick<Guardado, 'cartas' | 'meses' | '
   return c.jogo ? (c.mede ? null : Math.min(c.valor, r[c.jogo] ?? 0)) : c.mede === 'noDia' || c.mede === 'mesCheio' ? null : Math.min(c.valor, contas(g, r)[c.mede!] ?? 0)
 }
 /** As que faltam e ja estao mais adiantadas; no comeco, as mais faceis. */
-export function maisPerto(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas, quantas: number, semJogo?: Jogo): { c: Conquista; tem: number }[] {
-  return CONQUISTAS.flatMap((c, i) => { const tem = g.cartas[c.id] || c.jogo === semJogo && semJogo ? null : andamento(c, g, r); return tem === null ? [] : [{ c, tem, i }] })
+export function maisPerto(g: Pick<Guardado, 'cartas' | 'meses' | 'dias' | 'vencidos' | 'hoje'>, r: Marcas, quantas: number, semJogos: Jogo[] = []): { c: Conquista; tem: number }[] {
+  return CONQUISTAS.flatMap((c, i) => { const tem = g.cartas[c.id] || (c.jogo && semJogos.includes(c.jogo)) ? null : andamento(c, g, r); return tem === null ? [] : [{ c, tem, i }] })
     .sort((a, b) => b.tem / b.c.valor - a.tem / a.c.valor || a.c.nivel - b.c.nivel || a.i - b.i).slice(0, quantas).map(({ c, tem }) => ({ c, tem }))
 }
 /** Fim da partida (ou de uma onda). dia: o do desafio, ou null em partida livre. feitos: o que mais aconteceu na partida. Devolve o que a pessoa acabou de ganhar. */

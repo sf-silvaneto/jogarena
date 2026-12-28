@@ -24,6 +24,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Saltos no Cânion](saltos-no-canion.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Duelo de Dragões](duelo-de-dragoes.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Vida na Ilha](vida-na-ilha.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Pesca em Alto-Mar](pesca-em-alto-mar.md) | Pronto | Pronto | Pronto | Pronto | Faltam computadores e controle de verdade | No ar, só para computador |
 
 ## Na fila
 
@@ -51,9 +52,40 @@ O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-p
 | 18 | Rimefall | Snowboard | Virou [Manobras na Neve](manobras-na-neve.md) | |
 | 20 | Dragon Aces | Combate aéreo em dragão | Virou [Duelo de Dragões](duelo-de-dragoes.md) | Feito para computador, 13,5 MB; tirar a parte online |
 | 21 | Puddlewick Isle | Vida em uma ilha | Virou [Vida na Ilha](vida-na-ilha.md) | Sem partida curta nem pontos; vale um minijogo |
-| 29 | Tidewater | Pesca em uma ilha | **O próximo** | Mais de 32 MB, sem toque |
+| 29 | Tidewater | Pesca em uma ilha | Virou [Pesca em Alto-Mar](pesca-em-alto-mar.md) | Só para computador |
 
-**Descartados pelo dono, de vez:** 4, 6, 8, 10, 14, 16, 19 e do 22 ao 28. Não analise nem sugira de novo. Os números de 1 a 3 já viraram jogos, e os depois do 29 ainda não foram vistos.
+**Descartados pelo dono, de vez:** 4, 6, 8, 10, 14, 16, 19 e do 22 ao 28. Não analise nem sugira de novo. Os números de 1 a 3 já viraram jogos, e a fila do 30 ao 100 está logo abaixo.
+
+### Fila do 30 ao 100
+
+Escolha do dono em 2026-12-27, da pesquisa mais nova (278 jogos, só no computador dele). O código de todos está na licença MIT, com as exceções da coluna Cuidado. As demonstrações foram abertas em tamanho de computador e de celular, sem jogar uma partida inteira. A ordem é a recomendada; a análise completa vem na fase 0 de cada um.
+
+| Nº | Original | O que é | Ordem | Cuidado |
+| --- | --- | --- | --- | --- |
+| 100 | Blind Crest | Moto vista do capacete, 60 km, dez corridas | **O próximo, escolha do dono** | 65 MB; refaz a pista do TT da Ilha de Man: trocar nomes |
+| 75 | Eat Everything | Monstrinho come a cidade em 45 s | 1 | Tirar loja de aplicativo e medição de uso |
+| 39 | Beatbound | Pular no ritmo da música, um botão | 2 | Lembra Geometry Dash: nome e visual próprios |
+| 40 | Rufus Crush | Combinar peças, 1.036 fases | 3 | Em Rust; trocar o nome |
+| 88 | Bounce Buds | Corrida de obstáculos contra robôs | 4 | Tirar a parte online |
+| 57 | Life Rush | Vida na cidade em 12 semanas, em português | 5 | Partida longa: criar uma curta; tirar o servidor |
+| 60 | Inkland | Cercar território contra robôs | 6 | Visual simples: pede arte |
+| 79 | Bellweather | Gato em cidade portuária | 7 | 19 MB |
+| 86 | Tanuki Rush | Descida com loops e saltos | 8 | Lembra Sonic |
+| 94 | Spider Simulator | Aranha caçando na cozinha | 9 | 63 MB no repositório: comprimir |
+| 66 | Mizzle | Nuvem que rega um planeta | 10 | Curto: criar mais objetivos |
+| 61 | Bumblebee | Corrida de abelha no jardim | 11 | Terceiro jogo de voo |
+| 89 | Tail Express | Entregas a pé pela cidade | 12 | A protagonista não é MIT: criar outra |
+| 51 | FishSlop | Submarino que alimenta peixes | 13, aprovado pelo dono | Abre devagar |
+| 50 | Star-Cat Skatepark | Skate em telhados | 14 | Só teclado; tela do celular embolada |
+| 93 | Big Butt Skateboarding | Skate em cômodos gigantes | 15 | Segundo skate; 18 MB; trocar nome e piada |
+| 44 | KUZUSHI | Ação vista de cima, com chefes | 16 | Escuro; parecido com Robôs no Subsolo |
+| 71 | Solar Drift | Moto voadora no cânion | 17 | Mais uma corrida; pista única |
+| 78 | Rann Out | Caminhões no deserto de sal | 18 | 53 MB; luzes piscando |
+| 91 | Cold Smoke | Esqui sem fim | 19 | Parecido com Manobras na Neve |
+| 43 | King Betrayer | Xadrez ao contrário | Refazer do zero | Feito em Godot |
+| 80 | Granny Shift | Esconde-esconde com a vovó | Refazer do zero | Feito em Godot; música CC BY |
+
+**Descartados pelo dono, de vez:** os outros do 30 ao 99, inclusive 34, 47, 82, 95 e 98, que saíram depois da análise.
 
 ## Abrir uma ficha
 

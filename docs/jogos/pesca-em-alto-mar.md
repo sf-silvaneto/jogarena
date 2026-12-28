@@ -1,0 +1,96 @@
+# Pesca em Alto-Mar
+
+## Em resumo
+
+| | |
+| --- | --- |
+| O que é | Uma pescaria em uma ilha tropical: a pessoa lança a linha, fisga na hora certa e cansa o peixe sem arrebentar |
+| Categoria | Aventura |
+| Onde funciona | Computador e controle, "em teste". No celular, só o aviso |
+| Pontuação | Só na pescaria rápida, que dura 4 minutos. Peixe maior e mais raro vale mais. Espécie nova dá mais 15, e peixe grande, mais 25. Um peixe por dia vale o dobro |
+| Peso | Baixa cerca de 16 MB para abrir e até 20 MB no total |
+| Endereço | `/jogar/pesca-em-alto-mar/` e página em `/jogos/pesca-em-alto-mar/` |
+| Tarefa | #256 |
+| Situação | No ar desde 2026-12-28. Falta testar em computador simples e com controle de verdade (#7) |
+
+## Origem e licença
+
+- **Original:** [Tidewater](https://github.com/dgreenheck/tidewater), de DRG Software Solutions, commit `4811ba4`
+- **Licença:** MIT, conferida no repositório em 2026-12-28. Os sons e os objetos são de domínio público (CC0). Os dois vendedores são do Microsoft Rocketbox, também MIT.
+- **Avisos:** em `public/licencas.txt`.
+- **Caminho escolhido:** adaptar inteiro, mantendo o mar, a ilha e o jeito de pescar.
+
+## Análise do jogo bruto
+
+- **O que era bom:** o mar mais bonito do site, com 18 espécies, barco, recife, dia e noite, e baleia.
+- **O que atrapalhava:** não tinha fim nem pontos, estava em inglês, e a noite era escura demais.
+- **Peso:** passava de 32 MB. Os arquivos agora vão comprimidos.
+- **Aparelhos:** pede WebGPU e placa de vídeo, e não tinha comandos de toque.
+
+## O que mudou
+
+**Saiu**
+
+- O guia, os textos e as placas em inglês
+
+**Entrou**
+
+- **Pescaria rápida de 4 minutos:** o mesmo lugar, a mesma hora, o mesmo mar e o mesmo equipamento para todos
+- **Vida de pescador:** a do original, com venda, loja, barco e caderno de espécies, salva no aparelho
+- **Controle**, além de mouse e teclado
+- **Noite mais clara**, para dar para ver o píer e a linha
+- **Conserto no barco:** ele afundava ao mudar de lugar
+- Ranking, oito conquistas com peças de avatar, missões, tutorial, volume, pausa e limite diário
+
+## Cara da Jogarena
+
+- **Nome:** escolhido em 2026-12-28, com a liberação do dono para os jogos da lista. Falta conferir no INPI.
+- **O que tem de nosso:** a bandeira do Brasil no barco e as placas das bancas em português.
+- **Personagem do perfil:** o Polvo Pescador.
+- **O que foge do padrão:** não abre no celular, e a vida de pescador não mostra pontos nem recorde, porque não tem fim.
+
+## Fases
+
+- [x] 0. Escolha: o número 29 da lista do dono
+- [x] 1. Análise do bruto
+- [x] 2. Base rodando
+- [x] 3. Melhorias
+- [x] 4. Cara da Jogarena
+- [x] 5. Portal
+- [ ] 6. Testes: prontos os automáticos; faltam computador simples e controle de verdade
+- [x] 7. Publicação: no ar
+
+## Medições
+
+- **Primeira abertura:** 19 a 25 segundos no computador de teste, quase tudo o navegador preparando a imagem.
+- **Pontos:** em 48 pescarias, um robô fez de 388 a 865. As metas do dia ficaram entre 260 e 380 pontos, e a terceira estrela, em 620. São estimativas: ainda não houve gente jogando.
+
+## Pendências
+
+- Testar em computador com placa de vídeo simples e com controle de verdade (#7)
+- Ajustar as metas depois que mais gente jogar
+- Conferir o nome no INPI
+- O barco, o dinheiro e o caderno ficam só no aparelho
+
+## Como funciona por dentro
+
+Em `jogos/pesca-em-alto-mar/src/`:
+
+| Arquivo | Cuida de |
+| --- | --- |
+| `jogo.ts` | Fases, telas, os dois modos, desafio, ranking e tempo |
+| `partida.ts` | Pontos da pescaria rápida, os quatro lugares do dia e o equipamento igual para todos |
+| `comandos.ts` | Controle |
+| `robo.ts` e `semcena.ts` | O pescador automático e o jogo sem imagem, para os testes; não entram na versão publicada |
+| `jogo.css` | As telas e o painel |
+| `mar/` | O jogo do original: mar, céu, ilha, barco, peixes, sons e a briga com o peixe |
+
+- **Montagem:** `ferramentas/montar/construir-pesca-em-alto-mar.mjs` comprime os arquivos grandes.
+- **Fotos:** `npm run construir:teste` e depois `fotos-pesca-em-alto-mar.mjs`, `artes.mjs`, `trailers.mjs`, `cenas-conquistas.mjs` e `miniaturas.mjs`, em `ferramentas/imagens/`. Precisa de placa de vídeo.
+- **Teste:** `ferramentas/testar/testar-pesca-em-alto-mar.mjs`; com números no fim, roda só essas provas. No GitHub, sem placa de vídeo, a prova da imagem de verdade é pulada.
+
+## Histórico
+
+| Data | Tarefa | Mudança |
+| --- | --- | --- |
+| 2026-12-28 | #256 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

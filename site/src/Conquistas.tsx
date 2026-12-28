@@ -21,10 +21,10 @@ const GRUPOS: { id: Jogo | 'geral'; nome: string; lista: Conquista[] }[] = [
   { id: 'geral' as const, nome: 'Desafios e álbum', lista: CONQUISTAS.filter(c => !c.jogo).sort((a, b) => a.nivel - b.nivel) },
 ];
 
-/** As que faltam pouco. No celular, deixa de fora o jogo que só abre no computador. */
+/** As que faltam pouco. No celular, deixa de fora os jogos que só abrem no computador. */
 export function MaisPerto() {
   const album = useAlbum(), recordes = useProgresso()?.recordes ?? {}, toque = useSoToque();
-  const lista = maisPerto(album, recordes, 3, toque ? 'drift-no-lago' : undefined);
+  const lista = maisPerto(album, recordes, 3, toque ? prontos.filter(j => !j.onde.celular).map(j => j.id) : []);
   if (!lista.length) return <p className="intro">Você já tem todas as conquistas que dá para acompanhar por aqui. Parabéns!</p>;
   return (
     <ul className="perto" role="list">

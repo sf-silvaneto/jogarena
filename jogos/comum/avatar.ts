@@ -25,6 +25,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'piloto-do-canion', nome: 'Piloto do cânion', carta: 'saltos-no-canion-ventania' },
   { id: 'dragao-de-fogo', nome: 'Dragão de Fogo', carta: 'duelo-de-dragoes-intocado' },
   { id: 'capitao-gaivota', nome: 'Capitão Gaivota', carta: 'vida-na-ilha-estrelas' },
+  { id: 'polvo-pescador', nome: 'Polvo Pescador', carta: 'pesca-em-alto-mar-caderno' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -49,6 +50,7 @@ export const PARTES = {
     { id: 'canion-vermelho', nome: 'Cânion vermelho', carta: 'saltos-no-canion-chegada' }, { id: 'ceu-do-salto', nome: 'Céu do salto', carta: 'saltos-no-canion-mortal' },
     { id: 'castelo-nas-nuvens', nome: 'Castelo nas nuvens', carta: 'duelo-de-dragoes-caca' }, { id: 'ilhas-do-ceu', nome: 'Ilhas do céu', carta: 'duelo-de-dragoes-ilha' },
     { id: 'praia-da-ilha', nome: 'Praia da ilha', carta: 'vida-na-ilha-conversa' }, { id: 'vila-florida', nome: 'Vila florida', carta: 'vida-na-ilha-praia' },
+    { id: 'pier-dourado', nome: 'Píer dourado', carta: 'pesca-em-alto-mar-fisgada' }, { id: 'recife-azul', nome: 'Recife azul', carta: 'pesca-em-alto-mar-anotado' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -71,6 +73,7 @@ export const PARTES = {
     { id: 'oculos-de-poeira', nome: 'Óculos de poeira', carta: 'saltos-no-canion-manobra' }, { id: 'lenco-do-deserto', nome: 'Lenço do deserto', carta: 'saltos-no-canion-semcair' },
     { id: 'chifres-de-dragao', nome: 'Chifres de dragão', carta: 'duelo-de-dragoes-sopro' }, { id: 'asas-na-cabeca', nome: 'Asinhas de dragão', carta: 'duelo-de-dragoes-teleguiado' },
     { id: 'chapeu-de-praia', nome: 'Chapéu de praia', carta: 'vida-na-ilha-pesca' }, { id: 'coroa-de-flores', nome: 'Coroa de flores', carta: 'vida-na-ilha-museu' },
+    { id: 'chapeu-de-pesca', nome: 'Chapéu de pesca', carta: 'pesca-em-alto-mar-variados' }, { id: 'cauda-de-baleia', nome: 'Cauda de baleia', carta: 'pesca-em-alto-mar-baleia' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -92,6 +95,7 @@ export const PARTES = {
     { id: 'guidoes', nome: 'Guidões', carta: 'saltos-no-canion-variado' }, { id: 'rampas', nome: 'Rampas', carta: 'saltos-no-canion-combo' }, { id: 'sol-do-canion', nome: 'Sol do cânion', carta: 'saltos-no-canion-ouro' }, { id: 'ventania', nome: 'Ventania', carta: 'saltos-no-canion-ventania' },
     { id: 'escamas', nome: 'Escamas', carta: 'duelo-de-dragoes-sequencia' }, { id: 'muralha-do-castelo', nome: 'Muralha do castelo', carta: 'duelo-de-dragoes-lider' }, { id: 'fogo-de-ouro', nome: 'Fogo de ouro', carta: 'duelo-de-dragoes-ouro' }, { id: 'garras', nome: 'Garras', carta: 'duelo-de-dragoes-intocado' },
     { id: 'conchas', nome: 'Conchas', carta: 'vida-na-ilha-casa' }, { id: 'flores-da-ilha', nome: 'Flores da ilha', carta: 'vida-na-ilha-amigos' }, { id: 'onda-de-ouro', nome: 'Onda de ouro', carta: 'vida-na-ilha-ouro' }, { id: 'coqueiros', nome: 'Coqueiros', carta: 'vida-na-ilha-estrelas' },
+    { id: 'corda-de-barco', nome: 'Corda de barco', carta: 'pesca-em-alto-mar-barco' }, { id: 'escamas-de-prata', nome: 'Escamas de prata', carta: 'pesca-em-alto-mar-camurupim' }, { id: 'anzol-de-ouro', nome: 'Anzol de ouro', carta: 'pesca-em-alto-mar-ouro' }, { id: 'cardume', nome: 'Cardume', carta: 'pesca-em-alto-mar-caderno' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

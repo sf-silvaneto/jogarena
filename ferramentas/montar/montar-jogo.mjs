@@ -12,13 +12,14 @@ import { comTelas } from './telas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** `carga` vai para tela-de-carga.mjs: { certa: true } para o jogo que informa quanto ja baixou. Com --dev na linha de comando, sai em jogos/<id>/teste/, com os atalhos de teste. Sem ele, em public/jogar/<id>/. */
-export async function montarJogo(id, dev = process.argv.includes('--dev'), carga = {}) {
+/** `plugins` e `alvo`: para o jogo que comprime os arquivos ou so abre em navegador novo.
+ * `carga` vai para tela-de-carga.mjs: { certa: true } para o jogo que informa quanto ja baixou. Com --dev na linha de comando, sai em jogos/<id>/teste/, com os atalhos de teste. Sem ele, em public/jogar/<id>/. */
+export async function montarJogo(id, dev = process.argv.includes('--dev'), carga = {}, { plugins = [], alvo = 'safari14' } = {}) {
   const rascunho = await carregarRascunho(id), saida = dev ? join(raiz, 'jogos', id, 'teste') : join(raiz, 'public', 'jogar', id);
   await build({
     root: join(raiz, 'jogos', id), base: './', worker: { format: 'es' }, configFile: false, publicDir: false, logLevel: 'warn', mode: dev ? 'teste' : 'production',
-    plugins: [rascunho && comRascunho(id), comCabecalho(id), comTelas(id), comTelaDeCarga(id, carga), avisoDeCarga],
-    build: { outDir: saida, emptyOutDir: true, target: 'safari14', minify: !process.env.LEGIVEL, chunkSizeWarningLimit: 1000, assetsInlineLimit: 0 },
+    plugins: [rascunho && comRascunho(id), comCabecalho(id), comTelas(id), comTelaDeCarga(id, carga), avisoDeCarga, ...plugins],
+    build: { outDir: saida, emptyOutDir: true, target: alvo, minify: !process.env.LEGIVEL, chunkSizeWarningLimit: 1000, assetsInlineLimit: 0 },
   });
   const kb = readdirSync(saida, { recursive: true }).map(f => statSync(join(saida, f))).reduce((s, f) => s + (f.isFile() ? f.size : 0), 0) / 1024;
   console.log(`${id}${rascunho ? ' (em construcao)' : ''}: ${kb.toFixed(0)} KB -> ${saida}`);

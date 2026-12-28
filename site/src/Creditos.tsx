@@ -22,6 +22,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'saltos-no-canion': <>Baseado em <a href="https://github.com/ammosu/dustwake">Dustwake</a>, de ammosu.</>,
   'duelo-de-dragoes': <>Baseado em <a href="https://github.com/abouchedidxcode/public-dragon-aces">Dragon Aces</a>, de abouchedidxcode. Músicas de <a href="https://matthewpablo.com">Matthew Pablo</a>, na licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt-br">CC BY 3.0</a>.</>,
   'vida-na-ilha': <>Baseado em <a href="https://github.com/qamotech/pi">Puddlewick Isle</a>, de qamotech.</>,
+  'pesca-em-alto-mar': <>Baseado em <a href="https://github.com/dgreenheck/tidewater">Tidewater</a>, da DRG Software Solutions.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

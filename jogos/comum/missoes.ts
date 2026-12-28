@@ -65,6 +65,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'vida-na-ilha': { craque: 1200,
     doDia: [['insetos', 5, 'Pegue 5 insetos'], ['fosseis', 2, 'Desenterre 2 fósseis'], ['peixes', 2, 'Pesque 2 peixes'], ['praia', 4, 'Ache 4 coisas na praia'], ['variados', 5, 'Pegue 5 espécies diferentes']],
     missoes: [['praia', 4, 'Na gincana, ache 4 coisas na praia'], ['conversas', 3, 'Converse 3 vezes na sua ilha'], ['peixes', 1, 'Na gincana, pesque um peixe'], ['feitas', 3, 'Faça 3 coisas com receitas'], ['insetos', 3, 'Na gincana, pegue 3 insetos'], ['doados', 5, 'Doe 5 achados ao museu'], ['pontos', 400, 'Faça 400 pontos na gincana'], ['moveis', 5, 'Ponha 5 móveis na sua ilha'], ['casa', 1, 'Aumente a sua casa'], ['pontos', 700, 'Faça 700 pontos na gincana']] },
+  'pesca-em-alto-mar': { craque: 620,
+    doDia: [['peixes', 5, 'Pesque 5 peixes'], ['variados', 4, 'Pesque 4 espécies'], ['seguidos', 4, 'Pesque 4 seguidos sem perder'], ['grandes', 1, 'Pesque 1 peixe dos grandes'], ['peixes', 7, 'Pesque 7 peixes']],
+    missoes: [['pescados', 1, 'Pesque o primeiro peixe'], ['especies', 3, 'Anote 3 espécies no caderno'], ['melhorias', 1, 'Compre uma melhoria com a Marta'], ['pescados', 15, 'Pesque 15 peixes'], ['especies', 7, 'Anote 7 espécies no caderno'], ['melhorias', 4, 'Compre 4 melhorias'], ['baleia', 1, 'Encontre a baleia'], ['especies', 12, 'Anote 12 espécies no caderno'], ['melhorias', 10, 'Compre 10 melhorias'], ['especies', 18, 'Complete o caderno']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
