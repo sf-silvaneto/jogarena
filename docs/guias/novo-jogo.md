@@ -171,7 +171,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 ## Fase 6: testes
 
 - [ ] `ferramentas/testar/testar-<id>.mjs`, criado pelo molde e ajustado às suas regras, incluído em `partes.mjs` e na lista de `testar.mjs`, com partida até o fim no computador e no celular
-- [ ] O jogo em `testar-tutorial.mjs`, no fim de `TUTORIAIS` (`partes.mjs`) e nas contagens de `testar-site.mjs`
+- [ ] O jogo em `testar-tutorial.mjs`, no fim de `TUTORIAIS` (`partes.mjs`) e nas contagens de `testar-site.mjs`. A versão publicada ele abre sozinho, em `testar-publicados.mjs`
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros
 - [ ] As regras passam nos desafios de vários dias, e não só no de hoje: o plano muda com a data, e um limite apertado falha semanas depois

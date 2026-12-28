@@ -30,7 +30,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
 | 2026-12-28 | #256 | Décimo nono jogo, [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md), só para computador: 18 espécies, barco, loja e uma pescaria de 4 minutos com ranking. A fila dos próximos jogos ficou decidida |
-| 2026-12-28 | #261 | Em Do Lago ao Farol, quem só acelera e não vira o volante não passa mais da meta: a ajuda nas curvas caiu de 89% para 40%. Três testes deixam de falhar conforme o dia em que rodam |
+| 2026-12-28 | #261 | Em Do Lago ao Farol, quem só acelera e não vira o volante não passa mais da meta: a ajuda nas curvas caiu de 89% para 40%. Três testes deixam de falhar conforme o dia em que rodam. O teste que abre os jogos publicados saiu do teste do site: agora abre um por aba, em três partes, porque a lista cresceu demais para uma só. |
 | 2026-12-27 | #257 | No celular, o direcional e os botões do Duelo de Dragões não aparecem mais por cima do carregamento. O teste do tutorial passa a conferir isso em todos os jogos |
 | 2026-12-27 | #248 | O selo do resultado diz só "Novo recorde!", em todos os jogos |
 | 2026-12-27 | #240 | Décimo segundo jogo, [Kart dos Bichos](jogos/kart-dos-bichos.md): corrida contra sete rivais, com oito bichos, seis objetos e quatro percursos. Os outros sete jogos da lista do dono estão liberados, e os que ele não escolheu, descartados |
