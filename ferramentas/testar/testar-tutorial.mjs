@@ -25,7 +25,7 @@ const JOGOS = {
   'duelo-de-dragoes': { url: p16.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'vida-na-ilha': { url: p17.base + '#manual=1&direto=1&gincana=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'pesca-em-alto-mar': { url: p18.base + '#manual=1&sem-cena=1&pescaria=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
-  'moto-a-mil': { url: p19.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
+  'moto-a-mil': { url: p19.base + '#manual=1&sem-cena=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'rasante-na-montanha': { url: p9.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'bike-na-ladeira': { url: p8.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'axolote-na-tinta': { url: p7.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },

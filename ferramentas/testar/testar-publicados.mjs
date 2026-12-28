@@ -14,6 +14,8 @@ import { comTutorialVisto } from './tutorial-visto.mjs';
 
 /** Sem placa de video, estes nao abrem: precisam explicar isso, em vez de ficar carregando. */
 const PRECISA_DE_PLACA = ['pesca-em-alto-mar'];
+/** Estes abrem sem placa de video, mas demoram mais que o normal para carregar. */
+const ESPERA_SEM_PLACA = ['moto-a-mil'];
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), semPlaca = !!process.env.SEM_GPU, porta = 5230 + Number(process.argv[2]?.[0] ?? 0), base = `http://localhost:${porta}`;
 const servidor = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', join(raiz, 'ferramentas', 'servidor.mjs')], { env: { ...process.env, PORT: String(porta) }, stdio: ['ignore', 'pipe', 'inherit'] });
 let nav, jogo = '';
@@ -28,7 +30,9 @@ try {
     await p.goto(`${base}/jogar/${jogo}/#dia=${diaDeHoje()}`, { timeout: 120000 });
     if (semPlaca && PRECISA_DE_PLACA.includes(jogo)) await p.locator('#carga[role=alert] a').waitFor();
     else {
-      await p.locator('#jogar').waitFor(); await p.locator('#carga').waitFor({ state: 'hidden' });
+      // Sem placa de video, um jogo grande leva mais tempo para montar a cena: espera mais, sem mudar o que e conferido.
+      const folga = semPlaca && ESPERA_SEM_PLACA.includes(jogo) ? 300000 : 120000;
+      await p.locator('#jogar').waitFor({ timeout: folga }); await p.locator('#carga').waitFor({ state: 'hidden', timeout: folga });
       // No Desenhe e Corra, a pista do dia ainda precisa chegar ao papel.
       if (jogo === 'desenhe-e-corra') await p.locator('.sh-plate.in').waitFor({ state: 'attached' });
       exigir(!erros.length, erros.join(' | '));
