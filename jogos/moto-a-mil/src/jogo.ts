@@ -51,7 +51,7 @@ async function comecar() {
   const calmo = menosMovimento(), toque = matchMedia('(hover:none) and (pointer:coarse)').matches;
   let dicas = ler(`${ID}.dicas`) !== 'nao', mapa = ler(`${ID}.mapa`) !== 'nao', mudo = comecaMudo();
   // Celular, e computador que ja penou aqui, abrem com imagens menores, sombra menor e reflexos menores.
-  peso.leve = TESTE && HASH.has('leve') || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque);
+  peso.semCena = SEM_CENA; peso.leve = TESTE && HASH.has('leve') || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque);
   const CHEIA = () => Math.min(devicePixelRatio || 1, peso.leve ? 1.5 : 2); peso.escala = CHEIA() * NIVEIS[peso.leve ? 1 : 0]!;
   const tela = $<HTMLCanvasElement>('cena');
   // --- carga: imagens, estrada em volta da largada e um quadro de cada parte, para nada engasgar no meio da corrida

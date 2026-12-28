@@ -9,7 +9,7 @@ import {fittings} from './model.js'
 // Leave the cockpit, deforming suits and loaded slicks at full precision.
 export async function compactShadows(pack){
   if(!MeshoptSimplifier.supported)return
-  await MeshoptSimplifier.ready
+  try{await MeshoptSimplifier.ready}catch{return} // navegador que recusa WebAssembly fica com as pecas inteiras
   const cache=new Map()
   pack.traverse(part=>{
     const g=part.geometry
@@ -103,7 +103,7 @@ function distantSurface(full,cache){
 
 export async function distantFittings(root,lighting,cache=new Map()){
   if(!MeshoptSimplifier.supported)return
-  await MeshoptSimplifier.ready
+  try{await MeshoptSimplifier.ready}catch{return} // navegador que recusa WebAssembly fica com as pecas inteiras
   const mat=fittings(T.DoubleSide),near=[],far=[]
   const surfaces=[],levels=new Map()
   mat.userData.lighting=lighting

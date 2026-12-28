@@ -23,6 +23,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Duelo de Dragões](../jogos/duelo-de-dragoes.md) | [Dragon Aces](dragon-aces.md) | `84d834b` | 2026-12-27 | Não | Não que se saiba: mesmos dragões, castelo, efeitos e sons |
 | [Vida na Ilha](../jogos/vida-na-ilha.md) | [Puddlewick Isle](puddlewick-isle.md) | `6dcde87` | 2026-12-27 | Não | Não que se saiba: mesma ilha, bichos, músicas e estações |
 | [Pesca em Alto-Mar](../jogos/pesca-em-alto-mar.md) | [Tidewater](tidewater.md) | `4811ba4` | 2026-12-28 | Não | Não que se saiba: mesmo mar, ilha, peixes e sons |
+| [Moto a Mil](../jogos/moto-a-mil.md) | [Blind Crest](blind-crest.md) | `f53b465` | 2026-12-28 | Não | Imagens menores; no celular, menos nitidez |
 
 ## Conferência a cada 7 dias
 

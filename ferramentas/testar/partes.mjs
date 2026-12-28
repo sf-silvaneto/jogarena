@@ -56,8 +56,9 @@ export const PARTES = {
   'ilha-2': ['vida-na-ilha 2,4,5,6,8+'],
   'mar-1': ['pesca-em-alto-mar 0,1,3,7'],
   'mar-2': ['pesca-em-alto-mar 2,4,5,6,8+'],
-  'moto-1': ['moto-a-mil 0,1,3,7'],
-  'moto-2': ['moto-a-mil 2,4,5,6,8+'],
+  'moto-1': ['moto-a-mil 0,1,7'],
+  'moto-2': ['moto-a-mil 2,4,5'],
+  'moto-3': ['moto-a-mil 3,6,8+'],
 };
 const TODAS = Object.keys(PARTES), doTeste = nome => TODAS.filter(k => PARTES[k].some(n => n.split(' ')[0] === nome));
 

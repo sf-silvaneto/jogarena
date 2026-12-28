@@ -10,7 +10,8 @@ const imagens=import.meta.glob('../../assets/texturas/*.webp',{query:'?url',impo
 export const binarios={terreno,cobertura,pastos}
 export const sons={intake:admissao,breath:folego}
 // Mudados por jogo.ts antes de tudo: `leve` escolhe as imagens menores, sombras de metade do tamanho e menos amostras.
-export const peso={leve:false,escala:1}
+// `semCena` so liga no teste sem placa de video: nada e desenhado, nem as sombras de contato das motos.
+export const peso={leve:false,escala:1,semCena:false}
 export const imagem=nome=>imagens['../../assets/texturas/'+nome+(peso.leve?'-leve':'')+'.webp']??imagens['../../assets/texturas/'+nome+'.webp']
 
 // O ceu e o ambiente eram HDR de 22 MB. Aqui sao WebP com a raiz quadrada da luz, ate um teto, e voltam a ser luz linear.

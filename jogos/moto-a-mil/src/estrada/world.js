@@ -1,3 +1,4 @@
+import {peso} from './arquivos.js'
 import * as T from 'three'
 import {FINISH,station} from './track.js'
 import {terrain} from './terrain.js'
@@ -104,7 +105,7 @@ export function stageSection(renderer,materials){
     g.setDrawRange(0,0)
     const last=renderer.getRenderTarget()
     renderer.setRenderTarget(target)
-    try{renderer.render(proxy,camera)}
+    try{if(!peso.semCena)renderer.render(proxy,camera)}
     finally{
       renderer.setRenderTarget(last)
       g.setDrawRange(0,part.detailCount??Infinity)

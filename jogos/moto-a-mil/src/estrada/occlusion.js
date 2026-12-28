@@ -1,9 +1,11 @@
+import {peso} from './arquivos.js'
 import * as T from 'three'
 
 // Integrate skylight visibility once, on the assembled bike. A point per
 // vertex writes the cosine-weighted shadow test into its own atlas texel.
 // Even the far side of a fork or the underside of a fairing can occlude it.
 export async function bakeOcclusion(renderer,object) {
+  if(peso.semCena)return
   const parts=[]
   let count=0,tri=0
   object.updateWorldMatrix(true,true)
