@@ -23,6 +23,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Do Lago ao Farol](do-lago-ao-farol.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Saltos no Cânion](saltos-no-canion.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Duelo de Dragões](duelo-de-dragoes.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
+| [Vida na Ilha](vida-na-ilha.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 
 ## Na fila
 
@@ -49,8 +50,8 @@ O dono escolheu 12 jogos da [pesquisa de jogos abertos](../arquivo/Jogos-de-IA-p
 | 17 | Cota Cero | Descida de bicicleta | Virou [Bike na Ladeira](bike-na-ladeira.md) | |
 | 18 | Rimefall | Snowboard | Virou [Manobras na Neve](manobras-na-neve.md) | |
 | 20 | Dragon Aces | Combate aéreo em dragão | Virou [Duelo de Dragões](duelo-de-dragoes.md) | Feito para computador, 13,5 MB; tirar a parte online |
-| 21 | Puddlewick Isle | Vida em uma ilha | **O próximo** | Sem partida curta nem pontos; vale um minijogo |
-| 29 | Tidewater | Pesca em uma ilha | Na fila | Mais de 32 MB, sem toque |
+| 21 | Puddlewick Isle | Vida em uma ilha | Virou [Vida na Ilha](vida-na-ilha.md) | Sem partida curta nem pontos; vale um minijogo |
+| 29 | Tidewater | Pesca em uma ilha | **O próximo** | Mais de 32 MB, sem toque |
 
 **Descartados pelo dono, de vez:** 4, 6, 8, 10, 14, 16, 19 e do 22 ao 28. Não analise nem sugira de novo. Os números de 1 a 3 já viraram jogos, e os depois do 29 ainda não foram vistos.
 

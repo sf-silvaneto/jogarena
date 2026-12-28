@@ -27,6 +27,7 @@ export async function conferirVolume(p, exigir) {
 /** Na abertura: volume de 0 a 100%, com 50% para quem nunca mexeu, e o Esc usa a saida para a Jogarena. */
 export async function conferirAbertura(p, exigir, jogo) {
   await p.locator('#volume-inicio').waitFor({ timeout: 90000 });
+  await p.waitForFunction(() => !document.getElementById('carga')?.checkVisibility(), null, { timeout: 90000 }); // antes disso o volume ainda nao responde
   exigir(await p.evaluate(() => ['volume', 'volume-inicio'].every(i => document.getElementById(i).value === '50' && document.getElementById(`${i}-valor`).textContent === '50%')), `${jogo}: o volume nao comeca em 50%`);
   await p.focus('#volume-inicio'); await p.keyboard.press('ArrowRight'); exigir(await p.evaluate(() => document.getElementById('volume').value === '55' && localStorage.getItem('jogarena.volume') === '55'), `${jogo}: o volume da abertura nao vale na pausa`);
   await p.evaluate(() => { window.__saiu = ''; addEventListener('click', e => { const a = e.target.closest('a[href="/"]'); if (a) { e.preventDefault(); window.__saiu += a.id; } }, true); });

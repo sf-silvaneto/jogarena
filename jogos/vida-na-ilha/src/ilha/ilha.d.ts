@@ -1,0 +1,38 @@
+// O que o jogo.ts usa do motor da ilha. A explicacao de cada um esta no fim de ilha.js.
+export interface Look { skin: string; hair: string; shirt: string; hairStyle: string; glasses: string; hat: string; eyes: string }
+export const ACASO: { f: () => number };
+export function guardada(): { json: string; nome: string; ilha: string; look: Look } | null;
+export function continuar(): boolean;
+export function novaIlha(o: { name: string; island: string; look: Look }): void;
+export function gincana(o: { semente: number; quando: number; look?: Look; nome?: string; ilha?: string; vitrine?: boolean }): void;
+export function passo(dt: number): void;
+export function desenhar(): void;
+export function guardar(): void;
+export function medir(nitidez: number): void;
+export function voltar(): boolean;
+export function parado(): boolean;
+export function menuAberto(): HTMLElement | null;
+export function falar(): void;
+export function fechar(): void;
+export function porToque(x: boolean): void;
+export function joy(v: { x: number; y: number; m: number } | null): void;
+export function correr(v: boolean): void;
+export function volume(v: number, preso: boolean): void;
+export function ouvir(o: { pegar?(tipo: any, dado?: any, gigante?: boolean, novo?: boolean): void; feito?(k: string, n: number): void; recomecar?(): void }): void;
+export function ganhou(n: number): void;
+export function conta(): Record<string, number>;
+export function eu(): { nome: string; ilha: string; look: Look; moedas: number; pontos: number } | null;
+export function ficha(): void;
+export function aparencia(): Look;
+export function tecla(e: KeyboardEvent): void;
+export function soltar(): void;
+export function trocar(lado: number): void;
+export function agir(): void;
+export function openInv(): void;
+export function openPhone(): void;
+export function wish(): void;
+export function toggleBikeMount(): void;
+export function toast(texto: string, classe?: string): void;
+export function floatIcon(texto: string): void;
+export function sfx(nome: string): void;
+export const interno: any;

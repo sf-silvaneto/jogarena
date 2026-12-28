@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -42,6 +42,7 @@ const regras = {
   'do-lago-ao-farol': { nome: FAROL, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3500, 3700, 4000, 3600], passo: 100, teto: 10000 },
   'saltos-no-canion': { nome: CANION, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3000, 4000, 2600], passo: 100, teto: 10000 },
   'duelo-de-dragoes': { nome: DUELO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 2500, 3500, 2000], passo: 1, teto: 40000 },
+  'vida-na-ilha': { nome: ILHA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [450, 400, 700, 500], passo: 1, teto: 9000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -203,6 +204,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem clarões, câmera que treme e som.',
     descricao: `Comandos e dragões de ${DUELO}, jogo grátis de combate no ar no navegador.`,
     capaTexto: `Cena do jogo ${DUELO}: um dragão soltando fogo perto de um castelo gigante`,
+  },
+  'vida-na-ilha': {
+    categoria: 'Aventura', genero: 'Vida e coleção', peso: 0.3,
+    resumo: 'Pesque, cace insetos, plante e decore uma ilha só sua. As estações e o relógio seguem o dia de verdade. Na gincana, são 3 minutos valendo pontos na mesma ilha para todos.',
+    paraPais: 'É uma ilha tranquila, sem violência e sem outras pessoas de verdade. As moedas são só do jogo: nada custa dinheiro.',
+    sentidos: 'Tem movimento leve e som.',
+    descricao: `Comandos e dicas de ${ILHA}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${ILHA}: uma vila com casas coloridas, árvores e praia`,
   },
 }
 
@@ -477,6 +486,20 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'inverte', nome: 'Inverter mira na vertical', ligada: false }, { id: 'balanco', nome: 'Câmera treme', ligada: true }],
+    },
+  },
+  'vida-na-ilha': {
+    cor: '#143c55',
+    titulo: 'pesque, plante e decore a sua ilha',
+    busca: `${ILHA} é um jogo grátis de ilha, direto no navegador. Pesque, cace insetos, plante, decore a casa e faça amizade com os vizinhos.`,
+    link: 'Pesque, plante e decore uma ilha só sua. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma vila com casas coloridas em uma ilha',
+    capa: { nome: 'Vida<br>na Ilha', frase: 'Cuide da sua ilha e vença a gincana dos amigos' },
+    dicas: ['Rachaduras em forma de estrela no chão escondem fósseis.', 'Chegue devagar perto dos insetos: correr assusta.', 'Na pesca, espere a boia afundar antes de puxar.', 'Sua ilha fica salva sozinha neste aparelho.'],
+    telas: {
+      texto: 'Pesque, cace insetos, plante e decore uma ilha só sua.', fim: true, ids: 'inicio',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
     },
   },
 }

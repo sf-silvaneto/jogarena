@@ -53,6 +53,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Do Lago ao Farol | Quanto demora para abrir na internet do celular, se roda liso com chuva, se o volante e os pedais da tela são confortáveis e se o celular esquenta |
 | Saltos no Cânion | Se roda liso, se dá tempo de tocar nas manobras no ar, se a câmera de dentro do capacete enjoa e se a barra de virar é confortável |
 | Duelo de Dragões | Quanto demora a primeira abertura, se roda liso com muito fogo na tela, se o celular esquenta e se dá para mirar e atirar com os polegares |
+| Vida na Ilha | Se o direcional e os botões ficam confortáveis, se dá para ler os menus e se a ilha continua lá no dia seguinte |
 
 ## Controle
 

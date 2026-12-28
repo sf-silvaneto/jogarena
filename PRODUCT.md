@@ -16,7 +16,7 @@ Todos os públicos, no Brasil. O dono do projeto não definiu uma faixa principa
 
 ## Product Purpose
 
-Portal de jogos grátis de navegador, em português, com dezessete jogos. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
+Portal de jogos grátis de navegador, em português, com dezoito jogos. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
 
 ## Positioning
 
@@ -35,7 +35,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 
 **Existe hoje**
 
-- Dezessete jogos em 3D:
+- Dezoito jogos, dezessete deles em 3D:
 
 | Jogo | O que é | O que pontua | Onde funciona |
 | --- | --- | --- | --- |
@@ -56,6 +56,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 | Do Lago ao Farol | Corrida na serra | Caminho, posição, ritmo e direção sem bater | Celular, computador e controle |
 | Saltos no Cânion | Descida de bicicleta | Nota dos juízes, mais a manobra da vez | Celular, computador e controle |
 | Duelo de Dragões | Combate no ar | Dragões derrubados, ajudas e dano, em três minutos | Celular, computador e controle |
+| Vida na Ilha | Vida em uma ilha | Pontos na gincana de três minutos; na ilha da pessoa, a coleção | Celular, computador e controle |
 
 - Desafio do dia em todos os jogos, cartas do mês, conquistas e avatar.
 - Ranking por jogo e geral, por dia, semana, mês e desde o começo.

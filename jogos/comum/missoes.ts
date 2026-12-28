@@ -62,6 +62,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'duelo-de-dragoes': { craque: 6000,
     doDia: [['teleguiado', 1, 'Derrube um com o tiro teleguiado'], ['seguidas', 2, 'Derrube 2 sem cair'], ['santuario', 1, 'Cure-se em uma ilha do céu'], ['quedas', 4, 'Derrube 4 dragões'], ['poder', 1, 'Derrube um com o poder do dragão']],
     missoes: [['quedas', 1, 'Derrube um dragão'], ['santuario', 1, 'Cure-se em uma ilha do céu'], ['quedas', 3, 'Derrube 3 dragões'], ['teleguiado', 1, 'Derrube um com o tiro teleguiado'], ['seguidas', 2, 'Derrube 2 sem cair'], ['sopro', 1, 'Derrube um com o sopro'], ['time', 1, 'Vença uma batalha em times'], ['poder', 1, 'Derrube um com o poder do dragão'], ['lider', 1, 'Termine em primeiro'], ['quedas', 8, 'Derrube 8 dragões']] },
+  'vida-na-ilha': { craque: 1200,
+    doDia: [['insetos', 5, 'Pegue 5 insetos'], ['fosseis', 2, 'Desenterre 2 fósseis'], ['peixes', 2, 'Pesque 2 peixes'], ['praia', 4, 'Ache 4 coisas na praia'], ['variados', 5, 'Pegue 5 espécies diferentes']],
+    missoes: [['praia', 4, 'Na gincana, ache 4 coisas na praia'], ['conversas', 3, 'Converse 3 vezes na sua ilha'], ['peixes', 1, 'Na gincana, pesque um peixe'], ['feitas', 3, 'Faça 3 coisas com receitas'], ['insetos', 3, 'Na gincana, pegue 3 insetos'], ['doados', 5, 'Doe 5 achados ao museu'], ['pontos', 400, 'Faça 400 pontos na gincana'], ['moveis', 5, 'Ponha 5 móveis na sua ilha'], ['casa', 1, 'Aumente a sua casa'], ['pontos', 700, 'Faça 700 pontos na gincana']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

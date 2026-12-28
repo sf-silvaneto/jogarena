@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-27: Vida na Ilha ganha uma gincana e perde as apostas (#254)
+- **Decisão:** o jogo tem dois modos. Na ilha da pessoa, tudo fica guardado e não há pontos. Na gincana de 3 minutos, todos jogam na mesma ilha, e é ela que vale o desafio do dia e o ranking. Saíram o fliperama e as máquinas de aposta do original.
+- **Motivo:** o original não tem fim nem pontos, então não dava para fazer desafio nem ranking. Aposta, mesmo com moeda de mentira, não combina com um site em que menores de idade jogam.
+- **Consequência:** a ilha fica só no aparelho. Quem limpa os dados do navegador perde a ilha.
+
 ## 2026-12-27: Duelo de Dragões fica sem a parte online (#252)
 - **Decisão:** a pessoa luta só contra dragões do computador. Saíram as salas online e o convite por código do original.
 - **Motivo:** partidas ao vivo precisam de um servidor ligado o tempo todo, e o site precisa caber no plano gratuito da Cloudflare. Também evita contato entre desconhecidos, já que menores de idade vão jogar.
