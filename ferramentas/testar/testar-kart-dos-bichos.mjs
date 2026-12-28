@@ -36,7 +36,8 @@ async function regras() {
     exigir(a.pontos <= 9000 && a.segundos > a.pontos / 80, `${onde}: quem dirige bem passa do limite do servidor: ${a.pontos} em ${a.segundos.toFixed(0)} s`);
     const g = await correr(p, d, 'gente'); exigir(g.chegou && g.bate && g.pontos < a.pontos, `${onde}: quem so vira nao chega, ou ganha facil demais: ${JSON.stringify(g)}`);
   }
-  const n = await correr(p, planos[0], 'parado'); exigir(n.acabou && !n.chegou && n.pontos < 60 && n.rivais === 0, `quem fica parado ganha pontos: ${n.pontos}`);
+  // Um empurrao dos rivais pode levar o kart parado alguns metros a frente.
+  const n = await correr(p, planos[0], 'parado'); exigir(n.acabou && !n.chegou && n.pontos < Math.min(...metas) / 20 && n.rivais === 0, `quem fica parado ganha pontos: ${n.pontos}`);
   const r = await correr(p, planos[1], 'roda'); exigir(r.pontos < Math.min(...metas) / 2, `rodar no mesmo lugar rende: ${r.pontos} com ${r.turbos} turbos`);
   // Uma tela mais rapida nao pode mudar o resultado para melhor.
   const x = await correr(p, planos[2], 'gente', 1 / 144), y = await correr(p, planos[2], 'gente'); exigir(Math.abs(x.segundos - y.segundos) < 14, `a tela rapida muda a corrida: ${x.segundos.toFixed(0)} e ${y.segundos.toFixed(0)} s`);

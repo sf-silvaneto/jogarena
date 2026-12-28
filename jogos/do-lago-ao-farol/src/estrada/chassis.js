@@ -208,7 +208,8 @@ export function stepChassis(s,input,dt){
   const inputMax=min(speed*.887*cfg.lock/cfg.wb,grip*(pilot?1.06:1.2)/max(3,speed))
   const preview=curve(s.d+u*(auto ? .138:.103))
   // Timed sectors deliberately leave most of each turn to the driver.
-  const feed=auto?1:s.racing?(tour ? .281:.143):(tour ? .889:.436)
+  // guia: quanto da curva o carro faz sem ninguem virar, definido pela corrida (partida.ts).
+  const feed=auto?1:s.guia??(s.racing?(tour ? .281:.143):(tour ? .889:.436))
   const rFeed=preview*u*feed/max(.82,1-s.l*preview)
   const straighten=clamp(speed*.53,.06,pilot?3.92:2.89)
   const headingError=clamp(course,-.47,.47)
