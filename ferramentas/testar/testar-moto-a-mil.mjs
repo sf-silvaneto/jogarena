@@ -38,7 +38,8 @@ async function regras() {
 const { nav, base, envios, fechar } = await abrirTeste(ID);
 const estado = p => p.evaluate(() => __jogo.estado());
 const passar = (p, seg) => p.evaluate(s => { for (let i = 0; i < s * 30; i++) __jogo.avancar(1 / 30); __jogo.desenhar(); }, seg);
-const pronto = p => p.waitForFunction(() => window.__jogo, null, { timeout: 120000 });
+// Sem placa de video, cada carga e mais lenta: 4 minutos bastam e sobram.
+const pronto = p => p.waitForFunction(() => window.__jogo, null, { timeout: process.env.SEM_GPU ? 240000 : 120000 });
 /** O piloto corre ate o fim, e o resultado abre. */
 const ate = async p => { await p.evaluate(() => __jogo.robo(400)); await passar(p, 3.2); };
 /** `cena` falso: tudo anda, mas nada e desenhado. Sem placa de video, como no GitHub, e sempre assim: um quadro levaria dez segundos. */
@@ -104,7 +105,8 @@ async function tutorial() { // abre sozinho so na primeira vez, com a meta, e na
 }
 async function dia() { // a mesma partida para todos, vencer vale, e o link de outro dia nao
   const inicio = async (d, extra = '') => { const o = await abrir(EM_PE, true, `&dia=${d}${extra}`, { cena: false }), texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); await o.p.waitForFunction(() => __jogo.estado().fase === 'jogo', null, { timeout: 60000 }); await passar(o.p, 1.5); return { ...o, texto, cena: await o.p.evaluate(() => JSON.stringify([__jogo.estado().percurso, __jogo.estado().rivais, __jogo.estado().referencia])) }; };
-  const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=1500'), inicio(hoje - 1)]), { meta } = desafioDe(ID, hoje);
+  // Sem placa de video, tres cargas ao mesmo tempo repartem o processador e cada uma passa do tempo: vao em fila.
+  const [a, b, c] = process.env.SEM_GPU ? [await inicio(hoje), await inicio(hoje, '&meta=1500'), await inicio(hoje - 1)] : await Promise.all([inicio(hoje), inicio(hoje, '&meta=1500'), inicio(hoje - 1)]), { meta } = desafioDe(ID, hoje);
   exigir(a.cena === b.cena && a.cena !== c.cena, 'o desafio nao e igual para todos, ou nao muda com o dia'); exigir(a.texto.startsWith('Desafio do dia:') && a.texto.includes(lerValor(ID, meta)) && b.texto.includes('mais de'), 'a abertura nao explica o desafio: ' + a.texto);
   exigir(await a.p.textContent('#rotulo') === `de ${meta}`, 'a meta nao aparece no placar'); exigir(await a.p.locator('#percurso').count() === 0, 'da para trocar o trecho do desafio'); for (const o of [a, c]) { await ate(o.p); }
   const e = await estado(a.p), n = e.pontos; exigir(n >= meta, `o piloto nao venceu o desafio: ${JSON.stringify(e)}`); exigir( (await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(id => localStorage.getItem(id + '.desafio'), ID) === `${hoje}:${n}`, 'a vitoria do dia nao foi guardada');

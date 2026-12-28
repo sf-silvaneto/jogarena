@@ -40,6 +40,16 @@ const ALVO = META ? META + 1 : DIA ? desafioDe(ID, DIA).meta : 0;
 const valor = (n: number) => lerValor(ID, n), [FACA] = REGRAS[ID].verbo;
 /** So na versao de teste: tudo anda, mas nada e desenhado. Sem placa de video, como no GitHub, um quadro leva dez segundos. */
 const SEM_CENA = TESTE && HASH.has('sem-cena');
+/** A placa e desenhada no processador (SwiftShader, llvmpipe, renderizador basico)? Nessas, abrir leve e sem a luz assada e a diferenca entre abrir e nao abrir. */
+function placaDoProcessador() {
+  try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl') as WebGLRenderingContext | null;
+    if (!gl) return false;
+    const e = gl.getExtension('WEBGL_debug_renderer_info'), nome = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(nome);
+  } catch { return false; }
+}
 /** Quanto da nitidez cheia a imagem usa em cada degrau. */
 const NIVEIS = [1, .86, .74, .62, .5, .4];
 function semJogo(motivo: string) {
@@ -51,7 +61,7 @@ async function comecar() {
   const calmo = menosMovimento(), toque = matchMedia('(hover:none) and (pointer:coarse)').matches;
   let dicas = ler(`${ID}.dicas`) !== 'nao', mapa = ler(`${ID}.mapa`) !== 'nao', mudo = comecaMudo();
   // Celular, e computador que ja penou aqui, abrem com imagens menores, sombra menor e reflexos menores.
-  peso.semCena = SEM_CENA; peso.leve = TESTE && HASH.has('leve') || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque);
+  peso.semCena = SEM_CENA; peso.semPlaca = placaDoProcessador(); peso.leve = TESTE && HASH.has('leve') || peso.semPlaca || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque);
   const CHEIA = () => Math.min(devicePixelRatio || 1, peso.leve ? 1.5 : 2); peso.escala = CHEIA() * NIVEIS[peso.leve ? 1 : 0]!;
   const tela = $<HTMLCanvasElement>('cena');
   // --- carga: imagens, estrada em volta da largada e um quadro de cada parte, para nada engasgar no meio da corrida
@@ -72,7 +82,7 @@ async function comecar() {
   // A corrida anda 180 vezes por segundo. A imagem mostra uma pose entre os dois ultimos passos, para nao tremer.
   const antes: any = newRace(), pose: any = newRace(), CHAVES = ['elapsed', 'head', 'buffet', 'reach', 'lift', 'following', 'look', 'time', 'sight', 'horizon', 'tilt', 'sway'];
   const motos: any = await motorcycles(scene, cena.bike, maps, renderer, antes); await respiro(.74);
-  if (!SEM_CENA) { scene.add(shaders); await cena.compile(); scene.remove(shaders); } await respiro(.84);
+  if (!SEM_CENA) { scene.add(shaders); await cena.compile(peso.semPlaca); scene.remove(shaders); } await respiro(.84);
   const som: any = audio(fachadas);
   function lembrar() { const r = partida.corrida; r.riders.forEach((b: any, i: number) => Object.assign(antes.riders[i], b)); for (const k of CHAVES) antes[k] = r[k]; }
   function entre() {
@@ -82,7 +92,8 @@ async function comecar() {
     return pose;
   }
   function pintar(quadro: any, aquece = false) { cena.aim(quadro); if (SEM_CENA) return; const contatos = motos(quadro, camera); estrada(quadro, contatos, aquece); poeira(quadro, camera, aquece); bichos(quadro); cena.render(quadro); }
-  { const v: any = newRace(), leva = v.rivals.map((b: any) => b.s - v.player.s); v.time = -1; let folga = .5 * renderer.domElement.height * camera.projectionMatrix.elements[5] / 50, k = .84; for (const s of [548, 321, 156, 17, 0]) { v.player.s = s; v.rivals.forEach((b: any, i: number) => { b.s = s + folga + leva[i]; }); pintar(v, true); folga = 0; await respiro(k += .03); } }
+  // Aquece os quadros da largada para nada engasgar na primeira volta. Na placa do processador, cada quadro levaria segundos: pula.
+  if (!peso.semPlaca) { const v: any = newRace(), leva = v.rivals.map((b: any) => b.s - v.player.s); v.time = -1; let folga = .5 * renderer.domElement.height * camera.projectionMatrix.elements[5] / 50, k = .84; for (const s of [548, 321, 156, 17, 0]) { v.player.s = s; v.rivals.forEach((b: any, i: number) => { b.s = s + folga + leva[i]; }); pintar(v, true); folga = 0; await respiro(k += .03); } }
   /** Troca de corrida. Se a estrada ainda nao foi montada em volta da nova largada, espera sem travar a tela. */
   async function montar(p: Plano) { const n = ++preparando; atual = p; partida = new Partida(p); partida.antes = lembrar; parou = 0; lembrar(); const espera = prepare(partida.de); if (espera) { $('tela').classList.add('preparando'); await espera; if (n !== preparando) return false; $('tela').classList.remove('preparando'); } preparando = 0; return true; }
   await montar(atual); await respiro(.99);

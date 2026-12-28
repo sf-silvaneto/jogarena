@@ -6,6 +6,16 @@ import * as T from 'three'
 // Even the far side of a fork or the underside of a fairing can occlude it.
 export async function bakeOcclusion(renderer,object) {
   if(peso.semCena)return
+  // Sem placa de video, assar a luz de cada moto leva dezenas de segundos. Fica o ceu inteiro, igual para todos os vertices.
+  if(peso.semPlaca){
+    object.updateWorldMatrix(true,true)
+    object.traverse(o=>{
+      const g=o.isMesh&&o.geometry,n=g&&g.attributes.position
+      if(!n||g.attributes.skyAccess)return
+      g.setAttribute('skyAccess',new T.BufferAttribute(new Uint8Array(n.count).fill(255),1,true))
+    })
+    return
+  }
   const parts=[]
   let count=0,tri=0
   object.updateWorldMatrix(true,true)

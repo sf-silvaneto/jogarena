@@ -722,8 +722,10 @@ export function cameraRig(canvas,maps) {
   const lastEye=new T.Vector3(),vibration=new T.Euler(0,0,0,'YXZ')
   let wasExterior=false
   renderer.initTexture(residue(11,true))
-  async function compile(){
+  // `semPreparar`: so marca os materiais para o ceu e o sol, sem compilar os programas (na placa do processador isso e lento).
+  async function compile(semPreparar=false){
     lightCourse(scene)
+    if(semPreparar)return
     // All scene passes use linear targets. Compiling for the canvas
     // would prepare an extra sRGB variant of every scene material.
     renderer.setRenderTarget(target)
