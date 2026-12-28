@@ -41,6 +41,8 @@
 - **Opções:** música, marcha manual, rivais mais fortes e desfoque da velocidade.
 - Ranking, oito conquistas com peças de avatar, missões, tutorial, pausa, volume, nitidez que se ajusta e limite diário
 
+- **Ajuda nas curvas:** na corrida, o carro faz sozinho 40% da curva, e não 89%, como no original. No passeio, continua como era.
+
 ## Cara da Jogarena
 
 - **Nome:** escolhido em 2026-12-27, com a liberação do dono para os jogos da lista. Falta conferir no INPI.
@@ -97,4 +99,5 @@ Em `jogos/do-lago-ao-farol/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-28 | #261 | A ajuda nas curvas caiu de 89% para 40% na corrida. Segurar só o acelerador passava da meta em quase metade dos desafios; agora, em 2 das 72 combinações de trecho, carro e clima |
 | 2026-12-27 | #246 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
