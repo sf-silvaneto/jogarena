@@ -34,6 +34,7 @@ No ar em https://jogarena.pages.dev.
 | Vida na Ilha | Uma ilha para pescar, colecionar e decorar, com uma gincana de 3 minutos, 0,3 MB | Celular, computador, controle, em teste | TypeScript e JavaScript em 2D, `jogos/vida-na-ilha/` |
 | Pesca em Alto-Mar | Pescaria em uma ilha tropical, com barco, loja e uma pescaria de 4 minutos, cerca de 16 MB | Computador, controle, em teste | TypeScript e JavaScript com WebGPU, `jogos/pesca-em-alto-mar/` |
 | Moto a Mil | Corrida de moto em uma ilha de 60 km, com doze trechos e três rivais, 24 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/moto-a-mil/` |
+| Monstro Guloso | Monstrinho cor-de-rosa que come a cidade em 45 segundos, 0,4 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/monstro-guloso/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -126,6 +127,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `vida-na-ilha.ilha`, `.ilha.bak`, `.modo` | A ilha da pessoa, uma cópia de segurança e o último modo escolhido |
 | `pesca-em-alto-mar.*` | Moedas, equipamento, peixes, caderno e o último modo escolhido |
 | `moto-a-mil.*` | Último trecho e rivais, opções da pausa e se o aparelho abre com imagens menores |
+| `monstro-guloso.*` | Recorde, música do menu, desafio do dia e o tutorial visto |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

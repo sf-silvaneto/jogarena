@@ -12,6 +12,7 @@ import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
+import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
@@ -60,6 +61,7 @@ const cenas = {
   'duelo-de-dragoes': { async abrir(p, base) { await abrirDuelo(p, base); }, cena: cenaDoDuelo, com: celular => [{ dragao: 0, rugido: .8 }, { desvio: celular ? 0 : .16 }] },
   'saltos-no-canion': { async abrir(p, base) { await abrirCanion(p, base); }, cena: cenaDoCanion, com: celular => [{ trilha: 2, de: 12, quando: 'alto' }, { cam: 'pole', desvio: celular ? 0 : .2 }] },
   'moto-a-mil': { abrir: abrirMoto, cena: cenaDaMoto, com: celular => celular ? { percurso: 4, quando: 'atras', de: 10 } : { volta: 6 } },
+  'monstro-guloso': { abrir: abrirMonstro, cena: cenaDoMonstro, com: celular => celular ? { semente: 7, seg: 16 } : { menu: true } },
   'do-lago-ao-farol': { async abrir(p, base) { await abrirLago(p, base); }, cena: cenaDoLago, com: celular => [celular ? { percurso: 2, carro: 0, clima: 1, de: 22, quando: 'atras' } : { percurso: 2, carro: 1, clima: 1, de: 26, quando: 'atras' }] },
   'robos-no-subsolo': { async abrir(p, base) { await abrirRobos(p, base); }, cena: cenaDosRobos, com: celular => [{ semente: celular ? 12 : 11, andar: 7, de: 4, quando: 'tombo', mais: 4 }, celular ? [12, 0, 2] : [14, -4]] },
   'rali-na-chuva': { async abrir(p, base) { await abrirRali(p, base); }, cena: cenaDoRali, com: celular => [{ lugar: 0, semente: 4, de: 22, quando: 'curva', camera: celular ? 0 : 1 }, celular ? [-.06, 0, 1.3] : [-.16, 0, 1]] },

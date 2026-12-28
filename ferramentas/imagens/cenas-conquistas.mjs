@@ -13,6 +13,7 @@ import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
+import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
@@ -69,6 +70,11 @@ const JOGOS = {
     const c = cena => [cenaDaMoto, cena];
     return { chegada: c({ percurso: 11, quando: 'chegando', de: 30, mais: 30 }), salto: c({ percurso: 5, quando: 'ar', de: 5, mais: 0 }), podio: c({ percurso: 4, quando: 'atras', de: 10 }), limpa: c({ percurso: 7, quando: 'deitado', de: 12 }),
       vitoria: c({ percurso: 9, quando: 'atras', de: 15, rivais: 2 }), foguete: c({ percurso: 6, quando: 'rapido', de: 12 }), ouro: c({ volta: 6 }), volta: c({ percurso: 9, de: 30 }) };
+  })() },
+  'monstro-guloso': { abrir: abrirMonstro, cenas: (() => {
+    const c = cena => [cenaDoMonstro, cena];
+    return { primeira: c({ semente: 7, seg: 1 }), impulso: c({ semente: 7, seg: 2.5 }), tamanho3: c({ semente: 7, seg: 6 }), sequencia: c({ semente: 7, seg: 9 }),
+      tamanho4: c({ semente: 7, seg: 10 }), ouro: c({ semente: 7, seg: 18 }), tamanho5: c({ semente: 7, seg: 13 }), hamburguer: c({ semente: 7, seg: 15.5 }) };
   })() },
   'do-lago-ao-farol': { abrir: abrirLago, cenas: (() => {
     const c = (cena, foto) => [cenaDoLago, [cena, foto]];

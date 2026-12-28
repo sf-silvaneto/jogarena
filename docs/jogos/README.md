@@ -26,6 +26,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Vida na Ilha](vida-na-ilha.md) | Pronto | Pronto | Pronto | Pronto | Faltam aparelhos de verdade | No ar |
 | [Pesca em Alto-Mar](pesca-em-alto-mar.md) | Pronto | Pronto | Pronto | Pronto | Faltam computadores e controle de verdade | No ar, só para computador |
 | [Moto a Mil](moto-a-mil.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
+| [Monstro Guloso](monstro-guloso.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 
 ## Na fila
 
@@ -64,7 +65,7 @@ Escolha do dono em 2026-12-27, da pesquisa mais nova (278 jogos, só no computad
 | Nº | Original | O que é | Ordem | Cuidado |
 | --- | --- | --- | --- | --- |
 | 100 | Blind Crest | Moto vista do capacete, 60 km, dez corridas | Virou [Moto a Mil](moto-a-mil.md) | De 65 para 24 MB, com os nomes trocados |
-| 75 | Eat Everything | Monstrinho come a cidade em 45 s | 1 | Tirar loja de aplicativo e medição de uso |
+| 75 | Eat Everything | Monstrinho come a cidade em 45 s | Virou [Monstro Guloso](monstro-guloso.md) | Tirada a loja de aplicativo; ficaram uma cidade e um herói |
 | 39 | Beatbound | Pular no ritmo da música, um botão | 2 | Lembra Geometry Dash: nome e visual próprios |
 | 40 | Rufus Crush | Combinar peças, 1.036 fases | 3 | Em Rust; trocar o nome |
 | 88 | Bounce Buds | Corrida de obstáculos contra robôs | 4 | Tirar a parte online |

@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -45,6 +45,7 @@ const regras = {
   'vida-na-ilha': { nome: ILHA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [450, 400, 700, 500], passo: 1, teto: 9000 },
   'pesca-em-alto-mar': { nome: PESCA, onde: { computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [260, 280, 380, 270], passo: 1, teto: 9000 },
   'moto-a-mil': { nome: MOTO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3900, 4300, 3700], passo: 2, teto: 8000 },
+  'monstro-guloso': { nome: MONSTRO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [800, 1100, 900, 1000], passo: 3, teto: 8000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -230,6 +231,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem muita velocidade, câmera que balança e som.',
     descricao: `Comandos e trechos de ${MOTO}, jogo de corrida de moto grátis no navegador.`,
     capaTexto: `Cena do jogo ${MOTO}: o painel de uma moto em uma estrada estreita, com um rival na frente`,
+  },
+  'monstro-guloso': {
+    categoria: 'Aventura', genero: 'Comer a cidade', peso: 0.4,
+    resumo: 'Você é um monstro cor-de-rosa que come uma cidade à beira-mar. Comece pelos lanches e devore carros, lojas e torres. Emende mordidas para multiplicar pontos e pegue o hambúrguer.',
+    paraPais: 'É um monstro de desenho que engole coisas da cidade, sem sangue nem gente. Não tem conversa com outras pessoas.',
+    sentidos: 'Tem movimento rápido, câmera que balança um pouco e som.',
+    descricao: `Comandos e dicas de ${MONSTRO}, jogo grátis de comer a cidade, no navegador.`,
+    capaTexto: `Cena do jogo ${MONSTRO}: um monstro cor-de-rosa de boca aberta na frente de um hambúrguer`,
   },
 }
 
@@ -548,6 +557,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<ul id="soma" hidden></ul><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'dicas', nome: 'Curva e freio na tela', ligada: true }, { id: 'mapa', nome: 'Mapa', ligada: true }],
+    },
+  },
+'monstro-guloso': {
+    cor: '#27b9ff',
+    titulo: 'coma a cidade em 45 segundos',
+    busca: `${MONSTRO} é um jogo grátis de ação em 3D, direto no navegador. Coma a cidade em 45 segundos, cresça e pegue o hambúrguer que foge.`,
+    link: 'Coma a cidade em 45 segundos e pegue o hambúrguer que foge. Grátis, no celular ou no computador.',
+    linkTexto: 'Um monstro cor-de-rosa devorando uma cidade à beira-mar',
+    capa: { nome: MONSTRO, frase: 'Comece nos lanches e devore a cidade inteira' },
+    dicas: ['Toque onde quiser ir, ou use WASD e setas. Espaço é o impulso.', 'O impulso atravessa a rua e volta em pouco mais de 2 segundos.', 'Coma só o que é do seu tamanho: a barra mostra o que vem depois.', 'A sequência multiplica os pontos até 5 vezes: não pare de mastigar.'],
+    telas: {
+      texto: 'Coma a cidade em 45 segundos e cresça até pegar o hambúrguer.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música no menu', ligada: true }],
     },
   },
 }
