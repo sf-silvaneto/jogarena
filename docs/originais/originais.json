@@ -16,5 +16,6 @@
   { "id": "dustwake", "repo": "ammosu/dustwake", "jogos": ["saltos-no-canion"], "partida": "f76814c", "conferido": "f76814c", "em": "2026-12-27" },
   { "id": "dragon-aces", "repo": "abouchedidxcode/public-dragon-aces", "jogos": ["duelo-de-dragoes"], "partida": "84d834b", "conferido": "84d834b", "em": "2026-12-27" },
   { "id": "puddlewick-isle", "repo": "qamotech/pi", "jogos": ["vida-na-ilha"], "partida": "6dcde87", "conferido": "6dcde87", "em": "2026-12-27" },
-  { "id": "tidewater", "repo": "dgreenheck/tidewater", "jogos": ["pesca-em-alto-mar"], "partida": "4811ba4", "conferido": "4811ba4", "em": "2026-12-28" }
+  { "id": "tidewater", "repo": "dgreenheck/tidewater", "jogos": ["pesca-em-alto-mar"], "partida": "4811ba4", "conferido": "4811ba4", "em": "2026-12-28" },
+  { "id": "blind-crest", "repo": "zavrenn/blind-crest", "jogos": ["moto-a-mil"], "partida": "f53b465", "conferido": "f53b465", "em": "2026-12-28" }
 ]

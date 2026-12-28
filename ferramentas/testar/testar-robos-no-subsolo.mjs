@@ -36,12 +36,13 @@ const pronto = p => p.waitForFunction(() => window.__jogo, null, { timeout: 9000
 /** O robo dos testes joga sem levar dano ate somar `pontos`, escolhendo o primeiro implante entre os andares. Devolve os segundos de jogo. */
 const jogar = async (p, pontos, max = 600) => {
   for (let s = 0; s < max; s += 5) {
-    const e = await p.evaluate(() => { __jogo.robo(5, true); if (__jogo.estado().escolhendo) __jogo.instalar(); return __jogo.estado(); }); if (e.pontos >= pontos && !e.escolhendo && !e.descendo) return s + 5; await p.waitForTimeout(e.descendo || e.escolhendo ? 400 : 1);
+    const e = await p.evaluate(() => { __jogo.robo(5, true); if (__jogo.estado().escolhendo) __jogo.instalar(); return __jogo.estado(); }); if (e.pontos >= pontos && e.modo === 'play' && !e.escolhendo && !e.descendo) return s + 5; await p.waitForTimeout(e.descendo || e.escolhendo ? 400 : 1);
   } throw new Error(`o robo nao chegou a ${pontos} pontos: ${JSON.stringify(await estado(p))}`);
 };
 /** Tira a vida toda e espera o resultado. */
 // Logo depois de um andar ou de um golpe, o original protege quem joga por um instante: tenta ate valer.
-const cair = async p => { for (let n = 0; n < 8 && (await estado(p)).fase === 'jogo'; n++) { await p.evaluate(() => { __jogo.ferir(9999); __jogo.ferir(9999); }); await passar(p, 3); } };
+// No elevador e na escolha do implante o jogo tambem nao aceita dano: segue ate a partida voltar a deixar ferir.
+const cair = async p => { for (let n = 0; n < 12 && (await estado(p)).fase === 'jogo'; n++) { const e = await estado(p); if (e.escolhendo) { await p.evaluate(() => __jogo.instalar()); await p.waitForTimeout(400); } else if (e.descendo || e.modo !== 'play') await passar(p, 1); else { await p.evaluate(() => { __jogo.ferir(9999); __jogo.ferir(9999); }); await passar(p, 3); } } };
 async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true } = {}) {
   const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); c.setDefaultTimeout(120000); if (antes) await c.addInitScript(antes);
   const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });

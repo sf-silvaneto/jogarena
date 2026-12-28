@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Moto a Mil. Versao modificada do Blind Crest (https://github.com/zavrenn/blind-crest). Copyright (c) 2026 zavrenn, licenca MIT. Mapa: colaboradores do OpenStreetMap (ODbL). Relevo: Copernicus WorldDEM-30. three.js, de seus autores (MIT). Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23153a2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc933'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Uma estrada de ilha vista por cima do painel da moto, com três rivais"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div id="painel">
+    <p class="lugar"><b>4º</b><span>de 4</span></p>
+    <p class="rival"></p>
+    <p class="tempo"><b>0:00,0</b><i></i></p>
+    <div class="luzes" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+    <div class="curva" role="img" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path/></svg><p><b></b><span></span></p></div>
+    <p class="sinal" hidden></p>
+    <div class="mini" aria-hidden="true"><canvas></canvas></div>
+    <p class="vel"><b>0</b><span>km/h</span><i>1</i></p>
+    <i class="perto esq" aria-hidden="true" hidden></i><i class="perto dir" aria-hidden="true" hidden></i>
+  </div>
+  <p class="soma-agora"><b id="pontos">0</b> <span id="rotulo">pontos</span></p>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <div id="toque">
+    <div class="setas"><b data-lado="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></b><b data-lado="1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></b></div>
+    <b data-pedal="brake" aria-hidden="true">Freio</b><b data-pedal="gas" aria-hidden="true">Acelera</b>
+  </div>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="queda" aria-hidden="true"></div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

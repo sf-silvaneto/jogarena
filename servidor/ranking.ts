@@ -83,6 +83,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'vida-na-ilha') return pontos > 6_000 || pontos > 600 + segundos * 30;
   // O robo dos testes, que nunca erra, chega perto de 900 em quatro minutos. O melhor peixe do dia passa de 200.
   if (jogo === 'pesca-em-alto-mar') return pontos > 5_000 || pontos > 500 + segundos * 14;
+  // O trecho mais curto leva 67 segundos com o piloto dos testes.
+  if (jogo === 'moto-a-mil') return pontos > 8_000 || pontos > 1_000 + segundos * 130;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

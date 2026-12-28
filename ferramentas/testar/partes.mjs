@@ -7,7 +7,7 @@ import { escolhe } from './provas.mjs';
 
 export const RAPIDOS = ['api', 'progresso', 'fluxo', 'docs', 'originais', 'album', 'nitidez'];
 // A ordem das provas do tutorial, uma por jogo. Jogo novo entra no fim, para nao trocar o numero dos outros.
-export const TUTORIAIS = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'kart-dos-bichos', 'rali-na-chuva', 'robos-no-subsolo', 'do-lago-ao-farol', 'saltos-no-canion', 'duelo-de-dragoes', 'vida-na-ilha', 'pesca-em-alto-mar', 'drift-no-lago'];
+export const TUTORIAIS = ['defenda-o-fogo', 'drift-na-serra', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'kart-dos-bichos', 'rali-na-chuva', 'robos-no-subsolo', 'do-lago-ao-farol', 'saltos-no-canion', 'duelo-de-dragoes', 'vida-na-ilha', 'pesca-em-alto-mar', 'moto-a-mil', 'drift-no-lago'];
 /** Os jogos publicados que testar-site.mjs abre. Os outros abrem em testar-publicados.mjs, um por prova, na ordem do cadastro. */
 export const NO_SITE = ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal'];
 const PUBLICADOS = IDS.filter(id => !NO_SITE.includes(id));
@@ -21,7 +21,8 @@ export const PARTES = {
   'tutorial-2': ['tutorial 7,8'],
   'tutorial-3': ['tutorial 9,10,11'],
   'tutorial-4': ['tutorial 12,13'],
-  'tutorial-5': ['tutorial 14+'],
+  'tutorial-5': ['tutorial 14,15,16,17'],
+  'tutorial-6': ['tutorial 18+'],
   fogo: ['defenda-o-fogo'],
   serra: ['drift-na-serra'],
   lago: ['drift-no-lago'],
@@ -56,6 +57,9 @@ export const PARTES = {
   'ilha-2': ['vida-na-ilha 2,4,5,6,8+'],
   'mar-1': ['pesca-em-alto-mar 0,1,3,7'],
   'mar-2': ['pesca-em-alto-mar 2,4,5,6,8+'],
+  'moto-1': ['moto-a-mil 0,1,7'],
+  'moto-2': ['moto-a-mil 2,4,5'],
+  'moto-3': ['moto-a-mil 3,6,8+'],
 };
 const TODAS = Object.keys(PARTES), doTeste = nome => TODAS.filter(k => PARTES[k].some(n => n.split(' ')[0] === nome));
 

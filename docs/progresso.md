@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Dezenove no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Vinte no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-28 | #260 | Vigésimo jogo, [Moto a Mil](jogos/moto-a-mil.md): corrida de moto vista do capacete, com doze trechos, volta inteira de 60 km e três rivais |
 | 2026-12-28 | #256 | Décimo nono jogo, [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md), só para computador: 18 espécies, barco, loja e uma pescaria de 4 minutos com ranking. A fila dos próximos jogos ficou decidida |
 | 2026-12-28 | #261 | Em Do Lago ao Farol, quem só acelera e não vira o volante não passa mais da meta: a ajuda nas curvas caiu de 89% para 40%. Três testes deixam de falhar conforme o dia em que rodam. O teste que abre os jogos publicados saiu do teste do site: agora abre um por aba, em três partes, porque a lista cresceu demais para uma só. |
 | 2026-12-27 | #257 | No celular, o direcional e os botões do Duelo de Dragões não aparecem mais por cima do carregamento. O teste do tutorial passa a conferir isso em todos os jogos |

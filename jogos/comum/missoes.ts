@@ -68,6 +68,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'pesca-em-alto-mar': { craque: 620,
     doDia: [['peixes', 5, 'Pesque 5 peixes'], ['variados', 4, 'Pesque 4 espécies'], ['seguidos', 4, 'Pesque 4 seguidos sem perder'], ['grandes', 1, 'Pesque 1 peixe dos grandes'], ['peixes', 7, 'Pesque 7 peixes']],
     missoes: [['pescados', 1, 'Pesque o primeiro peixe'], ['especies', 3, 'Anote 3 espécies no caderno'], ['melhorias', 1, 'Compre uma melhoria com a Marta'], ['pescados', 15, 'Pesque 15 peixes'], ['especies', 7, 'Anote 7 espécies no caderno'], ['melhorias', 4, 'Compre 4 melhorias'], ['baleia', 1, 'Encontre a baleia'], ['especies', 12, 'Anote 12 espécies no caderno'], ['melhorias', 10, 'Compre 10 melhorias'], ['especies', 18, 'Complete o caderno']] },
+  'moto-a-mil': { craque: 6500,
+    doDia: [['kmh', 220, 'Passe de 220 km/h'], ['limpa', 1, 'Chegue sem cair'], ['atras', 1, 'Deixe 1 rival para trás'], ['kmh', 250, 'Passe de 250 km/h'], ['podio', 1, 'Chegue entre os três primeiros']],
+    missoes: [['chegou', 1, 'Chegue ao fim de um trecho'], ['kmh', 200, 'Passe de 200 km/h'], ['passadas', 1, 'Ultrapasse um rival'], ['limpa', 1, 'Chegue sem cair'], ['kmh', 240, 'Passe de 240 km/h'], ['podio', 1, 'Chegue entre os três primeiros'], ['salto', 25, 'Fique um quarto de segundo no ar'], ['vitoria', 1, 'Vença uma corrida'], ['kmh', 280, 'Passe de 280 km/h'], ['pontos', 7500, 'Faça 7.500 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

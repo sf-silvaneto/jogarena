@@ -11,6 +11,16 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-28: em Moto a Mil, quem cai volta à pista (#260)
+- **Decisão:** a queda custa cerca de três segundos e 250 pontos, e a moto volta um pouco antes da curva. A segunda queda no mesmo lugar devolve a pessoa depois da curva.
+- **Motivo:** no original, uma queda encerrava a corrida. Quem está começando cai várias vezes por trecho e nunca veria a chegada.
+- **Consequência:** a física e os rivais continuam os do original. Só acelerar, sem virar nem frear, leva à chegada, mas quase nunca à menor meta.
+
+## 2026-12-28: Moto a Mil troca os nomes do original (#260)
+- **Decisão:** lugares, placas, patrocínios e o nome da prova viraram nomes inventados em português.
+- **Motivo:** o original recria uma corrida de rua que existe e usa o nome dela.
+- **Consequência:** o traçado continua o mesmo, com os créditos do mapa e do relevo.
+
 ## 2026-12-28: Pesca em Alto-Mar é só para computador (#256)
 - **Decisão:** o jogo fica com o mar e a luz do original e não abre no celular. São dois modos: a vida de pescador, salva no aparelho e sem fim, e a pescaria rápida de 4 minutos, que vale o desafio do dia e o ranking.
 - **Motivo:** a imagem usa WebGPU e pede placa de vídeo. Para caber no celular, o mar teria de ser refeito, e o dono pediu para manter os originais.

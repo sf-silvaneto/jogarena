@@ -12,6 +12,7 @@ import { abrirKart, cenaDoKart } from './correr-kart-dos-bichos.mjs';
 import { abrirRali, cenaDoRali } from './correr-rali-na-chuva.mjs';
 import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
+import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
@@ -63,6 +64,11 @@ const JOGOS = {
     const c = (cena, cam) => [cenaDoCanion, [cena, cam && { cam }]];
     return { chegada: c({ trilha: 2, de: 60, quando: 'chegou' }, 'track'), manobra: c({ trilha: 2, de: 40, quando: 'manobra' }, 'track'), mortal: c({ trilha: 0, de: 30, quando: 'mortal' }, 'track'), semcair: c({ trilha: 1, roupa: 1, de: 14 }),
       variado: c({ trilha: 0, de: 30, quando: 'mortal' }, 'chase'), combo: c({ trilha: 1, de: 20, quando: 'alto' }, 'track'), ouro: c({ trilha: 2, de: 60, quando: 'alto' }, 'pole'), ventania: c({ trilha: 2, de: 12, quando: 'alto' }, 'pole') };
+  })() },
+  'moto-a-mil': { abrir: abrirMoto, cenas: (() => {
+    const c = cena => [cenaDaMoto, cena];
+    return { chegada: c({ percurso: 11, quando: 'chegando', de: 30, mais: 30 }), salto: c({ percurso: 5, quando: 'ar', de: 5, mais: 0 }), podio: c({ percurso: 4, quando: 'atras', de: 10 }), limpa: c({ percurso: 7, quando: 'deitado', de: 12 }),
+      vitoria: c({ percurso: 9, quando: 'atras', de: 15, rivais: 2 }), foguete: c({ percurso: 6, quando: 'rapido', de: 12 }), ouro: c({ volta: 6 }), volta: c({ percurso: 9, de: 30 }) };
   })() },
   'do-lago-ao-farol': { abrir: abrirLago, cenas: (() => {
     const c = (cena, foto) => [cenaDoLago, [cena, foto]];
