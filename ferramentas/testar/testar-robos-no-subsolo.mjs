@@ -40,7 +40,8 @@ const jogar = async (p, pontos, max = 600) => {
   } throw new Error(`o robo nao chegou a ${pontos} pontos: ${JSON.stringify(await estado(p))}`);
 };
 /** Tira a vida toda e espera o resultado. */
-const cair = async p => { await p.evaluate(() => { __jogo.ferir(9999); __jogo.ferir(9999); }); await passar(p, 3); };
+// Logo depois de um andar ou de um golpe, o original protege quem joga por um instante: tenta ate valer.
+const cair = async p => { for (let n = 0; n < 8 && (await estado(p)).fase === 'jogo'; n++) { await p.evaluate(() => { __jogo.ferir(9999); __jogo.ferir(9999); }); await passar(p, 3); } };
 async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true } = {}) {
   const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); c.setDefaultTimeout(120000); if (antes) await c.addInitScript(antes);
   const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });

@@ -380,6 +380,36 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
+Pesca em Alto-Mar é uma versão modificada de Tidewater (https://github.com/dgreenheck/tidewater): ganhou uma pescaria de 4 minutos, desafio do dia, ranking, conquistas, missões, textos e placas em português, e uma noite mais clara. O mar, a ilha, o barco, os peixes e os sons vêm do original.
+
+MIT License
+
+Copyright (c) 2026 DRG Software Solutions LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Personagens da banca e da loja de Pesca em Alto-Mar: Microsoft Rocketbox Avatar Library (https://github.com/microsoft/Microsoft-Rocketbox), na mesma licença MIT, Copyright (c) Microsoft Corporation. Foram reduzidos e convertidos.
+Texturas de suavização de Pesca em Alto-Mar: SMAA, de Jorge Jimenez e outros, distribuídas pelo three.js, na mesma licença MIT.
+Madeiras, conchas, caixas e objetos das bancas, em domínio público (CC0): Poly Haven (https://polyhaven.com). Foram reduzidos.
+Sons de Pesca em Alto-Mar, em domínio público (CC0), do Freesound (https://freesound.org): YevgVerh, straget, Alex_hears_things, chris_dagorne, bruno.auzet, felix.blume, hdfreema, richardemoore, KaleidacousticsAudio, AugustSandberg, kyles, Pfannkuchn, 200221-WeanBekker, florianreichelt, Nox_Sound, ryansitz, SilentStrikeZ, SecureSubset, tbsounddesigns, qubodup, blaukreuz, wormer2, roboroo, squashy555, Soojay, coalcon, dubminister, nathankwright, SorenF109, LaScienceMusicale, KEVOY, mikewest, tosha73, paulprit, Mrthenoronha, mwchristian95, MrFossy, BranndyBottle, JoelMcDaniel, khenshom, ramattahatta, RatBird e Anthousai.
+
+----------------------------------------
 Robôs no Subsolo é uma versão modificada de Hollowcore (https://github.com/kevintngo/hollowcore): ganhou desafio do dia, ranking, conquistas, missões, telas em português e ajustes para celular. Os andares, os robôs, as armas, as imagens, a música e os sons vêm do original.
 
 Partes do desenho da imagem são adaptadas destes trabalhos, também na licença MIT:

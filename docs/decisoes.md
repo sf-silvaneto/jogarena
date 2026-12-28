@@ -11,6 +11,15 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-28: Pesca em Alto-Mar é só para computador (#256)
+- **Decisão:** o jogo fica com o mar e a luz do original e não abre no celular. São dois modos: a vida de pescador, salva no aparelho e sem fim, e a pescaria rápida de 4 minutos, que vale o desafio do dia e o ranking.
+- **Motivo:** a imagem usa WebGPU e pede placa de vídeo. Para caber no celular, o mar teria de ser refeito, e o dono pediu para manter os originais.
+- **Consequência:** a primeira abertura leva perto de 20 segundos, porque o navegador prepara a imagem. Quem não tem WebGPU recebe um aviso com a saída.
+
+## 2026-12-28: a próxima fila de jogos (#256)
+- **Decisão:** depois da Pesca em Alto-Mar vem o Blind Crest, escolha do dono, e então a ordem que está em [jogos/README.md](jogos/README.md). Cinco da lista saíram: 34, 47, 82, 95 e 98. O FishSlop entrou.
+- **Motivo:** a ordem dá preferência ao que o site ainda não tem, porque já há muitas corridas.
+
 ## 2026-12-28: em Do Lago ao Farol, a pessoa faz mais da curva (#261)
 - **Decisão:** a ajuda nas curvas do original caiu de 89% para 40% nas corridas. O passeio continua igual.
 - **Motivo:** segurar só o acelerador passava da meta em quase metade dos desafios, e o dono não quer jogo que joga sozinho. Quem dirige bem faz os mesmos pontos.

@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -43,6 +43,7 @@ const regras = {
   'saltos-no-canion': { nome: CANION, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3000, 4000, 2600], passo: 100, teto: 10000 },
   'duelo-de-dragoes': { nome: DUELO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3000, 2500, 3500, 2000], passo: 1, teto: 40000 },
   'vida-na-ilha': { nome: ILHA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [450, 400, 700, 500], passo: 1, teto: 9000 },
+  'pesca-em-alto-mar': { nome: PESCA, onde: { computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [260, 280, 380, 270], passo: 1, teto: 9000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -212,6 +213,14 @@ export const FICHAS: Record<Jogo, Ficha> = {
     sentidos: 'Tem movimento leve e som.',
     descricao: `Comandos e dicas de ${ILHA}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${ILHA}: uma vila com casas coloridas, árvores e praia`,
+  },
+  'pesca-em-alto-mar': {
+    categoria: 'Aventura', genero: 'Pescaria em uma ilha', peso: 20,
+    resumo: 'Lance a linha, espere a boia afundar e fisgue na hora certa. Puxe sem arrebentar, porque peixe grande briga. Venda na banca, equipe o barco e procure a baleia em alto-mar.',
+    paraPais: 'É uma pescaria realista: os peixes são fisgados, guardados na caixa e vendidos. As moedas são do jogo e não custam dinheiro. Não tem conversa com outras pessoas.',
+    sentidos: 'Tem movimento de câmera, balanço do mar e som.',
+    descricao: `Comandos e dicas de ${PESCA}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${PESCA}: um píer de madeira, um barco e o mar ao entardecer`,
   },
 }
 
@@ -500,6 +509,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Pesque, cace insetos, plante e decore uma ilha só sua.', fim: true, ids: 'inicio',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+    },
+  },
+  'pesca-em-alto-mar': {
+    cor: '#0d3550',
+    titulo: 'pesque em uma ilha tropical',
+    busca: `${PESCA} é um jogo grátis de pescaria em 3D, direto no navegador do computador. Pesque 18 espécies, venda na banca e equipe o seu barco.`,
+    link: 'Lance a linha, fisgue na hora certa e equipe o barco. Grátis, no computador.',
+    linkTexto: 'Um píer de madeira, um barco e o mar ao entardecer',
+    capa: { nome: PESCA, frase: 'Fisgue na hora certa e passe a marca dos amigos' },
+    dicas: ['Boia mexendo é só beliscada. Espere ela afundar.', 'A agulha no vermelho arrebenta a linha: solte e deixe o peixe correr.', 'Cada lugar tem os seus peixes: píer, recife e mar fundo.', 'O camurupim gosta da noite.'],
+    telas: {
+      texto: 'Pesque no píer, no recife e em alto-mar.',
+      pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar pescaria', fim: true, ids: 'inicio',
+      opcoes: [{ id: 'dia-passa', nome: 'O dia passa', ligada: true }, { id: 'mouse-leve', nome: 'Câmera mais lenta', ligada: false }],
     },
   },
 }

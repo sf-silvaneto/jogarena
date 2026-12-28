@@ -1,0 +1,63 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica o que aparece durante a pescaria.
+   Os paineis do original (mar/game/GameHUD.js e Minimap.js) usam as cores --tw-*: cinza-escuro transparente, e amarelo so no que importa. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#0d3550;--e:max(16px,env(safe-area-inset-left,0px));--d:max(16px,env(safe-area-inset-right,0px));--c:max(14px,env(safe-area-inset-top,0px));--b:max(16px,env(safe-area-inset-bottom,0px));--letra:Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--tw-u:clamp(1.1px,calc(.8px + .05vmin),1.45px);--tw-aqua:#8fe0c4;--tw-aqua-rgb:143,224,196;--tw-sun:#ffc933;--tw-sun-rgb:255,201,51;--tw-coral:#ff9d8f;--tw-ink:#fff;--tw-ink-2:#ffffffd9;--tw-ink-3:#d3dde6;--tw-ink-4:#ffffff80;--tw-fill:#ffffff14;--tw-fill-2:#ffffff2e;--tw-line:#ffffff24;--tw-line-2:#ffffff3d;--tw-font:var(--letra);--tw-mono:var(--letra);
+--tw-ease:cubic-bezier(.2,.8,.2,1);--tw-ease-io:cubic-bezier(.65,0,.35,1);--tw-fast:140ms;--tw-med:240ms;--tw-slow:420ms;--tw-1:calc(4*var(--tw-u));--tw-2:calc(8*var(--tw-u));--tw-3:calc(12*var(--tw-u));--tw-4:calc(16*var(--tw-u));--tw-5:calc(24*var(--tw-u));--tw-6:calc(32*var(--tw-u));--tw-fs-xs:calc(11.5*var(--tw-u));--tw-fs-sm:calc(12.5*var(--tw-u));--tw-fs-md:calc(13.5*var(--tw-u));--tw-fs-lg:calc(15*var(--tw-u));--tw-r-lg:12px;--tw-edge:16px;--tw-panel-w:0px}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 var(--letra);-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0}#app canvas{display:block;outline:none}
+#hud,#mar-hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
+.tw-glass{background:#0d0a14b8}
+.placar{position:absolute;left:var(--e);top:var(--c);padding:8px 14px 9px;border-radius:12px;background:#0d0a14a6;font-weight:600;line-height:1.1;color:#dde5ec}
+#pontos{display:block;color:var(--ipe);font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#resta{position:absolute;left:50%;top:var(--c);transform:translateX(-50%);padding:6px 14px;border-radius:12px;background:#0d0a14a6;font-size:28px;font-weight:800;line-height:1.1}
+#resta.pouco{color:#ffc2b8}
+#hud:has(.gm-catch.is-on) :is(#resta,#recado,#conselho){visibility:hidden}
+body:not(.do-dia) :is(.placar,#resta){display:none}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#recado,#conselho{position:absolute;width:max-content;max-width:min(34rem,calc(100% - 32px));margin:0;border-radius:12px;background:#0d0a14b8;opacity:0;transition:opacity .2s}
+#recado{left:50%;top:calc(var(--c) + 72px);transform:translateX(-50%);padding:7px 18px;color:var(--ipe);font-size:clamp(20px,2.2vw,28px);font-weight:800;line-height:1.2;text-align:center;text-wrap:balance}
+#conselho{left:var(--e);bottom:var(--b);max-width:min(21rem,30vw);padding:11px 15px;font-size:16px;line-height:1.4}
+:is(#recado,#conselho).vivo{opacity:1}
+#acao{position:absolute;left:50%;bottom:max(30px,4.5vh);transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:min(46vw,36rem);margin:0;padding:8px 16px 8px 9px;border-radius:12px;background:#0d0a14b8;font-size:17px;line-height:1.3}
+#acao kbd{flex:none;padding:4px 10px;border-radius:7px;background:#fff;color:#14101c;font:700 15px/1.3 var(--letra)}#acao:has(kbd[hidden]){padding-left:16px}
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* os paineis do original, no lugar deles nesta tela */
+#hud .gm-purse{top:var(--c);right:calc(var(--d) + 58px);min-height:48px;border-radius:12px;background:#0d0a14a6;font-weight:600}
+#hud .gm-money{font-weight:800}
+.do-dia :is(.gm-money,.gm-cooler){display:none}.do-dia .gm-purse:not(:has(.gm-gauge.is-on)){display:none}
+#hud .gm-fight{bottom:calc(max(30px,4.5vh) + 62px);background:#0d0a14c7}
+#hud .gm-fight-call{font-size:calc(17*var(--tw-u));font-weight:800}
+#hud .gm-map{right:var(--d);bottom:var(--b);background:#0d0a14a6}
+#hud .gm-panel{width:min(calc(440*var(--tw-u)),calc(100vw - 32px));background:#14101cf2;line-height:1.4}
+#hud .gm-panel h2{font-size:calc(21*var(--tw-u));font-weight:800;line-height:1.15}
+#hud .gm-btn,#hud .gm-mini{min-height:44px;border-radius:10px;padding:6px 15px}
+#hud .gm-btn{background:var(--ipe);color:#1c0b28;font-weight:700}#hud .gm-btn.is-ghost{background:var(--tw-fill-2);color:#fff}
+#hud .gm-catch{color:#fff}
+#hud .gm-catch h2{font:800 clamp(38px,5.6vw,78px)/1 var(--letra);letter-spacing:-.03em;color:#fff}
+#hud .gm-catch-sci{font-family:var(--letra);color:#d3dde6}
+#hud .gm-catch-eyebrow{letter-spacing:0;text-transform:none}
+#hud .gm-badge{padding:5px 13px;border-radius:8px;letter-spacing:0;font-size:calc(14*var(--tw-u));font-weight:800}
+#hud .gm-stat{border-radius:12px;background:#ffffff14;box-shadow:none}
+#hud .gm-stat span{letter-spacing:0;text-transform:none;font-size:var(--tw-fs-sm);font-weight:500;color:#d3dde6}
+#hud .gm-stat b,#hud .gm-stat b small{color:#fff}#hud .gm-stat.is-value b{color:var(--ipe)}
+#hud .gm-catch-note{font-family:var(--letra);color:#e8eef3}#hud .gm-catch-note b{color:#fff}#hud .gm-catch-foot{color:#ffffffb3}
+.do-dia .gm-catch-foot .gm-seguir{display:none}
+#escolha{display:grid;gap:6px;margin:0 0 10px}
+#escolha button{display:block;width:100%;min-height:52px;margin:0;padding:7px 14px;border:2px solid #ffffff2e;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;text-align:left;cursor:pointer}
+#escolha strong{display:block;font-size:18px;line-height:1.2}#escolha span{font-size:14px;line-height:1.25;color:#dbe9f2}
+#escolha button[aria-pressed=true]{border-color:var(--ipe);background:#ffc93326}#escolha button[aria-pressed=true] strong{color:var(--ipe)}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#fim,#pausa,#tutorial,.gm-panel) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:1240px){#conselho{bottom:calc(max(30px,4.5vh) + 160px)}}
+@media(max-height:690px){#escolha{grid-template-columns:1fr 1fr}#escolha span{display:none}#escolha button{min-height:44px}}
+@media(max-height:600px){#recado{top:calc(var(--c) + 58px)}#hud .gm-map{width:130px;height:130px}}
+@media(prefers-reduced-motion:reduce){#recado,#conselho{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 var(--letra)}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}

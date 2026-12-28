@@ -10,7 +10,7 @@ import { BICHOS, dataDe, desafioDe, diaDeHoje, lerValor } from '../../jogos/comu
 
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
-const p1 = await abrirTeste(), p2 = await abrirTeste('drift-no-lago'), p3 = await abrirTeste('resgate-no-temporal'), p4 = await abrirTeste('desenhe-e-corra'), p5 = await abrirTeste('samurai-saltador'), p6 = await abrirTeste('voo-na-costa'), p7 = await abrirTeste('axolote-na-tinta'), p8 = await abrirTeste('bike-na-ladeira'), p9 = await abrirTeste('rasante-na-montanha'), p10 = await abrirTeste('manobras-na-neve'), p11 = await abrirTeste('kart-dos-bichos'), p12 = await abrirTeste('rali-na-chuva'), p13 = await abrirTeste('robos-no-subsolo'), p14 = await abrirTeste('do-lago-ao-farol'), p15 = await abrirTeste('saltos-no-canion'), p16 = await abrirTeste('duelo-de-dragoes'), p17 = await abrirTeste('vida-na-ilha');
+const p1 = await abrirTeste(), p2 = await abrirTeste('drift-no-lago'), p3 = await abrirTeste('resgate-no-temporal'), p4 = await abrirTeste('desenhe-e-corra'), p5 = await abrirTeste('samurai-saltador'), p6 = await abrirTeste('voo-na-costa'), p7 = await abrirTeste('axolote-na-tinta'), p8 = await abrirTeste('bike-na-ladeira'), p9 = await abrirTeste('rasante-na-montanha'), p10 = await abrirTeste('manobras-na-neve'), p11 = await abrirTeste('kart-dos-bichos'), p12 = await abrirTeste('rali-na-chuva'), p13 = await abrirTeste('robos-no-subsolo'), p14 = await abrirTeste('do-lago-ao-farol'), p15 = await abrirTeste('saltos-no-canion'), p16 = await abrirTeste('duelo-de-dragoes'), p17 = await abrirTeste('vida-na-ilha'), p18 = await abrirTeste('pesca-em-alto-mar');
 const JOGOS = {
   'defenda-o-fogo': { url: pathToFileURL(join(raiz, 'jogos/defenda-o-fogo/dev.html')).href + '#manual=1&noscale=1&direto=1', pronto: () => window.__cw, jogando: () => !__cw.G.demo, andar: () => { for (let i = 0; i < 20; i++) __cw.avancar(1 / 30, 1 / 30); } },
   'resgate-no-temporal': { url: p3.base + '#manual=1&direto=1', pronto: () => window.__mar, jogando: () => __mar.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __mar.avancar(1 / 30); } },
@@ -24,6 +24,7 @@ const JOGOS = {
   'saltos-no-canion': { url: p15.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'duelo-de-dragoes': { url: p16.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'vida-na-ilha': { url: p17.base + '#manual=1&direto=1&gincana=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
+  'pesca-em-alto-mar': { url: p18.base + '#manual=1&sem-cena=1&pescaria=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'rasante-na-montanha': { url: p9.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'bike-na-ladeira': { url: p8.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'axolote-na-tinta': { url: p7.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
@@ -31,6 +32,8 @@ const JOGOS = {
   'samurai-saltador': { url: p5.base + '#manual=1&direto=1', pronto: () => window.__jogo, jogando: () => __jogo.estado().fase === 'jogo', andar: () => { for (let i = 0; i < 20; i++) __jogo.avancar(1 / 30); } },
   'drift-na-serra': { url: p1.base + '#manual=1&direto=1', pronto: () => window.__serra, jogando: () => ['largada', 'corrida'].includes(__serra.estado().fase), andar: () => { for (let i = 0; i < 20; i++) __serra.avancar(1 / 30); } },
 };
+/** Estes nao abrem no celular, entao so passam pelos tamanhos de computador. */
+const SO_COMPUTADOR = ['pesca-em-alto-mar'];
 async function caber(p, onde, curto) {
   const r = await p.evaluate(() => {
     const t = document.getElementById('tutorial'), b = document.getElementById('tt-ok').getBoundingClientRect(), fora = [...t.querySelectorAll('h2,p,li,dt,dd,button,a')].filter(e => { const q = e.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth || e.scrollWidth > e.clientWidth + 1; }).map(e => e.textContent);
@@ -54,7 +57,7 @@ async function primeira(jogo, viewport, celular) {
   p.on('pageerror', e => erros.push(e.message)); const tocar = s => celular ? p.tap(s) : p.click(s), carregar = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.evaluate(andar); };
   await ctx.addInitScript(vigiarCarga); await carregar(); const soltos = await p.evaluate(() => window.__soltos); exigir(!soltos.length, `${onde}: aparece por cima do carregamento: ${soltos.join(', ')}`);
   exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
-  exigir((await p.textContent('#tt-comandos')).includes(celular ? { 'defenda-o-fogo': 'Move o mapa', 'drift-na-serra': 'acelera sozinho', 'resgate-no-temporal': 'anda sozinho', 'desenhe-e-corra': 'Acelerar', 'samurai-saltador': 'Pulo alto', 'voo-na-costa': 'Rápido e Devagar', 'axolote-na-tinta': 'Botão Tinta', 'bike-na-ladeira': 'Botão Manobra', 'rasante-na-montanha': 'Botão Giro', 'manobras-na-neve': 'Botão Pular', 'kart-dos-bichos': 'acelera sozinho', 'rali-na-chuva': 'Freia antes da curva', 'robos-no-subsolo': 'Rola e escapa dos tiros', 'do-lago-ao-farol': 'Acelera; o do lado freia', 'saltos-no-canion': 'Barra', 'duelo-de-dragoes': 'Aponta o dragão', 'vida-na-ilha': 'Usa a ferramenta, pega e conversa' }[jogo] : jogo === 'desenhe-e-corra' ? '↑ ou W' : 'Espaço'), `${onde}: comandos de outro aparelho`);
+  exigir((await p.textContent('#tt-comandos')).includes(celular ? { 'defenda-o-fogo': 'Move o mapa', 'drift-na-serra': 'acelera sozinho', 'resgate-no-temporal': 'anda sozinho', 'desenhe-e-corra': 'Acelerar', 'samurai-saltador': 'Pulo alto', 'voo-na-costa': 'Rápido e Devagar', 'axolote-na-tinta': 'Botão Tinta', 'bike-na-ladeira': 'Botão Manobra', 'rasante-na-montanha': 'Botão Giro', 'manobras-na-neve': 'Botão Pular', 'kart-dos-bichos': 'acelera sozinho', 'rali-na-chuva': 'Freia antes da curva', 'robos-no-subsolo': 'Rola e escapa dos tiros', 'do-lago-ao-farol': 'Acelera; o do lado freia', 'saltos-no-canion': 'Barra', 'duelo-de-dragoes': 'Aponta o dragão', 'vida-na-ilha': 'Usa a ferramenta, pega e conversa' }[jogo] : jogo === 'desenhe-e-corra' ? '↑ ou W' : jogo === 'pesca-em-alto-mar' ? 'Clique' : 'Espaço'), `${onde}: comandos de outro aparelho`);
   await caber(p, onde, true); exigir(await p.textContent('#tt-titulo') === 'Como jogar' && await p.isHidden('#tt-meta'), `${onde}: partida livre com meta`); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}.png`) });
   await p.locator('#tutorial').press('p'); exigir(await p.isVisible('#tutorial'), `${onde}: uma tecla fechou o tutorial`);
   const foco = () => p.evaluate(() => document.activeElement.id); await p.focus('#tt-ok'); await p.keyboard.press('ArrowDown'); exigir(await foco() === 'tt-sair', `${onde}: a seta nao anda no tutorial: ${await foco()}`); await p.keyboard.press('ArrowUp'); exigir(await foco() === 'tt-ok', `${onde}: a seta nao volta no tutorial`);
@@ -69,7 +72,7 @@ async function primeira(jogo, viewport, celular) {
 /** Quem chega pelo desafio ou pelo convite de um amigo ve a meta antes de comecar. */
 async function comMeta(jogo) {
   const dia = diaDeHoje(), alvo = lerValor(jogo, desafioDe(jogo, dia).meta), { url, pronto } = JOGOS[jogo], carta = BICHOS[dataDe(dia).diaDoMes - 1].nome, chave = jogo === 'defenda-o-fogo' ? 'semente' : 'dia';
-  const p = await (await p1.nav.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true, primeiraVez: true })).newPage();
+  const p = await (await p1.nav.newContext({ ...(SO_COMPUTADOR.includes(jogo) ? { viewport: { width: 1024, height: 600 } } : { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true }), primeiraVez: true })).newPage();
   for (const [fim, titulo, texto] of [[`&${chave}=${dia}`, alvo, `vale a carta ${carta}.`], [`&${chave}=${dia}&meta=9`, lerValor(jogo, 9), 'Você foi desafiado!']]) {
     await p.goto('about:blank'); await p.goto(url + fim); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.locator('#tutorial').waitFor();
     const t = await p.textContent('#tt-titulo'), m = await p.textContent('#tt-meta'); exigir(t.includes(titulo) && m.includes(texto), `${jogo}: meta errada no tutorial: ${t} / ${m}`); exigir(await p.locator('#tt-meta .rotulo').count() === 1 && await p.textContent('#tt-meta .carta') === carta, `${jogo}: meta do tutorial em uma cor so`); await caber(p, `${jogo} com meta`, true);
@@ -88,7 +91,7 @@ async function lago() {
   await p.click('#tt-ok'); await p.keyboard.down('ArrowUp'); await p.waitForFunction(() => __lago.estado().v > 3, null, { timeout: 8000 }); await p.keyboard.up('ArrowUp');
 }
 /** O programa do jogo nao chega: aparece o aviso com as duas saidas, e tentar de novo abre o jogo. */
-const SERVIDORES = { 'drift-na-serra': p1, 'drift-no-lago': p2, 'resgate-no-temporal': p3, 'desenhe-e-corra': p4, 'samurai-saltador': p5, 'voo-na-costa': p6, 'axolote-na-tinta': p7, 'bike-na-ladeira': p8, 'rasante-na-montanha': p9, 'manobras-na-neve': p10, 'kart-dos-bichos': p11, 'rali-na-chuva': p12, 'robos-no-subsolo': p13, 'do-lago-ao-farol': p14, 'saltos-no-canion': p15, 'duelo-de-dragoes': p16, 'vida-na-ilha': p17 };
+const SERVIDORES = { 'drift-na-serra': p1, 'drift-no-lago': p2, 'resgate-no-temporal': p3, 'desenhe-e-corra': p4, 'samurai-saltador': p5, 'voo-na-costa': p6, 'axolote-na-tinta': p7, 'bike-na-ladeira': p8, 'rasante-na-montanha': p9, 'manobras-na-neve': p10, 'kart-dos-bichos': p11, 'rali-na-chuva': p12, 'robos-no-subsolo': p13, 'do-lago-ao-farol': p14, 'saltos-no-canion': p15, 'duelo-de-dragoes': p16, 'vida-na-ilha': p17, 'pesca-em-alto-mar': p18 };
 async function semArquivo(jogo) {
   const s = SERVIDORES[jogo]; if (!s) return; // o Defenda o Fogo e um arquivo so
   const p = await (await s.nav.newContext({ viewport: { width: 320, height: 568 } })).newPage(); await p.route('**/assets/*.js', r => r.abort()); await p.goto(s.base + '#manual=1');
@@ -100,9 +103,9 @@ async function semArquivo(jogo) {
 try {
   const provas = TUTORIAIS.map(j => async () => {
     if (j === 'drift-no-lago') { await lago(); await abertura(j, p2.nav, p2.base); }
-    else { for (const [l, a, c] of [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); await abertura(j, p1.nav, JOGOS[j].url.replace('&direto=1', '')); }
+    else { for (const [l, a, c] of SO_COMPUTADOR.includes(j) ? [[1024, 600, false], [1280, 720, false]] : [[320, 568, true], [390, 844, true], [844, 390, true], [1280, 720, false]]) await primeira(j, { width: l, height: a }, c); await comMeta(j); await abertura(j, p1.nav, JOGOS[j].url.replace('&direto=1', '')); }
     await semArquivo(j); console.log(`ok  tutorial: ${j}`);
   });
   const escolhidas = escolherProvas(provas, process.argv[2]);
   if (process.env.SEM_GPU) for (const f of escolhidas) await f(); else await Promise.all(escolhidas.map(f => f()));
-} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar(), p4.fechar(), p5.fechar(), p6.fechar(), p7.fechar(), p8.fechar(), p9.fechar(), p10.fechar(), p11.fechar(), p12.fechar(), p13.fechar(), p14.fechar(), p15.fechar(), p16.fechar(), p17.fechar()]); }
+} catch (e) { console.error('FALHOU: tutorial: ' + e.message); process.exitCode = 1; } finally { await Promise.all([p1.fechar(), p2.fechar(), p3.fechar(), p4.fechar(), p5.fechar(), p6.fechar(), p7.fechar(), p8.fechar(), p9.fechar(), p10.fechar(), p11.fechar(), p12.fechar(), p13.fechar(), p14.fechar(), p15.fechar(), p16.fechar(), p17.fechar(), p18.fechar()]); }

@@ -32,6 +32,7 @@ No ar em https://jogarena.pages.dev.
 | Saltos no Cânion | Descida de bicicleta em primeira pessoa, com saltos e manobras, menos de 1 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/saltos-no-canion/` |
 | Duelo de Dragões | Combate no ar contra cinco dragões do computador, em volta de um castelo, 14 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/duelo-de-dragoes/` |
 | Vida na Ilha | Uma ilha para pescar, colecionar e decorar, com uma gincana de 3 minutos, 0,3 MB | Celular, computador, controle, em teste | TypeScript e JavaScript em 2D, `jogos/vida-na-ilha/` |
+| Pesca em Alto-Mar | Pescaria em uma ilha tropical, com barco, loja e uma pescaria de 4 minutos, cerca de 16 MB | Computador, controle, em teste | TypeScript e JavaScript com WebGPU, `jogos/pesca-em-alto-mar/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -122,6 +123,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `saltos-no-canion.trilha`, `.roupa`, `.camera`, `.musica`, `.guia`, `.setas`, `.balanco` | Últimas escolhas e opções da pausa |
 | `duelo-de-dragoes.dragao`, `.modo`, `.musica`, `.inverte`, `.balanco` | Últimas escolhas e opções da pausa |
 | `vida-na-ilha.ilha`, `.ilha.bak`, `.modo` | A ilha da pessoa, uma cópia de segurança e o último modo escolhido |
+| `pesca-em-alto-mar.*` | Moedas, equipamento, peixes, caderno e o último modo escolhido |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |

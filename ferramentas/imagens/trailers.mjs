@@ -14,6 +14,7 @@ import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
+import { abrirMar, cenaDoMar } from './pescar-pesca-em-alto-mar.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
@@ -59,6 +60,8 @@ const jogos = {
   'bike-na-ladeira': { hash: '', taxa: 400_000, async abrir(p, base) { await descer(p, base, { s: 368 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'rasante-na-montanha': { hash: '', taxa: 400_000, async abrir(p, base) { await voarRente(p, base, { semente: 3, d: 4180 }); }, quadro: () => { for (let i = 0; i < 2; i++) __jogo.quadro(1 / 60); __jogo.desenhar(); } },
   'manobras-na-neve': { hash: '', taxa: 400_000, async abrir(p, base) { await descerNaNeve(p, base, { n: 2, d: 520 }); }, quadro: () => { const q = __jogo.partida(); for (let i = 0; i < 2; i++) q.passo(1 / 60, q.noAr ? { lado: 0, frente: 0, botao: q.s.airTime > .2 } : null); __jogo.desenhar(); } },
+  'pesca-em-alto-mar': { hash: '#manual', taxa: 1_000_000, async abrir(p, base) { await abrirMar(p, base); console.log(await p.evaluate(cenaDoMar, { roteiro: 1, semente: 5, quando: 'boia', hud: true, assenta: 2 })); await p.evaluate(() => { window.__r = __jogo.criarRobo({ cartao: 9 }); }); },
+    quadro: () => { __r(1 / 30); __jogo.avancar(1 / 30); } },
   'vida-na-ilha': { hash: '#dia=20503&manual', async abrir(p) { await p.waitForFunction(() => window.__jogo, null, { timeout: 120000 }); await p.click('#jogar'); await p.evaluate(async () => { await __jogo.robo(14, 2); const { criarRobo } = { criarRobo: __jogo.criarRobo }; window.__r = criarRobo(__jogo.ilha.interno, 2, ''); }); },
     quadro: () => { const I = __jogo.ilha.interno; __r.passo(1 / 30); __jogo.avancar(1 / 30); I.foto(2, I.G.px, I.G.py - 6); } },
   'duelo-de-dragoes': { hash: '#manual', async abrir(p) { await p.waitForFunction(() => window.__jogo, null, { timeout: 120000 }); await p.click('#jogar'); console.log(await p.evaluate(cenaDoDuelo, [{ dragao: 0, semente: 11, quando: 'fogo' }, null])); }, quadro: () => { __jogo.quadro(1 / 30); } },

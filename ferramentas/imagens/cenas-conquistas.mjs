@@ -15,6 +15,7 @@ import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
+import { abrirMar, cenaDoMar } from './pescar-pesca-em-alto-mar.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -42,6 +43,11 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'pesca-em-alto-mar': { abrir: abrirMar, cenas: (() => {
+    const c = cena => [cenaDoMar, cena];
+    return { fisgada: c({ roteiro: 1, quando: 'briga' }), anotado: c({ peixe: ['mahi', 9], hud: true, assenta: 90 }), variados: c({ camera: [-30, -4, 60, -44, -7, 72], hora: 12 }), baleia: c({ baleia: ['blow', 11, 3, 8], hora: 10 }),
+      barco: c({ roteiro: 1, camera: [-41, 2.2, 92, -48, 2.1, 82] }), camurupim: c({ peixe: ['tarpon', 31], hud: true, assenta: 90 }), ouro: c({ roteiro: 2, quando: 'briga' }), caderno: c({ camera: [58, 5, -46, 56, 3, 20], hora: 18.1 }) };
   })() },
   'vida-na-ilha': { abrir: abrirIlha, cenas: (() => {
     const c = cena => [cenaDaIlha, { zoom: 3.6, ...cena }];
