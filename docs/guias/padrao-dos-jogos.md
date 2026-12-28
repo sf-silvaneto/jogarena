@@ -300,7 +300,6 @@ texto(fraseDoResultado('<id>', premio)); ranking.oferecer(valor); esconderSeta(f
 | `ferramentas/imagens/fotos-<id>.mjs` | Fotos do portal |
 | `ferramentas/testar/testar-<id>.mjs` | Partida até o fim, no computador e no celular |
 | `ferramentas/testar/partes.mjs` | O teste em uma das partes que o GitHub roda |
-| `ferramentas/testar/testar.mjs` | O teste na lista completa |
 | `ferramentas/testar/testar-tutorial.mjs` | Conferência do tutorial |
 | `ferramentas/testar/testar-album.mjs` | Regras do desafio e das conquistas |
 | `jogos/comum/missoes.ts` | Estrelas do desafio e missões da partida livre, em `PLANOS` |

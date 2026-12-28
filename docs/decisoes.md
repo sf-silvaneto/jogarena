@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-28: um jogo, uma parte de testes no GitHub (#266)
+- **Decisão:** todas as provas de um jogo rodam juntas numa parte só. Só um jogo que passe de uns 12 minutos no GitHub sem placa de vídeo vira duas partes. Cada parte tem até 25 minutos.
+- **Motivo:** o GitHub tinha 48 partes para ~20 jogos, três ou quatro de cada, e a lista crescia a cada jogo. Juntas, as provas de um jogo levam menos de 12 minutos, e o plano gratuito roda 20 partes de uma vez.
+- **Consequência:** a lista de tipos e a de rodar tudo saem de `IDS`, em `jogos/cadastro.ts`; a partida já era uma parte só. `jogos/comum/missoes.ts` passou a ser tratado como a entrada de um jogo novo, e mexer em `partes.mjs` ou `testar.mjs` pede só a base.
+
 ## 2026-12-28: em Moto a Mil, quem cai volta à pista (#260)
 - **Decisão:** a queda custa cerca de três segundos e 250 pontos, e a moto volta um pouco antes da curva. A segunda queda no mesmo lugar devolve a pessoa depois da curva.
 - **Motivo:** no original, uma queda encerrava a corrida. Quem está começando cai várias vezes por trecho e nunca veria a chegada.
