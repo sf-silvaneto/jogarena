@@ -20,6 +20,11 @@ Modelo:
 - **Decisão:** depois da Pesca em Alto-Mar vem o Blind Crest, escolha do dono, e então a ordem que está em [jogos/README.md](jogos/README.md). Cinco da lista saíram: 34, 47, 82, 95 e 98. O FishSlop entrou.
 - **Motivo:** a ordem dá preferência ao que o site ainda não tem, porque já há muitas corridas.
 
+## 2026-12-28: em Do Lago ao Farol, a pessoa faz mais da curva (#261)
+- **Decisão:** a ajuda nas curvas do original caiu de 89% para 40% nas corridas. O passeio continua igual.
+- **Motivo:** segurar só o acelerador passava da meta em quase metade dos desafios, e o dono não quer jogo que joga sozinho. Quem dirige bem faz os mesmos pontos.
+- **Consequência:** jogo novo mede quem só acelera em vários desafios do dia, e não em um só.
+
 ## 2026-12-27: Vida na Ilha ganha uma gincana e perde as apostas (#254)
 - **Decisão:** o jogo tem dois modos. Na ilha da pessoa, tudo fica guardado e não há pontos. Na gincana de 3 minutos, todos jogam na mesma ilha, e é ela que vale o desafio do dia e o ranking. Saíram o fliperama e as máquinas de aposta do original.
 - **Motivo:** o original não tem fim nem pontos, então não dava para fazer desafio nem ranking. Aposta, mesmo com moeda de mentira, não combina com um site em que menores de idade jogam.

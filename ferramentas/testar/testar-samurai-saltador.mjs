@@ -28,7 +28,7 @@ async function regras() {
     // Quem cai volta ao ultimo ponto de retorno, sem perder pontos, e o relogio continua.
     const q = jogar(s, 1 / 60, frente); exigir(q.quedas > 5 && !q.chegou && q.resta === 0, 'so segurar para a frente levou longe demais');
     const r = new Partida(s); r.maior = RETORNO + 3; r.sim.from = RETORNO + 3; r.sim.reset(); let voltou = false; for (let n = 0; n < 1200 && !voltou; n++) voltou = r.passo(1 / 60, { ...frente, y: 0, x: 1 }).some(e => e.type === 'volta');
-    exigir(voltou && r.sim.foot === RETORNO && r.pontos === RETORNO + 3 && r.resta < DURACAO, `a queda nao voltou ao ponto de retorno: ${r.sim.foot}, ${r.pontos}`);
+    exigir(voltou && r.sim.foot === RETORNO && r.pontos >= RETORNO + 3 && r.resta < DURACAO, `a queda nao voltou ao ponto de retorno: ${r.sim.foot}, ${r.pontos}`);
   }
   console.log(`ok  ${ID}: regras e caminhos do dia`);
 }

@@ -28,7 +28,8 @@ async function regras() {
   const a = correr(planos[0], 1), b = correr(planos[0], 1); exigir(a.pontos === b.pontos && a.segundos === b.segundos, `o mesmo dia deu duas corridas: ${a.pontos} e ${b.pontos}`);
   const otimo = correr({ percurso: 2, carro: 1, clima: 1 }, 1.4); exigir(otimo.lugar === 1 && otimo.pontos > 9000 && otimo.pontos <= teto && otimo.segundos > otimo.pontos / 120, `ninguem consegue vencer: ${JSON.stringify(otimo)}`);
   const n = correr(planos[0], {}, 1 / 60, 60); exigir(!n.largou && !n.pontos && !n.segundos, `o relogio ou os pontos andam com o carro parado: ${JSON.stringify(n)}`);
-  const r = correr(planos[1], { throttle: 1 }, 1 / 60, 240); exigir(r.inteiro && (!r.acabou || r.batidas > 3) && r.pontos < 5000, `o carro faz as curvas sozinho: ${JSON.stringify(r)}`);
+  // Raspando na mureta, um trecho ou outro ainda pode dar certo por sorte. O normal e ficar longe da menor meta.
+  const soltos = planos.map(d => correr(d, { throttle: 1 }, 1 / 60, 240)); exigir(soltos.every(r => r.inteiro) && soltos.filter(r => r.pontos >= Math.min(...metas)).length <= 1, `o carro faz as curvas sozinho: ${soltos.map(r => r.pontos)}`);
   // Uma tela mais rapida nao pode mudar o resultado para melhor.
   const x = correr(planos[2], 1, 1 / 144), y = correr(planos[2], 1); exigir(Math.abs(x.segundos - y.segundos) < 6, `a tela rapida muda a corrida: ${x.segundos.toFixed(0)} e ${y.segundos.toFixed(0)} s`);
   console.log(`ok  ${ID}: regras e trechos do dia`);
