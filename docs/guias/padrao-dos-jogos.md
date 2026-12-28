@@ -43,6 +43,7 @@ O conteúdo delas fica em `ferramentas/montar/telas.mjs`, e o desenho, em `jogos
 - `carga.webp` e `carga-celular.webp` na pasta do jogo, com uma cena de verdade.
 - Nome, cor e quatro dicas em `jogos/cadastro.ts`. As dicas repetem regras do tutorial, nunca prometem algo diferente.
 - As marcas `<!--CABECALHO-->` e `<!--CARGA-->` no `index.html`, e a montagem com `comCabecalho('<id>')`, `comTelaDeCarga('<id>')` e `avisoDeCarga`.
+- Placar, botões de toque e pausa só aparecem com a partida aberta, nunca por cima do carregamento. O teste do tutorial confere em todos os jogos.
 - O jogo marca `data-abriu` no `<html>` ao começar a rodar. Sem isso, o aviso "Está demorando para abrir" aparece por cima.
 
 ### Abertura (`#tela`)

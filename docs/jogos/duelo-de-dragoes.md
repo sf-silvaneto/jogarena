@@ -104,4 +104,5 @@ Em `jogos/duelo-de-dragoes/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-27 | #257 | Os controles do celular só aparecem com a batalha aberta |
 | 2026-12-27 | #252 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

@@ -41,10 +41,19 @@ async function caber(p, onde, curto) {
 async function abertura(jogo, nav, url) {
   const p = await (await nav.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.goto(url); await conferirAbertura(p, exigir, jogo); await p.context().close();
 }
+/** Enquanto a tela de carregamento esta aberta, nenhum botao da partida pode aparecer por cima dela. */
+const vigiarCarga = () => {
+  window.__soltos = []; const ver = () => {
+    const c = document.querySelector('.carga');
+    if (c?.checkVisibility()) for (const e of document.querySelectorAll('button, [id^=toque] b, [class*=stick]')) if (!e.closest('.carga, #tela, #tutorial, #pausa, #fim, #criar') && e.checkVisibility({ visibilityProperty: true, opacityProperty: true })) { const n = e.id || e.className; if (!window.__soltos.includes(n)) window.__soltos.push(n); }
+    requestAnimationFrame(ver);
+  }; ver();
+};
 async function primeira(jogo, viewport, celular) {
   const onde = `${jogo} ${viewport.width}x${viewport.height}`, { url, pronto, jogando, andar } = JOGOS[jogo], ctx = await p1.nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez: true }), p = await ctx.newPage(), erros = [];
   p.on('pageerror', e => erros.push(e.message)); const tocar = s => celular ? p.tap(s) : p.click(s), carregar = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.evaluate(andar); };
-  await carregar(); exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
+  await ctx.addInitScript(vigiarCarga); await carregar(); const soltos = await p.evaluate(() => window.__soltos); exigir(!soltos.length, `${onde}: aparece por cima do carregamento: ${soltos.join(', ')}`);
+  exigir(await p.isVisible('#tutorial') && !(await p.evaluate(jogando)), `${onde}: a partida comecou sem o tutorial`);
   exigir((await p.textContent('#tt-comandos')).includes(celular ? { 'defenda-o-fogo': 'Move o mapa', 'drift-na-serra': 'acelera sozinho', 'resgate-no-temporal': 'anda sozinho', 'desenhe-e-corra': 'Acelerar', 'samurai-saltador': 'Pulo alto', 'voo-na-costa': 'Rápido e Devagar', 'axolote-na-tinta': 'Botão Tinta', 'bike-na-ladeira': 'Botão Manobra', 'rasante-na-montanha': 'Botão Giro', 'manobras-na-neve': 'Botão Pular', 'kart-dos-bichos': 'acelera sozinho', 'rali-na-chuva': 'Freia antes da curva', 'robos-no-subsolo': 'Rola e escapa dos tiros', 'do-lago-ao-farol': 'Acelera; o do lado freia', 'saltos-no-canion': 'Barra', 'duelo-de-dragoes': 'Aponta o dragão', 'vida-na-ilha': 'Usa a ferramenta, pega e conversa' }[jogo] : jogo === 'desenhe-e-corra' ? '↑ ou W' : 'Espaço'), `${onde}: comandos de outro aparelho`);
   await caber(p, onde, true); exigir(await p.textContent('#tt-titulo') === 'Como jogar' && await p.isHidden('#tt-meta'), `${onde}: partida livre com meta`); await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${viewport.width}.png`) });
   await p.locator('#tutorial').press('p'); exigir(await p.isVisible('#tutorial'), `${onde}: uma tecla fechou o tutorial`);
