@@ -80,7 +80,6 @@ export class Input {
     if (!this.isTouch) return;
     const ui = document.getElementById('touch');
     if (!ui) return;
-    ui.classList.remove('hidden');
     const stick = ui.querySelector('.stick');
     const knob = ui.querySelector('.knob');
     let stickId = null, aimId = null, last = null;
