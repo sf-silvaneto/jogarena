@@ -1,0 +1,293 @@
+/* Puddlewick Isle, de qamotech (MIT): menus, conversas e avisos da ilha. Tudo dentro de #ilha, para nao mexer nas telas da Jogarena. O que e da Jogarena fica em ../jogo.css. */
+#ilha{--fs:1;--ink:#4a3a28;--ink2:#806a4c;--paper:#fffaf0;--paper2:#f6ecd4;--line:#eadbb8;--leaf:#6dbb5a;--leafd:#3f8a3b;--sea:#3f9fd2;--acc:#f5a524;--rose:#ef7b7b;--sky:#bfe6f7;
+  --font:ui-rounded,"Segoe UI Rounded","SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --emo:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+  --lift:0 4px 0 rgba(74,58,40,.2);--deep:0 6px 0 rgba(74,58,40,.18),0 22px 50px -18px rgba(30,20,5,.55)}
+#ilha button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#ilha input,#ilha select{font:inherit;color:inherit}
+#ilha :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+#ilha ::selection{background:#ffe1a8;color:var(--ink)}
+#ilha .e{font-family:var(--emo);font-weight:400;line-height:1}
+#ilha #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#ilha #photoBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:8px;opacity:.88}
+#ilha #photoBar[hidden]{display:none}
+body.photo #ilha #hud,body.photo #ilha #toque,body.photo #ilha #dlg,body.photo #ilha #panel{display:none!important}
+#ilha #hud .tl{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#ilha #hud .tr{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+#ilha .pill{background:linear-gradient(180deg,#fffdf6 0%,var(--paper) 55%,var(--paper2) 100%);border-radius:999px;box-shadow:var(--lift),inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55);padding:6px 14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+#ilha #clock{flex-direction:column;align-items:flex-start;gap:0;border-radius:20px;padding:8px 16px 8px 16px;position:relative;box-shadow:var(--lift),inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55),inset 4px 0 0 var(--sea)}
+#ilha #clock b{font-size:calc(24px*var(--fs));letter-spacing:-.02em;line-height:1.05}
+#ilha #clock small{font-size:calc(12.5px*var(--fs));color:#6b573c;font-weight:700;letter-spacing:.02em}
+#ilha #hWx{position:absolute;right:-14px;top:-14px;width:38px;height:38px;display:grid;place-items:center;font-size:21px;line-height:1;background:radial-gradient(circle at 32% 28%,#fff 0%,#eaf7ff 38%,#bfe6f7 78%,#9fd4ef 100%);border-radius:50%;box-shadow:0 3px 6px rgba(30,60,90,.22),inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(63,159,210,.28);filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+#ilha #wallet{background:linear-gradient(180deg,#fff6d9 0%,#ffedb8 55%,#f7df9e 100%);box-shadow:var(--lift),inset 0 0 0 1px rgba(245,201,90,.75),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(245,169,36,.30)}
+#ilha #wallet b{font-variant-numeric:tabular-nums;color:#6b4a12;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#ilha #wallet>span+span{border-left:2px solid rgba(180,130,30,.28);padding-left:10px;margin-left:2px}
+#ilha #toolchip{pointer-events:auto;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+@media(hover:hover){#ilha #toolchip:hover{transform:translateY(-1px)}}
+#ilha #toolchip:active{transform:translateY(1px)}
+#ilha #toolchip .e{font-size:20px}
+#ilha #durbar{width:42px;height:6px;border-radius:9px;background:#eadbb8;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(74,58,40,.18),inset 0 1px 2px rgba(74,58,40,.22)}
+#ilha #durbar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf) 0%,var(--leafd) 100%);border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:width .25s ease}
+#ilha #evt{animation:ilha-evtIn .36s cubic-bezier(.2,1.2,.4,1) backwards;background:linear-gradient(180deg,#fff6d9 0%,#fff0c8 55%,#f7df9e 100%);border-radius:14px;padding:5px 12px 5px 14px;box-shadow:var(--lift),inset 0 0 0 1px rgba(245,201,90,.65),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(245,169,36,.28),inset 4px 0 0 var(--acc);font-size:13px;line-height:1.35;max-width:56vw;white-space:normal}
+#ilha #bless{background:linear-gradient(180deg,#fff8ec 0%,#ffe7c4 55%,#ffdca6 100%);box-shadow:var(--lift),inset 0 0 0 1px rgba(226,160,70,.6),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(226,160,70,.28);color:#7c5410;font-weight:700}
+#ilha #hint{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,253,246,.97),rgba(246,236,212,.94));border-radius:999px;padding:7px 16px;box-shadow:var(--lift),inset 0 0 0 1px rgba(234,219,184,.8),inset 0 1px 0 #fff;font-size:calc(14px*var(--fs));white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+#ilha #hint kbd{background:var(--ink);color:var(--paper);border-radius:7px;padding:1px 7px;margin-right:6px;font:800 12px var(--font);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.35),0 1px 0 rgba(74,58,40,.25)}
+#ilha #toasts{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;width:min(92vw,460px)}
+#ilha .toast{background:linear-gradient(180deg,#fffdf6 0%,var(--paper) 55%,var(--paper2) 100%);border-radius:16px;padding:8px 16px;font-size:calc(15px*var(--fs));box-shadow:var(--deep),inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55);animation:ilha-tin .35s cubic-bezier(.2,1.4,.4,1) both;text-align:center}
+#ilha .toast.out{animation:ilha-tout .4s ease both}
+#ilha .toast.big{background:linear-gradient(180deg,#fffbe9 0%,#fff4d6 55%,#ffe9ad 100%);font-size:calc(17px*var(--fs));border:3px solid #f5c95a;box-shadow:var(--deep),inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(245,169,36,.30)}
+@keyframes ilha-tin{from{opacity:0;transform:translateY(-14px) scale(.9)}}
+@keyframes ilha-tout{to{opacity:0;transform:translateY(-10px)}}
+#ilha #dock{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;pointer-events:auto}
+#ilha .round{position:relative;min-width:44px;min-height:44px;width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#fffdf6 0%,var(--paper) 55%,var(--paper2) 100%);box-shadow:var(--lift),inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55);display:grid;place-items:center;font-size:24px;transition:transform .12s}
+@media(hover:hover){#ilha .round:hover{transform:translateY(-2px)}}
+#ilha .round:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(74,58,40,.2),inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff}
+#ilha #bWish{background:linear-gradient(180deg,#3a4076 0%,#2b2f62 55%,#1f234a 100%);color:#ffe9a8;box-shadow:var(--lift),inset 0 0 0 1px rgba(255,233,168,.35),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.35)}
+#ilha .badge{animation:ilha-popIn .3s cubic-bezier(.2,1.4,.4,1) .18s backwards;position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:linear-gradient(180deg,#d96a6a 0%,#b54848 60%,#9c3a3a 100%);color:#fff;font:800 12px/20px var(--font);text-align:center;box-shadow:0 0 0 2px var(--paper),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.22);text-shadow:0 1px 0 rgba(90,20,20,.35)}
+#ilha #cap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#ilha #cap div{background:linear-gradient(180deg,rgba(255,253,246,.98) 0%,rgba(250,240,213,.96) 55%,rgba(246,236,212,.96) 100%);border-radius:26px;padding:18px 28px;box-shadow:var(--deep),inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(234,219,184,.55);text-align:center;font-size:20px;animation:ilha-tin .4s cubic-bezier(.2,1.4,.4,1) both;max-width:88vw}
+#ilha #cap .e{font-size:64px;display:block;margin-bottom:6px;animation:ilha-bob 1.2s ease-in-out infinite}
+#ilha #cap small{display:block;font-size:14px;color:var(--ink2);margin-top:4px;font-weight:600}
+@keyframes ilha-bob{50%{transform:translateY(-6px)}}
+@keyframes ilha-dlgIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes ilha-panelFade{from{opacity:0}}
+@keyframes ilha-popIn{from{opacity:0;transform:scale(.92) translateY(4px)}}
+@keyframes ilha-hudIn{from{opacity:0;transform:translateY(-8px)}}
+@keyframes ilha-dockIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes ilha-hintIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
+@keyframes ilha-titleIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes ilha-winIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes ilha-riseIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes ilha-rowIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes ilha-evtIn{from{opacity:0;transform:translateX(-8px) scale(.96)}}
+@keyframes ilha-touchIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+#ilha .pill{animation:ilha-hudIn .32s cubic-bezier(.2,1.2,.4,1) backwards}
+#ilha #hud .tl .pill:nth-child(2),#ilha #hud .tr .pill:nth-child(2){animation-delay:.05s}
+#ilha #hud .tl .pill:nth-child(3),#ilha #hud .tr .pill:nth-child(3){animation-delay:.1s}
+#ilha #hud .tl .pill:nth-child(4),#ilha #hud .tr .pill:nth-child(4){animation-delay:.15s}
+#ilha #dock .round{animation:ilha-dockIn .32s cubic-bezier(.2,1.2,.4,1) backwards}
+#ilha #dock .round:nth-child(2){animation-delay:.05s}
+#ilha #dock .round:nth-child(3){animation-delay:.1s}
+#ilha #dock .round:nth-child(4){animation-delay:.15s}
+#ilha #dock .round:nth-child(5){animation-delay:.2s}
+#ilha #hint{animation:ilha-hintIn .32s ease backwards}
+#ilha #panel{animation:ilha-panelFade .18s ease backwards}
+#ilha .slot,#ilha .app,#ilha .ped div{animation:ilha-popIn .3s cubic-bezier(.2,1.2,.4,1) backwards}
+#ilha .grid .slot:nth-child(2),#ilha .apps .app:nth-child(2){animation-delay:.02s}
+#ilha .grid .slot:nth-child(3),#ilha .apps .app:nth-child(3){animation-delay:.04s}
+#ilha .grid .slot:nth-child(4),#ilha .apps .app:nth-child(4){animation-delay:.06s}
+#ilha .grid .slot:nth-child(5),#ilha .apps .app:nth-child(5){animation-delay:.08s}
+#ilha .grid .slot:nth-child(6),#ilha .apps .app:nth-child(6){animation-delay:.1s}
+#ilha .ped div:nth-child(2){animation-delay:.02s}
+#ilha .ped div:nth-child(3){animation-delay:.04s}
+#ilha .ped div:nth-child(4){animation-delay:.06s}
+#ilha .ped div:nth-child(5){animation-delay:.08s}
+#ilha .ped div:nth-child(6){animation-delay:.1s}
+#ilha .list .li{animation:ilha-rowIn .3s cubic-bezier(.2,1.2,.4,1) backwards}
+#ilha .list .li:nth-child(2){animation-delay:.02s}
+#ilha .list .li:nth-child(3){animation-delay:.04s}
+#ilha .list .li:nth-child(4){animation-delay:.06s}
+#ilha .list .li:nth-child(5){animation-delay:.08s}
+#ilha .list .li:nth-child(6){animation-delay:.1s}
+#ilha #dCh button{animation:ilha-rowIn .28s cubic-bezier(.2,1.2,.4,1) backwards}
+#ilha #dCh button:nth-child(2){animation-delay:.04s}
+#ilha #dCh button:nth-child(3){animation-delay:.08s}
+#ilha #dCh button:nth-child(4){animation-delay:.12s}
+#ilha .sw button,#ilha .hchip{transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease}
+@media(hover:hover){#ilha .sw button:hover{transform:scale(1.07)}}
+@media(hover:hover){#ilha .sw button.hchip:hover{transform:translateY(-1px)}}
+#ilha .sw button:active{transform:scale(.96)}
+#ilha .sw button.hchip:active{transform:translateY(0) scale(.98)}
+#ilha #dlg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,640px);z-index:30;pointer-events:auto}
+#ilha #dlgBox{animation:ilha-dlgIn .28s cubic-bezier(.2,1.2,.4,1) both;background:linear-gradient(180deg,#fffdf6 0%,var(--paper) 55%,var(--paper2) 100%);border-radius:34px/28px;box-shadow:var(--deep),inset 0 0 0 2px rgba(234,219,184,.85),inset 0 4px 0 #ffe1a8,inset 0 -3px 0 rgba(234,219,184,.55);padding:24px 28px 22px;min-height:118px;position:relative;font-size:calc(18px*var(--fs));line-height:1.5;cursor:pointer}
+#ilha #dName{position:absolute;left:26px;top:-16px;background:linear-gradient(180deg,#ffc85e 0%,var(--acc) 60%,#e8940f 100%);color:#fff;padding:4px 16px;border-radius:999px;font-size:15px;transform:rotate(-3deg);box-shadow:var(--lift),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,70,0,.22);text-shadow:0 1px 0 rgba(120,70,0,.35)}
+#ilha #dNext{position:absolute;right:20px;bottom:10px;color:var(--acc);animation:ilha-bob .8s infinite;font-size:14px;background:var(--paper2);border-radius:999px;padding:1px 8px;box-shadow:inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff}
+#ilha #dCh{display:flex;flex-direction:column;gap:6px;align-items:flex-end;margin-bottom:10px}
+#ilha #dCh button{background:linear-gradient(180deg,#fffdf6 0%,var(--paper) 60%,var(--paper2) 100%);border-radius:999px;padding:8px 18px;box-shadow:var(--lift),inset 0 0 0 1px rgba(234,219,184,.85),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.5);text-align:right;min-width:160px;min-height:44px;transition:transform .12s ease,background-color .15s ease,box-shadow .12s ease}
+#ilha #dCh button.sel{background:linear-gradient(180deg,#fff6d9 0%,#fff0c8 60%,#f7df9e 100%);box-shadow:var(--lift),inset 0 0 0 1px rgba(245,201,90,.7),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(245,169,36,.28)}
+@media(hover:hover){#ilha #dCh button:hover{background:linear-gradient(180deg,#fff6d9 0%,#fff0c8 60%,#f7df9e 100%);box-shadow:var(--lift),inset 0 0 0 1px rgba(245,201,90,.7),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(245,169,36,.28)}}
+#ilha #dCh button.sel::before{content:"▶ ";color:var(--acc)}
+#ilha #dCh .num{display:inline-block;min-width:18px;border-radius:6px;background:linear-gradient(180deg,#fffdf6 0%,var(--paper2) 100%);color:#6b573c;font-weight:800;padding:1px 0;box-shadow:inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(74,58,40,.18);font-size:12px;text-align:center;margin-right:4px}
+#ilha #dCh button.sel .num{background:linear-gradient(180deg,#ffc85e 0%,var(--acc) 100%);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,70,0,.25);text-shadow:0 1px 0 rgba(120,70,0,.3)}
+#ilha #panel{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(30,45,60,.35);pointer-events:auto;padding:12px}
+#ilha #pWin{width:min(96vw,760px);max-height:min(92vh,760px);background:var(--paper);border-radius:28px;border-top:5px solid var(--acc);box-shadow:var(--deep),inset 0 0 0 2px rgba(255,255,255,.55);display:flex;flex-direction:column;overflow:hidden;animation:ilha-winIn .28s cubic-bezier(.2,1.2,.4,1) both}
+#ilha #pHead{display:flex;align-items:center;gap:10px;padding:16px 18px 10px 22px;background:var(--paper2);border-bottom:2px dashed var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+#ilha #pHead h2{margin:0;font-size:21px;flex:1}
+#ilha #pHead .e{font-size:26px}
+#ilha #pClose{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#fffdf7,var(--paper));box-shadow:var(--lift),inset 0 1px 0 #fff;transition:transform .12s ease,background-color .15s ease,box-shadow .12s ease;font-size:16px}
+@media(hover:hover){#ilha #pClose:hover{transform:translateY(-1px);background:#fff0c8}}
+#ilha #pClose:active{transform:translateY(1px)}
+#ilha #pBody{font-size:calc(15px*var(--fs));overflow-wrap:break-word;padding:16px 20px 22px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;user-select:text;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#ilha #pBody h3{margin:14px 0 8px;font-size:calc(15px*var(--fs));color:#35637f;text-transform:uppercase;letter-spacing:.08em;background:linear-gradient(180deg,rgba(255,253,247,.92),rgba(255,244,214,.88));padding:6px 12px;border-radius:999px;border-left:4px solid var(--sea);box-shadow:inset 0 0 0 1px rgba(234,219,184,.85),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(234,219,184,.45)}
+#ilha #pBody p{margin:6px 0}
+#ilha .mute{color:var(--ink2);font-weight:600}
+#ilha #pBody output{min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--ink2)}
+#ilha .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding:8px;border-radius:18px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.45)}
+#ilha .tabs button{background:linear-gradient(180deg,#fffdf7,var(--paper2));border-radius:999px;padding:6px 14px;min-height:44px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55),0 1px 2px rgba(90,60,30,.08);transition:transform .12s ease,background-color .15s ease,box-shadow .12s ease}
+@media(hover:hover){#ilha .tabs button:hover{transform:translateY(-1px)}}
+#ilha .tabs button:active{transform:translateY(1px)}
+#ilha .tabs button.on{background:linear-gradient(180deg,#ffc85e,var(--acc) 60%,#e8940f);color:#fff;box-shadow:0 2px 0 rgba(120,70,20,.35),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,70,0,.22);text-shadow:0 1px 1px rgba(90,50,10,.35)}
+#ilha .btn{background:linear-gradient(180deg,#8ad87c 0%,var(--leaf) 55%,var(--leafd) 100%);color:#fff;border-radius:999px;padding:8px 18px;box-shadow:0 3px 0 var(--leafd),inset 0 0 0 1px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(20,70,15,.22);display:inline-flex;gap:6px;align-items:center;min-height:44px;justify-content:center;box-sizing:border-box;text-shadow:0 1px 1px rgba(25,70,20,.35)}
+#ilha .btn{transition:transform .12s ease,box-shadow .12s ease,background-color .15s ease}
+@media(hover:hover){#ilha .btn:hover{transform:translateY(-1px)}}
+#ilha .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--leafd)}
+#ilha .btn.alt{background:linear-gradient(180deg,#fffdf7,var(--paper2));color:var(--ink);box-shadow:0 3px 0 var(--line),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55);text-shadow:none}
+#ilha .btn.warn{background:var(--rose);box-shadow:0 3px 0 #c45656}
+#ilha .btn[disabled]{opacity:.45;cursor:not-allowed}
+#ilha .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#ilha .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+#ilha .slot{aspect-ratio:1;border-radius:18px;background:linear-gradient(180deg,#fffdf7,var(--paper2));display:grid;place-items:center;position:relative;font-size:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff,inset 0 -3px 0 var(--line);transition:transform .1s}
+@media(hover:hover){#ilha .slot:hover{transform:scale(1.05)}}
+#ilha .slot.sel{background:linear-gradient(180deg,#fff6d9 0%,#fff0c8 60%,#f7df9e 100%);outline:3px solid var(--acc);box-shadow:0 3px 8px rgba(180,120,20,.28),inset 0 0 0 1px rgba(245,201,90,.75),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(245,169,36,.35)}
+#ilha .slot.eq::after{content:"✋";position:absolute;left:3px;top:1px;font-size:12px}
+#ilha .slot .q{position:absolute;right:5px;bottom:3px;font:800 12px var(--font);color:var(--ink);background:linear-gradient(180deg,#fffdf7,var(--paper2));border-radius:8px;padding:0 4px;box-shadow:inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,0 1px 2px rgba(90,60,30,.14)}
+#ilha .slot .d{position:absolute;left:8px;right:8px;bottom:5px;height:4px;border-radius:4px;background:#e2d3b0;overflow:hidden}
+#ilha .slot .d i{display:block;height:100%;background:var(--leaf)}
+#ilha .slot .tro{position:absolute;left:4px;top:3px;font-size:11px;line-height:1}
+#ilha .slot .dot{position:absolute;right:7px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
+#ilha .slot.empty{opacity:.5}
+#ilha .slot.new::before{content:"NOVO";position:absolute;top:2px;right:4px;font-size:9px;background:linear-gradient(180deg,#ff9a9a,var(--rose) 60%,#d94f4f);color:#fff;border-radius:6px;padding:0 4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(140,40,40,.3);text-shadow:0 1px 0 rgba(140,40,40,.35)}
+#ilha .list{display:flex;flex-direction:column;gap:8px}
+#ilha .li{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#fffdf7,var(--paper2));border-radius:18px;padding:9px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line),0 1px 2px rgba(90,60,30,.06);transition:transform .12s ease,background-color .15s ease,box-shadow .12s ease}
+@media(hover:hover){#ilha .li:hover{transform:translateY(-1px)}}
+#ilha .li .e{font-size:26px;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,#fff,#fff8ec);border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.5)}
+#ilha .ssb{font-size:13px;margin-left:2px}
+#ilha .li .grow{flex:1;min-width:0}
+#ilha .li small{display:block;color:var(--ink2);font-weight:600}
+#ilha .price{font-variant-numeric:tabular-nums;white-space:nowrap}
+#ilha .bar{height:10px;border-radius:9px;background:#eadbb8;overflow:hidden;margin-top:4px;box-shadow:inset 0 0 0 1px rgba(234,219,184,.9),inset 0 2px 3px rgba(90,60,30,.18)}
+#ilha .bar i{display:block;height:100%;background:linear-gradient(180deg,#8ad87c,var(--leaf) 60%,var(--leafd));box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:width .25s ease}
+#ilha .bar.tk{position:relative}
+#ilha .bar .tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(74,58,40,.3)}
+#ilha .bar .tick.on{background:rgba(255,255,255,.85)}
+#ilha .ped{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+#ilha .ped div{aspect-ratio:1;border-radius:14px;background:linear-gradient(180deg,#fffdf7,var(--paper2));display:grid;place-items:center;font-size:24px;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line);transition:transform .12s ease,box-shadow .12s ease}
+@media(hover:hover){#ilha .ped div:not(.no):hover{transform:translateY(-1px)}}
+#ilha .ped div.no{filter:grayscale(1) brightness(.4);opacity:.35}
+#ilha .ped div.don::after{content:"🏛";position:absolute;right:2px;bottom:0;font-size:11px}
+#ilha .ped div.now{background:linear-gradient(180deg,#eefbe8,#d9f5cf);box-shadow:0 0 0 3px var(--leaf),0 0 10px rgba(90,180,80,.45),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(90,160,70,.3)}
+#ilha .ctx{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#fff8de,#fff4d6);box-shadow:inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55)}
+#ilha .ctx b{width:100%}
+#ilha .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+#ilha .app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:22px;background:linear-gradient(180deg,#fffdf7,var(--paper2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line);font-size:13px;transition:transform .12s ease,box-shadow .12s ease}
+@media(hover:hover){#ilha .app:hover{transform:translateY(-2px)}}
+#ilha .app .e{font-size:34px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--c,#fff);box-shadow:var(--lift)}
+#ilha .chart{display:flex;gap:5px;align-items:flex-end;height:140px;padding:10px 10px 8px;background:linear-gradient(180deg,#fffdf7,var(--paper2));border-radius:18px;box-shadow:inset 0 0 0 1px rgba(234,219,184,.9),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(234,219,184,.55),0 1px 3px rgba(90,60,30,.08)}
+#ilha .chart div{flex:1;background:linear-gradient(180deg,#8ad87c,var(--leaf) 60%,var(--leafd));border-radius:7px 7px 3px 3px;position:relative;min-height:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(20,70,15,.22);transition:height .25s ease}
+#ilha .chart div.na{background:linear-gradient(180deg,#f3e8cb,#e2d3b0);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(160,130,80,.25)}
+#ilha .chart div.now{background:linear-gradient(180deg,#ffc85e,var(--acc) 60%,#e8940f);box-shadow:0 0 0 2px rgba(255,255,255,.65),0 2px 6px rgba(180,120,20,.35),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,70,0,.25)}
+#ilha .chart span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:#6b573c;font-weight:700}
+#ilha .chart em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:800;color:var(--ink)}
+#ilha input[type=text],#ilha input[type=number],#ilha select{background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0;min-height:44px;box-sizing:border-box}
+#ilha input[type=range]{accent-color:var(--leaf)}
+#ilha .sw{display:flex;gap:8px;flex-wrap:wrap}
+#ilha .hchip{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid rgba(90,60,30,.35);background:#fff8ec;color:#5a4028;cursor:pointer;min-height:40px;box-sizing:border-box}
+#ilha .hchip.on{border-color:#3f9fd2;background:#dff2fd}
+#ilha .sw button{width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+#ilha .sw button.hchip{width:auto;height:auto;min-height:40px;border-radius:999px;background:#fff8ec;padding:8px 14px;box-shadow:none;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box}
+#ilha .sw button.hchip.on{background:#dff2fd;border-color:#3f9fd2}
+#ilha .sw button.on{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--sea),inset 0 -3px 0 rgba(0,0,0,.15)}
+#ilha .sw button.hchip.on{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--sea)}
+#ilha .sw button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#ilha .map{width:100%;height:auto;border-radius:18px;image-rendering:pixelated;background:#3f9fd2}
+#ilha #radarMap{display:block;width:110px;height:110px;flex:none;border-radius:24px;border:3px solid rgba(255,255,255,.85);box-shadow:var(--deep);background:rgba(30,80,120,.78);backdrop-filter:blur(6px);pointer-events:none}
+#ilha .inv-chips{display:flex;gap:6px;overflow-x:auto;padding:8px;margin-bottom:8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,248,236,.50));box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.45)}
+#ilha .inv-chips button{padding:6px 12px!important;border-radius:999px;font-size:12px!important;font-weight:700;background:linear-gradient(180deg,#fffdf7,#ffefd2);border:none;cursor:pointer;min-height:40px;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line),0 1px 2px rgba(90,60,30,.10);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;text-shadow:none}
+@media(hover:hover){#ilha .inv-chips button:hover{transform:translateY(-1px)}}
+#ilha .inv-chips button:active{transform:translateY(0);filter:brightness(.97)}
+#ilha .inv-chips button.on{background:linear-gradient(180deg,#8ad87c,var(--leaf) 55%,var(--leafd));color:#fff;box-shadow:0 2px 0 var(--leafd),inset 0 0 0 1px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(20,70,15,.22);text-shadow:0 1px 1px rgba(25,70,20,.35)}
+#ilha #dock button.on{background:var(--leaf);color:#fff}
+#ilha #preview{width:126px;height:144px;margin:0 auto;display:block;position:sticky;top:8px;z-index:6;border-radius:20px;background:radial-gradient(70% 42% at 50% 0%,rgba(255,244,190,.75),rgba(255,244,190,0) 70%),linear-gradient(180deg,#bfe6f7 0%,#dff3e2 62%,#f7e3ae 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 0 4px rgba(63,159,210,.22),inset 0 -10px 0 rgba(90,60,30,.08),0 0 0 3px rgba(63,159,210,.18),0 0 0 9px rgba(255,250,238,.96),0 10px 22px rgba(90,60,30,.20);transition:transform .15s ease,box-shadow .15s ease}
+@media(hover:hover){#ilha #preview:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 4px rgba(63,159,210,.30),inset 0 -10px 0 rgba(90,60,30,.08),0 0 0 4px rgba(63,159,210,.24),0 0 0 10px rgba(255,250,238,.96),0 12px 24px rgba(90,60,30,.24)}}
+#ilha #mirror{width:96px;height:128px;flex:none;border-radius:18px;background:radial-gradient(70% 42% at 50% 0%,rgba(255,244,190,.75),rgba(255,244,190,0) 70%),linear-gradient(180deg,#bfe6f7 0%,#dff3e2 62%,#f7e3ae 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 0 4px rgba(63,159,210,.22),inset 0 -10px 0 rgba(90,60,30,.08),0 6px 14px rgba(90,60,30,.20),0 0 0 3px rgba(63,159,210,.18);transition:transform .15s ease,box-shadow .15s ease}
+@media(hover:hover){#ilha #mirror:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 4px rgba(63,159,210,.30),inset 0 -10px 0 rgba(90,60,30,.08),0 8px 18px rgba(90,60,30,.24),0 0 0 4px rgba(63,159,210,.24)}}
+#ilha .ward-top{background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,248,236,.55));border-radius:20px;padding:10px;box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.45),0 2px 8px rgba(90,60,30,.08)}
+#ilha .ward-hair{display:flex;flex-wrap:wrap;gap:8px;background:linear-gradient(180deg,#fffdf7,var(--paper2));border-radius:18px;padding:10px;box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.45),0 2px 8px rgba(90,60,30,.08)}
+#ilha .ward-hair .btn{border-radius:999px;min-height:40px;padding:8px 14px;font-size:13px;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+#ilha .ward-hair .btn:not(.alt){background:linear-gradient(180deg,#eef8ff,#dff2fd);color:#23465c;box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--sea),inset 0 1px 0 #fff,0 2px 0 rgba(63,159,210,.35)}
+#ilha .ward-hair .btn.alt{background:linear-gradient(180deg,#fffdf7,#fff3d9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line),0 1px 2px rgba(90,60,30,.12)}
+@media(hover:hover){#ilha .ward-hair .btn:hover{transform:translateY(-1px)}}
+#ilha .ward-hair .btn:active{transform:translateY(0);filter:brightness(.97)}
+#ilha .ward-count{display:inline-block;margin:2px 0 8px;padding:5px 11px;border-radius:999px;background:linear-gradient(180deg,#fff6d9 0%,#ffeec0 60%,#ffe19a 100%);color:var(--ink);font-weight:700;font-size:13px;box-shadow:inset 0 0 0 1px rgba(245,201,90,.65),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(245,169,36,.28),0 1px 3px rgba(90,60,30,.10)}
+#ilha #pBody h3.ward-h{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:12px;background:linear-gradient(180deg,#fffdf7,var(--paper2));color:var(--sea);box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 0 var(--sea),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.45);text-shadow:0 1px 0 #fff}
+#ilha .ward-empty{margin-top:10px!important;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,#fffdf7,var(--paper2));color:var(--ink);line-height:1.5;box-shadow:inset 0 0 0 1px var(--line),inset 4px 0 0 var(--sea),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.45),0 2px 8px rgba(90,60,30,.08)}
+#ilha .ward-list .li{background:linear-gradient(180deg,#fffdf7,var(--paper2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line),0 1px 3px rgba(90,60,30,.07)}
+@media(hover:hover){#ilha .ward-list .li:hover{transform:translateY(-1px)}}
+#ilha .ward-list .li .e{background:linear-gradient(180deg,#fff,#fff8ec);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 #fff;flex:none}
+#ilha .ward-worn .li{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 3px 0 0 var(--leaf),inset 0 1px 0 #fff,inset 0 -2px 0 var(--line),0 1px 3px rgba(90,60,30,.07)}
+#ilha #toque{position:fixed;inset:0;z-index:20;pointer-events:none}
+#ilha #knob{touch-action:none}
+#ilha #stick{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,250,240,.32) 55%,rgba(210,190,150,.28));border:3px solid rgba(255,250,240,.6);box-shadow:inset 0 0 0 2px rgba(90,60,30,.12),inset 0 2px 0 rgba(255,255,255,.5),0 4px 14px rgba(20,40,60,.25);pointer-events:auto;touch-action:none;animation:ilha-touchIn .34s cubic-bezier(.2,1.2,.4,1) .06s backwards}
+#ilha #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:linear-gradient(180deg,#fffdf7,var(--paper));box-shadow:var(--lift),inset 0 0 0 2px rgba(255,255,255,.8),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(234,219,184,.6)}
+#ilha #tbtns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,64px);gap:10px;pointer-events:auto}
+#ilha #tbtns button{min-width:44px;min-height:44px;width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,#fffdf7,var(--paper));box-shadow:var(--lift),inset 0 0 0 2px rgba(255,255,255,.7),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55);font-size:22px;touch-action:none;transition:transform .12s ease,filter .12s ease;animation:ilha-touchIn .34s cubic-bezier(.2,1.2,.4,1) backwards}
+#ilha #tbtns button:active{transform:scale(.96);filter:brightness(.96)}
+#ilha #tbtns button:nth-child(1){animation-delay:.1s}
+#ilha #tbtns button:nth-child(2){animation-delay:.14s}
+#ilha #tbtns button:nth-child(3){animation-delay:.18s}
+#ilha #tbtns button:nth-child(4){animation-delay:.22s}
+#ilha #tbtns button:nth-child(5){animation-delay:.26s}
+#ilha #tbtns #bA{background:var(--leaf);color:#fff;font-size:24px}
+#ilha #tbtns #bB.on{background:var(--acc);color:#fff}
+body.touch #ilha #dock{bottom:calc(14px + env(safe-area-inset-bottom))}
+body.touch #ilha #hint{bottom:calc(232px + env(safe-area-inset-bottom))}
+body.touch #ilha #dlg{bottom:calc(236px + env(safe-area-inset-bottom))}
+@media (max-height:480px){
+body.touch #ilha #stick{width:104px;height:104px;left:calc(16px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
+body.touch #ilha #knob{width:46px;height:46px;margin:-23px 0 0 -23px}
+#ilha #radarMap{width:80px;height:80px;border-radius:18px}
+body.touch #ilha #tbtns{grid-template-columns:repeat(2,54px);gap:8px;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+body.touch #ilha #tbtns button{width:54px;height:54px;font-size:19px}
+body.touch #ilha #dock{right:calc(14px + env(safe-area-inset-right));bottom:calc(144px + env(safe-area-inset-bottom))}
+body.touch #ilha .round{width:46px;height:46px;font-size:21px}
+body.touch #ilha #hint{bottom:calc(12px + env(safe-area-inset-bottom));max-width:40vw;overflow:hidden;text-overflow:ellipsis}
+body.touch #ilha #dlg{bottom:calc(10px + env(safe-area-inset-bottom));width:min(640px,calc(100vw - 300px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+#ilha #dlgBox{min-height:84px;font-size:calc(15px*var(--fs));padding:18px 20px 16px}
+#ilha #dCh button{padding:6px 16px;min-height:44px}
+#ilha #panel{padding:6px}
+#ilha #pWin{max-height:96vh}
+}
+@media (max-width:380px){
+#ilha #tName{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ilha .pill{padding:6px 10px;gap:7px}
+#ilha #wallet{font-size:13px}
+#ilha #toasts{top:calc(100px + env(safe-area-inset-top))}
+body.radarOn #ilha #toasts{top:calc(220px + env(safe-area-inset-top))}
+}
+@media (max-width:560px){
+#ilha #clock b{font-size:calc(19px*var(--fs))}
+#ilha #evt{max-width:44vw}
+#ilha .round{width:46px;height:46px;font-size:21px}
+#ilha #dlgBox{font-size:calc(16px*var(--fs));padding:22px 20px 20px}
+#ilha #pBody{padding:14px 14px 20px}
+#ilha .grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+}
+@media (max-width:480px){
+body.touch #ilha #stick{width:126px;height:126px;left:calc(16px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:inset 0 0 0 2px rgba(90,60,30,.16),inset 0 2px 0 rgba(255,255,255,.55),0 6px 18px rgba(20,40,60,.32)}
+body.touch #ilha #knob{width:56px;height:56px;margin:-28px 0 0 -28px}
+body.touch #ilha #tbtns{grid-template-columns:repeat(2,68px);gap:12px;right:calc(12px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom))}
+body.touch #ilha #tbtns button{width:68px;height:68px;font-size:24px}
+body.touch #ilha #dock{gap:10px;right:calc(12px + env(safe-area-inset-right))}
+body.touch #ilha .round{width:52px;height:52px;font-size:24px}
+body.touch #ilha #stick{box-shadow:inset 0 0 0 2px rgba(90,60,30,.16),inset 0 2px 0 rgba(255,255,255,.55),0 0 0 3px rgba(20,40,60,.18),0 6px 18px rgba(20,40,60,.32)}
+body.touch #ilha #knob{background:radial-gradient(circle at 50% 50%,rgba(63,159,210,.38) 0 6px,rgba(63,159,210,0) 7px),linear-gradient(180deg,#fffdf7,var(--paper));box-shadow:var(--lift),inset 0 0 0 2px rgba(255,255,255,.8),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(234,219,184,.6),0 0 0 2px rgba(20,40,60,.14)}
+body.touch #ilha #tbtns button{box-shadow:var(--lift),inset 0 0 0 2px rgba(255,255,255,.7),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.55),0 0 0 2px rgba(20,40,60,.14)}
+body.touch #ilha #tbtns #bA{background:linear-gradient(180deg,#8ad87c,var(--leaf) 55%,var(--leafd));box-shadow:var(--lift),inset 0 0 0 2px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(30,90,40,.35),0 0 0 2px rgba(20,40,60,.16);text-shadow:0 1px 2px rgba(30,70,30,.45)}
+body.touch #ilha .round{box-shadow:var(--lift),inset 0 0 0 2px rgba(255,255,255,.65),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(234,219,184,.5),0 0 0 2px rgba(20,40,60,.12)}
+#ilha #pClose{width:48px;height:48px;font-size:17px}
+#ilha .tabs{gap:8px}
+#ilha .tabs button{padding:8px 16px}
+#ilha #dCh button{min-height:48px;padding:10px 20px;min-width:176px}
+#ilha .grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px}
+#ilha .li{padding:11px 14px}
+#ilha .inv-chips button{padding:6px 12px}
+}
+@media (max-width:400px){
+#ilha #clock b{font-size:calc(19px*min(var(--fs),1.1))}
+#ilha #clock small{font-size:calc(12.5px*min(var(--fs),1.1))}
+}
+body.calm #ilha *,body.calm #ilha *::before,body.calm #ilha *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+#ilha button{touch-action:manipulation}
+#ilha #toolchip{min-height:44px}
+#ilha #hud{user-select:none;-webkit-user-select:none}
+#ilha :focus-visible{outline:3px solid #f0a840;outline-offset:2px}

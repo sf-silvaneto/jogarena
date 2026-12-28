@@ -14,6 +14,7 @@ import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
+import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
 import { descer as descerNaNeve } from './descer-manobras-na-neve.mjs';
 import { pular } from './pular-samurai-saltador.mjs';
 import { colarPapel, correr, largar, limpar } from './largar-desenhe-e-corra.mjs';
@@ -41,6 +42,11 @@ const JOGOS = {
     }, a];
     return { pouso: c([0, 0, 5, 7000, 'fim', 240, [0, 0, 1.2]]), aros: c([0, 0, 5, 1500, 'aro', 0, [0, 0, 1.4]]), giros: c([0, 1, 5, 2400, 'giro', 40, [0, 0, 1.5]]), rente: c([1, 0, 5, 3000, 'rente', 40, [0, .02, 1.5]]),
       limpo: c([1, 4, 5, 1300, 'ja', 0, [0, 0, 1.3, 'drone']]), ouro: c([1, 1, 3, 4180, 'ja', 0, [0, 0, 1.5]]), colar: c([0, 0, 7, 5200, 'aro', 0, [0, 0, 1.4]]), agulhas: c([2, 1, 5, 3400, 'aro', 0, [0, 0, 1.2]]) };
+  })() },
+  'vida-na-ilha': { abrir: abrirIlha, cenas: (() => {
+    const c = cena => [cenaDaIlha, { zoom: 3.6, ...cena }];
+    return { conversa: c({ onde: 'praca', vizinhos: 2, flores: 10, semente: 9 }), praia: c({ onde: 'praia', ferramenta: 2, faz: 'cava', semente: 4 }), pesca: c({ onde: 'rio', ferramenta: 1, faz: 'puxa', quando: [4, 3, 16] }), museu: c({ onde: 'museu', flores: 8, semente: 9, zoom: 2.9, dy: -1.6 }),
+      casa: c({ onde: 'casa', flores: 14, semente: 9, zoom: 3, dy: -1.2, poe: [['fu_lantern', 2, 0], ['fu_lantern', -2, 0]] }), amigos: c({ onde: 'praia', quando: [1, 12, 20], vizinhos: 3, poe: [['fu_campfire', -2, 1]], semente: 9 }), ouro: c({ onde: 'floresta', ferramenta: 0, faz: 'rede', bichos: 5, flores: 14, semente: 9 }), estrelas: c({ onde: 'prefeitura', vizinhos: 4, flores: 18, semente: 9, zoom: 2.7, dy: -1.4 }) };
   })() },
   'duelo-de-dragoes': { abrir: abrirDuelo, cenas: (() => {
     const c = (cena, foto = null) => [cenaDoDuelo, [cena, foto]];

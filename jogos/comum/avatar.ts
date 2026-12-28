@@ -24,6 +24,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'capacete-de-corrida', nome: 'Capacete de corrida', carta: 'do-lago-ao-farol-farol' },
   { id: 'piloto-do-canion', nome: 'Piloto do cânion', carta: 'saltos-no-canion-ventania' },
   { id: 'dragao-de-fogo', nome: 'Dragão de Fogo', carta: 'duelo-de-dragoes-intocado' },
+  { id: 'capitao-gaivota', nome: 'Capitão Gaivota', carta: 'vida-na-ilha-estrelas' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -47,6 +48,7 @@ export const PARTES = {
     { id: 'lago-da-serra', nome: 'Lago da serra', carta: 'do-lago-ao-farol-chegada' }, { id: 'vila-do-lago', nome: 'Vila do lago', carta: 'do-lago-ao-farol-limpa' },
     { id: 'canion-vermelho', nome: 'Cânion vermelho', carta: 'saltos-no-canion-chegada' }, { id: 'ceu-do-salto', nome: 'Céu do salto', carta: 'saltos-no-canion-mortal' },
     { id: 'castelo-nas-nuvens', nome: 'Castelo nas nuvens', carta: 'duelo-de-dragoes-caca' }, { id: 'ilhas-do-ceu', nome: 'Ilhas do céu', carta: 'duelo-de-dragoes-ilha' },
+    { id: 'praia-da-ilha', nome: 'Praia da ilha', carta: 'vida-na-ilha-conversa' }, { id: 'vila-florida', nome: 'Vila florida', carta: 'vida-na-ilha-praia' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -68,6 +70,7 @@ export const PARTES = {
     { id: 'oculos-de-corrida', nome: 'Óculos de corrida', carta: 'do-lago-ao-farol-cabine' }, { id: 'bone-de-piloto', nome: 'Boné de piloto', carta: 'do-lago-ao-farol-podio' },
     { id: 'oculos-de-poeira', nome: 'Óculos de poeira', carta: 'saltos-no-canion-manobra' }, { id: 'lenco-do-deserto', nome: 'Lenço do deserto', carta: 'saltos-no-canion-semcair' },
     { id: 'chifres-de-dragao', nome: 'Chifres de dragão', carta: 'duelo-de-dragoes-sopro' }, { id: 'asas-na-cabeca', nome: 'Asinhas de dragão', carta: 'duelo-de-dragoes-teleguiado' },
+    { id: 'chapeu-de-praia', nome: 'Chapéu de praia', carta: 'vida-na-ilha-pesca' }, { id: 'coroa-de-flores', nome: 'Coroa de flores', carta: 'vida-na-ilha-museu' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -88,6 +91,7 @@ export const PARTES = {
     { id: 'volante', nome: 'Volante', carta: 'do-lago-ao-farol-vitoria' }, { id: 'asfalto-molhado', nome: 'Asfalto molhado', carta: 'do-lago-ao-farol-chuva' }, { id: 'taca-da-serra', nome: 'Taça da serra', carta: 'do-lago-ao-farol-ouro' }, { id: 'luz-do-farol', nome: 'Luz do farol', carta: 'do-lago-ao-farol-farol' },
     { id: 'guidoes', nome: 'Guidões', carta: 'saltos-no-canion-variado' }, { id: 'rampas', nome: 'Rampas', carta: 'saltos-no-canion-combo' }, { id: 'sol-do-canion', nome: 'Sol do cânion', carta: 'saltos-no-canion-ouro' }, { id: 'ventania', nome: 'Ventania', carta: 'saltos-no-canion-ventania' },
     { id: 'escamas', nome: 'Escamas', carta: 'duelo-de-dragoes-sequencia' }, { id: 'muralha-do-castelo', nome: 'Muralha do castelo', carta: 'duelo-de-dragoes-lider' }, { id: 'fogo-de-ouro', nome: 'Fogo de ouro', carta: 'duelo-de-dragoes-ouro' }, { id: 'garras', nome: 'Garras', carta: 'duelo-de-dragoes-intocado' },
+    { id: 'conchas', nome: 'Conchas', carta: 'vida-na-ilha-casa' }, { id: 'flores-da-ilha', nome: 'Flores da ilha', carta: 'vida-na-ilha-amigos' }, { id: 'onda-de-ouro', nome: 'Onda de ouro', carta: 'vida-na-ilha-ouro' }, { id: 'coqueiros', nome: 'Coqueiros', carta: 'vida-na-ilha-estrelas' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

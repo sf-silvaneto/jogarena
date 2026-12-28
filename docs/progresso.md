@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Dezessete no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Dezoito no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
@@ -36,6 +36,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | 2026-12-27 | #246 | Décimo quinto jogo, [Do Lago ao Farol](jogos/do-lago-ao-farol.md): corrida contra cinco rivais em uma estrada de serra, com seis trechos, três carros, quatro climas e cinco câmeras. Baixa metade do original |
 | 2026-12-27 | #249 | Décimo sexto jogo, [Saltos no Cânion](jogos/saltos-no-canion.md): descida de bicicleta vista de dentro do capacete, com três trilhas, nove manobras, juízes e treino em cada salto. Menos de 1 MB |
 | 2026-12-27 | #252 | Décimo sétimo jogo, [Duelo de Dragões](jogos/duelo-de-dragoes.md): combate no ar em volta de um castelo gigante, com quatro dragões, poderes próprios e batalha em times |
+| 2026-12-27 | #254 | Décimo oitavo jogo, [Vida na Ilha](jogos/vida-na-ilha.md): uma ilha para pescar, colecionar, decorar e fazer amigos, e uma gincana de 3 minutos com ranking |
 | 2026-12-27 | #238 | Conquistas refeitas nos onze jogos: oito por jogo, só uma de pontos, com cena real na carta. Os prêmios formam um conjunto por jogo, e a lendária dá um personagem para o perfil |
 | 2026-12-27 | #234 | Defenda o Fogo com imagem nítida, letras lisas, ícones novos e fotos refeitas |
 | 2026-12-27 | #235 | "Encerrar mesmo?" volta a encerrar no iPhone, em dez jogos |

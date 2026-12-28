@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Vida na Ilha. Versao modificada de Puddlewick Isle (https://github.com/qamotech/pi). Copyright (c) 2026 qamotech (Nathan Clark), licenca MIT. Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5f86'/%3E%3Cellipse cx='16' cy='23' rx='12' ry='5' fill='%23f0dca6'/%3E%3Cpath d='M15 22q3-7 1-13' stroke='%238a5a2e' stroke-width='3' fill='none'/%3E%3Cpath d='M16 9q-8-4-11 2 6-2 11-2 5-6 11 0-6-1-11 0z' fill='%234fa648'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<!--CARGA-->
+<div id="ilha">
+<canvas id="cena" tabindex="0" aria-label="Uma ilha vista de cima, com casas, árvores, rio e praia"></canvas>
+<div id="hud" hidden>
+  <div class="tl">
+    <div id="placar"><strong id="resta">3:00</strong><p><b id="pontos">0</b> <span id="rotulo">pontos</span></p></div>
+    <div id="clock" class="pill"><b id="hTime">12:00</b><small id="hDate"></small><span id="hWx" class="e" aria-hidden="true">☀️</span></div>
+    <div id="evt" hidden></div>
+    <div id="bless" class="pill" hidden></div>
+  </div>
+  <div class="tr">
+    <div id="wallet" class="pill"><span title="Moedas"><span class="e" aria-hidden="true">🎐</span> <b id="hCoins">0</b></span><span title="Pontos da Maré"><span class="e" aria-hidden="true">🌊</span> <b id="hPts">0</b></span></div>
+    <button id="toolchip" class="pill" type="button" title="Trocar ferramenta (Q ou R)" aria-label="Trocar ferramenta"><span class="e" id="tIcon" aria-hidden="true">✋</span><span id="tName">Mãos</span><span id="durbar" hidden><i id="durfill"></i></span></button>
+    <canvas id="radarMap" width="110" height="110" role="img" aria-label="Radar da ilha" hidden></canvas>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="cap" hidden aria-live="polite"></div>
+  <div id="hint" hidden></div>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <div id="dock">
+    <button class="round" id="bWish" type="button" title="Fazer um pedido (Y)" aria-label="Fazer um pedido" hidden><span class="e" aria-hidden="true">🌠</span></button>
+    <button class="round" id="bRadar" type="button" title="Radar (N)" aria-label="Radar" aria-pressed="false"><span class="e" aria-hidden="true">🧭</span></button>
+    <button class="round" id="bBike" type="button" title="Bicicleta (B)" aria-label="Bicicleta"><span class="e" aria-hidden="true">🚲</span></button>
+    <button class="round" id="bBag" type="button" title="Bolso (I)" aria-label="Bolso"><span class="e" aria-hidden="true">🎒</span></button>
+    <button class="round" id="bPhone" type="button" title="Celular (C)" aria-label="Celular"><span class="e" aria-hidden="true">📱</span><span class="badge" id="mailB" aria-hidden="true" hidden></span></button>
+    <button class="round" id="bPhoto" type="button" title="Modo foto (O)" aria-label="Modo foto"><span class="e" aria-hidden="true">📸</span></button>
+  </div>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="toque" hidden>
+  <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button id="bT" type="button" aria-label="Trocar ferramenta"><span aria-hidden="true">🔧</span></button>
+    <button id="bHop" type="button" aria-label="Subir na bicicleta ou pular"><span aria-hidden="true">🦘</span></button>
+    <button id="bA" type="button" aria-label="Ação">A</button>
+    <button id="bB" type="button" aria-label="Correr"><span aria-hidden="true">🏃</span></button>
+    <button id="bX" type="button" aria-label="Guardar a ferramenta"><span aria-hidden="true">✋</span></button>
+  </div>
+</div>
+<div id="dlg" hidden>
+  <div id="dCh" role="listbox" aria-label="Respostas"></div>
+  <div id="dlgBox" role="dialog" aria-live="polite"><div id="dName"></div><div id="dText"></div><div id="dNext" aria-hidden="true">▼</div></div>
+</div>
+<div id="photoBar" hidden>
+  <button class="btn" id="bPhotoSave" type="button">Salvar foto</button>
+  <button class="btn alt" id="bPhotoExit" type="button">Pronto</button>
+</div>
+<div id="panel" hidden>
+  <div id="pWin" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div id="pHead"><span class="e" id="pIcon" aria-hidden="true"></span><h2 id="pTitle"></h2><button id="pClose" type="button" aria-label="Fechar"><span aria-hidden="true">✕</span></button></div>
+    <div id="pBody"></div>
+  </div>
+</div>
+<section id="criar" aria-label="Sua ilha" hidden>
+  <form id="ficha" autocomplete="off">
+    <header><canvas id="preview" width="126" height="144" role="img" aria-label="Como você fica na ilha"></canvas>
+    <div><h2>Quem vai morar na ilha?</h2>
+      <label>Seu apelido<input type="text" id="fName" maxlength="12" placeholder="Ilhéu"></label>
+      <label>Nome da ilha<input type="text" id="fIsle" maxlength="14" placeholder="Lagoinha"></label></div></header>
+    <div class="partes">
+      <h3>Pele</h3><div class="sw" id="swSkin"></div>
+      <h3>Olhos</h3><div class="sw" id="swEyes"></div>
+      <h3>Cabelo</h3><div class="sw" id="swHair"></div>
+      <h3>Penteado</h3><div class="sw" id="swStyle"></div>
+      <h3>Óculos</h3><div class="sw" id="swGlass"></div>
+      <h3>Chapéu</h3><div class="sw" id="swHat"></div>
+      <h3>Camisa</h3><div class="sw" id="swShirt"></div>
+      <p class="mute">Os nomes ficam só neste aparelho. Use um apelido.</p>
+    </div>
+    <footer><button class="btn" id="morar" type="submit">Morar aqui</button><button class="btn alt" id="criar-sair" type="button">Voltar</button></footer>
+  </form>
+</section>
+<input type="file" id="fileIn" accept="application/json,.json" aria-label="Abrir uma ilha guardada" hidden>
+</div>
+
+<!--ABERTURA-->
+
+<!--FIM-->
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

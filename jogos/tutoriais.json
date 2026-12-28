@@ -417,5 +417,43 @@
       ]
     },
     "essenciais": ["Arrastar", "Fogo", "Sopro", "Girar", "Mouse ou setas", "Clique ou J", "Espaço ou Shift", "Q E", "Analógico esquerdo", "RT", "A", "LB e RB"]
+  },
+  "vida-na-ilha": {
+    "resumo": "Na sua ilha não há pressa nem derrota: ela fica salva neste aparelho. Na gincana, são 3 minutos valendo pontos.",
+    "primeira": "Pegue bichos, peixes e tesouros com a ferramenta certa.",
+    "passos": [
+      ["Pegue o que está no chão.", "Chegue perto de conchas e frutas e use o botão de ação."],
+      ["Cace insetos com a rede.", "Ande devagar. Correr assusta quase todos."],
+      ["Pesque sombras na água.", "Jogue a boia perto da sombra e puxe só quando ela afundar."],
+      ["Cave onde há rachaduras.", "A pá tira fósseis da grama e vôngoles da areia."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Direcional na tela", "Anda. De leve, vai devagar"],
+        ["A", "Usa a ferramenta, pega e conversa"],
+        ["🔧", "Troca a ferramenta"],
+        ["🏃", "Corre"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["Setas ou WASD", "Andam"],
+        ["Espaço", "Usa a ferramenta, pega e conversa"],
+        ["Q e R", "Trocam a ferramenta"],
+        ["Shift", "Corre"],
+        ["Ctrl", "Anda devagar"],
+        ["I e C", "Abrem o bolso e o celular"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico", "Anda"],
+        ["A ou ✕", "Usa a ferramenta, pega e conversa"],
+        ["LB e RB", "Trocam a ferramenta"],
+        ["B ou ○", "Corre"],
+        ["Y ou △", "Abre o bolso"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Direcional na tela", "A", "🔧", "Setas ou WASD", "Espaço", "Q e R", "Analógico", "A ou ✕", "LB e RB"]
   }
 }
