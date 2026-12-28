@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-28 | #256 | Décimo nono jogo, [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md), só para computador: 18 espécies, barco, loja e uma pescaria de 4 minutos com ranking. A fila dos próximos jogos ficou decidida |
 | 2026-12-28 | #261 | Em Do Lago ao Farol, quem só acelera e não vira o volante não passa mais da meta: a ajuda nas curvas caiu de 89% para 40%. Três testes deixam de falhar conforme o dia em que rodam |
 | 2026-12-27 | #257 | No celular, o direcional e os botões do Duelo de Dragões não aparecem mais por cima do carregamento. O teste do tutorial passa a conferir isso em todos os jogos |
 | 2026-12-27 | #248 | O selo do resultado diz só "Novo recorde!", em todos os jogos |
@@ -39,7 +40,6 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 | 2026-12-27 | #249 | Décimo sexto jogo, [Saltos no Cânion](jogos/saltos-no-canion.md): descida de bicicleta vista de dentro do capacete, com três trilhas, nove manobras, juízes e treino em cada salto. Menos de 1 MB |
 | 2026-12-27 | #252 | Décimo sétimo jogo, [Duelo de Dragões](jogos/duelo-de-dragoes.md): combate no ar em volta de um castelo gigante, com quatro dragões, poderes próprios e batalha em times |
 | 2026-12-27 | #254 | Décimo oitavo jogo, [Vida na Ilha](jogos/vida-na-ilha.md): uma ilha para pescar, colecionar, decorar e fazer amigos, e uma gincana de 3 minutos com ranking |
-| 2026-12-28 | #256 | Décimo nono jogo, [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md), só para computador: 18 espécies, barco, loja e uma pescaria de 4 minutos com ranking. A fila dos próximos jogos ficou decidida |
 | 2026-12-27 | #238 | Conquistas refeitas nos onze jogos: oito por jogo, só uma de pontos, com cena real na carta. Os prêmios formam um conjunto por jogo, e a lendária dá um personagem para o perfil |
 | 2026-12-27 | #234 | Defenda o Fogo com imagem nítida, letras lisas, ícones novos e fotos refeitas |
 | 2026-12-27 | #235 | "Encerrar mesmo?" volta a encerrar no iPhone, em dez jogos |
