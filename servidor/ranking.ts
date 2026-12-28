@@ -85,6 +85,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'pesca-em-alto-mar') return pontos > 5_000 || pontos > 500 + segundos * 14;
   // O trecho mais curto leva 67 segundos com o piloto dos testes.
   if (jogo === 'moto-a-mil') return pontos > 8_000 || pontos > 1_000 + segundos * 130;
+  // O piloto automatico come a cidade e pega o hamburguer em uns 14 s, com uns 4 mil pontos; quem e muito bom faz uns 5 mil em 45 s.
+  if (jogo === 'monstro-guloso') return pontos > 8_000 || pontos > 1_000 + segundos * 300;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

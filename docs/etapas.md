@@ -9,7 +9,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
 - [ ] Jogar Desenhe e Corra, Samurai Saltador, Voo na Costa, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Rali na Chuva, Robôs no Subsolo, Do Lago ao Farol, Saltos no Cânion, Duelo de Dragões e Vida na Ilha em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
-- [ ] Conferir no INPI os nomes dos vinte jogos e o do site
+- [ ] Conferir no INPI os nomes dos vinte e um jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
@@ -56,6 +56,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Décimo oitavo jogo: Vida na Ilha, no ar (#254)
 - [x] Décimo nono jogo: Pesca em Alto-Mar, no ar, só para computador (#256)
 - [x] Vigésimo jogo: Moto a Mil, no ar (#260)
+- [x] Vigésimo primeiro jogo: Monstro Guloso, no ar (#264)
 - [ ] Escolher com o dono o próximo jogo: acabaram os que já estavam liberados
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras

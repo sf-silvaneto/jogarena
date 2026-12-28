@@ -521,5 +521,87 @@
       ]
     },
     "essenciais": ["Setas na tela", "Botão Acelera", "← → ou A D", "↑ ↓ ou W S", "Analógico ou direcional", "RT e LT"]
+  },
+  "monstro-guloso": {
+    "resumo": "Você tem 45 segundos para comer a cidade. Comece pelos lanches e cresça até pegar o hambúrguer que foge. O relógio começa no primeiro passo.",
+    "primeira": "Toque onde quiser ir, ou ande com WASD e setas. Coma o que for do seu tamanho.",
+    "passos": [
+      [
+        "Comece pequeno.",
+        "Coma lanches: cada um enche a barra de tamanho."
+      ],
+      [
+        "Use o impulso.",
+        "O raio na tela, ou a barra de espaço, atravessa a rua e volta em pouco mais de 2 segundos."
+      ],
+      [
+        "Cresça e coma mais.",
+        "Cones e latas, depois carros e árvores, lojas e torres. A barra diz o que vem depois."
+      ],
+      [
+        "Pegue o hambúrguer.",
+        "Depois de comer as torres, o hambúrguer gigante foge pela cidade. A seta aponta para ele."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Toque no chão",
+          "Leva o monstro até o ponto"
+        ],
+        [
+          "Arraste o dedo",
+          "Guia o monstro"
+        ],
+        [
+          "Botão do raio",
+          "Impulso"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "WASD ou setas",
+          "Anda"
+        ],
+        [
+          "Espaço",
+          "Impulso"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Analógico",
+          "Anda"
+        ],
+        [
+          "A",
+          "Impulso"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Toque no chão",
+      "Botão do raio",
+      "WASD ou setas",
+      "Espaço",
+      "Analógico",
+      "A"
+    ]
   }
 }

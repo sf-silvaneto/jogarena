@@ -15,7 +15,7 @@ import { comTutorialVisto } from './tutorial-visto.mjs';
 /** Sem placa de video, estes nao abrem: precisam explicar isso, em vez de ficar carregando. */
 const PRECISA_DE_PLACA = ['pesca-em-alto-mar'];
 /** Estes abrem sem placa de video, mas demoram mais que o normal para carregar. */
-const ESPERA_SEM_PLACA = ['moto-a-mil'];
+const ESPERA_SEM_PLACA = ['moto-a-mil', 'monstro-guloso'];
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), semPlaca = !!process.env.SEM_GPU, porta = 5230 + Number(process.argv[2]?.[0] ?? 0), base = `http://localhost:${porta}`;
 const servidor = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', join(raiz, 'ferramentas', 'servidor.mjs')], { env: { ...process.env, PORT: String(porta) }, stdio: ['ignore', 'pipe', 'inherit'] });
 let nav, jogo = '';

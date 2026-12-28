@@ -1,0 +1,47 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#210e32;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+/* cinza-escuro transparente em todos os jogos: nada de cor viva por cima da partida; o amarelo fica para os recados */
+#hud,#toque{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+.placar{position:absolute;left:var(--e);top:var(--c);padding:6px 12px 8px;border-radius:12px;background:#0d0a14a6;font-weight:700;line-height:1.1}
+#pontos{display:block;font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#resta{position:absolute;left:50%;top:var(--c);transform:translateX(-50%);padding:6px 12px;border-radius:12px;background:#0d0a14a6;font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#resta.pouco{color:#ffc2b8}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#progresso,#sequencia{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 12px 6px;border-radius:12px;background:#0d0a14a6;line-height:1.2;text-align:center;white-space:nowrap}
+#progresso{top:calc(var(--c) + 84px);width:min(300px,calc(100% - 28px))}
+#sequencia{top:calc(var(--c) + 142px);min-width:170px;font-size:14px}
+.trilho{width:100%;height:6px;border-radius:3px;background:#ffffff38;overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:3px;background:var(--ipe);transform-origin:left center;transform:scaleX(0);transition:transform .12s linear}
+#tamanho,#multi{font-size:14px;font-weight:800;color:#fff}
+#alvo{font-size:13px;color:#ffe9a8}
+#sequencia .trilho i{background:#8fe3ff}
+#recado{position:absolute;left:50%;top:calc(var(--c) + 186px);width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14a6;color:var(--ipe);font-size:clamp(20px,3vw,30px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#toque button{position:absolute;right:var(--d);bottom:var(--b);display:grid;place-items:center;width:92px;height:92px;padding:0;border:2px solid #ffffff66;border-radius:50%;background:#0d0a1494;color:#fff;pointer-events:auto;touch-action:none;cursor:pointer}
+#toque svg{width:42px;fill:currentColor;pointer-events:none}
+#impulso::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#ffffffa8 var(--cd,0%),#0000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 calc(100% - 5px));-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 calc(100% - 5px))}
+#impulso[aria-disabled=true]{color:#ffffff8c}
+#toque .aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
+#seta{position:fixed;left:0;top:0;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 2px 3px #0d0a14a6)}
+#marcador{position:fixed;left:0;top:0;width:24px;height:24px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0d0a14a6;pointer-events:none}
+#cabo{position:fixed;width:0;height:0;pointer-events:none}
+#cabo::before{content:"";position:absolute;left:-62px;top:-62px;width:124px;height:124px;border:2px solid #ffffff59;border-radius:50%;background:#0d0a1433}
+#polegar{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:#ffffffe0;box-shadow:0 2px 6px #0d0a14a6}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:420px){.placar{padding:4px 9px 6px}#pontos{font-size:26px}#resta{font-size:22px;padding:5px 9px}}
+@media(max-height:480px){.placar{padding:4px 10px 5px}#pontos{font-size:26px}#rotulo{font-size:13px}#progresso{top:calc(var(--c) + 64px)}#sequencia{top:calc(var(--c) + 120px)}#recado{top:calc(var(--c) + 162px);font-size:19px}#toque button{width:72px;height:72px}#toque svg{width:34px}}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}.trilho i{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}

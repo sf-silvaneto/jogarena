@@ -11,6 +11,21 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-28: Monstro Guloso mantém uma cidade e um herói (#264)
+- **Decisão:** o jogo usa só a cidade dos lanches, com o monstro cor-de-rosa original, numa partida de 45 segundos. As outras cidades, os outros heróis, os desafios, o perfil de XP e as classificações do original ficaram de fora.
+- **Motivo:** uma partida curta cabe no padrão do site, e o perfil e as classificações do original são progressão de longo prazo que não serve ao desafio do dia.
+- **Consequência:** a cidade é sempre a mesma; a semente do dia muda a disposição das comidas e dos carros. A loja de aplicativo e a medição de uso saíram.
+
+## 2026-12-28: Monstro Guloso pontua pelo XP do original (#264)
+- **Decisão:** os pontos são o XP do original: cada mordida vale de 1 a 12 pela coisa comida, multiplicado até 5 vezes pela sequência, e pegar o hambúrguer vale 200 mais 10 por segundo que sobrou. O teto é 8.000, e o servidor marca como suspeito quem passa de 8.000 ou de 1.000 + 300 por segundo.
+- **Motivo:** o piloto automático come a cidade e pega o hambúrguer em uns 14 segundos, com uns 4 mil pontos; a regra não barra quem joga bem e barra placares impossíveis.
+- **Consequência:** as metas do dia ficaram [800, 1.100, 900, 1.000], com craque em 1.600. Quem ainda está aprendendo faz de 250 a 1.500.
+
+## 2026-12-28: Monstro Guloso traduz as placas e põe o raio na tela (#264)
+- **Decisão:** as placas das lojas viraram LANCHES, ROSQUINHAS, PIZZAS, BATATAS e REFRI. No celular, o impulso do original ganhou um botão de raio no canto, e arrastar o dedo guia o monstro. A resolução adaptativa é a do original, em vez da nitidez comum.
+- **Motivo:** o original só usava toque para ir até o ponto e a tecla de espaço para o impulso; no celular não havia impulso. O mundo tem muitos objetos, e o original já mede o tempo de quadro para baixar a resolução e subir de novo.
+- **Consequência:** o jogo abre com a cidade em português e funciona com WASD e setas, toque e arrasto, botão do raio e controle.
+
 ## 2026-12-28: um jogo, uma parte de testes no GitHub (#266)
 - **Decisão:** todas as provas de um jogo rodam juntas numa parte só. Só um jogo que passe de uns 12 minutos no GitHub sem placa de vídeo vira duas partes. Cada parte tem até 25 minutos.
 - **Motivo:** o GitHub tinha 48 partes para ~20 jogos, três ou quatro de cada, e a lista crescia a cada jogo. Juntas, as provas de um jogo levam menos de 12 minutos, e o plano gratuito roda 20 partes de uma vez.

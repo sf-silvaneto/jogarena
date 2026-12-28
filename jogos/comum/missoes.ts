@@ -71,6 +71,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'moto-a-mil': { craque: 6500,
     doDia: [['kmh', 220, 'Passe de 220 km/h'], ['limpa', 1, 'Chegue sem cair'], ['atras', 1, 'Deixe 1 rival para trás'], ['kmh', 250, 'Passe de 250 km/h'], ['podio', 1, 'Chegue entre os três primeiros']],
     missoes: [['chegou', 1, 'Chegue ao fim de um trecho'], ['kmh', 200, 'Passe de 200 km/h'], ['passadas', 1, 'Ultrapasse um rival'], ['limpa', 1, 'Chegue sem cair'], ['kmh', 240, 'Passe de 240 km/h'], ['podio', 1, 'Chegue entre os três primeiros'], ['salto', 25, 'Fique um quarto de segundo no ar'], ['vitoria', 1, 'Vença uma corrida'], ['kmh', 280, 'Passe de 280 km/h'], ['pontos', 7500, 'Faça 7.500 pontos']] },
+  'monstro-guloso': { craque: 1600,
+    doDia: [['sequencia', 20, 'Emende 20 mordidas sem parar'], ['tamanho', 4, 'Chegue ao tamanho 4'], ['hamburguer', 1, 'Pegue o hambúrguer que foge'], ['mordidas', 60, 'Coma 60 coisas na mesma partida'], ['impulsos', 5, 'Dê 5 impulsos na mesma partida'], ['sequencia', 35, 'Emende 35 mordidas sem parar']],
+    missoes: [['pontos', 100, 'Faça 100 pontos'], ['mordidas', 20, 'Coma 20 coisas na mesma partida'], ['tamanho', 2, 'Cresça para o tamanho 2'], ['sequencia', 10, 'Emende 10 mordidas sem parar'], ['impulsos', 3, 'Dê 3 impulsos na mesma partida'], ['pontos', 400, 'Faça 400 pontos'], ['tamanho', 3, 'Chegue ao tamanho 3'], ['sequencia', 25, 'Emende 25 mordidas sem parar'], ['mordidas', 60, 'Coma 60 coisas na mesma partida'], ['tamanho', 4, 'Chegue ao tamanho 4'], ['pontos', 1000, 'Faça 1.000 pontos'], ['hamburguer', 1, 'Pegue o hambúrguer que foge']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
