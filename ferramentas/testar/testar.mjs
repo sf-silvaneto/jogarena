@@ -13,7 +13,7 @@ const tipos = () => Promise.all(['site', 'servidor', 'jogos/drift-na-serra', 'jo
 
 const parte = process.argv[2];
 if (parte && !Object.hasOwn(PARTES, parte)) { console.error(`FALHOU: a parte "${parte}" nao existe. Use: ${Object.keys(PARTES).join(', ')}`); process.exit(1); }
-const nomes = parte ? PARTES[parte] : [...RAPIDOS, 'defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'tutorial', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'molde', ...RASCUNHOS, 'site'], tem = n => nomes.includes(n);
+const nomes = parte ? PARTES[parte] : [...RAPIDOS, 'defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'tutorial', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'molde', ...RASCUNHOS, 'publicados', 'site'], tem = n => nomes.includes(n);
 const pesados = nomes.filter(n => !RAPIDOS.includes(n));
 // Sem placa de video (GitHub), as partidas ocupam o processador inteiro e vao em fila.
 // Com ela, Defenda o Fogo e Drift na Serra andam juntos, os mais pesados vem depois e as paginas nao esperam ninguem.
