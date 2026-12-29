@@ -158,8 +158,8 @@ export function Palco() {
         <div className="cabeca-da-tira">
           <h2 id="escolha-o-jogo"><Realce texto="Escolha *seu jogo*" /></h2>
           <div className="setas">
-            <button type="button" aria-label="Voltar na lista de jogos" disabled={pontas.inicio} onClick={() => correr(-1)}><Seta /></button>
-            <button type="button" aria-label="Avançar na lista de jogos" disabled={pontas.fim} onClick={() => correr(1)}><Seta /></button>
+            <button type="button" aria-label="Voltar na lista de jogos" aria-disabled={pontas.inicio} onClick={() => { if (!pontas.inicio) correr(-1); }}><Seta /></button>
+            <button type="button" aria-label="Avançar na lista de jogos" aria-disabled={pontas.fim} onClick={() => { if (!pontas.fim) correr(1); }}><Seta /></button>
           </div>
         </div>
         <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} />)}</ul>

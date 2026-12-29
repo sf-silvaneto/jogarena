@@ -118,7 +118,7 @@ async function pagina(caminho, nome, viewport) {
   }
   if (nome === 'inicio') exigir(await p.locator('.mais-jogados').count() === (muitosJogos ? 1 : 0), `${onde}: mais jogados aparece na hora errada`);
   if (nome === 'erro') { // quem errou o endereco ja escolhe um jogo; no celular, so os que funcionam nele
-    const l = p.locator('.atalhos a:visible'); exigir(await p.locator('.atalhos a').count() === 6 && (await l.count()) >= 4 && (await l.count()) <= 6 && (await l.first().getAttribute('href')) === '/jogos/defenda-o-fogo/', `${onde}: atalhos de jogos errados`);
+    const l = p.locator('.atalhos a:visible'); exigir(await p.locator('.atalhos a').count() === 6 && (await l.count()) === 6 && (await l.first().getAttribute('href')) === '/jogos/defenda-o-fogo/', `${onde}: atalhos de jogos errados`);
   }
   if (nome === 'erro') { // endereco quase certo sugere o jogo, e o que nao parece com nada nao sugere
     exigir(await p.getByText('Você procurava').count() === 0, `${onde}: sugeriu jogo sem motivo`);
@@ -151,9 +151,9 @@ async function pagina(caminho, nome, viewport) {
     const tira = await p.evaluate(() => { const c = [...document.querySelectorAll('.elenco li')].map(e => e.getBoundingClientRect()), u = document.querySelector('.elenco ul'), esq = q => [...document.querySelectorAll('.elenco li' + q)].map(e => e.getBoundingClientRect().left); return { linhas: new Set(c.map(r => Math.round(r.top))).size, corre: u.scrollWidth > u.clientWidth + 1, ultimo: Math.max(...esq(':not(.so-no-computador)')) < Math.min(...esq('.so-no-computador')), pagina: document.documentElement.scrollWidth > innerWidth }; });
     if (!celular) {
       const seta = nome => p.locator('.setas').getByRole('button', { name: nome }), rolou = () => p.evaluate(() => document.querySelector('.elenco ul').scrollLeft);
-      exigir(await p.evaluate(() => document.querySelector('.elenco .foto').offsetWidth) >= 236, `${onde}: miniatura pequena demais`); await p.evaluate(() => { document.querySelector('.elenco ul').scrollTo({ left: 0, behavior: 'instant' }); }); await p.locator('.setas button:disabled').first().waitFor();
-      for (let i = 0; i < 9 && !(await seta('Avançar').isDisabled()); i++) { const antes = await rolou(); await seta('Avançar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft > a, antes); await p.waitForTimeout(700); }
-      exigir(await seta('Avançar').isDisabled() && await p.evaluate(() => document.querySelector('.elenco li:last-child').getBoundingClientRect().right <= innerWidth), `${onde}: a seta nao chega ao ultimo jogo`); const fim = await rolou(); await seta('Voltar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft < a, fim);
+      exigir(await p.evaluate(() => document.querySelector('.elenco .foto').offsetWidth) >= 236, `${onde}: miniatura pequena demais`); await p.evaluate(() => { document.querySelector('.elenco ul').scrollTo({ left: 0, behavior: 'instant' }); }); await p.locator('.setas [aria-disabled=true]').first().waitFor();
+      for (let i = 0; i < 9 && await seta('Avançar').getAttribute('aria-disabled') !== 'true'; i++) { const antes = await rolou(); await seta('Avançar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft > a, antes); await p.waitForTimeout(700); }
+      exigir(await seta('Avançar').getAttribute('aria-disabled') === 'true' && await p.evaluate(() => document.querySelector('.elenco li:last-child').getBoundingClientRect().right <= innerWidth), `${onde}: a seta nao chega ao ultimo jogo`); const fim = await rolou(); await seta('Voltar').click(); await p.waitForFunction(a => document.querySelector('.elenco ul').scrollLeft < a, fim);
     }
     // Arrastar passa os jogos: a fileira, com o mouse, e a arte grande, com o dedo ou o mouse. Soltar nao escolhe nem abre nada.
     { const nome = () => p.locator('.palco h2').textContent(), ordem = () => p.locator('.elenco .nome').allTextContents(), meio = async s => { await p.locator(s).scrollIntoViewIfNeeded(); const b = await p.locator(s).boundingBox(); return [b.x + b.width * .5, b.y + Math.min(b.height * .5, 120)]; };

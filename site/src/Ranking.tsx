@@ -101,7 +101,7 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
           <button type="button" className="botao escuro" onClick={atualizar}>Tentar de novo</button>
         </div>
       )}
-      <p className="so-leitor" role="status">{estado.fase === 'pronto' ? (estado.dados.lista.length ? `Ranking carregado: ${estado.dados.lista.length} ${estado.dados.lista.length === 1 ? 'resultado' : 'resultados'}.` : 'Ranking vazio.') : ''}</p>
+      <p className="so-leitor" role="status">{estado.fase === 'pronto' ? (estado.dados.lista.length ? (estado.dados.mais ? 'Ranking carregado: os primeiros de uma lista maior.' : `Ranking carregado: ${estado.dados.lista.length} ${estado.dados.lista.length === 1 ? 'resultado' : 'resultados'}.`) : 'Ranking vazio.') : ''}</p>
       <div aria-busy={estado.fase === 'carregando'}>
         {estado.fase === 'pronto' && (estado.dados.lista.length ? (
           <>
@@ -179,6 +179,11 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
   // A âncora existe mesmo com o ranking fechado, para o link nunca apontar para o nada.
   return (
     <div id="ranking" ref={ancora}>
+      {estado.fase === 'pronto' && !estado.dados.ligado && (
+        <section className="faixa" aria-labelledby="ranking-do-jogo">
+          <div className="ranking"><h2 id="ranking-do-jogo">Ranking de <span className="destaque-do-titulo">{jogo.nome}</span></h2><p>O ranking está fechado por enquanto. Jogue o desafio do dia e volte depois.</p></div>
+        </section>
+      )}
       {aberto && (
         <section className="faixa" aria-labelledby="ranking-do-jogo">
           <div className="ranking">
@@ -195,7 +200,9 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
 
 function SairDoRanking({ aoSair }: { aoSair: () => void }) {
   const codigo = useGuardado('jogarena.jogador'), gatilho = useRef<HTMLButtonElement>(null);
-  const [fase, mudar] = useState<'parado' | 'confirmar' | 'enviando' | 'falhou' | 'saiu'>('parado');
+  const [fase, mudar] = useState<'parado' | 'confirmar' | 'enviando' | 'falhou' | 'saiu'>('parado'), recado = useRef<HTMLParagraphElement>(null);
+  // O recado do fim recebe o foco: o botão que a pessoa apertou some, e o leitor de tela lê o resultado.
+  useEffect(() => { if (fase === 'falhou' || fase === 'saiu') recado.current?.focus(); }, [fase]);
   const cancelar = () => { mudar('parado'); requestAnimationFrame(() => gatilho.current?.focus()); };
   const sair = () => {
     mudar('enviando');
@@ -211,15 +218,15 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
   return (
     <div className="sair">
       {codigo && (fase === 'confirmar' ? (
-        <div className="pergunta" role="group" aria-label="Sair do ranking">
-          <p>Apagar seu nome e seus pontos do ranking? Isso não tem volta.</p>
+        <div className="pergunta" role="group" aria-label="Sair do ranking" aria-describedby="pergunta-sair">
+          <p id="pergunta-sair">Apagar seu nome e seus pontos do ranking? Isso não tem volta.</p>
           <div className="acoes">
             <button type="button" className="botao" onClick={sair}>Sim, apagar</button>
             <button type="button" className="simples" autoFocus onClick={cancelar}>Cancelar</button>
           </div>
         </div>
       ) : <button ref={gatilho} type="button" className="botao claro" disabled={fase === 'enviando'} onClick={() => mudar('confirmar')}>Apagar meu nome e meus pontos</button>)}
-      <p role="status">
+      <p role="status" tabIndex={-1} ref={recado}>
         {fase === 'enviando' && 'Apagando...'}
         {fase === 'saiu' && 'Pronto. Seu nome e seus pontos saíram do ranking.'}
         {fase === 'falhou' && 'Não deu para apagar. Confira a internet e tente de novo.'}
