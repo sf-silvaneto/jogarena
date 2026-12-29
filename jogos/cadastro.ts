@@ -81,7 +81,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${FOGO}: torres acesas ao longo de uma estrada de pedra, à noite`,
   },
   'drift-na-serra': {
-    categoria: 'Corrida', genero: 'Derrapagem na terra', peso: 0.2,
+    categoria: 'Corrida', genero: 'Derrapagem na terra', peso: 0.35,
     resumo: 'Derrape pela estrada de terra da serra, entre ipês em flor. Aqui não ganha quem chega antes: ganha quem anda de lado. Emende uma curva na outra para seus pontos valerem até o triplo.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
