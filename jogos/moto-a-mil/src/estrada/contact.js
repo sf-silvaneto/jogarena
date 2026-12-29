@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {peso} from './arquivos.js'
 import {clipRange,depthMask} from './culling.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -77,11 +78,19 @@ export const riderLights=Array.from({length:count},(_,i)=>({
   riderTile:{value:new T.Vector3(i%2?.25:.75,(i===0||i===3)?.25:.75,1)},
   overTank:{value:new T.Vector3()},bodywork:{value:null}
 }))
-const depth=new T.DepthTexture(4096,4096,T.FloatType)
+let lado=4096
+const depth=new T.DepthTexture(lado,lado,T.FloatType)
 depth.compareFunction=T.LessEqualCompare
 depth.minFilter=depth.magFilter=T.LinearFilter
 // Only depth is sampled. WebGLRenderer still requires a colour attachment.
-const atlas=new T.WebGLRenderTarget(4096,4096,{depthTexture:depth,format:T.RedFormat})
+const atlas=new T.WebGLRenderTarget(lado,lado,{depthTexture:depth,format:T.RedFormat})
+// No celular a folha de sombras das motos tem metade do lado. Chamada antes do primeiro desenho, quando `peso` ja foi decidido.
+export function medirSombras(){
+  if(!peso.leve)return
+  lado=2048
+  atlas.setSize(lado,lado)
+  depth.image.width=depth.image.height=lado
+}
 const sun=new T.OrthographicCamera(-1,1,1,-1,.1,5)
 const lightDistance=2.45,riderRadius=1.357
 sun.layers.set(5)
@@ -96,8 +105,8 @@ function drawTile(renderer,scene,direction,object,matrix,y,z,radius,index,scale=
   sun.updateProjectionMatrix()
   sun.updateMatrixWorld()
   matrix.multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)
-  const size=2048*scale,pad=(2048-size)/2
-  atlas.viewport.set((index%2)*2048+pad,(index>>1)*2048+pad,size,size)
+  const tile=lado/2,size=tile*scale,pad=(tile-size)/2
+  atlas.viewport.set((index%2)*tile+pad,(index>>1)*tile+pad,size,size)
   atlas.scissor.copy(atlas.viewport)
   atlas.scissorTest=true
   renderer.setRenderTarget(atlas)
@@ -237,7 +246,7 @@ export function shadeBikes(shader,light=riderLights[0]){
     uniform vec3 handTravel,riderTravel;
     varying vec3 localLight;
     float closeShadow(){
-      vec2 t=vec2(.82/4096.);
+      vec2 t=vec2(.82/${lado}.0);
       vec3 a=vec3(t.x,t.y*.334,0.);
       vec3 b=vec3(t.x*.334,-t.y,0.);
       return .247*(texture(motorDepth,localLight-a)+texture(motorDepth,localLight+a)+

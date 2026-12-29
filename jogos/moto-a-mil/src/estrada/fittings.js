@@ -96,6 +96,8 @@ function distantSurface(full,cache){
   if(match.index===full.index)return full
   const low=new T.BufferGeometry()
   low.attributes=full.attributes
+  if(!full.boundingBox)full.computeBoundingBox()
+  if(!full.boundingSphere)full.computeBoundingSphere()
   low.boundingBox=full.boundingBox
   low.boundingSphere=full.boundingSphere
   return low.setIndex(match.index)

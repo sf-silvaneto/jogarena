@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {smooth,rng} from './track.js'
-import {canvasMap,grid,vec} from './geometry.js'
+import {canvasMap,grid,vec,resumir} from './geometry.js'
 import {cloudLight,sunFilter} from './daylight.js'
 import {residue} from './cowling.js'
 import {mesh,bar,box,finish,tube,loft,ring,surroundings,bodywork as tankProbe,overTank,skyDir,group,weld,shutterPath,probeShift,exteriorReflection,probeReflection} from './model.js'
@@ -138,8 +138,9 @@ function flankLivery(m,left=false) {
       c.fillStyle=j%4?'#19140ebb':'#d1b98c77'
       c.beginPath();c.ellipse(x,y,size*(1+rand()*1.93),size,-.35+rand()*.63,0,6.284);c.fill()
     }
-  })
+  },{manter:true})
   roadWear(map.image.getContext('2d'),2048,1280,m.number+(left?5:0),1871)
+  resumir(map)
   return finish(0xa0a8aa,.453,.173,{map,side:T.DoubleSide,clearcoat:.918,clearcoatRoughness:.196,...varnish})
 }
 function tail(chassis,m,trim){

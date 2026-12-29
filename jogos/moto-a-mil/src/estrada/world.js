@@ -1,5 +1,6 @@
 import {peso} from './arquivos.js'
 import * as T from 'three'
+import {soltar} from './geometry.js'
 import {FINISH,station} from './track.js'
 import {terrain} from './terrain.js'
 import {landscape} from './landscape.js'
@@ -66,6 +67,11 @@ function assemble(part,materials){
   const g=new T.BufferGeometry()
   for(const [key,array,n,normalized] of attributes)g.setAttribute(key,new T.BufferAttribute(array,n,normalized))
   g.setIndex(new T.BufferAttribute(index,1))
+  // As paredes ficam: horizon.js le os triangulos delas para saber se um rival esta escondido.
+  const parede=g.hasAttribute('wallHeight')
+  for(const key in g.attributes)if(!parede||key!=='position')soltar(g.attributes[key])
+  if(!parede)soltar(g.index)
+  part.attributes=part.index=null
   g.boundingBox=new T.Box3().copy(box)
   g.boundingSphere=new T.Sphere().copy(sphere)
   g.userData.blocks=part.blocks
@@ -164,14 +170,16 @@ export async function mountainCourse(world,moving,maps,frontages,renderer){
     sections.set(from,{section,ridges,wave,surface,post,finish:marshal?.finish})
   }
   let centre=-Infinity
+  // No celular ficam menos trechos guardados de uma vez: cada um traz a estrada, as casas e as arvores de 80 m em buffers grandes.
+  const atras=peso.leve?-1:-3,adiante=peso.leve?4:13
   function windowAt(s){
     const next=Math.floor(s/size)*size
     const ids=new Set()
-    for(let i=-3;i<=13;i++)ids.add(station(next+i*size))
+    for(let i=atras;i<=adiante;i++)ids.add(station(next+i*size))
     return ids
   }
   function lookDownCourse(){
-    stream.prepare([station(centre+14*size),station(centre+15*size)])
+    stream.prepare([station(centre+(adiante+1)*size),station(centre+(adiante+2)*size)])
   }
   // A grid or practice jump can replace the whole window. Give the worker the
   // new route before starting the clock, reserving synchronous construction

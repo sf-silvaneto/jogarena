@@ -260,6 +260,8 @@ function embossed(hide,panel,kind) {
   canvas.width=w;canvas.height=h
   const ctx=canvas.getContext('2d')
   const span=kind==='back'?2:1
+  // As medidas abaixo sao do molde de 1536 de altura; no celular a imagem tem metade.
+  const k=1536/h
   // Preserve the scale of the grain around the body as well as along
   // the sleeves. The panels, stitching and folds have a separate scale.
   const columns=span,rows=kind==='leg'?3:2
@@ -286,8 +288,8 @@ function embossed(hide,panel,kind) {
       // Smooth, dyed panels polish at the high points. Stitching,
       // perforations and the darker stretch inserts stay rough.
       const lacquer=smooth(29,202,ink[i])*(1-.38*smooth(61,211,ink[i+1]))
-      const insert=kind==='back'?smooth(144,241,Math.abs(x-w*.5))*(1-smooth(901,1120,y))
-        :kind==='leg'?smooth(423,525,y)*(1-smooth(719,829,y)):0
+      const insert=kind==='back'?smooth(144,241,k*Math.abs(x-w*.5))*(1-smooth(901,1120,k*y))
+        :kind==='leg'?smooth(423,525,k*y)*(1-smooth(719,829,k*y)):0
       p[i+3]=194-99*lacquer+31*insert-grain*lacquer
         +Math.min(48,.133*(Math.abs(dx)+Math.abs(dy)))
     }
