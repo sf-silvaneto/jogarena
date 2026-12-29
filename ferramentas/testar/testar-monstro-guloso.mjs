@@ -75,7 +75,8 @@ async function conferirTela(p, onde, seletor) {
 const PAINEL = '.placar, #resta, #progresso, #sequencia, #recado, #pausar, #impulso', TELA = '#tela button, #tela a', PC = { width: 1280, height: 720 }, EM_PE = { width: 390, height: 844 };
 
 async function partida(nome, viewport, celular) {
-  const { p, fim } = await abrir(viewport, celular), tocar = s => celular ? p.tap(s) : p.click(s), foto = n => p.screenshot({ path: join(fotos, `${ID}-${nome}-${n}.png`) });
+  // Sempre a mesma cidade: em 1 de cada 250 sorteadas, o piloto prende num canto e a partida acaba com poucos pontos.
+  const { p, fim } = await abrir(viewport, celular, '', { antes: () => { crypto.getRandomValues = l => l.fill(7); } }), tocar = s => celular ? p.tap(s) : p.click(s), foto = n => p.screenshot({ path: join(fotos, `${ID}-${nome}-${n}.png`) });
   await passar(p, 1); await conferirTela(p, nome + ' abertura', TELA); await foto('1-abertura');
   await tocar('#jogar'); await p.waitForFunction(() => __jogo.estado().fase === 'jogo', null, { timeout: 60000 });
   await passar(p, 1); let e = await estado(p); exigir(e.fase === 'jogo' && e.resta === DURACAO && !e.pontos && !e.mordidas, 'a partida comecou errada: ' + JSON.stringify(e));
