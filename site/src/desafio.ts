@@ -15,19 +15,30 @@ export function terraDaSemente(semente: number) {
 export const linkDaProva = (jogo: { id: string; endereco: string }, dia: number | null) =>
   jogo.id === 'defenda-o-fogo' ? linkDoDesafio(dia) : `${jogo.endereco}#${dia === null ? '' : `dia=${dia}&`}direto=1`;
 export const linkDoDesafio = (semente: number | null) => (semente === null ? '/jogar/defenda-o-fogo/#direto=1' : `/jogar/defenda-o-fogo/#semente=${semente}&direto=1`);
+/** Uma só assinatura para a página inteira: um relógio e quatro ouvintes, por mais itens que a tela esteja mostrando. */
+const ouvintes = new Set<() => void>();
+let parar: (() => void) | null = null;
 export function assinar(avisar: () => void) {
-  // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.
-  window.addEventListener('pageshow', avisar);
-  window.addEventListener('storage', avisar);
-  window.addEventListener('jogarena:guardado', avisar);
-  document.addEventListener('visibilitychange', avisar);
-  const relogio = setInterval(avisar, 60_000); // a meia-noite pode chegar com a página à vista
+  ouvintes.add(avisar);
+  if (!parar) {
+    const todos = () => { for (const o of ouvintes) o(); };
+    // pageshow cobre a volta do jogo pelo botão "voltar"; visibilitychange, a aba que virou o dia aberta.
+    window.addEventListener('pageshow', todos);
+    window.addEventListener('storage', todos);
+    window.addEventListener('jogarena:guardado', todos);
+    document.addEventListener('visibilitychange', todos);
+    const relogio = setInterval(todos, 60_000); // a meia-noite pode chegar com a página à vista
+    parar = () => {
+      window.removeEventListener('pageshow', todos);
+      window.removeEventListener('storage', todos);
+      window.removeEventListener('jogarena:guardado', todos);
+      document.removeEventListener('visibilitychange', todos);
+      clearInterval(relogio);
+    };
+  }
   return () => {
-    window.removeEventListener('pageshow', avisar);
-    window.removeEventListener('storage', avisar);
-    window.removeEventListener('jogarena:guardado', avisar);
-    document.removeEventListener('visibilitychange', avisar);
-    clearInterval(relogio);
+    ouvintes.delete(avisar);
+    if (!ouvintes.size) { parar?.(); parar = null; }
   };
 }
 export function ler(chave: string): string {
