@@ -1,5 +1,5 @@
 /** One line at a time, 2.2 s each, with a standing hint underneath the queue. Pure, so it can be tested. */
-export type Tone = 'plain' | 'best' | 'flag' | 'loss';
+export type Tone = 'plain' | 'best' | 'flag' | 'loss' | 'placar';
 export interface Msg { text: string; tone: Tone }
 export const SHOW = 2.2, GAP = .14, MAX = 3;
 export class MessageQueue {

@@ -193,7 +193,10 @@ export function createHud(parent: HTMLElement, opts: HudOptions): Hud {
     },
     message(text, tone = 'plain') { mq.push(text, tone); },
     setMode(m) { mode = m; root.dataset.mode = m; tText = tSpeed = 1; },
-    cycle() { api.setMode(mode === 'full' ? 'minimal' : mode === 'minimal' ? 'off' : 'full'); return mode; },
+    cycle() {
+      api.setMode(mode === 'full' ? 'minimal' : mode === 'minimal' ? 'off' : 'full');
+      mq.clear(); mq.push(mode === 'full' ? 'Placar completo' : mode === 'minimal' ? 'Placar pequeno' : 'Placar escondido. Aperte de novo para mostrar.', 'placar'); return mode;
+    },
     setVisible(on) { shown = on; tText = tSpeed = 1; root.classList.toggle('is-hidden', !on); if (!on) { mq.clear(); onMsg = null; msg.classList.remove('is-on'); } },
     dispose() { compactMq.removeEventListener('change', onCompact); root.remove(); },
   };
