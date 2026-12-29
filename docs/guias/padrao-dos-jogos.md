@@ -21,7 +21,7 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 | Som | De 0 a 100%, na abertura e na pausa, com o mesmo volume em todos os jogos. Começa em 50%. Jogo com música tem também a chave Música na pausa |
 | Conquistas | 7 ou 8, nos quatro níveis, cada uma com desenho e peça de avatar |
 | Nome | Em português, dizendo o que se faz, sem o nome do original |
-| Página do jogo | "Regras" com o que acontece em cada caso (fim da partida, erro, bônus), em `ListaDeRegras`. Cada tecla dos comandos diz o que faz; os números saem do código |
+| Página do jogo | "Regras" com o que acontece em cada caso (fim da partida, erro, bônus), em `ListaDeRegras`. Cada tecla dos comandos diz o que faz; os números saem do código. Em `site/src/duvidas.ts`, de 3 a 8 dúvidas rápidas: o que conta para a meta, o que acontece ao errar, o que é bom para começar |
 | Crédito | Uma linha pequena no fim da página do jogo |
 | Menores | Sem chat, sorteio, prêmio em dinheiro, compra ou pressão |
 
@@ -246,7 +246,7 @@ Os alvos são nossa referência; os do celular simples ainda não foram medidos 
 
 - Texto com contraste de 4,5 ou mais, sem depender só da cor para informar.
 - Leia "menos movimento" com `menosMovimento()`, de `jogos/comum/conforto.ts`: vale a escolha do site e, sem ela, a do aparelho.
-- Em `sentidos`, no cadastro, diga em uma frase o que o jogo tem de luz, movimento e som. Ela aparece junto do botão Jogar.
+- Em `sentidos`, no cadastro, diga em uma frase o que o jogo tem de luz, movimento e som. Ela aparece junto do botão Jogar. Em `calmo`, diga o que “Menos movimento e luzes” muda de verdade; se não mudar nada, diga isso.
 - O que só existe desenhado e muda a decisão da pessoa (vida, onda, direção) também é dito em um `role="status"` fora da tela, com pausa entre as frases. O Tab fica sempre com o navegador. Balanço forte e clarões têm chave na pausa; nada pisca mais de três vezes por segundo.
 - Foco do teclado visível, e telas que funcionam com a letra do navegador em dobro.
 - Nada sai para outro site: sem cookie, métrica, letra ou script de fora.

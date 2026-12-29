@@ -6,7 +6,7 @@ import { useFavoritos } from './guardados';
 import { useGuardado, useSementeDoDia } from './desafio';
 import { useJogar } from './hoje';
 import { categorias, prontos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
-import { Selos } from './Selos';
+import { Jeito, Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
 function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
@@ -23,6 +23,7 @@ function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<Return
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
         <p className="tipo">{novo && <span className="novo">Novo</span>}{jogo.categoria}: {jogo.genero.toLowerCase()}</p>
+        <Jeito jogo={jogo} />
         <p className="resumo">{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
         {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
         <div className="acoes">

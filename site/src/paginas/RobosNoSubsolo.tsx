@@ -17,7 +17,7 @@ const cenas = [
 // Os números saem de jogos/robos-no-subsolo/src/descida/game/game.ts. Mudou lá, mude aqui.
 const regras = [
   { nome: 'Robôs', texto: 'Cada robô destruído vale pontos, e os maiores valem mais. Os campeões valem o triplo.' },
-  { nome: 'Sequência', texto: 'Destruir outro robô em menos de 3 segundos aumenta o valor em 10%, até quatro vezes.' },
+  { nome: 'Sequência', texto: 'Destruir outro robô em menos de 3 segundos soma 10% ao valor, até ele chegar a quatro vezes.' },
   { nome: 'Salas', texto: 'As portas trancam até o último robô cair. Cofres, geradores e salas com relógio pagam mais.' },
   { nome: 'Andares', texto: 'São nove. Alguns pedem um cartão ou geradores ligados, e os andares 3, 6 e 9 têm guardião.' },
   { nome: 'Implantes', texto: 'Entre um andar e outro, você escolhe uma melhoria entre três. Ela vale até o fim da partida.' },

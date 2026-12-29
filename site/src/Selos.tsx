@@ -25,6 +25,9 @@ export function Selos({ onde, soIcone, dentroDeBotao }: { onde: Compatibilidade;
   );
 }
 
+/** Dificuldade dos comandos e duração, juntas: ajudam a escolher e a combinar o tempo. */
+export const Jeito = ({ jogo }: { jogo: JogoPronto }) => <p className="jeito">Nível {jogo.dificuldade}<span aria-hidden="true"> · </span><span className="so-leitor">, duração: </span>{jogo.dura}</p>;
+
 /** O mesmo em poucas palavras, para a miniatura da escolha. O controle fica na página do jogo. */
 export const lerAparelhos = (onde: Compatibilidade) => (onde.celular ? (onde.computador ? 'Celular e computador' : 'Só no celular') : 'Só no computador');
 
