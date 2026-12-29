@@ -23,7 +23,7 @@ export function Espaco() {
   return (
     <section className="cartao" aria-labelledby="espaco">
       <h2 id="espaco"><Realce texto="Espaço *no aparelho*" /></h2>
-      <p>{bytes ? <>Os arquivos de jogo guardados ocupam <strong>{bytes < MB ? 'menos de 1 MB' : `cerca de ${Math.round(bytes / MB)} MB`}</strong>. Liberar não apaga recordes, cartas nem perfis: o jogo só baixa tudo de novo na próxima vez.</> : 'Nenhum arquivo de jogo guardado por nós agora. Só Drift no Lago guarda os dele, para abrir mais rápido. O navegador também guarda cópias por conta própria e as apaga sozinho quando falta espaço.'}</p>
+      <p>{bytes ? <>Os arquivos de jogo guardados ocupam <strong>{bytes < MB ? 'menos de 1 MB' : `cerca de ${Math.round(bytes / MB)} MB`}</strong>. Liberar não apaga recordes nem cartas: o jogo só baixa tudo de novo na próxima vez.</> : 'Nenhum arquivo de jogo guardado por nós agora. Só Drift no Lago guarda os dele, para abrir mais rápido. O navegador também guarda cópias por conta própria e as apaga sozinho quando falta espaço.'}</p>
       {!!bytes && <p className="acoes"><button type="button" className="botao escuro" onClick={() => void liberar()}>Liberar espaço</button></p>}
       <Recado texto={recado} tom={falhou ? 'erro' : 'certo'} />
     </section>

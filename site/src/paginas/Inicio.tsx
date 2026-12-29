@@ -18,7 +18,7 @@ const perguntas: { p: string; r: ReactNode }[] = [
   { p: 'Meu nome aparece para os outros?', r: <p>Só se você tocar em “Entrar no ranking”. Nesse caso, todos veem o apelido, o avatar e os pontos. Use um apelido que não diga quem você é. Dá para <a href="/ranking/">apagar tudo</a> quando quiser, no mesmo aparelho em que entrou. Veja <a href="/privacidade/">o que guardamos</a>.</p> },
   { p: 'Uma criança pode jogar?', r: <><p>O site foi pensado também para menores: não há chat, contato com estranhos nem caixa de recompensa, e o ranking é opcional.</p><p>A página de cada jogo conta, para os responsáveis, o que aparece nele. Jogue uma partida antes e combinem um <a href="/tempo/">limite de tempo</a>.</p></> },
   { p: 'Troquei de aparelho. Perco tudo?', r: <p>Não, se você salvar antes. Em <a href="/progresso/">Meu progresso</a>, entre com Google ou crie um código para levar ao outro aparelho. Sem isso, recordes e cartas ficam só no navegador em que você joga, e somem se os dados dele forem apagados. Em janela anônima, nada fica guardado.</p> },
-  { p: 'Mais gente joga no mesmo aparelho?', r: <p>Em <a href="/progresso/#perfis">Meu progresso</a>, cabem até quatro perfis. Cada um tem os seus recordes, as suas cartas e o seu avatar.</p> },
+  { p: 'Mais gente joga no mesmo aparelho?', r: <p>No fim de <a href="/progresso/#perfis">Meu progresso</a>, toque em “Mais alguém joga neste aparelho?”. Cada pessoa fica com os seus recordes, as suas cartas e o seu avatar.</p> },
   { p: 'E se a internet cair?', r: <p>A partida continua, e o recorde e a carta ficam guardados no seu aparelho. Para entrar no ranking, precisa de internet no começo e no fim da partida.</p> },
 ];
 

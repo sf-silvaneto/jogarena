@@ -29,7 +29,7 @@ const TAMANHO_DA_LISTA = 50;
 const VALOR_ALTO = 150;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60, entrar: 300, salvar: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 40, trocas: 5, altas: 15, jogadas: 60 };
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, entrar: 300, salvar: 1200, mundos: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 40, trocas: 5, altas: 15, jogadas: 60 };
 /** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma turma, mas não a lista inteira.
  * "altas" são pessoas com resultado alto: as que passarem disso esperam uma pessoa conferir. "jogadas" é quanto uma conexão soma em cada jogo; o resto não conta.
  * "trocas" é de cada pessoa, e não da conexão: quantas vezes o nome muda no ranking em um dia. Os Termos citam o número. */
@@ -168,8 +168,10 @@ async function chaveDoLimite(banco: Banco, request: Request, tipo: keyof typeof 
       // As listas dos períodos que já passaram.
       banco.prepare('DELETE FROM recordes WHERE periodo NOT IN (?, ?, ?, ?)').bind(...periodosDe(dia).map(p => p.chave)),
       banco.prepare('DELETE FROM contas WHERE vista < ?').bind(dia - DIAS_DE_CONTA),
+      banco.prepare('DELETE FROM mundos WHERE conta NOT IN (SELECT id FROM contas)'),
       banco.prepare('DELETE FROM sessoes WHERE validade < ?').bind(agora),
       banco.prepare('DELETE FROM codigos WHERE ate < ?').bind(agora),
+      banco.prepare('DELETE FROM codigos_mundos WHERE codigo NOT IN (SELECT codigo FROM codigos)'),
     ]);
     sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
   }

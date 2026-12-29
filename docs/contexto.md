@@ -54,7 +54,7 @@ O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com control
 | Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/comum/ranking.ts` |
 | Progresso em outro aparelho, por código, e avatar | No ar | `/progresso/` |
 | Login com Google | No ar, opcional | `servidor/conta.ts` |
-| Até quatro perfis no mesmo navegador | No ar | `site/src/Perfis.tsx`, `site/src/outros-perfis.ts` |
+| Até quatro perfis no mesmo navegador, escondidos para quem joga sozinho | No ar | `site/src/Perfis.tsx`, `site/src/outros-perfis.ts` |
 | Menos movimento e começar sem som, para todos os jogos | No ar | `site/src/Conforto.tsx`, `jogos/comum/conforto.ts` |
 | Termos de uso e privacidade | No ar | `/termos/`, `/privacidade/` |
 

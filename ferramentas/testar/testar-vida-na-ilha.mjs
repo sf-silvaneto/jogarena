@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { DURACAO, Partida, TEMAS, quandoE, vale } from '../../jogos/vida-na-ilha/src/partida.ts';
 import { REGRAS } from '../../jogos/cadastro.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
+import { lerMundo } from '../../jogos/comum/mundos.ts';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
@@ -81,6 +82,9 @@ async function minhaIlha() { // a ilha da pessoa: criar, conversar, menus, guard
   // tudo que se vende tem preco: o original tinha dois moveis com o codigo repetido, e comprar um deles estragava as moedas
   exigir(await p.evaluate(() => Object.values(__jogo.ilha.interno.IT).filter(i => i.id !== 'flowers').filter(i => ('buy' in i && !(i.buy >= 0)) || !(i.p >= 0) || (i.ms && i.c === 'furn' && !(i.buy > 0))).map(i => i.id).join()).then(t => t || null) === null, 'ha item sem preco');
   // jogo salvo estragado: vale a copia
+  // Ilha de verdade em arquivo (jogos/comum/mundos.ts): chega igual, e o proprio jogo a abre de volta.
+  const salva = await p.evaluate(() => { __jogo.ilha.guardar(); return localStorage.getItem('vida-na-ilha.ilha'); }), lida = lerMundo(salva); exigir(lida?.mundo === ID && lida.texto === salva, 'a ilha em arquivo sai diferente da salva');
+  await p.setInputFiles('#fileIn', { name: 'ilha.json', mimeType: 'application/json', buffer: Buffer.from(lida.texto) }); await p.getByText('Ilha aberta!').first().waitFor({ state: 'attached', timeout: 10000 }); exigir(await p.evaluate(() => JSON.parse(localStorage.getItem('vida-na-ilha.ilha')).seed) === JSON.parse(salva).seed, 'o jogo nao abriu a ilha do arquivo');
   await p.evaluate(() => { __jogo.ilha.guardar(); __jogo.ilha.fechar(); localStorage.setItem('vida-na-ilha.ilha', '{quebrado'); }); exigir(await p.evaluate(() => { const g = __jogo.ilha.guardada(); return !g || g.nome === 'Duda'; }), 'jogo salvo estragado quebrou'); await fim(); console.log(`ok  ${ID}: a ilha da pessoa`);
 }
 async function telas() {

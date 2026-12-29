@@ -71,6 +71,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `Logo.tsx` | O logo desenhado |
 | `Perfis.tsx`, `outros-perfis.ts` | Mais de uma pessoa no mesmo navegador |
 | `duvidas.ts` | As dúvidas rápidas da página de cada jogo |
+| `Mundos.tsx`, `mundos-na-conta.ts` | A ilha e a vida de pescador: a escolha entre duas e a sincronia com a conta; a leitura fica em `jogos/comum/mundos.ts` |
 | `Espaco.tsx` | Quanto os jogos guardam no aparelho, com o botão de liberar |
 | `Senha.tsx` | A senha do responsável, que protege o limite e os perfis |
 | `conta.ts`, `Conforto.tsx`, `EditorAvatar.tsx` | Partes de Meu progresso: login, menos movimento e som, avatar e apelido |

@@ -11,6 +11,16 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: um perfil por aparelho, os outros escondidos (#314)
+- **Decisão:** cada aparelho começa com um perfil só, e Meu progresso não fala em perfis. No fim da página, a pergunta "Mais alguém joga neste aparelho?" abre a parte de criar outro. Com dois ou mais, a lista fica sempre aberta e voltam os avisos de que perfil é o código, o limite de tempo e o que se apaga. A conta Google é o jeito principal de levar o progresso; o código fica para quem não quer conta.
+- **Motivo:** o dono achou que dois perfis e dois códigos confundiam quem joga sozinho, que é a maioria.
+- **Consequência:** texto novo que fale em perfil só aparece quando `useOutros()` não está vazio. Quem já tinha mais de um perfil não perde nada.
+
+## 2026-12-29: a ilha e a pescaria ficam na conta e no código (#312)
+- **Decisão:** a ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar são salvas no servidor, na conta de quem entra com Google, e vão no código de 6 letras. Não há arquivo para baixar em Meu progresso. Cada perfil tem o seu código. Se os dois aparelhos mudaram, a pessoa escolhe qual fica.
+- **Motivo:** o dono preferiu o servidor, por ser mais fácil e não perder o progresso.
+- **Consequência:** a conta passa a guardar os nomes escritos na ilha, e a Privacidade diz isso. Guardar no servidor não impede trapaça, porque o jogo roda no aparelho: por isso nada dali entra em ranking, carta ou gincana.
+
 ## 2026-12-29: bicho do dia surpresa e avisos além da cor (#310)
 - **Decisão:** o bicho ainda não ganho é surpresa: no álbum, na página inicial e no convite aparece a carta virada (`.carta-virada`), sem nome e sem desenho; nome e curiosidade só depois de ganhar. Os avisos que dependiam só de cor ganham texto: Corre!/Cheio! nas placas urgentes do Resgate; Giro pronto! no Rasante. No Rasante, o aro pego encostando no chão no mesmo instante conta 60 e o toque não desconta os 100 do voo limpo.
 - **Motivo:** respostas do dono em 29/12/2026.

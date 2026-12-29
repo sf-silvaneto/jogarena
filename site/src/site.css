@@ -758,6 +758,7 @@ details p+p{margin-top:10px}
 .curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}
 
 /* perfis no mesmo navegador */
+.mais-alguem{margin:0;text-align:center;color:var(--suave)}
 .perfis ul{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none}
 .perfis li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .perfis li>p{flex:1 1 8rem;margin:0;overflow-wrap:anywhere}.perfis li>p span{display:block;color:var(--suave);font-size:.9375rem}

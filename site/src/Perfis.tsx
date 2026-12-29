@@ -1,6 +1,6 @@
 import { Realce } from './Realce';
 import { Recado } from './Recado';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX } from '../../jogos/comum/apelidos';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { chamar, useTemConta } from './conta';
@@ -10,10 +10,19 @@ import { criarPerfil, MAXIMO, nomeDe, removerPerfil, trocarPara, useOutros } fro
 
 const SEM_GUARDAR = 'Este navegador não deixou guardar. Nada mudou.';
 
-/** Irmãos no mesmo aparelho: cada um com os seus recordes, cartas, avatar e apelido. */
+/** Irmãos no mesmo aparelho: cada um com os seus recordes, cartas, avatar e apelido. Com um perfil só, fica escondido atrás de uma pergunta. */
 export function Perfis() {
   const outros = useOutros(), nome = useGuardado('jogarena.nome'), avatar = useMeuAvatar(), temConta = useTemConta();
   const [novo, setNovo] = useState(''), [recado, setRecado] = useState(''), [tirar, setTirar] = useState(-1), [ocupado, setOcupado] = useState(false), temSenha = useTemSenha(), [pedido, setPedido] = useState<{ para: string; fazer: () => void } | null>(null);
+  const [aberto, setAberto] = useState(false), titulo = useRef<HTMLHeadingElement>(null);
+  // Quem chega por um link para cá, como o das dúvidas, já encontra a parte aberta.
+  useEffect(() => {
+    const ver = () => { if (location.hash === '#perfis') setAberto(true); };
+    ver();
+    window.addEventListener('hashchange', ver);
+    return () => window.removeEventListener('hashchange', ver);
+  }, []);
+  useEffect(() => { if (aberto) { titulo.current?.scrollIntoView(); titulo.current?.focus({ preventScroll: true }); } }, [aberto]);
   /** Com a senha do responsável ligada, criar e remover perfil pedem por ela: seria um jeito de fugir do limite. */
   const comSenha = (para: string, fazer: () => void) => { if (temSenha) setPedido({ para, fazer }); else fazer(); };
   // Recarrega para o tema, o avatar do topo e as listas começarem com os dados de quem entrou.
@@ -37,9 +46,10 @@ export function Perfis() {
     setRecado(removerPerfil(i) ? 'Perfil removido.' : SEM_GUARDAR);
     setTirar(-1); setOcupado(false);
   }
+  if (!outros.length && !aberto && !recado) return <p className="mais-alguem" id="perfis"><button type="button" className="simples" onClick={() => setAberto(true)}>Mais alguém joga neste aparelho?</button></p>;
   return (
     <section className="cartao perfis" aria-labelledby="perfis">
-      <h2 id="perfis"><Realce texto="Quem está *jogando?*" /></h2>
+      <h2 id="perfis" ref={titulo} tabIndex={-1}><Realce texto="Quem está *jogando?*" /></h2>
       <p>Mais gente usa este aparelho? Cada pessoa pode ter o seu perfil, com recordes, cartas, avatar e escolhas de som e movimento separados.</p>
       <ul role="list">
         <li><Avatar valor={avatar} tamanho={56} /><p><strong translate="no">{nome || 'Sem apelido'}</strong><span>Jogando agora</span></p></li>

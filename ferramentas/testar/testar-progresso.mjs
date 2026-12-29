@@ -3,7 +3,7 @@ import { abrirBanco } from '../banco-local.mjs';
 const guardado = new Map();
 globalThis.localStorage = { getItem: k => guardado.get(k) ?? null, setItem: (k, v) => guardado.set(k, String(v)), removeItem: k => guardado.delete(k) };
 const P = await import('../../jogos/comum/progresso.ts'), { registrar, diaDeHoje, dataDe } = await import('../../jogos/comum/album.ts'), { IDS } = await import('../../jogos/cadastro.ts');
-const C = await import('../../servidor/conta.ts');
+const C = await import('../../servidor/conta.ts'), M = await import('../../servidor/mundos.ts'), K = await import('../../servidor/codigos.ts');
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); }, igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const H = diaDeHoje();
 try {
@@ -61,15 +61,24 @@ try {
   exigir((await salvar(l.cookie, { recordes: { 'defenda-o-fogo': 1e9 } })).progresso.recordes['defenda-o-fogo'] === 12, 'recorde absurdo entrou');
   const tudo = JSON.stringify([(await banco.prepare('SELECT * FROM contas').all()).results, (await banco.prepare('SELECT * FROM sessoes').all()).results]);
   exigir(!tudo.includes('"111"') && !tudo.includes(l.cookie.split('=')[1]), 'o numero do Google ou o cookie foi guardado as claras');
+  // A ilha e a pescaria: so entra quem partiu da versao certa, uma pessoa nao ve a da outra, e o que e impossivel ou vem com codigo fica fora.
+  const ilha = (o = {}) => JSON.stringify({ v: 1, seed: 7, inv: [], vill: [], name: 'Ana', island: 'Lagoinha', coins: 1500, ...o }), mundo = async (cookie, corpo, resto = '') => { const r = await pedir(corpo ? M.salvarMundo : M.verMundos, corpo ? 'PUT' : 'GET', '/api/conta/mundos' + resto, { cookie, corpo }); return { status: r.status, ...(await r.json()) }; };
+  exigir((await mundo('', { texto: ilha(), base: 0 })).status === 401 && (await mundo('')).status === 401, 'a ilha abriu sem entrar');
+  exigir((await mundo(l.cookie, { texto: ilha(), base: 0 })).versao === 1 && (await mundo(l2.cookie, { texto: ilha({ coins: 9 }), base: 0 })).status === 409 && (await mundo(l2.cookie, { texto: ilha({ coins: 2000 }), base: 1 })).versao === 2 && (await mundo(l.cookie, { texto: ilha({ coins: 9 }), base: 1 })).status === 409, 'um aparelho passou por cima do outro');
+  { const g = await mundo(l.cookie, null, '?mundo=vida-na-ilha'); exigir(g.versao === 2 && JSON.parse(g.texto).coins === 2000 && (await mundo(l.cookie)).versoes['vida-na-ilha'] === 2, 'a conta nao devolveu a ilha'); }
+  exigir(!Object.keys((await mundo(outro.cookie)).versoes).length && (await mundo(outro.cookie, null, '?mundo=vida-na-ilha')).status === 404 && (await mundo(l.cookie, null, "?mundo=' OR 1=1")).status === 404, 'uma pessoa viu a ilha de outra');
+  for (const ruim of [ilha({ coins: 1e12 }), ilha({ coins: -1 }), ilha({ coins: '5' }), ilha({ x: 'x'.repeat(400001) }), 'oi', '{}', 5]) exigir([400, 413].includes((await mundo(l.cookie, { texto: ruim, base: 2 })).status), 'aceitou ilha impossivel: ' + String(ruim).slice(0, 90));
+  exigir((await mundo(outro.cookie, { texto: ilha({ island: '<img src=x>' }), base: 0 })).versao === 1 && !/[<>]/.test((await mundo(outro.cookie, null, '?mundo=vida-na-ilha')).texto), 'guardou codigo dentro da ilha');
+  { const cria = await (await pedir(K.criarCodigo, 'POST', '/api/codigo', { corpo: { progresso: {}, mundos: [ilha(), 'lixo'] } })).json(), abre = async () => (await pedir(K.abrirCodigo, 'POST', '/api/codigo/abrir', { corpo: { codigo: cria.codigo } })).json(), veio = await abre(); exigir(veio.mundos.length === 1 && JSON.parse(veio.mundos[0]).island === 'Lagoinha' && (await abre()).erro && (await banco.prepare('SELECT COUNT(*) n FROM codigos_mundos').first()).n === 0, 'o codigo nao levou a ilha, ou deixou copia'); }
   // Sair vale so para aquele aparelho; apagar vale para todos.
   await pedir(C.sair, 'POST', '/api/conta/sair', { cookie: l.cookie }); exigir((await salvar(l.cookie, a)).status === 401 && (await salvar(l2.cookie, a)).status === 200, 'sair errado');
   exigir((await pedir(C.apagarConta, 'DELETE', '/api/conta', { cookie: l2.cookie, e: { BANCO: banco } })).status === 200 && (await salvar(l2.cookie, a)).status === 401, 'apagar nao funcionou com o login fechado');
-  const n = async t => (await banco.prepare(`SELECT COUNT(*) n FROM ${t}`).first()).n; exigir((await n('contas')) === 1 && (await n('sessoes')) === 1, 'sobraram dados da conta apagada');
+  const n = async t => (await banco.prepare(`SELECT COUNT(*) n FROM ${t}`).first()).n; exigir((await n('contas')) === 1 && (await n('sessoes')) === 1 && (await n('mundos')) === 1, 'sobraram dados da conta apagada');
   // Sessao vence em 90 dias; conta parada some depois de um ano.
   const t0 = relogio(); Date.now = () => t0 + 91 * 86400000; exigir((await salvar(outro.cookie, a)).status === 401, 'a sessao nao venceu');
   // Em aparelho emprestado, vence em 4 horas e o cookie some com o navegador.
   Date.now = relogio; const emp = await entrar('333', '?emprestado=1'), ce = emp.r.headers.getSetCookie().find(c => c.startsWith('__Host-jogarena=')), t1 = relogio();
   exigir(!ce.includes('Max-Age') && sc.includes('Max-Age=7776000') && (await salvar(emp.cookie, a)).status === 200, `cookie do aparelho emprestado errado: ${ce}`); Date.now = () => t1 + 4 * 3600000 + 5000; exigir((await salvar(emp.cookie, a)).status === 401, 'a entrada em aparelho emprestado nao venceu');
-  Date.now = () => t0 + 367 * 86400000; await ida(); exigir((await n('contas')) === 0 && (await n('sessoes')) === 0, 'a conta parada nao foi apagada'); Date.now = relogio; globalThis.fetch = real;
+  Date.now = () => t0 + 367 * 86400000; await ida(); exigir((await n('contas')) === 0 && (await n('sessoes')) === 0 && (await n('mundos')) === 0, 'a conta parada nao foi apagada'); Date.now = relogio; globalThis.fetch = real;
   console.log('ok  progresso, codigo e login');
 } catch (e) { console.error('FALHOU: progresso:', e.message); process.exitCode = 1; }

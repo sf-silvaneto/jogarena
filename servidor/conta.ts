@@ -20,7 +20,7 @@ function comBiscoito(r: Response, b: string): Response { r.headers.append('set-c
 const volta = (r: Request) => `${new URL(r.url).origin}/api/conta/volta`;
 const base64url = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-async function quem(request: Request, banco: Banco, agora: number): Promise<{ conta: string; chave: string } | null> {
+export async function quem(request: Request, banco: Banco, agora: number): Promise<{ conta: string; chave: string } | null> {
   const token = lerBiscoito(request, SESSAO);
   if (!/^[0-9a-f]{32}$/.test(token)) return null;
   const chave = await resumo(`sessao|${token}`), s = await banco.prepare('SELECT conta FROM sessoes WHERE chave = ? AND validade > ?').bind(chave, agora).first<{ conta: string }>();
@@ -90,6 +90,6 @@ export const apagarConta = atender(fechada, async ({ request }, banco) => {
   await lerCorpo(request);
   const s = await quem(request, banco, Date.now());
   if (!s) throw new Falha(401, 'saiu', 'Entre de novo para apagar a conta.');
-  await banco.batch([banco.prepare('DELETE FROM contas WHERE id = ?').bind(s.conta), banco.prepare('DELETE FROM sessoes WHERE conta = ?').bind(s.conta)]);
+  await banco.batch([banco.prepare('DELETE FROM contas WHERE id = ?').bind(s.conta), banco.prepare('DELETE FROM mundos WHERE conta = ?').bind(s.conta), banco.prepare('DELETE FROM sessoes WHERE conta = ?').bind(s.conta)]);
   return comBiscoito(responder({ ligado: true, entrou: false } satisfies RespostaConta), biscoito(SESSAO, '', 0));
 });
