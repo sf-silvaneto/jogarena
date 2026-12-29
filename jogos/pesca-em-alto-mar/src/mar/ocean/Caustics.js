@@ -1,4 +1,4 @@
-import { GPU, UniformBlock, Texture, ShaderModule, composeShader, createShaderModule } from '../engine/webgpu.js';
+import { GPU, UniformBlock, Texture, ShaderModule, composeShader, createShaderModule, pipelineLayout } from '../engine/webgpu.js';
 import { commonModule } from '../engine/render/wgsl/common.js';
 import { ComputeMips } from './ComputeMips.js';
 
@@ -110,7 +110,7 @@ struct CauOut { @builtin( position ) pos: vec4f, @location( 0 ) vOld: vec2f, @lo
 			const add = { srcFactor: 'one', dstFactor: 'one', operation: 'add' };
 			const pipeline = GPU.renderPipeline( {
 				label: name + k,
-				layout: GPU.device.createPipelineLayout( { bindGroupLayouts: [ c.group0.layout, c.bindings.layout ] } ),
+				layout: pipelineLayout( [ c.group0.layout, c.bindings.layout ] ),
 				vertex: { module, entryPoint: 'vs' },
 				fragment: { module, entryPoint: 'fs', targets: [ { format: 'rgba16float', blend: { color: add, alpha: add } } ] },
 				primitive: { topology: 'triangle-list', cullMode: 'none' },

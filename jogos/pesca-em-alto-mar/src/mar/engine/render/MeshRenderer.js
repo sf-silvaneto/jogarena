@@ -1,5 +1,5 @@
 import { GPU } from '../gpu/GPU.js';
-import { composeShader, createShaderModule, getBindGroupLayout, group0ForBlock } from '../gpu/Shader.js';
+import { composeShader, createShaderModule, pipelineLayout, getBindGroupLayout, group0ForBlock } from '../gpu/Shader.js';
 import { buildMeshShader } from './MeshShader.js';
 import { blendState } from './Material.js';
 import { SceneLighting } from './wgsl/lighting.js';
@@ -339,7 +339,7 @@ export class MeshRenderer {
 		const c = composeShader( { modules: src.modules, bindings: src.bindings, code: src.code, defines: src.defines, stage: 'render', label: material.name } );
 		const module = createShaderModule( c.code, material.name );
 		this._ensureDrawBuffer();
-		const layout = GPU.device.createPipelineLayout( { bindGroupLayouts: [ c.group0.layout, c.bindings.layout, this.drawLayout ] } );
+		const layout = pipelineLayout( [ c.group0.layout, c.bindings.layout, this.drawLayout ] );
 
 		const blend = blendState( material.blending );
 		let targets = [];

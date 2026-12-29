@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #290 | [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) abre em cerca de 12 segundos, em vez de 18, com a imagem idêntica |
 | 2026-12-29 | #288 | [Drift na Serra](jogos/drift-na-serra.md) e [Monstro Guloso](jogos/monstro-guloso.md) mais bonitos e com mais resposta, com 2 a 3 KB a mais cada: sombras no celular, poeira, migalhas, fogo no nitro e vibração, que se desliga na pausa. Abrem no mesmo tempo ou antes |
 | 2026-12-29 | #281 | Oito jogos abrem mais rápido, sem mudar nada neles; os maiores ganhos são em [Rasante na Montanha](jogos/rasante-na-montanha.md), [Duelo de Dragões](jogos/duelo-de-dragoes.md) e, no celular simples, [Moto a Mil](jogos/moto-a-mil.md). Todos os 21 foram medidos, e todo jogo novo passa a ser medido e otimizado antes de entrar: [otimizar.md](guias/otimizar.md) |
 | 2026-12-29 | #286 | Em [Desenhe e Corra](jogos/desenhe-e-corra.md), a tecla H avisa quando muda o placar, e o placar escondido volta na visita seguinte |

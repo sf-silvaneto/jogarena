@@ -61,5 +61,6 @@ Segundos até dar para jogar, no computador, em 2026-12-29 (#281). Foram medidos
 | Kart dos Bichos | 2,7 | 2,3 | 1 |
 | Samurai Saltador | 1,9 | 1,6 | 1 |
 | Moto a Mil, com processador 4 vezes mais lento | 34,1 | 26,4 | 4 e 5 |
+| Pesca em Alto-Mar (#290) | 18,3 | 11,7 | 2: a lista dos programas fica gravada e é pedida logo no começo |
 
-Não rendeu: adiantar também a junção final das nuvens do Duelo.
+Não rendeu: adiantar também a junção final das nuvens do Duelo; dividir o terreno da Pesca entre vários núcleos (0,6 s em 12, e muito código a mais).

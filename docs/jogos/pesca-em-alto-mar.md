@@ -62,7 +62,7 @@
 
 ## Medições
 
-- **Primeira abertura:** 19 a 25 segundos no computador de teste, quase tudo o navegador preparando a imagem.
+- **Primeira abertura:** 12 a 13 segundos no computador de teste (eram 18 a 20 até 2026-12-29), quase tudo o navegador preparando a imagem.
 - **Pontos:** em 48 pescarias, um robô fez de 388 a 865. As metas do dia ficaram entre 260 e 380 pontos, e a terceira estrela, em 620. São estimativas: ainda não houve gente jogando.
 
 ## Pendências
@@ -76,9 +76,9 @@
 
 | Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
-| Computador | 19,2 s | 131 | 0 de 0, 0,0 s parado |
+| Computador | 11,8 s | 140 | 0 de 0, 0,0 s parado |
 
-Fora do alvo: é o que mais demora para abrir. Usa WebGPU, e a ferramenta não conta os programas dele. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+Fora do alvo: sozinha, a placa leva mais de 6 s para preparar os 192 programas desta imagem, e a ilha é calculada ao mesmo tempo. Baixar mais que isso pede mudar a imagem. O jogo usa WebGPU, e a ferramenta não conta os programas dele.
 
 ## Como funciona por dentro
 
@@ -93,6 +93,7 @@ Em `jogos/pesca-em-alto-mar/src/`:
 | `jogo.css` | As telas e o painel |
 | `mar/` | O jogo do original: mar, céu, ilha, barco, peixes, sons e a briga com o peixe |
 
+- **Programas da placa de vídeo:** `assets/programas.json` é a lista deles, e `mar/engine/gpu/Programas.js` pede todos logo que a placa abre. Quando mudar um texto WGSL, rode `node ferramentas/programas-da-pesca.mjs`: o teste avisa se a lista ficou velha. Lista velha não muda a imagem, só atrasa a abertura.
 - **Montagem:** `ferramentas/montar/construir-pesca-em-alto-mar.mjs` comprime os arquivos grandes.
 - **Fotos:** `npm run construir:teste` e depois `fotos-pesca-em-alto-mar.mjs`, `artes.mjs`, `trailers.mjs`, `cenas-conquistas.mjs` e `miniaturas.mjs`, em `ferramentas/imagens/`. Precisa de placa de vídeo.
 - **Teste:** `ferramentas/testar/testar-pesca-em-alto-mar.mjs`; com números no fim, roda só essas provas. No GitHub, sem placa de vídeo, a prova da imagem de verdade é pulada.
@@ -101,4 +102,5 @@ Em `jogos/pesca-em-alto-mar/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #290 | Abre em 12 s em vez de 18: os programas da placa de vídeo são pedidos logo no começo, com a imagem idêntica |
 | 2026-12-28 | #256 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

@@ -1,5 +1,5 @@
 import { GPU } from './GPU.js';
-import { composeShader, createShaderModule } from './Shader.js';
+import { composeShader, createShaderModule, pipelineLayout } from './Shader.js';
 
 // A compute pipeline built from modules + a main WGSL body.
 //
@@ -33,7 +33,7 @@ export class ComputeKernel {
 		const module = createShaderModule( c.code, label );
 		this.handle = GPU.computePipeline( {
 			label,
-			layout: GPU.device.createPipelineLayout( { bindGroupLayouts: [ c.group0.layout, c.bindings.layout ] } ),
+			layout: pipelineLayout( [ c.group0.layout, c.bindings.layout ] ),
 			compute: { module, entryPoint },
 		} );
 		this.timestampWrites = null; // set by the profiler
