@@ -122,7 +122,7 @@ async function comecar() {
   /** Nos primeiros segundos, o que fazer, um recado por vez. */
   function ensinar() {
     if (partida.acabou) return;
-    if (!partida.largou) { if (!ensinou && t > recadoAte) { ensinou = 1; dizer(`Acelere para largar: ${cmd.temControle ? 'RT' : cmd.toque ? 'pedal da direita' : 'seta para cima ou W'}.`, 60); } return; }
+    if (!partida.largou) { if (!ensinou && t > recadoAte) { ensinou = 1; dizer(`Acelere para largar: ${cmd.temControle ? 'RT' : cmd.toque ? 'pedal amarelo' : 'seta para cima ou W'}.`, 60); } return; }
     if (ensinou === 1) { ensinou = 2; recadoAte = Math.min(recadoAte, t); } if (ensinou === 2 && partida.tempo > 9) { ensinou = 3; if (partida.batidas) dizer('Freie antes da curva e acelere na saída.', 2.6); }
   }
 

@@ -92,3 +92,5 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#queda,#queda.caido{transition:none}}
 /* no resultado em pe, as escolhas ficam em uma linha cada, para o som caber na tela */
 @media(max-width:560px) and (orientation:portrait){#tela:has(.fim) #escolha{gap:4px;margin-bottom:6px}#tela:has(.fim) #escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#tela:has(.fim) #escolha button{width:44px;height:44px}#tela:has(.fim) #escolha>div p{font-size:0}#tela:has(.fim) #escolha strong{font-size:16px}}
+/* canhoto: o mapa e a velocidade trocam junto com os botoes */
+@media(hover:none) and (pointer:coarse) and (orientation:portrait){.canhoto .mini{left:auto;right:var(--e)}.canhoto .vel{right:auto;left:var(--d)}}

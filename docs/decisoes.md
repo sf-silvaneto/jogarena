@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: botões trocados de lado, sem troca de teclas (#308)
+- **Decisão:** uma chave na pausa, só em tela de toque, espelha a camada de botões. A escolha fica em `jogarena.canhoto` e vale para todos os jogos. O espelho está em `jogos/comum/telas.css`, e cada jogo só ajusta o que foge dele. No teclado, setas e WASD continuam valendo juntos, sem tela para trocar teclas.
+- **Motivo:** resposta do dono em 29/12/2026: dar prioridade a canhotos. As setas atendem a mão direita, e o WASD, a esquerda.
+- **Consequência:** jogo novo põe os botões em `#toque` e confere os dois lados. Texto de comando não diz "botão da direita": diz o nome do botão.
+
 ## 2026-12-29: as mesmas ações em todos os aparelhos (#306)
 - **Decisão:** ação que existe no teclado existe também no celular e no controle, e o tutorial lista as três. Em Robôs no Subsolo, "Mira automática", na pausa, faz a mira do mouse ou do touchpad grudar no robô mais perto. Ela nasce desligada, e no celular e no controle continua valendo a "Ajuda na mira" de antes.
 - **Motivo:** respostas do dono em 29/12/2026. Quem joga em notebook sem mouse não conseguia mirar bem.

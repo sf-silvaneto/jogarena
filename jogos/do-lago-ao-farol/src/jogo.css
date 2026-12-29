@@ -374,3 +374,5 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 @media(max-height:430px) and (max-width:700px){#escolha>:not(#percurso){grid-template-columns:minmax(0,1fr) 44px}#escolha>:not(#percurso) button:first-of-type{display:none}#escolha>:not(#percurso) strong{font-size:12px}}
 /* tela muito baixa: o relogio sobe para o lado dos pontos, longe do velocimetro */
 @media(pointer:coarse) and (max-height:350px) and (orientation:landscape){#painel .corner{top:var(--c);right:calc(var(--d) + 164px)}}
+/* canhoto: o que muda alem do espelho de telas.css */
+.canhoto #painel #touch{position:absolute;inset:0;pointer-events:none}.canhoto #touch .touchShift{translate:-100%}

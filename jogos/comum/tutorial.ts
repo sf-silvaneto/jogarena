@@ -41,9 +41,12 @@ export function criarTutorial(jogo: Jogo, modo: () => Modo) {
     $('tt-passos').hidden = curto
     $('tt-mais').hidden = $('tt-sair').hidden = !curto
     $('tt-mais').textContent = modo() === 'teclado' ? 'Esc abre o menu, com mais dicas.' : 'Na pausa há mais dicas.'
+    // canhoto (menu-de-pausa.ts): os botoes trocaram de lado, e os textos do toque acompanham
+    const OUTRO: Record<string, string> = { esquerd: 'direit', direit: 'esquerd' }, trocado = modo() === 'toque' && document.body.classList.contains('canhoto')
+    const lado = (s: string) => trocado ? s.replace(/esquerd|direit/g, q => OUTRO[q]!) : s
     $('tt-comandos').replaceChildren(...(comandos[modo()] ?? comandos.teclado!).filter(([tecla]) => !curto || dados.essenciais.includes(tecla)).map(([tecla, acao]) => {
       const d = document.createElement('div')
-      d.append(criar('dt', tecla), criar('dd', acao))
+      d.append(criar('dt', lado(tecla)), criar('dd', lado(acao)))
       return d
     }))
     el.hidden = false

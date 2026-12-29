@@ -68,3 +68,8 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 @media(max-width:360px) and (max-height:640px) and (orientation:portrait){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha>div p{font-size:0}#escolha strong{font-size:16px}}
 /* em pe, a trilha desce: assim o recado nunca passa por cima dela */
 @media(max-width:640px) and (orientation:portrait){#recado{max-width:calc(100% - 2*var(--d) - 60px)}}
+/* canhoto: o que muda alem do espelho de telas.css */
+.canhoto #volta-pista{left:auto;right:var(--e)!important}
+.canhoto #outra-camera{left:auto;right:calc(var(--e) + 56px)!important}
+/* seis opcoes na pausa: no celular em pe, linhas mais justas para nao rolar */
+@media(max-width:645px) and (orientation:portrait){#pausa#pausa .p-lista>:is(button,a),#pausa#pausa .p-chave{min-height:44px;margin-bottom:0;padding-block:0}}

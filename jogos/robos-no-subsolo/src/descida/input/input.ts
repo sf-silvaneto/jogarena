@@ -143,7 +143,8 @@ export class Input {
     const aimKnob = document.createElement('div');
     aimKnob.className = 'stick-knob';
     aimBase.appendChild(aimKnob);
-    layer.append(base, aimBase, fire, dash, this.spellBtns.Arc, this.spellBtns.Flare, this.spellBtns.Over);
+    const lado = document.createElement('div'); lado.className = 'lado'; lado.append(fire, dash, this.spellBtns.Arc, this.spellBtns.Flare, this.spellBtns.Over);
+    layer.append(base, aimBase, lado);
     casa.appendChild(layer);
     this.aimBase = aimBase;
     this.aimKnob = aimKnob;
@@ -233,7 +234,7 @@ export class Input {
       return;
     }
     const w = window.innerWidth;
-    if (e.clientX < w * (this.upright ? 0.5 : 0.42) && !this.stick) {
+    if ((document.body.classList.contains('canhoto') ? w - e.clientX : e.clientX) < w * (this.upright ? 0.5 : 0.42) && !this.stick) {
       this.stick = this.grab(e, this.stickBase, this.stickKnob);
       this.deck.classList.add('move');
     } else if (this.topdown) {
