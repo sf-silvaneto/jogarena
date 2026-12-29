@@ -38,9 +38,9 @@ function semJogo(motivo: string) {
 
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo;
+  let musica = ler(`${ID}.musica`) !== 'nao'; let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo;
   const tela = $<HTMLCanvasElement>('cena'), gl = tela.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('sem WebGL 2');
-  const cena: any = criarCena(tela, gl, leve, () => balanco), som: any = new AudioEngine(); let mudo = comecaMudo();
+  const cena: any = criarCena(tela, gl, leve, () => balanco), som: any = new AudioEngine(); som.setMusicOn(musica); let mudo = comecaMudo();
   type Fase = 'abertura' | 'jogo' | 'fim';
   let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, robo = false, t = 0, parou = 0;
   // No desafio, o percurso, a hora e o bicho sao os do dia. Na partida livre, a pessoa escolhe; a hora se reveza e os rivais mudam a cada vez.
@@ -170,7 +170,7 @@ async function comecar() {
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { $('balanco').setAttribute('aria-pressed', String(balanco)); }
+  function opcoes() { $('musica').setAttribute('aria-pressed', String(musica)); $('balanco').setAttribute('aria-pressed', String(balanco)); }
   function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); ouvir(0); if (!x) som.unlock(); mostrarTelas(); }
 
   // --- botoes, teclas e troca de aba
@@ -183,6 +183,7 @@ async function comecar() {
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(true); });
   setasNasTelas();
   ligarSom({ get mudo() { return mudo; }, ajustar(m) { mudo = m; if (jogando()) som.unlock(); ouvir(0); } });
+  $('musica').addEventListener('click', () => { musica = !musica; gravar(`${ID}.musica`, musica ? 'sim' : 'nao'); som.setMusicOn(musica); opcoes(); });
   $('balanco').addEventListener('click', () => { balanco = !balanco; gravar(`${ID}.balanco`, balanco ? 'sim' : 'nao'); opcoes(); desenhar(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
@@ -260,7 +261,7 @@ async function comecar() {
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) { t += 1 / 30; mover(1 / 30); } robo = false; olhar(1 / 30); if (fase === 'jogo') painel(); },
     /** Um quadro com o piloto dirigindo, com imagem. */
     quadro(dt: number) { t += dt; robo = true; mover(dt); robo = false; olhar(dt); if (fase === 'jogo') painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } desenhar(); },
-    estado: () => { const k = partida.eu; return { fase, pausado, balanco, ...atual, x: k.position.x, z: k.position.z, rumo: k.heading, velocidade: k.speed, derrapando: k.drifting, objeto: k.item, lugar: partida.colocacao, volta: partida.volta, caminho: partida.caminho, andando: partida.andando, acabou: partida.acabou, chegou: partida.chegou, segundos: partida.tempo, pontos: partida.pontos, estilo: partida.estilo, passou: partida.passou, batidas: partida.batidas, caixas: partida.caixas, usados: partida.usados, ...feitos() }; },
+    estado: () => { const k = partida.eu; return { fase, pausado, balanco, musica, ...atual, x: k.position.x, z: k.position.z, rumo: k.heading, velocidade: k.speed, derrapando: k.drifting, objeto: k.item, lugar: partida.colocacao, volta: partida.volta, caminho: partida.caminho, andando: partida.andando, acabou: partida.acabou, chegou: partida.chegou, segundos: partida.tempo, pontos: partida.pontos, estilo: partida.estilo, passou: partida.passou, batidas: partida.batidas, caixas: partida.caixas, usados: partida.usados, ...feitos() }; },
     partida: () => partida, cena, PERCURSOS, BICHOS,
     /** Para as fotos e os testes: outra corrida, ja depois de `seg` segundos com o piloto. */
     ir(p: Plano, seg = 0) { montar(p); fase = 'jogo'; mostrarTelas(); partida.soltarTodos(); for (let n = 0; n < seg * 60; n++) partida.passo(1 / 60, null); cena.grudar(partida.eu); olhar(1 / 60); painel(); },

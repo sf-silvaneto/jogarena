@@ -39,6 +39,7 @@
 
 **Entrou**
 - Português com acentos, abertura, pausa e resultado
+- Opções na pausa: música, clarões mais fracos e vibração
 - Mapa do dia, convite pelo WhatsApp, cartas e ranking
 - Tutorial, limite de tempo e controle do começo ao fim
 - Câmera girada no celular em pé, para o mapa caber inteiro

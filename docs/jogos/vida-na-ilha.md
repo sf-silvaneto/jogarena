@@ -41,6 +41,7 @@
 - **Tudo em português:** conversas, cartas, menus, festas e o guia.
 - **Celular em pé:** painel, avisos e botões não ficam uns sobre os outros, nem em telas de 320 px.
 - **Conserto na loja:** dois móveis apareciam sem preço e estragavam as moedas de quem comprasse.
+- **Opção:** desligar a música na pausa; o mar, a chuva e os efeitos continuam.
 - Ranking, oito conquistas com peças de avatar, missões, tutorial, volume, pausa, nitidez que se ajusta e limite diário
 
 ## Cara da Jogarena

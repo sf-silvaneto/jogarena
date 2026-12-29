@@ -45,7 +45,7 @@
 - **Desafio do dia:** andares e implantes iguais para todos.
 - **Celular:** um polegar anda e o outro atira. Em pé, os comandos ficam embaixo; deitado, em volta da cena.
 - **Tentar o andar de novo:** na partida livre, quem cai volta para o andar em que estava.
-- **Opções:** ajuda na mira e tremor da câmera.
+- **Opções:** música, ajuda na mira e tremor da câmera.
 - Ranking, oito conquistas com peças de avatar, missões, tutorial, pausa, volume, nitidez que se ajusta e limite diário
 
 ## Cara da Jogarena

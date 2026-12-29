@@ -18,6 +18,7 @@ export function porToque(x: boolean): void;
 export function joy(v: { x: number; y: number; m: number } | null): void;
 export function correr(v: boolean): void;
 export function volume(v: number, preso: boolean): void;
+export function musica(ligada?: boolean): boolean;
 export function ouvir(o: { pegar?(tipo: any, dado?: any, gigante?: boolean, novo?: boolean): void; feito?(k: string, n: number): void; recomecar?(): void }): void;
 export function ganhou(n: number): void;
 export function conta(): Record<string, number>;

@@ -59,6 +59,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Vigésimo primeiro jogo: Monstro Guloso, no ar (#264)
 - [x] Moto a Mil mais leve, para não fechar sozinho no celular (#270)
 - [x] Página inicial: passar os jogos arrastando (#272)
+- [x] Chave Música na pausa dos oito jogos com música que não a tinham (#274)
 - [ ] Escolher com o dono o próximo jogo: acabaram os que já estavam liberados
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras

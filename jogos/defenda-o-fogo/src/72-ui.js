@@ -36,6 +36,8 @@ const UI = (() => {
   function initUI() {
     if (document.fonts) document.fonts.load('800 40px Rubik').catch(() => {}); // o titulo da pausa
     mostrarVibra(); document.getElementById('vibra').addEventListener('click', trocarVibra);
+    try { AU.setMusic(localStorage.getItem('defenda-o-fogo.musica') !== 'nao'); } catch (e) {}
+    mostrarMusica(); document.getElementById('musica').addEventListener('click', () => { AU.setMusic(!AU.music); try { localStorage.setItem('defenda-o-fogo.musica', AU.music ? 'sim' : 'nao'); } catch (e) {} mostrarMusica(); });
     mostrarClaroes(); document.getElementById('claroes').addEventListener('click', () => { FX.suave = !FX.suave; try { localStorage.setItem('defenda-o-fogo.claroes', FX.suave ? 'suaves' : 'normais'); } catch (e) {} mostrarClaroes(); });
     const cv = document.getElementById('hud'); U.ctx = cv.getContext('2d');
     const mk = (seg, col) => {
@@ -142,6 +144,7 @@ const UI = (() => {
   let vibra = true; try { vibra = localStorage.getItem('defenda-o-fogo.vibra') !== '0'; } catch (e) {}
   /** Quem pediu menos movimento no aparelho ja comeca com claroes suaves. */
   U.lerClaroes = () => { let v = ''; try { v = localStorage.getItem('defenda-o-fogo.claroes'); } catch (e) {} FX.suave = v ? v === 'suaves' : CONFORTO.menosMovimento(); };
+  function mostrarMusica() { document.getElementById('musica').setAttribute('aria-pressed', AU.music); }
   function mostrarClaroes() { U.lerClaroes(); const b = document.getElementById('claroes'); b.setAttribute('aria-pressed', FX.suave); }
   function mostrarVibra() { const b = document.getElementById('vibra'); b.setAttribute('aria-pressed', vibra); }
   function trocarVibra() { vibra = !vibra; try { localStorage.setItem('defenda-o-fogo.vibra', vibra ? '1' : '0'); } catch (e) {} mostrarVibra(); buzz(12); }

@@ -15,6 +15,11 @@ Modelo:
 - **Decisão:** no celular, o jogo usa imagens de 512 pixels, pinturas das motos e sombras com metade do tamanho e seis trechos de estrada por vez, em vez de dezessete. A cópia de cada peça sai da memória da página assim que chega à placa de vídeo. No computador nada muda.
 - **Motivo:** o jogo passava de 1 GB na página e de quase 3 GB na placa, e o celular fechava a aba. A comparação foi com Bike na Ladeira, medido do mesmo jeito.
 - **Consequência:** peça que ainda é lida depois de desenhada, como as paredes e as mangas dos pilotos, não pode ser solta. O teste do celular confere quanto fica guardado.
+## 2026-12-28: chave Música na pausa de todo jogo com música (#274)
+- **Decisão:** jogo com música tem a chave Música na pausa, logo depois da Tela cheia. Ela vale só para aquele jogo; o volume continua valendo para todos.
+- **Motivo:** pedido do dono. Quem ouve a própria música, ou enjoa da do jogo, não precisa perder os sons que ajudam a jogar.
+- **Consequência:** em Vida na Ilha, o volume da música que já existia no celular do jogo continua, e aumentar por lá religa a chave. O mar, a chuva e os grilos não são música e não calam.
+
 ## 2026-12-28: Monstro Guloso mantém uma cidade e um herói (#264)
 - **Decisão:** o jogo usa só a cidade dos lanches, com o monstro cor-de-rosa original, numa partida de 45 segundos. As outras cidades, os outros heróis, os desafios, o perfil de XP e as classificações do original ficaram de fora.
 - **Motivo:** uma partida curta cabe no padrão do site, e o perfil e as classificações do original são progressão de longo prazo que não serve ao desafio do dia.

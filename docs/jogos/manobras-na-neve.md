@@ -47,7 +47,7 @@
 - **Ninguém fica preso:** quem para em uma pedra ou na grade volta para a descida, e a prancha puxa para o portão da chegada.
 - **Três descidas:** Encosta Aberta, Fenda Azul e Crista dos Saltos. Na partida livre, a pessoa escolhe.
 - **Desafio do dia:** descida, tempo e balões iguais para todos.
-- **Opção:** desligar a câmera que balança.
+- **Opções:** desligar a música e a câmera que balança.
 - Controle, ranking, oito conquistas com peças de avatar, tutorial, pausa, volume e limite diário
 
 ## Cara da Jogarena

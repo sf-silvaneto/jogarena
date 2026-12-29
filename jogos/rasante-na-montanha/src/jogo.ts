@@ -39,7 +39,7 @@ function semJogo(motivo: string) {
 
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo, inverter = ler(`${ID}.inverter`) === 'sim';
+  let musica = ler(`${ID}.musica`) !== 'nao'; let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo, inverter = ler(`${ID}.inverter`) === 'sim';
   const tela = $<HTMLCanvasElement>('cena'), gl = tela.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('sem WebGL 2');
   // O relevo e as texturas sao calculados em segundo plano; a montanha, aqui.
   const adiantado = preflight(); await adiantado?.started; const mundo: any = createWorld(), pronto: any = await adiantado?.done;
@@ -157,7 +157,7 @@ async function comecar() {
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { $('balanco').setAttribute('aria-pressed', String(balanco)); $('inverter').setAttribute('aria-pressed', String(inverter)); }
+  function opcoes() { $('musica').setAttribute('aria-pressed', String(musica)); $('balanco').setAttribute('aria-pressed', String(balanco)); $('inverter').setAttribute('aria-pressed', String(inverter)); }
   function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); ouvir(0); if (!x) som.unlock(); mostrarTelas(); }
 
   // --- botoes, teclas e troca de aba
@@ -170,6 +170,7 @@ async function comecar() {
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(true); });
   setasNasTelas();
   ligarSom({ get mudo() { return mudo; }, ajustar(m) { mudo = m; if (jogando()) som.unlock(); ouvir(0); } });
+  $('musica').addEventListener('click', () => { musica = !musica; gravar(`${ID}.musica`, musica ? 'sim' : 'nao'); ouvir(0); opcoes(); });
   $('balanco').addEventListener('click', () => { balanco = !balanco; gravar(`${ID}.balanco`, balanco ? 'sim' : 'nao'); opcoes(); desenhar(); });
   $('inverter').addEventListener('click', () => { inverter = !inverter; gravar(`${ID}.inverter`, inverter ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
@@ -210,7 +211,7 @@ async function comecar() {
   /** O som acompanha o voo: vento, tecido, chao perto e musica. Nas telas, so a musica, baixinha, e nada na abertura. */
   function ouvir(dt: number) {
     const v = mudo || fase === 'abertura' ? 0 : volumeGeral();
-    som.update(partida.s, { sound: fase === 'jogo' ? v : 0, music: v * .38, paused: pausado || tutorial.aberto, light: atual.ceu, cam: 'chase', camera: cena.camera, herd: mundo.herd, cameraRoll: balanco ? .7 : 0, view: 'flight', mode: 'free' }, dt);
+    som.update(partida.s, { sound: fase === 'jogo' ? v : 0, music: musica ? v * .38 : 0, paused: pausado || tutorial.aberto, light: atual.ceu, cam: 'chase', camera: cena.camera, herd: mundo.herd, cameraRoll: balanco ? .7 : 0, view: 'flight', mode: 'free' }, dt);
   }
   /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
   function avancar(dt: number, real = dt) {
@@ -248,7 +249,7 @@ async function comecar() {
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) { t += 1 / 30; mover(1 / 30); } robo = false; if (fase === 'jogo') painel(); },
     /** Um quadro com o piloto jogando, com imagem. */
     quadro(dt: number) { t += dt; robo = true; mover(dt); robo = false; if (fase === 'jogo') painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } desenhar(); },
-    estado: () => { const s = partida.s; return { fase, pausado, balanco, inverter, caminho: atual.caminho, ceu: atual.ceu, semente: atual.semente, d: s.d, x: s.x, y: s.y, rumo: s.heading, mergulho: s.angle, altura: s.agl, velocidade: s.speed, falta: partida.falta, aros: partida.pegas, giros: partida.giros, quedas: partida.quedas, rente: partida.metrosRente, volta: partida.volta, limpo: partida.limpo, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, venceu, nivel: cena.nivel }; },
+    estado: () => { const s = partida.s; return { fase, pausado, balanco, musica, inverter, caminho: atual.caminho, ceu: atual.ceu, semente: atual.semente, d: s.d, x: s.x, y: s.y, rumo: s.heading, mergulho: s.angle, altura: s.agl, velocidade: s.speed, falta: partida.falta, aros: partida.pegas, giros: partida.giros, quedas: partida.quedas, rente: partida.metrosRente, volta: partida.volta, limpo: partida.limpo, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, venceu, nivel: cena.nivel }; },
     partida: () => partida, cena, CAMINHOS,
     /** Para as fotos: outro voo, neste caminho e ceu, ja depois de `d` metros. */
     ir(n: number, ceu: number, semente: number, d = 0) { atual = { caminho: n, ceu, semente }; partida = new Partida(mundo, n, semente, ceu); cena.iluminar(ceu); parou = 0; fase = 'jogo'; for (let k = 0; k < 14000 && !partida.acabou && (partida.s.d < d || partida.volta); k++) { t += 1 / 60; partida.passo(1 / 60, null); } cena.recuar(false); $('veu').classList.remove('fechado'); painel(); },

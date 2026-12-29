@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-28 | #274 | A pausa de todos os jogos com música tem a chave Música, que cala só a música e deixa os outros sons. Entrou em Defenda o Fogo, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Robôs no Subsolo e Vida na Ilha. Os 21 jogos foram conferidos: volume e tela cheia estão em todos |
 | 2026-12-28 | #272 | Na página inicial, dá para passar os jogos arrastando: a arte grande vai ao próximo ou volta com o dedo ou o mouse, e a fileira de miniaturas corre com o mouse. As setas e os cliques continuam |
 | 2026-12-28 | #270 | [Moto a Mil](jogos/moto-a-mil.md) fechava sozinho no celular por falta de memória. Agora usa cerca de um terço da memória de vídeo e dois terços da memória da página. Falta confirmar em celular de verdade |
 | 2026-12-28 | #266 | No GitHub, cada jogo roda numa parte só de testes, com todas as provas juntas: um PR de jogo novo caiu de 49 conferências para cerca de 8, e mexer só nos testes pede só a base |

@@ -46,7 +46,7 @@
 - **Rivais de ritmos diferentes:** do mais rápido ao mais lento, para quem está começando também ter quem passar.
 - **Turbo só vale adiante:** rodar no mesmo lugar não rende pontos.
 - **Desafio do dia:** percurso, bicho, hora e rivais iguais para todos. Na partida livre, a pessoa escolhe bicho e percurso.
-- **Opção:** desligar o balanço da câmera.
+- **Opções:** desligar a música e o balanço da câmera.
 - Ranking, oito conquistas com peças de avatar, tutorial, pausa, volume e limite diário
 
 ## Cara da Jogarena

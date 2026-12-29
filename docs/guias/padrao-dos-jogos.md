@@ -18,7 +18,7 @@ Como todo jogo da Jogarena precisa ser: telas, controles, som, conquistas, image
 | Botão amarelo | Um só por tela: a ação principal |
 | Meta do dia | À vista na abertura, no tutorial, na partida e na pausa |
 | Esc | Abre e fecha a pausa, sempre com a mesma ordem de itens. Na abertura e no resultado, volta para a Jogarena |
-| Som | De 0 a 100%, na abertura e na pausa, com o mesmo volume em todos os jogos. Começa em 50% |
+| Som | De 0 a 100%, na abertura e na pausa, com o mesmo volume em todos os jogos. Começa em 50%. Jogo com música tem também a chave Música na pausa |
 | Conquistas | 7 ou 8, nos quatro níveis, cada uma com desenho e peça de avatar |
 | Nome | Em português, dizendo o que se faz, sem o nome do original |
 | Página do jogo | "Regras" com o que acontece em cada caso (fim da partida, erro, bônus), em `ListaDeRegras`. Cada tecla dos comandos diz o que faz; os números saem do código |
@@ -75,7 +75,8 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 | 5 | Sair | `sair` | |
 | 6 | Som de 0 a 100%, começando em 50% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
 | 7 | Tela cheia | `tela-cheia` | Já vem pronta. Some onde o navegador não permite, como no iPhone. Sair dela com Esc pausa a partida |
-| 8 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
+| 8 | Música | `musica` | Só em jogo com música, e a primeira das opções. Cala só a música: os outros sons continuam. Guarda em `<id>.musica`, com `sim` ou `nao` |
+| 9 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
 
 - Abre com Esc, P, Start, botão na tela, troca de aba e controle que desconecta. Esc de novo fecha.
 - Mostra a situação da partida e a meta (`mostrarEstado`, `linhaDaMeta`).

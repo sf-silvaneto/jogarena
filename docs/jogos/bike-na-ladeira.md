@@ -46,7 +46,7 @@
 - **Pedal sozinho e ajuda para virar:** a ajuda aumenta depois de uma queda e perto de portas estreitas.
 - **Batidas mais leves:** raspar na parede só atrasa.
 - **Avisos curtos:** "Salto!" e "Freie!" a tempo de reagir. As setas no chão ficam vermelhas em curva fechada.
-- **Opção:** desligar a câmera que balança.
+- **Opções:** desligar a música e a câmera que balança.
 - Controle, ranking, oito conquistas com peças de avatar, tutorial, pausa, volume e limite diário
 
 ## Cara da Jogarena

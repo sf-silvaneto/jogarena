@@ -43,7 +43,7 @@
 - **Pontos:** metros, cristais e bichos em um número só.
 - **Avisos curtos:** no começo da partida, dizem quando pular, atirar ou desviar. A mão gigante avisa sempre.
 - **Menu ao lado da cena:** na abertura e na pausa, a imagem se desloca para o axolote não ficar atrás do menu.
-- **Opção:** desligar a câmera que balança.
+- **Opções:** desligar a música e a câmera que balança.
 - Controle, desafio do dia, ranking, oito conquistas com peças de avatar, tutorial, pausa, volume e limite diário
 
 **Ficou, por escolha do dono:** uma batida encerra a partida.

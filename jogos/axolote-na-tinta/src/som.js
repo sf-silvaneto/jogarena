@@ -8,7 +8,7 @@ const voiceLimit = 16
 export function createSound(makeMusic) {
   let volume = 1
   let ctx, out, mix, noise, windFilter, slideFilter, windGain, slideGain, bed, music
-  let enabled = true, paused = false, running = false, launchPending = false
+  let enabled = true, withMusic = true, paused = false, running = false, launchPending = false
   let lastS = 0, lastStep, lastJump = 0, lastLand = 0, lastHit
   let nextBed = 0, windLevel = 0, slideLevel = 0
   let nextFoot = 0, nextGem = 0
@@ -103,6 +103,12 @@ export function createSound(makeMusic) {
   function setVolume(v) {
     volume = v
     if (out) out.gain.value = v
+  }
+
+  /** So a musica: os outros sons continuam. */
+  function setMusic(value) {
+    withMusic = value
+    if (!value) music?.pause()
   }
 
   function pause() {
@@ -304,10 +310,10 @@ export function createSound(makeMusic) {
     if (newHit) impact(t,hit)
     if (landed || stepped && !run.jumpTime && slide<.82) foot(t,step,slide,landed)
     if (t>=nextBed) {
-      music?.update()
+      if (withMusic) music?.update()
       ambience(t,run.pace,slide,run.jumpTime>0)
     }
   }
 
-  return { setVolume, get muted() { return !enabled }, unlock, toggle, start, pause, jump, fire, gem, end, frame }
+  return { setVolume, setMusic, get muted() { return !enabled }, unlock, toggle, start, pause, jump, fire, gem, end, frame }
 }

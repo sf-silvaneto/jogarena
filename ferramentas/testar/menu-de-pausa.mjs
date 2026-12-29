@@ -22,6 +22,11 @@ export async function conferirVolume(p, exigir) {
   // O mouse andando escolhe; parado, um aviso que empurra a lista nao troca a escolha.
   const r = await p.locator('#sair').boundingBox(), x = r.x + 60; await p.mouse.move(x, r.y + 5); await p.mouse.move(x, r.y + 9); const foco = () => p.evaluate(() => document.activeElement.id); exigir(await foco() === 'sair', 'o mouse nao escolhe o item: ' + await foco());
   await p.focus('#continuar'); await p.evaluate(() => { document.getElementById('pausa-estado').style.marginTop = '60px'; }); await p.waitForTimeout(250); const ficou = await foco(); await p.evaluate(() => { document.getElementById('pausa-estado').style.marginTop = ''; }); exigir(ficou === 'continuar', 'o menu mudou de altura e a escolha pulou para ' + ficou);
+  // Onde ha musica, a chave dela desliga so a musica, guarda a escolha e nao mexe no volume.
+  if (await p.locator('#musica').count()) {
+    const musica = () => p.evaluate(() => [document.getElementById('musica').getAttribute('aria-pressed'), Object.keys(localStorage).filter(k => k.endsWith('.musica')).map(k => localStorage.getItem(k)).join(), document.getElementById('volume').value].join()), antes = await p.getAttribute('#musica', 'aria-pressed') === 'true', volume = await p.inputValue('#volume');
+    for (const quer of [!antes, antes]) { await p.click('#musica'); const v = await musica(); exigir(v === `${quer},${quer ? 'sim' : 'nao'},${volume}`, `a chave Musica nao ${quer ? 'liga' : 'desliga'}: ${v}`); }
+  }
   const b = await p.locator('#volume').boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await ver('50,50%,true,50,50,0', 'no meio da barra');
 }
 /** Na abertura: volume de 0 a 100%, com 50% para quem nunca mexeu, e o Esc usa a saida para a Jogarena. */
