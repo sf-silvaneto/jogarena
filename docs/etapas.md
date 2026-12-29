@@ -57,6 +57,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Décimo nono jogo: Pesca em Alto-Mar, no ar, só para computador (#256)
 - [x] Vigésimo jogo: Moto a Mil, no ar (#260)
 - [x] Vigésimo primeiro jogo: Monstro Guloso, no ar (#264)
+- [x] Moto a Mil mais leve, para não fechar sozinho no celular (#270)
 - [x] Página inicial: passar os jogos arrastando (#272)
 - [ ] Escolher com o dono o próximo jogo: acabaram os que já estavam liberados
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença

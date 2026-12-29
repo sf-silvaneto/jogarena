@@ -1,16 +1,44 @@
 import * as T from 'three'
+import {peso} from './arquivos.js'
 
 export const TAU = Math.PI*2
 export const vec = (a) => new T.Vector3(...a)
 export const color = c => new T.Color(c)
+// Depois que a imagem sobe para a placa, a copia da pagina nao serve mais. So para imagem que ninguem clona nem pinta de novo.
+export function soltarImagem(t){
+  if(peso.leve)t.onUpdate=()=>{
+    t.onUpdate=null
+    if(t.isDataTexture)t.image.data=null
+    else t.image.width=t.image.height=0
+  }
+}
+// No celular a imagem pintada no canvas sobe para a placa com metade da largura e da altura: sao dezenas de mapas de 1024 a 2560 pixels.
+export function resumir(t) {
+  if(!peso.leve)return t
+  const c=t.image,d=document.createElement('canvas')
+  d.width=Math.max(1,c.width>>1); d.height=Math.max(1,c.height>>1)
+  d.getContext('2d').drawImage(c,0,0,d.width,d.height)
+  // O Safari so devolve a memoria do canvas grande quando ele encolhe.
+  c.width=c.height=0
+  t.image=d
+  soltarImagem(t)
+  return t
+}
 export function canvasMap(w,h,paint,options) {
   const c=document.createElement('canvas')
   c.width=w; c.height=h
   paint(c.getContext('2d',options),w,h)
   const t=new T.CanvasTexture(c)
   t.colorSpace=T.SRGBColorSpace
-  t.anisotropy=8
+  t.anisotropy=peso.leve?4:8
+  // Com `manter`, quem chamou ainda pinta no canvas original e chama `resumir` no fim.
+  if(!options?.manter&&!options?.willReadFrequently)resumir(t)
   return t
+}
+// No celular a copia na memoria sai assim que o buffer sobe para a placa: sao centenas de megabytes sem uso.
+// So serve para o que nunca muda e que mais ninguem le depois de desenhado.
+export function soltar(attr){
+  if(attr&&peso.leve&&attr.usage===T.StaticDrawUsage)attr.onUpload(()=>{attr.array=null})
 }
 // Keep transforms and draw ranges independent, but upload repeated static
 // data only once. The key finds candidates. An exact comparison protects

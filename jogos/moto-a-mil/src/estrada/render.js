@@ -7,7 +7,7 @@ import {slip,ridingPose,GRID_TIME,HELMET_AT,onGridCamera} from './race.js'
 import {visibility} from './horizon.js'
 import {canopies} from './trees.js'
 import {screenGlass,residue} from './cowling.js'
-import {bikeShadows,cockpitShadow,riderLights} from './contact.js'
+import {bikeShadows,cockpitShadow,medirSombras,riderLights} from './contact.js'
 import {probeRange,sunFilter,cloudLight,survey,lightCourse} from './daylight.js'
 import { surroundings,controls,overStem,overTank,bodywork,skyDir,skyProjection,sunlight,shutter,shutterPath,probeShift } from './model.js'
 
@@ -117,6 +117,7 @@ export async function textures() {
 }
 
 export function cameraRig(canvas,maps) {
+  medirSombras()
   const renderer = new T.WebGLRenderer({ canvas, powerPreference:'high-performance' })
   // Da Jogarena: sem isto, o navegador para em cada um dos programas de imagem para procurar erro, e a abertura demora segundos a mais.
   renderer.debug.checkShaderErrors=false
@@ -195,7 +196,7 @@ export function cameraRig(canvas,maps) {
   scene.add(sky)
   const sun=new SunLight(0xffdfb1,sunlight)
   sun.castShadow=true
-  sun.shadow.mapSize.setScalar(peso.leve?1536:4096)
+  sun.shadow.mapSize.setScalar(peso.leve?1024:4096)
   sun.position.copy(skyDir)
   sun.shadow.camera.far=91
   sun.shadow.bias=-.000032

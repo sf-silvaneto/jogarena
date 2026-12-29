@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {peso} from './arquivos.js'
 import {skyDir,skyProjection} from './model.js'
 import {terrainDepth} from './contact.js'
 import {courseSurfaces} from './culling.js'
@@ -24,10 +25,14 @@ export const cloudLight=`
   vec2 surveyUV(vec3 p){
     return .5+((p.xz-toMap.xy)+toMap.zw)*mapScale;
   }
+  // The mobile map is half as wide. Keep the same filter in metres.
+  float mapLod(float lod){
+    return lod+log2(float(textureSize(lightField,0).x)/2048.);
+  }
   float sunshine(vec3 p){
     vec2 uv=surveyUV(p)-sunSlope*p.y*mapScale;
     vec2 edge=min(uv,1.-uv);
-    float cover=textureLod(lightField,uv,4.).g;
+    float cover=textureLod(lightField,uv,mapLod(4.)).g;
     return 1.-.816*cover*smoothstep(0.,.05,min(edge.x,edge.y));
   }
 `
@@ -37,14 +42,16 @@ export const cloudLight=`
 export function survey(renderer,sky){
   // Only the height and cloud colours survive a survey. The next survey
   // can reuse the depth tests while the previous colours are still live.
-  const skyDepth=new T.DepthTexture(2048,4096,T.UnsignedIntType)
+  // No celular os dois mapas tem metade da largura e da altura: o mesmo espaco em metros, em menos memoria de placa de video.
+  const metade=peso.leve?.5:1
+  const skyDepth=new T.DepthTexture(2048*metade,4096*metade,T.UnsignedIntType)
   const maps=Array.from({length:2},()=>{
-    const depthTexture=new T.DepthTexture(6144,3072,T.UnsignedIntType)
+    const depthTexture=new T.DepthTexture(6144*metade,3072*metade,T.UnsignedIntType)
     depthTexture.compareFunction=T.LessEqualCompare
     depthTexture.minFilter=depthTexture.magFilter=T.LinearFilter
     return {
-      land:new T.WebGLRenderTarget(6144,3072,{depthTexture,format:T.RedFormat}),
-      sky:new T.WebGLRenderTarget(2048,4096,{
+      land:new T.WebGLRenderTarget(6144*metade,3072*metade,{depthTexture,format:T.RedFormat}),
+      sky:new T.WebGLRenderTarget(2048*metade,4096*metade,{
         depthTexture:skyDepth,format:T.RGFormat,type:T.HalfFloatType,
         generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
       })
@@ -194,8 +201,8 @@ const skyVisibility=`
     vec2 sum=vec2(0.);
     for(int i=0;i<8;i++){
       vec2 stepUV=d*mapScale;
-      float nearH=textureLod(lightField,uv+stepUV*1.8,1.).r;
-      float farH=textureLod(lightField,uv+stepUV*5.6,2.25).r;
+      float nearH=textureLod(lightField,uv+stepUV*1.8,mapLod(1.)).r;
+      float farH=textureLod(lightField,uv+stepUV*5.6,mapLod(2.25)).r;
       float h=max(0.,max((nearH-p.y-.22)/1.8,(farH-p.y-.56)/5.6));
       float weight=max(0.,dot(n.xz,d)*1.72+n.y);
       // A sun-facing bank or frontage returns some of the blocked

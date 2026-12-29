@@ -64,10 +64,11 @@ export function terrainBounds(g,stride=terrainStride){
 // Long banks, walls and welded bike assemblies often cross several
 // reflection faces. Keep the original order, buffers and draw count.
 export function clipRange(mesh,visible,fixed=false,trim=null){
-  const g=mesh.geometry,index=g.index?.array,p=g.attributes.position
+  // So o tamanho: no celular a copia do indice sai da memoria depois de subir para a placa.
+  const g=mesh.geometry,total=g.index?.count,p=g.attributes.position
   if(mesh.isInstancedMesh||g.hasAttribute('joint'))return visible
   const stride=fixed?terrainStride:3*256
-  const split=index&&index.length>=stride*3&&p.usage===T.StaticDrawUsage
+  const split=total>=stride*3&&p.usage===T.StaticDrawUsage
   if(fixed&&!split)return visible
   if(!fixed&&!g.boundingBox)g.computeBoundingBox()
   const spans=[],blocks=g.userData.blocks??(split&&(g.userData.miudos??=terrainBounds(g,stride)))
@@ -87,7 +88,7 @@ export function clipRange(mesh,visible,fixed=false,trim=null){
     if(!fixed&&!view.intersectsBox(mesh.geometry.boundingBox))return false
     // A lower detail mesh shares the bounds but has a different index order.
     if(!split||mesh.geometry!==g)return true
-    const start=trim?.start??0,end=Math.min(index.length,trim?.end??Infinity)
+    const start=trim?.start??0,end=Math.min(total,trim?.end??Infinity)
     let first=Math.floor(start/stride)
     let last=Math.ceil(end/stride)-1
     while(first<=last&&!view.intersectsBox(spans[first]))first++
