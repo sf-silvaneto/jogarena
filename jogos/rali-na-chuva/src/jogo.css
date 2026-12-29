@@ -52,7 +52,7 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #toque b.aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
 :focus{outline:none}
 :focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
-@media(max-height:480px){#recado{top:calc(var(--c) + 104px);font-size:20px}#tempo{font-size:30px}#trilha{height:30vh}}
+@media(max-height:480px){#recado{top:calc(var(--c) + 114px);font-size:20px}#tempo{font-size:30px}#trilha{height:30vh}}
 @media(prefers-reduced-motion:reduce){#recado{transition:none}}
 /* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
 .sem-seta,.sem-seta *{cursor:none!important}

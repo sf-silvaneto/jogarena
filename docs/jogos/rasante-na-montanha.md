@@ -109,6 +109,7 @@ Em `jogos/rasante-na-montanha/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-28 | #276 | three.js 0.188: a luz dos flocos e folhas no ar e das plantas ganhou uma cópia que funciona no vértice (`luz-no-vertice.js`) |
 | 2026-12-27 | #228 | Imagem mais nítida no celular (775x1677 em tela de 390x844) e bordas suaves; a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-27 | #203 | Ajuda de direção mais fraca, aviso "Arraste para voar", aros no lugar das pipas e metas refeitas |
 | 2026-12-27 | #195 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

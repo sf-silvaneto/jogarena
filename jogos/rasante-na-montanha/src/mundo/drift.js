@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { hash, random, smooth, TAU } from './math.js'
+import { luzNoVertice } from './luz-no-vertice.js'
 import { height, groundAt, riverX, waterWidth } from './terrain.js'
 
 // Small flecks stay in world space. The vertex shader advances each trajectory
@@ -8,7 +9,7 @@ const FLAKE = 0, CRYSTAL = 1, SPINDRIFT = 2, SEED = 3, LEAF = 4
 const ICE = 5, BLADE = 6, GRIT = 7, SPRAY = 8, PUFF = 9
 const vertex = /* glsl */`
   #include <common>
-  #include <lights_pars_begin>
+  ${luzNoVertice}
   #include <logdepthbuf_pars_vertex>
   attribute vec4 source;    // Position and initial phase or birth time
   attribute vec4 travel;    // Velocity and lifetime

@@ -93,7 +93,7 @@ async function partida(nome, viewport, celular) {
 async function telas() {
   for (const [width, height] of [[320, 568], [844, 390], [568, 320]]) {
     const { p, fim } = await abrir({ width, height }, true, '&meta=3800'); exigir((await p.textContent('#texto')).includes(`mais de ${lerValor(ID, 3800)}`), 'o desafio nao mostra a meta'); await conferirTela(p, `${width}x${height} abertura`, TELA);
-    await p.tap('#jogar'); await passar(p, .2); await p.evaluate(() => { document.getElementById('pontos').textContent = '7890'; document.getElementById('recado').textContent = 'De volta à estrada: +3 segundos'; document.getElementById('recado').className = 'vivo'; }); await conferirTela(p, `${width}x${height}`, PAINEL); await p.screenshot({ path: join(fotos, `${ID}-tela-${width}.png`) }); await fim();
+    await p.tap('#jogar'); await passar(p, .2); await p.evaluate(() => { document.getElementById('pontos').textContent = '7890'; document.getElementById('recado').textContent = 'De volta à estrada: +3 segundos'; document.getElementById('recado').className = 'vivo'; /* a nota mais alta, com duas linhas */ const li = document.querySelector('#notas li'); if (!li) throw new Error('sem notas na largada'); [...li.childNodes].find(n => n.nodeType === 3).textContent = 'muito fechada'; }); await conferirTela(p, `${width}x${height}`, PAINEL); await p.screenshot({ path: join(fotos, `${ID}-tela-${width}.png`) }); await fim();
   }
   const { p, fim } = await abrir(EM_PE, true); await p.tap('#jogar'); await passar(p, .2); await p.setViewportSize({ width: 844, height: 390 }); await p.locator('#continuar').waitFor({ timeout: 8000 }).catch(() => { throw new Error('girar o celular nao pausou'); }); await fim();
   console.log(`ok  ${ID} em telas pequenas, e girar pausa`);
