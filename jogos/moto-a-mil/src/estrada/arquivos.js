@@ -14,7 +14,9 @@ export const sons={intake:admissao,breath:folego}
 // `semCena` so liga no teste sem placa de video: nada e desenhado, nem as sombras de contato das motos.
 // `semPlaca`: a placa e desenhada no processador (SwiftShader, llvmpipe). Abre em modo leve e sem a luz assada das motos, que levaria dezenas de segundos.
 export const peso={leve:false,minima:false,escala:1,semCena:false,semPlaca:false}
-export const imagem=nome=>imagens['../../assets/texturas/'+nome+(peso.minima?'-minima':peso.leve?'-leve':'')+'.webp']
+// O que passa perto da camera fica com 1024 tambem no celular.
+const PERTO=/^(asphalt_02|aerial_asphalt|road_damaged|mossy_stone_wall|grass_ground|leafy_grass)/
+export const imagem=nome=>imagens['../../assets/texturas/'+nome+(peso.minima&&!PERTO.test(nome)?'-minima':peso.leve?'-leve':'')+'.webp']
   ??imagens['../../assets/texturas/'+nome+(peso.leve?'-leve':'')+'.webp']??imagens['../../assets/texturas/'+nome+'.webp']
 
 // O ceu e o ambiente eram HDR de 22 MB. Aqui sao WebP com a raiz quadrada da luz, ate um teto, e voltam a ser luz linear.

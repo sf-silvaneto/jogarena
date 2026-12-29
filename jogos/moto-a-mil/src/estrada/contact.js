@@ -88,6 +88,8 @@ const atlas=new T.WebGLRenderTarget(lado,lado,{depthTexture:depth,format:T.RedFo
 export function medirSombras(){
   if(!peso.leve)return
   lado=2048
+  // Sao 4,9 metros de alcance: 16 bits dao menos de um decimo de milimetro.
+  depth.type=T.UnsignedShortType
   atlas.setSize(lado,lado)
   depth.image.width=depth.image.height=lado
 }

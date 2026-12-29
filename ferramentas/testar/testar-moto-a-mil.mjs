@@ -43,8 +43,8 @@ const pronto = p => p.waitForFunction(() => window.__jogo, null, { timeout: proc
 /** O piloto corre ate o fim, e o resultado abre. */
 const ate = async p => { await p.evaluate(() => __jogo.robo(400)); await passar(p, 3.2); };
 /** `cena` falso: tudo anda, mas nada e desenhado. Sem placa de video, como no GitHub, e sempre assim: um quadro levaria dez segundos. */
-async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true, cena = true } = {}) {
-  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); c.setDefaultTimeout(120000); if (antes) await c.addInitScript(antes);
+async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true, cena = true, densidade = 1 } = {}) {
+  const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, deviceScaleFactor: densidade, primeiraVez }); c.setDefaultTimeout(120000); if (antes) await c.addInitScript(antes);
   const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
   await p.goto(`${base}#${manual ? 'manual' : 'livre'}=1${cena && !process.env.SEM_GPU ? '' : '&sem-cena=1'}${hash}`); await pronto(p);
   return { p, fim: async () => { exigir(!erros.length, 'erros no console: ' + erros.join(' | ')); await c.close(); } };
@@ -91,6 +91,10 @@ async function partida(nome, viewport, celular) {
   await tocar('#jogar'); await p.waitForFunction(() => __jogo.estado().fase === 'jogo', null, { timeout: 60000 }); await passar(p, .1); e = await estado(p); exigir(e.fase === 'jogo' && !e.pontos && !e.segundos, 'jogar de novo nao zerou'); await fim(); console.log(`ok  ${ID} ${nome}`);
 }
 async function telas() {
+  { // No celular lento a imagem caia ate 195x422 pontos, um borrao que ficava guardado: nem o ultimo degrau pode ficar assim (#279).
+    const { p, fim } = await abrir(EM_PE, true, '', { densidade: 3, antes: () => { localStorage.setItem('moto-a-mil.nitidez', '5'); localStorage.setItem('moto-a-mil.imagem', '3'); } });
+    const [w, h] = await p.evaluate(() => { const c = document.getElementById('cena'); return [c.width, c.height]; }); exigir(w * h >= 6e5, `a imagem do celular lento fica borrada: ${w}x${h}`); await fim();
+  }
   for (const [width, height] of [[320, 568], [844, 390], [568, 320]]) {
     const { p, fim } = await abrir({ width, height }, true, '&meta=3800'); exigir((await p.textContent('#texto')).includes(`mais de ${lerValor(ID, 3800)}`), 'o desafio nao mostra a meta'); await conferirTela(p, `${width}x${height} abertura`, TELA);
     await p.tap('#jogar'); await p.waitForFunction(() => __jogo.estado().fase === 'jogo', null, { timeout: 60000 }); await p.evaluate(() => __jogo.robo(14)); await passar(p, .2); await p.evaluate(() => { document.getElementById('pontos').textContent = '7890'; document.getElementById('recado').textContent = 'Missão cumprida! Deixe 2 rivais para trás'; document.getElementById('recado').className = 'vivo'; }); await conferirTela(p, `${width}x${height}`, PAINEL); await p.screenshot({ path: join(fotos, `${ID}-tela-${width}.png`) }); await fim();

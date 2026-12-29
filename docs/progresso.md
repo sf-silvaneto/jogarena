@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-28 | #279 | [Moto a Mil](jogos/moto-a-mil.md) bem mais nítido no celular: o dobro de pontos na tela, bordas suaves e asfalto, muros e grama com mais detalhe. Em todos os jogos, o aparelho guarda os arquivos e a segunda visita não os confere de novo |
 | 2026-12-28 | #276 | O three.js, que desenha os jogos em 3D, foi atualizado da versão 0.187 para a 0.188. Drift no Lago e Rasante na Montanha precisaram de ajuste para continuar com a mesma imagem. Em Rali na Chuva, com o celular deitado, o aviso do meio da tela não encosta mais na nota da curva |
 | 2026-12-28 | #274 | A pausa de todos os jogos com música tem a chave Música, que cala só a música e deixa os outros sons. Entrou em Defenda o Fogo, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Robôs no Subsolo e Vida na Ilha. Os 21 jogos foram conferidos: volume e tela cheia estão em todos |
 | 2026-12-28 | #272 | Na página inicial, dá para passar os jogos arrastando: a arte grande vai ao próximo ou volta com o dedo ou o mouse, e a fileira de miniaturas corre com o mouse. As setas e os cliques continuam |

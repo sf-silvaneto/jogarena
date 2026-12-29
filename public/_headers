@@ -24,5 +24,6 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'
 
-/jogar/drift-no-lago/assets/*
+# O nome de cada arquivo muda quando o conteudo muda: o aparelho guarda e nao pergunta de novo.
+/jogar/:jogo/assets/*
   Cache-Control: public, max-age=31536000, immutable

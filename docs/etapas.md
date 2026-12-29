@@ -61,6 +61,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Página inicial: passar os jogos arrastando (#272)
 - [x] Chave Música na pausa dos oito jogos com música que não a tinham (#274)
 - [x] three.js atualizado para a versão 0.188 (#276)
+- [x] Moto a Mil nítido no celular, e arquivos dos jogos guardados no aparelho (#279)
+- [ ] Jogos mais leves sem mudar nada neles: tempo de abertura e fluidez, do mais pesado ao mais leve
 - [ ] Escolher com o dono o próximo jogo: acabaram os que já estavam liberados
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras
