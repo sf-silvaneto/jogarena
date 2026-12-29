@@ -14,7 +14,7 @@ import { Espaco } from '../Espaco';
 import { MaisPerto } from '../Conquistas';
 import { lerMundo } from '../../../jogos/comum/mundos';
 import { Mundos } from '../Mundos';
-import { daqui, marcaDosMundos, receberMundos, sincronizarMundos } from '../mundos-na-conta';
+import { daqui, marcaDosMundos, receberMundos, sincronizarMundos, useDuvidas } from '../mundos-na-conta';
 import { EditorAvatar } from '../EditorAvatar';
 import { useOutros } from '../outros-perfis';
 import { Perfis } from '../Perfis';
@@ -37,8 +37,7 @@ function descrever(p: Dados): string {
 /** Os três números e as saídas, logo no alto: o que a pessoa vem ver primeiro. */
 function Numeros({ p, aoSair }: { p: Dados | null; aoSair: () => void }) {
   const conquistas = useConquistas(), { fora } = useAjustes(), temConta = useTemConta();
-  // O total desconta as conquistas dos jogos que o dono desligou, como as cartas contadas abaixo já fazem.
-  const total = BICHOS.length + conquistas.filter(c => !c.jogo || !fora.includes(c.jogo)).length;
+  const total = BICHOS.length + conquistas.length;
   const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).filter(c => !fora.some(j => c.startsWith(`${j}-`))).length : 0, data = dia === null ? null : dataDe(dia), doMes = p && data ? contarMes(p.meses[data.chave] ?? 0, data.tamanho) : 0;
   return (
     <section className="resumo-do-progresso" id="resumo" aria-label="Resumo">
@@ -318,9 +317,9 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
 }
 
 export function Progresso() {
-  const p = useProgresso(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, temConta = useTemConta(), [vez, setVez] = useState(0), [querSair, setQuerSair] = useState(0);
+  const p = useProgresso(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, temConta = useTemConta(), duvidas = useDuvidas(), mundos = Object.values(duvidas).some(Boolean), [vez, setVez] = useState(0), [querSair, setQuerSair] = useState(0);
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
-  const atalhos: [string, string][] = [['#resumo', 'Resumo'], ['#avatar', 'Avatar e apelido'], ...(temConta ? [['#conta', 'Conta'] as [string, string]] : []), ['#codigo', 'Código'], ['#mundos', 'Ilha e pescaria'], ['#apagar', 'Apagar'], ['#perfis', 'Perfis']];
+  const atalhos: [string, string][] = [['#resumo', 'Resumo'], ['#avatar', 'Avatar e apelido'], ...(temConta ? [['#conta', 'Conta'] as [string, string]] : []), ['#codigo', 'Código'], ...(mundos ? [['#mundos', 'Ilha e pescaria'] as [string, string]] : []), ['#apagar', 'Apagar'], ['#perfis', 'Perfis']];
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>

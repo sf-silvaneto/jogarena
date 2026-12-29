@@ -6,7 +6,7 @@ export function Privacidade() {
     <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="29 de dezembro de 2026"
       texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
       resumo={[
-        { titulo: 'Só jogar', onde: 'so-jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Para nós vão só somas, sem saber de quem.' },
+        { titulo: 'Só jogar', onde: 'so-jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Para nós vão somas, sem saber de quem, a hora em que o desafio do dia começou e dados técnicos da conexão.' },
         { titulo: 'Entrar no ranking', onde: 'ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
         { titulo: 'Criar um código', onde: 'codigo', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
         { titulo: 'Entrar com Google', onde: 'conta', texto: 'É opcional. Guardamos o seu progresso, sem nome, e-mail nem foto. Você apaga a conta quando quiser.' },

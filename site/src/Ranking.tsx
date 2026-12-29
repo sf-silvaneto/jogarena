@@ -104,21 +104,22 @@ type Pronto = Extract<Estado, { fase: 'pronto' }>;
 function Quadro({ qual, estado, anterior, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; anterior: Pronto | null; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
   // Guardado como "dia:nome" quando a pessoa entra no ranking. O nome é de uma pessoa só.
   const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1), dia = useSementeDoDia();
-  const carregando = estado.fase === 'carregando', esmaecendo = carregando && !!anterior, mostrando = estado.fase === 'pronto' ? estado : esmaecendo ? anterior : null;
+  const carregando = estado.fase === 'carregando', esmaecendo = carregando && !!anterior?.dados.lista.length, mostrando = estado.fase === 'pronto' ? estado : esmaecendo ? anterior : null;
   return (
     <div>
       <div className="filtros" role="group" aria-label="Período do ranking">
         {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => mudar(p)}>{nome}</button>)}
       </div>
-      {dia !== null && <p className="intervalo">{intervalo(periodo, dia)}</p>}
-      {carregando && <p className="vazio" role="status">{esmaecendo ? 'Atualizando…' : 'Buscando o ranking...'}</p>}
+      {/* o aviso ocupa a linha das datas, para a lista não sair do lugar */}
+      {dia !== null && <p className="intervalo">{esmaecendo ? 'Atualizando…' : intervalo(periodo, dia)}</p>}
+      {carregando && !esmaecendo && <p className="vazio" role="status">Buscando o ranking...</p>}
       {estado.fase === 'falhou' && (
         <div role="alert">
           <p className="vazio">O ranking não carregou. Confira a internet ou tente daqui a pouco.</p>
           <button type="button" className="botao escuro" onClick={atualizar}>Tentar de novo</button>
         </div>
       )}
-      <p className="so-leitor" role="status">{estado.fase === 'pronto' ? (estado.dados.lista.length ? (estado.dados.mais ? 'Ranking carregado: os primeiros de uma lista maior.' : `Ranking carregado: ${estado.dados.lista.length} ${estado.dados.lista.length === 1 ? 'resultado' : 'resultados'}.`) : 'Ranking vazio.') : ''}</p>
+      <p className="so-leitor" role="status">{estado.fase === 'pronto' ? (estado.dados.lista.length ? (estado.dados.mais ? 'Ranking carregado: os primeiros de uma lista maior.' : `Ranking carregado: ${estado.dados.lista.length} ${estado.dados.lista.length === 1 ? 'resultado' : 'resultados'}.`) : 'Ranking vazio.') : esmaecendo ? 'Atualizando o ranking.' : ''}</p>
       <div aria-busy={carregando} className={esmaecendo ? 'placar-atualizando' : undefined}>
         {mostrando && (mostrando.dados.lista.length ? (
           <>
