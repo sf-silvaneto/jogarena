@@ -41,8 +41,8 @@ try {
   globalThis.fetch = async (u, o) => { envios++; troca = Object.fromEntries(new URLSearchParams(o.body)); return muda.status ? new Response('{}', { status: muda.status }) : Response.json({ id_token: `x.${Buffer.from(JSON.stringify({ iss: 'https://accounts.google.com', aud: 'id', sub, nonce: troca.code, exp: Date.now() / 1000 + 60, ...muda })).toString('base64url')}.x` }); };
   const pedir = async (f, metodo, caminho, { corpo, cookie = '', cab = {}, e = env } = {}) => f({ env: e, request: new Request(base + caminho, { method: metodo, headers: { cookie, 'cf-connecting-ip': '1.1.1.1', ...(metodo === 'GET' ? {} : { 'content-type': 'application/json' }), ...cab }, body: metodo === 'GET' ? undefined : JSON.stringify(corpo ?? {}) }) });
   const cookies = r => Object.fromEntries(r.headers.getSetCookie().map(c => [c.split('=')[0], c.split(';')[0]]));
-  async function ida() { const r = await pedir(C.entrar, 'GET', '/api/conta/entrar'); return { q: new URL(r.headers.get('location')).searchParams, r, cookie: cookies(r)['__Host-jogarena-ida'] }; }
-  async function entrar(s = '111') { sub = s; const { q, cookie } = await ida(), r = await pedir(C.voltar, 'GET', `/api/conta/volta?state=${q.get('state')}&code=${q.get('nonce')}`, { cookie }); return { r, cookie: cookies(r)['__Host-jogarena'], ida: cookie, q }; }
+  async function ida(op = '') { const r = await pedir(C.entrar, 'GET', '/api/conta/entrar' + op); return { q: new URL(r.headers.get('location')).searchParams, r, cookie: cookies(r)['__Host-jogarena-ida'] }; }
+  async function entrar(s = '111', op) { sub = s; const { q, cookie } = await ida(op), r = await pedir(C.voltar, 'GET', `/api/conta/volta?state=${q.get('state')}&code=${q.get('nonce')}`, { cookie }); return { r, cookie: cookies(r)['__Host-jogarena'], ida: cookie, q }; }
   for (const e of [{}, { BANCO: banco }, { ...env, CONTAS: 'nao' }, { ...env, GOOGLE_SEGREDO: '' }]) for (const [f, m] of [[C.verConta, 'GET'], [C.entrar, 'GET'], [C.voltar, 'GET'], [C.salvarConta, 'PUT']]) { const d = await (await pedir(f, m, '/api/conta', { e })).json(); exigir(d.ligado === false && !d.entrou, 'o login abriu sem estar ligado'); }
   const i = await ida(); exigir(i.r.status === 303 && i.q.get('scope') === 'openid' && i.q.get('code_challenge_method') === 'S256' && i.q.get('redirect_uri') === `${base}/api/conta/volta`, 'ida ao Google errada: so pode pedir openid');
   const l = await entrar(), sc = l.r.headers.getSetCookie().find(c => c.startsWith('__Host-jogarena='));
@@ -67,6 +67,9 @@ try {
   const n = async t => (await banco.prepare(`SELECT COUNT(*) n FROM ${t}`).first()).n; exigir((await n('contas')) === 1 && (await n('sessoes')) === 1, 'sobraram dados da conta apagada');
   // Sessao vence em 90 dias; conta parada some depois de um ano.
   const t0 = relogio(); Date.now = () => t0 + 91 * 86400000; exigir((await salvar(outro.cookie, a)).status === 401, 'a sessao nao venceu');
+  // Em aparelho emprestado, vence em 4 horas e o cookie some com o navegador.
+  Date.now = relogio; const emp = await entrar('333', '?emprestado=1'), ce = emp.r.headers.getSetCookie().find(c => c.startsWith('__Host-jogarena=')), t1 = relogio();
+  exigir(!ce.includes('Max-Age') && sc.includes('Max-Age=7776000') && (await salvar(emp.cookie, a)).status === 200, `cookie do aparelho emprestado errado: ${ce}`); Date.now = () => t1 + 4 * 3600000 + 5000; exigir((await salvar(emp.cookie, a)).status === 401, 'a entrada em aparelho emprestado nao venceu');
   Date.now = () => t0 + 367 * 86400000; await ida(); exigir((await n('contas')) === 0 && (await n('sessoes')) === 0, 'a conta parada nao foi apagada'); Date.now = relogio; globalThis.fetch = real;
   console.log('ok  progresso, codigo e login');
 } catch (e) { console.error('FALHOU: progresso:', e.message); process.exitCode = 1; }

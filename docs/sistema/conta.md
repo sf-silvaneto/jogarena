@@ -39,7 +39,7 @@ O `BANCO` também precisa estar ligado ([ranking.md](ranking.md)). Depois, em **
 
 | Endereço | O que faz |
 | --- | --- |
-| `GET /api/conta/entrar` | Leva à tela do Google |
+| `GET /api/conta/entrar` | Leva à tela do Google. Com `?emprestado=1`, a sessão será curta |
 | `GET /api/conta/volta` | Confere a resposta do Google e abre a sessão |
 | `GET /api/conta` | Diz se o login está aberto e se a pessoa entrou |
 | `PUT /api/conta` | Recebe o progresso, junta com o guardado e devolve o resultado |
@@ -48,7 +48,7 @@ O `BANCO` também precisa estar ligado ([ranking.md](ranking.md)). Depois, em **
 
 - **Regras do progresso:** `jogos/comum/progresso.ts`, usado pelo site e pelo servidor. Juntar fica com o melhor recorde, soma as cartas e vale a lista de favoritos mexida por último. O teto do recorde de cada jogo vem de `jogos/cadastro.ts`.
 - **Quando salva:** ao abrir qualquer página do site, ao voltar de um jogo e ao mudar um favorito. O jogo em si não salva na conta: quem fecha a aba no meio salva na próxima visita.
-- **Dados:** só o número do Google, embaralhado, o progresso e o último dia de uso. Sem nome, e-mail ou foto. Sessão de 90 dias; conta parada por um ano é apagada.
+- **Dados:** só o número do Google, embaralhado, o progresso e o último dia de uso. Sem nome, e-mail ou foto. Sessão de 90 dias, ou de 4 horas em aparelho emprestado; conta parada por um ano é apagada.
 - **Fora da conta:** o limite e o tempo de jogo, que são um combinado do aparelho, e o ranking.
 - **Perfis:** com a conta aberta, não dá para trocar de perfil, porque ela juntaria o progresso de duas pessoas.
 - **Trapaça:** o progresso vem do aparelho, então dá para inventar um recorde. Ele só aparece para a própria pessoa. Não use esses números em ranking.

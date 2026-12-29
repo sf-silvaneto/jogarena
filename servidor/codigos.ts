@@ -1,4 +1,4 @@
-// Código curto para levar o progresso a outro aparelho, sem conta. Vale por um dia e depois some do banco.
+// Código curto para levar o progresso a outro aparelho, sem conta. Vale por um dia e uma vez só: quem abre leva, e ele some do banco.
 import { limpar, vazio, type Progresso } from '../jogos/comum/progresso.ts';
 import { atender, Falha, lerCorpo, limitar, responder } from './ranking.ts';
 
@@ -33,7 +33,7 @@ export const abrirCodigo = atender({ ligado: false } satisfies RespostaCodigo, a
   const agora = Date.now(), codigo = arrumar((await lerCorpo(request)).codigo);
   // Conta antes de procurar: é o que impede alguém de testar códigos até achar um.
   await limitar(banco, request, 'abrirCodigo', agora);
-  const r = /^[2-9A-Z]{6}$/.test(codigo) ? await banco.prepare('SELECT progresso FROM codigos WHERE codigo = ? AND ate > ?').bind(codigo, agora).first<{ progresso: string }>() : null;
-  if (!r) throw new Falha(404, 'codigo', 'Código não encontrado. Confira as letras ou crie outro: ele vale por um dia.');
+  const r = /^[2-9A-Z]{6}$/.test(codigo) ? await banco.prepare('DELETE FROM codigos WHERE codigo = ? AND ate > ? RETURNING progresso').bind(codigo, agora).first<{ progresso: string }>() : null;
+  if (!r) throw new Falha(404, 'codigo', 'Código não encontrado. Confira as letras ou crie outro: ele vale por um dia e só funciona uma vez.');
   return responder({ ligado: true, progresso: limpar(JSON.parse(r.progresso)) } satisfies RespostaCodigo);
 });

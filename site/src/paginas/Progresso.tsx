@@ -10,6 +10,7 @@ import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, us
 import { Avatar, useMeuAvatar } from '../Avatar';
 import { useGuardado, useSementeDoDia } from '../desafio';
 import { Conforto } from '../Conforto';
+import { Espaco } from '../Espaco';
 import { MaisPerto } from '../Conquistas';
 import { EditorAvatar } from '../EditorAvatar';
 import { Perfis } from '../Perfis';
@@ -68,7 +69,7 @@ const avisos: Record<Situacao, string> = {
 const chegadas: Record<string, string> = { nao: 'Você voltou sem entrar. Nada mudou.', erro: 'Não deu para entrar com o Google. Tente de novo.' };
 
 function Conta() {
-  const [conta, setConta] = useConta(), [situacao, setSituacao] = useState<Situacao>('parado'), [recado, setRecado] = useState(''), [passo, setPasso] = useState<'' | 'sair' | 'apagar'>('');
+  const [conta, setConta] = useConta(), [situacao, setSituacao] = useState<Situacao>('parado'), [recado, setRecado] = useState(''), [passo, setPasso] = useState<'' | 'sair' | 'apagar'>(''), [emprestado, setEmprestado] = useState(false);
   const entrou = conta?.entrou ?? false;
   useEffect(() => {
     const veio = /entrou=(\w+)/.exec(location.hash)?.[1];
@@ -103,6 +104,7 @@ function Conta() {
       {entrou ? (
         <>
           <p><strong>Entre com o mesmo Google</strong> no celular e no computador. Recordes, cartas, favoritos e avatar ficam iguais nos dois.</p>
+          <p className="miudo">Aparelho da escola ou de outra pessoa? Ao terminar, toque em Sair e escolha “É de outro”.</p>
           <Recado texto={avisos[situacao]} tom={situacao === 'falhou' || situacao === 'saiu' ? 'erro' : situacao === 'salvo' ? 'certo' : 'neutro'} />
           {passo === '' && (
             <div className="acoes">
@@ -134,11 +136,13 @@ function Conta() {
         <>
           <p>Jogar continua sem precisar de conta. Entrando, seus recordes, cartas, favoritos e avatar aparecem em qualquer aparelho.</p>
           <p className="acoes">
-            <a className="google" href="/api/conta/entrar">
+            <a className="google" href={emprestado ? '/api/conta/entrar?emprestado=1' : '/api/conta/entrar'}>
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z" /><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z" /><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z" /><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z" /></svg>
               Continuar com Google
             </a>
           </p>
+          <label className="marcar"><input type="checkbox" checked={emprestado} onChange={e => setEmprestado(e.target.checked)} /> Este aparelho é da escola ou de outra pessoa</label>
+          {emprestado && <p className="miudo">A entrada vale por até 4 horas ou até fechar o navegador. Ao terminar, toque em Sair e escolha “É de outro”, para o seu progresso não ficar aqui.</p>}
           <p className="miudo">O Google só nos diz que é você: não recebemos seu nome, e-mail nem foto. Tem menos de 16 anos? Entre junto com um responsável. <a href="/privacidade/#conta">O que fica guardado</a></p>
         </>
       )}
@@ -172,20 +176,20 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia, pode ser usado mais de uma vez nesse prazo e serve também para trocar de navegador. É para você mudar de aparelho, e não para dar a outra pessoa: ele leva tudo o que é deste perfil. O limite de tempo, o som e o tema não vão junto.</p>
+      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto.</p>
       <div role="status">
         {vale && (
           <>
             <p className="codigo-curto" translate="no" aria-label={[...vale.codigo].join(' ')}>{vale.codigo.slice(0, 3)} {vale.codigo.slice(3)}</p>
-            <p>Vale até {new Date(vale.ate).toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}. Só passe para quem pode ver o seu progresso.</p>
+            <p>Vale até {new Date(vale.ate).toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}, uma vez só. Quem abrir copia este perfil inteiro.</p>
           </>
         )}
       </div>
       <p className="acoes">
         {vale ? (
           <>
-            <a className="botao" href={`https://wa.me/?text=${encodeURIComponent(`Meu código da Jogarena: ${vale.codigo}. Abra no outro aparelho: ${location.origin}/progresso/#codigo=${vale.codigo}`)}`} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
-            <button type="button" className="simples" onClick={() => void copiar(vale.codigo, 'Código copiado.')}>Copiar</button>
+            <button type="button" className="botao" onClick={() => void copiar(vale.codigo, 'Código copiado.')}>Copiar código</button>
+            <button type="button" className="simples" onClick={() => void copiar(`${location.origin}/progresso/#codigo=${vale.codigo}`, 'Link copiado. Abra só no outro aparelho: ele funciona uma vez.')}>Copiar link</button>
           </>
         ) : <button type="button" className="botao" disabled={ocupado} aria-disabled={segura > 0} onClick={() => void criar()}>{ocupado ? 'Criando…' : segura ? `Novo código em ${segura} s` : 'Criar código'}</button>}
       </p>
@@ -211,11 +215,12 @@ function Codigo({ p }: { p: Dados | null }) {
     return () => window.removeEventListener('hashchange', abrir);
   }, []);
   useEffect(() => {
-    if (!pequeno) return;
+    // O código some do servidor ao abrir: o que já chegou não é pedido de novo.
+    if (!pequeno || achado?.codigo === pequeno) return;
     let vale = true;
     pedirCodigo('/api/codigo/abrir', { codigo: pequeno }).then(d => { if (vale) setAchado({ codigo: pequeno, p: limpar(d.progresso) }); }, e => { if (vale) setAchado({ codigo: pequeno, erro: motivo(e) }); });
     return () => { vale = false; };
-  }, [pequeno]);
+  }, [pequeno, achado]);
   return (
     <section className="cartao" aria-labelledby="codigo">
       <h2 id="codigo"><Realce texto="Leve por código, *sem conta*" /></h2>
@@ -232,7 +237,7 @@ function Codigo({ p }: { p: Dados | null }) {
           <div role="status">
             {pequeno && !busca && <p>Procurando…</p>}
             {busca?.erro && <Recado texto={busca.erro} tom="erro" />}
-            {chegou && !vazio(chegou) && <p><Par nome="Este código traz">{descrever(chegou)}.</Par> Dos dois, fica o melhor resultado.</p>}
+            {chegou && !vazio(chegou) && <p><Par nome="Este código traz">{descrever(chegou)}.</Par> Dos dois, fica o melhor resultado.{pequeno && ' Junte agora: este código já foi usado e não abre de novo.'}</p>}
             {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números. A cópia de reserva precisa estar inteira.</p>}
             {aviso && <Recado texto={aviso} />}
           </div>
@@ -243,10 +248,17 @@ function Codigo({ p }: { p: Dados | null }) {
   );
 }
 
-function Apagar() {
+/** Um botão só para tudo: o perfil, os pontos do ranking e, para quem entrou, a conta. */
+function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
   const temConta = useTemConta(), [perguntar, setPerguntar] = useState(false), [ocupado, setOcupado] = useState(false), [recado, setRecado] = useState('');
   async function apagar() {
     setOcupado(true);
+    // A conta vai primeiro: aberta, ela traria tudo de volta.
+    if (temConta) {
+      const r = await chamar('DELETE').catch(() => null);
+      if (!r?.ok) { setOcupado(false); setPerguntar(false); setRecado(r?.status === 401 ? 'Sua entrada venceu, e a conta não foi apagada. Entre de novo e repita.' : 'A conta não foi apagada agora, então nada mudou. Tente de novo daqui a pouco.'); return; }
+      esquecerConta(); aoApagarConta();
+    }
     // Quem entrou no ranking: tira os pontos do servidor antes de perder o código que permite tirar.
     let jogador = '', saiuDoRanking = true;
     try { jogador = localStorage.getItem('jogarena.jogador') ?? ''; } catch { /* nada guardado */ }
@@ -265,25 +277,25 @@ function Apagar() {
   return (
     <section className="cartao" aria-labelledby="apagar">
       <h2 id="apagar"><Realce texto="Apagar *o que é deste perfil*" /></h2>
-      <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema a pista que você desenhou e os arquivos de jogo guardados neste navegador. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
-      <p className="miudo">Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. Quem usa este navegador pode ver e apagar tudo, porque não há senha. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
-      {temConta ? <p>Você está com a conta aberta, que traria tudo de volta. Saia dela primeiro, em <a href="#conta">Sua conta</a>.</p>
-        : perguntar ? (
+      <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema, a pista que você desenhou e os arquivos de jogo guardados neste navegador. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
+      {temConta && <p><strong>A sua conta também é apagada,</strong> em todos os aparelhos. Para manter a conta e limpar só este aparelho, use Sair, em <a href="#conta">Sua conta</a>.</p>}
+      <p className="miudo">Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. Quem usa este navegador pode ver e apagar tudo, porque os perfis não têm senha. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
+      {perguntar ? (
           <div className="pergunta" role="group" aria-label="Apagar o que é deste perfil">
-            <p>Apagar tudo? Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
+            <p>{temConta ? 'Apagar o perfil, a conta e os pontos do ranking?' : 'Apagar tudo?'} Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
             <div className="acoes">
               <button type="button" className="botao" disabled={ocupado} onClick={() => void apagar()}>Sim, apagar tudo</button>
               <button type="button" className="simples" disabled={ocupado} autoFocus onClick={() => setPerguntar(false)}>Cancelar</button>
             </div>
           </div>
-        ) : <p className="acoes"><button type="button" className="botao escuro" onClick={() => { setRecado(''); setPerguntar(true); }}>Apagar tudo</button></p>}
-      <Recado texto={recado} tom={recado.includes('não saíram agora') ? 'erro' : undefined} />
+        ) : <p className="acoes"><button type="button" className="botao escuro" onClick={() => { setRecado(''); setPerguntar(true); }}>{temConta ? 'Apagar tudo, com a conta' : 'Apagar tudo'}</button></p>}
+      <Recado texto={recado} tom={/não (saíram|foi apagada)/.test(recado) ? 'erro' : undefined} />
     </section>
   );
 }
 
 export function Progresso() {
-  const p = useProgresso(), avatar = useMeuAvatar(), nome = useGuardado('jogarena.nome');
+  const p = useProgresso(), avatar = useMeuAvatar(), nome = useGuardado('jogarena.nome'), [vez, setVez] = useState(0);
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
   return (
     <Moldura atual="progresso">
@@ -291,11 +303,12 @@ export function Progresso() {
         <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu perfil, seus recordes e suas cartas.</> : 'Aqui ficam seu perfil, seus recordes e suas cartas.'} arte={<Avatar valor={avatar} tamanho={150} />} />
         <EditorAvatar />
         <Perfis />
-        <Conta />
+        <Conta key={vez} />
         <Resumo p={p} />
         <Conforto />
         <Codigo p={p} />
-        <Apagar />
+        <Espaco />
+        <Apagar aoApagarConta={() => setVez(v => v + 1)} />
       </main>
     </Moldura>
   );

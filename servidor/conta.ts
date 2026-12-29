@@ -5,10 +5,11 @@ import type { Banco } from './banco.ts';
 import { atender, codigoNovo, diaDeHoje, Falha, lerCorpo, limitar, responder, resumo, type Contexto } from './ranking.ts';
 
 export interface RespostaConta { ligado: boolean; entrou: boolean; progresso?: Progresso }
-const SESSAO = '__Host-jogarena', IDA = '__Host-jogarena-ida', DIAS_DE_SESSAO = 90;
+const SESSAO = '__Host-jogarena', IDA = '__Host-jogarena-ida', DIAS_DE_SESSAO = 90, HORAS_EM_EMPRESTADO = 4;
 const fechada = { ligado: false, entrou: false } satisfies RespostaConta;
 
-const biscoito = (nome: string, valor: string, segundos: number) => `${nome}=${valor}; Path=/; Max-Age=${segundos}; Secure; HttpOnly; SameSite=Lax`;
+/** Sem o prazo, o cookie some quando o navegador fecha. */
+const biscoito = (nome: string, valor: string, segundos?: number) => `${nome}=${valor}; Path=/; ${segundos === undefined ? '' : `Max-Age=${segundos}; `}Secure; HttpOnly; SameSite=Lax`;
 const lerBiscoito = (r: Request, nome: string) => r.headers.get('cookie')?.split(/;\s*/).find(c => c.startsWith(nome + '='))?.slice(nome.length + 1) ?? '';
 function irPara(endereco: string, ...biscoitos: string[]): Response {
   const headers = new Headers({ location: endereco, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' });
@@ -31,7 +32,7 @@ export const entrar = atender(fechada, async ({ request, env }, banco) => {
   const estado = codigoNovo(), nonce = codigoNovo(), segredo = codigoNovo() + codigoNovo();
   const desafio = base64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(segredo)));
   const q = new URLSearchParams({ client_id: env.GOOGLE_ID!, redirect_uri: volta(request), response_type: 'code', scope: 'openid', state: estado, nonce, code_challenge: desafio, code_challenge_method: 'S256', prompt: 'select_account' });
-  return irPara(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, biscoito(IDA, `${estado}.${nonce}.${segredo}`, 600));
+  return irPara(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, biscoito(IDA, `${estado}.${nonce}.${segredo}${new URL(request.url).searchParams.get('emprestado') === '1' ? '.emprestado' : ''}`, 600));
 }, { chave: 'CONTAS' });
 
 /** O número da pessoa no Google. O id_token vem direto do Google, por conexão segura, então basta conferir para quem e quando foi feito. */
@@ -49,18 +50,19 @@ async function confirmar({ request, env }: Contexto, codigo: string, nonce: stri
 }
 export const voltar = atender(fechada, async (c, banco) => {
   const { request } = c, q = new URL(request.url).searchParams, agora = Date.now(), dia = diaDeHoje(agora), limparIda = biscoito(IDA, '', 0);
-  const [estado, nonce, segredo] = lerBiscoito(request, IDA).split('.'), codigo = q.get('code');
+  const [estado, nonce, segredo, emprestado] = lerBiscoito(request, IDA).split('.'), codigo = q.get('code');
   if (!estado || !nonce || !segredo || q.get('state') !== estado) return irPara('/progresso/#entrou=erro', limparIda);
   if (!codigo) return irPara('/progresso/#entrou=nao', limparIda); // a pessoa desistiu na tela do Google
   let conta: string;
   try { conta = await resumo(`google|${await confirmar(c, codigo, nonce, segredo)}`); }
   catch (e) { console.error('entrar:', e instanceof Error ? e.message : e); return irPara('/progresso/#entrou=erro', limparIda); }
-  const token = codigoNovo();
+  // Aparelho emprestado ou da escola: a entrada vence em poucas horas, e o cookie some ao fechar o navegador.
+  const token = codigoNovo(), segundos = emprestado ? HORAS_EM_EMPRESTADO * 3600 : DIAS_DE_SESSAO * 86_400;
   await banco.batch([
     banco.prepare("INSERT INTO contas (id, progresso, vista) VALUES (?, '{}', ?) ON CONFLICT (id) DO UPDATE SET vista = excluded.vista").bind(conta, dia),
-    banco.prepare('INSERT INTO sessoes (chave, conta, validade) VALUES (?, ?, ?)').bind(await resumo(`sessao|${token}`), conta, agora + DIAS_DE_SESSAO * 86_400_000),
+    banco.prepare('INSERT INTO sessoes (chave, conta, validade) VALUES (?, ?, ?)').bind(await resumo(`sessao|${token}`), conta, agora + segundos * 1000),
   ]);
-  return irPara('/progresso/#entrou=sim', limparIda, biscoito(SESSAO, token, DIAS_DE_SESSAO * 86_400));
+  return irPara('/progresso/#entrou=sim', limparIda, biscoito(SESSAO, token, emprestado ? undefined : segundos));
 }, { chave: 'CONTAS' });
 
 export const verConta = atender(fechada, async ({ request }, banco) => responder({ ligado: true, entrou: !!(await quem(request, banco, Date.now())) } satisfies RespostaConta), { chave: 'CONTAS' });

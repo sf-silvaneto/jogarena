@@ -75,10 +75,12 @@ try {
   { const eu = { recordes: { 'defenda-o-fogo': 12 }, cartas: { onca: diaDeHoje(agora) } }, c = await pedir(criarCodigo, { progresso: eu }, soBanco);
     exigir(c.status === 201 && /^[2-9A-Z]{6}$/.test(c.codigo), 'codigo errado: ' + JSON.stringify(c));
     const x = await pedir(abrirCodigo, { codigo: c.codigo.slice(0, 3).toLowerCase() + ' ' + c.codigo.slice(3) }, soBanco); exigir(x.progresso.recordes['defenda-o-fogo'] === 12 && x.progresso.cartas.onca, 'o codigo nao trouxe o progresso');
+    exigir((await pedir(abrirCodigo, { codigo: c.codigo }, soBanco)).status === 404, 'o codigo abriu duas vezes');
+    const d = await pedir(criarCodigo, { progresso: eu }, soBanco);
     exigir((await pedir(criarCodigo, { progresso: {} }, soBanco)).status === 400 && (await pedir(criarCodigo, {}, { env: {} })).ligado === false && (await pedir(abrirCodigo, {}, { env: {} })).ligado === false, 'codigo vazio ou sem banco');
     for (const t of ['ZZZZZZ', '', null, "' OR 1=1", 'x'.repeat(50)]) exigir((await pedir(abrirCodigo, { codigo: t }, soBanco)).status === 404, 'abriu um codigo inventado');
     let u; for (let i = 0; i < 61; i++) u = await pedir(abrirCodigo, { codigo: 'ZZZZZZ' }, { ...soBanco, ip: '9.9.9.9' }); exigir(u.status === 429, 'deu para chutar codigos sem limite');
-    seg(86401); exigir((await pedir(abrirCodigo, { codigo: c.codigo }, soBanco)).status === 404, 'o codigo nao venceu'); exigir((await soBanco.env.BANCO.prepare('SELECT COUNT(*) n FROM codigos').first()).n === 0, 'o codigo vencido continuou no banco'); }
+    seg(86401); exigir((await pedir(abrirCodigo, { codigo: d.codigo }, soBanco)).status === 404, 'o codigo nao venceu'); exigir((await soBanco.env.BANCO.prepare('SELECT COUNT(*) n FROM codigos').first()).n === 0, 'o codigo vencido continuou no banco'); }
   // Avatar e nome: aparecem na lista, trocam sem melhorar a onda, e o que nao existe vira o inicial. Apagar tira os dois.
   { const antes = banco; banco = abrirBanco(); const env = { BANCO: banco, RANKING: 'ligado' }, eu = 'a'.repeat(32), um = async (apelido, avatar, onda) => { const { partida } = await pedir(comecarPartida, { semente: diaDeHoje(agora) }, { env }); seg(60); return pedir(enviarPontos, { partida, jogador: eu, apelido, onda, avatar }, { env }); }, lista = async () => (await pedir(verRanking, null, { method: 'GET', env, url: '?lista=defenda-o-fogo' })).lista;
     await um('Tatu Bom', 'onca.mar.coroa.ouro', 6); let l = await lista(); exigir(l[0].avatar === 'onca.mar.coroa.ouro', `avatar fora da lista: ${JSON.stringify(l)}`);
