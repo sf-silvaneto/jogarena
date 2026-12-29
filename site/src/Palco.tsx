@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
 import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
 import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
+import { useArrastarFileira, useArrastarParaPassar } from './arrastar';
 import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { AvisoDeFavorito, Coracao, useDeslizar } from './Favoritos';
@@ -137,6 +138,9 @@ export function Palco() {
     // Em tela pequena as miniaturas ficam embaixo: se o nome do jogo já saiu da tela, volta a ele.
     if ((palco.current?.querySelector('h2')?.getBoundingClientRect().top ?? 0) < 0) palco.current?.scrollIntoView({ block: 'start' });
   };
+  // Arrastar a arte grande passa de jogo, na ordem da fileira, e do último volta ao primeiro.
+  useArrastarFileira(tira);
+  useArrastarParaPassar(palco, lado => { const j = elenco[(elenco.findIndex(p => p.id === jogo.id) + lado + elenco.length) % elenco.length]; if (j) trocar(j); });
   return (
     <>
       <section className="palco" id="desafio" data-jogo={jogo.id} aria-label="Desafio do dia" ref={palco}>

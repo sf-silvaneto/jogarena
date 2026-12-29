@@ -65,6 +65,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `Moldura.tsx`, `site.css` | Topo, rodapé, alto das páginas de dentro e estilo |
 | `Regras.tsx` | Desenho comum de Sobre, Contato, Denúncias, Termos e Privacidade |
 | `Palco.tsx` | O jogo em tela cheia da página inicial e as miniaturas que o trocam |
+| `arrastar.ts` | Arrastar para passar os jogos: a fileira corre com o mouse, e a arte grande passa de jogo com o dedo ou o mouse |
 | `Chamada.tsx` | O alto e o fim da página de cada jogo, com o desafio em destaque, e o que oferecer no celular quando o jogo só abre no computador |
 | `DesafioDoDia.tsx` | A carta de hoje, os próximos bichos e o fim da página |
 | `Logo.tsx` | O logo desenhado |
