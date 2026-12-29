@@ -25,7 +25,7 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['O que conta para a meta?', 'Cada pescador que chega ao farol vale 1. Quem for levado por outro barco não conta.'],
     ['Quanto tempo um bote espera?', 'De 55 a 80 segundos. Nos últimos 15, a placa dele ganha borda branca e a palavra “Corre!”. Quando o seu barco enche, a placa Farol ganha a palavra “Cheio!”. A placa do farol tem o nome Farol; as dos botes mostram quantas pessoas esperam.'],
     ['No celular o barco anda sozinho. Vale igual?', 'Vale: a meta e o ranking são os mesmos em todos os aparelhos.'],
-    ['Dá para tirar os relâmpagos antes de jogar?', 'Dá. Em Meu progresso, “Menos movimento e luzes” vale para todos os jogos. Cada perfil guarda a sua escolha.'],
+    ['Dá para tirar os relâmpagos antes de jogar?', 'Dá. Em Meu progresso, “Menos movimento e luzes” vale para todos os jogos.'],
   ],
   'desenhe-e-corra': [
     ['Preciso de mouse?', 'Não. No celular, desenhe com o dedo. No computador, o mouse é mais fácil; no painel de toque do notebook, desenhe devagar ou escolha uma pista pronta.'],

@@ -53,7 +53,7 @@ O `BANCO` também precisa estar ligado ([ranking.md](ranking.md)). Depois, em **
 - **Quando salva:** ao abrir qualquer página do site, ao voltar de um jogo e ao mudar um favorito. O jogo em si não salva na conta: quem fecha a aba no meio salva na próxima visita.
 - **Dados:** só o número do Google, embaralhado, o progresso e o último dia de uso. A ilha leva os nomes que a pessoa escreveu nela. O Google não nos dá nome, e-mail ou foto. Sessão de 90 dias, ou de 4 horas em aparelho emprestado; conta parada por um ano é apagada.
 - **Fora da conta:** o limite e o tempo de jogo, que são um combinado do aparelho, e o ranking.
-- **Perfis:** com a conta aberta, não dá para trocar de perfil, porque ela juntaria o progresso de duas pessoas.
+- **Perfis:** quem joga sozinho não vê nada sobre eles; só a pergunta no fim de Meu progresso. Com a conta aberta, não dá para trocar de perfil, porque ela juntaria o progresso de duas pessoas.
 - **Trapaça:** o progresso vem do aparelho, então dá para inventar um recorde. Ele só aparece para a própria pessoa. Vale o mesmo para as moedas da ilha e da pescaria, que não entram em ranking, carta nem gincana. Não use esses números em ranking.
 
 ## Testar

@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #314 | Meu progresso ficou mais simples: quem joga sozinho não vê mais nada sobre perfis. No fim da página, "Mais alguém joga neste aparelho?" abre a parte de criar outro. Com dois ou mais, tudo continua como antes, e o topo da página ganha um atalho para trocar |
 | 2026-12-29 | #312 | A ilha de [Vida na Ilha](jogos/vida-na-ilha.md) e a vida de pescador de [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) ficam salvas na conta de quem entra com Google e vão no código de 6 letras. Se os dois aparelhos mudaram, o site pergunta qual fica. A página diz de que perfil é o código. A página da ilha diz como ganhar moedas e os preços, e a de [Samurai Saltador](jogos/samurai-saltador.md), como são a ventania e o bambu rachado |
 | 2026-12-29 | #310 | O bicho do dia virou surpresa: álbum, página inicial e convite mostram a carta virada, sem nome nem desenho, até ganhar. No Resgate, a placa urgente ganha a palavra Corre! (e Cheio! no farol). No Rasante, Giro pronto! avisa o fim da espera e o aro pego encostando no chão conta 60 sem descontar o voo limpo. Páginas e dúvidas explicam Moto, Farol, Pesca (com os pontos de cada peixe), Axolote, Cânion e Robôs. O botão do Google diz que a entrada vale até 90 dias |
 | 2026-12-29 | #308 | No celular, a pausa tem "Botões trocados de lado", para canhotos. A escolha vale em todos os jogos com botões na tela, e os textos dos comandos acompanham |

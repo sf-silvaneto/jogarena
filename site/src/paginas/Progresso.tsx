@@ -16,6 +16,7 @@ import { lerMundo } from '../../../jogos/comum/mundos';
 import { Mundos } from '../Mundos';
 import { daqui, marcaDosMundos, receberMundos, sincronizarMundos } from '../mundos-na-conta';
 import { EditorAvatar } from '../EditorAvatar';
+import { useOutros } from '../outros-perfis';
 import { Perfis } from '../Perfis';
 import { useEspera } from '../espera';
 import { prontos } from '../jogos';
@@ -167,7 +168,7 @@ async function pedirCodigo(endereco: string, corpo: unknown): Promise<RespostaCo
 const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) ? e.message : SEM_REDE);
 
 function LevarDaqui({ p }: { p: Dados }) {
-  const nome = useGuardado('jogarena.nome'), [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
+  const nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
   // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
   const reserva = paraCodigo(p), agora = reserva + marcaDosMundos(), vale = feito && feito.de === agora ? feito : null;
   async function criar() {
@@ -181,13 +182,13 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto. A ilha e a pescaria vão.</p>
-      <p><strong>Cada perfil tem o seu código.</strong> Este leva só {nome ? <>o de <span translate="no">{nome}</span></> : 'o perfil que está jogando'}. Para levar outro, troque em <a href="#perfis">Quem está jogando?</a> e crie mais um.</p>
+      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia todo o seu progresso. O limite de tempo, o som e o tema não vão junto. A ilha e a pescaria vão.</p>
+      {varios && <p><strong>Cada perfil tem o seu código.</strong> Este leva só {nome ? <>o de <span translate="no">{nome}</span></> : 'o perfil que está jogando'}. Para levar outro, troque em <a href="#perfis">Quem está jogando?</a> e crie mais um.</p>}
       <div role="status">
         {vale && (
           <>
             <p className="codigo-curto" translate="no" aria-label={[...vale.codigo].join(' ')}>{vale.codigo.slice(0, 3)} {vale.codigo.slice(3)}</p>
-            <p>Vale até {new Date(vale.ate).toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}, uma vez só. Quem abrir copia este perfil inteiro.</p>
+            <p>Vale até {new Date(vale.ate).toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}, uma vez só. Quem abrir copia todo o seu progresso.</p>
           </>
         )}
       </div>
@@ -206,7 +207,7 @@ function LevarDaqui({ p }: { p: Dados }) {
 }
 
 function Codigo({ p }: { p: Dados | null }) {
-  const nome = useGuardado('jogarena.nome');
+  const nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0;
   const [texto, setTexto] = useState(''), [aviso, setAviso] = useState(''), [achado, setAchado] = useState<{ codigo: string; p?: Dados; mundos?: string[]; erro?: string } | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null), pequeno = curto(texto), busca = achado?.codigo === pequeno ? achado : null;
   const mundos = busca?.mundos ?? [], nomes = mundos.flatMap(t => lerMundo(t)?.nome ?? []);
@@ -239,7 +240,7 @@ function Codigo({ p }: { p: Dados | null }) {
         </div>
         <div>
           <h3 ref={titulo} tabIndex={-1}>De outro aparelho para este</h3>
-          <p>O que vier entra {nome ? <>no perfil de <strong translate="no">{nome}</strong></> : 'no perfil que está jogando'}. O código é de outra pessoa da casa? Antes de digitar, crie ou escolha o perfil dela em <a href="#perfis">Quem está jogando?</a>.</p>
+          {varios && <p>O que vier entra {nome ? <>no perfil de <strong translate="no">{nome}</strong></> : 'no perfil que está jogando'}. O código é de outra pessoa da casa? Antes de digitar, crie ou escolha o perfil dela em <a href="#perfis">Quem está jogando?</a>.</p>}
           <label htmlFor="colar">Digite o código</label>
           <input id="colar" type="text" placeholder="K7M 4P9" spellCheck={false} autoComplete="off" autoCapitalize="characters" aria-describedby="colar-ajuda" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
           <p className="miudo" id="colar-ajuda">São 6 letras e números, e a busca começa sozinha. A cópia de reserva também entra aqui, inteira.</p>
@@ -259,7 +260,7 @@ function Codigo({ p }: { p: Dados | null }) {
 
 /** Um botão só para tudo: o perfil, os pontos do ranking e, para quem entrou, a conta. */
 function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
-  const temConta = useTemConta(), [perguntar, setPerguntar] = useState(false), [ocupado, setOcupado] = useState(false), [recado, setRecado] = useState('');
+  const temConta = useTemConta(), varios = useOutros().length > 0, limpo = varios ? 'Este perfil ficou limpo' : 'Este aparelho ficou limpo', [perguntar, setPerguntar] = useState(false), [ocupado, setOcupado] = useState(false), [recado, setRecado] = useState('');
   async function apagar() {
     setOcupado(true);
     // A conta vai primeiro: aberta, ela traria tudo de volta.
@@ -281,17 +282,17 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
     try { for (const c of await caches.keys()) await caches.delete(c); } catch { /* navegador sem essa memória */ }
     window.dispatchEvent(new Event('jogarena:guardado'));
     setOcupado(false); setPerguntar(false);
-    setRecado(!ok ? 'Este navegador não deixou apagar. Tente pelas configurações dele.' : saiuDoRanking ? 'Pronto. Este perfil ficou limpo.' : 'Este perfil ficou limpo, mas seus pontos do ranking não saíram agora. Guardamos só o código deles, para você tentar de novo mais tarde.');
+    setRecado(!ok ? 'Este navegador não deixou apagar. Tente pelas configurações dele.' : saiuDoRanking ? `Pronto. ${limpo}.` : `${limpo}, mas seus pontos do ranking não saíram agora. Guardamos só o código deles, para você tentar de novo mais tarde.`);
   }
   return (
     <section className="cartao" aria-labelledby="apagar">
-      <h2 id="apagar"><Realce texto="Apagar *o que é deste perfil*" /></h2>
+      <h2 id="apagar"><Realce texto={varios ? 'Apagar *o que é deste perfil*' : 'Apagar *o que é seu*'} /></h2>
       <p>Tira recordes, cartas, avatar, apelido, favoritos, tutoriais vistos, escolhas de som, movimento e tema, a pista que você desenhou e os arquivos de jogo guardados neste navegador. Se você entrou no ranking, tira também seu nome e seus pontos. O <a href="/tempo/">limite de tempo</a> continua valendo.</p>
       {temConta && <p><strong>A sua conta também é apagada,</strong> em todos os aparelhos. Para manter a conta e limpar só este aparelho, use Sair, em <a href="#conta">Sua conta</a>.</p>}
-      <p className="miudo">Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. Quem usa este navegador pode ver e apagar tudo, porque os perfis não têm senha. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
+      <p className="miudo">{varios && <>Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. </>}Quem usa este navegador pode ver e apagar tudo{varios && ', porque os perfis não têm senha'}. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
       {perguntar ? (
-          <div className="pergunta" role="group" aria-label="Apagar o que é deste perfil">
-            <p>{temConta ? 'Apagar o perfil, a conta e os pontos do ranking?' : 'Apagar tudo?'} Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
+          <div className="pergunta" role="group" aria-label={varios ? 'Apagar o que é deste perfil' : 'Apagar o que é seu'}>
+            <p>{temConta ? 'Apagar o progresso, a conta e os pontos do ranking?' : 'Apagar tudo?'} Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
             <div className="acoes">
               <button type="button" className="botao" disabled={ocupado} onClick={() => void apagar()}>Sim, apagar tudo</button>
               <button type="button" className="simples" disabled={ocupado} autoFocus onClick={() => setPerguntar(false)}>Cancelar</button>
@@ -304,14 +305,13 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
 }
 
 export function Progresso() {
-  const p = useProgresso(), avatar = useMeuAvatar(), nome = useGuardado('jogarena.nome'), [vez, setVez] = useState(0);
+  const p = useProgresso(), avatar = useMeuAvatar(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, [vez, setVez] = useState(0);
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
-        <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu perfil, seus recordes e suas cartas.</> : 'Aqui ficam seu perfil, seus recordes e suas cartas.'} arte={<Avatar valor={avatar} tamanho={150} />} />
+        <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu avatar, seus recordes e suas cartas.{varios && <> Não é você? <a href="#perfis">Troque de perfil</a>.</>}</> : 'Aqui ficam seu avatar, seus recordes e suas cartas.'} arte={<Avatar valor={avatar} tamanho={150} />} />
         <EditorAvatar />
-        <Perfis />
         <Conta key={vez} />
         <Resumo p={p} />
         <Conforto />
@@ -319,6 +319,7 @@ export function Progresso() {
         <Mundos />
         <Espaco />
         <Apagar aoApagarConta={() => setVez(v => v + 1)} />
+        <Perfis />
       </main>
     </Moldura>
   );

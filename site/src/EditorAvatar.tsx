@@ -99,7 +99,7 @@ export function EditorAvatar() {
   };
   return (
     <section className="cartao perfil" aria-labelledby="avatar">
-      <h2 id="avatar"><Realce texto="Seu *perfil*" /></h2>
+      <h2 id="avatar"><Realce texto="Seu *avatar e apelido*" /></h2>
       <div className="retrato">
         <div className="foto">
           <Avatar valor={valor} tamanho={184} />

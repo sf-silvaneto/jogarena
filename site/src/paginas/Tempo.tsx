@@ -49,7 +49,7 @@ export function Tempo() {
           <li><strong>Dá para pedir mais cinco minutos,</strong> uma vez por dia e sem senha, na tela de pausa. Combinem antes se isso pode.</li>
           <li><strong>O resultado não se perde.</strong> Ele vale para o recorde, a carta do dia e o ranking.</li>
           <li><strong>Amanhã tem mais.</strong> A conta recomeça à meia-noite de Brasília, pelo relógio do aparelho. Se ele estiver errado, a conta também recomeça na hora errada.</li>
-          <li><strong>Cada perfil tem o seu tempo e o seu limite.</strong> Para mudar o de outra pessoa, troque de <a href="/progresso/#perfis">perfil</a> antes. Um perfil novo começa com o limite de quem o criou.</li>
+          {outros.length > 0 && <li><strong>Cada perfil tem o seu tempo e o seu limite.</strong> Para mudar o de outra pessoa, troque de <a href="/progresso/#perfis">perfil</a> antes. Um perfil novo começa com o limite de quem o criou.</li>}
           <li><strong>Só conta a partida andando.</strong> Pausa, abertura, resultado e o passeio pelo site ficam de fora, então o tempo de tela é maior que este número.</li>
         </ul>
         </div>
