@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {peso} from './arquivos.js'
 import {MeshoptSimplifier} from 'three/addons/libs/meshopt_simplifier.module.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clipRange} from './culling.js'
@@ -10,6 +11,8 @@ import {fittings} from './model.js'
 export async function compactShadows(pack){
   if(!MeshoptSimplifier.supported)return
   try{await MeshoptSimplifier.ready}catch{return} // navegador que recusa WebAssembly fica com as pecas inteiras
+  // No celular a folha de sombras tem metade do lado: um ponto dela cobre o dobro, e o erro continua em 1/5 de ponto.
+  const erro=peso.leve?.0005:.00025
   const cache=new Map()
   pack.traverse(part=>{
     const g=part.geometry
@@ -21,7 +24,7 @@ export async function compactShadows(pack){
       const weld=MeshoptSimplifier.generatePositionRemap(position.array,3)
       const welded=g.index.array.map(i=>weld[i])
       const [index]=MeshoptSimplifier.simplify(welded,position.array,3,
-        3*Math.ceil(welded.length/30),.00025,['ErrorAbsolute'])
+        3*Math.ceil(welded.length/30),erro,['ErrorAbsolute'])
       if(!index.length)return
       const [remap,n]=MeshoptSimplifier.compactMesh(index)
       const p=new T.BufferAttribute(new Float32Array(n*3),3)

@@ -52,6 +52,8 @@ function placaDoProcessador() {
 }
 /** Quanto da nitidez cheia a imagem usa em cada degrau. */
 const NIVEIS = [1, .86, .74, .62, .5, .4];
+/** No celular, quantos pontos a tela desenha em cada degrau. O peso deste jogo esta no processador: abaixo do ultimo degrau a imagem borra e quase nada fica mais rapido. */
+const PONTOS = [1e6, .85e6, .72e6, .62e6];
 function semJogo(motivo: string) {
   const c = $('carga'), h = document.createElement('h2'), a = document.createElement('a'); c.hidden = false; c.setAttribute('role', 'alert');
   h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
@@ -62,7 +64,9 @@ async function comecar() {
   let dicas = ler(`${ID}.dicas`) !== 'nao', mapa = ler(`${ID}.mapa`) !== 'nao', mudo = comecaMudo();
   // Celular, e computador que ja penou aqui, abrem com imagens menores, sombra menor e reflexos menores.
   peso.semCena = SEM_CENA; peso.semPlaca = placaDoProcessador(); peso.leve = TESTE && HASH.has('leve') || peso.semPlaca || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque); peso.minima = toque && peso.leve;
-  const CHEIA = () => Math.min(devicePixelRatio || 1, peso.leve ? 1.25 : 2); peso.escala = CHEIA() * NIVEIS[peso.leve ? 1 : 0]!;
+  const ULTIMO = (peso.minima ? PONTOS : NIVEIS).length - 1, INICIO = peso.leve && !peso.minima ? 1 : 0;
+  const escala = (n: number) => peso.minima ? Math.min(devicePixelRatio || 1, 2, Math.sqrt(PONTOS[n]! / (innerWidth * innerHeight))) : Math.min(devicePixelRatio || 1, peso.leve ? 1.25 : 2) * NIVEIS[n]!;
+  peso.escala = escala(INICIO);
   const tela = $<HTMLCanvasElement>('cena');
   // --- carga: imagens, estrada em volta da largada e um quadro de cada parte, para nada engasgar no meio da corrida
   const contar = (k: number) => { $('carga').style.setProperty('--ready', String(Math.max(.05, k))); const p = $('carga').querySelector('.c-parte'); if (p) p.textContent = `${Math.round(k * 100)}%`; };
@@ -101,7 +105,7 @@ async function comecar() {
   const jogando = () => fase === 'jogo' && !pausado && !partida.acabou, cmd = criarComandos(jogando), placar = criarPainel($('painel'));
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
-  addEventListener('resize', () => { peso.escala = CHEIA() * NIVEIS[nitidez.nivel]!; cena.resize(); if (pausado) desenhar(); });
+  addEventListener('resize', () => { peso.escala = escala(nitidez.nivel); cena.resize(); if (pausado) desenhar(); });
   // Sem a placa de video nao ha o que mostrar. Quando ela volta, a pagina recomeca, com o que ja foi feito guardado.
   tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pausar(true); }); tela.addEventListener('webglcontextrestored', () => { guardarNoMeio(); location.reload(); });
 
@@ -246,8 +250,10 @@ async function comecar() {
 
   // --- cada quadro
   // Comeca nitido, desce se pesar e lembra o degrau neste aparelho. Computador que chega ao ultimo degrau abre leve na proxima visita.
-  const aplicar = (n: number) => { peso.escala = CHEIA() * NIVEIS[n]!; cena.resize(); if (!toque && !TESTE && n === NIVEIS.length - 1) gravar(`${ID}.leve`, 'sim'); };
-  const nitidez = criarNitidez({ ultimo: NIVEIS.length - 1, inicio: peso.leve ? 1 : 0, aplicar, ler: () => ler(`${ID}.nitidez`), gravar: n => gravar(`${ID}.nitidez`, n) }); aplicar(nitidez.nivel);
+  // O celular guarda em outro nome: o degrau antigo valia uma imagem bem mais borrada.
+  const GUARDA = `${ID}.${peso.minima ? 'imagem' : 'nitidez'}`;
+  const aplicar = (n: number) => { peso.escala = escala(n); cena.resize(); if (!toque && !TESTE && n === ULTIMO) gravar(`${ID}.leve`, 'sim'); };
+  const nitidez = criarNitidez({ ultimo: ULTIMO, inicio: INICIO, aplicar, ler: () => ler(GUARDA), gravar: n => gravar(GUARDA, n) }); aplicar(nitidez.nivel);
   let habil = .94; const PARADO: Comando = { gas: 0, brake: 0, steer: 0 };
   function mover(dt: number) {
     if (preparando) return;

@@ -44,9 +44,11 @@ export function survey(renderer,sky){
   // can reuse the depth tests while the previous colours are still live.
   // No celular os dois mapas tem metade da largura e da altura: o mesmo espaco em metros, em menos memoria de placa de video.
   const metade=peso.leve?.5:1
-  const skyDepth=new T.DepthTexture(2048*metade,4096*metade,T.UnsignedIntType)
+  // A profundidade cabe em 16 bits no celular: metade do espaco, e a diferenca some no contorno macio da sombra.
+  const fundo=peso.leve?T.UnsignedShortType:T.UnsignedIntType
+  const skyDepth=new T.DepthTexture(2048*metade,4096*metade,fundo)
   const maps=Array.from({length:2},()=>{
-    const depthTexture=new T.DepthTexture(6144*metade,3072*metade,T.UnsignedIntType)
+    const depthTexture=new T.DepthTexture(6144*metade,3072*metade,fundo)
     depthTexture.compareFunction=T.LessEqualCompare
     depthTexture.minFilter=depthTexture.magFilter=T.LinearFilter
     return {

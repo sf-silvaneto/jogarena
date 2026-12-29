@@ -256,7 +256,7 @@ export function cameraRig(canvas,maps) {
   scene.add(helmet)
   let world,cull,pack,revision=-1,lastStem=-Infinity
   const daylight=survey(renderer,maps.sky)
-  const samples=peso.leve?0:4
+  const samples=peso.minima&&!peso.semPlaca?2:peso.leve?0:4
   const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)})
   // The shield needs depth testing, but only its two colour outputs are sampled.
   const shield=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples,count:2,resolveDepthBuffer:false})

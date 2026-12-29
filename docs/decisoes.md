@@ -11,6 +11,15 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-28: Moto a Mil não borra mais a imagem no celular (#279)
+- **Decisão:** no celular, a imagem tem de 620 mil a 1 milhão de pontos, com duas amostras nas bordas, e as texturas do asfalto, dos muros e da grama voltam a 1024 pixels. As outras texturas continuam em 512. As sombras guardam a profundidade em 16 bits. O degrau de nitidez guardado antes não vale mais.
+- **Motivo:** o dono testou no próprio celular: não fecha mais, mas a imagem estava ruim. O jogo descia até 195x422 pontos quando ficava lento. O peso dele está no processador: com o dobro de pontos, a placa de vídeo trabalha só 14% a mais.
+- **Consequência:** o jogo usa cerca de 80 MB a mais de placa de vídeo no celular. Se voltar a fechar em algum aparelho, o primeiro corte é o teto de pontos, e nunca abaixo de 600 mil. Substitui a parte das imagens de 512 pixels da decisão #270.
+
+## 2026-12-28: o aparelho guarda os arquivos dos jogos (#279)
+- **Decisão:** `public/_headers` manda guardar por um ano tudo de `/jogar/<jogo>/assets/`. Antes, só Drift no Lago fazia isso.
+- **Motivo:** a cada visita o navegador perguntava ao site por cada arquivo, mais de 200 em Robôs no Subsolo. O nome de cada arquivo muda quando o conteúdo muda, então não há risco de ficar velho; o teste dos documentos confere os nomes.
+
 ## 2026-12-28: Moto a Mil abre bem mais leve no celular (#270)
 - **Decisão:** no celular, o jogo usa imagens de 512 pixels, pinturas das motos e sombras com metade do tamanho e seis trechos de estrada por vez, em vez de dezessete. A cópia de cada peça sai da memória da página assim que chega à placa de vídeo. No computador nada muda.
 - **Motivo:** o jogo passava de 1 GB na página e de quase 3 GB na placa, e o celular fechava a aba. A comparação foi com Bike na Ladeira, medido do mesmo jeito.

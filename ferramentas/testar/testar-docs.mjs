@@ -37,6 +37,8 @@ const pesoDe = (pasta, serve) => readdirSync(pasta, { recursive: true, withFileT
 for (const id of prontos) {
   const pasta = join(raiz, 'public/jogar', id), dito = FICHAS[id].peso;
   if (!existsSync(join(pasta, 'index.html'))) { erros.push(`${id} nao foi montado: rode npm run construir`); continue; }
+  // public/_headers manda o aparelho guardar assets/ por um ano: todo nome ali precisa mudar com o conteudo.
+  if (existsSync(join(pasta, 'assets'))) for (const f of readdirSync(join(pasta, 'assets'), { recursive: true, withFileTypes: true })) if (f.isFile() && !/-[\w-]{8}\.\w+$/.test(f.name)) erros.push(`${id}: assets/${f.name} nao tem o codigo no nome, e ficaria velho no aparelho de quem joga`);
   const fontes = join(raiz, 'jogos', id, 'assets'), real = pesoDe(pasta, f => !DEPOIS[id]?.test(f.name)) - (ZONAS_DEPOIS[id] ? pesoDe(fontes, f => ZONAS_DEPOIS[id].test(join(f.parentPath, f.name).slice(fontes.length + 1).replaceAll('\\', '/'))) : 0);
   pesados++; if (Math.abs(dito - real) > Math.max(.15, real * .15)) erros.push(`peso de ${id}: o site diz ${dito} MB, mas sao ${real.toFixed(2)} MB`);
 }

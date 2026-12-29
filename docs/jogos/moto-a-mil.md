@@ -69,8 +69,7 @@
 
 ## Pendências
 
-- Confirmar em celular de verdade que a página não fecha mais (#270)
-- Testar em celular de verdade: tempo da primeira carga, fluidez e aquecimento (#7)
+- Testar em celular de verdade: tempo da primeira carga, fluidez e aquecimento (#7). O dono confirmou em 28/12/2026 que a página não fecha mais
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 - Na partida livre, a volta inteira leva uns 17 minutos e não tem ponto para salvar
@@ -97,5 +96,6 @@ Em `jogos/moto-a-mil/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-28 | #279 | Bem mais nítido no celular: até 1 milhão de pontos na tela, bordas suaves e texturas maiores no que passa perto |
 | 2026-12-28 | #270 | Bem menos memória no celular, onde a página fechava sozinha |
 | 2026-12-28 | #260 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
