@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {peso} from './arquivos.js'
 import {clipRange,depthMask} from './culling.js'
+import {quadroDaSombra} from './silhueta.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // The sun sees a rigid assembly as one silhouette, regardless of how
@@ -126,6 +127,7 @@ function settled(last,root,b,age,pixels){
   return movement*pixels<.56
 }
 export function bikeShadows(renderer,scene,bike,field,direction,race,shutter,camera){
+  quadroDaSombra.n++
   handTravel.value.set(0,0,-race.player.v*shutter).applyQuaternion(bike.quaternion)
   scene.overrideMaterial=mask
   const focal=.5*renderer.domElement.height*camera.projectionMatrix.elements[5]

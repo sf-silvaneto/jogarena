@@ -130,23 +130,27 @@ export function stageSection(renderer,materials){
 // Streamed finishes can first appear well into a race. Compile them
 // with the opening scene, borrowing the worker's actual vertex layout
 // so the packed colour variant matches the later draw.
-export function courseShaders(world,materials){
+// `solo` e o asfalto dos trechos sem rival por perto, que so aparece depois da largada: sem estar aqui, a placa parava a abertura por ele.
+export function courseShaders(world,materials,solo){
   const missing=new Set(Object.values(materials).filter(m=>m?.isMaterial&&!m.isMeshDepthMaterial))
-  let layout
+  let layout,pista
   world.traverse(({material,geometry})=>{
     missing.delete(material)
+    if(material===materials.road)pista??=geometry
     if(material?.vertexColors&&material!==materials.road&&!geometry.userData.shared)layout??=geometry
   })
   const group=new T.Group()
   for(const material of missing)group.add(new T.Mesh(layout,material))
+  group.add(new T.Mesh(pista,solo))
   return group
 }
 
 export async function mountainCourse(world,moving,maps,frontages,renderer){
   const meeting=raceDay()
   const trees=vegetation(maps,renderer)
+  world.add(...trees.lotes)
   const hills=await terrain(moving,maps,meeting.time,trees.branches)
-  const surfaces=landscape(maps,hills.cover),town=village(maps,frontages),crowd=spectators()
+  const {solo,...surfaces}=landscape(maps,hills.cover),town=village(maps,frontages),crowd=spectators()
   const materials={...town,...crowd,...meeting,...surfaces,...trees.materials}
   const stream=lookAhead({finishes:Object.keys(town),heights:hills.heights})
   const stage=stageSection(renderer,materials)
@@ -227,7 +231,7 @@ export async function mountainCourse(world,moving,maps,frontages,renderer){
   async function iniciar(){
     await stream.completar()
     load(0)
-    return courseShaders(world,materials)
+    return courseShaders(world,materials,solo)
   }
   function update(race,contacts,warmup){
     const s=race.player.s

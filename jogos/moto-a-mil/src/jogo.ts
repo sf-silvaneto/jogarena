@@ -281,7 +281,7 @@ async function comecar() {
   function desenhar() { if (preparando) return; const q = calmo && fase === 'abertura' ? partida.corrida : entre(); if (fora) { const { standing, time } = q; q.standing = true; q.time = Math.min(HELMET_AT - 1, -7.9); q.elapsed = fora.volta ?? 0; pintar(q); q.standing = standing; q.time = time; } else pintar(q); }
   let ultimo = 0, andando = 0, par = false;
   const quadro = (agora: number) => {
-    const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora;
+    const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora; cena.ritmo(fase === 'jogo' ? real : 0);
     avancar(dt, real / 1000); if (pausado || tutorial.aberto) return;
     // Na abertura e no resultado, 30 quadros por segundo bastam e poupam a bateria. Parado, nem isso.
     if (fase !== 'jogo' && (par = !par)) return; if (fase === 'fim' && parou > 6) return; if (fase === 'fim') parou += dt; desenhar(); ouvir(); if (fase === 'jogo') som.update(partida.corrida);

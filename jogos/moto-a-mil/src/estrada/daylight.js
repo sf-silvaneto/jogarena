@@ -97,7 +97,7 @@ export function survey(renderer,sky){
   const base=new T.Mesh(new T.PlaneGeometry(span,span*2),coating(null))
   base.rotation.x=-Math.PI/2
   function surveyCount(geometry){
-    return geometry.userData.branches?.at(-1)??geometry.userData.detailCount??geometry.index?.count??geometry.attributes.position.count
+    return geometry.userData.branches?.at(-1)??geometry.userData.detailCount??geometry.userData.quantos??geometry.index?.count??geometry.attributes.position.count
   }
   function proxy(part){
     if(cache.has(part))return cache.get(part)
@@ -107,7 +107,7 @@ export function survey(renderer,sky){
     // A helmet frustum may have trimmed this batch on the last frame.
     // Only the trunks, large limbs and canopy register on the survey.
     const count=surveyCount(geometry)
-    mesh.onBeforeRender=()=>geometry.setDrawRange(0,count)
+    mesh.onBeforeRender=()=>geometry.setDrawRange(geometry.userData.inicio??0,count)
     cache.set(part,mesh)
     return mesh
   }

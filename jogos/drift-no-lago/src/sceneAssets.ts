@@ -52,6 +52,14 @@ export const finishes = {
 }
 
 export async function preloadAssets(urls: URL[], signal: AbortSignal, progresso?: (fracao: number) => void) {
+  // Todos entram na lista ja: quem pedir um arquivo antes da vez dele espera a fila, em vez de baixar de novo.
+  const fila = urls.filter(url => !downloads.has(url.href)).map(url => {
+    let pronto!: (b: Blob) => void, falhou!: (e: unknown) => void
+    const pending = new Promise<Blob>((ok, erro) => { pronto = ok; falhou = erro })
+    pending.catch(() => {})
+    downloads.set(url.href, pending)
+    return { url, pronto, falhou }
+  })
   const current = new Set(urls.map(url => url.href))
   const cache = await storage
   if (cache) {
@@ -61,22 +69,21 @@ export async function preloadAssets(urls: URL[], signal: AbortSignal, progresso?
     }
   }
   let prontos = 0
-  const queue = urls.values()
+  const queue = fila.values()
   async function next() {
     while (!signal.aborted) {
       const item = queue.next()
       if (item.done) return
-      const url = item.value
-      if (downloads.has(url.href)) continue
-      const pending = download(url, 'low')
-      downloads.set(url.href, pending)
+      const { url, pronto, falhou } = item.value
       try {
-        await pending
-        progresso?.(++prontos / urls.length)
-      } catch {
+        pronto(await download(url, 'low'))
+        progresso?.(++prontos / fila.length)
+      } catch (erro) {
         downloads.delete(url.href)
+        falhou(erro)
       }
     }
+    for (const { falhou } of queue) falhou(signal.reason)
   }
   await Promise.all(Array.from({ length: 4 }, next))
 }

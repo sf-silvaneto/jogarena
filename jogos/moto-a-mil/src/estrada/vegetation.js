@@ -2,7 +2,7 @@ import * as T from 'three'
 import {Batch,color,TAU} from './geometry.js'
 import {width,point,heading,rng,urban,paved,forecourts,mountain,wooded,cleared,wallEdge,boundaries,vergeObstacles,junctionClearance,buildings} from './track.js'
 import {bankReach} from './course/survey.js'
-import {tree,branchRange} from './trees.js'
+import {tree,arvoredos} from './trees.js'
 import {foliage} from './pasture.js'
 import {botany} from './botany.js'
 import {landPoint} from './terrain.js'
@@ -29,6 +29,9 @@ export function bend(material,clock,flex,rooted=true){
       mat4 placement=modelMatrix;
       #ifdef USE_INSTANCING
         placement*=instanceMatrix;
+      #endif
+      #ifdef USE_BATCHING
+        placement*=getBatchingMatrix(getIndirectIndex(gl_DrawID));
       #endif
     `)
     if(!material.isMeshDepthMaterial)shader.vertexShader=shader.vertexShader.replace('#include <color_vertex>',`
@@ -884,10 +887,6 @@ function specimens(bark,oak,hedge){
   return types
 }
 
-function branchShadow(renderer,object,view,light,geometry){
-  branchRange.call(this,renderer,null,light,geometry)
-}
-
 export function vegetation(maps,renderer){
   const bark=new T.MeshLambertMaterial({vertexColors:true,map:maps.bark,side:T.DoubleSide})
   const {oak,hedge,gorse,tufts}=botany(maps)
@@ -897,19 +896,39 @@ export function vegetation(maps,renderer){
   const interior=new T.MeshLambertMaterial({map:maps.moss,vertexColors:true,side:T.DoubleSide})
   // Block leaf sprays on the far side before sampling their masks and lighting.
   interior.userData.earlyDepth=true
-  const models=specimens(bark,oak,hedge)
+  // A hera das arvores tem material proprio, igual ao das cercas: o mesmo material em dois tipos de desenho faria o three.js trocar de programa a cada um.
+  const hera=hedge.clone()
+  hera.onBeforeCompile=hedge.onBeforeCompile
+  hera.customProgramCacheKey=hedge.customProgramCacheKey
+  const models=specimens(bark,oak,hera)
   const branches=foliage(renderer,[roadsideTypes,roadsideTypes+2,0,9].map(i=>models[i].slice(0,2)),hedge.map)
   const clock={value:0,wakes:{value:Array.from({length:4},()=>new T.Vector4())}}
   bend(tufts,clock,.105)
   bend(gorse,clock,.052)
   bend(hedge,clock,.035)
+  bend(hera,clock,.035)
   bend(oak,clock,.032,false)
-  const shadows=new Map()
+  const shadows=new Map(),lotes=arvoredos(models)
+  function sombra(mesh){
+    const m=mesh.material
+    if(!shadows.has(m)){
+      const depth=new T.MeshDepthMaterial({map:m.map,alphaTest:m.alphaTest,side:m.side})
+      bend(depth,clock,...m.userData.sway)
+      shadows.set(m,depth)
+    }
+    mesh.customDepthMaterial=shadows.get(m)
+  }
+  for(const lote of lotes){
+    if(lote.material.userData.sway)sombra(lote)
+    else lote.customDepthMaterial=new T.MeshDepthMaterial()
+    lote.customDepthMaterial.colorWrite=false
+  }
   function build(scene,trees){
+    const arvores=scene.userData.arvores=[]
     for(const {variant,position,shape,scale,angle,ivy,bare} of trees){
       const breadth=shape*(1+.121*Math.sin(position[0]*.32+position[2]*.71))
       for(const type of models[variant]){
-        if(type.material===hedge&&!ivy||type.material===oak&&bare)continue
+        if(type.material===hera&&!ivy||type.material===oak&&bare)continue
         const mesh=new T.Mesh(type.geometry,type.material)
         mesh.castShadow=mesh.receiveShadow=true
         mesh.position.set(...position)
@@ -919,21 +938,14 @@ export function vegetation(maps,renderer){
           const g=mesh.geometry
           if(!g.boundingSphere)g.computeBoundingSphere()
           mesh.userData.extent=(g.boundingSphere.center.length()+g.boundingSphere.radius)*Math.max(shape,scale,breadth)
-          mesh.onBeforeRender=branchRange
-          mesh.onBeforeShadow=branchShadow
         }
-        scene.add(mesh)
+        // Sem entrar na cena: so guarda o lugar e os limites. Quem desenha e o arvoredo.
+        mesh.parent=scene
+        arvores.push(mesh)
       }
     }
     for(const mesh of scene.children){
-      const m=mesh.material
-      if(!m.userData.sway||!mesh.castShadow)continue
-      if(!shadows.has(m)){
-        const depth=new T.MeshDepthMaterial({map:m.map,alphaTest:m.alphaTest,side:m.side})
-        bend(depth,clock,...m.userData.sway)
-        shadows.set(m,depth)
-      }
-      mesh.customDepthMaterial=shadows.get(m)
+      if(mesh.material.userData.sway&&mesh.castShadow)sombra(mesh)
     }
   }
   function update(r){
@@ -943,5 +955,5 @@ export function vegetation(maps,renderer){
       clock.wakes.value[i].set(px,pz,v*Math.sin(a)+vx*Math.cos(a),vx*Math.sin(a)-v*Math.cos(a))
     })
   }
-  return {materials:{interior,hedge,gorse,tufts},branches,build,update}
+  return {materials:{interior,hedge,gorse,tufts},lotes,branches,build,update}
 }

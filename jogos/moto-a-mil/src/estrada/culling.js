@@ -16,7 +16,8 @@ export function depthMask(obj){
 // Flatten road sections once per stream change. A mesh's own children
 // include depth passes and must not be processed as separate surfaces.
 export function courseSurfaces(world){
-  return world.userData.surfaces??=world.children.flatMap(o=>o.isGroup?o.children:o)
+  // As arvores ficam fora da cena, e o arvoredo que desenha todas nao e uma superficie.
+  return world.userData.surfaces??=world.children.flatMap(o=>o.isGroup?[...o.children,...o.userData.arvores??[]]:o.userData.lote?[]:o)
 }
 
 // Pull the six camera planes into chassis space once per view. The

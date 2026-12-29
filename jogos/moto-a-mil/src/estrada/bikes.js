@@ -10,6 +10,7 @@ import {relevosProntos} from './leathers.js'
 import {racer} from './rider.js'
 import {compactShadows,distantFittings} from './fittings.js'
 import {peso} from './arquivos.js'
+import {silhueta} from './silhueta.js'
 import {shareStaticBuffers,soltar} from './geometry.js'
 
 // The bikes share one chassis design with individual bodywork and trim.
@@ -88,6 +89,8 @@ export async function motorcycles(scene,bike,maps,renderer,race,depoisDaPrimeira
   for(const i of race.rivals.keys()){
     models[i].detail=await distantFittings(models[i].root,riderLights[i],reductions)
   }
+  // A moto de quem joga so aparece inteira na largada, e faz sombra o tempo todo.
+  silhueta(models.at(-1).root)
   // The new joint assemblies also have matching attributes.
   shareStaticBuffers(pack)
   // Daqui em diante ninguem mais le as pecas fixas das motos. Os limites saem antes, porque dependem dos vertices.
