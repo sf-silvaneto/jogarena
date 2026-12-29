@@ -18,7 +18,7 @@ const tipos = () => Promise.all(TIPOS.map(p => rodar(['node_modules/typescript/b
 const parte = process.argv[2];
 if (parte && !Object.hasOwn(PARTES, parte)) { console.error(`FALHOU: a parte "${parte}" nao existe. Use: ${Object.keys(PARTES).join(', ')}`); process.exit(1); }
 // Sem nome de parte (rodar tudo), os jogos tambem saem do cadastro. Os que nao sao jogo vem escritos aqui.
-const nomes = parte ? PARTES[parte] : [...RAPIDOS, ...IDS, 'tutorial', 'molde', ...RASCUNHOS, 'publicados', 'painel', 'site'], tem = n => nomes.includes(n);
+const nomes = parte ? PARTES[parte] : [...RAPIDOS, ...IDS, 'tutorial', 'molde', ...RASCUNHOS, 'publicados', 'painel', 'controle', 'site'], tem = n => nomes.includes(n);
 const pesados = nomes.filter(n => !RAPIDOS.includes(n));
 // Sem placa de video (GitHub), as partidas ocupam o processador inteiro e vao em fila.
 // Com ela, Defenda o Fogo e Drift na Serra andam juntos, os mais pesados vem depois e as paginas nao esperam ninguem.

@@ -5,6 +5,7 @@ import { NIVEIS } from '../../jogos/comum/album';
 import { abrirAvatar, comoLiberar, conquistaDe, fecharAvatar, liberada, PARTES, quantoFalta, type Parte, type Peca } from '../../jogos/comum/avatar';
 import { useAjustes } from './ajustes';
 import { Avatar, useMeuAvatar } from './Avatar';
+import { MeuAvatar } from './MeuAvatar';
 import { useProgresso } from './conta';
 import { useGuardado } from './desafio';
 import { useEspera } from './espera';
@@ -105,7 +106,7 @@ export function EditorAvatar() {
       <h2 id="avatar"><Realce texto="Seu *avatar e apelido*" /></h2>
       <div className="retrato">
         <div className="foto">
-          <Avatar valor={valor} tamanho={184} />
+          <MeuAvatar tamanho={184} />
           <button type="button" className="botao sortear" aria-disabled={girando > 0} onClick={sortear}><Dado />Sortear avatar</button>
         </div>
         <Apelido />

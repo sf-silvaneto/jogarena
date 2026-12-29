@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: o site inteiro pelo controle (#321)
+- **Decisão:** o site percebe o controle e muda para ele: destaque forte no item escolhido, dicas embaixo com os botões daquele modelo, lista de opções e teclado na tela. Na página inicial, passar pela fileira já troca o jogo do palco. Mexer no mouse, no toque ou no teclado volta ao site de sempre.
+- **Motivo:** o dono quer que quem joga de controle não precise largá-lo para escolher o jogo ou usar as outras páginas.
+- **Consequência:** o navegador só mostra o controle depois do primeiro botão apertado. Link que abriria outra aba, como o do WhatsApp, abre na mesma, porque o navegador não aceita o controle para abrir abas. Os botões ficam nos mesmos lugares dos jogos.
+
 ## 2026-12-29: painel do dono (#317)
 - **Decisão:** uma página, `/painel/`, cuida do site sem mexer no código. Só entra a conta Google cujo e-mail está na variável `DONO_EMAIL`, na Cloudflare. O login do painel é separado do de quem joga e é o único que pede o e-mail, só para comparar.
 - **Motivo:** o dono quer ligar e desligar jogos, pôr o site em manutenção, cuidar de apelidos e dar presentes sozinho. O e-mail fica fora do código porque o repositório é público.

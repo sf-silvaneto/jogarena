@@ -63,6 +63,8 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `paginas.ts` | Lista de páginas, títulos e endereços; o `sitemap.xml` sai daqui |
 | `paginas/` | O conteúdo de cada página |
 | `Moldura.tsx`, `site.css` | Topo, rodapé, alto das páginas de dentro e estilo |
+| `leitura-do-controle.ts`, `Controle.tsx`, `EsperaControle.tsx` | O site pelo controle: ler e andar, o que aparece na tela e a espera por um controle, que só então baixa o resto. O botão principal de jogar leva `data-jogar`. Teste: `testar-controle.mjs` |
+| `MeuAvatar.tsx` | O avatar de quem está usando, que `public/tema.js` desenha antes de a página aparecer. Para o avatar dos outros, `Avatar.tsx` |
 | `Regras.tsx` | Desenho comum de Sobre, Contato, Denúncias, Termos e Privacidade |
 | `Palco.tsx` | O jogo em tela cheia da página inicial e as miniaturas que o trocam |
 | `arrastar.ts` | Arrastar para passar os jogos: a fileira corre com o mouse, e a arte grande passa de jogo com o dedo ou o mouse |

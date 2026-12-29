@@ -133,6 +133,8 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.site`, `jogarena.presentes`, `jogarena.passe` | Jogos fora do ar, manutenção e aviso; o último presente visto; e, só no aparelho do dono, ver tudo aberto ([painel.md](sistema/painel.md)) |
+| `jogarena.avatar-pronto` | O desenho do avatar, para aparecer antes de o programa do site chegar |
+| `jogarena.controle` (só na aba aberta) | O modelo do controle em uso, para as dicas já virem na próxima página |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |
 | `jogarena.senha` | A senha do responsável, embaralhada (SHA-256 com sal), e os erros seguidos |
 

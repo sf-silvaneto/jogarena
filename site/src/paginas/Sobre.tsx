@@ -22,6 +22,7 @@ export function Sobre() {
           <p>Queremos que mais gente consiga jogar. Hoje funciona assim:</p>
           <ul>
             <li>o site inteiro e os menus dos jogos funcionam com teclado e têm textos para leitores de tela;</li>
+            <li>com um controle ligado, dá para usar o site inteiro sem mouse: aperte qualquer botão, e as dicas aparecem embaixo da tela, com os nomes do seu controle;</li>
             <li>em <a href="/progresso/#conforto">Luzes, movimento e som</a>, você reduz clarões e balanço em todos os jogos de uma vez;</li>
             <li>nenhum jogo depende de som, e todos podem ser pausados;</li>
             <li>as partidas ainda são muito visuais, têm tempo correndo e pedem mais de um botão junto nos jogos de dirigir.</li>

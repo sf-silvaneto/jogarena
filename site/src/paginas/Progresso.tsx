@@ -7,7 +7,7 @@ import { BICHOS, conferirRecordes, contarMes, dataDe } from '../../../jogos/comu
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/comum/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
-import { Avatar, useMeuAvatar } from '../Avatar';
+import { MeuAvatar } from '../MeuAvatar';
 import { useGuardado, useSementeDoDia } from '../desafio';
 import { Conforto } from '../Conforto';
 import { Espaco } from '../Espaco';
@@ -305,12 +305,12 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
 }
 
 export function Progresso() {
-  const p = useProgresso(), avatar = useMeuAvatar(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, [vez, setVez] = useState(0);
+  const p = useProgresso(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, [vez, setVez] = useState(0);
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
-        <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu avatar, seus recordes e suas cartas.{varios && <> Não é você? <a href="#perfis">Troque de perfil</a>.</>}</> : 'Aqui ficam seu avatar, seus recordes e suas cartas.'} arte={<Avatar valor={avatar} tamanho={150} />} />
+        <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu avatar, seus recordes e suas cartas.{varios && <> Não é você? <a href="#perfis">Troque de perfil</a>.</>}</> : 'Aqui ficam seu avatar, seus recordes e suas cartas.'} arte={<MeuAvatar tamanho={150} />} />
         <EditorAvatar />
         <Conta key={vez} />
         <Resumo p={p} />
