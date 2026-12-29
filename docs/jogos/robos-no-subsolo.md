@@ -115,3 +115,4 @@ Em `jogos/robos-no-subsolo/src/`:
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-27 | #244 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
+| 2026-12-29 | #310 | Página dá exemplos de implante e diz que a escolha espera e não se troca depois |

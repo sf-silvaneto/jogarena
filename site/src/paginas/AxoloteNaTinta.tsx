@@ -20,7 +20,7 @@ const regras = [
   { nome: 'Batida', texto: 'Uma só encerra a partida. A próxima começa com um toque.' },
   { nome: 'Tinta', texto: 'Acerta o bicho que quica e o que voa. Recarrega em um segundo e meio.' },
   { nome: 'Escudo dourado', texto: 'O bicho de espinhos segura a tinta. Mude de faixa.' },
-  { nome: 'Mão gigante', texto: 'Ela cobre duas faixas. O jogo avisa para que lado correr.' },
+  { nome: 'Mão gigante', texto: 'Ela cobre duas das três faixas e deixa uma ponta livre. Quando ela vem, aparece escrito na tela “Mão! Tudo para a esquerda!” ou “Mão! Tudo para a direita!”, e a mão desce do céu. O aviso chega 1,3 segundo antes: dá tempo de atravessar as duas faixas.' },
   { nome: 'Desafio do dia', texto: 'O mundo em que começa e os obstáculos são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 

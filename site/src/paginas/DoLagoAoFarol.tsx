@@ -19,7 +19,7 @@ const regras = [
   { nome: 'Caminho', texto: 'Andar o trecho inteiro vale 2.000 pontos, contados enquanto você dirige.' },
   { nome: 'Posição', texto: 'Na chegada, cada rival que ficou para trás vale 1.000 pontos.' },
   { nome: 'Ritmo', texto: 'Quanto mais rápido você cruza a chegada, mais ganha, até 2.000 pontos.' },
-  { nome: 'Sem bater', texto: 'Chegar inteiro vale 1.000 pontos. Cada batida tira 200.' },
+  { nome: 'Sem bater', texto: 'Chegar inteiro vale 1.000 pontos. Cada batida tira 200, até zerar: o bônus nunca fica negativo.' },
   { nome: 'Batida forte', texto: 'O carro amassa e pode até parar. Depois ele volta para a pista e a corrida continua.' },
   { nome: 'Desafio do dia', texto: 'O trecho, o carro e o clima são iguais para todo mundo e mudam no dia seguinte.' },
 ];

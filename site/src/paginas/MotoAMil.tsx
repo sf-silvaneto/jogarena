@@ -34,7 +34,7 @@ const pontos = [
   { nome: 'Caminho', texto: 'Até 2.000 pontos, mesmo para quem para no meio.' },
   { nome: 'Posição', texto: 'Cada rival que ficou para trás vale 1.000 pontos.' },
   { nome: 'Ritmo', texto: 'Quanto mais rápida a chegada, mais perto de 2.000.' },
-  { nome: 'Sem cair', texto: 'São 1.000 pontos. Cada queda tira 250.' },
+  { nome: 'Sem cair', texto: 'São 1.000 pontos. Cada queda tira 250, até zerar: o bônus nunca fica negativo.' },
   { nome: 'Queda', texto: 'A moto volta um pouco antes, e os rivais seguem.' },
   { nome: 'Desafio do dia', texto: 'O trecho e os rivais são os mesmos para todos.' },
 ];

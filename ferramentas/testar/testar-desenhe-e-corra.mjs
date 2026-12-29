@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { REGRAS } from '../../jogos/cadastro.ts';
-import { cartaDoDia, desafioDe, diaDeHoje, lerValor } from '../../jogos/comum/album.ts';
+import { desafioDe, diaDeHoje, lerValor } from '../../jogos/comum/album.ts';
 import { montarMotor } from '../pistas-do-dia.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
@@ -105,7 +105,7 @@ async function tutorial() { // abre sozinho so na primeira vez, com a meta, e na
 async function dia() { // a mesma pista para todos, vencer vale, e o link de outro dia nao
   const inicio = async (d, extra = '') => { const o = await abrir(EM_PE, true, `&dia=${d}${extra}`), texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); await largar(o.p); return { ...o, texto, pista: (await estado(o.p)).pista }; };
   const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=3'), inicio(hoje - 1)]), { meta } = desafioDe(ID, hoje);
-  exigir(a.pista === PISTAS[hoje % 366] && a.pista === b.pista && a.pista !== c.pista, 'o desafio nao e igual para todos, ou nao muda com o dia'); exigir(a.texto === `Desafio do dia: faça ${lerValor(ID, meta)} e ganhe a carta ${cartaDoDia(hoje).nome}.` && b.texto.includes('mais de 3 pontos'), 'a abertura nao explica o desafio: ' + a.texto);
+  exigir(a.pista === PISTAS[hoje % 366] && a.pista === b.pista && a.pista !== c.pista, 'o desafio nao e igual para todos, ou nao muda com o dia'); exigir(a.texto === `Desafio do dia: faça ${lerValor(ID, meta)} e ganhe uma carta surpresa.` && b.texto.includes('mais de 3 pontos'), 'a abertura nao explica o desafio: ' + a.texto);
   exigir((await a.p.textContent('.pph-lap')).includes(`Meta${meta.toLocaleString('pt-BR')}`), 'a meta nao aparece no placar'); const { pontos: n } = await ateOFim(a.p); await ateOFim(c.p);
   exigir(n >= meta && (await a.p.textContent('#ganhou')).startsWith('Você venceu o desafio de hoje!') && await a.p.evaluate(id => localStorage.getItem(id + '.desafio'), ID) === `${hoje}:${n}`, 'a vitoria do dia nao foi guardada');
   await entrarNoRanking(a.p, ID, n, envios, fotos); exigir(envios.filter(e => e.rota === 'partidas').every(e => e.corpo.semente === hoje), 'desafio de outro dia falou com o ranking');

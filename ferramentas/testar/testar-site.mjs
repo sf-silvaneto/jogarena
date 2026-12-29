@@ -6,7 +6,7 @@ import { existsSync, readdirSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prontos, montarAlbum, muitosJogos, semProcura } from '../../site/src/jogos.ts';
-import { diaDeHoje } from '../../jogos/comum/album.ts';
+import { cartaDoDia, diaDeHoje } from '../../jogos/comum/album.ts';
 import { REGRAS, FICHAS, IDS } from '../../jogos/cadastro.ts';
 import { tempoMinimo } from '../../servidor/ranking.ts';
 
@@ -163,7 +163,7 @@ async function pagina(caminho, nome, viewport) {
       await puxar(await meio('.palco .jogar'), 160); await p.locator('.palco h2', { hasText: l[i] }).waitFor({ timeout: 5000 }).catch(() => { throw new Error(`${onde}: arrastar a arte nao volta ao jogo anterior`); }); exigir(new URL(p.url()).pathname === '/', `${onde}: arrastar em cima do botao abriu o jogo`);
       await puxar(await meio('.palco h2'), 10, -120); exigir(await nome() === l[i], `${onde}: rolar a pagina trocou de jogo`); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
     exigir(tira.linhas === 1 && tira.corre && tira.ultimo === celular && !tira.pagina, `${onde}: as miniaturas sairam do lugar: ${JSON.stringify(tira)}`);
-    exigir(await p.locator('.premio-do-dia img').count() === 1 && await p.locator('.proximos li:visible').count() === (celular ? 3 : 5), `${onde}: carta de hoje ou proximos bichos errados`);
+    exigir(await p.locator('.premio-do-dia img').count() === 0 && await p.locator('.premio-do-dia .carta-virada').count() === 1 && await p.locator('.proximos').count() === 0 && !(await p.locator('.carta-do-dia').textContent()).includes(cartaDoDia(diaDeHoje()).nome) && (await p.locator('.painel .nota-do-desafio').textContent()).includes('Vale uma carta surpresa'), `${onde}: o bicho de hoje ou os proximos bichos aparecem antes de ganhar`);
     const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), cartas: document.querySelector('.topo a[href="/cartas/"]').checkVisibility() }; });
     exigir(topo.linhas && topo.cartas, `${onde}: o topo quebrou em duas linhas ou perdeu as cartas`);
   }
@@ -526,7 +526,7 @@ try {
   }
   console.log('ok  site avisa quando um arquivo nao chega');
   // Convite: mostra a onda a bater. Valor estranho no endereco e ignorado.
-  for (const [resto, texto] of [[`semente=${dia}&meta=12`, 'ganha a carta de hoje'], ['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
+  for (const [resto, texto] of [[`semente=${dia}&meta=12`, 'ganha uma carta surpresa'], ['semente=77&meta=12', 'Passe da onda 12'], ['semente=77&meta=%3Cb%3E', 'Construa torres'], ['meta=12', 'Construa torres']]) {
     await p.goto('about:blank'); await p.goto(`${base}/jogar/defenda-o-fogo/#${resto}`);
     await p.locator('#tela-texto', { hasText: texto }).waitFor({ timeout: 40000 });
   }

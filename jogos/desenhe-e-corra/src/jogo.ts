@@ -14,7 +14,7 @@ import type { Race } from './motor/race';
 import { probe } from './motor/app/support';
 import { createSheet, type RaceRequest, type RaceSettings } from './motor/ui/sheet';
 import { readSettings } from './motor/ui/sheet/settings';
-import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { colorir, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { contarJogada } from '../../comum/contar.ts';
@@ -196,7 +196,7 @@ function comecar() {
   function abrir() {
     fase = 'abertura'; $('titulo').textContent = NOME; $('titulo').className = ''; $('ganhou').hidden = $('desafiar').hidden = outra.hidden = true; $('jogar').textContent = 'Jogar';
     $('texto').textContent = META ? `Você foi desafiado! ${FACA} mais de ${valor(META)}${PISTA ? ' na pista que seu amigo desenhou' : ''}.${cartaNoConvite(ID, DIA)}`
-      : DIA ? DIA === diaDeHoje() ? `Desafio do dia: ${FACA.toLowerCase()} ${valor(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: ${FACA.toLowerCase()} ${valor(ALVO)}. Este não dá mais carta.` : TEXTO;
+      : DIA ? DIA === diaDeHoje() ? `Desafio do dia: ${FACA.toLowerCase()} ${valor(ALVO)} e ganhe uma carta surpresa.` : `Desafio de outro dia: ${FACA.toLowerCase()} ${valor(ALVO)}. Este não dá mais carta.` : TEXTO;
     colorir($('texto')); $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde; mostrarTelas();
   }
 

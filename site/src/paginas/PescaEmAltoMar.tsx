@@ -28,8 +28,19 @@ const rapida = [
   { nome: 'Espécie nova', texto: 'Cada uma na mesma pescaria dá mais 15 pontos.' },
   { nome: 'Dos grandes', texto: 'Peixe grande para a espécie dá mais 25 pontos.' },
   { nome: 'Peixe do dia', texto: 'Uma espécie vale o dobro. O começo da partida diz qual.' },
+  { nome: 'Erro na fisgada', texto: 'Fisgar na beliscada não tem castigo: espere a boia afundar. Demorar deixa o peixe levar a isca, e a linha esticada demais arrebenta. O equipamento nunca se perde.' },
   { nome: 'Equipamento', texto: 'É igual para todo mundo. As compras da vida de pescador não entram.' },
   { nome: 'Desafio do dia', texto: 'O lugar, o mar e as mordidas são os mesmos para todos.' },
+];
+
+// Do menor ao maior peso de cada espécie, por pontosDe(). O teste do jogo confere estes números.
+const peixes = [
+  { nome: 'Miúdos', texto: 'De 26 a 35 pontos: peixe-rei, donzela-azul, sargentinho e cirurgião-azul.' },
+  { nome: 'Pequenos', texto: 'De 28 a 52 pontos: cocoroca-listrada, tainha, agulhão, guaiúba e anjo-rainha.' },
+  { nome: 'Médios', texto: 'De 35 a 80 pontos: peixe-papagaio, xaréu, bodião-porco e barracuda.' },
+  { nome: 'Grandes', texto: 'De 51 a 126 pontos: pargo, camurupim, garoupa, albacorinha e dourado-do-mar.' },
+  { nome: 'Melhor hora', texto: 'Guaiúba, xaréu e albacorinha mordem mais ao amanhecer e no fim da tarde. Camurupim morde mais à noite.' },
+  { nome: 'Meta do dia', texto: 'Fica entre 260 e 380 pontos, conforme o lugar. Peixe mais pesado vale mais, e os bônus entram por cima.' },
 ];
 
 export function PescaEmAltoMar() {
@@ -41,6 +52,7 @@ export function PescaEmAltoMar() {
 
       <ListaDeRegras titulo="Vida de *pescador*" regras={vida} />
       <ListaDeRegras titulo="A pescaria de *4 minutos*" regras={rapida} />
+      <ListaDeRegras titulo="Quanto vale *cada peixe*" regras={peixes} />
 
       <section className="faixa">
         <h2><Realce texto="Uma ilha *para explorar*" /></h2>

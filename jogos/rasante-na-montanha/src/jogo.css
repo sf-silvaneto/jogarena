@@ -43,7 +43,8 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #manche.chama{border-color:#fff}#manche.chama #bola{animation:chama 1.5s ease-in-out infinite}
 @keyframes chama{0%,100%{transform:none}25%{transform:translateX(-24px)}75%{transform:translateX(24px)}}
 @media(prefers-reduced-motion:reduce){#manche.chama #bola{animation:none;background:#fff}}
-#toque b{position:absolute;right:var(--d);display:grid;place-items:center;align-content:center;gap:2px;width:76px;height:76px;border:2px solid #ffffff66;border-radius:50%;background:#0d0a1494;color:#fff;font-size:13px;font-weight:700;line-height:1.1;pointer-events:auto;touch-action:none}
+#toque b{position:absolute;right:var(--d);display:grid;place-items:center;align-content:center;gap:2px;width:76px;height:76px;border:2px solid #ffffff66;border-radius:50%;background:#0d0a1494;color:#fff;font-size:13px;font-weight:700;line-height:1.1;pointer-events:auto;touch-action:none;opacity:.55;transition:opacity .15s,border-color .15s,color .15s}
+#toque b.pronto{opacity:1;border-color:var(--ipe);color:var(--ipe)}
 #giro{bottom:var(--b)}
 #toque svg{width:26px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #toque b.aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}

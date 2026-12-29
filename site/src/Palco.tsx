@@ -3,7 +3,7 @@
 import { Par, Realce } from './Realce';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
-import { cartaDoDia, cartasDeHoje, desafioDe, proximaCarta, BICHOS, type Jogo } from '../../jogos/comum/album';
+import { desafioDe, BICHOS, type Jogo } from '../../jogos/comum/album';
 import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
 import { useArrastarFileira, useArrastarParaPassar } from './arrastar';
 import { OutroCaminho } from './Chamada';
@@ -20,12 +20,12 @@ import { useTrailer } from './Trailer';
 const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
-/** A carta que uma vitória neste desafio dá agora, ou a que ela já deu. */
+/** A carta que uma vitória neste desafio já deu neste aparelho hoje. A que ainda vale é surpresa. */
 function useCarta(id: Jogo, dia: number | null) {
   const album = useAlbum();
-  if (dia === null) return { vale: null, ganhou: null };
+  if (dia === null) return { ganhou: null };
   const { dia: d, jogos: venceu, cartas = [] } = album.hoje, vez = d === dia && venceu.length === cartas.length ? venceu.indexOf(id) : -1;
-  return { vale: cartasDeHoje(album, dia).length ? proximaCarta(album, dia) : cartaDoDia(dia), ganhou: BICHOS.find(b => b.id === cartas[vez]) ?? null };
+  return { ganhou: BICHOS.find(b => b.id === cartas[vez]) ?? null };
 }
 
 /** O que a pessoa já fez no desafio de hoje deste jogo. */
@@ -50,7 +50,7 @@ function Andamento({ id, dia }: { id: Jogo; dia: number | null }) {
 
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
-  const { vale, ganhou } = useCarta(id, dia);
+  const { ganhou } = useCarta(id, dia);
   const oQueFez = `${REGRAS[id].verbo[1]} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
   return (
@@ -69,7 +69,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       </div>
       {venceu
         ? <p className="nota-do-desafio">Criança? Peça a um responsável para mandar.</p>
-        : <p className={`nota-do-desafio${abre}`}>{vale && <>Vale a carta <strong className="destaque-do-titulo">{vale.nome}</strong>. </>}{feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
+        : <p className={`nota-do-desafio${abre}`}>Vale uma carta surpresa. {feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
       <div className="outras">
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Partida livre<span className="so-leitor"> de {jogo.nome}</span></a>

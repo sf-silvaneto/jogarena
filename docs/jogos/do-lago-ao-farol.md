@@ -112,3 +112,4 @@ Em `jogos/do-lago-ao-farol/src/`:
 | --- | --- | --- |
 | 2026-12-28 | #261 | A ajuda nas curvas caiu de 89% para 40% na corrida. Segurar só o acelerador passava da meta em quase metade dos desafios; agora, em 2 das 72 combinações de trecho, carro e clima |
 | 2026-12-27 | #246 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
+| 2026-12-29 | #310 | Regra publicada: o bônus sem bater zera e não fica negativo |
