@@ -162,7 +162,7 @@ const SEM_REDE = 'Não deu para falar com o servidor. Confira a internet e tente
 async function pedirCodigo(endereco: string, corpo: unknown): Promise<RespostaCodigo> {
   const r = await chamar('POST', endereco, corpo), d = (await r.json()) as RespostaCodigo & { erro?: { mensagem: string } };
   if (d.erro) throw new Error(d.erro.mensagem);
-  if (!d.ligado) throw new Error('O código curto está fora do ar. Use a cópia de reserva.');
+  if (!d.ligado) throw new Error('O código está fora do ar. Tente de novo mais tarde.');
   return d;
 }
 const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) ? e.message : SEM_REDE);
@@ -170,7 +170,7 @@ const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) 
 function LevarDaqui({ p }: { p: Dados }) {
   const nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
   // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
-  const reserva = paraCodigo(p), agora = reserva + marcaDosMundos(), vale = feito && feito.de === agora ? feito : null;
+  const agora = paraCodigo(p) + marcaDosMundos(), vale = feito && feito.de === agora ? feito : null;
   async function criar() {
     if (segura) return;
     setOcupado(true); setRecado('');
@@ -200,7 +200,7 @@ function LevarDaqui({ p }: { p: Dados }) {
           </>
         ) : <button type="button" className="botao" disabled={ocupado} aria-disabled={segura > 0} onClick={() => void criar()}>{ocupado ? 'Criando…' : segura ? `Novo código em ${segura} s` : 'Criar código'}</button>}
       </p>
-      <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu. Ela não leva a ilha nem a pescaria: para isso, use o código ou a conta.')}>Copiar reserva que não vence</button></p>
+      <p className="miudo">Vai limpar o navegador? Entre com Google antes: o código vale só por um dia.</p>
       <Recado texto={recado} tom={falhou ? 'erro' : 'certo'} />
     </>
   );
@@ -243,12 +243,12 @@ function Codigo({ p }: { p: Dados | null }) {
           {varios && <p>O que vier entra {nome ? <>no perfil de <strong translate="no">{nome}</strong></> : 'no perfil que está jogando'}. O código é de outra pessoa da casa? Antes de digitar, crie ou escolha o perfil dela em <a href="#perfis">Quem está jogando?</a>.</p>}
           <label htmlFor="colar">Digite o código</label>
           <input id="colar" type="text" placeholder="K7M 4P9" spellCheck={false} autoComplete="off" autoCapitalize="characters" aria-describedby="colar-ajuda" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
-          <p className="miudo" id="colar-ajuda">São 6 letras e números, e a busca começa sozinha. A cópia de reserva também entra aqui, inteira.</p>
+          <p className="miudo" id="colar-ajuda">São 6 letras e números, e a busca começa sozinha.</p>
           <div role="status">
             {pequeno && !busca && <p>Procurando…</p>}
             {busca?.erro && <Recado texto={busca.erro} tom="erro" />}
             {chegou && (!vazio(chegou) || nomes.length > 0) && <p><Par nome="Este código traz">{[descrever(chegou), ...nomes].filter(Boolean).join('; ')}.</Par> Dos dois, fica o melhor resultado.{nomes.length > 0 && ' Se já houver ilha ou pescaria aqui, você escolhe qual fica.'}{pequeno && ' Junte agora: este código já foi usado e não abre de novo.'}</p>}
-            {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números. A cópia de reserva precisa estar inteira.</p>}
+            {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números.</p>}
             {aviso && <Recado texto={aviso} />}
           </div>
           {chegou && (!vazio(chegou) || nomes.length > 0) && <p className="acoes"><button type="button" className="botao" onClick={() => { const ok = receber(chegou) && receberMundos(mundos); if (ok) setTexto(''); setAviso(ok ? 'Pronto! O progresso já está neste aparelho.' : SEM_GUARDAR); }}>Juntar com o meu</button></p>}
@@ -292,7 +292,7 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
       <p className="miudo">{varios && <>Os outros perfis continuam: para tirar um deles, use <a href="#perfis">Quem está jogando?</a>. </>}Quem usa este navegador pode ver e apagar tudo{varios && ', porque os perfis não têm senha'}. Em aparelho emprestado ou da escola, jogue em uma janela anônima, que não guarda nada.</p>
       {perguntar ? (
           <div className="pergunta" role="group" aria-label={varios ? 'Apagar o que é deste perfil' : 'Apagar o que é seu'}>
-            <p>{temConta ? 'Apagar o progresso, a conta e os pontos do ranking?' : 'Apagar tudo?'} Isso não tem volta. Se quiser guardar uma cópia, copie antes a reserva, logo acima.</p>
+            <p>{temConta ? 'Apagar o progresso, a conta e os pontos do ranking?' : 'Apagar tudo?'} Isso não tem volta. Se quiser levar para outro aparelho, crie antes um código, logo acima.</p>
             <div className="acoes">
               <button type="button" className="botao" disabled={ocupado} onClick={() => void apagar()}>Sim, apagar tudo</button>
               <button type="button" className="simples" disabled={ocupado} autoFocus onClick={() => setPerguntar(false)}>Cancelar</button>

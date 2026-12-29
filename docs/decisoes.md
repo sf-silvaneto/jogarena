@@ -11,6 +11,16 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: um bicho recuperado por dia (#316)
+- **Decisão:** o primeiro desafio vencido no dia dá o bicho do dia, e o segundo recupera um que ficou para trás. Do terceiro em diante, não sai bicho. Substitui a recuperação sem limite do álbum do mês.
+- **Motivo:** o dono quer que quem faltou ainda alcance, e que vir todo dia continue valendo a pena.
+- **Consequência:** fechar o mês pede vencer em pelo menos 16 dias. Quem já tem os bichos não perde nenhum. A conta é pelos desafios vencidos no dia, porque a lista de cartas de hoje não vai para a conta.
+
+## 2026-12-29: só a conta e o código guardam cópia (#316)
+- **Decisão:** saem os botões "Guardar uma cópia" e "Abrir uma cópia", de Vida na Ilha, e "Copiar reserva que não vence", de Meu progresso.
+- **Motivo:** a conta e o código já fazem isso, e botões demais confundem.
+- **Consequência:** o código vale um dia, então quem não quer conta fica sem cópia permanente. O dono sabe e aceitou. Quem guardou um texto comprido antigo ainda consegue abri-lo.
+
 ## 2026-12-29: um perfil por aparelho, os outros escondidos (#314)
 - **Decisão:** cada aparelho começa com um perfil só, e Meu progresso não fala em perfis. No fim da página, a pergunta "Mais alguém joga neste aparelho?" abre a parte de criar outro. Com dois ou mais, a lista fica sempre aberta e voltam os avisos de que perfil é o código, o limite de tempo e o que se apaga. A conta Google é o jeito principal de levar o progresso; o código fica para quem não quer conta.
 - **Motivo:** o dono achou que dois perfis e dois códigos confundiam quem joga sozinho, que é a maioria.

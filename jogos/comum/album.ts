@@ -1,7 +1,7 @@
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
 // (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
-// a carta e surpresa ate ser ganha, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
+// a carta e surpresa ate ser ganha, e o segundo desafio vencido no dia recupera um bicho que ficou para tras. Os outros do dia nao dao bicho.
 import { IDS, REGRAS, type Jogo } from '../cadastro.ts'
 export type { Jogo }
 export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[]; /** Os bichos ganhos hoje, para mostrar todos. */ cartas?: string[] }; /** Por mes ("202612"), um bit para cada bicho ganho. */ meses: Record<string, number> }
@@ -229,8 +229,13 @@ export function contarMes(marcas: number, tamanho = 31): number { let n = 0; for
 /** Em quantos meses o bicho foi ganho: na segunda vez a carta vira prata, na terceira ouro, na sexta lendaria. */
 export const vezes = (g: Pick<Guardado, 'meses'>, indice: number): number => Object.values(g.meses).filter(m => m >> indice & 1).length
 export const brilho = (n: number): '' | 'prata' | 'ouro' | 'lendária' => n >= 6 ? 'lendária' : n >= 3 ? 'ouro' : n === 2 ? 'prata' : ''
-/** O bicho que o proximo desafio vencido hoje da: o do dia ou, se ele ja entrou, o ultimo que ficou para tras no mes. Nulo se nao falta nenhum. */
-export function proximaCarta(g: Pick<Guardado, 'meses'>, dia: number): { id: string; nome: string; indice: number } | null {
+/** Quantos bichos cabem em um dia: o do dia e um recuperado. */
+export const BICHOS_POR_DIA = 2
+/** Quantos desafios ja foram vencidos no dia. E por eles, e nao pela lista de cartas de hoje, que se conta: a lista nao vai para a conta. */
+export const vencidosNoDia = (g: Pick<Guardado, 'hoje'>, dia: number): number => g.hoje.dia === dia ? g.hoje.jogos.length : 0
+/** O bicho que o proximo desafio vencido hoje da: o do dia ou, se ele ja entrou, o ultimo que ficou para tras no mes. Nulo se nao falta nenhum ou se os do dia ja sairam. */
+export function proximaCarta(g: Pick<Guardado, 'meses' | 'hoje'>, dia: number): { id: string; nome: string; indice: number } | null {
+  if (vencidosNoDia(g, dia) >= BICHOS_POR_DIA) return null
   for (let i = dataDe(dia).diaDoMes - 1; i >= 0; i--) if (!temNoMes(g, dia, i)) return { ...BICHOS[i]!, indice: i }
   return null
 }
@@ -345,8 +350,8 @@ export function registrar(jogo: Jogo, valor: number, dia: number | null, feitos:
       if (g.hoje.dia !== dia) g.hoje = { dia, jogos: [] }
       if (!g.dias.includes(dia)) g.dias = [...g.dias, dia].slice(-60)
       if (!g.hoje.jogos.includes(jogo)) {
-        g.hoje.jogos.push(jogo); g.vencidos++
         const carta = proximaCarta(g, dia)
+        g.hoje.jogos.push(jogo); g.vencidos++
         if (carta) {
           g.hoje.cartas = [...cartasDeHoje(g, dia).map(c => c.id), carta.id]
           const { chave } = dataDe(dia); g.meses[chave] = (g.meses[chave] ?? 0) | 1 << carta.indice; g.cartas[carta.id] ??= dia
