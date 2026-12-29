@@ -12,6 +12,7 @@
 | Endereço | `/jogar/monstro-guloso/` e página em `/jogos/monstro-guloso/` |
 | Tarefa | #264 |
 | Situação | No ar desde 2026-12-28. Falta testar em celular de verdade (#7) |
+| Comandos novos | #306: o direcional do controle também anda |
 
 ## Origem e licença
 

@@ -12,6 +12,7 @@
 | Endereço | `/jogar/rali-na-chuva/` e página em `/jogos/rali-na-chuva/` |
 | Tarefa | #242 |
 | Situação | No ar desde 2026-12-27. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Comandos novos | #306: botões de voltar para a estrada e de trocar a câmera no celular |
 
 ## Origem e licença
 

@@ -154,6 +154,7 @@ async function controle() {
   const { p, fim } = await abrir(PC, false, '', { cena: false, antes: () => { window.__b = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })); window.__eixos = [0, 0, 0, 0]; window.__pad = true; navigator.getGamepads = () => [window.__pad && { connected: true, buttons: window.__b, axes: window.__eixos }]; } });
   const botao = (i, on) => p.evaluate(([i, on]) => { __b[i] = { pressed: on, value: Number(on) }; }, [i, on]), apertar = async i => { await botao(i, true); await passar(p, .1); await botao(i, false); await passar(p, .1); };
   await passar(p, .7); await apertar(0); await p.waitForFunction(() => __jogo.estado().fase === 'jogo', null, { timeout: 60000 }).catch(() => { throw new Error('A nao comeca'); });
+  { const { x } = await estado(p); await botao(15, true); await passar(p, .8); await botao(15, false); exigir((await estado(p)).x > x + .5, 'o direcional do controle nao anda'); }
   const eixo = n => p.evaluate(n => { __eixos[0] = n; }, n), para = async n => { const { x } = await estado(p); await eixo(n); await passar(p, .8); await eixo(0); return (await estado(p)).x - x; };
   const a = await para(-1), b = await para(1); exigir(Math.abs(b - a) > .5, `o analogico nao anda: ${a} e ${b}`);
   await apertar(0); exigir((await estado(p)).impulsos === 1, 'A nao da o impulso');

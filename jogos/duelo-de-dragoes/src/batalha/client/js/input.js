@@ -83,7 +83,7 @@ export class Input {
     const stick = ui.querySelector('.stick');
     const knob = ui.querySelector('.knob');
     let stickId = null, aimId = null, last = null;
-    const held = ['fire', 'breath', 'boost', 'seeker', 'dodge', 'ability'];
+    const held = ['fire', 'breath', 'boost', 'seeker', 'dodge', 'ability', 'look'];
     // touchcancel (an iOS notification, Control Centre, a system gesture, an alert) must release exactly like
     // touchend, or a button or the stick stays held down
     const on = (el, types, fn, opts) => { for (const t of types) el.addEventListener(t, fn, opts); };
@@ -99,6 +99,9 @@ export class Input {
     btn('.b-seek', 'seeker');
     btn('.b-dodge', 'dodge');
     btn('.b-abil', 'ability');
+    btn('.b-look', 'look');
+    // o dedo que segura Olhar tambem arrasta a vista
+    ui.querySelector('.b-look').addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; aimId = t.identifier; last = [t.clientX, t.clientY]; });
     const releaseStick = () => {
       stickId = null;
       this.touch.stick.x = this.touch.stick.y = 0;
@@ -184,7 +187,7 @@ export class Input {
       seeker: this.pressed.has('KeyF') || this.pressed.has('Mouse1') || this.pressed.has('KeyL'),
       dodge: this.pressed.has('KeyE') ? 1 : this.pressed.has('KeyQ') ? -1 : 0,
       ability: this.pressed.has('KeyR'), // breed ability (gamepad X)
-      freeLook: k.has('KeyC') || k.has('AltLeft'),
+      freeLook: k.has('KeyC') || k.has('AltLeft') || !!this.touch.look || !!pad?.buttons[11]?.pressed,
       scoreboard: k.has('Tab'),
       mapToggle: this.pressed.has('KeyM'),
       escape: this.pressed.has('Escape'),

@@ -200,7 +200,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(); escolha.hidden = fim;
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; esconderSeta(!menu && !pausado);
-    $('dica').textContent = DIA ? `Hoje: trilha ${TRILHAS[atual.trilha]!.nome}. Manobra da vez: ${NOME_DA_MANOBRA[MANOBRAS[atual.manobra]!]}.` : cmd.temControle ? 'RT: pedala. LT: freia. RB: embalo. A, B, X e Y no ar: manobras.' : cmd.toque || leve ? 'Segure Pedalar e arraste para virar. No ar, use os botões de manobra.' : 'W A S D: dirigem. Espaço: embalo. No ar, Q E J K L U I: manobras.';
+    $('dica').textContent = DIA ? `Hoje: trilha ${TRILHAS[atual.trilha]!.nome}. Manobra da vez: ${NOME_DA_MANOBRA[MANOBRAS[atual.manobra]!]}.` : cmd.temControle ? 'RT (R2): pedala. LT (L2): freia. RB (R1): embalo. A B X Y (✕ ○ □ △) no ar: manobras.' : cmd.toque || leve ? 'Segure Pedalar e arraste para virar. No ar, use os botões de manobra.' : 'W A S D: dirigem. Espaço: embalo. No ar, Q E J K L U I: manobras.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));
@@ -224,6 +224,7 @@ async function comecar() {
   $('guia').addEventListener('click', () => { guia = !guia; gravar(`${ID}.guia`, guia ? 'sim' : 'nao'); ajustar(); opcoes(); });
   $('setas').addEventListener('click', () => { setas = !setas; gravar(`${ID}.setas`, setas ? 'sim' : 'nao'); ajustar(); opcoes(); });
   $('balanco').addEventListener('click', () => { balanco = !balanco; gravar(`${ID}.balanco`, balanco ? 'sim' : 'nao'); ajustar(); opcoes(); });
+  $('refazer').addEventListener('click', () => { if (jogando()) fazer('retry'); });
   $('ver').addEventListener('click', () => { if (jogando()) fazer('camera'); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });

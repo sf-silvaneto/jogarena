@@ -81,7 +81,10 @@ async function comecar() {
   function fazer(a: Acao) {
     if (!jogando()) return;
     if (a === 'camera') { camera = (camera + 1) % CAMERAS.length; gravar(`${ID}.camera`, String(camera)); ajustar(); if (!partida.largou) partida.cabine = camera === DE_DENTRO; else if (camera !== DE_DENTRO) partida.cabine = false; recado(CAMERAS[camera]!, 1); }
-    else if (a === 'recover') drive.recover(); else drive.paddle(a === 'upshift' ? 1 : -1);
+    else { // o aviso nasce fora do passo, e o passo seguinte o apagaria: sai daqui, para o amassado sumir e o recado aparecer
+      partida.avisos = []; if (a === 'recover') drive.recover(); else drive.paddle(a === 'upshift' ? 1 : -1);
+      for (const x of partida.avisos.splice(0)) avisar(x);
+    }
   }
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
@@ -182,7 +185,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(); escolha.hidden = fim;
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; esconderSeta(!menu && !pausado);
-    $('dica').textContent = DIA ? `Hoje: ${PERCURSOS[atual.percurso]!.nome}, ${CARROS[atual.carro]!.nome}, ${CLIMAS[atual.clima]!.nome.toLowerCase()}.` : cmd.temControle ? 'RT: acelera. LT: freia. A: freio de mão. Y: câmera.' : cmd.toque ? 'Arraste o volante e segure os pedais.' : 'Setas: dirigem. Espaço: freio de mão. C: câmera.';
+    $('dica').textContent = DIA ? `Hoje: ${PERCURSOS[atual.percurso]!.nome}, ${CARROS[atual.carro]!.nome}, ${CLIMAS[atual.clima]!.nome.toLowerCase()}.` : cmd.temControle ? 'RT (R2): acelera. LT (L2): freia. A (✕): freio de mão. Y (△): câmera.' : cmd.toque ? 'Arraste o volante e segure os pedais.' : 'Setas: dirigem. Espaço: freio de mão. C: câmera.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

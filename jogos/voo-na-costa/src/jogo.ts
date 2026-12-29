@@ -170,7 +170,7 @@ async function comecar() {
     const menu = fase !== 'jogo', fim = menu && naTela();
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; esconderSeta(!menu && !pausado);
     escolha.hidden = fim;
-    const d = DIA ? partida.plano : null; $('dica').textContent = d ? `Hoje: ${AVIOES.find(q => q.id === d.aviao)!.nome}, ${CEUS[d.ceu]}.` : cmd.temControle ? 'Analógico: direção. A ou RT: acelera.' : cmd.toque ? 'O lado esquerdo da tela pilota. Os botões mudam a velocidade.' : 'WASD ou setas: direção. Espaço: acelera. Shift: desacelera.';
+    const d = DIA ? partida.plano : null; $('dica').textContent = d ? `Hoje: ${AVIOES.find(q => q.id === d.aviao)!.nome}, ${CEUS[d.ceu]}.` : cmd.temControle ? 'Analógico esquerdo: direção. A (✕) ou RT (R2): acelera.' : cmd.toque ? 'O lado esquerdo da tela pilota. Os botões mudam a velocidade.' : 'WASD ou setas: direção. Espaço: acelera. Shift: desacelera.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

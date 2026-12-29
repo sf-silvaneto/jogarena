@@ -249,11 +249,13 @@
 .touch .b-boost { right: calc(28px + env(safe-area-inset-right,0px)); bottom: calc(212px + env(safe-area-inset-bottom,0px)); }
 .touch .b-seek { right: calc(114px + env(safe-area-inset-right,0px)); bottom: calc(180px + env(safe-area-inset-bottom,0px)); }
 .touch .b-dodge { right: calc(204px + env(safe-area-inset-right,0px)); bottom: calc(120px + env(safe-area-inset-bottom,0px)); }
+.touch .b-look { left: calc(56px + env(safe-area-inset-left,0px)); bottom: calc(230px + env(safe-area-inset-bottom,0px)); width: 56px; height: 56px; }
 .touch .b-abil { right: calc(200px + env(safe-area-inset-right,0px)); bottom: calc(206px + env(safe-area-inset-bottom,0px)); }
 @media (hover: none) and (pointer: coarse) and (max-width: 700px) {
   /* a phone held upright: a tighter cluster so the stick and ROLL no longer overlap on a 390 px screen */
   .touch .stick { width: 104px; height: 104px; left: calc(14px + env(safe-area-inset-left,0px)); bottom: calc(110px + env(safe-area-inset-bottom,0px)); }
   .touch .knob { left: 29px; top: 29px; }
+  .touch .b-look { left: calc(14px + env(safe-area-inset-left,0px)); bottom: calc(44px + env(safe-area-inset-bottom,0px)); }
   .touch .tb { width: 56px; height: 56px; }
   .touch .b-fire { width: 76px; height: 76px; right: calc(18px + env(safe-area-inset-right,0px)); bottom: calc(110px + env(safe-area-inset-bottom,0px)); }
   .touch .b-breath { right: calc(104px + env(safe-area-inset-right,0px)); bottom: calc(92px + env(safe-area-inset-bottom,0px)); }
@@ -272,6 +274,7 @@
   .touch .b-boost { right: calc(34px + env(safe-area-inset-right,0px)); bottom: calc(116px + env(safe-area-inset-bottom,0px)); }
   .touch .b-seek { right: calc(104px + env(safe-area-inset-right,0px)); bottom: calc(92px + env(safe-area-inset-bottom,0px)); }
   .touch .b-dodge { right: calc(176px + env(safe-area-inset-right,0px)); bottom: calc(46px + env(safe-area-inset-bottom,0px)); }
+  .touch .b-look { left: calc(144px + env(safe-area-inset-left,0px)); bottom: calc(24px + env(safe-area-inset-bottom,0px)); }
   .touch .b-abil { right: calc(172px + env(safe-area-inset-right,0px)); bottom: calc(118px + env(safe-area-inset-bottom,0px)); }
 }
 

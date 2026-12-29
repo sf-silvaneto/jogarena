@@ -12,6 +12,7 @@
 | Endereço | `/jogar/voo-na-costa/` e página em `/jogos/voo-na-costa/` |
 | Tarefa | #189 |
 | Situação | No ar. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Comandos novos | #306: setas curvas no celular, para girar o avião devagar |
 
 ## Origem e licença
 

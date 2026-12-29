@@ -12,6 +12,7 @@
 | Endereço | `/jogar/robos-no-subsolo/` e página em `/jogos/robos-no-subsolo/` |
 | Tarefa | #244 |
 | Situação | No ar desde 2026-12-27. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Comandos novos | #306: "Mira automática" na pausa, para mouse e touchpad, desligada de início |
 
 ## Origem e licença
 

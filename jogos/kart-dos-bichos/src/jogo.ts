@@ -164,7 +164,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(); cena.recuar(menu || pausado); escolha.hidden = fim;
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; esconderSeta(!menu && !pausado);
-    $('dica').textContent = DIA ? `Hoje: ${BICHOS[atual.bicho]!.name}, ${PERCURSOS[atual.percurso]!.nome}, ${CEUS[atual.ceu]!.nome}.` : cmd.temControle ? 'Analógico: vira. A: acelera. RB: derrapa. X: usa o objeto.' : cmd.toque ? 'O carro acelera sozinho. Arraste à esquerda para virar.' : 'Setas: dirigem. Espaço: derrapa. E: usa o objeto.';
+    $('dica').textContent = DIA ? `Hoje: ${BICHOS[atual.bicho]!.name}, ${PERCURSOS[atual.percurso]!.nome}, ${CEUS[atual.ceu]!.nome}.` : cmd.temControle ? 'Analógico esquerdo: vira. A (✕): acelera. RB (R1): derrapa. X (□): usa o objeto.' : cmd.toque ? 'O carro acelera sozinho. Arraste à esquerda para virar.' : 'Setas: dirigem. Espaço: derrapa. E: usa o objeto.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

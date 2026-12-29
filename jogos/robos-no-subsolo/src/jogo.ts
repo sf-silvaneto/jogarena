@@ -71,7 +71,7 @@ interface Bagagem { hp: number; maxHp: number; armor: number; guns: GunId[]; gun
 
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let tremor = ler(`${ID}.tremor`) ? ler(`${ID}.tremor`) === 'sim' : !calmo, mira = ler(`${ID}.mira`) !== 'nao', comMusica = ler(`${ID}.musica`) !== 'nao', mudo = comecaMudo();
+  let tremor = ler(`${ID}.tremor`) ? ler(`${ID}.tremor`) === 'sim' : !calmo, mira = ler(`${ID}.mira`) !== 'nao', miraMouse = ler(`${ID}.mira-mouse`) === 'sim', comMusica = ler(`${ID}.musica`) !== 'nao', mudo = comecaMudo();
   const NIVEIS = leve ? NIVEIS_CELULAR : NIVEIS_PC, tela = $<HTMLCanvasElement>('cena');
   const qualidade = { half: leve, scale: NIVEIS[0][0] as number, maxDpr: 2, reflections: true, reflScale: NIVEIS[0][1] as number, msaa: leve ? 2 : 4, fino: !leve };
   const imagem = new Renderer(tela, qualidade); imagem.resize(); setMaxAnisotropy(imagem.gl.capabilities.getMaxAnisotropy()); imagem.setNoise(makeNoiseTexture());
@@ -87,7 +87,7 @@ async function comecar() {
     zona(themeFor(1, proxima).dir, um), elenco.load(MODELOS, um),
   ]);
   const cima = new TopDown({}); cima.cam = imagem.camera; cima.canvas = tela; imagem.setSpritePages(atlas.pages); imagem.setCast(elenco);
-  const som = new AudioEngine(), cmd = new Input(tela, { ...DEFAULTS, assist: mira }, $('toque')), painelVerde = new Hud(rostos, $('hud')), botoes = criarBotoes(); $('hud').prepend(painelVerde.root); painelVerde.show(true);
+  const som = new AudioEngine(), cmd = new Input(tela, { ...DEFAULTS, assist: mira, assistMouse: miraMouse }, $('toque')), painelVerde = new Hud(rostos, $('hud')), botoes = criarBotoes(); $('hud').prepend(painelVerde.root); painelVerde.show(true);
   const radio = new Radio(som, (quem, texto, seg) => { painelVerde.radio(quem, texto, seg); $('falado').textContent = `${quem}: ${texto}`; }, () => painelVerde.radioOff());
   painelVerde.onReload = () => cmd.queue('KeyR'); painelVerde.onGun = i => cmd.queue('Digit' + (i + 1));
 
@@ -224,14 +224,14 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(), toque = cmd.device === 'touch';
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('implante').hidden = menu || !escolhendo; $('toque').hidden = menu || escolhendo || !toque; esconderSeta(!menu && !pausado && !escolhendo); cmd.setEnabled(jogando());
-    $('dica').textContent = cmd.device === 'pad' ? 'Analógico esquerdo: anda. Direito: mira. RT: atira. A: rola.' : toque ? 'Polegar esquerdo: anda. Direito: mira e atira.' : 'WASD: anda. Mouse: mira e atira. Espaço: rola.';
+    $('dica').textContent = cmd.device === 'pad' ? 'Analógico esquerdo: anda. Direito: mira. RT (R2): atira. A (✕): rola.' : toque ? 'Polegar esquerdo: anda. Direito: mira e atira.' : 'WASD: anda. Mouse: mira e atira. Espaço: rola.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(partida.score.toLocaleString('pt-BR'), REGRAS[ID].unidade[partida.score === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { for (const [id, x] of [['musica', comMusica], ['mira', mira], ['tremor', tremor]] as const) $(id).setAttribute('aria-pressed', String(x)); }
+  function opcoes() { for (const [id, x] of [['musica', comMusica], ['mira', mira], ['mira-mouse', miraMouse], ['tremor', tremor]] as const) $(id).setAttribute('aria-pressed', String(x)); $('mira').hidden = cmd.device === 'mouse'; $('mira-mouse').hidden = cmd.device !== 'mouse'; }
   function pausar(x: boolean) {
     if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; guardarTempo(); if (!x) { som.unlock(); cmd.reset(); } ouvir(); mostrarTelas();
     if (!x && escolhendo) ($('cartas').firstChild as HTMLElement | null)?.focus({ preventScroll: true });
@@ -249,6 +249,7 @@ async function comecar() {
   ligarSom({ get mudo() { return mudo; }, ajustar(m) { mudo = m; ouvir(); } });
   $('musica').addEventListener('click', () => { comMusica = !comMusica; gravar(`${ID}.musica`, comMusica ? 'sim' : 'nao'); tocarMusica(); opcoes(); });
   $('mira').addEventListener('click', () => { mira = cmd.settings.assist = !mira; gravar(`${ID}.mira`, mira ? 'sim' : 'nao'); opcoes(); });
+  $('mira-mouse').addEventListener('click', () => { miraMouse = cmd.settings.assistMouse = !miraMouse; gravar(`${ID}.mira-mouse`, miraMouse ? 'sim' : 'nao'); opcoes(); });
   $('tremor').addEventListener('click', () => { tremor = !tremor; gravar(`${ID}.tremor`, tremor ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { const n = Number(e.key); if (escolhendo && !pausado && n >= 1 && n <= 3) ($('cartas').children[n - 1] as HTMLElement).click(); });
   /** O navegador so deixa tocar depois de um toque ou tecla. Na abertura, entra a musica do original. */
@@ -331,7 +332,7 @@ async function comecar() {
   if (TESTE) Object.assign(window, { __jogo: {
     avancar, desenhar, imagem, cmd, som, GUNS, IMPLANTS,
     partida: () => partida, feitos,
-    estado: () => ({ fase, pausado, descendo, escolhendo, mira, musica: comMusica, tremor, semente: partida.seed, zona: partida.theme?.key, pontos: partida.score, vida: partida.player.hp, modo: partida.mode, nivel: nitidez.nivel, aparelho: cmd.device, ...feitos() }),
+    estado: () => ({ fase, pausado, descendo, escolhendo, mira, miraMouse, musica: comMusica, tremor, semente: partida.seed, zona: partida.theme?.key, pontos: partida.score, vida: partida.player.hp, modo: partida.mode, nivel: nitidez.nivel, aparelho: cmd.device, ...feitos() }),
     /** Joga sozinho por `seg` segundos, pelo mesmo caminho de quem joga, sem desenhar. `forte`: nada acerta a Rin. */
     comecar(s: number) { proxima = s; fase = 'abertura'; iniciar(); },
     erro: errar,

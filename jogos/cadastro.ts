@@ -508,7 +508,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Desça os nove andares, destrua os robôs e derrote a Matriarca.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'mira', nome: 'Ajuda na mira', ligada: true }, { id: 'tremor', nome: 'Tremor', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'mira', nome: 'Ajuda na mira', ligada: true, escondida: true }, { id: 'mira-mouse', nome: 'Mira automática', explica: 'Para quem joga no touchpad do notebook', escondida: true }, { id: 'tremor', nome: 'Tremor', ligada: true }],
     },
   },
   'do-lago-ao-farol': {

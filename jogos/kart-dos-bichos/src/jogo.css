@@ -47,6 +47,7 @@ body:has(#toque:not([hidden])) #objeto{display:none}
 #usar.tem{opacity:1;border-color:#fffc}
 #usar span{display:block;width:100%;height:100%}
 #frear{right:calc(var(--d) + 96px)!important;bottom:var(--b);width:56px!important;height:56px!important}
+#tras{top:var(--c);right:calc(var(--d) + 56px)!important;width:48px!important;height:48px!important;border-radius:12px!important}
 #toque b>svg{width:26px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #toque b.aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
 :focus{outline:none}
@@ -57,7 +58,7 @@ body:has(#toque:not([hidden])) #objeto{display:none}
 .sem-seta,.sem-seta *{cursor:none!important}
 @media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 body:has(#pausa:not([hidden])) #hud{visibility:hidden}
-@media(max-width:640px) and (orientation:portrait){.painel{bottom:auto;top:var(--c);left:calc(50% + 6px);padding:6px 10px;font-size:14px;flex-direction:column;gap:0;align-items:center}.painel b{font-size:19px}#recado{top:calc(var(--c) + 176px)}}
+@media(max-width:640px) and (orientation:portrait){.painel{bottom:auto;top:var(--c);left:calc(50% + 6px);padding:6px 10px;font-size:14px;flex-direction:column;gap:0;align-items:center}.painel b{font-size:19px}#recado{top:calc(var(--c) + 176px)}#tras{top:calc(var(--c) + 84px);right:auto!important;left:var(--e)}}
 @media(max-height:360px){#usar{bottom:calc(var(--b) + 90px);width:64px!important;height:64px!important}#derrapar{width:76px!important;height:76px!important}#mapa{display:none}.painel{bottom:auto;top:var(--c)}#recado{top:calc(var(--c) + 74px);font-size:18px}}
 @media(max-width:360px) and (orientation:portrait){.painel{left:auto;right:calc(var(--d) + 54px);transform:none;padding:6px 8px}#mapa{width:96px;height:96px;top:calc(var(--c) + 78px)}}
 @media(max-height:360px){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha span{display:none}}

@@ -11,6 +11,7 @@
 | Endereço | `/jogar/drift-na-serra/` |
 | Tarefa | #15 |
 | Situação | No ar, na fase 6 |
+| Comandos novos | #306: botão de voltar para a pista no celular |
 
 ## Origem e licença
 

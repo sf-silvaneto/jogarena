@@ -150,7 +150,7 @@ function comecar() {
   function mostrarTelas() { seta();
     const menu = fase !== 'jogo', fim = menu && naTela();
     $('tela').hidden = fase !== 'abertura' || criando; $('fim').hidden = fase !== 'fim' || criando; $('criar').hidden = !criando; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; ilha.porToque(cmd.toque);
-    $('dica').textContent = cmd.temControle ? 'O analógico anda, e A usa a ferramenta.' : cmd.toque ? 'O direcional anda, e o botão A usa a ferramenta.' : 'Setas andam, e Espaço usa a ferramenta.';
+    $('dica').textContent = cmd.temControle ? 'O analógico esquerdo anda, e A (✕) usa a ferramenta.' : cmd.toque ? 'O direcional anda, e o botão A usa a ferramenta.' : 'Setas andam, e Espaço usa a ferramenta.';
     if (criando) return;
     if (pausado) {
       $('musica').setAttribute('aria-pressed', String(ilha.musica()));

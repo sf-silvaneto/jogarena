@@ -163,7 +163,7 @@ async function comecar() {
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque;
     $('marcador').hidden = menu || pausado || !run.destination; if (menu || pausado || !run.boss || run.finish) $('seta').setAttribute('hidden', '');
     esconderSeta(!menu && !pausado);
-    $('dica').textContent = cmd.temControle ? 'O analógico anda. A ou o impulso acelera.' : cmd.toque ? 'Toque onde quiser ir, ou arraste para guiar. O raio é o impulso.' : 'WASD ou setas: anda. Espaço: impulso.';
+    $('dica').textContent = cmd.temControle ? 'O analógico esquerdo anda. A (✕) dá o impulso.' : cmd.toque ? 'Toque onde quiser ir, ou arraste para guiar. O raio é o impulso.' : 'WASD ou setas: anda. Espaço: impulso.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(run.xp), REGRAS[ID].unidade[run.xp === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

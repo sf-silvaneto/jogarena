@@ -12,6 +12,7 @@
 | Endereço | `/jogar/duelo-de-dragoes/` e página em `/jogos/duelo-de-dragoes/` |
 | Tarefa | #252 |
 | Situação | No ar desde 2026-12-27. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Comandos novos | #306: botão Olhar no celular; no controle, apertar o analógico direito |
 
 ## Origem e licença
 

@@ -70,6 +70,7 @@ async function partida(nome, viewport, celular) {
     await reta(0); await toque('touchStart', [await meio('[data-hold=throttle]')]); await passar(p, 2.5); await solta(); exigir((await estado(p)).velocidade > 8, 'o pedal da direita nao acelera');
     const a = await virar(volante(.12), solta), b = await virar(volante(.88), solta); exigir(b > a + .3, `o volante da tela nao vira o carro: ${a} e ${b}`);
     await reta(); const v = (await estado(p)).velocidade; await toque('touchStart', [await meio('[data-hold=brake]')]); await passar(p, 1); await solta(); exigir((await estado(p)).velocidade < v - 4, 'o pedal de frear nao freia');
+    await p.tap('.quick [data-do=recover]'); await passar(p, .2); exigir((await p.textContent('#recado')) === 'Carro consertado', 'o botao de consertar nao responde: ' + await p.textContent('#recado') + JSON.stringify(await estado(p)));
     await reta(0); await toque('touchStart', [{ ...await meio('[data-hold=throttle]'), id: 1 }, { ...await meio('.handSlide', .88), id: 2 }]); await passar(p, 2.5); await foto('2-toque'); e = await estado(p); await solta(); exigir(e.velocidade > 8, 'acelerar e virar juntos nao funciona');
     const { camera } = e; await p.tap('.quick [data-do=camera]'); await passar(p, .1); exigir((await estado(p)).camera !== camera, 'o botao da camera nao troca'); await p.evaluate(() => { __jogo.ir({ percurso: 1, carro: 1, clima: 1 }, 0, 0); });
   } else {

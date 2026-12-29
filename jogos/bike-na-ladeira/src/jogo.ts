@@ -150,7 +150,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(); cena.recuar(menu || pausado); escolha.hidden = fim;
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; esconderSeta(!menu && !pausado);
-    $('dica').textContent = DIA ? `Hoje: ${partida.trecho.nome}, ${atual.luz === 'day' ? 'de dia' : 'no fim da tarde'}.` : cmd.temControle ? 'Analógico: vira. B: freia. A: manobra no salto.' : cmd.toque ? 'Arraste à esquerda para virar. Botões: freio e manobra.' : 'Setas ou A e D: viram. Seta para baixo: freia. Espaço: manobra.';
+    $('dica').textContent = DIA ? `Hoje: ${partida.trecho.nome}, ${atual.luz === 'day' ? 'de dia' : 'no fim da tarde'}.` : cmd.temControle ? 'Analógico esquerdo: vira. B (○): freia. A (✕): manobra no salto.' : cmd.toque ? 'Arraste à esquerda para virar. Botões: freio e manobra.' : 'Setas ou A e D: viram. Seta para baixo: freia. Espaço: manobra.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

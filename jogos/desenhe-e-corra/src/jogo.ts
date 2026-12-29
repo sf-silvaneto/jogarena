@@ -176,7 +176,7 @@ function comecar() {
   function mostrarTelas() {
     const menu = fase === 'abertura' || fase === 'fim', fim = menu && naTela();
     $('tela').hidden = !menu; $('pausa').hidden = !pausado; sheet.prender(fase !== 'papel'); verBotao();
-    $('dica').textContent = cmd.temControle ? 'Gatilhos aceleram e freiam. O analógico vira.' : cmd.toque ? 'Na corrida, arraste à esquerda para virar.' : 'Na corrida, setas ou W A S D dirigem.';
+    $('dica').textContent = cmd.temControle ? 'RT (R2) acelera e LT (L2) freia. O analógico esquerdo vira.' : cmd.toque ? 'Na corrida, arraste à esquerda para virar.' : 'Na corrida, setas ou W A S D dirigem.';
     if (pausado) {
       const r = jogo!.corrida!, n = pontosAgora(r, referencia(r.track));
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você sair antes da bandeirada, só valem os pontos da melhor volta.';

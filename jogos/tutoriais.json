@@ -17,7 +17,7 @@
   },
   "drift-na-serra": {
     "primeira": "Derrape nas curvas: quanto mais o carro anda de lado, mais pontos você faz.",
-    "essenciais": ["Setas", "Derrapar", "↑ ou W", "← → ou A e D", "Espaço", "Analógico esquerdo", "Gatilho direito", "A ou ✕"],
+    "essenciais": ["Setas", "Derrapar", "↑ ou W", "← → ou A e D", "Espaço", "Analógico esquerdo", "RT ou R2", "A ou ✕"],
     "resumo": "Você corre, sem outros carros na pista, uma volta de 3,56 km na serra. O que vale não é chegar rápido: é derrapar. Quanto mais o carro anda de lado, mais pontos você faz.",
     "passos": [
       ["Entre virando", "Na curva, vire para dentro e derrape com um toque curto."],
@@ -26,14 +26,14 @@
       ["Não perca a sequência", "Ela acaba se você bater ou ficar 2 segundos sem derrapar. Repetir a mesma curva não dá ponto de novo."]
     ],
     "comandos": {
-      "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e, parado, dá ré"], ["Nitro", "Dá um impulso curto"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "toque": [["Setas", "Viram o carro, que acelera sozinho"], ["Derrapar", "Puxa o freio de mão"], ["Freio", "Freia e, parado, dá ré"], ["Nitro", "Dá um impulso curto"], ["Seta em círculo", "Volta para a pista"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["↑ ou W", "Acelera"], ["← → ou A e D", "Viram o carro"], ["↓ ou S", "Freia e, parado, dá ré"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico esquerdo", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e, parado, dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo", "Vira o carro"], ["RT ou R2", "Acelera"], ["LT ou L2", "Freia e, parado, dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },
   "drift-no-lago": {
     "primeira": "Derrape nas curvas: quanto mais o carro anda de lado, mais pontos você faz. Solte o acelerador antes das curvas fechadas.",
-    "essenciais": ["↑ ou W", "← → ou A e D", "Espaço", "Analógico esquerdo", "Gatilho direito", "A ou ✕"],
+    "essenciais": ["↑ ou W", "← → ou A e D", "Espaço", "Analógico esquerdo", "RT ou R2", "A ou ✕"],
     "resumo": "Você corre, sem outros carros na pista, uma volta de 3,56 km entre o lago, a mata e a vila. O que vale não é chegar rápido: é derrapar. Aqui não há ajuda na direção, então o carro roda mais fácil.",
     "passos": [
       ["Acelere", "O relógio só começa quando o carro anda. Solte o acelerador antes das curvas fechadas."],
@@ -43,12 +43,12 @@
     ],
     "comandos": {
       "teclado": [["↑ ou W", "Acelera"], ["← → ou A e D", "Viram o carro"], ["↓ ou S", "Freia e, parado, dá ré"], ["Espaço", "Derrapa"], ["Shift", "Solta o nitro"], ["R", "Volta para a pista"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"], ["H", "Esconde e mostra o painel"]],
-      "controle": [["Analógico esquerdo", "Vira o carro"], ["Gatilho direito", "Acelera"], ["Gatilho esquerdo", "Freia e, parado, dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo", "Vira o carro"], ["RT ou R2", "Acelera"], ["LT ou L2", "Freia e, parado, dá ré"], ["A ou ✕", "Derrapa"], ["RB ou R1", "Solta o nitro"], ["Y ou △", "Volta para a pista"], ["Start ou Options", "Pausa"]]
     }
   },
   "resgate-no-temporal": {
     "primeira": "Siga as placas vermelhas até os botes. Passe perto para as pessoas subirem e leve todos ao farol. Cabem 4 no barco.",
-    "essenciais": ["Setas", "Freio", "↑ ou W", "← → ou A e D", "S, ↓ ou Espaço", "Analógico esquerdo", "Gatilho direito ou A (✕)"],
+    "essenciais": ["Setas", "Freio", "↑ ou W", "← → ou A e D", "S, ↓ ou Espaço", "Analógico esquerdo", "RT (R2) ou A (✕)"],
     "resumo": "Um temporal pegou os pescadores de surpresa. Você tem 2 minutos e meio para achar os botes pela luz vermelha e levar todo mundo ao farol.",
     "passos": [
       ["Siga as setas", "As placas vermelhas mostram onde estão os botes e quantas pessoas há neles. Com borda branca, corra: outro barco vai buscar."],
@@ -59,7 +59,7 @@
     "comandos": {
       "toque": [["Setas", "Viram o barco, que anda sozinho"], ["Freio", "Freia e dá ré; solte para andar"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["↑ ou W", "Acelera"], ["← → ou A e D", "Viram o barco"], ["S, ↓ ou Espaço", "Freia e, parado, dá ré"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico esquerdo", "Vira o barco"], ["Gatilho direito ou A (✕)", "Acelera"], ["Gatilho esquerdo", "Freia e, parado, dá ré"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo", "Vira o barco"], ["RT (R2) ou A (✕)", "Acelera"], ["LT ou L2", "Freia e, parado, dá ré"], ["Start ou Options", "Pausa"]]
     }
   },
   "desenhe-e-corra": {
@@ -73,14 +73,14 @@
       ["Faça uma volta rápida.", "A sua melhor volta vale até 3.000 pontos. Se o carro sair da pista, ela vale metade."]
     ],
     "comandos": {
-      "toque": [["Arrastar à esquerda", "Vira o carro"], ["Acelerar e Frear", "Botões à direita"], ["Câmera", "Muda a visão"], ["Voltar à pista", "Se o carro ficou preso"]],
-      "teclado": [["← → ou A D", "Viram o carro"], ["↑ ou W", "Acelera"], ["↓ ou S", "Freia"], ["C", "Muda a câmera"], ["R", "Volta à pista"], ["Q e E", "Trocam a marcha"], ["H", "Muda o placar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico esquerdo", "Vira o carro"], ["RT ou R2", "Acelera"], ["LT ou L2", "Freia"], ["Y ou △", "Muda a câmera"], ["X ou □", "Volta à pista"], ["Start ou Options", "Pausa"]]
+      "toque": [["Arrastar à esquerda", "Vira o carro"], ["Acelerar e Frear", "Botões à direita. A marcha é automática"], ["Câmera", "Muda a visão"], ["Voltar à pista", "Se o carro ficou preso"]],
+      "teclado": [["← → ou A D", "Viram o carro"], ["↑ ou W", "Acelera"], ["↓ ou S", "Freia"], ["C", "Muda a câmera"], ["R", "Volta à pista"], ["Q e E", "Trocam a marcha, que também é automática"], ["H", "Muda o placar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
+      "controle": [["Analógico esquerdo", "Vira o carro"], ["RT ou R2", "Acelera"], ["LT ou L2", "Freia"], ["Y ou △", "Muda a câmera"], ["X ou □", "Volta à pista"], ["LB (L1) e RB (R1)", "Trocam a marcha, que também é automática"], ["Select ou Share", "Muda o placar"], ["Start ou Options", "Pausa"]]
     }
   },
   "samurai-saltador": {
     "primeira": "Ele pula sozinho: leve até o próximo bambu e solte para cair em cima. Você tem 2 minutos e meio.",
-    "essenciais": ["Lado esquerdo", "Pulo alto", "Cortar", "WASD ou setas", "Espaço", "Shift ou clique", "Analógico ou direcional", "A ou ✕", "X ou □"],
+    "essenciais": ["Lado esquerdo", "Pulo alto", "Cortar", "WASD ou setas", "Espaço", "Shift ou clique", "Analógico esquerdo ou direcional", "A ou ✕", "X ou □"],
     "resumo": "O samurai pula sem parar. Você escolhe a direção para ele cair sempre em cima de um bambu.",
     "passos": [
       ["Leve e solte.", "Aponte para o próximo bambu e solte quando estiver em cima. A sombra redonda mostra onde ele vai cair."],
@@ -91,12 +91,12 @@
     "comandos": {
       "toque": [["Lado esquerdo", "Leva o samurai"], ["Pulo alto", "Segure para subir mais"], ["Cortar", "Corta cercas e lanternas"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["WASD ou setas", "Levam o samurai"], ["Espaço", "Segure para subir mais"], ["Shift ou clique", "Corta cercas e lanternas"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico ou direcional", "Leva o samurai"], ["A ou ✕", "Segure para subir mais"], ["X ou □", "Corta cercas e lanternas"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo ou direcional", "Leva o samurai"], ["A ou ✕", "Segure para subir mais"], ["X ou □", "Corta cercas e lanternas"], ["Start ou Options", "Pausa"]]
     }
   },
   "voo-na-costa": {
     "primeira": "Passe por dentro dos aros dourados. São 12 em cada etapa.",
-    "essenciais": ["Lado esquerdo da tela", "Rápido e Devagar", "WASD ou setas", "Espaço", "Analógico ou direcional", "A (✕) ou RT (R2)"],
+    "essenciais": ["Lado esquerdo da tela", "Rápido e Devagar", "WASD ou setas", "Espaço", "Analógico esquerdo ou direcional", "A (✕) ou RT (R2)"],
     "resumo": "Cada etapa tem 12 aros. Passe por dentro deles o mais rápido que conseguir.",
     "passos": [
       ["Siga o aro dourado.", "Cada um vale 100. No centro, vale mais 50."],
@@ -105,14 +105,14 @@
       ["Acelere.", "No fim da etapa, a rapidez vale até 1.000 pontos."]
     ],
     "comandos": {
-      "toque": [["Lado esquerdo da tela", "Vira, sobe e desce"], ["Rápido e Devagar", "Mudam a velocidade"], ["Botão de pausa", "Pausa e ajusta o som"]],
+      "toque": [["Lado esquerdo da tela", "Vira, sobe e desce"], ["Rápido e Devagar", "Mudam a velocidade"], ["Setas curvas", "Giram o avião devagar"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["WASD ou setas", "Viram, sobem e descem"], ["Espaço", "Acelera"], ["Shift", "Desacelera"], ["Q e E", "Giram o avião devagar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico ou direcional", "Vira, sobe e desce"], ["A (✕) ou RT (R2)", "Acelera"], ["LT ou L2", "Desacelera"], ["LB (L1) e RB (R1)", "Giram o avião devagar"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo ou direcional", "Vira, sobe e desce"], ["A (✕) ou RT (R2)", "Acelera"], ["LT ou L2", "Desacelera"], ["LB (L1) e RB (R1)", "Giram o avião devagar"], ["Start ou Options", "Pausa"]]
     }
   },
   "axolote-na-tinta": {
     "primeira": "Siga os cristais e não bata. Uma batida encerra a partida.",
-    "essenciais": ["Arrastar para os lados", "Tocar na cena ou Pular", "Botão Tinta", "← → ou A D", "Espaço, ↑ ou W", "E ou Shift", "Analógico ou direcional", "A ou ✕", "X (□), B (○) ou RT (R2)"],
+    "essenciais": ["Arrastar para os lados", "Tocar na cena ou Pular", "Botão Tinta", "← → ou A D", "Espaço, ↑ ou W", "E ou Shift", "Analógico esquerdo ou direcional", "A ou ✕", "X (□), B (○) ou RT (R2)"],
     "resumo": "Vá o mais longe que conseguir. Uma batida encerra a partida, e a próxima começa na hora.",
     "passos": [
       ["Mude de faixa.", "São três. Os cristais mostram a que está livre."],
@@ -123,12 +123,12 @@
     "comandos": {
       "toque": [["Arrastar para os lados", "Muda de faixa"], ["Tocar na cena ou Pular", "Pula"], ["Botão Tinta", "Atira tinta"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["← → ou A D", "Mudam de faixa"], ["Espaço, ↑ ou W", "Pula"], ["E ou Shift", "Atira tinta"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico ou direcional", "Muda de faixa"], ["A ou ✕", "Pula"], ["X (□), B (○) ou RT (R2)", "Atira tinta"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo ou direcional", "Muda de faixa"], ["A ou ✕", "Pula"], ["X (□), B (○) ou RT (R2)", "Atira tinta"], ["Start ou Options", "Pausa"]]
     }
   },
   "bike-na-ladeira": {
     "primeira": "Vire para pegar as estrelas. Nos saltos, faça a manobra.",
-    "essenciais": ["Arraste do lado esquerdo", "Botão Manobra", "← → ou A D", "Espaço", "Analógico ou direcional", "A ou ✕"],
+    "essenciais": ["Arraste do lado esquerdo", "Botão Manobra", "← → ou A D", "Espaço", "Analógico esquerdo ou direcional", "A ou ✕"],
     "resumo": "A bicicleta pedala sozinha ladeira abaixo. Você vira, freia e faz as manobras.",
     "passos": [
       ["Vire para pegar estrelas.", "São 100 em cada descida, e cada uma vale 30 pontos."],
@@ -139,12 +139,12 @@
     "comandos": {
       "toque": [["Arraste do lado esquerdo", "Vira a bicicleta"], ["Botão Manobra", "Faz a manobra no salto"], ["Botão Freio", "Freia"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["← → ou A D", "Viram a bicicleta"], ["Espaço", "Faz a manobra no salto"], ["↓ ou S", "Freia"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico ou direcional", "Vira a bicicleta"], ["A ou ✕", "Faz a manobra no salto"], ["B (○) ou gatilhos", "Freiam"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo ou direcional", "Vira a bicicleta"], ["A ou ✕", "Faz a manobra no salto"], ["B (○), RT (R2) ou LT (L2)", "Freiam"], ["Start ou Options", "Pausa"]]
     }
   },
   "rasante-na-montanha": {
     "primeira": "Voe rente ao chão para ganhar pontos e passe por dentro dos aros.",
-    "essenciais": ["Arrastar à esquerda", "Botão Giro", "Setas ou WASD", "Espaço", "Analógico ou direcional", "A ou ✕"],
+    "essenciais": ["Arrastar à esquerda", "Botão Giro", "Setas ou WASD", "Espaço", "Analógico esquerdo ou direcional", "A ou ✕"],
     "resumo": "Você salta do alto da montanha com uma roupa de asas e voa até o vale, em uns 3 minutos.",
     "passos": [
       ["Voe rente ao chão.", "Abaixo de 8 metros, cada trecho vale pontos. Abaixo de 4 metros, vale o dobro."],
@@ -155,12 +155,12 @@
     "comandos": {
       "toque": [["Arrastar à esquerda", "Vira, sobe e desce"], ["Botão Giro", "Dá um giro no ar"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["Setas ou WASD", "Viram, sobem e descem"], ["Espaço", "Dá um giro no ar"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico ou direcional", "Vira, sobe e desce"], ["A ou ✕", "Dá um giro no ar"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo ou direcional", "Vira, sobe e desce"], ["A ou ✕", "Dá um giro no ar"], ["Start ou Options", "Pausa"]]
     }
   },
   "manobras-na-neve": {
     "primeira": "Estoure os balões. Segure o botão e solte para pular; no ar, segure para girar.",
-    "essenciais": ["Lado esquerdo", "Botão Pular", "← → ou A D", "Espaço", "Analógico", "A ou ✕"],
+    "essenciais": ["Lado esquerdo", "Botão Pular", "← → ou A D", "Espaço", "Analógico esquerdo", "A ou ✕"],
     "resumo": "Uma descida de uns 70 segundos, de prancha, até a chegada lá embaixo.",
     "passos": [
       ["Siga os balões.", "São 60, em fileiras de cinco. Cada um vale 30 pontos."],
@@ -171,7 +171,7 @@
     "comandos": {
       "toque": [["Lado esquerdo", "Arraste para virar, acelerar e frear"], ["Botão Pular", "Segure e solte: pula. No ar, segure: gira"], ["Botão de pausa", "Pausa e ajusta o som"]],
       "teclado": [["← → ou A D", "Viram"], ["↑ ↓ ou W S", "Aceleram e freiam"], ["Espaço", "Segure e solte: pula. No ar, segure: gira"], ["P ou Esc", "Pausa"], ["M", "Liga ou desliga o som"]],
-      "controle": [["Analógico", "Vira, acelera e freia"], ["A ou ✕", "Segure e solte: pula. No ar, segure: gira"], ["Start ou Options", "Pausa"]]
+      "controle": [["Analógico esquerdo", "Vira, acelera e freia"], ["A ou ✕", "Segure e solte: pula. No ar, segure: gira"], ["Start ou Options", "Pausa"]]
     }
   },
   "kart-dos-bichos": {
@@ -189,6 +189,7 @@
         ["Derrapar", "Segure na curva e solte: turbo"],
         ["Objeto", "Usa o que você pegou"],
         ["Seta para baixo", "Freia e dá ré"],
+        ["Botão do olho", "Segure para olhar para trás"],
         ["Botão de pausa", "Pausa e ajusta o som"]
       ],
       "teclado": [
@@ -200,15 +201,16 @@
         ["M", "Liga ou desliga o som"]
       ],
       "controle": [
-        ["Analógico", "Vira"],
+        ["Analógico esquerdo", "Vira"],
         ["A (✕) ou RT (R2)", "Acelera"],
         ["B (○) ou LT (L2)", "Freia e dá ré"],
         ["RB ou R1", "Segure na curva e solte: turbo"],
         ["X ou □", "Usa o objeto"],
+        ["Y ou △", "Olha para trás"],
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Lado esquerdo", "Derrapar", "Objeto", "Setas ou W A S D", "Espaço", "E", "Analógico", "A (✕) ou RT (R2)", "RB ou R1", "X ou □"]
+    "essenciais": ["Lado esquerdo", "Derrapar", "Objeto", "Setas ou W A S D", "Espaço", "E", "Analógico esquerdo", "A (✕) ou RT (R2)", "RB ou R1", "X ou □"]
   },
   "rali-na-chuva": {
     "resumo": "Uma estrada molhada, um carro de rali e um copiloto que avisa cada curva.",
@@ -223,7 +225,10 @@
       "toque": [
         ["Arrastar à esquerda", "Vira o carro, que acelera sozinho"],
         ["Botão Frear", "Freia antes da curva"],
-        ["Botão da seta curva", "Puxa o freio de mão"]
+        ["Botão da seta curva", "Puxa o freio de mão"],
+        ["Seta em círculo", "Volta para a estrada"],
+        ["Botão da câmera", "Troca a câmera"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
       ],
       "teclado": [
         ["← → ou A D", "Viram o carro"],
@@ -234,14 +239,15 @@
         ["P ou Esc", "Pausa"]
       ],
       "controle": [
-        ["Analógico", "Vira o carro"],
+        ["Analógico esquerdo", "Vira o carro"],
         ["RT (R2) e LT (L2)", "Aceleram e freiam"],
         ["X (□) ou RB (R1)", "Freio de mão"],
         ["Y ou △", "Volta para a estrada"],
+        ["Select ou Share", "Troca a câmera"],
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Arrastar à esquerda", "Botão Frear", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico", "RT (R2) e LT (L2)"]
+    "essenciais": ["Arrastar à esquerda", "Botão Frear", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico esquerdo", "RT (R2) e LT (L2)"]
   },
   "robos-no-subsolo": {
     "resumo": "Você é a Rin. Desça nove andares cheios de robôs até a Matriarca, que comanda todos.",
@@ -299,6 +305,8 @@
         ["Pedal da direita", "Acelera; o do lado freia"],
         ["Botão redondo", "Freio de mão"],
         ["Botão da câmera", "Troca a câmera"],
+        ["Botão do espelho", "Segure para olhar para trás"],
+        ["Seta em círculo", "Conserta e volta à pista"],
         ["Botão de pausa", "Pausa e ajusta o som"]
       ],
       "teclado": [
@@ -314,16 +322,17 @@
         ["M", "Liga ou desliga o som"]
       ],
       "controle": [
-        ["Analógico", "Vira o carro"],
+        ["Analógico esquerdo", "Vira o carro"],
         ["RT (R2) e LT (L2)", "Aceleram e freiam"],
         ["A ou ✕", "Freio de mão"],
         ["Y ou △", "Troca a câmera"],
+        ["Analógico direito", "Olha para os lados. Para baixo, olha para trás"],
         ["X ou □", "Conserta e volta à pista"],
         ["LB (L1) e RB (R1)", "Reduzem e sobem a marcha manual"],
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Volante na tela", "Pedal da direita", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico", "RT (R2) e LT (L2)"]
+    "essenciais": ["Volante na tela", "Pedal da direita", "← → ou A D", "↑ ↓ ou W S", "Espaço", "Analógico esquerdo", "RT (R2) e LT (L2)"]
   },
   "saltos-no-canion": {
     "resumo": "Uma montanha de 340 metros, três trilhas e cinco juízes. Chegue ao fim com estilo.",
@@ -336,11 +345,13 @@
     ],
     "comandos": {
       "toque": [
-        ["Barra", "Vira. No ar, gira"],
+        ["Barra", "Arraste para virar. No ar, gira"],
         ["Pedalar", "Ganha velocidade"],
+        ["Frear", "Diminui a velocidade"],
         ["Embalo", "Segure na rampa"],
         ["Botões no ar", "Fazem as manobras"],
         ["Botão da câmera", "Troca a câmera"],
+        ["Seta em círculo", "Volta ao último ponto"],
         ["Botão de pausa", "Pausa e ajusta o som"]
       ],
       "teclado": [
@@ -358,16 +369,17 @@
         ["M", "Liga ou desliga o som"]
       ],
       "controle": [
-        ["Analógico", "Vira. No ar, dá giros e mortais"],
+        ["Analógico esquerdo", "Vira. No ar, dá giros e mortais"],
         ["RT (R2) e LT (L2)", "Pedala e freia"],
         ["RB ou R1", "Segure na rampa"],
         ["A B X Y, ou ✕ ○ □ △", "Manobras no ar"],
         ["Apertar o analógico direito", "Voo esticado"],
         ["Apertar o analógico esquerdo", "Troca a câmera"],
+        ["Select ou Share", "Volta ao último ponto"],
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Barra", "Pedalar", "Embalo", "Botões no ar", "W ou ↑", "A D ou ← →", "Espaço", "Q E", "Analógico", "RT (R2) e LT (L2)", "RB ou R1", "A B X Y, ou ✕ ○ □ △"]
+    "essenciais": ["Barra", "Pedalar", "Embalo", "Botões no ar", "W ou ↑", "A D ou ← →", "Espaço", "Q E", "Analógico esquerdo", "RT (R2) e LT (L2)", "RB ou R1", "A B X Y, ou ✕ ○ □ △"]
   },
   "duelo-de-dragoes": {
     "resumo": "Seis dragões, um castelo gigante e três minutos. Quem derrubar mais vence.",
@@ -388,6 +400,7 @@
         ["Poder", "O poder do dragão"],
         ["Correr", "Voa mais rápido e gasta fôlego"],
         ["Círculo da esquerda", "Inclina, acelera e freia"],
+        ["Olhar", "Segure e arraste para olhar em volta"],
         ["Botão de pausa", "Pausa e ajusta o som"]
       ],
       "teclado": [
@@ -413,6 +426,7 @@
         ["Y ou △", "Tiro teleguiado, com a mira travada"],
         ["X ou □", "O poder do dragão"],
         ["Analógico direito", "Inclina, acelera e freia"],
+        ["Apertar o analógico direito", "Segure e olhe em volta com o esquerdo"],
         ["Start ou Options", "Pausa"]
       ]
     },
@@ -433,6 +447,7 @@
         ["A", "Usa a ferramenta, pega e conversa"],
         ["🔧", "Troca a ferramenta"],
         ["🏃", "Corre"],
+        ["📱", "Abre o celular"],
         ["Botão de pausa", "Pausa e ajusta o som"]
       ],
       "teclado": [
@@ -446,15 +461,16 @@
         ["M", "Liga ou desliga o som"]
       ],
       "controle": [
-        ["Analógico", "Anda"],
+        ["Analógico esquerdo", "Anda. De leve, vai devagar"],
         ["A ou ✕", "Usa a ferramenta, pega e conversa"],
         ["LB (L1) e RB (R1)", "Trocam a ferramenta"],
         ["B ou ○", "Corre"],
         ["Y ou △", "Abre o bolso"],
+        ["Select ou Share", "Abre o celular"],
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Direcional na tela", "A", "🔧", "Setas ou WASD", "Espaço", "Q e R", "Analógico", "A ou ✕", "LB (L1) e RB (R1)"]
+    "essenciais": ["Direcional na tela", "A", "🔧", "Setas ou WASD", "Espaço", "Q e R", "Analógico esquerdo", "A ou ✕", "LB (L1) e RB (R1)"]
   },
   "pesca-em-alto-mar": {
     "resumo": "Lance a linha, fisgue quando a boia afundar e puxe sem deixar arrebentar.",
@@ -469,6 +485,7 @@
       "teclado": [
         ["Clique", "Lança, fisga e recolhe"],
         ["Mouse", "Olha em volta"],
+        ["F H T G", "Olham em volta sem o mouse"],
         ["W A S D ou setas", "Andam e dirigem o barco"],
         ["R", "Pega ou guarda a vara"],
         ["E", "Fala, sobe no barco e pega o timão"],
@@ -476,7 +493,8 @@
         ["Shift e Espaço", "Corre e pula"],
         ["I", "Abre a caixa e o caderno"],
         ["L e V", "Lanterna, e câmera do barco"],
-        ["P ou Esc", "Pausa"]
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
       ],
       "controle": [
         ["RT ou R2", "Lança, fisga e recolhe"],
@@ -486,7 +504,11 @@
         ["A ou ✕", "Fala, sobe no barco e pega o timão"],
         ["B ou ○", "Recolhe a linha vazia"],
         ["LB ou L1", "Corre"],
-        ["Select", "Abre a caixa e o caderno"],
+        ["Apertar o analógico direito", "Pula"],
+        ["Direcional para cima", "Lanterna"],
+        ["Direcional para baixo", "Mergulha"],
+        ["RB ou R1", "Câmera do barco"],
+        ["Select ou Share", "Abre a caixa e o caderno"],
         ["Start ou Options", "Pausa"]
       ]
     },
@@ -503,7 +525,7 @@
     ],
     "comandos": {
       "toque": [
-        ["Setas na tela", "Viram a moto; deslize o dedo de uma para a outra"],
+        ["Setas na tela", "Viram a moto. Perto do meio, viram só um pouco"],
         ["Botão Acelera", "Acelera; o do lado freia"],
         ["Botão de pausa", "Pausa e ajusta o som"]
       ],
@@ -515,12 +537,13 @@
         ["M", "Liga ou desliga o som"]
       ],
       "controle": [
-        ["Analógico ou direcional", "Vira a moto"],
+        ["Analógico esquerdo ou direcional", "Vira a moto"],
+        ["Analógico de leve", "Vira só um pouco"],
         ["RT (R2) e LT (L2)", "Aceleram e freiam"],
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Setas na tela", "Botão Acelera", "← → ou A D", "↑ ↓ ou W S", "Analógico ou direcional", "RT (R2) e LT (L2)"]
+    "essenciais": ["Setas na tela", "Botão Acelera", "← → ou A D", "↑ ↓ ou W S", "Analógico esquerdo ou direcional", "RT (R2) e LT (L2)"]
   },
   "monstro-guloso": {
     "resumo": "Você tem 45 segundos para comer a cidade. Comece pelos lanches e cresça até pegar o hambúrguer que foge. O relógio começa no primeiro passo.",
@@ -582,7 +605,7 @@
       ],
       "controle": [
         [
-          "Analógico",
+          "Analógico esquerdo",
           "Anda"
         ],
         [
@@ -600,7 +623,7 @@
       "Botão do raio",
       "WASD ou setas",
       "Espaço",
-      "Analógico",
+      "Analógico esquerdo",
       "A ou ✕"
     ]
   }

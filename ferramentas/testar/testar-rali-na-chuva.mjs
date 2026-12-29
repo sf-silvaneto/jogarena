@@ -76,6 +76,7 @@ async function partida(nome, viewport, celular) {
     const a = await virar(arrastar(-60), solta), b = await virar(arrastar(60), solta); exigir(a > b + .1, `arrastar nao vira o carro: ${a} e ${b}`);
     await reta(); const v = (await estado(p)).velocidade; await toque('touchStart', await meio('#frear')); await passar(p, 1); await solta(); exigir((await estado(p)).velocidade < v - 4, 'o botao de frear nao freia');
     await reta(); await toque('touchStart', await meio('#mao')); await passar(p, 1); await solta(); exigir((await estado(p)).velocidade < v, 'o botao do freio de mao nao responde'); await foto('2-toque');
+    const cam = (await estado(p)).camera; await p.tap('#outra-camera'); await passar(p, .1); exigir((await estado(p)).camera !== cam, 'o botao da camera nao troca'); const { voltas } = await estado(p); await passar(p, 1); await p.tap('#volta-pista'); await passar(p, .5); exigir((await estado(p)).voltas > voltas, 'o botao de voltar nao volta para a estrada: ' + JSON.stringify(await estado(p)));
   } else {
     const tecla = k => [() => p.keyboard.down(k), () => p.keyboard.up(k)]; await p.keyboard.down('ArrowUp'); const a = await virar(...tecla('ArrowLeft')), b = await virar(...tecla('KeyD')); exigir(a > b + .1, `as teclas nao viram o carro: ${a} e ${b}`); await p.keyboard.up('ArrowUp');
     await reta(); const v = (await estado(p)).velocidade; await p.keyboard.down('KeyS'); await passar(p, 1); await p.keyboard.up('KeyS'); exigir((await estado(p)).velocidade < v - 4, 'S nao freia');

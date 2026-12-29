@@ -35,7 +35,7 @@ async function conferirTela(p, onde, seletor) {
   }, seletor);
   exigir(!ruim.length, `${onde}: ${ruim.join(', ')}`);
 }
-const PAINEL = '.placar, .volta, #mapa, .painel, #pausar, #volante b, .pedais button';
+const PAINEL = '.placar, .volta, #mapa, .painel, #pausar, #volante b, .pedais button, #volta-pista';
 
 async function corrida(nome, viewport, celular) {
   const { p, fim } = await abrir(viewport, celular), clicar = s => tocar(p, s, celular);

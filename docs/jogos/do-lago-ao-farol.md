@@ -12,6 +12,7 @@
 | Endereço | `/jogar/do-lago-ao-farol/` e página em `/jogos/do-lago-ao-farol/` |
 | Tarefa | #246 |
 | Situação | No ar desde 2026-12-27. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Comandos novos | #306: botão de consertar e voltar à pista no celular |
 
 ## Origem e licença
 

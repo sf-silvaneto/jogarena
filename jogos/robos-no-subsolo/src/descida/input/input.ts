@@ -8,10 +8,12 @@ export interface Settings {
   padSens: number;
   invertY: boolean;
   assist: boolean;
+  /** Mouse ou touchpad: a mira gruda no robo mais perto dela. Nasce desligada. */
+  assistMouse: boolean;
   autoFire: boolean;
 }
 
-export const DEFAULTS: Settings = { sens: 1, touchSens: 1, padSens: 1, invertY: false, assist: true, autoFire: true };
+export const DEFAULTS: Settings = { sens: 1, touchSens: 1, padSens: 1, invertY: false, assist: true, assistMouse: false, autoFire: true };
 
 export type Device = 'mouse' | 'touch' | 'pad';
 
@@ -433,7 +435,7 @@ export class Input {
       mx /= l;
       my /= l;
     }
-    const assist = !s.assist ? 0 : this.device === 'touch' ? 1 : this.device === 'pad' ? 0.75 : 0;
+    const assist = this.device === 'mouse' ? Number(s.assistMouse) : !s.assist ? 0 : this.device === 'touch' ? 1 : 0.75;
     return {
       mx,
       my,

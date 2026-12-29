@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: as mesmas ações em todos os aparelhos (#306)
+- **Decisão:** ação que existe no teclado existe também no celular e no controle, e o tutorial lista as três. Em Robôs no Subsolo, "Mira automática", na pausa, faz a mira do mouse ou do touchpad grudar no robô mais perto. Ela nasce desligada, e no celular e no controle continua valendo a "Ajuda na mira" de antes.
+- **Motivo:** respostas do dono em 29/12/2026. Quem joga em notebook sem mouse não conseguia mirar bem.
+- **Consequência:** nenhuma regra nem pontuação mudou. Jogo novo segue o mesmo, em [padrao-dos-jogos.md](guias/padrao-dos-jogos.md).
+
 ## 2026-12-29: nível, duração e dúvidas em cada jogo (#304)
 - **Decisão:** cada jogo tem nível (fácil, médio ou difícil), pela quantidade de dedos ou teclas ao mesmo tempo, e a duração do desafio do dia. As dúvidas rápidas ficam em `site/src/duvidas.ts` e só dizem o que o código faz.
 - **Motivo:** respostas do dono em 29/12/2026: ajudar a família a escolher e a combinar o tempo. Não há recomendado único nem idade mínima.

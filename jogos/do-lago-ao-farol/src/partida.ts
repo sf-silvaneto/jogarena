@@ -34,7 +34,7 @@ export class Partida {
   readonly plano: Plano; readonly carro: any; readonly passeio: boolean; readonly referencia: number;
   /** Para as conquistas, as estrelas e as missoes. */
   batidas = 0; fortes = 0; passadas = 0; rapido = 0; lugar = 6; cabine = true; largou = false; acabou = false;
-  private sobra = 0; private avisos: Aviso[] = [];
+  private sobra = 0; avisos: Aviso[] = [];
   /** `carro` e o Drive do original. A imagem guarda referencia dele: na mesma pagina, e sempre o mesmo. `cinema`: na batida forte do passeio, a camera sai do carro. */
   constructor(plano: Plano, carro: any = new Drive(), { fortes = false, manual = false, cinema = false } = {}) {
     this.plano = plano; this.passeio = plano.percurso === PASSEIO; const inteira = plano.percurso >= VIAGEM, saida = inteira ? 0 : plano.percurso * STAGE;
