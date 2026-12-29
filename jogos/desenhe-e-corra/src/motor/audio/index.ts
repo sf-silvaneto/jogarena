@@ -23,6 +23,8 @@ export interface AudioEngine {
   /** Live tuning, used by dev/audio.html. */
   mix: Mix; setTone(t: Tone): void;
   readonly context: BaseAudioContext | null;
+  /** Quanto som sai agora, para o teste do volume. */
+  readonly saida: number;
   dispose(): void;
 }
 
@@ -134,7 +136,7 @@ export function createAudio(given?: BaseAudioContext): AudioEngine {
     if (!tv) { lvx = Math.sin(me.yaw) * me.speed; lvz = Math.cos(me.yaw) * me.speed; }
     else if (jump) lvx = lvz = 0; else { const k = 1 - Math.exp(-dt / 0.08); lvx += ((cx - lx) / dt - lvx) * k; lvz += ((cz - lz) / dt - lvz) * k; }
     lx = cx; ly = m[13]; lz = cz; seen = true; const rl = Math.hypot(m[0], m[2]) || 1; rx = m[0] / rl; rz = m[2] / rl;
-    glide(helmet.gain, inside ? -5 : 0, 0.05); glide(send.gain, mix.space * (tv ? 1.6 : inside ? 0.25 : 1), 0.05); glide(uiBus.gain, mix.ui, 0.05); if (!muted) glide(master.gain, mix.master, 0.03);
+    glide(helmet.gain, inside ? -5 : 0, 0.05); glide(send.gain, mix.space * (tv ? 1.6 : inside ? 0.25 : 1), 0.05); glide(uiBus.gain, mix.ui, 0.05); if (!muted) glide(master.gain, mix.master * volume, 0.03);
 
     // the player
     const at = place(me.pos.x, me.pos.y + 0.5, me.pos.z, Math.sin(me.yaw) * me.speed, Math.cos(me.yaw) * me.speed, me.yaw), selfG = tv ? at : 1;
@@ -223,6 +225,7 @@ export function createAudio(given?: BaseAudioContext): AudioEngine {
       if (!open()) return Promise.resolve(); power();
       return loading ??= build().catch(err => { if (!dead) console.warn('som da corrida indisponivel', err); loading = null; });
     },
+    get saida() { return ctx ? master.gain.value : 0; },
     setMuted(b) { muted = b; if (ctx) { const g = master.gain; g.cancelScheduledValues(now()); glide(g, b ? 0 : mix.master * volume, 0.015); power(); } },
     setVolume(v) { volume = v; if (ctx && !muted) { const g = master.gain; g.cancelScheduledValues(now()); glide(g, mix.master * v, 0.015); } },
     setRunning(b) { if (running === b) return; running = b; if (own) { const g = raceGain.gain; g.cancelScheduledValues(now()); glide(g, b ? 1 : 0, b ? 0.12 : 0.07); if (!b) { stopAt = now() + 0.4; for (const v of [own, pack, ...rivals]) v.p.gain.setValueAtTime(0, now() + 0.4); road.p.gain.setValueAtTime(0, now() + 0.4); scrape = 0; } else for (const v of [own, pack, ...rivals, road]) v.p.gain.cancelScheduledValues(0); } },

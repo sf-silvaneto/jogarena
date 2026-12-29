@@ -118,7 +118,12 @@ async function limite() {
   await passar(p, 1); await p.tap('#encerrar'); await passar(p, .5); exigir((await estado(p)).fase === 'fim' && await p.isHidden('#jogar') && await p.isHidden('#outra-pista') && (await p.textContent('#tela-tempo')).includes('Até amanhã'), 'encerrar nao fechou o dia'); await fim(); console.log(`ok  ${ID}: limite de tempo`);
 }
 async function menu() { // o mesmo menu dos outros jogos, e recomecar guarda os pontos
-  const { p, fim } = await abrir(PC, false, `&dia=${hoje}`); await p.click('#jogar'); await largar(p); await p.evaluate(() => __jogo.robo(75)); await passar(p, .1); exigir((await estado(p)).volta > 0 && !(await estado(p)).terminou, 'o piloto nao fechou uma volta');
+  const { p, fim } = await abrir(PC, false, `&dia=${hoje}`); await p.click('#jogar'); await largar(p);
+  // O volume vale com o carro andando: o som de cada quadro nao pode trazer o cheio de volta.
+  await p.waitForFunction(() => __jogo.som?.context?.state === 'running', null, { timeout: 60000, polling: 100 });
+  const saida = async v => { await p.evaluate(v => { const c = document.getElementById('volume'); c.value = v; c.dispatchEvent(new Event('input')); }, v); for (let i = 0; i < 3; i++) { await p.waitForTimeout(250); await p.evaluate(() => __jogo.jogo.quadro(1 / 60)); } await p.waitForTimeout(250); return p.evaluate(() => __jogo.som.saida); }, cheio = await saida(100), baixo = await saida(20);
+  exigir(cheio > .1 && Math.abs(baixo / cheio - .04) < .02, `o volume nao muda o som da corrida: ${cheio} em 100%, ${baixo} em 20%`); await saida(50);
+  await p.evaluate(() => __jogo.robo(75)); await passar(p, .1); exigir((await estado(p)).volta > 0 && !(await estado(p)).terminou, 'o piloto nao fechou uma volta');
   await conferirMenu(p, async () => (await estado(p)).pausado, exigir); await p.keyboard.press('p'); await conferirVolume(p, exigir);
   await p.click('#recomecar'); const n = await p.evaluate(id => Number(localStorage.getItem(id + '.recorde')), ID); exigir((await estado(p)).volta === 0 && n > 500 && n <= 3000, 'recomecar perdeu os pontos da volta: ' + n); await fim(); console.log(`ok  ${ID}: menu de pausa e som`);
 }

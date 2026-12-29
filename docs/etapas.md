@@ -62,6 +62,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Chave Música na pausa dos oito jogos com música que não a tinham (#274)
 - [x] three.js atualizado para a versão 0.188 (#276)
 - [x] Moto a Mil nítido no celular, e arquivos dos jogos guardados no aparelho (#279)
+- [x] O volume de Desenhe e Corra vale durante a corrida, e a chave Tela cheia percebe o F11 (#282)
 - [ ] Jogos mais leves sem mudar nada neles: tempo de abertura e fluidez, do mais pesado ao mais leve
 - [ ] Escolher com o dono o próximo jogo: acabaram os que já estavam liberados
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
