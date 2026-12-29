@@ -319,7 +319,7 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
 export function Progresso() {
   const p = useProgresso(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, temConta = useTemConta(), duvidas = useDuvidas(), mundos = Object.values(duvidas).some(Boolean), [vez, setVez] = useState(0), [querSair, setQuerSair] = useState(0);
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
-  const atalhos: [string, string][] = [['#resumo', 'Resumo'], ['#avatar', 'Avatar e apelido'], ...(temConta ? [['#conta', 'Conta'] as [string, string]] : []), ['#codigo', 'Código'], ...(mundos ? [['#mundos', 'Ilha e pescaria'] as [string, string]] : []), ['#apagar', 'Apagar'], ['#perfis', 'Perfis']];
+  const atalhos: [string, string][] = [['#resumo', 'Resumo'], ['#avatar', 'Avatar e apelido'], ...(temConta ? [['#conta', 'Conta'] as [string, string]] : []), ['#codigo', 'Código'], ...(mundos ? [['#mundos', 'Ilha e pescaria'] as [string, string]] : []), ['#apagar', 'Apagar'], ...(varios ? [['#perfis', 'Perfis'] as [string, string]] : [])];
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
