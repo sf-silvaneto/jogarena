@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { prontos, montarAlbum, muitosJogos, semProcura } from '../../site/src/jogos.ts';
 import { diaDeHoje } from '../../jogos/comum/album.ts';
 import { REGRAS, FICHAS, IDS } from '../../jogos/cadastro.ts';
+import { tempoMinimo } from '../../servidor/ranking.ts';
 
 const FOGO = REGRAS['defenda-o-fogo'].nome, SERRA = REGRAS['drift-na-serra'].nome, LAGO = REGRAS['drift-no-lago'].nome, TEMPORAL = REGRAS['resgate-no-temporal'].nome, DESENHE = REGRAS['desenhe-e-corra'].nome, SAMURAI = REGRAS['samurai-saltador'].nome, VOO = REGRAS['voo-na-costa'].nome, AXOLOTE = REGRAS['axolote-na-tinta'].nome, BIKE = REGRAS['bike-na-ladeira'].nome, RASANTE = REGRAS['rasante-na-montanha'].nome, NEVE = REGRAS['manobras-na-neve'].nome, KART = REGRAS['kart-dos-bichos'].nome, RALI = REGRAS['rali-na-chuva'].nome, ROBOS = REGRAS['robos-no-subsolo'].nome, FAROL = REGRAS['do-lago-ao-farol'].nome, CANION = REGRAS['saltos-no-canion'].nome, DUELO = REGRAS['duelo-de-dragoes'].nome, ILHA = REGRAS['vida-na-ilha'].nome, PESCA = REGRAS['pesca-em-alto-mar'].nome, MOTO = REGRAS['moto-a-mil'].nome, MONSTRO = REGRAS['monstro-guloso'].nome;
 
@@ -281,10 +282,11 @@ try {
     await pg.route('**/jogar/defenda-o-fogo/', r => r.fulfill({ contentType: 'text/html', body: dev }));
     const comecou = pg.waitForResponse(r => r.url().endsWith('/api/partidas'));
     await pg.goto(pg.casa + `/jogar/defenda-o-fogo/#semente=${dia}&direto=1&manual=1&noscale=1`);
-    await comecou; await pg.waitForFunction(() => window.__cw, null, { timeout: 60000 });
+    await comecou; const largada = Date.now(); await pg.waitForFunction(() => window.__cw, null, { timeout: 60000 });
     await pg.evaluate(() => { let n = 0; while (!__cw.G.ultima && n++ < 40000) __cw.step(1 / 30); for (let i = 0; i < 160; i++) __cw.step(1 / 30); });
     await pg.locator('#jogar').waitFor({ timeout: 20000 });
-    return pg.evaluate(() => __cw.G.ultima.onda);
+    // A partida corre em um instante, e em alguns dias passa da onda 3: ai o servidor segura os pontos se nao tiver passado o tempo minimo.
+    const onda = await pg.evaluate(() => __cw.G.ultima.onda); await pg.waitForTimeout(Math.max(0, tempoMinimo(onda) * 1000 + 1500 - (Date.now() - largada))); return onda;
   };
   const k = await nav.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true }), errosRanking = []; k.casa = base;
   k.on('pageerror', e => errosRanking.push(e.message)); k.on('console', m => { if (m.type() === 'error') errosRanking.push(m.text()); });

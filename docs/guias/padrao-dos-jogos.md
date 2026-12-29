@@ -74,7 +74,7 @@ Título, uma frase, meta do dia ou recorde. Quem nunca jogou não vê "Recorde: 
 | 4 | Como jogar | `como-pausa` | Volta para a pausa ao fechar |
 | 5 | Sair | `sair` | |
 | 6 | Som de 0 a 100%, começando em 50% | `som`, `volume`, `volume-valor` | Barra e liga e desliga |
-| 7 | Tela cheia | `tela-cheia` | Já vem pronta. Some onde o navegador não permite, como no iPhone. Sair dela com Esc pausa a partida |
+| 7 | Tela cheia | `tela-cheia` | Já vem pronta. Some onde o navegador não permite, como no iPhone. Sair dela com Esc pausa a partida. Com a tela cheia do teclado (F11), a chave aparece ligada e diz como sair: a página não consegue desligar essa |
 | 8 | Música | `musica` | Só em jogo com música, e a primeira das opções. Cala só a música: os outros sons continuam. Guarda em `<id>.musica`, com `sim` ou `nao` |
 | 9 | Opções do jogo | livre | Chaves de liga e desliga, como Relâmpagos |
 

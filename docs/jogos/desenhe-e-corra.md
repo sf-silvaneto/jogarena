@@ -106,6 +106,7 @@ O teste é `ferramentas/testar/testar-desenhe-e-corra.mjs`; com números no fim,
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #282 | O volume vale durante a corrida: o som de cada quadro recolocava o volume cheio |
 | 2026-12-27 | #232 | Placar novo: vidro escuro no lugar do papel branco, só posição, volta, vizinhos, tempo, pontos, meta e velocidade; mapa sem quadro. Saíram pedais, setores e última volta |
 | 2026-12-27 | #230 | Imagem mais nítida no celular (até 780x1688 em tela de 390x844); a nitidez também volta a subir em tela de 60 Hz |
 | 2026-12-27 | #222 | O programa que desenha a torcida (`motor/world/people.ts`) chama `body()` em um lugar só: a página parava por até 7 segundos antes da corrida, e agora leva menos de 1. O desenho é o mesmo |
