@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: o jogo atende o F11 (#284)
+- **Decisão:** apertado em um jogo, o F11 liga a tela cheia do próprio jogo, e não a do navegador. Onde o navegador deixa, o Esc abre a pausa sem sair da tela cheia, e segurar o Esc sai.
+- **Motivo:** o dono pediu para desligar pela pausa a tela cheia do F11. A do navegador não pode ser desligada por uma página: medido no Chrome, nem ligando e desligando a do jogo por cima.
+- **Consequência:** quem aperta o F11 antes de abrir o jogo ainda precisa do F11 para sair, e a chave diz isso.
+
 ## 2026-12-28: Moto a Mil não borra mais a imagem no celular (#279)
 - **Decisão:** no celular, a imagem tem de 620 mil a 1 milhão de pontos, com duas amostras nas bordas, e as texturas do asfalto, dos muros e da grama voltam a 1024 pixels. As outras texturas continuam em 512. As sombras guardam a profundidade em 16 bits. O degrau de nitidez guardado antes não vale mais.
 - **Motivo:** o dono testou no próprio celular: não fecha mais, mas a imagem estava ruim. O jogo descia até 195x422 pontos quando ficava lento. O peso dele está no processador: com o dobro de pontos, a placa de vídeo trabalha só 14% a mais.

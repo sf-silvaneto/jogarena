@@ -45,7 +45,8 @@ function telaCheia(telas: HTMLElement[]) {
   const d = document as Document & Velho, raiz = document.documentElement as HTMLElement & Velho
   if (!b || !(d.fullscreenEnabled || d.webkitFullscreenEnabled) || (navigator as Navigator & { standalone?: boolean }).standalone) return
   const cheia = () => !!(d.fullscreenElement || d.webkitFullscreenElement)
-  // A tela cheia do teclado (F11) é do navegador: a página percebe, mas não consegue desligar. A chave aparece ligada e diz como sair.
+  // A tela cheia do teclado (F11) é do navegador: a página percebe, mas não consegue desligar. Por isso o jogo atende o F11 e liga a dele, que a chave desliga.
+  // Quem já chegou em tela cheia, com o F11 apertado em outra página, vê a chave ligada e como sair.
   const teclado = matchMedia('(display-mode: fullscreen)'), sair = document.createElement('small')
   sair.textContent = /Mac/.test(navigator.platform) ? 'Para sair, aperte Control, Command e F.' : 'Para sair, aperte F11.'
   const pintar = () => {
@@ -54,14 +55,25 @@ function telaCheia(telas: HTMLElement[]) {
     if (f11) b.querySelector('span')!.append(sair); else sair.remove()
   }
   b.hidden = false; pintar(); teclado.addEventListener?.('change', pintar)
-  b.addEventListener('click', async () => {
-    if (teclado.matches && !cheia()) return
-    // Recusado pelo navegador, a chave continua desligada.
-    try { await (cheia() ? (d.exitFullscreen ?? d.webkitExitFullscreen)!.call(d) : raiz.requestFullscreen ? raiz.requestFullscreen({ navigationUI: 'hide' }) : raiz.webkitRequestFullscreen!()) } catch { /* fica como estava */ }
-  })
+  /** Diz se deu certo. Recusado pelo navegador, tudo fica como estava. */
+  const trocar = async () => {
+    try {
+      if (cheia()) { await (d.exitFullscreen ?? d.webkitExitFullscreen)!.call(d); return true }
+      await (raiz.requestFullscreen ? raiz.requestFullscreen({ navigationUI: 'hide' }) : raiz.webkitRequestFullscreen!())
+    } catch { return false }
+    // Onde o navegador deixa, o Esc chega ao jogo: abre a pausa sem sair da tela cheia. Segurar o Esc continua saindo.
+    try { await (navigator as Navigator & { keyboard?: { lock?(teclas: string[]): Promise<void> } }).keyboard?.lock?.(['Escape']) } catch { /* o Esc sai da tela cheia, e a pausa abre em mudou() */ }
+    return true
+  }
+  b.addEventListener('click', () => { if (!teclado.matches || cheia()) void trocar() })
+  let recusou = false // depois de uma recusa, o F11 volta a ser só do navegador
+  addEventListener('keydown', async e => {
+    if (e.key !== 'F11' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || recusou || teclado.matches && !cheia()) return
+    e.preventDefault(); recusou = !await trocar()
+  }, true)
   const mudou = () => {
     pintar()
-    // O navegador gasta o Esc para sair da tela cheia, e o jogo não recebe a tecla: a pausa abre daqui. Defenda o Fogo não tem este botão e cuida disso em 72-ui.js.
+    // Sem a trava do Esc, o navegador gasta a tecla para sair da tela cheia, e o jogo não a recebe: a pausa abre daqui. Defenda o Fogo não tem este botão e cuida disso em 72-ui.js.
     const pausar = document.getElementById('pausar')
     if (!cheia() && pausar?.getClientRects().length && !telas.some(t => t.getClientRects().length)) pausar.click()
   }

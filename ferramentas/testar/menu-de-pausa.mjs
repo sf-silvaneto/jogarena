@@ -13,7 +13,10 @@ export async function conferirVolume(p, exigir) {
     if (await p.evaluate(() => document.fullscreenEnabled)) {
       const cheia = quer => p.waitForFunction(q => !!document.fullscreenElement === q && document.getElementById('tela-cheia').getAttribute('aria-pressed') === String(q), quer, { timeout: 60000, polling: 100 }).catch(() => { throw new Error(`a chave Tela cheia nao ${quer ? 'liga' : 'desliga'}`); });
       await p.click('#tela-cheia'); await cheia(true); await p.click('#tela-cheia'); await cheia(false); exigir(await p.isVisible('#pausa'), 'a tela cheia fechou a pausa');
-      // A tela cheia do teclado, F11, e do navegador: a chave aparece ligada e diz como sair.
+      // O F11 apertado no jogo liga a mesma tela cheia, e a chave desliga.
+      await p.keyboard.press('F11'); await cheia(true); exigir(await p.isVisible('#pausa') && !(await p.textContent('#tela-cheia')).includes('Para sair'), 'o F11 fechou a pausa, ou a chave ainda manda apertar F11');
+      await p.click('#tela-cheia'); await cheia(false); exigir(await p.isVisible('#pausa'), 'desligar a tela cheia do F11 fechou a pausa');
+      // Quem ja chegou em tela cheia, pelo navegador: a chave aparece ligada e diz como sair.
       const c = await p.context().newCDPSession(p), { windowId } = await c.send('Browser.getWindowForTarget'), janelaCheia = windowState => c.send('Browser.setWindowBounds', { windowId, bounds: { windowState } });
       const f11 = quer => p.waitForFunction(q => { const b = document.getElementById('tela-cheia'); return b.getAttribute('aria-pressed') === String(q) && b.textContent.includes('Para sair') === q; }, quer, { timeout: 20000, polling: 100 }).catch(() => { throw new Error(`com F11, a chave Tela cheia nao ${quer ? 'liga' : 'desliga'}`); });
       await janelaCheia('fullscreen'); await f11(true); await janelaCheia('normal'); await f11(false); await c.detach();

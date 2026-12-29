@@ -51,8 +51,8 @@
 .pph-msg[data-tone=best] { color: var(--amarelo); } .pph-msg[data-tone=loss] { color: #ffb48a; }
 .pph .pph-msg[data-tone=flag] { background: var(--flag); color: #1c1a12; }
 
-/* H: o minimo guarda posicao e velocidade; desligado nao guarda nada. */
-.pph[data-mode=minimal] :is(.pph-rows, .pph-map, .pph-lap), .pph[data-mode=off] :is(.pph-slips, .pph-msg) { display: none; }
+/* H: o minimo guarda posicao e velocidade; desligado guarda so o aviso de como voltar. */
+.pph[data-mode=minimal] :is(.pph-rows, .pph-map, .pph-lap), .pph[data-mode=off] :is(.pph-slips, .pph-msg:not([data-tone=placar])) { display: none; }
 .pph[data-mode=minimal] .pph-order { width: auto; }
 
 /* celular: os cantos de baixo sao dos polegares, e em cima fica so o que se le de relance */
