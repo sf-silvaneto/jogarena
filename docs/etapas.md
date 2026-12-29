@@ -66,6 +66,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] A chave da pausa desliga a tela cheia ligada com F11 (#284)
 - [x] O volume de Desenhe e Corra vale durante a corrida, e a chave Tela cheia percebe o F11 (#282)
 - [x] Drift na Serra e Monstro Guloso mais bonitos e melhores de jogar, sem pesar (#288)
+- [x] Limite de tempo por perfil e senha do responsável (#299)
 - [x] Apelido sem nome completo e WhatsApp só no desafio do dia, com aviso (#298)
 - [x] O que cada jogo precisa, filtro de jogos leves e textos de segurança (#296)
 - [x] Vibração em mais quatro jogos, documento de desempenho e melhorias sem peso cobradas de todo jogo novo (#294)

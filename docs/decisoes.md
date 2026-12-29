@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: limite por perfil e senha do responsável (#299)
+- **Decisão:** o tempo jogado e o limite são de cada perfil. O perfil novo começa com o limite de quem o criou. O responsável pode pôr uma senha de 4 a 8 números, pedida para mudar o limite e para criar ou remover perfil. Depois de cinco erros, espera de 60 segundos. Substitui, nessa parte, a decisão de 2026-12-26 sobre perfis (#158).
+- **Motivo:** resposta do dono em 29/12/2026: irmãos de idades diferentes precisam de limites diferentes.
+- **Consequência:** a senha fica só no navegador, embaralhada, e ninguém consegue recuperá-la: esquecer pede limpar os dados do site. Trocar para um perfil que já existe não pede senha, e a página diz que isto não é um cadeado completo.
+
 ## 2026-12-29: WhatsApp só no desafio do dia (#298)
 - **Decisão:** depois da partida livre, o botão do WhatsApp não aparece. No desafio do dia, ele vem com o aviso "Só para quem você conhece. Criança pede a um responsável." A pista desenhada em Desenhe e Corra continua podendo ir a um amigo, porque só vai por esse convite. O filtro de apelido recusa nome com sobrenome em qualquer posição.
 - **Motivo:** resposta do dono em 29/12/2026, por causa das crianças.
@@ -333,7 +338,7 @@ Modelo:
 
 - **Decisão:** até quatro perfis por navegador, criados em Meu progresso. Só o navegador sabe deles, e não têm senha.
 - **Motivo:** irmãos dividem o aparelho e misturavam recordes e cartas. Guardar no servidor pediria mais dados de crianças.
-- **Consequência:** com a conta Google aberta não dá para trocar, porque ela juntaria o progresso de duas pessoas. O tempo de jogo e o limite continuam valendo para todos juntos.
+- **Consequência:** com a conta Google aberta não dá para trocar, porque ela juntaria o progresso de duas pessoas. O tempo de jogo e o limite continuam valendo para todos juntos (mudou em 2026-12-29, #299).
 
 ## 2026-12-26: prazos e quem mantém o site (#158)
 

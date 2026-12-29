@@ -92,7 +92,7 @@ servidor/      ◄──usa──    functions/api/  ──►  banco D1
 
 `<jogo>` é o id em `jogos/cadastro.ts`, igual ao da pasta e do endereço, como `defenda-o-fogo`.
 
-Estas chaves são de quem está jogando. Os outros perfis do navegador esperam inteiros em `jogarena.perfis`, e trocar de perfil só troca o que está nas chaves (`site/src/outros-perfis.ts`). Tempo, limite, tema, conta e esperas são do aparelho e não trocam.
+Estas chaves são de quem está jogando. Os outros perfis do navegador esperam inteiros em `jogarena.perfis`, e trocar de perfil só troca o que está nas chaves (`site/src/outros-perfis.ts`). Senha do responsável, tema, conta e esperas são do aparelho e não trocam.
 
 | Chave | Conteúdo |
 | --- | --- |
@@ -131,6 +131,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |
+| `jogarena.senha` | A senha do responsável, embaralhada (SHA-256 com sal), e os erros seguidos |
 
 Mudar o nome ou o formato de uma chave apaga o que a pessoa já tem. Chave nova também entra na página de privacidade. Se for do aparelho, e não da pessoa, entra também em `DO_APARELHO`, em `site/src/outros-perfis.ts`.
 

@@ -6,8 +6,8 @@ import { ler, useGuardado } from './desafio';
 
 const CHAVE = 'jogarena.perfis';
 export const MAXIMO = 4;
-/** O que é do aparelho e não muda com a pessoa: o combinado de tempo, o tema, a conta e as esperas. */
-const DO_APARELHO = [CHAVE, 'jogarena.limite', 'jogarena.tempo', 'jogarena.tema', 'jogarena.conta', 'jogarena.espera'];
+/** O que é do aparelho e não muda com a pessoa: a senha do responsável, o tema, a conta e as esperas. O tempo e o limite são de cada um. */
+const DO_APARELHO = [CHAVE, 'jogarena.senha', 'jogarena.tema', 'jogarena.conta', 'jogarena.espera'];
 export type Perfil = Record<string, string>;
 export const nomeDe = (p: Perfil) => p['jogarena.nome'] || 'Sem apelido';
 
@@ -29,6 +29,8 @@ function guardarOutros(outros: Perfil[]) {
 function entrar(proximo: Perfil, outros: Perfil[]): boolean {
   try {
     const atual = Object.fromEntries(daPessoa().map(c => [c, localStorage.getItem(c) ?? '']));
+    // Perfil novo, ou de antes de o limite ser de cada um, começa com o limite de quem está jogando: trocar de perfil não pode ser um jeito de fugir dele.
+    if (proximo['jogarena.tempo'] === undefined && proximo['jogarena.limite'] === undefined && atual['jogarena.limite']) proximo = { ...proximo, 'jogarena.limite': atual['jogarena.limite'] };
     // Primeiro guarda todo mundo, com quem vai entrar junto: se a página fechar no meio, está tudo ali.
     guardarOutros([...outros, atual, proximo]);
     for (const c of daPessoa()) localStorage.removeItem(c);

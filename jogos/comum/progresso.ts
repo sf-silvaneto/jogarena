@@ -1,5 +1,5 @@
 // O progresso de uma pessoa: ler do aparelho, juntar dois sem perder nada e virar código. O site e o servidor usam este arquivo.
-// O limite de tempo e o tempo jogado ficam de fora de propósito: são um combinado do aparelho.
+// O limite de tempo e o tempo jogado ficam de fora de propósito: são um combinado de cada perfil neste aparelho.
 import { abrirGuardado, APOSENTADAS, BICHOS, CONQUISTAS, diaDeHoje } from './album.ts'
 import { limparAvatar } from './avatar.ts'
 import { IDS, REGRAS } from '../cadastro.ts'
@@ -82,7 +82,7 @@ export const daJogarena = (chave: string): boolean => ['jogarena', ...JOGOS, 'br
 /** Apaga tudo o que é de quem está jogando. Ficam o limite e o tempo de hoje, que são um combinado, e os outros perfis (site/src/outros-perfis.ts). `poupar` mantém outras chaves. */
 export function limparAparelho(poupar: string[] = []): boolean {
   try {
-    const nossas = Object.keys(localStorage).filter(c => daJogarena(c) && !['jogarena.limite', 'jogarena.tempo', 'jogarena.perfis', ...poupar].includes(c))
+    const nossas = Object.keys(localStorage).filter(c => daJogarena(c) && !['jogarena.limite', 'jogarena.tempo', 'jogarena.senha', 'jogarena.perfis', ...poupar].includes(c))
     for (const c of nossas) localStorage.removeItem(c)
     return true
   } catch { return false }
