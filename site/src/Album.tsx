@@ -1,11 +1,12 @@
 import { Realce } from './Realce';
 import { Recorde } from './Recorde';
 import { useRef, useState } from 'react';
+import { useProntos } from './ajustes';
 import { Coracao, useDeslizar } from './Favoritos';
 import { useFavoritos } from './guardados';
 import { useGuardado, useSementeDoDia } from './desafio';
 import { useJogar } from './hoje';
-import { categorias, prontos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
+import { categorias, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
 import { Jeito, Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
@@ -37,7 +38,7 @@ function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<Return
   );
 }
 
-const listar = new Intl.ListFormat('pt-BR'), soComputador = prontos.filter(j => !j.onde.celular).map(j => j.nome);
+const listar = new Intl.ListFormat('pt-BR');
 const aparelhos: [Entrada | null, string][] = [[null, 'Todos'], ['celular', 'Celular'], ['computador', 'Computador'], ['controle', 'Controle']];
 const tipos: [Procura['tipo'], string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['leves', 'Leves'], ['favoritos', 'Favoritos']];
 
@@ -61,6 +62,7 @@ function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Proc
 
 export function Album() {
   const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), jogar = useJogar(), ul = useRef<HTMLUListElement>(null);
+  const prontos = useProntos(), soComputador = prontos.filter(j => !j.onde.celular).map(j => j.nome);
   const lista = montarAlbum(prontos, favoritos, procura), total = lista.length;
   const filtros = [tipos.find(([t]) => t && t === procura.tipo)?.[1], aparelhos.find(([a]) => a && a === procura.aparelho)?.[1]].filter(f => f !== undefined);
   useDeslizar(ul, favoritos);

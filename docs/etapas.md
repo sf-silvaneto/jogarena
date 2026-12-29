@@ -66,6 +66,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] A chave da pausa desliga a tela cheia ligada com F11 (#284)
 - [x] O volume de Desenhe e Corra vale durante a corrida, e a chave Tela cheia percebe o F11 (#282)
 - [x] Drift na Serra e Monstro Guloso mais bonitos e melhores de jogar, sem pesar (#288)
+- [x] Painel do dono e denúncia de apelido sem e-mail (#317)
 - [x] Um bicho recuperado por dia, e só a conta e o código guardam cópia (#316)
 - [x] Perfis escondidos para quem joga sozinho (#314)
 - [x] Ilha e pescaria salvas na conta e no código (#312)

@@ -51,6 +51,7 @@ O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com control
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
 | Mais jogados | Conta desde 2026-12-25; a lista fica escondida até haver 10 jogos prontos | `servidor/jogadas.ts` |
+| Painel do dono: manutenção, jogos no ar, denúncias, apelidos e presentes | Pronto; abre depois de criar `DONO_EMAIL` na Cloudflare ([painel.md](sistema/painel.md)) | `servidor/painel.ts`, `site/src/PainelDoDono.tsx`, `public/estado.js` |
 | Ranking do desafio, um por jogo e o geral | No ar desde 2026-12-25; revisão jurídica recomendada | `servidor/ranking.ts`, `jogos/comum/ranking.ts` |
 | Progresso em outro aparelho, por código, e avatar | No ar | `/progresso/` |
 | Login com Google | No ar, opcional | `servidor/conta.ts` |
@@ -131,6 +132,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `monstro-guloso.*` | Recorde, música do menu, desafio do dia e o tutorial visto |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
+| `jogarena.site`, `jogarena.presentes`, `jogarena.passe` | Jogos fora do ar, manutenção e aviso; o último presente visto; e, só no aparelho do dono, ver tudo aberto ([painel.md](sistema/painel.md)) |
 | `jogarena.perfis` | Os outros perfis deste navegador, até três |
 | `jogarena.senha` | A senha do responsável, embaralhada (SHA-256 com sal), e os erros seguidos |
 

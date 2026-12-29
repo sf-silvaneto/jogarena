@@ -45,6 +45,7 @@ O que vale agora. Fica nesta pasta.
 | --- | --- | --- |
 | [tecnica.md](sistema/tecnica.md) | Portal, tutorial, cartas e as peças comuns dos jogos | Mudar uma peça usada por mais de um jogo |
 | [ranking.md](sistema/ranking.md) | Servidor, banco, regras do ranking e como conferir pontuações | Mudar o servidor |
+| [painel.md](sistema/painel.md) | Painel do dono: manutenção, jogos no ar, denúncias, apelidos e presentes | Ligar o painel ou mudar o que ele faz |
 | [conta.md](sistema/conta.md) | Progresso, código e login com Google | Mudar o que é guardado ou o login |
 
 ## Arquivo: história

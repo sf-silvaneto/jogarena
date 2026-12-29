@@ -1,11 +1,12 @@
 // Entrar com Google, para o progresso valer em todos os aparelhos. O Google confirma quem é, e pedimos só o "openid":
 // chega um número de identificação, sem nome, e-mail nem foto. Guardamos o número embaralhado.
+// A entrada do painel é outra: pede também o e-mail, só para comparar com o do dono, e não o guarda. Volta pelo mesmo endereço, que é o cadastrado no Google.
 import { juntar, limpar, type Progresso } from '../jogos/comum/progresso.ts';
 import type { Banco } from './banco.ts';
 import { atender, codigoNovo, diaDeHoje, Falha, lerCorpo, limitar, responder, resumo, type Contexto } from './ranking.ts';
 
 export interface RespostaConta { ligado: boolean; entrou: boolean; progresso?: Progresso }
-const SESSAO = '__Host-jogarena', IDA = '__Host-jogarena-ida', DIAS_DE_SESSAO = 90, HORAS_EM_EMPRESTADO = 4;
+const SESSAO = '__Host-jogarena', IDA = '__Host-jogarena-ida', DIAS_DE_SESSAO = 90, HORAS_EM_EMPRESTADO = 4, PAINEL = '__Host-jogarena-painel', HORAS_DE_PAINEL = 12;
 const fechada = { ligado: false, entrou: false } satisfies RespostaConta;
 
 /** Sem o prazo, o cookie some quando o navegador fecha. */
@@ -27,16 +28,42 @@ export async function quem(request: Request, banco: Banco, agora: number): Promi
   return s && { conta: s.conta, chave };
 }
 
-export const entrar = atender(fechada, async ({ request, env }, banco) => {
+/** "modo" volta junto com a pessoa, no cookie: vazio, "emprestado" ou "painel". */
+async function irAoGoogle({ request, env }: Contexto, banco: Banco, escopo: string, modo: string): Promise<Response> {
   await limitar(banco, request, 'entrar', Date.now());
   const estado = codigoNovo(), nonce = codigoNovo(), segredo = codigoNovo() + codigoNovo();
   const desafio = base64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(segredo)));
-  const q = new URLSearchParams({ client_id: env.GOOGLE_ID!, redirect_uri: volta(request), response_type: 'code', scope: 'openid', state: estado, nonce, code_challenge: desafio, code_challenge_method: 'S256', prompt: 'select_account' });
-  return irPara(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, biscoito(IDA, `${estado}.${nonce}.${segredo}${new URL(request.url).searchParams.get('emprestado') === '1' ? '.emprestado' : ''}`, 600));
-}, { chave: 'CONTAS' });
+  const q = new URLSearchParams({ client_id: env.GOOGLE_ID!, redirect_uri: volta(request), response_type: 'code', scope: escopo, state: estado, nonce, code_challenge: desafio, code_challenge_method: 'S256', prompt: 'select_account' });
+  return irPara(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, biscoito(IDA, `${estado}.${nonce}.${segredo}.${modo}`, 600));
+}
+export const entrar = atender(fechada, (c, banco) => irAoGoogle(c, banco, 'openid', new URL(c.request.url).searchParams.get('emprestado') === '1' ? 'emprestado' : ''), { chave: 'CONTAS' });
+export const entrarNoPainel = atender(fechada, (c, banco) => irAoGoogle(c, banco, 'openid email', 'painel'), { chave: 'CONTAS' });
 
+const emailDoDono = (env: Contexto['env']) => env.DONO_EMAIL?.trim().toLowerCase() ?? '';
+/** O endereço entra na chave: trocar DONO_EMAIL derruba as sessões do dono anterior. */
+const chaveDoPainel = (env: Contexto['env'], token: string) => resumo(`painel|${emailDoDono(env)}|${token}`);
+export async function ehDono({ request, env }: Contexto, banco: Banco): Promise<boolean> {
+  const token = lerBiscoito(request, PAINEL);
+  if (!emailDoDono(env) || !/^[0-9a-f]{32}$/.test(token)) return false;
+  return !!(await banco.prepare('SELECT 1 AS sim FROM sessoes_do_painel WHERE chave = ? AND validade > ?').bind(await chaveDoPainel(env, token), Date.now()).first());
+}
+/** Strict: nenhum outro site consegue usar a entrada do dono. */
+const biscoitoDoPainel = (valor: string, segundos: number) => biscoito(PAINEL, valor, segundos).replace('SameSite=Lax', 'SameSite=Strict');
+async function abrirPainel({ env }: Contexto, banco: Banco, pessoa: Pessoa, limparIda: string): Promise<Response> {
+  if (!emailDoDono(env) || !pessoa.confirmado || pessoa.email.toLowerCase() !== emailDoDono(env)) return irPara('/painel/#entrou=nao', limparIda);
+  const token = codigoNovo(), segundos = HORAS_DE_PAINEL * 3600;
+  await banco.prepare('INSERT INTO sessoes_do_painel (chave, validade) VALUES (?, ?)').bind(await chaveDoPainel(env, token), Date.now() + segundos * 1000).run();
+  return irPara('/painel/', limparIda, biscoitoDoPainel(token, segundos));
+}
+export async function fecharPainel({ request, env }: Contexto, banco: Banco): Promise<Response> {
+  await banco.prepare('DELETE FROM sessoes_do_painel WHERE chave = ?').bind(await chaveDoPainel(env, lerBiscoito(request, PAINEL))).run();
+  return comBiscoito(responder({ ligado: true, entrou: false }), biscoitoDoPainel('', 0));
+}
+
+/** O e-mail só vem na entrada do painel. */
+interface Pessoa { numero: string; email: string; confirmado: boolean }
 /** O número da pessoa no Google. O id_token vem direto do Google, por conexão segura, então basta conferir para quem e quando foi feito. */
-async function confirmar({ request, env }: Contexto, codigo: string, nonce: string, segredo: string): Promise<string> {
+async function confirmar({ request, env }: Contexto, codigo: string, nonce: string, segredo: string): Promise<Pessoa> {
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_id: env.GOOGLE_ID!, client_secret: env.GOOGLE_SEGREDO!, code: codigo, code_verifier: segredo, grant_type: 'authorization_code', redirect_uri: volta(request) }).toString(),
@@ -46,18 +73,19 @@ async function confirmar({ request, env }: Contexto, codigo: string, nonce: stri
   const d = JSON.parse(atob((id_token?.split('.')[1] ?? '').replace(/-/g, '+').replace(/_/g, '/'))) as Record<string, unknown>;
   const certo = (d.iss === 'https://accounts.google.com' || d.iss === 'accounts.google.com') && d.aud === env.GOOGLE_ID && d.nonce === nonce && typeof d.exp === 'number' && d.exp * 1000 > Date.now();
   if (!certo || typeof d.sub !== 'string' || !d.sub || d.sub.length > 255) throw new Error('resposta do Google fora do esperado');
-  return d.sub;
+  return { numero: d.sub, email: typeof d.email === 'string' ? d.email : '', confirmado: d.email_verified === true };
 }
 export const voltar = atender(fechada, async (c, banco) => {
   const { request } = c, q = new URL(request.url).searchParams, agora = Date.now(), dia = diaDeHoje(agora), limparIda = biscoito(IDA, '', 0);
-  const [estado, nonce, segredo, emprestado] = lerBiscoito(request, IDA).split('.'), codigo = q.get('code');
-  if (!estado || !nonce || !segredo || q.get('state') !== estado) return irPara('/progresso/#entrou=erro', limparIda);
-  if (!codigo) return irPara('/progresso/#entrou=nao', limparIda); // a pessoa desistiu na tela do Google
-  let conta: string;
-  try { conta = await resumo(`google|${await confirmar(c, codigo, nonce, segredo)}`); }
-  catch (e) { console.error('entrar:', e instanceof Error ? e.message : e); return irPara('/progresso/#entrou=erro', limparIda); }
+  const [estado, nonce, segredo, modo] = lerBiscoito(request, IDA).split('.'), codigo = q.get('code'), pagina = modo === 'painel' ? '/painel/' : '/progresso/';
+  if (!estado || !nonce || !segredo || q.get('state') !== estado) return irPara(`${pagina}#entrou=erro`, limparIda);
+  if (!codigo) return irPara(`${pagina}#entrou=nao`, limparIda); // a pessoa desistiu na tela do Google
+  let pessoa: Pessoa;
+  try { pessoa = await confirmar(c, codigo, nonce, segredo); }
+  catch (e) { console.error('entrar:', e instanceof Error ? e.message : e); return irPara(`${pagina}#entrou=erro`, limparIda); }
+  if (modo === 'painel') return abrirPainel(c, banco, pessoa, limparIda);
   // Aparelho emprestado ou da escola: a entrada vence em poucas horas, e o cookie some ao fechar o navegador.
-  const token = codigoNovo(), segundos = emprestado ? HORAS_EM_EMPRESTADO * 3600 : DIAS_DE_SESSAO * 86_400;
+  const conta = await resumo(`google|${pessoa.numero}`), emprestado = modo === 'emprestado', token = codigoNovo(), segundos = emprestado ? HORAS_EM_EMPRESTADO * 3600 : DIAS_DE_SESSAO * 86_400;
   await banco.batch([
     banco.prepare("INSERT INTO contas (id, progresso, vista) VALUES (?, '{}', ?) ON CONFLICT (id) DO UPDATE SET vista = excluded.vista").bind(conta, dia),
     banco.prepare('INSERT INTO sessoes (chave, conta, validade) VALUES (?, ?, ?)').bind(await resumo(`sessao|${token}`), conta, agora + segundos * 1000),

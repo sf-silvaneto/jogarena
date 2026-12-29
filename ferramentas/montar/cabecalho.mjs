@@ -5,12 +5,15 @@ import { MONTAGEM, REGRAS } from '../../jogos/cadastro.ts';
 const SITE = 'https://jogarena.pages.dev';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/** Na versao de teste nao entra: ela abre sem o site em volta. */
+const estado = process.argv.includes('--dev') ? '' : '<script src="/estado.js"></script>\n';
+
 export function porCabecalho(html, id) {
   const m = MONTAGEM[id], nome = REGRAS[id]?.nome;
   if (!m) throw new Error(`cabecalho: ${id} nao esta em jogos/cadastro.ts`);
   if (html.split('<!--CABECALHO-->').length !== 2) throw new Error(`cabecalho: a marca precisa aparecer uma vez na pagina de ${id}`);
   const titulo = esc(`${nome}: ${m.titulo}`), endereco = `${SITE}/jogar/${id}/`;
-  return html.replace('<!--CABECALHO-->', () => `<title>${titulo} | Jogarena</title>
+  return html.replace('<!--CABECALHO-->', () => `${estado}<title>${titulo} | Jogarena</title>
 <meta name="description" content="${esc(m.busca)}">
 <meta name="theme-color" content="${m.barra ?? m.cor}">
 <meta property="og:title" content="${titulo}">

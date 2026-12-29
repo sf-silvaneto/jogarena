@@ -45,16 +45,18 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 - **Nos jogos:** `jogos/comum/ranking.ts` e `ranking.css` fazem a tela de todos, menos a de Defenda o Fogo; Defenda o Fogo usa `64-ranking.js`. Jogo novo entra em `jogos/cadastro.ts` e, se a pontuação não for de corrida, em `suspeita`.
 - **Tabelas antigas:** `partidas`, `pontos` e `aparencias` eram do ranking só de Defenda o Fogo. O que houver nelas passa sozinho para as novas; podem sair do código em 2027.
 - **Mais jogados:** as regras ficam em `servidor/jogadas.ts`. Cada jogo avisa ao começar a partida (`jogos/comum/contar.ts` e `64-*.js` de Defenda o Fogo), no máximo uma vez por minuto. Uma conexão soma até 60 partidas por dia em cada jogo; as outras não entram na conta. Os jogos vêm de `jogos/cadastro.ts`. Começou a contar quando o banco foi ligado.
-- **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, inclusive disfarçada com número, letra repetida ou espaço, telefone, ano, contato, rede social, escola, nome completo e nome que finge ser do site. O perfil usa a mesma regra antes de salvar, e o servidor confere de novo. Nenhum filtro pega tudo: o que passar sai por denúncia, com o comando `removida` abaixo. Palavra nova entra nas listas de `apelidos.ts`.
+- **Nomes:** já vem um apelido sugerido, e a pessoa pode escrever outro, de 3 a 20 letras. `conferirNome` recusa ofensa, inclusive disfarçada com número, letra repetida ou espaço, telefone, ano, contato, rede social, escola, nome completo e nome que finge ser do site. O perfil usa a mesma regra antes de salvar, e o servidor confere de novo. Nenhum filtro pega tudo: o que passar sai por denúncia, no [painel](painel.md). Palavra nova entra nas listas de `apelidos.ts`.
 - **Avatar:** vai junto com a pontuação, fica na tabela `perfis` e some com ela. O servidor só aceita peças que existem em `jogos/comum/avatar.ts`; ele não confere se a pessoa as ganhou, porque é só enfeite.
 - **Troca de nome:** até 5 por dia para cada pessoa. Passou disso, o envio é recusado com um aviso, e a pessoa envia de novo com o nome que já está na lista.
 - **Limite por conexão:** até 40 pessoas novas por dia, o tamanho de uma turma. Quem já entrou continua melhorando a marca. Até 15 pessoas por dia entram direto com resultado alto (uma vez e meia a meta); as outras ficam como `suspeita`, à espera de conferência. Em IPv6, vale a casa inteira (/64).
 - **Trapaça:** cada partida vale uma vez, e a duração é medida no servidor. Resultado rápido ou alto demais para ser possível (`suspeita`) fica como `suspeita` e não aparece. Isso barra a trapaça simples, não a de quem entende de programação.
 - **Dados:** nome, avatar e pontos saem depois de um ano sem enviar, ou na hora pelo botão da página (quem entrou até 2026-12-25 e não voltar sai em 7 dias, como foi prometido); partidas, depois de 2 dias; a contagem por conexão, no dia seguinte. A limpeza roda na primeira partida do desafio de cada dia, então atrasa se ninguém jogar.
 
+- **Denúncias:** o botão "Denunciar um apelido", embaixo da lista, manda só o apelido e um motivo de três. Não guardamos quem denunciou. Cada conexão conta uma vez por dia para o mesmo apelido e motivo, e faz até 20 por dia.
+
 ## Conferir pontuações e denúncias
 
-No painel, abra o banco e use a aba **Console**. O número do dia é a semente do desafio, que aparece no endereço do jogo.
+Use o [painel do dono](painel.md). Se ele estiver fechado, dá para fazer pelo banco: na Cloudflare, abra o banco e use a aba **Console**. O número do dia é a semente do desafio, que aparece no endereço do jogo.
 
 ```sql
 -- pontuações escondidas

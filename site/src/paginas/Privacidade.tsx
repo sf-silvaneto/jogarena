@@ -26,6 +26,7 @@ export function Privacidade() {
           <li>a última pista que você desenhou em Desenhe e Corra e a qualidade de imagem que funcionou no seu aparelho;</li>
           <li>o volume do som, se ele está desligado e se você pediu menos movimento e luzes;</li>
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um, e a senha do responsável, embaralhada;</li>
+          <li>os avisos do site: quais jogos estão fora do ar e qual foi o último presente que você viu;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>
         <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. Sai tudo o que está nesta lista e, se você entrou no ranking, também seu nome e seus pontos. Ficam só os outros perfis, o tempo jogado, o limite e a senha dele. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
@@ -55,8 +56,10 @@ export function Privacidade() {
           <li>o dia, a hora e a duração da melhor partida de cada dia, que só nós vemos;</li>
           <li>um código sorteado que fica no seu aparelho. No servidor, ele fica embaralhado, e serve só para você ver a sua posição e melhorar ou apagar os seus pontos.</li>
         </ul>
+        <p>Se alguém <a href="/denuncias/">denunciar</a> o seu apelido, guardamos o apelido, o motivo, quantas vezes foi denunciado e desde quando, até uma pessoa olhar. Não guardamos quem denunciou. Um apelido que trocamos por ofender ou mostrar dados de alguém fica em uma lista de nomes que não podem voltar, sem dizer de quem era.</p>
+        <p>Às vezes damos uma carta de presente. Se ela for só para você, guardamos qual é e o recado junto do seu nome no ranking, por cerca de 30 dias. Para saber se há presente, o seu aparelho nos mostra o código sorteado do ranking.</p>
         <p>Como há uma lista desde o começo, guardamos isso enquanto você continuar enviando pontos. Depois de um ano sem enviar, apagamos tudo. Quem entrou até 25 de dezembro de 2026 e não enviar mais nada sai em sete dias, como dizia esta página. Não pedimos nome de verdade, idade, foto, telefone nem lugar, e pedimos que ninguém escreva isso no apelido.</p>
-        <p>Para barrar abusos no ranking, nos códigos e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
+        <p>Para barrar abusos no ranking, nas denúncias, nos códigos e na contagem de partidas, contamos quantos envios chegam de cada conexão. Guardamos essa conta com o endereço IP embaralhado, e ela é apagada no primeiro envio do dia seguinte.</p>
         <p><strong>Para apagar antes:</strong> abra o <a href="/ranking/">ranking</a> no mesmo aparelho e toque em “Apagar meu nome e meus pontos”.</p>
         </> },
         { id: 'motivos', titulo: 'Por que podemos usar esses dados', corpo: <>

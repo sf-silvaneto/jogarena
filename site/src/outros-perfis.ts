@@ -7,7 +7,7 @@ import { ler, useGuardado } from './desafio';
 const CHAVE = 'jogarena.perfis';
 export const MAXIMO = 4;
 /** O que é do aparelho e não muda com a pessoa: a senha do responsável, o tema, a conta e as esperas. O tempo e o limite são de cada um. */
-const DO_APARELHO = [CHAVE, 'jogarena.senha', 'jogarena.tema', 'jogarena.conta', 'jogarena.espera'];
+const DO_APARELHO = [CHAVE, 'jogarena.senha', 'jogarena.tema', 'jogarena.conta', 'jogarena.espera', 'jogarena.site', 'jogarena.passe'];
 export type Perfil = Record<string, string>;
 export const nomeDe = (p: Perfil) => p['jogarena.nome'] || 'Sem apelido';
 

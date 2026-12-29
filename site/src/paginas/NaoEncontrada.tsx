@@ -1,9 +1,10 @@
-import { prontos } from '../jogos';
+import { useProntos } from '../ajustes';
 import { Moldura } from '../Moldura';
 import { Parecido } from '../Parecido';
 import { lerAparelhos } from '../Selos';
 
 export function NaoEncontrada() {
+  const prontos = useProntos();
   return (
     <Moldura>
       <main className="faixa perdido" id="conteudo" tabIndex={-1}>

@@ -11,6 +11,16 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: painel do dono (#317)
+- **Decisão:** uma página, `/painel/`, cuida do site sem mexer no código. Só entra a conta Google cujo e-mail está na variável `DONO_EMAIL`, na Cloudflare. O login do painel é separado do de quem joga e é o único que pede o e-mail, só para comparar.
+- **Motivo:** o dono quer ligar e desligar jogos, pôr o site em manutenção, cuidar de apelidos e dar presentes sozinho. O e-mail fica fora do código porque o repositório é público.
+- **Consequência:** quem fecha as páginas é o navegador, e não o servidor, para caber no plano gratuito. Jogo desligado não apaga nada de ninguém. Presente é sempre uma carta escolhida pelo dono, sem sorteio nem dinheiro.
+
+## 2026-12-29: denúncia de apelido sem e-mail (#317)
+- **Decisão:** no ranking, um botão manda o apelido e um de três motivos. Não há texto livre nem registro de quem denunciou.
+- **Motivo:** muita criança não tem e-mail. Texto livre poderia trazer dados de outra pessoa.
+- **Consequência:** as denúncias só ajudam se o dono olhar o painel todo dia. A página de denúncias continua prometendo até 7 dias. Denúncia nenhuma tira um apelido sozinha: uma pessoa decide.
+
 ## 2026-12-29: um bicho recuperado por dia (#316)
 - **Decisão:** o primeiro desafio vencido no dia dá o bicho do dia, e o segundo recupera um que ficou para trás. Do terceiro em diante, não sai bicho. Substitui a recuperação sem limite do álbum do mês.
 - **Motivo:** o dono quer que quem faltou ainda alcance, e que vir todo dia continue valendo a pena.

@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/comum/apelidos';
 import { NIVEIS } from '../../jogos/comum/album';
 import { abrirAvatar, comoLiberar, conquistaDe, fecharAvatar, liberada, PARTES, quantoFalta, type Parte, type Peca } from '../../jogos/comum/avatar';
+import { useAjustes } from './ajustes';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useProgresso } from './conta';
 import { useGuardado } from './desafio';
@@ -68,10 +69,12 @@ function Provando({ peca, valor, fechar }: { peca: Peca; valor: string; fechar: 
 
 export function EditorAvatar() {
   const valor = useMeuAvatar(), album = useAlbum(), [parte, setParte] = useState<Parte>('bicho'), [recado, setRecado] = useState(''), [girando, girou] = useEspera('avatar'), [prova, setProva] = useState<Peca | null>(null);
+  // De um jogo fora do ar, só aparece a peça que a pessoa já tem: ninguém consegue ganhar as outras.
+  const { fora } = useAjustes(), daParte = (p: Parte) => PARTES[p].filter(x => { const j = conquistaDe(x)?.jogo; return !j || !fora.includes(j) || liberada(x, album); });
   const avatar = abrirAvatar(valor), minhas = (p: Parte) => PARTES[p].filter(x => liberada(x, album)), partes = Object.keys(PARTES) as Parte[];
   // As presas vão da mais fácil para a mais difícil. Os bichos ficam na ordem do mês.
-  const faltam = PARTES[parte].filter(x => !liberada(x, album)).sort((a, b) => (conquistaDe(a)?.nivel ?? 0) - (conquistaDe(b)?.nivel ?? 0));
-  const total = partes.reduce((n, p) => n + PARTES[p].length, 0), ganhas = partes.reduce((n, p) => n + minhas(p).length, 0);
+  const faltam = daParte(parte).filter(x => !liberada(x, album)).sort((a, b) => (conquistaDe(a)?.nivel ?? 0) - (conquistaDe(b)?.nivel ?? 0));
+  const total = partes.reduce((n, p) => n + daParte(p).length, 0), ganhas = partes.reduce((n, p) => n + minhas(p).length, 0);
   const vestir = (novo: string) => { setProva(null); setRecado(guardar({ 'jogarena.avatar': novo, 'jogarena.avatar-em': String(Math.floor(Date.now() / 1000)) }) ? '' : SEM_GUARDAR); };
   /** Só com o que a pessoa já ganhou, e sempre diferente do atual quando dá. */
   const sortear = () => {
@@ -113,7 +116,7 @@ export function EditorAvatar() {
         <progress value={ganhas} max={total} aria-label="Peças do avatar que você já tem" />
       </div>
       <div className="partes" role="group" aria-label="O que mudar">
-        {partes.map(p => <button key={p} type="button" aria-pressed={p === parte} onClick={() => { setParte(p); setProva(null); setRecado(''); }}>{TITULOS[p]} <small>{minhas(p).length}/{PARTES[p].length}</small></button>)}
+        {partes.map(p => <button key={p} type="button" aria-pressed={p === parte} onClick={() => { setParte(p); setProva(null); setRecado(''); }}>{TITULOS[p]} <small>{minhas(p).length}/{daParte(p).length}</small></button>)}
       </div>
       {recado && <Recado texto={recado} tom="erro" papel="alert" />}
       <div className="caixa-pecas">

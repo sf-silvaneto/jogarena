@@ -3,6 +3,7 @@ import { useSemMemoria } from './guardados';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { useSincronia, useTemConta } from './conta';
 import { Logo } from './Logo';
+import { AvisoDoSite, Presentes } from './Presentes';
 import { escolherTema, useTema } from './tema';
 
 function BotaoTema() {
@@ -80,6 +81,8 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
     <>
       <Topo atual={atual} />
       <SemMemoria />
+      <AvisoDoSite />
+      <Presentes />
       {children}
       <Rodape />
     </>

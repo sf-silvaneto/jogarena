@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useJogar } from '../hoje';
 import { Recado } from '../Recado';
 import { Recorde } from '../Recorde';
-import { BICHOS, conferirRecordes, CONQUISTAS, contarMes, dataDe } from '../../../jogos/comum/album';
+import { BICHOS, conferirRecordes, contarMes, dataDe } from '../../../jogos/comum/album';
 import { apagarDoAparelho, deCodigo, limpar, limparAparelho, paraCodigo, vazio, type Progresso as Dados } from '../../../jogos/comum/progresso';
 import type { RespostaCodigo } from '../../../servidor/codigos';
 import { chamar, esquecerConta, lembrarConta, receber, sincronizar, useConta, useProgresso, useTemConta, type Situacao } from '../conta';
@@ -20,9 +20,9 @@ import { useOutros } from '../outros-perfis';
 import { Perfis } from '../Perfis';
 import { useEspera } from '../espera';
 import { prontos } from '../jogos';
+import { useAjustes, useConquistas, useProntos } from '../ajustes';
 import { Cabeca, Moldura } from '../Moldura';
 
-const TOTAL = BICHOS.length + CONQUISTAS.length;
 const SEM_GUARDAR = 'Este navegador não deixou guardar. Saia do modo anônimo e tente de novo.';
 const contar = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
@@ -35,12 +35,12 @@ function descrever(p: Dados): string {
 }
 
 function Resumo({ p }: { p: Dados | null }) {
-  const jogar = useJogar();
-  const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).length : 0, data = dia === null ? null : dataDe(dia), doMes = p && data ? contarMes(p.meses[data.chave] ?? 0, data.tamanho) : 0;
+  const jogar = useJogar(), prontos = useProntos(), conquistas = useConquistas(), { fora } = useAjustes(), total = BICHOS.length + conquistas.length;
+  const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).filter(c => !fora.some(j => c.startsWith(`${j}-`))).length : 0, data = dia === null ? null : dataDe(dia), doMes = p && data ? contarMes(p.meses[data.chave] ?? 0, data.tamanho) : 0;
   return (
     <>
       <dl className="numeros">
-        <div><dt>Cartas</dt><dd>{cartas}<small> de {TOTAL}</small></dd></div>
+        <div><dt>Cartas</dt><dd>{cartas}<small> de {total}</small></dd></div>
         <div><dt>Desafios vencidos</dt><dd>{p?.vencidos ?? 0}</dd></div>
         <div><dt>Bichos no mês</dt><dd>{doMes}<small> de {data?.tamanho ?? 31}</small></dd></div>
       </dl>
