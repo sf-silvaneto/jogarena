@@ -30,7 +30,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 | `POST /api/jogadas` | Soma uma partida do jogo, sem dizer de quem |
 | `GET /api/jogadas` | Mais jogados hoje, na semana, no mês, no ano e desde o começo |
 | `POST /api/codigo` | Guarda uma cópia do progresso por 24 horas e devolve um código de 6 letras. Só precisa do `BANCO` |
-| `POST /api/codigo/abrir` | Entrega a cópia a quem tem o código |
+| `POST /api/codigo/abrir` | Entrega a cópia a quem tem o código e a apaga: funciona uma vez só |
 | `DELETE /api/jogador` | Apaga os pontos de quem tem o código do aparelho |
 
 - As regras ficam em `servidor/ranking.ts`, os nomes em `jogos/comum/apelidos.ts` e as tabelas em `servidor/banco.ts`. `functions/api/` só liga os endereços.

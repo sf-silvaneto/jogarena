@@ -37,11 +37,11 @@ export function Privacidade() {
           <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos e avatar;</li>
           <li>o último dia em que a conta foi usada.</li>
         </ul>
-        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e a conta não cria perfil público. O que aparece para todos é só o ranking, se você entrar nele.</p>
-        <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
+        <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. Se você marcar que o aparelho é da escola ou de outra pessoa, são no máximo 4 horas, ou até fechar o navegador. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e a conta não cria perfil público. O que aparece para todos é só o ranking, se você entrar nele.</p>
+        <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta” ou, para tirar também o perfil e os pontos do ranking, em “Apagar tudo, com a conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
         </> },
         { id: 'codigo', titulo: 'Código para outro aparelho', corpo: <>
-        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos e avatar, para o outro aparelho buscar. Não vai nome nem nada que diga quem é você. Quem tiver o código consegue ver essa cópia. Ele deixa de valer em 24 horas, e a cópia é apagada quando alguém volta a usar o serviço depois disso.</p>
+        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos e avatar, para o outro aparelho buscar. Não vai nome nem nada que diga quem é você. Quem tiver o código consegue copiar tudo isso. Ele funciona uma vez só, e a cópia é apagada na hora em que alguém o abre. Se ninguém abrir, ele deixa de valer em 24 horas, e a cópia sai quando alguém volta a usar o serviço depois disso.</p>
         </> },
         { id: 'contagem', titulo: 'Contagem de partidas', corpo: <>
         <p>Quando uma partida começa, o jogo avisa o servidor qual é o jogo, e nós somamos um. É assim que sai a lista de mais jogados. Guardamos só o nome do jogo, o período e o total: não dá para saber quem jogou. Esses totais não são apagados.</p>

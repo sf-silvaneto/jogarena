@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: código de uso único e entrada temporária (#302)
+- **Decisão:** abrir o código para outro aparelho o apaga do servidor. O botão de mandar o código pelo WhatsApp saiu; ficam Copiar código e Copiar link. Em aparelho emprestado, a entrada com Google vence em 4 horas ou ao fechar o navegador. "Apagar tudo" leva também a conta, se ela estiver aberta. A página mostra e libera os arquivos que os jogos guardam.
+- **Motivo:** respostas do dono em 29/12/2026: o código copia o perfil inteiro, e o WhatsApp fica só no desafio do dia.
+- **Consequência:** quem abre o código e não junta precisa criar outro.
+
 ## 2026-12-29: limite por perfil e senha do responsável (#299)
 - **Decisão:** o tempo jogado e o limite são de cada perfil. O perfil novo começa com o limite de quem o criou. O responsável pode pôr uma senha de 4 a 8 números, pedida para mudar o limite e para criar ou remover perfil. Depois de cinco erros, espera de 60 segundos. Substitui, nessa parte, a decisão de 2026-12-26 sobre perfis (#158).
 - **Motivo:** resposta do dono em 29/12/2026: irmãos de idades diferentes precisam de limites diferentes.

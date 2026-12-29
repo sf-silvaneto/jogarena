@@ -51,7 +51,7 @@ As regras ficam em `jogos/comum/album.ts`, usado pelo site, pelo servidor e pelo
 
 ## Código do progresso
 
-`servidor/codigos.ts` guarda a cópia por 24 horas; as letras que se confundem (0, O, 1, I, 5, S) ficam de fora. Cada conexão abre até 60 códigos por hora, para ninguém ficar chutando. O texto comprido de `paraCodigo` continua valendo como reserva que não vence e nos links antigos.
+`servidor/codigos.ts` guarda a cópia por 24 horas e a apaga quando alguém a abre; as letras que se confundem (0, O, 1, I, 5, S) ficam de fora. Cada conexão abre até 60 códigos por hora, para ninguém ficar chutando. O texto comprido de `paraCodigo` continua valendo como reserva que não vence e nos links antigos.
 
 ## Portal
 
@@ -70,6 +70,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `DesafioDoDia.tsx` | A carta de hoje, os próximos bichos e o fim da página |
 | `Logo.tsx` | O logo desenhado |
 | `Perfis.tsx`, `outros-perfis.ts` | Mais de uma pessoa no mesmo navegador |
+| `Espaco.tsx` | Quanto os jogos guardam no aparelho, com o botão de liberar |
 | `Senha.tsx` | A senha do responsável, que protege o limite e os perfis |
 | `conta.ts`, `Conforto.tsx`, `EditorAvatar.tsx` | Partes de Meu progresso: login, menos movimento e som, avatar e apelido |
 | `public/aviso.js` | Faixa com "Tentar de novo" quando o programa ou o estilo do site não chega. `cliente.tsx` avisa que abriu |
