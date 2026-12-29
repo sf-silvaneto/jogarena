@@ -1,6 +1,6 @@
 import { Realce } from '../Realce';
 import { useEffect } from 'react';
-import { BICHOS, brilho, conferirRecordes, contarMes, dataDe, temNoMes, vezes } from '../../../jogos/comum/album';
+import { BICHOS, BICHOS_POR_DIA, brilho, conferirRecordes, contarMes, dataDe, temNoMes, vencidosNoDia, vezes } from '../../../jogos/comum/album';
 import { CURIOSIDADES } from '../bichos';
 import { Conquistas } from '../Conquistas';
 import { useAlbum } from '../guardados';
@@ -18,7 +18,8 @@ export function Cartas() {
   const perdidos = data ? data.diaDoMes - contarMes(marcas, data.diaDoMes) - (temNoMes(album, dia!, data.diaDoMes - 1) ? 0 : 1) : 0;
   // A de hoje não é recuperação: a próxima a recuperar é a anterior a ela.
   const hojeTem = dia !== null && !!data && temNoMes(album, dia, data.diaDoMes - 1), atras = dia === null || !data ? -1 : Array.from({ length: data.diaDoMes - 1 }, (_, i) => data.diaDoMes - 2 - i).find(i => !temNoMes(album, dia, i)) ?? -1;
-  const chances = Math.max(0, faltam.length - (hojeTem ? 0 : 1));
+  // Um por dia: o segundo desafio vencido. Conta hoje, se ainda der, e os dias que faltam no mês.
+  const venceu = dia === null ? 0 : vencidosNoDia(album, dia), hojeDa = venceu < BICHOS_POR_DIA && faltam.length >= BICHOS_POR_DIA - venceu, cabem = data ? data.tamanho - data.diaDoMes + (hojeDa ? 1 : 0) : 0;
   const deHoje = data ? BICHOS[data.diaDoMes - 1]! : null, conhecidos = BICHOS.filter(b => album.cartas[b.id]);
   const colecao = BICHOS.filter(b => album.cartas[b.id]).length;
   const antes = Object.entries(album.meses).filter(([m]) => m !== data?.chave).sort(([a], [b]) => Number(b) - Number(a)).slice(0, 12);
@@ -31,7 +32,7 @@ export function Cartas() {
           <p className="conta-do-mes"><strong>{tem} de {tamanho}</strong> bichos neste mês</p>
           {deHoje && <p className="bicho-de-hoje">{hojeTem ? <><a href={`#bicho-${deHoje.id}`}>{deHoje.nome}</a> é o bicho de hoje. {CURIOSIDADES[deHoje.id]}</> : 'O bicho de hoje ainda é surpresa. Vença o desafio do dia para descobrir qual é.'} Amanhã tem outro bicho surpresa.</p>}
           <progress value={tem} max={tamanho} aria-label="Bichos deste mês" />
-          <p className="intro">{perdidos > 0 && atras >= 0 ? <>Ficaram {perdidos === 1 ? '1 bicho' : `${perdidos} bichos`} para trás. Sem problema: depois da carta do dia, cada outro desafio vencido no mesmo dia recupera um deles, do dia mais recente para o mais antigo. O próximo é o do dia <strong>{atras + 1}</strong>. {chances ? `Hoje ainda dá para recuperar ${chances === 1 ? 'um' : `até ${chances}`}.` : 'Amanhã dá para recuperar mais.'} No dia 1º começa um álbum novo, e os bichos voltam todo mês.</> : 'Perdeu um dia? Depois da carta do dia, cada outro desafio vencido no mesmo dia recupera um bicho que ficou para trás.'} O número em cada carta é o dia. Em mês mais curto, os últimos bichos esperam o próximo.</p>
+          <p className="intro">{perdidos > 0 && atras >= 0 ? <>Ficaram {perdidos === 1 ? '1 bicho' : `${perdidos} bichos`} para trás. Sem problema: depois da carta do dia, vença outro desafio e recupere um deles. Dá para recuperar <strong>um por dia</strong>, do mais recente para o mais antigo. O próximo é o do dia <strong>{atras + 1}</strong>. {hojeDa ? 'Hoje ainda dá.' : cabem > 0 ? 'Amanhã dá para recuperar outro.' : ''} No dia 1º começa um álbum novo, e os bichos voltam todo mês.</> : 'Perdeu um dia? Depois da carta do dia, outro desafio vencido no mesmo dia recupera um bicho que ficou para trás. Dá para recuperar um por dia.'} O número em cada carta é o dia. Em mês mais curto, os últimos bichos esperam o próximo.</p>
           <p className="acoes"><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>
           <ol role="list">
             {BICHOS.slice(0, tamanho).map((b, i) => {
@@ -41,7 +42,7 @@ export function Cartas() {
                   <span className="numero-do-dia" aria-hidden="true">{i + 1}</span>
                   {ganha ? <img src={`/img/cartas/${b.id}.svg`} alt="" width={200} height={200} loading="lazy" /> : <span className="carta-virada" aria-hidden="true">?</span>}
                   <h3>{ganha ? b.nome : 'Bicho surpresa'}</h3>
-                  <p>{!data ? '\u00a0' : ganha ? `É sua${luz ? `, ${luz}` : ''}` : hoje ? 'É a de hoje' : passou ? (atras === i ? 'Próxima a recuperar' : 'Dá para recuperar') : `Dia ${i + 1}`}</p>
+                  <p>{!data ? '\u00a0' : ganha ? `É sua${luz ? `, ${luz}` : ''}` : hoje ? 'É a de hoje' : passou ? (atras === i && cabem > 0 ? 'Próxima a recuperar' : 'Ficou para trás') : `Dia ${i + 1}`}</p>
                 </li>
               );
             })}

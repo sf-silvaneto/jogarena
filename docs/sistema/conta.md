@@ -5,7 +5,7 @@ Tudo fica na página [Meu progresso](https://jogarena.pages.dev/progresso/), o b
 | Jeito | Precisa de quê | Situação |
 | --- | --- | --- |
 | Código de 6 letras | Banco: guarda uma cópia por 24 horas | No ar |
-| Código comprido ou link | Nada: o progresso vai dentro do próprio código | Funciona sempre |
+| Código comprido, dos antigos | Nada: o progresso vai dentro do próprio código | Ainda abre, mas não há botão para criar outro (#316) |
 | Entrar com Google | Banco, chaves do Google e `CONTAS` com o valor `ligado` | No ar, opcional |
 | Entrar com Apple | Programa de desenvolvedor da Apple, 99 dólares por ano | Não feito, por ser pago |
 

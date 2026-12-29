@@ -34,19 +34,20 @@ try {
 
   // Dias seguidos: faltar recomeca a conta, mas nenhuma carta some.
   A.registrar('drift-na-serra', 7000, D + 1); r = A.registrar('drift-na-serra', 7000, D + 2); exigir(r.novas.includes('Três dias'), 'tres dias nao contaram');
-  // Recuperar: a primeira vitoria do dia da a carta do dia; cada outra, o ultimo bicho que ficou para tras.
+  // Recuperar: a primeira vitoria do dia da a carta do dia; a segunda, o ultimo bicho que ficou para tras; as outras, nenhum.
   { const antes = Object.keys(album().cartas).length, faltou = A.BICHOS[8].nome; r = A.registrar('drift-na-serra', 7000, D + 9); exigir(r.novas.includes(A.BICHOS[9].nome) && Object.keys(album().cartas).length > antes && A.proximaCarta(album(), D + 9).nome === faltou, 'faltar tirou cartas ou escondeu a proxima');
     r = A.registrar('resgate-no-temporal', 9, D + 9); exigir(r.novas.includes(faltou), 'a segunda vitoria do dia nao recuperou');
     { const h = A.diaDeHoje(), m = (j, a, d) => { const x = A.metaDaPartida(j, a, d); return x && `${x.titulo} | ${x.texto}`; }, alvo = A.lerValor('resgate-no-temporal', A.desafioDe('resgate-no-temporal', h).meta);
       exigir(m('defenda-o-fogo', 0, 0) === null && m('defenda-o-fogo', 9, 0) === 'Passe da onda 9 | Você foi desafiado!' && m('drift-na-serra', 8123, 0) === 'Faça mais de 8.123 pontos | Você foi desafiado!' && m('resgate-no-temporal', 0, h) === `Resgate ${alvo} | Desafio de hoje: vale uma carta surpresa.` && m('drift-na-serra', 0, h - 1).endsWith('não dá mais carta.'), 'a meta da partida esta errada: ' + m('resgate-no-temporal', 0, h)); }
     exigir(A.cartasDeHoje(album(), D + 9).map(c => c.nome).join() === [faltou, A.BICHOS[9].nome].join() && !A.cartasDeHoje(album(), D + 10).length, 'as cartas de hoje estao erradas');
-    exigir(A.cartasDeHoje({ meses: album().meses, hoje: { dia: D + 9, jogos: [], cartas: 'x' } }, D + 9).length === 1, 'sem a lista, falta a carta do dia'); r = A.registrar('resgate-no-temporal', 9, D + 9); exigir(!r.novas.length, 'a mesma vitoria recuperou duas vezes'); }
+    exigir(A.cartasDeHoje({ meses: album().meses, hoje: { dia: D + 9, jogos: [], cartas: 'x' } }, D + 9).length === 1, 'sem a lista, falta a carta do dia'); r = A.registrar('resgate-no-temporal', 9, D + 9); exigir(!r.novas.length, 'a mesma vitoria recuperou duas vezes');
+    { const bichos = A.contarMes(album().meses[A.dataDe(D + 9).chave]); A.registrar('drift-no-lago', 7000, D + 9); exigir(A.contarMes(album().meses[A.dataDe(D + 9).chave]) === bichos && A.proximaCarta(album(), D + 9) === null && A.proximaCarta(album(), D + 10) !== null, 'a terceira vitoria do dia recuperou outro bicho'); } }
   for (const i of [12, 20, 31]) r = A.registrar('drift-na-serra', 7000, D + i); exigir(r.novas.includes('Semana cheia'), 'sete dias com falta no meio nao contaram'); for (const i of [32, 33, 34]) A.registrar('drift-na-serra', 7000, D + i); exigir(album().cartas['desafio-10'], 'dez desafios nao contaram');
 
-  // Um mes inteiro: so os dias que ja chegaram contam, e quatro desafios por dia fecham o mes sem jogar todo dia.
+  // Um mes inteiro: so os dias que ja chegaram contam, e dois desafios por dia, em 16 dias, fecham o mes sem jogar todo dia.
   { guardado.set('jogarena.album', JSON.stringify({ cartas: { onca: D - 5 }, dias: [], vencidos: 0 })); exigir(A.temNoMes(album(), D - 5, 1) && !A.temNoMes(album(), D, 1), 'a carta antiga nao entrou no mes dela');
-    const jogos = ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal'], ganhas = []; for (let d = D + 23; d < D + 31; d++) for (const j of jogos) ganhas.push(...A.registrar(j, 9999, d).novas);
-    const t = album(); exigir(A.contarMes(t.meses['202701']) === 31 && ['mes-10', 'mes-20', 'mes-cheio', 'tripla'].every(c => t.cartas[c]) && A.proximaCarta(t, D + 30) === null, `o mes nao fechou: ${JSON.stringify(t)}`);
+    const jogos = ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal'], ganhas = []; for (let d = D + 15; d < D + 31; d++) for (const j of jogos) ganhas.push(...A.registrar(j, 9999, d).novas);
+    const t = album(); exigir(A.contarMes(t.meses['202701']) === 31 && ['mes-10', 'mes-20', 'mes-cheio', 'tripla'].every(c => t.cartas[c]) && A.proximaCarta({ ...t, hoje: { dia: 0, jogos: [] } }, D + 30) === null, `o mes nao fechou: ${JSON.stringify(t)}`);
     exigir(ganhas.includes('Onça-pintada (prata)') && A.brilho(3) === 'ouro' && A.brilho(6) === 'lendária' && A.brilho(1) === '', 'o brilho da segunda vez nao apareceu'); }
   // Avatar: cada peca aponta para uma carta que existe, toda conquista libera algo ou e de jogo, e lixo volta ao comeco.
   { const V = await import('../../jogos/comum/avatar.ts'), ids = new Set([...A.BICHOS, ...A.CONQUISTAS].map(c => c.id));
