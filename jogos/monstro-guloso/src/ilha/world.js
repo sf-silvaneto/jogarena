@@ -1,5 +1,6 @@
 import { frameBudget, renderRatio } from './render-budget.js'
 import { trailModels } from './trail-models.js'
+import { crumbs } from './crumbs.js'
 import { trailArt } from './trail-art.js'
 import { cityArt } from './city-art.js'
 import * as T from 'three'
@@ -35,13 +36,14 @@ const forMenu = [
   ['pizza', 0.338, -0.148, 0.87, 1.06, -0.44, 0.83],
   ['fries', -0.318, -0.153, 0.69, 1.033, 0.353, 0.021],
 ]
-export function makeWorld(canvas, quiet, mobile = false) {
-  const budget = frameBudget()
+/** saved: o degrau de nitidez da ultima visita. save: guarda o novo. */
+export function makeWorld(canvas, quiet, mobile = false, saved = 0, save = (_step) => {}) {
+  const budget = frameBudget(mobile ? saved : 0)
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(48, 1, 0.05, 420)
   const gl = new T.WebGLRenderer({
     canvas,
-    antialias: !mobile,
+    antialias: true,
     alpha: true,
     powerPreference: 'high-performance',
   })
@@ -108,8 +110,9 @@ export function makeWorld(canvas, quiet, mobile = false) {
   const edge = new T.DirectionalLight(0xa7dfff, 1.12)
   edge.position.set(4, 6, -9)
   scene.add(edge)
-  // On phones keep the soft contact shadows already drawn under the hero and props.
-  gl.shadowMap.enabled = !softGPU && !mobile
+  // No celular, a sombra de verdade sai quando a nitidez cai dois degraus; ai ficam as manchas macias embaixo de cada coisa.
+  const NO_SHADOW = 2
+  gl.shadowMap.enabled = !softGPU && budget.quality < NO_SHADOW
   gl.shadowMap.type = T.PCFShadowMap
   light.castShadow = gl.shadowMap.enabled
   const res = matchMedia('(pointer:coarse)').matches ? 1024 : 1536
@@ -130,6 +133,8 @@ export function makeWorld(canvas, quiet, mobile = false) {
     new T.MeshBasicMaterial({ color: 0xfffbc3, transparent: true, depthWrite: false }),
   )
   ring.rotation.x = -PI / 2
+  const bits = crumbs(land.island, geo)
+  let trailing = 0
   let aspect = 1,
     w = 1,
     h = 1,
@@ -164,12 +169,16 @@ export function makeWorld(canvas, quiet, mobile = false) {
       const big = ev.it.tier >= 3
       if (big && !quiet) chew = 0
       shake = Math.max(shake, big ? 0.025 : 0.02 + ev.it.tier * 0.012)
+      if (!quiet) bits.bite(ev.it.kind, ev.it.tier, mouth, heroSize)
     } else if (ev.type === 'grow' || ev.type === 'goal') {
       shake = 0.16
+      if (!quiet) bits.party(mouth.x, heroSize, mouth.z, heroSize)
     }
+    if (ev.type === 'dash' && !quiet) bits.dust(mouth.x, mouth.z, heroSize, 6)
   }
-  let facing = 0, activeHero = null
+  let facing = 0, activeHero = null, heroSize = 1
   function reset() {
+    bits.clear()
     budget.reset()
     facing = 0
     walk = shake = followX = followZ = inhale = 0
@@ -185,7 +194,11 @@ export function makeWorld(canvas, quiet, mobile = false) {
       hero.root.visible = true
       activeHero = hero
     }
-    if (mobile && start === 1 && run.started && !run.finish && budget.sample(dt)) applyResolution()
+    if (mobile && start === 1 && run.started && !run.finish && budget.sample(dt)) {
+      applyResolution()
+      if (budget.quality >= NO_SHADOW) light.castShadow = false
+      save(budget.quality)
+    }
     const trail = run.challenge?.id >= 6
     const sceneId = trail ? 100 + run.challenge.id : run.map
     if (lastMap !== sceneId) {
@@ -269,6 +282,7 @@ export function makeWorld(canvas, quiet, mobile = false) {
     light.shadow.camera.updateProjectionMatrix()
     sail(run.map, quiet ? 0 : t, frustum, quiet)
     land.water.offset.x = t * 0.003
+    land.tide(quiet ? 0 : t)
     land.hills.visible = land.clouds.visible = home > 0.05 && run.map !== 5
     land.clouds.position.x = Math.sin(t * 0.21) * 0.656
     flakes.count = 0
@@ -407,6 +421,10 @@ export function makeWorld(canvas, quiet, mobile = false) {
       }
     }
     hero.mouthPosition(mouth)
+    heroSize = r
+    trailing -= dt
+    if (dash && !quiet && move > 0.3 && trailing <= 0) { trailing = 0.045; bits.dust(x - run.hx * r * 0.8, z - run.hz * r * 0.8, r, 2) }
+    bits.draw(end ? 0.05 : dt)
     for (const it of run.items) {
       if (it.hidden || it.state === 2) continue
       let { x: ox, z: oz, angle: ay, s, kind, tier, h: ht, r: rad } = it
@@ -519,6 +537,8 @@ export function makeWorld(canvas, quiet, mobile = false) {
   return {
     render,
     stats: gl.info.render,
+    renderer: gl,
+    get quality() { return budget.quality },
     effect,
     reset,
     resize,

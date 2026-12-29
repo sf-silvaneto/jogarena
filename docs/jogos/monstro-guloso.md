@@ -84,11 +84,11 @@
 
 | Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
-| Computador | 1,5 s | 240 | 20 de 20, 0,5 s parado |
-| Celular | 0,8 s | 240 | 16 de 16, 0,2 s parado |
-| Celular simples | 1,9 s | 195 | 16 de 16, 0,1 s parado |
+| Computador | 1,5 s | 240 | 8 de 21, 0,1 s parado |
+| Celular | 0,7 s | 240 | 8 de 21, 0,0 s parado |
+| Celular simples | 2,1 s | 139 | 8 de 21, 0,0 s parado |
 
-Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+Dentro do alvo. A sombra no celular e os efeitos do #288 usaram parte da folga: antes eram 195 quadros no celular simples.
 
 ## Como funciona por dentro
 
@@ -110,4 +110,5 @@ Em `jogos/monstro-guloso/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #288 | Mais bonito e com mais resposta, só com código: imagem mais nítida, bordas lisas e sombra no celular, migalhas da cor do que é comido, poeira no impulso, festa ao crescer, espuma na praia e vibração. O impulso apertado até 0,25 s antes de voltar não se perde. A nitidez fica lembrada no aparelho |
 | 2026-12-28 | #264 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

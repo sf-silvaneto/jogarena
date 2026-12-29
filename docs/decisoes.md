@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: melhorar imagem e jogabilidade só com código (#288)
+- **Decisão:** melhoria de imagem ou de controle entra se o download não crescer mais que alguns KB, se a abertura não piorar e se o jogo continuar com folga acima do alvo de [otimizar.md](guias/otimizar.md). Regras e pontuação não mudam. O dono vê o antes e depois antes de publicar. Começa por Drift na Serra e Monstro Guloso, os de mais folga.
+- **Motivo:** o dono quer jogos mais bonitos e gostosos de jogar sem aumentar peso nem processamento.
+- **Consequência:** a sombra no celular sai sozinha quando o aparelho não aguenta. A vibração é uma peça comum, `jogos/comum/vibrar.ts`, com uma chave na pausa que vale para todos os jogos que a usam. Esperar o botão apertado um instante antes da hora pode dar alguns impulsos a mais a quem joga.
+
 ## 2026-12-29: todo jogo é medido e otimizado antes de entrar (#281)
 - **Decisão:** `npm run medir <id> -- --anotar` mede a abertura e os quadros e escreve na ficha. O teste dos documentos reprova um jogo pronto sem essas medidas. O guia [otimizar.md](guias/otimizar.md) diz o que fazer, e as fases 3 e 6 de um jogo novo passam por ele.
 - **Motivo:** o dono perguntou por que as otimizações não entravam sozinhas em cada jogo. O guia cobrava peso e nitidez, mas não o tempo de abertura, e cada jogo entrou de um jeito.

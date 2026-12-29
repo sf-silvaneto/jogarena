@@ -14,6 +14,12 @@ export function pintar(g: T.BufferGeometry, cor: T.ColorRepresentation, variar =
 }
 export const juntar = (gs: T.BufferGeometry[]): T.BufferGeometry => mergeGeometries(gs)!;
 export const caixa = (l: number, a: number, p: number, x: number, y: number, z: number, cor: T.ColorRepresentation) => pintar(new T.BoxGeometry(l, a, p).translate(x, y, z), cor);
+/** Escurece embaixo e clareia em cima, na propria cor dos pontos: da volume sem custar nada na hora de desenhar. */
+export function sombrear(g: T.BufferGeometry, embaixo: number, emCima = 1): T.BufferGeometry {
+  g.computeBoundingBox(); const { min, max } = g.boundingBox!, p = g.getAttribute('position'), c = g.getAttribute('color');
+  for (let i = 0; i < p.count; i++) { const k = embaixo + (emCima - embaixo) * (p.getY(i) - min.y) / (max.y - min.y || 1); c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k); }
+  return g;
+}
 /** Bola irregular de poucas faces: copa, moita, nuvem. */
 export function torrao(r: number, x: number, y: number, z: number, cor: T.ColorRepresentation, achatar = 1, detalhe = 1) {
   const g = new T.IcosahedronGeometry(r, detalhe), p = g.getAttribute('position');
@@ -21,7 +27,7 @@ export function torrao(r: number, x: number, y: number, z: number, cor: T.ColorR
     const k = 1 + .13 * Math.sin(p.getX(i) * 5.1 / r + x) * Math.cos(p.getZ(i) * 4.3 / r + y);
     p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * achatar, p.getZ(i) * k);
   }
-  return pintar(g.translate(x, y, z), cor, .16);
+  return sombrear(pintar(g.translate(x, y, z), cor, .16), .72, 1.34);
 }
 export function sorteador(semente: number) {
   let t = semente >>> 0;

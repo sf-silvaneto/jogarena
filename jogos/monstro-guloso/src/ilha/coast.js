@@ -117,6 +117,19 @@ export function coast(scene, mobile) {
   const sand = new T.MeshLambertMaterial()
   const base = mesh(island, new T.BufferGeometry(), sand, 0, -2.01, 0)
   base.rotation.x = -PI / 2
+  // Espuma na beira: duas faixas claras em volta da ilha, que vao e voltam. A ilha tapa o resto.
+  const foam = [[0.62, 1.017], [0.3, 1.032]].map(([opacity, size], i) => {
+    const o = mesh(island, new T.BufferGeometry(), new T.MeshBasicMaterial({ color: 0xe9fdff, transparent: true, opacity, depthWrite: false }), 0, -0.8 - i * 0.015, 0)
+    o.rotation.x = -PI / 2
+    o.userData.size = size
+    return o
+  })
+  function tide(t) {
+    foam.forEach((o, i) => {
+      const s = o.userData.size + 0.005 * Math.sin(t * 1.25 - i * 1.1)
+      o.scale.set(s, s, 1)
+    })
+  }
   const seaTexture = tex(1024, 1024, water)
   seaTexture.wrapS = seaTexture.wrapT = T.RepeatWrapping
   seaTexture.repeat.set(9, 9)
@@ -176,6 +189,7 @@ export function coast(scene, mobile) {
     road.geometry = new T.ShapeGeometry(frame, 48)
     const uv = road.geometry.attributes.uv
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 70 + 0.5, uv.getY(i) / 70 + 0.5)
+    for (const o of foam) o.geometry = road.geometry
     base.geometry.dispose()
     base.geometry = new T.ExtrudeGeometry(frame, {
       depth: 1.67,
@@ -193,5 +207,5 @@ export function coast(scene, mobile) {
     sky.needsUpdate = true
     cloudMat.color.set([0xf8ffff, 0xfffae3, 0xe5e0ff, 0xfff1fa, 0xffc781, 0xaba3ff, 0xcce9ff, 0xffdfae][map])
   }
-  return { island, sea, clouds, hills, water: seaTexture, select }
+  return { tide, island, sea, clouds, hills, water: seaTexture, select }
 }

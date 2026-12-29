@@ -66,11 +66,11 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 
 | Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
-| Computador | 1,5 s | 240 | 23 de 23, 0,5 s parado |
-| Celular | 0,9 s | 239 | 19 de 19, 0,3 s parado |
-| Celular simples | 2,3 s | 227 | 19 de 19, 0,1 s parado |
+| Computador | 1,2 s | 240 | 3 de 21, 0,0 s parado |
+| Celular | 0,5 s | 231 | 3 de 21, 0,0 s parado |
+| Celular simples | 1,9 s | 154 | 3 de 21, 0,0 s parado |
 
-Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+Dentro do alvo. A sombra no celular e os efeitos do #288 usaram parte da folga: antes eram 227 quadros no celular simples.
 
 ## Como funciona por dentro
 
@@ -96,6 +96,7 @@ Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo 
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #288 | Mais bonito e com mais resposta, só com código: sombra no celular, faixa do asfalto firme, volume nas árvores e casas, vento no capim, poeira visível, fogo no nitro, clarão no freio, riscos de velocidade e vibração. O nitro apertado até 0,3 s antes de recarregar não se perde |
 | 2026-12-27 | #232 | O morro passava até 20 cm acima da estrada perto do metro 1.170; agora o terreno desce onde encosta na pista, e um teste confere a volta inteira |
 | 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844), com bordas suaves; a nitidez fica lembrada pelo aparelho |
 | 2026-12-27 | #220 | A camada larga do terreno cobria a estrada em uma das sete largadas. O relógio só corre depois que a pessoa acelera |

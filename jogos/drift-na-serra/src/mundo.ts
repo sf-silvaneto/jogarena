@@ -3,7 +3,7 @@ import '../../comum/normal-plana.ts';
 import * as T from 'three';
 import { bridges, clamp, frame, gravelFade, ground, length, moisture, nearby, rails, retainingWalls, river, roadProfile, shore, smooth, surface, vergeFade, water, width, wrap } from './nucleo/map.ts';
 import { trafficLine } from './nucleo/ruts.ts';
-import { caixa, juntar, pintar, sorteador, tela, torrao } from './formas.ts';
+import { caixa, juntar, pintar, sombrear, sorteador, tela, torrao } from './formas.ts';
 import { REGRAS } from '../../cadastro.ts';
 
 const cor = (h: number) => new T.Color(h);
@@ -30,19 +30,32 @@ function malha(n: number, m: number, ponto: (i: number, j: number) => [x: number
 
 export interface Mundo { terrenos: T.Mesh[]; cena: T.Scene; sol: T.DirectionalLight; chao(x: number, z: number): number; atualizar(olho: T.Vector3, t: number, alcance: number): void }
 
-export function criarMundo(): Mundo {
+/** vento: 0 para quem pediu menos movimento. */
+export function criarMundo(vento = 1): Mundo {
   const cena = new T.Scene();
   cena.fog = new T.Fog(HORIZONTE, 170, 1350);
-  const luz = new T.HemisphereLight(0xdfe8ff, 0xc48a5c, 2.25), sol = new T.DirectionalLight(0xffe0b0, 2.5);
+  const luz = new T.HemisphereLight(0xdfe8ff, 0xc48a5c, 2.1), sol = new T.DirectionalLight(0xffdca6, 3);
   sol.position.copy(SOL).multiplyScalar(100); cena.add(luz, sol, sol.target);
 
   const grao = tela(256, 256, c => {
     const r = sorteador(5); c.fillStyle = '#fff'; c.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 5200; i++) { const k = 150 + r() * 105 | 0; c.fillStyle = `rgba(${k},${k},${k},${.2 + r() * .4})`; const q = .7 + r() * r() * 4; c.fillRect(r() * 256, r() * 256, q, q); }
+    // Manchas largas e claras por baixo, repetidas nas bordas para a emenda nao aparecer; o cascalho miudo vem por cima.
+    for (let i = 0; i < 46; i++) { const k = r() < .5 ? 205 : 255, q = 18 + r() * 34, x = r() * 256, y = r() * 256; for (const a of [-256, 0, 256]) for (const b of [-256, 0, 256]) { const g = c.createRadialGradient(x + a, y + b, 0, x + a, y + b, q); g.addColorStop(0, `rgba(${k},${k},${k},.42)`); g.addColorStop(1, `rgba(${k},${k},${k},0)`); c.fillStyle = g; c.fillRect(x + a - q, y + b - q, q * 2, q * 2); } }
+    for (let i = 0; i < 5200; i++) { const k = 165 + r() * 90 | 0; c.fillStyle = `rgba(${k},${k},${k},${.16 + r() * .34})`; const q = .7 + r() * r() * 3; c.fillRect(r() * 256, r() * 256, q, q); }
   });
   grao.wrapS = grao.wrapT = T.RepeatWrapping; grao.anisotropy = 8;
   const fosco = new T.MeshLambertMaterial({ vertexColors: true }), chapado = new T.MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const chao = new T.MeshLambertMaterial({ vertexColors: true, map: grao });
+  // O vento balanca copas e capim na propria placa de video, cada pe no seu tempo.
+  const brisa = { value: 0 };
+  chapado.onBeforeCompile = s => {
+    s.uniforms.brisa = brisa;
+    s.vertexShader = 'uniform float brisa;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        float alto = max(0., position.y), fase = instanceMatrix[3].x * .13 + instanceMatrix[3].z * .17;
+        transformed.xz += (.055 * min(alto, 1.) + .014 * alto) * vec2(sin(brisa * 1.7 + fase) + .4 * sin(brisa * 4.3 + fase * 2.), .6 * cos(brisa * 1.3 + fase));
+      #endif`);
+  };
   const doisLados = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 
   // --- terreno: malha fina perto do circuito e outra larga por baixo, ate o horizonte
@@ -95,11 +108,14 @@ export function criarMundo(): Mundo {
       const c = mistura(mistura(TERRA, PO, .25 + .5 * trilha.dust - .35 * sulco), BARRO, smooth(umido, .35, .95) * .75 + sulco * .12);
       c.lerp(PO, .45 * smooth(d, 4, 7));
       const duro = mistura(surface(s) === 'Concrete' ? CIMENTO : ASFALTO, PO, .15 + .5 * smooth(d, 4.4, 6.4));
-      if (surface(s) === 'Asphalt' && d < .5 && (a + i) % 8 < 3) duro.set(0xe9c24a);
       return [x, y, z, duro.lerp(c, terra), l / 4.5, s / 4.5];
     }), chao);
     o.receiveShadow = true; cena.add(o);
   }
+  // Faixa do meio do asfalto, pintada por cima e de borda firme.
+  const riscos: T.BufferGeometry[] = [], seca = (s: number) => surface(wrap(s)) === 'Asphalt' && gravelFade(wrap(s)) < .05;
+  for (let s = 6; s < length - 6; s += 13) if (seca(s) && seca(s + 5)) riscos.push(malha(6, 2, (i, j) => { const q = wrap(s + i), { p, right } = frame(q), l = j ? .1 : -.1; return [p.x + right.x * l, p.y + roadProfile(q, l) + .02, p.z + right.z * l, cor(0xf4cf63)]; }));
+  if (riscos.length) { const o = new T.Mesh(juntar(riscos), new T.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); o.receiveShadow = true; cena.add(o); }
   // Linha de largada quadriculada, colada na pista.
   const faixa = tela(256, 32, c => { for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) { c.fillStyle = (i + j) % 2 ? '#1d1420' : '#fff'; c.fillRect(i * 16, j * 16, 16, 16); } });
   const giz = new T.MeshLambertMaterial({ map: faixa, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
@@ -189,18 +205,18 @@ export function criarMundo(): Mundo {
     mata: [juntar([pintar(new T.CylinderGeometry(.2, .36, 3.2, 5).translate(0, 1.3, 0), 0x5f4636), torrao(2.4, 0, 4.4, 0, 0x4a7d34, .85), torrao(1.6, 1.4, 3.6, .8, 0x5a8c3a, .85), torrao(1.5, -1.3, 3.8, -.7, 0x3f7031, .85)]), chapado, 1],
     ipe: [ipe(0xffc21f), chapado, 1], roxo: [ipe(0xc45bb4), chapado, 1],
     moita: [juntar([torrao(.95, 0, .5, 0, 0x5d8a35, .75, 0), torrao(.7, .8, .35, .3, 0x71993c, .7, 0)]), chapado, .62],
-    capim: [juntar([-.5, .35, 1.3, 2.3].map((a, i) => pintar(new T.ConeGeometry(.17, 1.05, 3).translate(0, .45, 0).rotateZ(.34 * Math.cos(a * 3)).rotateX(.34 * Math.sin(a * 2.2)).translate(.35 * Math.cos(i * 1.7), 0, .35 * Math.sin(i * 1.7)), i % 2 ? 0xd9b65a : 0xa9b04a))), chapado, .4],
-    cupim: [torrao(.75, 0, .55, 0, 0xa8512d, 1.5, 0), chapado, .5],
+    capim: [sombrear(juntar([0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * 2.4, d = .12 + .055 * i, h = 1.15 - .07 * i; return pintar(new T.ConeGeometry(.075, h, 3, 1, true).translate(0, h * .44, 0).rotateZ(-.42 * d * 2 * Math.cos(a)).rotateX(.42 * d * 2 * Math.sin(a)).translate(d * Math.cos(a), 0, d * Math.sin(a)), i % 3 ? 0xd3b862 : 0x9fae4a); })), .55, 1.15), chapado, .4],
+    cupim: [torrao(.75, 0, .55, 0, 0xa8512d, 1.5, 0), fosco, .5],
     boi: [juntar([caixa(.85, .95, 2, 0, 1.3, 0, 0xf3ece0), caixa(.5, .5, .5, 0, 1.95, -.55, 0xe6dccb), caixa(.45, .55, .75, 0, 1.55, -1.3, 0xe9dfcf), caixa(1, .12, .12, 0, 1.85, -1.2, 0x5a4536), ...[-.28, .28].flatMap(x => [-.75, .75].map(z => caixa(.18, .9, .18, x, .42, z, 0xd9cdbb)))]), fosco, .6],
     cerca: [juntar([caixa(.14, 1.25, .14, 0, .5, 0, 0x7a5a42), caixa(.045, .05, 4, 0, .95, 2, 0xb9a793), caixa(.045, .05, 4, 0, .6, 2, 0xb9a793)]), fosco, .5],
     casa: [juntar([
-      caixa(8, 3.1, 6, 0, 1.4, 0, 0xffffff), caixa(8.1, .55, 6.1, 0, .1, 0, 0xb5563a),
+      sombrear(caixa(8, 3.1, 6, 0, 1.4, 0, 0xffffff), .74, 1.02), caixa(8.1, .55, 6.1, 0, .1, 0, 0xb5563a),
       pintar(new T.CylinderGeometry(.01, 5.3, 2.1, 4, 1).rotateY(Math.PI / 4).scale(1.28, 1, .98).translate(0, 3.95, 0), 0xb4552f, .2),
       caixa(1.1, 2.1, .12, 0, 1.05, 3.02, 0x5b4a8a), ...[-2.6, 2.6].flatMap(x => [caixa(1.25, 1.2, .1, x, 1.75, 3.02, 0x2f6f86), caixa(.08, 1.2, .14, x, 1.75, 3.04, 0xffffff)]),
       caixa(8, .18, 2.1, 0, 2.75, 4, 0xa84e2c), ...[-3.7, 0.9, 3.7].map(x => caixa(.16, 2.7, .16, x, 1.3, 4.9, 0xf4ead6))]), fosco, 1],
     capela: [juntar([
-      caixa(6.4, 5.4, 10, 0, 2.5, 0, 0xfffaf0), pintar(new T.CylinderGeometry(3.9, 3.9, 10.4, 3, 1).rotateX(Math.PI / 2).rotateZ(Math.PI).scale(1.05, .55, 1).translate(0, 6, 0), 0xb4552f),
-      caixa(2.6, 9.6, 2.6, 0, 4.6, 5.6, 0xfffaf0), pintar(new T.ConeGeometry(2.1, 2.6, 4).rotateY(Math.PI / 4).translate(0, 10.6, 5.6), 0x2f6f86), caixa(.14, 1.5, .14, 0, 12.5, 5.6, 0x3a2a30), caixa(.8, .14, .14, 0, 12.7, 5.6, 0x3a2a30),
+      sombrear(caixa(6.4, 5.4, 10, 0, 2.5, 0, 0xfffaf0), .74, 1.02), pintar(new T.CylinderGeometry(3.9, 3.9, 10.4, 3, 1).rotateX(Math.PI / 2).rotateZ(Math.PI).scale(1.05, .55, 1).translate(0, 6, 0), 0xb4552f),
+      sombrear(caixa(2.6, 9.6, 2.6, 0, 4.6, 5.6, 0xfffaf0), .74, 1.02), pintar(new T.ConeGeometry(2.1, 2.6, 4).rotateY(Math.PI / 4).translate(0, 10.6, 5.6), 0x2f6f86), caixa(.14, 1.5, .14, 0, 12.5, 5.6, 0x3a2a30), caixa(.8, .14, .14, 0, 12.7, 5.6, 0x3a2a30),
       caixa(1.5, 2.8, .1, 0, 1.4, 6.95, 0x2f6f86), caixa(.9, 1.3, .1, 0, 7.4, 6.95, 0x4a3340), caixa(2.7, .25, 2.7, 0, 6.3, 5.6, 0xe7b53c)]), fosco, 1],
   };
   const r = sorteador(20);
@@ -272,7 +288,7 @@ export function criarMundo(): Mundo {
     cena, sol, chao: ground, terrenos,
     atualizar(olho, t, alcance) {
       longe.position.set(olho.x, 0, olho.z); nuvens.rotation.y = t * .0025;
-      brilho.offset.set(t * .006, t * .012);
+      brilho.offset.set(t * .006, t * .012); brisa.value = t * vento;
       for (const b of blocos.values()) { const d = Math.hypot(b.x - olho.x, b.z - olho.z) - BL * .72; b.objs.forEach((o, i) => { o.visible = d < alcance * b.longe[i]; }); }
     },
   };
