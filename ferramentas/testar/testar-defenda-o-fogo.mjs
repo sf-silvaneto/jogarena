@@ -54,7 +54,7 @@ async function jogar(nome, viewport, celular) {
   await passos(160); await foto('4-fim');
   exigir(await p.isVisible('#tela') && (await p.textContent('#tela-titulo')) === `Onda ${fim.onda}`, 'a tela de resultado nao apareceu');
   const convite = decodeURIComponent(await p.getAttribute('#desafiar', 'href'));
-  exigir(await p.isVisible('#desafiar') && convite.startsWith('https://wa.me/?text=') && convite.includes(`#semente=${fim.semente}&meta=${fim.onda}`), 'o convite do WhatsApp esta errado: ' + convite);
+  exigir(await p.isHidden('#desafiar') && convite.startsWith('https://wa.me/?text=') && convite.includes(`#semente=${fim.semente}&meta=${fim.onda}`), 'o convite do WhatsApp esta errado: ' + convite);
   await (celular ? p.tap('#jogar') : p.click('#jogar')); await passos(330);
   e = await estado();
   exigir(e.fase === 'play' && e.vidas === 20 && e.torres === 0, 'jogar de novo nao zerou a partida');

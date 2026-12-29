@@ -37,6 +37,7 @@ O ranking do desafio está aberto em **Production** desde 2026-12-25. Para fecha
 - **Um ranking por jogo e o geral:** cada jogo guarda o melhor resultado do dia de cada pessoa (tabela `resultados`). No geral, bater a meta do dia vale 100 pontos e o dobro dela vale 200, o máximo por jogo (`valorNoGeral`). O nome e o avatar ficam em `perfis`, valem para todos os jogos e são de uma pessoa só.
 - **Onde aparece:** a geral, na página inicial, depois do álbum, e em `/ranking/`, com link no topo, no rodapé e no desafio do dia. Na inicial, dia vazio mostra a semana; sem ninguém na semana, ou se o servidor falhar, fica um aviso com link; a de cada jogo, só na página dele (`/jogos/<id>/#ranking`).
 - **Períodos:** hoje, semana (começa na segunda), mês e desde o começo. Nos jogos vale o melhor do período; no geral, a soma dos dias. As listas prontas ficam em `recordes`, para a página ler só os primeiros e caber no plano gratuito.
+- **Só no desafio do dia:** `criarRanking` esconde o convite do WhatsApp nas outras partidas; Defenda o Fogo faz o mesmo em `63-partida.js`. O aviso embaixo do botão é a classe `cuidado`.
 - **Chamar amigos:** depois de entrar, `conviteDoRanking` (`jogos/comum/album.ts`) monta a mensagem com o lugar e o mesmo desafio, sem o apelido. Quando a pontuação fica para conferir, o botão não aparece.
 - **Lista vazia:** convida a ser a primeira pessoa (`Convite`). Na página do jogo, o botão abre o desafio dele; no geral, leva à escolha do jogo.
 - **Tamanho:** o site mostra dez em toda lista, inclusive em "Mais jogados".

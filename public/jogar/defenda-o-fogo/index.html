@@ -237,6 +237,8 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 /* o recorde no mesmo quadro com trofeu do site */
 :is(#tela,#fim) .p-topo #recorde:not([hidden]){display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;padding:4px 11px 4px 8px;border-radius:9px;background:#ffffff1f;font-size:16px;line-height:1.3}
 #recorde::before{content:"";flex:none;width:19px;height:19px;background:currentColor;--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5a3.5 3.5 0 0 0 4 4.5M17 6h3.5a3.5 3.5 0 0 1-4 4.5M12 14v4M8 20.5h8'/%3E%3C/svg%3E");-webkit-mask:var(--t) center/contain no-repeat;mask:var(--t) center/contain no-repeat}
+.cuidado{margin:0;color:#fff;font-size:14px;line-height:1.35;opacity:.85}
+:is(#desafiar,#rk-chamar)[hidden]+.cuidado{display:none!important}
 #pausa{pointer-events:none}#pausa>div{pointer-events:auto}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b;outline-offset:3px}
 </style>
@@ -288,6 +290,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
 </div>
 <p id="rk-aviso" role="status"></p>
 <a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a>
+<p class="cuidado">Só para quem você conhece. Criança pede a um responsável.</p>
 <a id="rk-ver" href="/jogos/defenda-o-fogo/#ranking" hidden>Ver o ranking</a>
 </section>
   </div>
@@ -295,6 +298,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
     <div class="p-lista">
       <button id="jogar" class="p-um" type="button">Jogar</button>
       <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>
+      <p class="cuidado">Só para quem você conhece. Criança pede a um responsável.</p>
       <button id="como-jogar" type="button">Como jogar</button>
       <a id="voltar" href="/">Sair</a>
     </div>
@@ -4885,7 +4889,7 @@ const TELA = (() => {
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : G.encerrou ? 'Você parou na onda ' + r.onda + '. Para vencer o desafio, passe da onda ' + META + '.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
     const frase = ALBUM.fraseDoResultado('defenda-o-fogo', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
-    $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
+    $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = !G.doDia || (G.encerrou && r.onda < 2); RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
   return T;

@@ -189,7 +189,7 @@ async function comecar() {
     $('recorde').textContent = novo ? 'Novo recorde!' : `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = !recorde;
     const frase = fraseDoResultado(ID, premio); $('ganhou').hidden = !frase; $('ganhou').firstChild!.textContent = frase + ' '; $('jogar').textContent = 'Jogar de novo';
     $('desafiar').hidden = !n; $<HTMLAnchorElement>('desafiar').href = conviteDaPartida(ID, n, DIA || null);
-    if (!partida.treino) ranking.oferecer(n); mostrarTelas();
+    if (!partida.treino) ranking.oferecer(n); else $('desafiar').hidden = true; mostrarTelas();
   }
   /** Prepara a abertura e o resultado conforme o limite do dia. Verdadeiro se nao pode mais jogar hoje. */
   function naTela() {
