@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #304 | Todo jogo mostra o nível de dificuldade e a duração, no álbum e na página. Cada página ganhou dúvidas rápidas com os números tirados do código e diz o que Menos movimento muda. [Moto a Mil](jogos/moto-a-mil.md) lista os doze trechos |
 | 2026-12-29 | #302 | Em Meu progresso: o código para outro aparelho funciona uma vez só, dá para ver e liberar o espaço dos jogos, um botão apaga perfil, conta e ranking juntos, e a entrada em aparelho emprestado vence em 4 horas |
 | 2026-12-29 | #299 | O tempo e o limite passam a ser de cada perfil, e o responsável pode pôr uma senha para mudar o limite e para criar ou remover perfil |
 | 2026-12-29 | #298 | O apelido recusa mais nomes completos, e o convite do WhatsApp só aparece no desafio do dia, com aviso de segurança |

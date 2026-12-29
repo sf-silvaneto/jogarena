@@ -1,12 +1,14 @@
 import { Realce } from './Realce';
 import tutoriais from '../../jogos/tutoriais.json';
+import { DUVIDAS } from './duvidas';
+import { prontos } from './jogos';
 import { OQuePrecisa } from './Selos';
 
 const modos = [['toque', 'Celular ou tablet'], ['teclado', 'Computador'], ['controle', 'Controle de videogame']] as const;
 
 /** Resumo, passo a passo e comandos. O texto é o mesmo que aparece dentro do jogo. */
 export function Tutorial({ jogo }: { jogo: keyof typeof tutoriais }) {
-  const { resumo, passos } = tutoriais[jogo], comandos: Partial<Record<(typeof modos)[number][0], string[][]>> = tutoriais[jogo].comandos;
+  const { resumo, passos } = tutoriais[jogo], ficha = prontos.find(j => j.id === jogo), comandos: Partial<Record<(typeof modos)[number][0], string[][]>> = tutoriais[jogo].comandos;
   return (
     <>
       <section className="faixa comandos" id="como-jogar">
@@ -34,9 +36,16 @@ export function Tutorial({ jogo }: { jogo: keyof typeof tutoriais }) {
           <li><strong>Pausa sozinho:</strong> se você trocar de aba, bloquear a tela ou se o controle desligar.</li>
           <li><strong>Sem som também dá:</strong> o que importa aparece na tela.</li>
           {comandos.toque && <li><strong>No celular:</strong> funciona em pé ou deitado. Deitado, você vê mais.</li>}
+          {ficha && <li><strong>Menos movimento e luzes:</strong> {ficha.calmo}. Ligue em <a href="/progresso/#conforto">Meu progresso</a>.</li>}
           <li><strong>O teclado não respondeu?</strong> Clique uma vez no jogo.</li>
         </ul>
       </section>
+      {DUVIDAS[jogo] && (
+        <section className="faixa duvidas" aria-labelledby="duvidas">
+          <h2 id="duvidas"><Realce texto="Dúvidas *rápidas*" /></h2>
+          <div>{DUVIDAS[jogo].map(([p, r]) => <details key={p}><summary>{p}</summary><div><p>{r}</p></div></details>)}</div>
+        </section>
+      )}
     </>
   );
 }

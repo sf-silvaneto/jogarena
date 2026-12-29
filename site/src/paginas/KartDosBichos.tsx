@@ -29,7 +29,7 @@ const objetos = [
   { nome: 'Coco', texto: 'Vai reto para a frente e rebate nas grades.' },
   { nome: 'Pião', texto: 'Persegue quem está na sua frente.' },
   { nome: 'Confete', texto: 'Por 7 segundos, nada atinge você, e o carro corre mais.' },
-  { nome: 'Chuva', texto: 'Molha os rivais, que ficam mais lentos por um tempo.' },
+  { nome: 'Chuva', texto: 'Molha os rivais, que ficam mais lentos por uns 4 segundos.' },
 ];
 
 export function KartDosBichos() {

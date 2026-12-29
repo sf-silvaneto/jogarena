@@ -8,7 +8,7 @@ import { prontos, tamanhosDaArte, type JogoPronto } from './jogos';
 import { MetaEmCores } from './MetaDeHoje';
 import { Topo } from './Moldura';
 import { Recorde } from './Recorde';
-import { Peso, Selos } from './Selos';
+import { Jeito, Peso, Selos } from './Selos';
 
 /** No celular, o jogo que só abre no computador oferece um parecido e leva o endereço para o outro aparelho. */
 export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
@@ -52,7 +52,7 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
           </div>
           {jogo.onde.celular && <p className="deitado so-toque">Com o celular deitado, você vê mais.</p>}
           {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
-          <div className="etiquetas"><Selos onde={jogo.onde} /><Peso mb={jogo.peso} /></div>
+          <div className="etiquetas"><Selos onde={jogo.onde} /><Jeito jogo={jogo} /><Peso mb={jogo.peso} /></div>
           <AntesDeJogar jogo={jogo} />
         </div>
       </main>

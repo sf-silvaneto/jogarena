@@ -70,6 +70,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `DesafioDoDia.tsx` | A carta de hoje, os próximos bichos e o fim da página |
 | `Logo.tsx` | O logo desenhado |
 | `Perfis.tsx`, `outros-perfis.ts` | Mais de uma pessoa no mesmo navegador |
+| `duvidas.ts` | As dúvidas rápidas da página de cada jogo |
 | `Espaco.tsx` | Quanto os jogos guardam no aparelho, com o botão de liberar |
 | `Senha.tsx` | A senha do responsável, que protege o limite e os perfis |
 | `conta.ts`, `Conforto.tsx`, `EditorAvatar.tsx` | Partes de Meu progresso: login, menos movimento e som, avatar e apelido |

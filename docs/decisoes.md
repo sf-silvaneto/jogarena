@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: nível, duração e dúvidas em cada jogo (#304)
+- **Decisão:** cada jogo tem nível (fácil, médio ou difícil), pela quantidade de dedos ou teclas ao mesmo tempo, e a duração do desafio do dia. As dúvidas rápidas ficam em `site/src/duvidas.ts` e só dizem o que o código faz.
+- **Motivo:** respostas do dono em 29/12/2026: ajudar a família a escolher e a combinar o tempo. Não há recomendado único nem idade mínima.
+- **Consequência:** jogo novo precisa de `dificuldade`, `dura`, `calmo` e das dúvidas. Mudou um número no jogo, mude lá também.
+
 ## 2026-12-29: código de uso único e entrada temporária (#302)
 - **Decisão:** abrir o código para outro aparelho o apaga do servidor. O botão de mandar o código pelo WhatsApp saiu; ficam Copiar código e Copiar link. Em aparelho emprestado, a entrada com Google vence em 4 horas ou ao fechar o navegador. "Apagar tudo" leva também a conta, se ela estiver aberta. A página mostra e libera os arquivos que os jogos guardam.
 - **Motivo:** respostas do dono em 29/12/2026: o código copia o perfil inteiro, e o WhatsApp fica só no desafio do dia.

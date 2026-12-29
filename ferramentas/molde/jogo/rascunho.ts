@@ -30,6 +30,7 @@ export const ficha: Ficha = {
   resumo: 'Leve o cesto até as jabuticabas antes que elas caiam no chão. No fim da partida, elas caem mais juntas e mais rápido. Quem não deixa cair nenhuma faz a maior sequência.',
   paraPais: 'É só um cesto e frutas caindo. Não tem violência nem outras pessoas.',
   sentidos: 'Tem movimento leve e som.',
+  calmo: 'As folhas param de balançar', dificuldade: 'fácil', dura: '45 segundos',
   descricao: `Comandos e dicas de ${NOME}, jogo grátis no navegador.`,
   capaTexto: `Cena do jogo ${NOME}: um cesto embaixo de uma jabuticabeira`,
 }

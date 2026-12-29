@@ -16,11 +16,18 @@ const cenas = [
 
 // Os números saem de jogos/moto-a-mil/src/partida.ts. Mudou lá, mude aqui.
 const trechos = [
-  { nome: 'Ladeira da Largada', texto: 'Uma descida forte entre as casas, com salto no fim.' },
-  { nome: 'Ponte do Salto', texto: 'A moto sai do chão na ponte. Chegue com ela reta.' },
-  { nome: 'Retão do Bosque', texto: 'O lugar mais rápido da ilha, perto dos 290 km/h.' },
-  { nome: 'Praça do Porto', texto: 'Freadas fortes e esquinas fechadas na cidade.' },
-  { nome: 'Alto da Montanha', texto: 'Estrada aberta, com o mar lá embaixo.' },
+  { nome: 'Ladeira da Largada', texto: 'Descida forte entre as casas, com salto no fim. 4,6 km.' },
+  { nome: 'Baixada dos Muros', texto: 'Rápido, com muro dos dois lados. 6,2 km.' },
+  { nome: 'Curvas do Vale', texto: 'Uma curva atrás da outra. 3,6 km.' },
+  { nome: 'Alto da Capela', texto: 'Subida e descida no campo. 5,5 km.' },
+  { nome: 'Rua da Vila Velha', texto: 'Apertado, entre casas e muros. 5,2 km.' },
+  { nome: 'Ponte do Salto', texto: 'A moto sai do chão na ponte: chegue com ela reta. 5,9 km.' },
+  { nome: 'Retão do Bosque', texto: 'O mais rápido da ilha, perto dos 290 km/h. 4,4 km.' },
+  { nome: 'Praça do Porto', texto: 'Freadas fortes e esquinas fechadas. O mais demorado. 5,7 km.' },
+  { nome: 'Subida da Serra', texto: 'Curvas fechadas morro acima. 3,8 km.' },
+  { nome: 'Alto da Montanha', texto: 'Estrada aberta, com o mar lá embaixo. 5 km.' },
+  { nome: 'Mirante do Vento', texto: 'Curvas longas e rápidas. 6 km.' },
+  { nome: 'Descida da Chegada', texto: 'Da serra até a largada. 4,7 km.' },
   { nome: 'Volta inteira', texto: 'São 60 km sem parar, em uns 17 minutos.' },
 ];
 const pontos = [
