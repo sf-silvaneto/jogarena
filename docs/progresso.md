@@ -2,7 +2,7 @@
 
 Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](etapas.md); o porquê das escolhas, em [decisoes.md](decisoes.md).
 
-Última atualização: 2026-12-28
+Última atualização: 2026-12-29
 
 ## Onde estamos
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #282 | Em [Desenhe e Corra](jogos/desenhe-e-corra.md), mudar o volume passou a valer também com o carro andando; os outros 20 jogos foram conferidos e estavam certos. Em todos, a chave Tela cheia da pausa aparece ligada quando a tela cheia veio do teclado (F11), com o aviso de como sair |
 | 2026-12-28 | #279 | [Moto a Mil](jogos/moto-a-mil.md) bem mais nítido no celular: o dobro de pontos na tela, bordas suaves e asfalto, muros e grama com mais detalhe. Em todos os jogos, o aparelho guarda os arquivos e a segunda visita não os confere de novo |
 | 2026-12-28 | #276 | O three.js, que desenha os jogos em 3D, foi atualizado da versão 0.187 para a 0.188. Drift no Lago e Rasante na Montanha precisaram de ajuste para continuar com a mesma imagem. Em Rali na Chuva, com o celular deitado, o aviso do meio da tela não encosta mais na nota da curva |
 | 2026-12-28 | #274 | A pausa de todos os jogos com música tem a chave Música, que cala só a música e deixa os outros sons. Entrou em Defenda o Fogo, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Robôs no Subsolo e Vida na Ilha. Os 21 jogos foram conferidos: volume e tela cheia estão em todos |

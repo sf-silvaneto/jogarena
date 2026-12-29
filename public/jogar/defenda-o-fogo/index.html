@@ -5066,13 +5066,22 @@ function telaCheia(telas               ) {
   const d = document                    , raiz = document.documentElement                       
   if (!b || !(d.fullscreenEnabled || d.webkitFullscreenEnabled) || (navigator                                        ).standalone) return
   const cheia = () => !!(d.fullscreenElement || d.webkitFullscreenElement)
-  b.hidden = false
+  // A tela cheia do teclado (F11) é do navegador: a página percebe, mas não consegue desligar. A chave aparece ligada e diz como sair.
+  const teclado = matchMedia('(display-mode: fullscreen)'), sair = document.createElement('small')
+  sair.textContent = /Mac/.test(navigator.platform) ? 'Para sair, aperte Control, Command e F.' : 'Para sair, aperte F11.'
+  const pintar = () => {
+    const f11 = teclado.matches && !cheia()
+    b.setAttribute('aria-pressed', String(cheia() || f11))
+    if (f11) b.querySelector('span') .append(sair); else sair.remove()
+  }
+  b.hidden = false; pintar(); teclado.addEventListener?.('change', pintar)
   b.addEventListener('click', async () => {
+    if (teclado.matches && !cheia()) return
     // Recusado pelo navegador, a chave continua desligada.
     try { await (cheia() ? (d.exitFullscreen ?? d.webkitExitFullscreen) .call(d) : raiz.requestFullscreen ? raiz.requestFullscreen({ navigationUI: 'hide' }) : raiz.webkitRequestFullscreen ()) } catch { /* fica como estava */ }
   })
   const mudou = () => {
-    b.setAttribute('aria-pressed', String(cheia()))
+    pintar()
     // O navegador gasta o Esc para sair da tela cheia, e o jogo não recebe a tecla: a pausa abre daqui. Defenda o Fogo não tem este botão e cuida disso em 72-ui.js.
     const pausar = document.getElementById('pausar')
     if (!cheia() && pausar?.getClientRects().length && !telas.some(t => t.getClientRects().length)) pausar.click()

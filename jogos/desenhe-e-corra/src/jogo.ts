@@ -274,7 +274,7 @@ function comecar() {
   if (TESTE) Object.assign(window, { __jogo: {
     /** Liga o laco de quadros de quem abriu com #manual. */
     rodar() { andando = requestAnimationFrame(girar); },
-    folha: sheet, carregarJogo, avancar, get jogo() { return jogo; },
+    folha: sheet, carregarJogo, avancar, get jogo() { return jogo; }, get som() { return audio; },
     /** Corre sozinho, no ritmo da fisica e sem desenhar, ate `seg` segundos ou a bandeirada. */
     robo(seg: number) { const r = jogo?.corrida; if (!r) return; r.autopilot = true; for (let n = 0; n < seg * 30 && !r.state[0]!.finished && (jogo!.phase === 'grid' || jogo!.phase === 'race'); n++) jogo!.quadroSemImagem(1 / 30); },
     /** Foto: a camera a `dist` metros do carro, girada `giro` a partir da traseira. `lado` afasta o carro do meio da imagem. */
