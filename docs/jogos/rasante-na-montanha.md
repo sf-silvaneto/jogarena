@@ -49,7 +49,7 @@
 - **Desafio do dia:** caminho, céu e aros iguais para todos.
 - **Painel:** diz se o voo está alto, rasante ou rente, com a altura e a velocidade.
 - **Fim:** o paraquedas abre no vale. O voo para em 4 minutos, se a pessoa não chegar antes.
-- **Opções:** desligar a câmera que balança e inverter subir e descer.
+- **Opções:** desligar a música e a câmera que balança, e inverter subir e descer.
 - Controle, ranking, oito conquistas com peças de avatar, tutorial, pausa, volume e limite diário
 
 ## Cara da Jogarena
