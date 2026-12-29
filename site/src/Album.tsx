@@ -3,7 +3,7 @@ import { Recorde } from './Recorde';
 import { useRef, useState } from 'react';
 import { Coracao, useDeslizar } from './Favoritos';
 import { useFavoritos } from './guardados';
-import { useGuardado } from './desafio';
+import { useGuardado, useSementeDoDia } from './desafio';
 import { useJogar } from './hoje';
 import { categorias, prontos, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
 import { Selos } from './Selos';
@@ -11,7 +11,7 @@ import { useTrailer } from './Trailer';
 
 function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
   const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, frases = jogo.resumo.split(/(?<=\.) /);
-  const { video, mostrar, parar } = useTrailer(jogo.id);
+  const { video, mostrar, parar } = useTrailer(jogo.id), dia = useSementeDoDia(), novo = dia !== null && !!jogo.desde && dia - Date.parse(jogo.desde) / 86_400_000 < 7;
   return (
     <li className={jogo.onde.celular ? 'figurinha' : 'figurinha so-no-computador'} onPointerEnter={e => { if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <div className="arte">
@@ -22,7 +22,7 @@ function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<Return
       <Coracao jogo={jogo} classe="favorito" />
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
-        <p className="tipo">{jogo.genero}</p>
+        <p className="tipo">{novo && <span className="novo">Novo</span>}{jogo.categoria}: {jogo.genero.toLowerCase()}</p>
         <p className="resumo">{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
         {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
         <div className="acoes">
@@ -38,7 +38,7 @@ function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<Return
 
 const listar = new Intl.ListFormat('pt-BR'), soComputador = prontos.filter(j => !j.onde.celular).map(j => j.nome);
 const aparelhos: [Entrada | null, string][] = [[null, 'Todos'], ['celular', 'Celular'], ['computador', 'Computador'], ['controle', 'Controle']];
-const tipos: [Procura['tipo'], string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['favoritos', 'Favoritos']];
+const tipos: [Procura['tipo'], string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['leves', 'Leves'], ['favoritos', 'Favoritos']];
 
 function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Procura) => void; total: number }) {
   const { aparelho, tipo, busca } = procura, filtrando = !!(aparelho || tipo || busca.trim());
@@ -66,7 +66,7 @@ export function Album() {
   return (
     <section className="album" aria-labelledby="album">
       <h2 id="album"><Realce texto="Álbum de *jogos*" /></h2>
-      <p className="como-abrem">{soComputador.length ? `Todos abrem no celular, menos ${listar.format(soComputador)}, que ${soComputador.length > 1 ? 'são' : 'é'} só para computador.` : 'Todos abrem no celular e no computador.'}</p>
+      <p className="como-abrem">{soComputador.length ? `Todos abrem no celular, menos ${listar.format(soComputador)}, que ${soComputador.length > 1 ? 'são' : 'é'} só para computador.` : 'Todos abrem no celular e no computador.'} Em “Leves” ficam os que baixam pouco e devem rodar bem em celular simples.</p>
       {muitosJogos && <Procurar procura={procura} mudar={setProcura} total={total} />}
       {total === 0 && (
         <div className="nada">

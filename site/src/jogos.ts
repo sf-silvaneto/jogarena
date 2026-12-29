@@ -30,12 +30,16 @@ export const prontos = IDS.map(pronto);
 const jogo = (id: Id) => prontos.find(j => j.id === id)!;
 export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal'), desenhe = jogo('desenhe-e-corra'), samurai = jogo('samurai-saltador'), voo = jogo('voo-na-costa'), axolote = jogo('axolote-na-tinta'), bike = jogo('bike-na-ladeira'), rasante = jogo('rasante-na-montanha'), neve = jogo('manobras-na-neve'), kart = jogo('kart-dos-bichos'), rali = jogo('rali-na-chuva'), robos = jogo('robos-no-subsolo'), farol = jogo('do-lago-ao-farol'), canion = jogo('saltos-no-canion'), duelo = jogo('duelo-de-dragoes'), ilha = jogo('vida-na-ilha'), pesca = jogo('pesca-em-alto-mar'), moto = jogo('moto-a-mil'), monstro = jogo('monstro-guloso');
 
+/** De quantos MB em diante a página avisa que o jogo é pesado e pede Wi-Fi. */
+export const PESADO = 10;
+/** Baixa pouco e roda em celular simples, pela medida de docs/desempenho.md. */
+export const leve = (j: JogoPronto) => !!j.onde.celular && !j.medio && j.peso <= 2;
 /** A busca, os filtros e os mais jogados só aparecem com esta quantidade de jogos prontos. Com menos, é mais rápido olhar o álbum. */
 export const JOGOS_PARA_FILTRAR = 10;
 export const muitosJogos = prontos.length >= JOGOS_PARA_FILTRAR;
 export interface Procura {
   aparelho: Entrada | null;
-  tipo: Categoria | 'favoritos' | null;
+  tipo: Categoria | 'favoritos' | 'leves' | null;
   busca: string;
 }
 export const semProcura: Procura = { aparelho: null, tipo: null, busca: '' };
@@ -47,7 +51,7 @@ export const lugarDoFavorito = (favoritos: string[], id: string) => { const i = 
 export function montarAlbum(todos: JogoPronto[], favoritos: string[], { aparelho, tipo, busca }: Procura) {
   const procura = simples(busca), achou = (...textos: string[]) => simples(textos.join(' ')).includes(procura);
   return todos
-    .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
+    .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : tipo === 'leves' ? leve(j) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
     .sort((a, b) => lugarDoFavorito(favoritos, a.id) - lugarDoFavorito(favoritos, b.id));
 }
 

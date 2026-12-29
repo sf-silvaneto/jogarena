@@ -31,6 +31,7 @@ function album() {
   const ver = (procura, favoritos = []) => montarAlbum(prontos, favoritos, { ...semProcura, ...procura }).map(jogo => jogo.nome).join();
   exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${KART},${RALI},${ROBOS},${FAROL},${CANION},${DUELO},${ILHA},${PESCA},${MOTO},${MONSTRO}`, 'album: sem procura faltou jogo');
   exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${KART},${RALI},${ROBOS},${FAROL},${CANION},${DUELO},${ILHA},${MOTO},${MONSTRO}`, 'album: filtro de celular errado');
+  exigir(ver({ tipo: 'leves' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${KART},${RALI},${CANION},${ILHA},${MONSTRO}`, 'album: filtro de jogos leves errado');
   exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${AXOLOTE},${BIKE},${KART},${RALI},${FAROL},${CANION},${MOTO}`, 'album: categoria errada');
   exigir(ver({ busca: ' ESTRATEGIA ' }) === FOGO && ver({ busca: 'defesa' }) === FOGO, 'album: a busca nao ignora acentos ou nao olha o tipo do jogo');
   exigir(ver({ busca: 'xadrez' }) === '' && ver({ tipo: 'favoritos' }) === '', 'album: achou o que nao existe');

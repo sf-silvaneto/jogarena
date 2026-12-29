@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: o site diz o aparelho que cada jogo pede (#296)
+- **Decisão:** toda página de jogo tem "O que precisa", com celular, computador, navegador e internet. Moto a Mil, Duelo de Dragões, Do Lago ao Farol, Robôs no Subsolo e Voo na Costa pedem celular médio para cima (`medio`, em `jogos/cadastro.ts`). A partir de 10 MB, a página pede Wi-Fi. "Leves" são os de até 2 MB que não pedem aparelho médio. O álbum de jogos vem antes da carta e do ranking, e jogo novo mostra "Novo" por uma semana (`desde`).
+- **Motivo:** respostas do dono em 29/12/2026. A faixa sai das medidas de [desempenho.md](desempenho.md) e aparece como estimativa até alguém testar em aparelho de verdade.
+- **Consequência:** jogo novo precisa de `medio`, se for o caso, e de `desde`. Todo botão de controle aparece com letra e símbolo, como "A ou ✕".
+
 ## 2026-12-29: todo jogo novo entra otimizado, melhorado e no documento de desempenho (#294)
 - **Decisão:** além de medido, o jogo novo passa por "Melhorar sem pesar", em [otimizar.md](guias/otimizar.md), e a ficha diz o que foi feito em imagem, comandos, resposta e fluidez. O teste reprova linha vazia. [desempenho.md](desempenho.md) é gerado das fichas, e o teste reprova se estiver velho. Melhoria leve que passou nos testes pode ser publicada sem o dono ver antes; isso muda essa parte da decisão da #288.
 - **Motivo:** o dono quer abertura, quadros e melhorias tratados em todo jogo que entrar, sem precisar pedir, e um lugar só para ver os números.

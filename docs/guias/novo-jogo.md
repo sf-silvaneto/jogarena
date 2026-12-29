@@ -156,6 +156,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 - [ ] Resultado impossível em `suspeita`, em `servidor/ranking.ts`. A lista de jogos do servidor sai de `jogos/cadastro.ts`
 - [ ] Resumo em `jogos/cadastro.ts`, usado no quadradinho e na página: três frases, de 140 a 190 letras. A primeira diz o que se faz; a segunda, o que há no caminho; a terceira, o que faz pontuar. Só sobre o jogo: aparelho e peso aparecem sozinhos, e na página inicial só quando fogem do comum
 - [ ] `peso` em `jogos/cadastro.ts`: quantos MB baixa na primeira visita. Aparece só na página do jogo. O teste compara com os arquivos montados
+- [ ] `desde`, com o dia da publicação, para o selo Novo; `medio: true`, se o celular simples ficou fora do alvo; e `precisa`, se algo foge do comum em "O que precisa"
 - [ ] Estrelas do dia e missões em `jogos/comum/missoes.ts`, com números tirados de partidas simuladas
 - [ ] Cadastro em `jogos/cadastro.ts`: nome, cor, categoria, metas, textos e onde funciona. O que ninguém testou de verdade fica `em-teste`
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts`. O rodapé não lista jogos
