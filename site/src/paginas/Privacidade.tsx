@@ -28,7 +28,7 @@ export function Privacidade() {
           <li>quanto tempo você jogou no último dia e o limite, se você escolheu um, e a senha do responsável, embaralhada;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. Sai tudo o que está nesta lista e, se você entrou no ranking, também seu nome e seus pontos. Ficam só os outros perfis, o tempo jogado, o limite e a senha dele. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A cópia de reserva é um texto que fica com você: nós não a recebemos. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. Sai tudo o que está nesta lista e, se você entrou no ranking, também seu nome e seus pontos. Ficam só os outros perfis, o tempo jogado, o limite e a senha dele. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
         </> },
         { id: 'conta', titulo: 'Se você entrar com Google', corpo: <>
         <p>Entrar é opcional e fica em <a href="/progresso/">Meu progresso</a>. Você joga tudo sem conta. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>

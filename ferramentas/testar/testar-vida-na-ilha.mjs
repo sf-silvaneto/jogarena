@@ -83,8 +83,8 @@ async function minhaIlha() { // a ilha da pessoa: criar, conversar, menus, guard
   exigir(await p.evaluate(() => Object.values(__jogo.ilha.interno.IT).filter(i => i.id !== 'flowers').filter(i => ('buy' in i && !(i.buy >= 0)) || !(i.p >= 0) || (i.ms && i.c === 'furn' && !(i.buy > 0))).map(i => i.id).join()).then(t => t || null) === null, 'ha item sem preco');
   // jogo salvo estragado: vale a copia
   // Ilha de verdade em arquivo (jogos/comum/mundos.ts): chega igual, e o proprio jogo a abre de volta.
-  const salva = await p.evaluate(() => { __jogo.ilha.guardar(); return localStorage.getItem('vida-na-ilha.ilha'); }), lida = lerMundo(salva); exigir(lida?.mundo === ID && lida.texto === salva, 'a ilha em arquivo sai diferente da salva');
-  await p.setInputFiles('#fileIn', { name: 'ilha.json', mimeType: 'application/json', buffer: Buffer.from(lida.texto) }); await p.getByText('Ilha aberta!').first().waitFor({ state: 'attached', timeout: 10000 }); exigir(await p.evaluate(() => JSON.parse(localStorage.getItem('vida-na-ilha.ilha')).seed) === JSON.parse(salva).seed, 'o jogo nao abriu a ilha do arquivo');
+  const salva = await p.evaluate(() => { __jogo.ilha.guardar(); return localStorage.getItem('vida-na-ilha.ilha'); }), lida = lerMundo(salva); exigir(lida?.mundo === ID && lida.texto === salva, 'a ilha que vai para a conta sai diferente da salva');
+  exigir(await p.locator('#fileIn, [data-a=exp], [data-a=imp]').count() === 0, 'voltaram os botoes de copia em arquivo');
   await p.evaluate(() => { __jogo.ilha.guardar(); __jogo.ilha.fechar(); localStorage.setItem('vida-na-ilha.ilha', '{quebrado'); }); exigir(await p.evaluate(() => { const g = __jogo.ilha.guardada(); return !g || g.nome === 'Duda'; }), 'jogo salvo estragado quebrou'); await fim(); console.log(`ok  ${ID}: a ilha da pessoa`);
 }
 async function telas() {
