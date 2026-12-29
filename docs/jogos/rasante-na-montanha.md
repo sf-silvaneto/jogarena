@@ -97,6 +97,8 @@ As metas do dia (2.800 a 3.400) saíram daí. São estimativas: ainda não houve
 | Celular | 3,0 s | 199 | 9 de 31, 0,1 s parado |
 | Celular simples | 11,2 s | 80 | 9 de 31, 0,0 s parado |
 
+No computador, fica entre 4,8 e 5,2 s: no limite do alvo.
+
 ## Como funciona por dentro
 
 Em `jogos/rasante-na-montanha/src/`:
@@ -117,6 +119,7 @@ Em `jogos/rasante-na-montanha/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: de 6,7 para 3,9 segundos no computador, com os programas de imagem preparados de uma vez |
 | 2026-12-28 | #276 | three.js 0.188: a luz dos flocos e folhas no ar e das plantas ganhou uma cópia que funciona no vértice (`luz-no-vertice.js`) |
 | 2026-12-27 | #228 | Imagem mais nítida no celular (775x1677 em tela de 390x844) e bordas suaves; a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-27 | #203 | Ajuda de direção mais fraca, aviso "Arraste para voar", aros no lugar das pipas e metas refeitas |

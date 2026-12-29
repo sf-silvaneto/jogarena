@@ -74,6 +74,8 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 | Celular | 0,6 s | 240 | 25 de 25, 0,1 s parado |
 | Celular simples | 2,5 s | 231 | 25 de 25, 0,1 s parado |
 
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 ### Montagem

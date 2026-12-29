@@ -86,6 +86,8 @@ As metas do dia (3.500 a 4.000) saíram daí. São estimativas: ainda não houve
 | Celular | 2,3 s | 240 | 0 de 63, 0,0 s parado |
 | Celular simples | 9,2 s | 120 | 0 de 63, 0,0 s parado |
 
+Fora do alvo no computador, por abrir em mais de 5 s. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/do-lago-ao-farol/src/`:

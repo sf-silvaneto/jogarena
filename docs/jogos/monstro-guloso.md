@@ -88,6 +88,8 @@
 | Celular | 0,8 s | 240 | 16 de 16, 0,2 s parado |
 | Celular simples | 1,9 s | 195 | 16 de 16, 0,1 s parado |
 
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/monstro-guloso/src/`:

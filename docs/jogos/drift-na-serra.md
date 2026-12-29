@@ -70,6 +70,8 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 | Celular | 0,9 s | 239 | 19 de 19, 0,3 s parado |
 | Celular simples | 2,3 s | 227 | 19 de 19, 0,1 s parado |
 
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 `ferramentas/montar/construir-drift-na-serra.mjs` monta `jogos/drift-na-serra/` (TypeScript e three.js do npm) com o Vite, em `public/jogar/drift-na-serra/`, fora do Git. Com `--dev`, sai em `jogos/drift-na-serra/teste/`, com os atalhos `__serra` usados nos testes.

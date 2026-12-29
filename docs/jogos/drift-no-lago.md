@@ -68,6 +68,8 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 | --- | --- | --- | --- |
 | Computador | 12,4 s | 125 | 46 de 205, 2,0 s parado |
 
+Fora do alvo no computador: é o jogo com mais programas e modelos. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 É o Fuji Drift (MIT, commit `aca04c3`) com telas novas. `ferramentas/montar/construir-drift-no-lago.mjs` monta `jogos/drift-no-lago/` em `public/jogar/drift-no-lago/`, fora do Git. Com `--dev`, sai em `jogos/drift-no-lago/teste/`, com os atalhos `__lago`.

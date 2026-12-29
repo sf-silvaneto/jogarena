@@ -94,6 +94,8 @@ As metas do dia (3.200 a 3.900) saíram daí. São estimativas: ainda não houve
 | Celular | 3,9 s | 240 | 8 de 41, 0,5 s parado |
 | Celular simples | 13,5 s | 98 | 8 de 41, 0,4 s parado |
 
+Fora do alvo no computador, por pouco. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/bike-na-ladeira/src/`:

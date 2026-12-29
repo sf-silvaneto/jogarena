@@ -112,6 +112,8 @@ O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até
 | Celular | 0,5 s | 240 | 17 de 17, 0,0 s parado |
 | Celular simples | 1,7 s | 59 | 18 de 18, 0,1 s parado |
 
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/resgate-no-temporal/src/`:

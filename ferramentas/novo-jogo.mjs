@@ -48,7 +48,7 @@ function criar(id, nome) {
   }
   // A ficha pode ter nascido na fase 0: nesse caso, fica como esta.
   const ficha = `docs/jogos/${id}.md`, tinha = existsSync(join(raiz, ficha));
-  if (!tinha) writeFileSync(join(raiz, ficha), readFileSync(join(raiz, 'docs/jogos/_modelo.md'), 'utf8').replace('# Nome do jogo', `# ${nome}`).replace(/^> Copie.*\r?\n\r?\n/m, '').replace('/jogar/<id>/', `/jogar/${id}/`).replace('Fase atual, de', 'Em construção, na fase 0 de'));
+  if (!tinha) writeFileSync(join(raiz, ficha), readFileSync(join(raiz, 'docs/jogos/_modelo.md'), 'utf8').replace('# Nome do jogo', `# ${nome}`).replace(/^> Copie.*\r?\n\r?\n/m, '').replaceAll('<id>', id).replace('Fase atual, de', 'Em construção, na fase 0 de'));
   console.log(`Pronto: ${nome} (${id}) esta em construcao, com um jogo de exemplo que ja roda.
 
   jogos/${id}/src/partida.ts     as regras: comece por aqui

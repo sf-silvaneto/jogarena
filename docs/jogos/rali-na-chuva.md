@@ -114,5 +114,6 @@ Em `jogos/rali-na-chuva/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: de 3,2 para 2,9 segundos no computador, com os programas de imagem preparados de uma vez |
 | 2026-12-28 | #276 | three.js 0.188; com o celular deitado, o aviso do meio da tela não encosta mais na nota da curva |
 | 2026-12-27 | #242 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

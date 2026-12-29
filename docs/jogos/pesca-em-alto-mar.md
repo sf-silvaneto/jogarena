@@ -78,6 +78,8 @@
 | --- | --- | --- | --- |
 | Computador | 19,2 s | 131 | 0 de 0, 0,0 s parado |
 
+Fora do alvo: é o que mais demora para abrir. Usa WebGPU, e a ferramenta não conta os programas dele. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/pesca-em-alto-mar/src/`:

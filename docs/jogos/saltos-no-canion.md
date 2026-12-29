@@ -106,4 +106,5 @@ Em `jogos/saltos-no-canion/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: de 4,2 para 3,8 segundos no computador, com os programas de imagem preparados de uma vez |
 | 2026-12-27 | #249 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

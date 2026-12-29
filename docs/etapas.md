@@ -65,7 +65,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] O placar de Desenhe e Corra não some mais sem aviso (#286)
 - [x] A chave da pausa desliga a tela cheia ligada com F11 (#284)
 - [x] O volume de Desenhe e Corra vale durante a corrida, e a chave Tela cheia percebe o F11 (#282)
-- [ ] Jogos mais leves sem mudar nada neles: tempo de abertura e fluidez, do mais pesado ao mais leve
+- [x] Oito jogos abrem mais rápido, e todo jogo novo é medido e otimizado antes de entrar (#281)
+- [ ] Jogos mais leves sem mudar nada neles, os próximos: Pesca em Alto-Mar, Drift no Lago, Do Lago ao Farol, Bike na Ladeira e os quadros de Moto a Mil no celular simples
 - [ ] Escolher com o dono o próximo jogo: acabaram os que já estavam liberados
 - [ ] Surfe, ladeira e jet ski originais, feitos do zero: as referências não têm licença
 - [ ] Ideias da análise do site: dois jogadores, limite por jogo ou dia da semana, histórico do ranking, vídeos e Libras

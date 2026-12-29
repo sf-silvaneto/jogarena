@@ -49,7 +49,7 @@ Faça uma coisa por vez e meça depois de cada uma. O que não deu ganho sai.
 
 ## O que já rendeu
 
-Segundos até dar para jogar, no computador, em 2026-12-29 (#281).
+Segundos até dar para jogar, no computador, em 2026-12-29 (#281). Foram medidos antes desta ferramenta, com outro roteiro: compare uma coluna com a outra, e não com as fichas.
 
 | Jogo | Antes | Depois | O que foi feito |
 | --- | --- | --- | --- |

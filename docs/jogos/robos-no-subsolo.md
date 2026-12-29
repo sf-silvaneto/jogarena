@@ -90,6 +90,8 @@ As metas do dia (4.000 a 6.000) saíram daí. São estimativas: ainda não houve
 | Celular | 0,9 s | 240 | 8 de 22, 0,0 s parado |
 | Celular simples | 4,0 s | 77 | 8 de 22, 0,0 s parado |
 
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/robos-no-subsolo/src/`:

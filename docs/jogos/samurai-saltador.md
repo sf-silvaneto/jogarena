@@ -111,6 +111,7 @@ O teste é `ferramentas/testar/testar-samurai-saltador.mjs`; com números no fim
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: de 1,9 para 1,6 segundos no computador, com os programas de imagem preparados de uma vez |
 | 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844); a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-26 | #183 | Fases 0 a 5 e testes automáticos: o jogo completo. O dono liberou para o site principal |
 | 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: samurai |

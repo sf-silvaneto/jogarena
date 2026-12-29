@@ -88,6 +88,8 @@ O piloto automático completa os 49 trechos sem bater nem perder aro, com prédi
 | Celular | 1,1 s | 186 | 28 de 53, 0,1 s parado |
 | Celular simples | 4,4 s | 81 | 28 de 53, 0,1 s parado |
 
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 Em `jogos/voo-na-costa/src/`:
