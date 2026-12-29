@@ -62,5 +62,8 @@ Segundos até dar para jogar, no computador, em 2026-12-29 (#281). Foram medidos
 | Samurai Saltador | 1,9 | 1,6 | 1 |
 | Moto a Mil, com processador 4 vezes mais lento | 34,1 | 26,4 | 4 e 5 |
 | Pesca em Alto-Mar (#290) | 18,3 | 11,7 | 2: a lista dos programas fica gravada e é pedida logo no começo |
+| Drift no Lago (#291) | 10,6 | 9,5 | A pista é montada durante o download, e cada parte pronta já pede os programas dela |
+| Moto a Mil (#291) | 16,1 | 13,1 | 1, no asfalto sem rivais e na bolha do rival |
+| Moto a Mil, celular simples (#291) | 27,7 | 20,7 | Os mesmos, e de 11 para 18 quadros por segundo: árvores e sombras das motos em um desenho só, e reflexos que se revezam |
 
 Não rendeu: adiantar também a junção final das nuvens do Duelo; dividir o terreno da Pesca entre vários núcleos (0,6 s em 12, e muito código a mais).

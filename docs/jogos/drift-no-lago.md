@@ -66,9 +66,9 @@ Em parte. O nome, os textos e as telas são nossos; o cenário e o carro são os
 
 | Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
-| Computador | 12,4 s | 125 | 46 de 205, 2,0 s parado |
+| Computador | 9,8 s | 173 | 25 de 205, 0,7 s parado |
 
-Fora do alvo no computador: é o jogo com mais programas e modelos. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+Fora do alvo no computador: é o jogo com mais programas e modelos. A medida é com os arquivos já no computador. Na primeira visita o ganho é maior, porque a pista é montada durante o download, e não depois dele.
 
 ## Como funciona por dentro
 
@@ -79,6 +79,8 @@ Fora do alvo no computador: é o jogo com mais programas e modelos. Segue na fil
 | `src/inicio.ts` | Aviso no celular, mapa, download da pista e erros |
 | `src/jogo.ts` | Corrida, pausa, resultado, câmera e ajuste de resolução |
 | `src/replay.ts` | Grava a volta em comandos, refaz a física para mostrar qualquer instante, e a câmera da pista |
+| `src/world.ts` | Monta a pista em partes. Cada parte pronta já pede os programas de imagem dela, e o carro, os barcos e as texturas chegam ao mesmo tempo |
+| `src/imagens.worker.ts` | Abre as texturas do chão fora da página, para não travar a montagem |
 | `src/controle.ts`, `src/telas.ts` | Controle nas telas e peças usadas por mais de um arquivo do jogo |
 | `src/` (o resto) | Mundo, física e efeitos do original |
 | `assets/` | Modelos e texturas do original. O cenário está em AVIF, refeito das originais por `ferramentas/imagens/comprimir-imagens-drift-no-lago.py`, e os modelos vão ao ar em gzip |
@@ -96,6 +98,7 @@ Fora do alvo no computador: é o jogo com mais programas e modelos. Segue na fil
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #291 | A pista é montada enquanto o resto baixa, e a barra soma as duas coisas. Imagem idêntica |
 | 2026-12-26 | #156 | Aviso antes de baixar sem placa de vídeo, Cancelar e o peso na tela de carga, menos movimento pelo site. Pasta e endereço com o nome atual |
 | 2026-12-26 | #156 | Aviso em desafio de outro dia, regras da volta e computadores que podem não abrir na página |
 | 2026-12-26 | #134 | Primeira visita baixa cerca de 60 MB, e não 90 |

@@ -5,7 +5,7 @@ import { smooth, point, heading } from './track.js'
 
 import {slip,ridingPose,GRID_TIME,HELMET_AT,onGridCamera} from './race.js'
 import {visibility} from './horizon.js'
-import {canopies} from './trees.js'
+import {plantar} from './trees.js'
 import {screenGlass,residue} from './cowling.js'
 import {bikeShadows,cockpitShadow,medirSombras,riderLights} from './contact.js'
 import {probeRange,sunFilter,cloudLight,survey,lightCourse} from './daylight.js'
@@ -63,14 +63,15 @@ export function captureFaces(renderer,scene,probe,reset,stride=2){
 export function exteriorProbe(probe,shifts){
   const origins=shifts.map(()=>new T.Vector3())
   let previous=-Infinity
-  return (renderer,scene,eye,time,dt)=>{
+  // Da Jogarena: `reveza` e a vez deste reflexo quando o aparelho esta lento: 1 desenha, -1 espera o proximo quadro, 0 nao ha revezamento.
+  return (renderer,scene,eye,time,dt,reveza=0)=>{
     const distance=eye.distanceToSquared(probe.position)
-    if(dt<=0||time<previous||time-previous>.15||distance>7**2){
+    if(dt<=0||time<previous||time-previous>(reveza?.35:.15)||distance>(reveza?21:7)**2){
       probe.position.copy(eye)
       captureFaces(renderer,scene,probe,true)
       for(const p of origins)p.copy(eye)
       previous=time
-    }else if(distance>.13**2||time-previous>=.046){
+    }else if(reveza>=0&&(distance>.13**2||time-previous>=.046)){
       probe.position.copy(eye)
       origins[probe.userData.nextFace??0].copy(eye)
       captureFaces(renderer,scene,probe,false,origins.length)
@@ -124,7 +125,6 @@ export function cameraRig(canvas,maps) {
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
   const scene = new T.Scene()
-  const trees=canopies(scene)
   scene.fog = new T.FogExp2(0xadc8e7,.00068)
   const camera = new T.PerspectiveCamera(61,1,.046,6200)
   // Window panes sample the moving environment probe. Keep them out
@@ -730,6 +730,9 @@ export function cameraRig(canvas,maps) {
     renderer.setRenderTarget(target)
     renderer.compile(scene,camera)
     renderer.compile(visor,camera)
+    // A bolha do primeiro rival so entra na cena do vidro no primeiro quadro.
+    const bolha=scene.getObjectByName('rivalScreen')
+    if(bolha)renderer.compile(bolha,camera,visor)
     for(const passe of [sceneryShade,bikeShade,highlights,meter,halo,film])renderer.compile(passe,screen)
     renderer.setRenderTarget(null)
     renderer.compile(develop,screen)
@@ -799,8 +802,17 @@ export function cameraRig(canvas,maps) {
     }
     ahead.set(Math.sin(a),(b.vy+b.heaveV)/Math.max(1,b.v),-Math.cos(a)).normalize()
   }
+  // Da Jogarena: em aparelho lento, todos os reflexos e a sombra do sol venciam o prazo juntos, em todo quadro. Um quadro cuida do reflexo
+  // da estrada, e o seguinte, da sombra do sol e dos reflexos das motos. Cada um segue no ritmo que tinha, e o quadro fica mais leve.
+  let demora=0,lento=false,vez=false
+  function ritmo(ms){
+    demora=ms?demora?demora+.08*(Math.min(ms,150)-demora):ms:0
+    lento=demora>(lento?21:26)
+  }
   function render(race,mark) {
     mark?.('camera')
+    vez=!vez
+    const espera=lento&&vez
     const b=race.player,exterior=!!onGridCamera(race)
     pane.material.uniforms.grime.value=residue(11,b.struck>=.5)
     sky.position.copy(camera.position)
@@ -839,6 +851,7 @@ export function cameraRig(canvas,maps) {
       revision=world.userData.revision
       lightCourse(world)
       cull=visibility(world)
+      plantar(world)
     }
     daylight(world,camera.position,dt,mark)
     mark?.('visibility')
@@ -856,7 +869,7 @@ export function cameraRig(canvas,maps) {
     mark?.('sun')
     renderer.shadowMap.autoUpdate=false
     const sunInterval=.067+.029*smooth(19,41,b.v)
-    if(dt<=0||race.elapsed-lastSun>=sunInterval||race.elapsed<lastSun||sunView.aspect!==camera.aspect||
+    if(dt<=0||race.elapsed-lastSun>=sunInterval&&!espera||race.elapsed<lastSun||sunView.aspect!==camera.aspect||
       !shadowsCover(sun.shadow,camera)){
       // Centre the capture on the next few metres of travel. Move its
       // depth range towards the road without shifting the sun's texels.
@@ -884,13 +897,11 @@ export function cameraRig(canvas,maps) {
     pack.visible=false
     mark?.('world cube')
     probeRange.value=true
-    capture(renderer,scene,camera.position,race.elapsed,dt)
+    capture(renderer,scene,camera.position,race.elapsed,dt,lento?espera?1:-1:0)
     probeRange.value=false
     mark?.('scenery')
-    trees.begin(world,camera)
     renderer.setRenderTarget(target)
     renderer.render(scene,camera)
-    trees.end()
     mark?.('air and shade')
     renderer.setRenderTarget(exposed)
     sunAtlas.value=sun.shadow.map.depthTexture
@@ -913,7 +924,7 @@ export function cameraRig(canvas,maps) {
     // The stem and the controls travel together. Reproject from the
     // current mount between captures, refreshing immediately after a seek.
     const stemInterval=1/(22+20*smooth(.025,.35,Math.abs(b.rollRate)+Math.abs(b.postureV)))
-    if(!exterior&&(dt<=0||race.elapsed-lastStem>=stemInterval||race.elapsed<lastStem)){
+    if(!exterior&&(dt<=0||race.elapsed-lastStem>=stemInterval&&!espera||race.elapsed<lastStem)){
       captureFaces(renderer,scene,stemProbe,dt<=0||dt>.15||race.elapsed<lastStem)
       lastStem=race.elapsed
     }
@@ -937,7 +948,7 @@ export function cameraRig(canvas,maps) {
       // reflection has higher priority than a few pixels down the road.
       const age=race.elapsed-f.last
       const score=age/(.018+.0028*f.distance*f.distance)
-      if(score>priority&&score>=1){due=f;priority=score}
+      if(!espera&&score>priority&&score>=1){due=f;priority=score}
     }
     // The corner of a 90° cube face reaches sqrt(3) times the far
     // distance. Reject whole machines beyond that plus their bounds
@@ -1021,5 +1032,5 @@ export function cameraRig(canvas,maps) {
     renderer.setRenderTarget(null)
     renderer.render(develop,screen)
   }
-  return {renderer,scene,camera,bike,adiantar,compile,aim,render,moving,resize}
+  return {renderer,scene,camera,bike,adiantar,compile,aim,render,ritmo,moving,resize}
 }

@@ -555,7 +555,7 @@ function asphalt(maps) {
       }
       `)
   }
-  return {mat,track,roadMaterial}
+  return {mat,solo,track,roadMaterial}
 }
 
 const turfShader=`
@@ -619,7 +619,7 @@ function roadside(section,heights,side,from,to){
 
 export function landscape(maps,cover){
   const clock={value:0}
-  const {mat:road,track,roadMaterial}=asphalt(maps)
+  const {mat:road,solo,track,roadMaterial}=asphalt(maps)
   const turf=new T.MeshLambertMaterial({map:maps.field,vertexColors:true,side:T.DoubleSide})
   turf.userData.earlyDepth=true
   turf.onBeforeCompile=shader=>{
@@ -686,7 +686,7 @@ export function landscape(maps,cover){
       normal=normalize(mix(normal,planeN,.22*face)+u*detailN.x+w*detailN.y);
     `)
   }
-  return {road,turf,roadMaterial,update(race,contacts){clock.value=race.elapsed;track(race,contacts)}}
+  return {road,solo,turf,roadMaterial,update(race,contacts){clock.value=race.elapsed;track(race,contacts)}}
 }
 
 export function roadSurface(section,heights,from,to){

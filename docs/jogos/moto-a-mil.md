@@ -78,11 +78,11 @@
 
 | Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
-| Computador | 16,1 s | 56 | 31 de 110, 3,2 s parado |
-| Celular | 7,9 s | 75 | 29 de 108, 0,3 s parado |
-| Celular simples | 27,7 s | 11 | 29 de 108, 0,3 s parado |
+| Computador | 13,1 s | 68 | 29 de 112, 0,9 s parado |
+| Celular | 7,1 s | 111 | 27 de 110, 0,1 s parado |
+| Celular simples | 20,7 s | 18 | 27 de 110, 0,1 s parado |
 
-Fora do alvo nos três casos: o peso está no processador, que monta a estrada e os pilotos. No celular simples, os quadros são o maior problema. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+Fora do alvo na abertura e no celular simples: o peso está no processador, que monta a estrada e os pilotos e desenha a cena, os reflexos e as sombras a cada quadro. Os 18 quadros do celular simples são na largada, com os três rivais perto; na pista livre são perto de 28. Antes da #291 eram 11. Ir além disso pede mudar a imagem.
 
 ## Como funciona por dentro
 
@@ -97,6 +97,8 @@ Em `jogos/moto-a-mil/src/`:
 | `jogo.css` | As telas e o painel |
 | `estrada/` | O jogo do original: estrada, relevo, vilas, motos, física, rivais, imagem e sons |
 
+- **Menos desenhos por quadro:** `Arvoredo`, em `estrada/trees.js`, desenha todas as árvores de um material de uma vez, e `estrada/silhueta.js` faz o mesmo com a sombra de cada moto. As árvores não ficam na cena: estão em `userData.arvores` de cada trecho, e `courseSurfaces` junta as duas coisas.
+- **Aparelho lento:** `ritmo`, em `estrada/render.js`, faz os reflexos e a sombra do sol se revezarem quando o jogo passa de 26 milésimos por quadro. Cada um continua no ritmo que tinha. Em aparelho que acompanha, nada muda.
 - **Memória no celular:** `peso`, em `estrada/arquivos.js`, liga a versão leve. `soltar` e `soltarImagem`, em `estrada/geometry.js`, tiram da memória o que já está na placa. Use só no que ninguém lê depois.
 - **Segurança:** `public/_headers` libera WebAssembly só para este jogo, usado para simplificar as peças das motos. Onde o navegador recusa, o jogo abre com as peças inteiras.
 - **Fotos:** `npm run construir:teste` e depois `fotos-moto-a-mil.mjs`, `artes.mjs`, `trailers.mjs`, `cenas-conquistas.mjs` e `miniaturas.mjs`, em `ferramentas/imagens/`. Precisa de placa de vídeo.
@@ -106,6 +108,7 @@ Em `jogos/moto-a-mil/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #291 | Mais fluido e abre antes, com a mesma imagem: em celular simples simulado, de 11 para 18 quadros por segundo e de 28 para 21 segundos |
 | 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: em celular simples simulado, de 34 para 26 segundos. Peças iguais são feitas uma vez só, e o relevo é calculado à parte |
 | 2026-12-28 | #279 | Bem mais nítido no celular: até 1 milhão de pontos na tela, bordas suaves e texturas maiores no que passa perto |
 | 2026-12-28 | #270 | Bem menos memória no celular, onde a página fechava sozinha |

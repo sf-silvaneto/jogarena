@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {color,vec,TAU} from './geometry.js'
+import {color,vec,TAU,soltar} from './geometry.js'
 import {rng,mix} from './track.js'
 import {courseSurfaces} from './culling.js'
 
@@ -172,72 +172,134 @@ export function tree(wood,leaves,p,h,broad=false,wind=0,pruned=true){
   return {trunk,rings,counts}
 }
 
-// Shared geometry can appear in many views and at different scales in
-// one frame. Select the prefix at draw time, after frustum culling.
-export function branchRange(renderer,scene,camera,g){
-  const scale=Math.max(this.scale.x,this.scale.y,this.scale.z)
+// How many indices of a trunk to draw. The twigs come last, so a shorter
+// draw leaves out the ones thinner than a pixel in this particular view.
+function limbs(renderer,camera,tree){
+  const {scale,position,userData,geometry}=tree
+  const size=Math.max(scale.x,scale.y,scale.z)
   const near=camera.isPerspectiveCamera?
-    Math.max(0,eye.setFromMatrixPosition(camera.matrixWorld).distanceTo(this.position)-this.userData.extent):1
+    Math.max(0,eye.setFromMatrixPosition(camera.matrixWorld).distanceTo(position)-userData.extent):1
   const height=renderer.getRenderTarget()?.height??renderer.domElement.height
-  const cmPerPixel=200*near/(height*Math.abs(camera.projectionMatrix.elements[5])*scale)
-  const counts=g.userData.branches
-  g.setDrawRange(0,counts[Math.min(counts.length-1,Math.floor(.61*cmPerPixel))])
+  const cmPerPixel=200*near/(height*Math.abs(camera.projectionMatrix.elements[5])*size)
+  const counts=geometry.userData.branches
+  return counts[Math.min(counts.length-1,Math.floor(.61*cmPerPixel))]
 }
 
-// Test each crown against the helmet view, then send matching leaf
-// meshes in one draw. Keep the original placements for reflections,
-// dynamic shadows and the static lighting survey.
-export function canopies(scene){
-  const group=new T.Group(),pool=new Map(),sources=[]
-  const frustum=new T.Frustum(),view=new T.Matrix4()
-  scene.add(group)
-  group.visible=false
-  function add(tree){
-    const g=tree.geometry
-    let mesh=pool.get(g)
-    if(!mesh||mesh.count===mesh.instanceMatrix.count){
-      const previous=mesh
-      mesh=new T.InstancedMesh(g,tree.material,previous?previous.count*2:32)
-      mesh.instanceMatrix.setUsage(T.StreamDrawUsage)
-      mesh.receiveShadow=tree.receiveShadow
-      mesh.frustumCulled=false
-      mesh.boundingSphere=new T.Sphere()
-      mesh.count=previous?.count??0
-      if(previous){
-        mesh.instanceMatrix.array.set(previous.instanceMatrix.array)
-        group.remove(previous)
-        previous.dispose()
-      }
-      pool.set(g,mesh)
-      group.add(mesh)
+// Da Jogarena: todas as arvores de um material em um desenho so, em cada passagem. Antes cada arvore era um desenho, e em um quadro
+// eram centenas: na tela, nas seis faces do reflexo e nas duas sombras do sol. Os modelos dividem um buffer, e a placa recebe a lista
+// do que desenhar (WEBGL_multi_draw; sem ele, o three.js faz um desenho por arvore, como antes). Quem aparece em cada vista, e com
+// quantos galhos, continua sendo decidido arvore por arvore. Os objetos das arvores ficam fora da cena e so guardam lugar e limites.
+class Arvoredo extends T.Mesh{
+  constructor(material,modelos){
+    const g=new T.BufferGeometry()
+    const vertices=modelos.reduce((n,m)=>n+m.attributes.position.count,0),indices=modelos.reduce((n,m)=>n+m.index.count,0)
+    for(const nome in modelos[0].attributes){
+      const n=modelos[0].attributes[nome].itemSize
+      g.setAttribute(nome,new T.BufferAttribute(new Float32Array(vertices*n),n))
     }
-    // Frustum tests already ran per placement. Three only uses this
-    // centre to sort opaque draws against the other scenery.
-    if(!mesh.count)mesh.boundingSphere.center.copy(tree.position)
-    mesh.setMatrixAt(mesh.count++,tree.matrixWorld)
-  }
-  return {
-    begin(world,camera){
-      camera.updateMatrixWorld()
-      frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
-      for(const mesh of group.children)mesh.count=0
-      for(const tree of courseSurfaces(world)){
-        const g=tree.geometry
-        if(!tree.visible||!g.userData.shared||g.userData.branches)continue
-        sources.push(tree)
-        tree.visible=false
-        if(camera.layers.test(tree.layers)&&tree.intersectsFrustum(frustum))add(tree)
-      }
-      for(const mesh of group.children){
-        mesh.visible=mesh.count>0
-        if(mesh.visible)mesh.instanceMatrix.needsUpdate=true
-      }
-      group.visible=true
-    },
-    end(){
-      group.visible=false
-      for(const tree of sources)tree.visible=true
-      sources.length=0
+    g.setIndex(new T.BufferAttribute(new Uint32Array(indices),1))
+    let v=0,i=0
+    for(const m of modelos){
+      m.computeBoundingBox()
+      m.computeBoundingSphere()
+      for(const nome in g.attributes)g.attributes[nome].array.set(m.attributes[nome].array,v*g.attributes[nome].itemSize)
+      const de=m.index.array
+      for(let k=0;k<de.length;k++)g.index.array[i+k]=de[k]+v
+      m.userData.inicio=i
+      m.userData.quantos=de.length
+      v+=m.attributes.position.count
+      i+=de.length
     }
+    // Cada modelo passa a ser um trecho do buffer comum. O levantamento da luz ainda desenha arvore por arvore.
+    for(const m of modelos){
+      m.dispose()
+      for(const nome in g.attributes)m.setAttribute(nome,g.attributes[nome])
+      m.setIndex(g.index)
+      m.setDrawRange(m.userData.inicio,m.userData.quantos)
+    }
+    for(const nome in g.attributes)soltar(g.attributes[nome])
+    soltar(g.index)
+    g.boundingSphere=new T.Sphere()
+    g.boundingBox=new T.Box3()
+    g.userData.shared=true
+    super(g,material)
+    this.isBatchedMesh=true
+    this.userData.lote=true
+    this.modelos=new Set(modelos)
+    this.arvores=[]
+    this.vistas=[]
+    this.cabem=0
+    this._multiDrawInstances=this._colorsTexture=null
+    this._multiDrawCount=0
+    this._multiDrawBytesPerElement=4
+    this.caber(256)
+    this.castShadow=this.receiveShadow=true
+    this.layers.enable(4)
+    this.matrixAutoUpdate=false
   }
+  caber(n){
+    if(n<=this.cabem)return
+    this.cabem=Math.ceil(n/64)*64
+    this._matricesTexture?.dispose()
+    this._indirectTexture?.dispose()
+    this._matricesTexture=new T.DataTexture(new Float32Array(this.cabem*16),256,this.cabem/64,T.RGBAFormat,T.FloatType)
+    this._indirectTexture=new T.DataTexture(new Uint32Array(this.cabem),64,this.cabem/64,T.RedIntegerFormat,T.UnsignedIntType)
+    this._multiDrawStarts=new Int32Array(this.cabem)
+    this._multiDrawCounts=new Int32Array(this.cabem)
+  }
+  /** As arvores dos trechos carregados agora. */
+  plantar(todas){
+    this.arvores=todas.filter(a=>this.modelos.has(a.geometry))
+    this.caber(this.arvores.length)
+    this.arvores.forEach((a,i)=>{
+      a.userData.lugar=i
+      a.matrixWorld.toArray(this._matricesTexture.image.data,i*16)
+    })
+    this._matricesTexture.needsUpdate=true
+  }
+  // Chamada uma vez em cada vista, logo antes de ela ser desenhada.
+  intersectsFrustum(f){
+    this.vistas.length=0
+    for(const a of this.arvores)if(a.visible&&a.intersectsFrustum(f))this.vistas.push(a)
+    return this.vistas.length>0
+  }
+  listar(renderer,camera,camadas){
+    const lugar=this._indirectTexture.image.data
+    let n=0
+    for(const a of this.vistas){
+      if(camadas&&!a.layers.test(camadas))continue
+      const {inicio,quantos,branches}=a.geometry.userData
+      this._multiDrawStarts[n]=4*inicio
+      this._multiDrawCounts[n]=branches?limbs(renderer,camera,a):quantos
+      lugar[n++]=a.userData.lugar
+    }
+    this._multiDrawCount=n
+    this._indirectTexture.needsUpdate=true
+  }
+  onBeforeRender(renderer,scene,camera){
+    // As de perto primeiro: elas tapam as de tras, e a placa pinta menos pontos a toa.
+    eye.setFromMatrixPosition(camera.matrixWorld)
+    for(const a of this.vistas)a.userData.longe=eye.distanceToSquared(a.position)
+    this.vistas.sort((a,b)=>a.userData.longe-b.userData.longe)
+    this.listar(renderer,camera,camera.layers)
+  }
+  onBeforeShadow(renderer,object,view,light){
+    this.listar(renderer,light,null)
+  }
+}
+
+/** Um arvoredo para cada material dos modelos. */
+export function arvoredos(models){
+  const por=new Map()
+  for(const {material,geometry} of models.flat()){
+    if(!por.has(material))por.set(material,[])
+    por.get(material).push(geometry)
+  }
+  return Array.from(por,([material,modelos])=>new Arvoredo(material,modelos))
+}
+
+/** Depois de `visibility`, que calcula o lugar de cada arvore. */
+export function plantar(world){
+  const arvores=courseSurfaces(world).filter(o=>o.geometry.userData.shared)
+  for(const o of world.children)if(o.userData.lote)o.plantar(arvores)
 }

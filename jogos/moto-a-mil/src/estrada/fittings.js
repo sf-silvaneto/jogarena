@@ -4,6 +4,7 @@ import {MeshoptSimplifier} from 'three/addons/libs/meshopt_simplifier.module.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clipRange} from './culling.js'
 import {fittings} from './model.js'
+import {silhueta} from './silhueta.js'
 
 // One texel in the exterior rider atlas covers at least 1.32 mm. Weld
 // coincident finish seams and limit the silhouette error to 0.25 mm.
@@ -145,6 +146,7 @@ export async function distantFittings(root,lighting,cache=new Map()){
     near.push(...parts)
     far.push(assembly)
   })
+  const sombra=silhueta(root,g=>levels.get(g)??g)
   // Keep the current detail through small head and suspension movements.
   let distant=false
   return pixels=>{
@@ -160,5 +162,6 @@ export async function distantFittings(root,lighting,cache=new Map()){
       else assembly.layers.disable(0)
     }
     for(const {part,full,low} of surfaces)part.geometry=distant?low:full
+    sombra?.(distant)
   }
 }
