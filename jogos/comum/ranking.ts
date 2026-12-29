@@ -1,6 +1,7 @@
 // Oferta de entrar no ranking do dia, na tela de resultado do Drift na Serra, do Drift no Lago e do Resgate no Temporal. O Defenda o Fogo tem a sua (64-ranking.js).
 // So conversa com o servidor nas partidas do desafio de hoje, e so mostra a pontuacao de quem tocar em entrar.
-import { conviteDoRanking, diaDeHoje, lerValor, type Jogo } from './album.ts'
+import { conviteDoRanking, desafioDe, diaDeHoje, lerValor, type Jogo } from './album.ts'
+import { contarFim } from './contar.ts'
 import './ranking.css'
 
 interface Lugar { posicao: number; total: number; pontos: number }
@@ -78,7 +79,7 @@ export function criarRanking(jogo: Exclude<Jogo, 'defenda-o-fogo'>, depoisDe: HT
       }).catch(() => {})
     },
     oferecer(n: number) {
-      pontos = n; noFim = true; mostrar()
+      pontos = n; noFim = true; mostrar(); contarFim(doDia && n >= desafioDe(jogo, diaDeHoje()).meta)
       // O convite do WhatsApp e so do desafio de hoje. A pista desenhada em Desenhe e Corra e a excecao: o convite e o jeito de mostrar a pista a um amigo.
       const convite = document.getElementById('desafiar'); if (convite && jogo !== 'desenhe-e-corra' && !doDia) convite.hidden = true
     },

@@ -43,6 +43,7 @@ const TEMPO = (() => {
     return fim;
   };
   T.acabou = acabou;
+  T.jogou = () => hoje().s + soma;
   T.init = () => {
     $('mais-tempo').addEventListener('click', () => { guardar(); const h = hoje(); gravar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); aviso = false; mostrar(); G.paused = false; });
     $('recomecar').addEventListener('click', () => {

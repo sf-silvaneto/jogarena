@@ -4932,11 +4932,17 @@ const RANK = (() => {
   }
   const enviar = (rota, corpo) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, corpo: await r.json() }));
   const T = {};
-  let ultima = -Infinity;
+  let ultima = -Infinity, valendo = false, desde = 0;
   /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/comum/contar.ts. */
   T.contar = () => {
+    valendo = false;
     if (!location.protocol.startsWith('http') || performance.now() - ultima < 60000) return;
-    ultima = performance.now(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
+    ultima = performance.now(); valendo = true; desde = TEMPO.jogou(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
+  };
+  /** Na tela de resultado, para o painel do dono: o tempo jogado e se venceu o desafio. Igual a contarFim, em jogos/comum/contar.ts. */
+  const contarFim = r => {
+    if (!valendo) return;
+    valendo = false; enviar('jogadas', { jogo: 'defenda-o-fogo', fim: true, segundos: Math.max(0, Math.round(TEMPO.jogou() - desde)), venceu: G.doDia && r.onda >= ALBUM.desafioDe('defenda-o-fogo', r.semente).meta }).catch(() => {});
   };
   T.comecar = () => {
     const esta = ++vez; partida = null;
@@ -4950,6 +4956,7 @@ const RANK = (() => {
   };
   const aviso = t => { $('rk-aviso').textContent = t; };
   T.oferecer = r => {
+    contarFim(r);
     onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
     $('rk-escolha').hidden = false; $('rk-ver').hidden = $('rk-chamar').hidden = true; aviso('');
   };
@@ -5027,6 +5034,7 @@ const TEMPO = (() => {
     return fim;
   };
   T.acabou = acabou;
+  T.jogou = () => hoje().s + soma;
   T.init = () => {
     $('mais-tempo').addEventListener('click', () => { guardar(); const h = hoje(); gravar(h.s, h.x + EXTRA + Math.max(0, Math.ceil(h.s / 60) - limite())); aviso = false; mostrar(); G.paused = false; });
     $('recomecar').addEventListener('click', () => {
@@ -6658,6 +6666,7 @@ const ERRO = (() => {
 // Rede de seguranca: um erro que se repete a cada quadro congelaria o jogo sem explicar nada.
 // O Defenda o Fogo recebe este arquivo pela montagem (construir-defenda-o-fogo.mjs); por isso, sem import aqui.
 
+let primeiro         ;
 /** Um erro solto passa, e o jogo segue. Dez, com menos de 2 segundos entre um e outro, param a partida. */
 function protegerQuadro(quadro                         , falhar            )                          {
   let erros = 0, ultimo = 0, parou = false;
@@ -6665,7 +6674,7 @@ function protegerQuadro(quadro                         , falhar            )    
     if (parou) return;
     if (erros && agora - ultimo > 2000) erros = 0;
     try { quadro(agora); } catch (e) {
-      if (!erros) console.error(e);
+      if (!erros) { console.error(e); primeiro = e; }
       ultimo = agora;
       if (++erros >= 10) { parou = true; falhar(); }
     }
@@ -6675,6 +6684,8 @@ function protegerQuadro(quadro                         , falhar            )    
 /** Guarda o que der e mostra as duas saidas. Nada aqui pode depender do jogo, que ja quebrou. */
 function pararComAviso(motivo                  , guardar            )       {
   if (document.getElementById('deu-erro')) return;
+  // public/estado.js conta a parada para o painel do dono.
+  window.dispatchEvent(new CustomEvent('jogarena:erro', { detail: { tipo: motivo === 'video' ? 'video' : 'parou', erro: primeiro } }));
   let guardou = true;
   try { guardar(); } catch (e) { guardou = false; console.error(e); }
   const caixa = document.createElement('section'); caixa.id = 'deu-erro'; caixa.setAttribute('role', 'alert');
@@ -6708,7 +6719,7 @@ function quadro(now) {
   _desenho = now;
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
-  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
+  if (_abrindo && R.fade > .5) { _abrindo = false; document.documentElement.setAttribute('data-abriu', ''); const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
   if (R.degraus) R.degraus.quadro(document.hidden || G.paused || G.demo ? 0 : raw * 1000);
   if (document.hidden || raw > .25 || G.paused || G.demo) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;

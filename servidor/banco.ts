@@ -81,6 +81,16 @@ const tabelas = [
   `CREATE TABLE IF NOT EXISTS barrados (nome TEXT PRIMARY KEY) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS presentes (id TEXT PRIMARY KEY, jogador TEXT NOT NULL, carta TEXT NOT NULL, recado TEXT NOT NULL, quando INTEGER NOT NULL) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS presentes_quando ON presentes (quando)`,
+  // Apelido que contém uma destas não entra no ranking.
+  `CREATE TABLE IF NOT EXISTS palavras (palavra TEXT PRIMARY KEY) WITHOUT ROWID`,
+  // Só somas, sem ligação com quem visitou ou jogou. O que é cada tipo está em contagem.ts.
+  `CREATE TABLE IF NOT EXISTS contagens (tipo TEXT NOT NULL, quando INTEGER NOT NULL, item TEXT NOT NULL, vezes INTEGER NOT NULL, PRIMARY KEY (tipo, quando, item)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS erros (
+    dia INTEGER NOT NULL, pagina TEXT NOT NULL, tipo TEXT NOT NULL, detalhe TEXT NOT NULL, aparelho TEXT NOT NULL, vezes INTEGER NOT NULL, ultima INTEGER NOT NULL, PRIMARY KEY (dia, pagina, tipo, detalhe, aparelho)
+  ) WITHOUT ROWID`,
+  // O que o dono fez no painel. "desfazer" é a lista de ações que volta ao que era; "jogador" está ali para a linha sair junto com a pessoa.
+  `CREATE TABLE IF NOT EXISTS historico (id INTEGER PRIMARY KEY, quando INTEGER NOT NULL, frase TEXT NOT NULL, desfazer TEXT, desfeito INTEGER NOT NULL DEFAULT 0, jogador TEXT NOT NULL DEFAULT '')`,
+  `CREATE INDEX IF NOT EXISTS historico_jogador ON historico (jogador) WHERE jogador <> ''`,
   `CREATE INDEX IF NOT EXISTS resultados_suspeitos ON resultados (dia) WHERE situacao = 'suspeita'`,
   // Contagem por conexão. A chave é embaralhada com o sal do dia, que é apagado no dia seguinte.
   `CREATE TABLE IF NOT EXISTS sais (dia INTEGER PRIMARY KEY, sal TEXT NOT NULL)`,

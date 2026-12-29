@@ -2,11 +2,13 @@
 // chega um número de identificação, sem nome, e-mail nem foto. Guardamos o número embaralhado.
 // A entrada do painel é outra: pede também o e-mail, só para comparar com o do dono, e não o guarda. Volta pelo mesmo endereço, que é o cadastrado no Google.
 import { juntar, limpar, type Progresso } from '../jogos/comum/progresso.ts';
-import type { Banco } from './banco.ts';
+import { lerAjustes } from './ajustes.ts';
+import type { Banco, Consulta } from './banco.ts';
 import { atender, codigoNovo, diaDeHoje, Falha, lerCorpo, limitar, responder, resumo, type Contexto } from './ranking.ts';
 
-export interface RespostaConta { ligado: boolean; entrou: boolean; progresso?: Progresso }
-const SESSAO = '__Host-jogarena', IDA = '__Host-jogarena-ida', DIAS_DE_SESSAO = 90, HORAS_EM_EMPRESTADO = 4, PAINEL = '__Host-jogarena-painel', HORAS_DE_PAINEL = 12;
+/** "painel" só existe para a conta do dono: quantas denúncias esperam por ele. */
+export interface RespostaConta { ligado: boolean; entrou: boolean; progresso?: Progresso; painel?: number }
+const SESSAO = '__Host-jogarena', IDA = '__Host-jogarena-ida', DIAS_DE_SESSAO = 90, HORAS_EM_EMPRESTADO = 4, PAINEL = '__Host-jogarena-painel', HORAS_DE_PAINEL = 12, APARELHO = '__Host-jogarena-dono';
 const fechada = { ligado: false, entrou: false } satisfies RespostaConta;
 
 /** Sem o prazo, o cookie some quando o navegador fecha. */
@@ -21,11 +23,11 @@ function comBiscoito(r: Response, b: string): Response { r.headers.append('set-c
 const volta = (r: Request) => `${new URL(r.url).origin}/api/conta/volta`;
 const base64url = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-export async function quem(request: Request, banco: Banco, agora: number): Promise<{ conta: string; chave: string } | null> {
+export async function quem(request: Request, banco: Banco, agora: number): Promise<{ conta: string; chave: string; validade: number } | null> {
   const token = lerBiscoito(request, SESSAO);
   if (!/^[0-9a-f]{32}$/.test(token)) return null;
-  const chave = await resumo(`sessao|${token}`), s = await banco.prepare('SELECT conta FROM sessoes WHERE chave = ? AND validade > ?').bind(chave, agora).first<{ conta: string }>();
-  return s && { conta: s.conta, chave };
+  const chave = await resumo(`sessao|${token}`), s = await banco.prepare('SELECT conta, validade FROM sessoes WHERE chave = ? AND validade > ?').bind(chave, agora).first<{ conta: string; validade: number }>();
+  return s && { ...s, chave };
 }
 
 /** "modo" volta junto com a pessoa, no cookie: vazio, "emprestado" ou "painel". */
@@ -37,7 +39,7 @@ async function irAoGoogle({ request, env }: Contexto, banco: Banco, escopo: stri
   return irPara(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, biscoito(IDA, `${estado}.${nonce}.${segredo}.${modo}`, 600));
 }
 export const entrar = atender(fechada, (c, banco) => irAoGoogle(c, banco, 'openid', new URL(c.request.url).searchParams.get('emprestado') === '1' ? 'emprestado' : ''), { chave: 'CONTAS' });
-export const entrarNoPainel = atender(fechada, (c, banco) => irAoGoogle(c, banco, 'openid email', 'painel'), { chave: 'CONTAS' });
+export const entrarNoPainel = atender(fechada, (c, banco) => irAoGoogle(c, banco, 'openid email', 'painel'), { chave: 'PAINEL' });
 
 const emailDoDono = (env: Contexto['env']) => env.DONO_EMAIL?.trim().toLowerCase() ?? '';
 /** O endereço entra na chave: trocar DONO_EMAIL derruba as sessões do dono anterior. */
@@ -48,16 +50,53 @@ export async function ehDono({ request, env }: Contexto, banco: Banco): Promise<
   return !!(await banco.prepare('SELECT 1 AS sim FROM sessoes_do_painel WHERE chave = ? AND validade > ?').bind(await chaveDoPainel(env, token), Date.now()).first());
 }
 /** Strict: nenhum outro site consegue usar a entrada do dono. */
-const biscoitoDoPainel = (valor: string, segundos: number) => biscoito(PAINEL, valor, segundos).replace('SameSite=Lax', 'SameSite=Strict');
-async function abrirPainel({ env }: Contexto, banco: Banco, pessoa: Pessoa, limparIda: string): Promise<Response> {
-  if (!emailDoDono(env) || !pessoa.confirmado || pessoa.email.toLowerCase() !== emailDoDono(env)) return irPara('/painel/#entrou=nao', limparIda);
-  const token = codigoNovo(), segundos = HORAS_DE_PAINEL * 3600;
-  await banco.prepare('INSERT INTO sessoes_do_painel (chave, validade) VALUES (?, ?)').bind(await chaveDoPainel(env, token), Date.now() + segundos * 1000).run();
-  return irPara('/painel/', limparIda, biscoitoDoPainel(token, segundos));
+const estrito = (nome: string, valor: string, segundos: number) => biscoito(nome, valor, segundos).replace('SameSite=Lax', 'SameSite=Strict');
+/** Fica no aparelho em que o dono entrou no painel pelo Google. Sem ele, a conta conectada no site não basta: um computador da família com a conta aberta não vira chave do painel. */
+const chaveDoAparelho = (env: Contexto['env'], token: string) => resumo(`aparelho|${emailDoDono(env)}|${token}`);
+const contaDe = (numero: string) => resumo(`google|${numero}`);
+/** A marca da conta do dono, embaralhada com o e-mail de DONO_EMAIL: trocar um dos dois faz a marca deixar de valer. */
+const marcaDoDono = (env: Contexto['env'], conta: string) => resumo(`dono|${emailDoDono(env)}|${conta}`);
+/** Abre a entrada do painel e anota no histórico como foi. */
+async function criarSessaoDoPainel(env: Contexto['env'], banco: Banco, como: string, ...junto: Consulta[]): Promise<string> {
+  const token = codigoNovo(), segundos = HORAS_DE_PAINEL * 3600, agora = Date.now();
+  await banco.batch([...junto, banco.prepare('INSERT INTO sessoes_do_painel (chave, validade) VALUES (?, ?)').bind(await chaveDoPainel(env, token), agora + segundos * 1000),
+    banco.prepare('INSERT INTO historico (quando, frase) VALUES (?, ?)').bind(agora, como)]);
+  return estrito(PAINEL, token, segundos);
 }
+async function abrirPainel({ request, env }: Contexto, banco: Banco, pessoa: Pessoa, limparIda: string): Promise<Response> {
+  if (!emailDoDono(env) || !pessoa.confirmado || pessoa.email.toLowerCase() !== emailDoDono(env)) return irPara('/painel/#entrou=nao', limparIda);
+  // Só aqui o Google confirma o e-mail. A partir daqui, a conta comum do mesmo Google é reconhecida como a do dono, sem pedir o e-mail a ninguém no login comum.
+  const marca = banco.prepare("INSERT INTO ajustes (chave, valor) VALUES ('dono', ?) ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor").bind(await marcaDoDono(env, await contaDe(pessoa.numero)));
+  const aparelho = codigoNovo(), segundos = DIAS_DE_SESSAO * 86_400, lembrar = [
+    banco.prepare('DELETE FROM sessoes_do_painel WHERE chave = ?').bind(await chaveDoAparelho(env, lerBiscoito(request, APARELHO))),
+    banco.prepare('INSERT INTO sessoes_do_painel (chave, validade) VALUES (?, ?)').bind(await chaveDoAparelho(env, aparelho), Date.now() + segundos * 1000),
+  ];
+  return irPara('/painel/', limparIda, await criarSessaoDoPainel(env, banco, 'Painel aberto pelo Google', marca, ...lembrar), estrito(APARELHO, aparelho, segundos));
+}
+/** Se esta entrada comum é a do dono. A de aparelho emprestado dura até 4 horas e nunca serve; por isso a de sempre também deixa de servir nas últimas 4 horas dela. */
+async function contaDoDono(env: Contexto['env'], banco: Banco, s: { conta: string; validade: number }): Promise<boolean> {
+  if (!emailDoDono(env) || s.validade <= Date.now() + HORAS_EM_EMPRESTADO * 3_600_000) return false;
+  return !!(await banco.prepare("SELECT 1 AS sim FROM ajustes WHERE chave = 'dono' AND valor = ?").bind(await marcaDoDono(env, s.conta)).first());
+}
+const paraODono = async (env: Contexto['env'], banco: Banco, s: { conta: string; validade: number }): Promise<{ painel?: number }> =>
+  (await contaDoDono(env, banco, s) ? { painel: (await banco.prepare('SELECT COUNT(*) AS n FROM denuncias').first<{ n: number }>())?.n ?? 0 } : {});
+/** Se o botão "Painel" abre direto: a conta é a do dono, e ele já entrou no painel pelo Google neste aparelho. */
+export async function podeAbrirPelaConta({ request, env }: Contexto, banco: Banco): Promise<boolean> {
+  const agora = Date.now(), aparelho = lerBiscoito(request, APARELHO);
+  if (!/^[0-9a-f]{32}$/.test(aparelho) || !(await banco.prepare('SELECT 1 AS sim FROM sessoes_do_painel WHERE chave = ? AND validade > ?').bind(await chaveDoAparelho(env, aparelho), agora).first())) return false;
+  const s = await quem(request, banco, agora);
+  return !!s && contaDoDono(env, banco, s);
+}
+/** POST /api/painel/abrir: troca a conta do dono, já conectada no site, por uma entrada no painel. */
+export const abrirPelaConta = atender(fechada, async (c, banco) => {
+  await lerCorpo(c.request);
+  if (!(await podeAbrirPelaConta(c, banco))) throw new Falha(401, 'saiu', 'Entre com o Google para abrir o painel.');
+  return comBiscoito(responder({ ligado: true, entrou: true } satisfies RespostaConta), await criarSessaoDoPainel(c.env, banco, 'Painel aberto pela conta conectada no site'));
+}, { chave: 'PAINEL' });
+/** Sair fecha de verdade: neste aparelho, o painel volta a pedir o Google. */
 export async function fecharPainel({ request, env }: Contexto, banco: Banco): Promise<Response> {
-  await banco.prepare('DELETE FROM sessoes_do_painel WHERE chave = ?').bind(await chaveDoPainel(env, lerBiscoito(request, PAINEL))).run();
-  return comBiscoito(responder({ ligado: true, entrou: false }), biscoitoDoPainel('', 0));
+  await banco.prepare('DELETE FROM sessoes_do_painel WHERE chave IN (?, ?)').bind(await chaveDoPainel(env, lerBiscoito(request, PAINEL)), await chaveDoAparelho(env, lerBiscoito(request, APARELHO))).run();
+  return comBiscoito(comBiscoito(responder({ ligado: true, entrou: false }), estrito(PAINEL, '', 0)), estrito(APARELHO, '', 0));
 }
 
 /** O e-mail só vem na entrada do painel. */
@@ -84,19 +123,23 @@ export const voltar = atender(fechada, async (c, banco) => {
   try { pessoa = await confirmar(c, codigo, nonce, segredo); }
   catch (e) { console.error('entrar:', e instanceof Error ? e.message : e); return irPara(`${pagina}#entrou=erro`, limparIda); }
   if (modo === 'painel') return abrirPainel(c, banco, pessoa, limparIda);
+  if ((await lerAjustes(banco)).semLogin) return irPara(`${pagina}#entrou=erro`, limparIda);
   // Aparelho emprestado ou da escola: a entrada vence em poucas horas, e o cookie some ao fechar o navegador.
-  const conta = await resumo(`google|${pessoa.numero}`), emprestado = modo === 'emprestado', token = codigoNovo(), segundos = emprestado ? HORAS_EM_EMPRESTADO * 3600 : DIAS_DE_SESSAO * 86_400;
+  const conta = await contaDe(pessoa.numero), emprestado = modo === 'emprestado', token = codigoNovo(), segundos = emprestado ? HORAS_EM_EMPRESTADO * 3600 : DIAS_DE_SESSAO * 86_400;
   await banco.batch([
     banco.prepare("INSERT INTO contas (id, progresso, vista) VALUES (?, '{}', ?) ON CONFLICT (id) DO UPDATE SET vista = excluded.vista").bind(conta, dia),
     banco.prepare('INSERT INTO sessoes (chave, conta, validade) VALUES (?, ?, ?)').bind(await resumo(`sessao|${token}`), conta, agora + segundos * 1000),
   ]);
   return irPara('/progresso/#entrou=sim', limparIda, biscoito(SESSAO, token, emprestado ? undefined : segundos));
+}, { chave: 'PAINEL' }); // o painel volta por aqui mesmo com o login desligado
+
+export const verConta = atender(fechada, async ({ request, env }, banco) => {
+  const s = await quem(request, banco, Date.now());
+  return responder({ ligado: true, entrou: !!s, ...(s ? await paraODono(env, banco, s) : {}) } satisfies RespostaConta);
 }, { chave: 'CONTAS' });
 
-export const verConta = atender(fechada, async ({ request }, banco) => responder({ ligado: true, entrou: !!(await quem(request, banco, Date.now())) } satisfies RespostaConta), { chave: 'CONTAS' });
-
 /** Recebe o progresso do aparelho, junta com o da conta e devolve o resultado. Nunca troca um melhor por um pior. */
-export const salvarConta = atender(fechada, async ({ request }, banco) => {
+export const salvarConta = atender(fechada, async ({ request, env }, banco) => {
   const agora = Date.now(), corpo = await lerCorpo(request, 12000), s = await quem(request, banco, agora);
   if (!s) throw new Falha(401, 'saiu', 'Entre de novo para salvar.');
   await limitar(banco, request, 'salvar', agora);
@@ -104,7 +147,7 @@ export const salvarConta = atender(fechada, async ({ request }, banco) => {
   if (!c) throw new Falha(401, 'saiu', 'Entre de novo para salvar.');
   const progresso = juntar(limpar(JSON.parse(c.progresso)), limpar(corpo.progresso));
   await banco.prepare('UPDATE contas SET progresso = ?, vista = ? WHERE id = ?').bind(JSON.stringify(progresso), diaDeHoje(agora), s.conta).run();
-  return responder({ ligado: true, entrou: true, progresso } satisfies RespostaConta);
+  return responder({ ligado: true, entrou: true, progresso, ...(await paraODono(env, banco, s)) } satisfies RespostaConta);
 }, { chave: 'CONTAS' });
 
 // Sair e apagar funcionam também com o login fechado, para ninguém ficar preso.

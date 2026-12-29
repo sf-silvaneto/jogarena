@@ -26,7 +26,7 @@ export function Presentes() {
         if (!vale || !d?.ligado) return;
         const lista = d.presentes.filter(p => nomeDaCarta(p.carta));
         // Marca antes de entregar: se o navegador não guarda nada, também não há onde pôr a carta.
-        try { localStorage.setItem(VISTO, String(presenteEm)); } catch { return; }
+        try { localStorage.setItem(VISTO, String(Math.max(presenteEm, d.ate ?? 0))); } catch { return; }
         if (!lista.length) return;
         receberPresentes(lista.map(p => p.carta));
         setChegaram(lista);

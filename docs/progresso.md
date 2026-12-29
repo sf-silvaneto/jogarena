@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #323 | Painel novo, só para o dono, com botão **Painel** no topo depois de entrar uma vez pelo Google: visitas por hora, dia, semana, mês e desde o começo, com comparação, páginas, aparelho, origem e as horas de mais movimento; partidas começadas e terminadas, tempo médio e desafios vencidos por jogo; erros do site; agenda que muda o site sozinha na hora marcada; desligar só o ranking ou só o login; jogo em destaque; palavras e apelidos barrados; histórico com desfazer; presentes com data e quantos receberam; planilhas CSV. A contagem é só de somas, sem cookie e sem guardar quem visitou |
 | 2026-12-29 | #321 | O site inteiro funciona pelo controle. Ao conectar, ele reconhece Xbox, PlayStation ou Nintendo e mostra os botões daquele modelo embaixo da tela. Dá para passar de jogo, jogar, favoritar, trocar de página, escolher em listas e escrever o apelido em um teclado na tela |
 | 2026-12-29 | #320 | O avatar e o nome da pessoa aparecem certos desde o primeiro instante: o Caramelo não pisca mais ao abrir ou atualizar a página |
 | 2026-12-29 | #317 | [Painel do dono](sistema/painel.md), que só abre para a conta Google dele: denúncias, manutenção, aviso no alto do site, ligar e desligar jogos (com carta, conquistas e ranking), conferir resultados, cuidar de apelidos, dar cartas de presente e ver números. No ranking, qualquer pessoa denuncia um apelido com um botão, sem e-mail |
