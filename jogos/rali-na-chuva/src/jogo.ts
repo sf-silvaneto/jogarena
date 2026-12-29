@@ -5,6 +5,7 @@ import { CAMERAS, criarCena, NIVEIS } from './cena.js';
 import { criarComandos } from './comandos.ts';
 import { estradaDe, LUGARES, Partida, planoDoDia, type Aviso, type Comando, type Nota, type Plano } from './partida.ts';
 import { createAudio } from './estrada/audio.js';
+import { adiantar } from '../../comum/adiantar.ts';
 import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
@@ -260,7 +261,7 @@ async function comecar() {
   colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }
-  avancar(1 / 60); desenhar(); $('carga').hidden = true; mostrarTelas();
+  avancar(1 / 60); await adiantar(cena.renderer, desenhar); desenhar(); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();
   // Atalhos que mudam a partida so existem na versao de teste.
   if (TESTE) Object.assign(window, { __jogo: {

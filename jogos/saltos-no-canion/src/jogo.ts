@@ -11,6 +11,7 @@ import { createReplay, replayView, rollOut } from './descida/replay.js';
 import { Ride } from './descida/run.js';
 import { stage } from './descida/stage.js';
 import { movesInFlight } from './descida/tricks.js';
+import { adiantar } from '../../comum/adiantar.ts';
 import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
@@ -299,7 +300,7 @@ async function comecar() {
   colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }
-  avancar(1 / 60); desenhar(0); contar(1); $('carga').hidden = true; mostrarTelas();
+  avancar(1 / 60); await adiantar(palco.renderer, () => desenhar(0)); desenhar(0); contar(1); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();
   // Atalhos que mudam a partida so existem na versao de teste.
   if (TESTE) Object.assign(window, { __jogo: {

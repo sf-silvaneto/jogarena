@@ -41,13 +41,18 @@ export async function compactShadows(pack){
 
 // At 70 px/m, 3 mm is a fifth of a pixel. Preserve the original normals,
 // alloy, paint and baked skylight at each surviving vertex.
-function reduce(part){
+function reduce(part,cache){
   const {geometry:g,material:m}=part
   const {position,normal,skyAccess,color,surface}=g.attributes
-  const [index]=MeshoptSimplifier.simplify(g.index.array,position.array,3,
-    3*Math.ceil(g.index.count/21),.003,['ErrorAbsolute','Prune'])
-  if(!index.length)return
-  const [remap,n]=MeshoptSimplifier.compactMesh(index)
+  let igual=cache.get(g.index)
+  if(!igual)cache.set(g.index,igual=new Map())
+  if(!igual.has(position)){
+    const [index]=MeshoptSimplifier.simplify(g.index.array,position.array,3,
+      3*Math.ceil(g.index.count/21),.003,['ErrorAbsolute','Prune'])
+    igual.set(position,index.length?[index,...MeshoptSimplifier.compactMesh(index)]:null)
+  }
+  if(!igual.get(position))return
+  const [index,remap,n]=igual.get(position)
   const dest=new T.BufferGeometry()
   const p=new T.BufferAttribute(new Float32Array(n*3),3)
   const v=new T.BufferAttribute(new Float32Array(n*3),3)
@@ -68,7 +73,7 @@ function reduce(part){
     }
     light.copyAt(j,skyAccess,i)
   }
-  dest.setIndex(new T.BufferAttribute(index,1))
+  dest.setIndex(new T.BufferAttribute(index.slice(),1))
   dest.setAttribute('position',p).setAttribute('normal',v)
   dest.setAttribute('surface',f).setAttribute('color',c).setAttribute('skyAccess',light)
   return dest.applyMatrix4(part.matrix)
@@ -127,7 +132,7 @@ export async function distantFittings(root,lighting,cache=new Map()){
       !o.material.map&&!o.material.transparent&&o.geometry.index&&o.geometry.hasAttribute('skyAccess')&&
       o.geometry.attributes.position.usage===T.StaticDrawUsage)
     if(parts.length<2)return
-    const shapes=parts.map(reduce).filter(Boolean)
+    const shapes=parts.map(part=>reduce(part,cache)).filter(Boolean)
     if(!shapes.length)return
     // A fairing reflection is only 192 pixels across. Its cube always
     // sees the assembled fittings, even when the helmet sees each bolt.

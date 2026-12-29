@@ -81,12 +81,16 @@ async function comecar() {
   let atual = plano(), partida = new Partida(atual), parou = 0;
   const maps = await textures(), cena: any = cameraRig(tela, maps), { scene, renderer, camera } = cena; await respiro(.42);
   const mundo = new T.Group(), fachadas: any[] = []; scene.add(mundo);
-  const { update: estrada, prepare, shaders }: any = await mountainCourse(mundo, cena.moving, maps, fachadas, renderer); await respiro(.56);
-  const poeira: any = debris(cena.moving), bichos: any = wildlife(cena.moving); mundo.name = 'terrain';
+  const { update: estrada, prepare, iniciar: abrirEstrada }: any = await mountainCourse(mundo, cena.moving, maps, fachadas, renderer); mundo.name = 'terrain'; await respiro(.56);
   // A corrida anda 180 vezes por segundo. A imagem mostra uma pose entre os dois ultimos passos, para nao tremer.
   const antes: any = newRace(), pose: any = newRace(), CHAVES = ['elapsed', 'head', 'buffet', 'reach', 'lift', 'following', 'look', 'time', 'sight', 'horizon', 'tilt', 'sway'];
-  const motos: any = await motorcycles(scene, cena.bike, maps, renderer, antes); await respiro(.74);
-  if (!SEM_CENA) { scene.add(shaders); await cena.compile(peso.semPlaca); scene.remove(shaders); } await respiro(.84);
+  // A estrada sai em um processo auxiliar enquanto a primeira moto e montada, e a placa prepara os programas enquanto saem as outras tres.
+  let poeira: any, bichos: any, shaders: any;
+  const motos: any = await motorcycles(scene, cena.bike, maps, renderer, antes, async () => {
+    shaders = await abrirEstrada(); poeira = debris(cena.moving); bichos = wildlife(cena.moving);
+    if (!SEM_CENA) { scene.add(shaders); if (!peso.semPlaca) cena.adiantar(); } await respiro(.62);
+  }); await respiro(.74);
+  if (!SEM_CENA) { await cena.compile(peso.semPlaca); scene.remove(shaders); } await respiro(.84);
   const som: any = audio(fachadas);
   function lembrar() { const r = partida.corrida; r.riders.forEach((b: any, i: number) => Object.assign(antes.riders[i], b)); for (const k of CHAVES) antes[k] = r[k]; }
   function entre() {

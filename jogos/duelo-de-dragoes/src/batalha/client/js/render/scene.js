@@ -261,9 +261,10 @@ export class World3D {
     const r = this.renderer, c = this.clouds; c.ensureTargets(r); const tudo = [];
     const um = (alvo, cena, camera) => { r.setRenderTarget(alvo); tudo.push(r.compileAsync(cena, camera).catch(() => {})); };
     um(this.post.sceneRT, this.scene, this.camera); um(c.marchRT, c.marchScene, c.marchCam); if (c.shaftScene) um(c.shaftRT, c.shaftScene, c.marchCam); um(c.rts[0], c.resolveScene, c.marchCam);
-    // os acabamentos da imagem: cada material em um quadrado proprio. O ultimo vai direto para a tela.
-    const p = this.post, forma = new THREE.PlaneGeometry(2, 2), quadros = new THREE.Scene(), tela = new THREE.Scene();
-    for (const m of Object.values(p).filter((x) => x && x.isMaterial)) for (const cena of [quadros, tela]) cena.add(new THREE.Mesh(forma, m));
+    // os acabamentos da imagem, na mesma forma e no mesmo destino em que post.js os desenha: com outra, a placa monta tudo de novo no primeiro quadro. O ultimo vai direto para a tela.
+    const p = this.post, q = p.params, { geometry: forma } = p.quad._mesh, quadros = new THREE.Scene(), tela = new THREE.Scene();
+    for (const m of [p.preMat, p.downMat, p.upMat, ...(q.ao ? [p.aoMat, p.aoBlurMat] : []), ...(q.fxaa ? [p.finalMat] : [])]) quadros.add(new THREE.Mesh(forma, m));
+    tela.add(new THREE.Mesh(forma, q.fxaa ? p.fxaaMat : p.finalMat));
     um(this.post.sceneRT, quadros, c.marchCam); um(null, tela, c.marchCam);
     r.setRenderTarget(null); let n = 0; for (const t of tudo) t.then(() => andou(++n / tudo.length)); await Promise.all(tudo);
   }

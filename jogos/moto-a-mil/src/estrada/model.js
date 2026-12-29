@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
-import { TAU, vec, grid } from './geometry.js'
+import { TAU, vec, grid, normais } from './geometry.js'
 import {shadeBikes} from './contact.js'
 
 export const group=(parent,p=[0,0,0])=>{
@@ -205,34 +205,49 @@ export function mesh(o,g,m,p=[0,0,0]) {
   o.add(a)
   return a
 }
+// As motos repetem centenas de pecas iguais: o mesmo parafuso, a mesma mangueira, quatro vezes. Enquanto elas sao montadas,
+// cada peca e calculada uma vez e as outras sao copias. `guardarMoldes(false)` devolve a memoria no fim.
+let moldes=null
+export function guardarMoldes(sim){moldes=sim?new Map():null}
+function molde(chave,fazer){
+  if(!moldes)return fazer()
+  let pronto=moldes.get(chave)
+  if(!pronto)moldes.set(chave,pronto=fazer())
+  const g=new T.BufferGeometry(),copia=a=>new T.BufferAttribute(a.array.slice(),a.itemSize,a.normalized)
+  for(const nome in pronto.attributes)g.setAttribute(nome,copia(pronto.attributes[nome]))
+  if(pronto.index)g.setIndex(copia(pronto.index))
+  if(pronto.parameters)g.parameters=pronto.parameters
+  return g
+}
 export function box(o,m,p,size,r=.003) {
   // RoundedBoxGeometry duplicates the corners of every triangle. Index
   // matching vertices before batching, preserving the normal and UV seams
   // for the helmet, both reflection probes and all shadow views.
-  return mesh(o,mergeVertices(new RoundedBoxGeometry(...size,2,r),1e-8),m,p)
+  return mesh(o,molde('caixa '+size+' '+r,()=>mergeVertices(new RoundedBoxGeometry(...size,2,r),1e-8)),m,p)
 }
 export function ball(o,m,p,size) {
   const segments=Math.min(36,Math.max(14,Math.ceil(118*Math.sqrt(Math.max(...size)))))
-  const a=mesh(o,new T.SphereGeometry(1,segments,Math.ceil(segments*.66)),m,p)
+  const a=mesh(o,molde('bola '+segments,()=>new T.SphereGeometry(1,segments,Math.ceil(segments*.66))),m,p)
   a.scale.set(...size);return a
 }
 export function bar(o,m,p,q,r,r2=r,n=24,open=false) {
   const start=vec(p),end=vec(q)
   const dir=end.clone().sub(start)
-  const a=mesh(o,new T.CylinderGeometry(r2,r,dir.length(),n,1,open),m,start.lerp(end,.5).toArray())
+  const h=dir.length()
+  const a=mesh(o,molde('barra '+[r2,r,h,n,open],()=>new T.CylinderGeometry(r2,r,h,n,1,open)),m,start.lerp(end,.5).toArray())
   a.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize())
   return a
 }
 export function tube(o,m,pts,r,n=8,closed=false) {
-  const path=new T.CatmullRomCurve3(pts.map(vec),closed)
   // A straight stitch needs one span. Long seams already follow dense
   // samples of the leather surface, unlike a hose with a few control points.
   const spans=pts.length===2?1:Math.max(10,Math.ceil(pts.length*1.35))
-  return mesh(o,new T.TubeGeometry(path,spans,r,r<.002?Math.min(6,n):n,closed),m)
+  return mesh(o,molde('tubo '+[pts.join(' '),r,n,closed],()=>
+    new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(vec),closed),spans,r,r<.002?Math.min(6,n):n,closed)),m)
 }
 export function ring(o,m,p,r,w,axis='x') {
   const segments=Math.min(64,Math.max(16,Math.ceil(152*Math.sqrt(r))))
-  const a=mesh(o,new T.TorusGeometry(r,w,w<.003?7:10,segments),m,p)
+  const a=mesh(o,molde('anel '+[r,w,segments],()=>new T.TorusGeometry(r,w,w<.003?7:10,segments)),m,p)
   if(axis==='x')a.rotation.y=Math.PI*.5
   if(axis==='y')a.rotation.x=Math.PI*.5
   return a
@@ -241,6 +256,9 @@ export function ring(o,m,p,r,w,axis='x') {
 // Longitudinal cross sections [x,y,z,halfWidth,halfHeight]. Use a slightly
 // squared ellipse for moulded panels and interpolate the section profiles.
 export function loft(o,m,sections,power=1,axis='z',segments=40,rings=4) {
+  return mesh(o,molde('casco '+[sections.join(' '),power,axis,segments,rings],()=>casco(sections,power,axis,segments,rings)),m)
+}
+function casco(sections,power,axis,segments,rings) {
   const curves=[0,1,2,3,4].map(i=>new T.SplineCurve(sections.map((row,j)=>new T.Vector2(j,row[i]))))
   const signed=x=>Math.sign(x)*Math.abs(x)**power
   const g=grid(segments,(sections.length-1)*rings,(b,u,v)=>{
@@ -254,7 +272,7 @@ export function loft(o,m,sections,power=1,axis='z',segments=40,rings=4) {
   if((axis==='y'&&sections[0][1]>sections.at(-1)[1])||(axis==='z'&&sections[0][2]<sections.at(-1)[2])){
     const idx=g.index.array
     for(let k=0;k<idx.length;k+=3)[idx[k],idx[k+2]]=[idx[k+2],idx[k]]
-    g.computeVertexNormals()
+    normais(g)
   }
   // Close lighting seams on smooth profiles.
   const normals=g.attributes.normal
@@ -264,7 +282,7 @@ export function loft(o,m,sections,power=1,axis='z',segments=40,rings=4) {
     normals.setXYZ(i,av.x,av.y,av.z)
     normals.setXYZ(i+segments,av.x,av.y,av.z)
   }
-  return mesh(o,g,m)
+  return g
 }
 
 // Bolts, collars and painted fittings use the same shading model. Carry

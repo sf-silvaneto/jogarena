@@ -52,8 +52,10 @@ export function shareStaticBuffers(...roots){
     const match=cache.get(key)
     if(!match){cache.set(key,attr);return attr}
     if(match===attr||match.constructor!==attr.constructor||match.gpuType!==attr.gpuType)return attr
-    const bytes=new Uint8Array(a.buffer,a.byteOffset,a.byteLength)
-    const other=new Uint8Array(match.array.buffer,match.array.byteOffset,a.byteLength)
+    // De quatro em quatro bytes, quando da: a comparacao continua exata.
+    const Palavra=(a.byteLength|a.byteOffset|match.array.byteOffset)&3?Uint8Array:Uint32Array,palavras=a.byteLength/Palavra.BYTES_PER_ELEMENT
+    const bytes=new Palavra(a.buffer,a.byteOffset,palavras)
+    const other=new Palavra(match.array.buffer,match.array.byteOffset,palavras)
     for(let i=0;i<bytes.length;i++)if(bytes[i]!==other[i])return attr
     return match
   }
@@ -65,6 +67,36 @@ export function shareStaticBuffers(...roots){
   })
 }
 
+// O mesmo que `computeVertexNormals` do three.js, conta por conta e com os mesmos arredondamentos, mas direto nas listas.
+export function normais(g){
+  const pos=g.attributes.position,index=g.index?.array
+  if(!index||pos.isInterleavedBufferAttribute)return g.computeVertexNormals()
+  const p=pos.array
+  let normal=g.attributes.normal
+  if(!normal||normal.count!==pos.count)g.setAttribute('normal',normal=new T.BufferAttribute(new Float32Array(p.length),3))
+  const n=normal.array
+  n.fill(0)
+  for(let i=0;i<index.length;i+=3){
+    const a=3*index[i],b=3*index[i+1],c=3*index[i+2]
+    const bx=p[b],by=p[b+1],bz=p[b+2]
+    const cx=p[c]-bx,cy=p[c+1]-by,cz=p[c+2]-bz
+    const ax=p[a]-bx,ay=p[a+1]-by,az=p[a+2]-bz
+    const x=cy*az-cz*ay,y=cz*ax-cx*az,z=cx*ay-cy*ax
+    // As tres somas saem dos valores de antes: um triangulo pode repetir um vertice.
+    const a0=n[a]+x,a1=n[a+1]+y,a2=n[a+2]+z
+    const b0=n[b]+x,b1=n[b+1]+y,b2=n[b+2]+z
+    const c0=n[c]+x,c1=n[c+1]+y,c2=n[c+2]+z
+    n[a]=a0;n[a+1]=a1;n[a+2]=a2
+    n[b]=b0;n[b+1]=b1;n[b+2]=b2
+    n[c]=c0;n[c+1]=c1;n[c+2]=c2
+  }
+  for(let i=0;i<n.length;i+=3){
+    const x=n[i],y=n[i+1],z=n[i+2],k=1/(Math.sqrt(x*x+y*y+z*z)||1)
+    n[i]=x*k;n[i+1]=y*k;n[i+2]=z*k
+  }
+  normal.needsUpdate=true
+}
+
 export function surface(colors,uvs,vertices,indices,normals) {
   const g=new T.BufferGeometry()
   g.setIndex(indices)
@@ -73,7 +105,7 @@ export function surface(colors,uvs,vertices,indices,normals) {
   if(uvs.length) attr('uv',2,uvs)
   if(colors.length) attr('color',3,colors)
   if(normals?.length) attr('normal',3,normals)
-  else g.computeVertexNormals()
+  else normais(g)
   return g
 }
 
@@ -84,8 +116,10 @@ export class Batch {
     this.vertices=[]; this.colors=[]; this.uv=[]; this.index=[]
   }
   vertex(p,c,u,v) {
-    this.vertices.push(...p)
+    if(p.length===3)this.vertices.push(p[0],p[1],p[2])
+    else this.vertices.push(...p)
     if(c.isColor)this.colors.push(c.r,c.g,c.b)
+    else if(c.length===3)this.colors.push(c[0],c[1],c[2])
     else this.colors.push(...c)
     this.uv.push(u,v)
   }
