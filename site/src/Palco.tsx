@@ -65,7 +65,7 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       <div className="acoes">
         {/* quem venceu já tem o que provocar: chamar o amigo passa a ser o botão cheio */}
         {venceu && <a className="botao ipe desafiar" href={convite} target="_blank" rel="noopener"><Balao />Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
-        <a className={`botao ${venceu ? 'contorno' : 'ipe'} jogar${abre}`} {...abrirDesafio(jogo, dia)}>{venceu ? 'Jogar de novo' : feito > 0 ? 'Tentar de novo' : 'Jogar o desafio'}<span className="so-leitor"> de {jogo.nome}</span></a>
+        <a className={`botao ${venceu ? 'contorno' : 'ipe'} jogar${abre}`} data-jogar="" {...abrirDesafio(jogo, dia)}>{venceu ? 'Jogar de novo' : feito > 0 ? 'Tentar de novo' : 'Jogar o desafio'}<span className="so-leitor"> de {jogo.nome}</span></a>
         <OutroCaminho jogo={jogo} dia={dia} />
       </div>
       {venceu
@@ -138,7 +138,8 @@ export function Palco() {
     escolher(j);
     history.replaceState(history.state, '', `#jogo=${j.id}`);
     // Em tela pequena as miniaturas ficam embaixo: se o nome do jogo já saiu da tela, volta a ele.
-    if ((palco.current?.querySelector('h2')?.getBoundingClientRect().top ?? 0) < 0) palco.current?.scrollIntoView({ block: 'start' });
+    // No controle, a página fica onde está: quem manda na rolagem é o foco.
+    if (!document.documentElement.hasAttribute('data-controle') && (palco.current?.querySelector('h2')?.getBoundingClientRect().top ?? 0) < 0) palco.current?.scrollIntoView({ block: 'start' });
   };
   // Arrastar a arte grande passa de jogo, na ordem da fileira, e do último volta ao primeiro.
   useArrastarFileira(tira);

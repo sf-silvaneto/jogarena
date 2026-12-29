@@ -8,6 +8,7 @@ import { abrirDesafio } from './hoje';
 import { tamanhosDaArte, type JogoPronto } from './jogos';
 import { MetaEmCores } from './MetaDeHoje';
 import { Topo } from './Moldura';
+import { AvisoDoSite } from './Presentes';
 import { Recorde } from './Recorde';
 import { Jeito, Peso, Selos } from './Selos';
 
@@ -34,6 +35,8 @@ const soNoComputador = (jogo: JogoPronto) => (jogo.onde.celular ? '' : ' so-comp
 export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
   const dia = useSementeDoDia(), so = soNoComputador(jogo), frases = jogo.resumo.split(/(?<=\.) /), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   return (
+    <>
+    <AvisoDoSite />
     <div className={`capa de-${jogo.id}`}>
       <picture>
         <source media="(orientation:portrait),(max-width:640px)" srcSet={`/img/${jogo.id}-arte-celular.webp`} />
@@ -47,7 +50,7 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
           <p className="meta-de-hoje"><MetaEmCores jogo={jogo.id as Jogo} dia={dia} /></p>
           {so && <p className="so-toque">Este jogo só abre no computador.</p>}
           <div className="acoes" id="desafio">
-            <a className={`botao ipe${so}`} {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>
+            <a className={`botao ipe${so}`} data-jogar="" {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>
             <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Partida livre</a>
             <OutroCaminho jogo={jogo} dia={dia} />
           </div>
@@ -58,6 +61,7 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
         </div>
       </main>
     </div>
+    </>
   );
 }
 

@@ -1,8 +1,10 @@
 // Roda na montagem: transforma cada página em HTML pronto.
 import { StrictMode } from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { Avatar } from './Avatar';
 import { LimiteDeErro } from './LimiteDeErro';
 import { prontos } from './jogos';
+import { padrao } from './MeuAvatar';
 import { paginas } from './paginas';
 
 const SITE = 'https://jogarena.pages.dev';
@@ -30,6 +32,7 @@ const blocoDeDados = (endereco?: string) => {
 };
 
 export function gerar(js: string, css: string[], fontes: string[]): { arquivo: string; conteudo: string }[] {
+  padrao.desenho = renderToStaticMarkup(<Avatar valor="" />);
   const saida = Object.entries(paginas).map(([id, p]) => ({
     arquivo: p.arquivo,
     conteudo: `<!doctype html>

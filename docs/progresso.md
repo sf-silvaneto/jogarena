@@ -29,6 +29,8 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #321 | O site inteiro funciona pelo controle. Ao conectar, ele reconhece Xbox, PlayStation ou Nintendo e mostra os botões daquele modelo embaixo da tela. Dá para passar de jogo, jogar, favoritar, trocar de página, escolher em listas e escrever o apelido em um teclado na tela |
+| 2026-12-29 | #320 | O avatar e o nome da pessoa aparecem certos desde o primeiro instante: o Caramelo não pisca mais ao abrir ou atualizar a página |
 | 2026-12-29 | #317 | [Painel do dono](sistema/painel.md), que só abre para a conta Google dele: denúncias, manutenção, aviso no alto do site, ligar e desligar jogos (com carta, conquistas e ranking), conferir resultados, cuidar de apelidos, dar cartas de presente e ver números. No ranking, qualquer pessoa denuncia um apelido com um botão, sem e-mail |
 | 2026-12-29 | #316 | Dá para recuperar um bicho perdido por dia: o primeiro desafio vencido dá o bicho do dia, e o segundo, um que ficou para trás. Saíram os botões "Guardar uma cópia" e "Abrir uma cópia" de [Vida na Ilha](jogos/vida-na-ilha.md) e "Copiar reserva que não vence" de Meu progresso: a conta e o código já levam tudo |
 | 2026-12-29 | #314 | Meu progresso ficou mais simples: quem joga sozinho não vê mais nada sobre perfis. No fim da página, "Mais alguém joga neste aparelho?" abre a parte de criar outro. Com dois ou mais, tudo continua como antes, e o topo da página ganha um atalho para trocar |

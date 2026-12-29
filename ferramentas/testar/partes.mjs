@@ -13,7 +13,7 @@ export const NO_SITE = ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 're
 const PUBLICADOS = IDS.filter(id => !NO_SITE.includes(id));
 export const PARTES = {
   base: [...RAPIDOS, 'molde', ...RASCUNHOS],
-  site: ['site', 'painel'],
+  site: ['site', 'painel', 'controle'],
   'publicados-1': ['publicados 0,1,2,3,4,5'],
   'publicados-2': ['publicados 6,7,8,9,10'],
   'publicados-3': ['publicados 11+'],

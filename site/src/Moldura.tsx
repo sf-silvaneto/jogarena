@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useSemMemoria } from './guardados';
-import { Avatar, useMeuAvatar } from './Avatar';
+import { MeuAvatar } from './MeuAvatar';
 import { useSincronia, useTemConta } from './conta';
 import { Logo } from './Logo';
+import { EsperaControle } from './EsperaControle';
 import { AvisoDoSite, Presentes } from './Presentes';
 import { escolherTema, useTema } from './tema';
 
@@ -45,7 +46,7 @@ function useVoltaAoSubir(topo: RefObject<HTMLElement | null>) {
 }
 
 export function Topo({ atual }: { atual?: Atual }) {
-  const tem = useTemConta(), avatar = useMeuAvatar(), topo = useRef<HTMLElement>(null), { modo, alto } = useVoltaAoSubir(topo);
+  const tem = useTemConta(), topo = useRef<HTMLElement>(null), { modo, alto } = useVoltaAoSubir(topo);
   useSincronia();
   return (
     <>
@@ -59,12 +60,13 @@ export function Topo({ atual }: { atual?: Atual }) {
         <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
       </nav>
       <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Eu, meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
-        <Avatar valor={avatar} tamanho={40} />
+        <MeuAvatar tamanho={40} />
         <span className="curto">Eu</span>
         <span className="inteiro">Meu progresso</span>
       </a>
       <BotaoTema />
     </header>
+    <EsperaControle />
     {/* guarda o lugar do menu enquanto ele está preso no alto */}
     {modo && <div aria-hidden="true" style={{ flex: 'none', height: alto }} />}
     </>
@@ -77,6 +79,8 @@ function SemMemoria() {
 }
 
 export function Moldura({ atual, children }: { atual?: Atual; children: ReactNode }) {
+  // A página já mostra o que é da pessoa: public/tema.js pode parar de esconder.
+  useEffect(() => document.documentElement.removeAttribute('data-espera'), []);
   return (
     <>
       <Topo atual={atual} />

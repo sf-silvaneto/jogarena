@@ -879,3 +879,37 @@ details p+p{margin-top:10px}
 .painel-do-dono caption{padding-bottom:8px;text-align:left;font-weight:600}
 .painel-do-dono :is(th,td){padding:9px 10px 9px 0;border-top:2px solid var(--risco);text-align:right}
 .painel-do-dono :is(th:first-child){text-align:left}
+/* o avatar e o nome da pessoa: o padrão nunca aparece antes deles (public/tema.js) */
+.meu-avatar{display:block;flex:none}
+[data-avatar] .meu-avatar:not([data-valor]),[data-espera] .progresso :is(.cabeca p,.retrato,.total,.partes,.caixa-pecas,.numeros,.recordes){visibility:hidden}
+/* quem usa controle: destaque forte, dicas embaixo e janelas próprias (Controle.tsx) */
+[data-controle],[data-controle] *{cursor:none}
+[data-controle] body{padding-bottom:60px}
+[data-controle] .elenco li>button{scroll-margin:24px 40px 84px}
+[data-controle] .aviso-favorito{bottom:72px}
+[data-controle] :is(a,button,summary,input,select,textarea):focus{outline:4px solid #ffc933;outline-offset:4px;box-shadow:0 0 0 4px #1c0b28}
+.barra-do-controle{position:fixed;right:0;bottom:0;left:0;z-index:66;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,32px);min-height:56px;padding:8px 16px max(8px,env(safe-area-inset-bottom,0px));background:#12061b;color:#fff;font-weight:600;white-space:nowrap}
+.barra-do-controle span{display:inline-flex;align-items:center;gap:6px}
+:is(.barra-do-controle,.janela-do-controle) kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:#fff;color:#1c0b28;font:800 .9375rem/1 Rubik,system-ui,sans-serif}
+@media(max-width:62em){.barra-do-controle .larga{display:none}}
+@media(max-width:40em){.barra-do-controle .media{display:none}}
+.aviso-do-controle{position:fixed;top:84px;left:50%;z-index:70;width:max-content;max-width:calc(100% - 32px);padding:14px 22px;border:2px solid #ffc933;border-radius:16px;background:#1c0b28;color:#fff;font-weight:600;transform:translateX(-50%)}
+.fundo-do-controle{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:16px 16px 72px;background:#0a0310cc}
+.janela-do-controle{width:min(44rem,100%);max-height:100%;padding:24px;overflow:auto;border-radius:22px;background:#351a47;color:#fff;--tinta:#fff}
+.janela-do-controle h2{font-size:1.5rem}
+.janela-do-controle .escrito{min-height:52px;margin:14px 0;padding:10px 14px;border-radius:12px;background:#1c0b28;font-size:1.375rem;font-weight:700;overflow-wrap:anywhere}
+.escrito i{display:inline-block;width:2px;height:1.1em;margin-left:3px;background:#ffc933;vertical-align:-.15em}
+.teclas,.teclas>div{display:flex;gap:6px}
+.teclas{flex-direction:column}
+.teclas>div{justify-content:center}
+.teclas.de-acao{flex-flow:row wrap;justify-content:center;margin-top:12px}
+.janela-do-controle :is(.teclas,.opcoes) button{flex:1 1 0;min-height:46px;padding:0 6px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;font:600 1.125rem/1.2 Rubik,system-ui,sans-serif}
+.janela-do-controle .de-acao button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;padding:0 14px}
+.numeros.teclas{max-width:16rem;margin:auto}
+.janela-do-controle .opcoes{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}
+.janela-do-controle .opcoes button{width:100%;padding:8px 16px;text-align:left}
+.janela-do-controle button[aria-pressed=true]{background:#ffc933;color:#1c0b28}
+.janela-do-controle dl{margin:16px 0 22px}
+.janela-do-controle dl>div{display:grid;grid-template-columns:minmax(7rem,2fr) 3fr;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #80598f}
+.janela-do-controle dt{display:flex;flex-wrap:wrap;gap:6px;font-weight:600}
+.janela-do-controle .botao{border:0;font-family:inherit}
