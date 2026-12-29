@@ -2,6 +2,7 @@ import * as T from 'three'
 import { height, riverX, waterWidth, STEP, LAND } from './terrain.js'
 import { woodland, seedMask, seedBed, sheafRange, sheafCapacity } from './forestFloor.js'
 import { clamp, hash, noise, random, smooth, TAU } from './math.js'
+import { luzNoVertice } from './luz-no-vertice.js'
 
 const ranges = [14,22,32]
 const stride = 12
@@ -343,7 +344,7 @@ function stones() {
 
 const vertex = /* glsl */`
   #include <common>
-  #include <lights_pars_begin>
+  ${luzNoVertice}
   #include <logdepthbuf_pars_vertex>
   #include <fog_pars_vertex>
   #include <shadowmap_pars_vertex>

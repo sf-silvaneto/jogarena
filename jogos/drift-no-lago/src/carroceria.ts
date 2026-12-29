@@ -134,6 +134,7 @@ function lacquer(reflection: T.Texture, spray: T.Texture, deposits: T.Vector2, m
         #endif
       `)
       .replace('#include <lights_fragment_maps>', `
+        vec3 lampFill = irradiance;
         #include <lights_fragment_maps>
         reflectedLight.directDiffuse *= sun;
         reflectedLight.directSpecular *= sun;
@@ -141,7 +142,7 @@ function lacquer(reflection: T.Texture, spray: T.Texture, deposits: T.Vector2, m
         radiance = 1.12*radianceAt(eye,normal,material.roughness);
         clearcoatRadiance = 1.32*radianceAt(eye,clearcoatNormal,material.clearcoatRoughness);
         // Keep the colour of the binder in the diffuse sky fill.
-        iblIrradiance = vec3(.18,.22,.33);
+        irradiance = lampFill + vec3(.18,.22,.33);
       `)
       .replace('#include <opaque_fragment>', `
         float lit = saturate(reflectedLight.directDiffuse.b*3.2);

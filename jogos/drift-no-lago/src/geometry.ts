@@ -126,9 +126,7 @@ export class Grid {
     // Keep world positions and long road UVs at full precision. Half floats
     // retain overbright tints, and signed normalized shorts resolve surface
     // slopes without retaining two copies of 32-bit unit vectors.
-    const tint = new T.Float16BufferAttribute(new Uint16Array(this.colors.length), this.colorSize)
-    for (let i = 0; i < this.colors.length; i++) tint.array[i] = T.DataUtils.toHalfFloat(this.colors[i])
-    g.setAttribute('color', tint)
+    g.setAttribute('color', new T.Float16BufferAttribute(this.colors, this.colorSize))
     g.setAttribute('uv', new T.Float32BufferAttribute(this.uvs, 2))
     g.setIndex(this.indices)
     g.computeVertexNormals()
