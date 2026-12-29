@@ -52,7 +52,9 @@ export function vizinho(de: HTMLElement, lado: Lado): HTMLElement | undefined {
     if ((b.right <= 0 || b.left >= innerWidth) && e.closest('ul') !== fila) continue;
     const [a1, a2, b1, b2, c1, c2, d1, d2] = deitado ? [a.left, a.right, b.left, b.right, a.top, a.bottom, b.top, b.bottom] : [a.top, a.bottom, b.top, b.bottom, a.left, a.right, b.left, b.right];
     const meioA = (a1 + a2) / 2, meioB = (b1 + b2) / 2;
-    if (frente ? meioB <= meioA + 1 || b1 < a1 + 1 : meioB >= meioA - 1 || b2 > a2 - 1) continue;
+    // Para cima e para baixo, um bloco que já envolve o item atual também conta (o cartão da fileira atrás do coração), mesmo começando antes dele.
+    const envolve = !deitado && b1 <= a1 + 1 && b2 >= a2 - 1;
+    if (frente ? meioB <= meioA + 1 || (!envolve && b1 < a1 + 1) : meioB >= meioA - 1 || (!envolve && b2 > a2 - 1)) continue;
     const longe = Math.max(0, frente ? b1 - a2 : a1 - b2), desvio = Math.max(0, d1 - c2, c1 - d2);
     if (deitado && desvio > 0) continue;
     const nota = longe + desvio * 2 + Math.abs((c1 + c2) / 2 - (d1 + d2) / 2) * .15;

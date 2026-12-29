@@ -73,13 +73,13 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         : <p className={`nota-do-desafio${abre}`}>Vale uma carta surpresa. {feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
       <div className="outras">
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
-        <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Partida livre<span className="so-leitor"> de {jogo.nome}</span></a>
+        <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Jogar sem desafio<span className="so-leitor"> de {jogo.nome}: partida livre, sem a meta de hoje e sem carta</span></a>
         <a href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
         <Coracao jogo={jogo} classe="favorito" />
       </div>
       <Andamento id={id} dia={dia} />
       {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
-      <Selos onde={jogo.onde} soIcone />
+      <Selos onde={jogo.onde} />
     </div>
   );
 }
@@ -93,9 +93,9 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
   const adiantar = () => { const i = new Image(), capa = capaDe(jogo); if (matchMedia('(max-width:40em)').matches) i.src = `${capa}-celular.webp`; else { i.sizes = '100vw'; i.srcset = tamanhosDaArte(capa); } };
   return (
     <li className={jogo.onde.celular ? undefined : 'so-no-computador'} onPointerEnter={e => { adiantar(); if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
-      <button type="button" aria-pressed={ligada} onClick={escolher} onFocus={e => { adiantar(); if (e.currentTarget.matches(':focus-visible')) mostrar(); }} onBlur={parar}>
+      <button type="button" aria-pressed={ligada} onClick={escolher} onFocus={adiantar}>
         <span className="foto">
-          <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 208px, 300px" alt="" width={1000} height={750} />
+          <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 208px, 300px" alt="" width={1000} height={750} loading={ligada ? undefined : 'lazy'} decoding="async" />
           {video}
           <Selos onde={jogo.onde} soIcone dentroDeBotao />
           {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
@@ -158,8 +158,8 @@ export function Palco() {
         <div className="cabeca-da-tira">
           <h2 id="escolha-o-jogo"><Realce texto="Escolha *seu jogo*" /></h2>
           <div className="setas">
-            <button type="button" aria-label="Voltar na lista de jogos" aria-disabled={pontas.inicio} onClick={() => correr(-1)}><Seta /></button>
-            <button type="button" aria-label="Avançar na lista de jogos" aria-disabled={pontas.fim} onClick={() => correr(1)}><Seta /></button>
+            <button type="button" aria-label="Voltar na lista de jogos" aria-disabled={pontas.inicio} onClick={() => { if (!pontas.inicio) correr(-1); }}><Seta /></button>
+            <button type="button" aria-label="Avançar na lista de jogos" aria-disabled={pontas.fim} onClick={() => { if (!pontas.fim) correr(1); }}><Seta /></button>
           </div>
         </div>
         <ul role="list" ref={tira} onScroll={medir}>{elenco.map(j => <Escolha key={j.id} jogo={j} dia={dia} ligada={j === jogo} escolher={() => trocar(j)} />)}</ul>

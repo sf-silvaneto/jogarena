@@ -40,8 +40,8 @@ export function SaltosNoCanion() {
 
       <Tutorial jogo="saltos-no-canion" />
 
-      <ListaDeRegras titulo="Como ganhar *pontos*" regras={regras} />
-      <ListaDeRegras titulo="O que dá *para escolher*" regras={escolhas} />
+      <ListaDeRegras id="regras" titulo="Como ganhar *pontos*" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="O que dá *para escolher*" regras={escolhas} />
 
       <section className="faixa">
         <h2><Realce texto="Três trilhas, *do alto do cânion até a chegada*" /></h2>

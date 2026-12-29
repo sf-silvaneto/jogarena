@@ -3,7 +3,7 @@
 
 /* letras em rem e cortes de tela em em: os dois acompanham o tamanho de letra escolhido no navegador */
 /* jabuticaba, ipê e goiaba. tinta: títulos e botões; texto: o que se lê; suave: ajuda; titulo e link: destaques */
-:root{color-scheme:light;--fundo:#f1e8f7;--tinta:#2b0f3a;--texto:#46334f;--depois:#6a5676;--suave:#644f70;--titulo:#7a2a94;--link:#1b55a0;--erro:#b01238;--erro-fundo:#fde6ea;--certo:#17653c;--certo-fundo:#e0f4e8;--folha:#fff;--vaga:#eaddf2;--convite:#2b0f3a;--linha:#9a7bad;--ladrilho:#f1e8f7;--acao:#d41f4c;--risco:#cdb6da;--sombra:#4a256666;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440;--pelo:#f2a233}
+:root{color-scheme:light;--foco:var(--tinta);--fundo:#f1e8f7;--tinta:#2b0f3a;--texto:#46334f;--depois:#6a5676;--suave:#644f70;--titulo:#7a2a94;--link:#1b55a0;--erro:#b01238;--erro-fundo:#fde6ea;--certo:#17653c;--certo-fundo:#e0f4e8;--folha:#fff;--vaga:#eaddf2;--convite:#2b0f3a;--linha:#9a7bad;--ladrilho:#f1e8f7;--acao:#d41f4c;--risco:#cdb6da;--sombra:#4a256666;--botao:#d41f4c;--botao-letra:#fff;--botao-vivo:#b51440;--pelo:#f2a233}
 :root[data-tema=escuro]{color-scheme:dark;--fundo:#1c0b28;--tinta:#fff;--suave:#cbbbd7;--folha:#351a47;--vaga:#26102f;--convite:#4a2566;--linha:#80598f;--ladrilho:#432457;--acao:#ffc933;--risco:#80598f;--sombra:#0a031099;--botao:#ffc933;--botao-letra:#1c0b28;--botao-vivo:#ffe08a}
 /* as cores de leitura do escuro valem também sobre a arte dos jogos, que é noite nos dois temas */
 :root[data-tema=escuro],.capa,.palco,.sobre-arte,.rodape,.cabeca,.final{--texto:#e6dcee;--depois:#c4b5d0;--titulo:#ffd25c;--link:#9ad6ff;--erro:#ffa3b1;--erro-fundo:#5c1230;--certo:#8fe6b4;--certo-fundo:#143f2c;--pelo:#ffc933}
@@ -14,7 +14,9 @@ body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.55
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:3px;touch-action:manipulation;-webkit-tap-highlight-color:#d41f4c40}
 main:focus{outline:none}
-:is(a,button,summary):focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+:is(a,button,summary):focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+/* fundo escuro nos dois temas: o anel de foco é claro */
+:is(.capa,.palco,.sobre-arte,.rodape,.cabeca,.final,.presentes,.janela-do-controle){--foco:#fff}
 :where(:is(a,button,summary):focus-visible){border-radius:6px} /* sem peso: botão e coração mantêm a própria forma */
 h1,h2,h3,p,figure,dl,dd,ul{margin:0}
 h1,h2,h3{font-weight:800;letter-spacing:-.022em}
@@ -51,7 +53,6 @@ a.botao:active{transform:translateY(2px)}
 [data-tema=escuro] .tema .sol{display:block}
 .rodape{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,6vw,88px);padding-block:clamp(36px,5vw,60px) 20px;background:#2b0f3a;color:#fff}
 [data-tema=escuro] .rodape{background:#12061b}
-.rodape a:focus-visible{outline-color:#fff}
 .rodape .assina p:last-child{max-width:24em;font-size:1.0625rem;text-wrap:pretty}
 .rodape nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:24px}
 .rodape h2{margin-bottom:4px;font-size:1.0625rem;letter-spacing:0}
@@ -256,7 +257,6 @@ a.botao:active{transform:translateY(2px)}
 .figurinha .ajuda{position:static;z-index:auto}
 .ajuda{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .figurinha:active .arte{transform:scale(.985)}
-@media(hover:hover){.figurinha:hover .arte{transform:translateY(-6px)}}
 @media(hover:none) and (pointer:coarse){.so-no-computador{order:1}} /* o que não abre aqui vai para o fim */
 .procurar{display:grid;gap:8px;margin-top:16px}
 .procurar .filtros{margin:0}
@@ -403,7 +403,6 @@ details p+p{margin-top:10px}
 .final p{margin-top:10px;font-size:1.125rem}
 .final .botao{gap:9px;background:#ffc933;color:#2b0f3a}
 @media(hover:hover){.final a.botao:hover{background:#ffe08a}}
-.final a:focus-visible{outline-color:#fff}
 
 /* páginas de texto */
 .texto{max-width:calc(44em + 40px);margin:clamp(8px,3vw,32px) auto clamp(48px,7vw,88px);padding:clamp(28px,5vw,56px);border-radius:22px;background:var(--folha)}
@@ -415,6 +414,8 @@ details p+p{margin-top:10px}
 .perdido{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;min-height:62vh}
 .perdido h1{font-size:clamp(2rem,5.4vw,3.25rem)}
 .perdido p{max-width:32em}
+.perdido .botao.contorno{color:var(--tinta)}
+.perdido .acoes{justify-content:center}
 @media(max-width:40em){.perdido>img{width:110px;height:auto}}
 .atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:820px;padding:0;list-style:none}
 .atalhos li{flex:1 1 124px;max-width:190px}
@@ -479,7 +480,7 @@ details p+p{margin-top:10px}
   .chamada h1,.chamada h1.longo{font-size:3.25rem}
   .chamada p,.chamada .acoes,.chamada .meta-de-hoje{margin-top:12px}
 }
-@media(prefers-reduced-motion:reduce){.adesivo,.chapeu{animation:none}.figurinha .arte{transition:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Tempo de jogo */
 .tempo-hoje{font-size:1.5rem;font-weight:700}
@@ -586,7 +587,7 @@ details p+p{margin-top:10px}
 .elenco [aria-pressed=true] .foto img{box-shadow:0 0 0 4px var(--anel)}
 :root{--anel:#2b0f3a}
 :root[data-tema=escuro]{--anel:#ffc933}
-@media(hover:hover){.elenco li:hover .foto{transform:translateY(-6px)}.elenco li:hover button:not([aria-pressed=true]) .foto img{box-shadow:0 0 0 3px #fff9}}
+@media(hover:hover){.elenco li:hover button:not([aria-pressed=true]) .foto img{box-shadow:0 0 0 3px #fff9}}
 .elenco .nome{display:block;margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
 .elenco .tipo{margin-top:4px;color:var(--suave);font-size:.9375rem;line-height:1.3}
 .elenco span.tipo{display:block}
@@ -628,7 +629,6 @@ details p+p{margin-top:10px}
 .cabeca>div:first-child{flex:1 1 20rem;position:relative;z-index:1}
 .cabeca h1{font-size:clamp(2.25rem,5.4vw,3.75rem);letter-spacing:-.035em;line-height:1}
 .cabeca p{max-width:32em;margin-top:14px;font-size:1.125rem;text-wrap:pretty}
-.cabeca :is(a):focus-visible{outline-color:#fff}
 .cabeca-arte{flex:none;align-self:flex-end;margin-bottom:calc(-1*clamp(22px,3.4vw,44px))}
 .cabeca-arte>img{width:220px;height:220px}
 .cabeca-arte>.avatar{margin-bottom:clamp(22px,3.4vw,44px)}
@@ -715,13 +715,14 @@ details p+p{margin-top:10px}
 :root[data-calmo] :is(.palco picture,.adesivo,.chapeu){animation:none}
 :root[data-calmo] :is(.figurinha .arte,.elenco .foto){transition:none}
 @media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco li:hover :is(.foto,.coracao)){transform:none}}
-@media(prefers-reduced-motion:reduce){.palco picture{animation:none}.elenco .foto{transition:none}:is(.elenco,.figurinha) .trailer.rodando{transition:none}}
+@media(prefers-reduced-motion:reduce){.topo.preso,.topo.saindo{animation:none;transition:none}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.figurinha:hover .arte,.elenco li:hover .foto,.elenco li:hover .coracao{transform:translateY(-6px)}}
 @media(forced-colors:active){.elenco [aria-pressed=true] .foto img{outline:4px solid Highlight}}
 
 /* páginas sobre o site: Sobre, Contato, Denúncias, Termos e Privacidade */
 .abas ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.abas a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--folha);font-weight:600;text-decoration:none}
-.abas a[aria-current]{background:var(--botao);color:var(--botao-letra)}
+.abas a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--linha);border-radius:12px;background:var(--folha);font-weight:600;text-decoration:none}
+.abas a[aria-current]{border-color:transparent;background:var(--botao);color:var(--botao-letra)}
 .resumo-da-pagina ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
 .resumo-da-pagina li{padding:20px;border-radius:16px;background:var(--folha)}
 .resumo-da-pagina li p{margin-top:6px}
@@ -758,7 +759,7 @@ details p+p{margin-top:10px}
 :is(.elenco,.figurinha) .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;pointer-events:none}.figurinha .trailer{border-radius:7px}
 :is(.elenco,.figurinha) .trailer.rodando{opacity:1;transition:opacity .25s}
 /* com mouse, o coração só aparece na miniatura apontada, ou quando está ligado */
-@media(hover:hover){.elenco li:not(:hover,:focus-within) .coracao:not([data-ligado]){opacity:0}.elenco .coracao{transition:opacity .18s,transform .25s cubic-bezier(.16,1,.3,1)}.elenco li:hover .coracao{transform:translateY(-6px)}}
+@media(hover:hover){.elenco li:not(:hover,:focus-within) .coracao:not([data-ligado]){opacity:0}.elenco .coracao{transition:opacity .18s,transform .25s cubic-bezier(.16,1,.3,1)}}
 @media(hover:hover) and (prefers-reduced-motion:reduce){.elenco .coracao{transition:none}}
 .atalhos small{display:block;font-size:.875rem;font-weight:500}
 .bicho-de-hoje{margin:4px 0 12px}
@@ -901,3 +902,18 @@ details p+p{margin-top:10px}
 .janela-do-controle dl>div{display:grid;grid-template-columns:minmax(7rem,2fr) 3fr;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #80598f}
 .janela-do-controle dt{display:flex;flex-wrap:wrap;gap:6px;font-weight:600}
 .janela-do-controle .botao{border:0;font-family:inherit}
+/* estados do "menos movimento" que dependem do botão do site, e não só do sistema */
+:root[data-calmo] .topo.preso,:root[data-calmo] .topo.saindo{animation:none;transition:none}
+/* atalhos no alto da página do jogo: "Ver: Comandos · Regras · Ranking · Para pais" */
+p.atalhos-do-jogo{max-width:none;margin-top:14px;font-size:.9375rem;line-height:1.9;text-wrap:wrap}
+.atalhos-do-jogo a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;background:#ffffff1f;color:#fff;font-weight:600;text-decoration:none}
+.atalhos-do-jogo a+a{margin-left:8px}
+@media(hover:hover){.atalhos-do-jogo a:hover{background:#ffffff38}}
+/* "Ranking de cada jogo": alvos de 44 px no celular, duas colunas no computador */
+.texto .jogos-do-ranking{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.texto .jogos-do-ranking li{margin:0}
+.jogos-do-ranking a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(min-width:62em){.jogos-do-ranking{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}}
+/* o resumo dos cartões do álbum segue a letra de leitura do site */
+.album .legenda .resumo{font-family:Atkinson,Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+

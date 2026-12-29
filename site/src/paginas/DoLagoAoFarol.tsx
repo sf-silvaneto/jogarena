@@ -38,8 +38,8 @@ export function DoLagoAoFarol() {
 
       <Tutorial jogo="do-lago-ao-farol" />
 
-      <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
-      <ListaDeRegras titulo="O que dá *para escolher*" regras={escolhas} />
+      <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="O que dá *para escolher*" regras={escolhas} />
 
       <section className="faixa">
         <h2><Realce texto="Uma estrada só, *do lago até o farol*" /></h2>

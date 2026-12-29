@@ -41,7 +41,7 @@ export function Cartas() {
                 <li key={b.id} id={ganha ? `bicho-${b.id}` : undefined} className={`carta bicho${ganha ? ' ganha' : ''}${hoje ? ' hoje' : ''}${CLASSES[luz]}`}>
                   <span className="numero-do-dia" aria-hidden="true">{i + 1}</span>
                   {ganha ? <img src={`/img/cartas/${b.id}.svg`} alt="" width={200} height={200} loading="lazy" /> : <span className="carta-virada" aria-hidden="true">?</span>}
-                  <h3>{ganha ? b.nome : 'Bicho surpresa'}</h3>
+                  <h3>{ganha ? <><span className="so-leitor">Dia {i + 1}: </span>{b.nome}</> : <>Bicho surpresa<span className="so-leitor"> do dia {i + 1}</span></>}</h3>
                   <p>{!data ? '\u00a0' : ganha ? `É sua${luz ? `, ${luz}` : ''}` : hoje ? 'É a de hoje' : passou ? (atras === i && cabem > 0 ? 'Próxima a recuperar' : 'Ficou para trás') : `Dia ${i + 1}`}</p>
                 </li>
               );

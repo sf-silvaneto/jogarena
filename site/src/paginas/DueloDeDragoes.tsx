@@ -38,8 +38,8 @@ export function DueloDeDragoes() {
 
       <Tutorial jogo="duelo-de-dragoes" />
 
-      <ListaDeRegras titulo="Como ganhar *pontos*" regras={regras} />
-      <ListaDeRegras titulo="Quatro dragões, *quatro poderes*" regras={escolhas} />
+      <ListaDeRegras id="regras" titulo="Como ganhar *pontos*" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="Quatro dragões, *quatro poderes*" regras={escolhas} />
 
       <section className="faixa">
         <h2><Realce texto="Um céu aberto *em volta do castelo*" /></h2>

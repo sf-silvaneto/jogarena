@@ -41,8 +41,8 @@ export function RobosNoSubsolo() {
 
       <Tutorial jogo="robos-no-subsolo" />
 
-      <ListaDeRegras titulo="Regras *da descida*" regras={regras} />
-      <ListaDeRegras titulo="Armas *e poderes*" regras={armas} />
+      <ListaDeRegras id="regras" titulo="Regras *da descida*" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="Armas *e poderes*" regras={armas} />
 
       <section className="faixa">
         <h2><Realce texto="Nove andares, *cada vez mais fundo*" /></h2>

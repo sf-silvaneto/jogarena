@@ -39,8 +39,8 @@ export function RaliNaChuva() {
 
       <Tutorial jogo="rali-na-chuva" />
 
-      <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
-      <ListaDeRegras titulo="O que diz *o copiloto*" regras={avisos} />
+      <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="O que diz *o copiloto*" regras={avisos} />
 
       <section className="faixa">
         <h2><Realce texto="Três lugares, *três jeitos de ver*" /></h2>

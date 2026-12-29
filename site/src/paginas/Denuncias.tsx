@@ -4,7 +4,7 @@ export function Denuncias() {
   return (
     <Regras endereco="/denuncias/" titulo="Denúncias" bicho="coruja" texto="Viu algo errado na Jogarena? Conte para a gente. Você não precisa escrever seu nome."
       secoes={[
-        { id: 'perigo', titulo: 'Alguém em perigo agora?', corpo: <p>Se uma criança ou um adolescente corre risco neste momento, <strong>ligue 190</strong>. Para denunciar violência ou abuso, <strong>ligue 100</strong>, de graça e a qualquer hora.</p> },
+        { id: 'perigo', titulo: 'Alguém em perigo agora?', corpo: <><p>Se uma criança ou um adolescente corre risco neste momento, ligue 190. Para denunciar violência ou abuso, ligue 100, de graça e a qualquer hora.</p><p className="acoes"><a className="botao" href="tel:190">Ligar para o 190</a><a className="botao escuro" href="tel:100">Ligar para o 100</a></p></> },
         { id: 'o-que', titulo: 'O que denunciar', corpo: <ul>
           <li>Apelido que ofende, ameaça, discrimina ou mostra dados de alguém.</li>
           <li>Pontuação falsa ou uso de programa para ganhar.</li>

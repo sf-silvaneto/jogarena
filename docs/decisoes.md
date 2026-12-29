@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: melhorias de design e UX em lotes (#325)
+- **Decisão:** as melhorias apontadas na análise das telas (documento local, fora do Git) entram em três lotes. O lote 1, aprovado pelo dono depois de ver a prévia, junta o que é barato e claro: textos e rótulos mais diretos, atalhos na página do jogo, confirmação com foco no ranking, contraste do anel de foco, menos movimento e o controle descendo do coração para o cartão. Os lotes 2 e 3 ficam para depois, cada um com sua prévia.
+- **Motivo:** o dono quer ver cada mudança antes de ela ir ao ar, e a maior parte do ganho vem de ajustes pequenos que não mudam o jeito do site.
+- **Consequência:** o texto do link do palco mudou de "Partida livre" para "Jogar sem desafio", com explicação no leitor de tela. O algoritmo de vizinhança do controle passou a aceitar um bloco que envolve o item atual ao subir ou descer.
+
 ## 2026-12-29: contagem de visitas sem cookie e painel novo (#323)
 - **Decisão:** visitas, páginas, origem (em categorias), tipo de aparelho, fim de partida e erros viram só somas em `contagens` e `erros`. Sem cookie de medição; o aparelho guarda só o número do dia em `jogarena.visita` para contar pessoas por dia. Navegador automático, o painel e o aparelho do dono ficam de fora.
 - **Motivo:** o dono pediu números para cuidar do site sem aumentar o que se sabe de quem joga; menores de idade jogam, e a privacidade promete o mínimo.

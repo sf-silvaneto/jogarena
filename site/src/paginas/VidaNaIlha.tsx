@@ -41,8 +41,8 @@ export function VidaNaIlha() {
 
       <Tutorial jogo="vida-na-ilha" />
 
-      <ListaDeRegras titulo="Uma ilha *só sua*" regras={vida} />
-      <ListaDeRegras titulo="A gincana de *3 minutos*" regras={gincana} />
+      <ListaDeRegras id="regras" titulo="Uma ilha *só sua*" regras={vida} />
+      <ListaDeRegras id="regras-2" titulo="A gincana de *3 minutos*" regras={gincana} />
 
       <section className="faixa">
         <h2><Realce texto="Um dia *diferente do outro*" /></h2>
