@@ -39,8 +39,8 @@ export function KartDosBichos() {
 
       <Tutorial jogo="kart-dos-bichos" />
 
-      <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
-      <ListaDeRegras titulo="O que vem *nos presentes*" regras={objetos} />
+      <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="O que vem *nos presentes*" regras={objetos} />
 
       <section className="faixa">
         <h2><Realce texto="Oito bichos, *quatro percursos*" /></h2>

@@ -50,9 +50,9 @@ export function PescaEmAltoMar() {
 
       <Tutorial jogo="pesca-em-alto-mar" />
 
-      <ListaDeRegras titulo="Vida de *pescador*" regras={vida} />
-      <ListaDeRegras titulo="A pescaria de *4 minutos*" regras={rapida} />
-      <ListaDeRegras titulo="Quanto vale *cada peixe*" regras={peixes} />
+      <ListaDeRegras id="regras" titulo="Vida de *pescador*" regras={vida} />
+      <ListaDeRegras id="regras-2" titulo="A pescaria de *4 minutos*" regras={rapida} />
+      <ListaDeRegras id="regras-3" titulo="Quanto vale *cada peixe*" regras={peixes} />
 
       <section className="faixa">
         <h2><Realce texto="Uma ilha *para explorar*" /></h2>

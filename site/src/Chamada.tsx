@@ -51,10 +51,11 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
           {so && <p className="so-toque">Este jogo só abre no computador.</p>}
           <div className="acoes" id="desafio">
             <a className={`botao ipe${so}`} data-jogar="" {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>
-            <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Partida livre</a>
+            <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Jogar sem desafio<span className="so-leitor">, sem a meta de hoje e sem carta</span></a>
             <OutroCaminho jogo={jogo} dia={dia} />
           </div>
           {jogo.onde.celular && <p className="deitado so-toque">Com o celular deitado, você vê mais.</p>}
+          <p className="atalhos-do-jogo">Ver: <a href="#como-jogar">Como jogar</a> · <a href="#comandos">Comandos</a> · <a href="#regras">Regras</a> · <a href="#ranking">Ranking</a> · <a href="#para-pais">Para pais e responsáveis</a></p>
           {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
           <div className="etiquetas"><Selos onde={jogo.onde} /><Jeito jogo={jogo} /><Peso mb={jogo.peso} /></div>
           <AntesDeJogar jogo={jogo} />

@@ -30,7 +30,7 @@ function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<Return
         <div className="acoes">
           {/* a figurinha inteira abre a página do jogo (ver .cobre no CSS); só o botão abre a partida */}
           {!jogo.onde.celular && <p className="so-toque">Só no computador</p>}
-          <a className={jogo.onde.celular ? 'botao ipe' : 'botao ipe so-computador'} {...abrir.link}>{abrir.desafio ? 'Jogar o desafio' : 'Partida livre'}<span className="so-leitor"> de {jogo.nome}</span></a>
+          <a className={jogo.onde.celular ? 'botao ipe' : 'botao ipe so-computador'} {...abrir.link}>{abrir.desafio ? 'Jogar o desafio' : 'Jogar sem desafio'}<span className="so-leitor"> de {jogo.nome}</span></a>
           <a className="ajuda cobre" href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
         </div>
       </div>

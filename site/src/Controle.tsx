@@ -89,7 +89,7 @@ export function Controle() {
     if (!e) { const p = primeiro(); if (p) focar(p); return; }
     const v = vizinho(e, lado);
     if (v) { focar(v); if (v.matches('.elenco li>button:not(.coracao)[aria-pressed=false]') && e.closest('.elenco')) v.click(); }
-    else if (lado === 'cima' || lado === 'baixo') scrollBy({ top: lado === 'baixo' ? 220 : -220, behavior: 'smooth' });
+    else if (lado === 'cima' || lado === 'baixo') scrollBy({ top: lado === 'baixo' ? 220 : -220, behavior: document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   };
   const apertou = (i: number) => {
     if (janela?.que === 'texto' && (i === 2 || i === 3 || i === 9)) return document.querySelector<HTMLElement>(`.janela-do-controle [data-tecla=${i === 2 ? 'apagar' : i === 3 ? 'espaco' : 'pronto'}]`)?.click();

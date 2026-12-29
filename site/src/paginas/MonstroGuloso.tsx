@@ -35,8 +35,8 @@ export function MonstroGuloso() {
 
       <Tutorial jogo="monstro-guloso" />
 
-      <ListaDeRegras titulo="Coma a cidade em 45 segundos" regras={regras} />
-      <ListaDeRegras titulo="Como os *pontos* contam" regras={pontos} />
+      <ListaDeRegras id="regras" titulo="Coma a cidade em 45 segundos" regras={regras} />
+      <ListaDeRegras id="regras-2" titulo="Como os *pontos* contam" regras={pontos} />
 
       <section className="faixa">
         <h2><Realce texto="Do lanche à *cidade inteira*" /></h2>

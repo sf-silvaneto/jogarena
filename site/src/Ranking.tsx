@@ -101,7 +101,8 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
           <button type="button" className="botao escuro" onClick={atualizar}>Tentar de novo</button>
         </div>
       )}
-      <div aria-live="polite">
+      <p className="so-leitor" role="status">{estado.fase === 'pronto' ? (estado.dados.lista.length ? `Ranking carregado: ${estado.dados.lista.length} ${estado.dados.lista.length === 1 ? 'resultado' : 'resultados'}.` : 'Ranking vazio.') : ''}</p>
+      <div aria-busy={estado.fase === 'carregando'}>
         {estado.fase === 'pronto' && (estado.dados.lista.length ? (
           <>
             <ol className="placar" role="list">
@@ -193,8 +194,9 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
 }
 
 function SairDoRanking({ aoSair }: { aoSair: () => void }) {
-  const codigo = useGuardado('jogarena.jogador');
-  const [fase, mudar] = useState<'parado' | 'enviando' | 'falhou' | 'saiu'>('parado');
+  const codigo = useGuardado('jogarena.jogador'), gatilho = useRef<HTMLButtonElement>(null);
+  const [fase, mudar] = useState<'parado' | 'confirmar' | 'enviando' | 'falhou' | 'saiu'>('parado');
+  const cancelar = () => { mudar('parado'); requestAnimationFrame(() => gatilho.current?.focus()); };
   const sair = () => {
     mudar('enviando');
     fetch('/api/jogador', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jogador: codigo }) })
@@ -208,7 +210,15 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
   };
   return (
     <div className="sair">
-      {codigo && <button type="button" className="botao claro" disabled={fase === 'enviando'} onClick={sair}>Apagar meu nome e meus pontos</button>}
+      {codigo && (fase === 'confirmar' ? (
+        <div className="pergunta" role="group" aria-label="Sair do ranking">
+          <p>Apagar seu nome e seus pontos do ranking? Isso não tem volta.</p>
+          <div className="acoes">
+            <button type="button" className="botao" onClick={sair}>Sim, apagar</button>
+            <button type="button" className="simples" autoFocus onClick={cancelar}>Cancelar</button>
+          </div>
+        </div>
+      ) : <button ref={gatilho} type="button" className="botao claro" disabled={fase === 'enviando'} onClick={() => mudar('confirmar')}>Apagar meu nome e meus pontos</button>)}
       <p role="status">
         {fase === 'enviando' && 'Apagando...'}
         {fase === 'saiu' && 'Pronto. Seu nome e seus pontos saíram do ranking.'}
@@ -240,7 +250,7 @@ export function RankingCompleto() {
       {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
       <h2><Realce texto="Ranking *de cada jogo*" /></h2>
-      <ul>{noAr.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
+      <ul className="jogos-do-ranking" role="list">{noAr.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
     </>
   );
 }

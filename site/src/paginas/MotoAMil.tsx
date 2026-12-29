@@ -46,8 +46,8 @@ export function MotoAMil() {
 
       <Tutorial jogo="moto-a-mil" />
 
-      <ListaDeRegras titulo="Doze trechos e *uma volta*" regras={trechos} />
-      <ListaDeRegras titulo="Como os *pontos* contam" regras={pontos} />
+      <ListaDeRegras id="regras" titulo="Doze trechos e *uma volta*" regras={trechos} />
+      <ListaDeRegras id="regras-2" titulo="Como os *pontos* contam" regras={pontos} />
 
       <section className="faixa">
         <h2><Realce texto="Uma ilha *a toda velocidade*" /></h2>
