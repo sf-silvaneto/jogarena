@@ -461,6 +461,30 @@ const compositeShader = {
     }`,
 };
 
+const materialDaMarcha = (uniforms, Q) => new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3,
+  uniforms,
+  vertexShader: FULLSCREEN_VS,
+  fragmentShader: marchFragment(true),
+  defines: { STEPS: Q.steps, STEP0: '5.0', STEP_K: Q.grow.toFixed(3), COARSE_K: Q.coarse.toFixed(3), LIGHT_STEPS: Q.light },
+  depthTest: false,
+  depthWrite: false,
+});
+
+/**
+ * O programa das nuvens e o mais demorado da abertura, e so depende do ceu: a placa comeca a montar ele antes de os outros arquivos chegarem.
+ * As nuvens saem em duas imagens, e a placa so termina o programa ao desenhar nelas. Por isso ele desenha uma vez, em uma imagem de um ponto.
+ * O material fica guardado: enquanto ele existe, as nuvens de verdade usam o mesmo programa pronto.
+ */
+export async function adiantarNuvens(renderer, q) {
+  // com as texturas vazias, mas declaradas: sem elas a placa recusa o desenho
+  const vazias = Object.fromEntries(['weather', 'terrainData', 'shapeTex', 'detailTex'].map(nome => [nome, { value: null }]));
+  const cena = new THREE.Scene(), folha = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), materialDaMarcha(vazias, QUALITY[q])), olho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const alvo = new THREE.WebGLRenderTarget(1, 1, { count: 2, type: THREE.HalfFloatType, depthBuffer: false }); folha.frustumCulled = false; cena.add(folha);
+  const em = (fazer) => { const antes = renderer.getRenderTarget(); renderer.setRenderTarget(alvo); try { return fazer(); } finally { renderer.setRenderTarget(antes); } };
+  await em(() => renderer.compileAsync(cena, olho)); em(() => renderer.render(cena, olho)); alvo.dispose();
+}
+
 export class Clouds {
   constructor(scene) {
     this.weather = new WeatherField(buildWeather());
@@ -565,15 +589,7 @@ export class Clouds {
     this.quality = Math.max(0, Math.min(2, q | 0));
     const Q = QUALITY[this.quality];
     if (this.marchMat) this.marchMat.dispose();
-    this.marchMat = new THREE.ShaderMaterial({
-      glslVersion: THREE.GLSL3,
-      uniforms: this.uniforms,
-      vertexShader: FULLSCREEN_VS,
-      fragmentShader: marchFragment(true),
-      defines: { STEPS: Q.steps, STEP0: '5.0', STEP_K: Q.grow.toFixed(3), COARSE_K: Q.coarse.toFixed(3), LIGHT_STEPS: Q.light },
-      depthTest: false,
-      depthWrite: false,
-    });
+    this.marchMat = materialDaMarcha(this.uniforms, Q);
     if (this.marchQuad) {
       this.marchQuad.material = this.marchMat;
     } else {
@@ -671,12 +687,16 @@ export class Clouds {
     this.compUniforms.lowSize.value.set(w, h);
   }
 
+  /** Pinta as duas texturas de ruido das nuvens, uma vez so. */
+  assar(renderer) {
+    if (this.baked) return;
+    this.uniforms.shapeTex.value = bake3D(renderer, 128, false).texture;
+    this.uniforms.detailTex.value = bake3D(renderer, 48, true).texture;
+    this.baked = true;
+  }
+
   march(renderer, camera, sc) {
-    if (!this.baked) {
-      this.uniforms.shapeTex.value = bake3D(renderer, 128, false).texture;
-      this.uniforms.detailTex.value = bake3D(renderer, 48, true).texture;
-      this.baked = true;
-    }
+    this.assar(renderer);
     this.ensureTargets(renderer);
     const u = this.uniforms;
     u.invProj.value.copy(camera.projectionMatrixInverse);

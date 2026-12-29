@@ -16,3 +16,5 @@ export const faltaCadastrar = id => lugares().filter(l => !FORA[id]?.includes(l.
   const arquivo = l.arquivo.replace('<id>', id), existe = existsSync(join(raiz, arquivo));
   return existe && (l.arquivo.includes('<id>') || new RegExp(`(?<![a-z])${id}(?![a-z])`).test(ler(arquivo))) ? [] : [{ arquivo, oQue: l.oQue, existe }];
 });
+/** A ficha tem as medidas que npm run medir <id> -- --anotar escreve. */
+export const medido = ficha => /^\| Medido em \d{4}-\d\d-\d\d \|[^\n]*\n\|[ |-]+\r?\n\| Computador \|/m.test(ficha);

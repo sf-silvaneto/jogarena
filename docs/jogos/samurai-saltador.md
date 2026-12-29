@@ -81,6 +81,14 @@ As metas do dia (22 a 34) saíram daí. São estimativas: ainda não houve gente
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 1,9 s | 172 | 5 de 23, 0,0 s parado |
+| Celular | 1,2 s | 240 | 5 de 22, 0,0 s parado |
+| Celular simples | 5,2 s | 68 | 5 de 22, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/samurai-saltador/src/`:
@@ -103,6 +111,7 @@ O teste é `ferramentas/testar/testar-samurai-saltador.mjs`; com números no fim
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: de 1,9 para 1,6 segundos no computador, com os programas de imagem preparados de uma vez |
 | 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844); a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-26 | #183 | Fases 0 a 5 e testes automáticos: o jogo completo. O dono liberou para o site principal |
 | 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: samurai |

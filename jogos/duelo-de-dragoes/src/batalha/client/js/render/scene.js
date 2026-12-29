@@ -6,7 +6,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { SKY, configureSky, patchFog, createFog, createSky, tameEnvironment, buildFogTable } from './atmosphere.js';
 import { Terrain, loadTerrainTextures } from './terrain.js';
 import { createOcean } from './ocean.js';
-import { Clouds } from './clouds.js';
+import { Clouds, adiantarNuvens } from './clouds.js';
 import { createSkyIslands } from './islands.js';
 import { createWaterfalls } from './falls.js';
 import { Shrines } from './shrines.js';
@@ -17,6 +17,7 @@ import { Props } from './props.js';
 import { Castle } from './castle.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { loadDragonModel } from './dragon.js';
+import { bakeTiles } from './dragon-code.js';
 import { WORLD } from '../../../shared/constants.js';
 import { PostPipeline, QUALITY } from './post.js';
 import { LensRenderer } from './lens.js';
@@ -44,7 +45,8 @@ export class World3D {
     this.camera.position.set(0, 1200, 3000);
   }
 
-  async load(base, progress = () => {}) {
+  /** q: a qualidade em que o jogo vai abrir, so para adiantar o programa das nuvens. */
+  async load(base, progress = () => {}, q = 1) {
     this.base = base;
     const scene = this.scene;
     const step = (label, p) => progress(label, p);
@@ -59,6 +61,7 @@ export class World3D {
       new HDRLoader().setDataType(THREE.FloatType).loadAsync(arquivo(`env.hdr`)),
     ]);
     buildFogTable(skyTex.image); // haze colours sampled from the HDRI (before any material compiles)
+    this.nuvens = adiantarNuvens(this.renderer, q).catch(() => {}); // a tabela da neblina fica dentro do programa: so depois dela
     patchFog();
     scene.fog = createFog();
     step('Lighting the world', 0.25);
@@ -258,14 +261,19 @@ export class World3D {
 
   /** Prepara os desenhos em paralelo, sem travar a pagina: na primeira visita, a placa leva varios segundos nisso. */
   async aquecer(andou = () => {}) {
-    const r = this.renderer, c = this.clouds; c.ensureTargets(r); const tudo = [];
+    const r = this.renderer, c = this.clouds; c.ensureTargets(r); const tudo = [this.nuvens];
     const um = (alvo, cena, camera) => { r.setRenderTarget(alvo); tudo.push(r.compileAsync(cena, camera).catch(() => {})); };
-    um(this.post.sceneRT, this.scene, this.camera); um(c.marchRT, c.marchScene, c.marchCam); if (c.shaftScene) um(c.shaftRT, c.shaftScene, c.marchCam); um(c.rts[0], c.resolveScene, c.marchCam);
-    // os acabamentos da imagem: cada material em um quadrado proprio. O ultimo vai direto para a tela.
-    const p = this.post, forma = new THREE.PlaneGeometry(2, 2), quadros = new THREE.Scene(), tela = new THREE.Scene();
-    for (const m of Object.values(p).filter((x) => x && x.isMaterial)) for (const cena of [quadros, tela]) cena.add(new THREE.Mesh(forma, m));
+    // o chao so entra na cena quando o primeiro pedaco chega: um pedaco vazio, com a mesma forma, adianta o material dele
+    const chao = new THREE.Mesh(new THREE.BufferGeometry(), this.terrain.material); for (const nome of ['position', 'normal']) chao.geometry.setAttribute(nome, new THREE.Float32BufferAttribute([0, 0, 0], 3));
+    this.scene.add(chao); um(this.post.sceneRT, this.scene, this.camera); this.scene.remove(chao);
+    um(c.marchRT, c.marchScene, c.marchCam); if (c.shaftScene) um(c.shaftRT, c.shaftScene, c.marchCam); um(c.rts[0], c.resolveScene, c.marchCam);
+    // os acabamentos da imagem, na mesma forma e no mesmo destino em que post.js os desenha: com outra, a placa monta tudo de novo no primeiro quadro. O ultimo vai direto para a tela.
+    const p = this.post, q = p.params, { geometry: forma } = p.quad._mesh, quadros = new THREE.Scene(), tela = new THREE.Scene();
+    for (const m of [p.preMat, p.downMat, p.upMat, ...(q.ao ? [p.aoMat, p.aoBlurMat] : []), ...(q.fxaa ? [p.finalMat] : [])]) quadros.add(new THREE.Mesh(forma, m));
+    tela.add(new THREE.Mesh(forma, q.fxaa ? p.fxaaMat : p.finalMat));
     um(this.post.sceneRT, quadros, c.marchCam); um(null, tela, c.marchCam);
-    r.setRenderTarget(null); let n = 0; for (const t of tudo) t.then(() => andou(++n / tudo.length)); await Promise.all(tudo);
+    r.setRenderTarget(null); bakeTiles(r); c.assar(r); // o que so se pinta uma vez vai agora, enquanto a placa monta o resto
+    let n = 0; for (const t of tudo) t.then(() => andou(++n / tudo.length)); await Promise.all(tudo);
   }
 
   render() {

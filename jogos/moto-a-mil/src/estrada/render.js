@@ -723,6 +723,17 @@ export function cameraRig(canvas,maps) {
   const lastEye=new T.Vector3(),vibration=new T.Euler(0,0,0,'YXZ')
   let wasExterior=false
   renderer.initTexture(residue(11,true))
+  // Pede os programas de imagem sem esperar por eles: a placa trabalha enquanto a pagina monta o resto das motos.
+  // As telas inteiras do fim do quadro (brilho, vidro, revelacao) ficam fora da cena e tambem entram aqui.
+  function adiantar(){
+    lightCourse(scene)
+    renderer.setRenderTarget(target)
+    renderer.compile(scene,camera)
+    renderer.compile(visor,camera)
+    for(const passe of [sceneryShade,bikeShade,highlights,meter,halo,film])renderer.compile(passe,screen)
+    renderer.setRenderTarget(null)
+    renderer.compile(develop,screen)
+  }
   // `semPreparar`: so marca os materiais para o ceu e o sol, sem compilar os programas (na placa do processador isso e lento).
   async function compile(semPreparar=false){
     lightCourse(scene)
@@ -1010,5 +1021,5 @@ export function cameraRig(canvas,maps) {
     renderer.setRenderTarget(null)
     renderer.render(develop,screen)
   }
-  return {renderer,scene,camera,bike,compile,aim,render,moving,resize}
+  return {renderer,scene,camera,bike,adiantar,compile,aim,render,moving,resize}
 }

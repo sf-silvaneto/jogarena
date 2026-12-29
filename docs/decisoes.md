@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: todo jogo é medido e otimizado antes de entrar (#281)
+- **Decisão:** `npm run medir <id> -- --anotar` mede a abertura e os quadros e escreve na ficha. O teste dos documentos reprova um jogo pronto sem essas medidas. O guia [otimizar.md](guias/otimizar.md) diz o que fazer, e as fases 3 e 6 de um jogo novo passam por ele.
+- **Motivo:** o dono perguntou por que as otimizações não entravam sozinhas em cada jogo. O guia cobrava peso e nitidez, mas não o tempo de abertura, e cada jogo entrou de um jeito.
+- **Consequência:** estar fora do alvo não impede a entrada, mas pede o motivo na ficha. A medida é feita à mão, no computador de quem desenvolve: o GitHub não tem placa de vídeo, e lá os números não valeriam.
+
 ## 2026-12-29: o jogo atende o F11 (#284)
 - **Decisão:** apertado em um jogo, o F11 liga a tela cheia do próprio jogo, e não a do navegador. Onde o navegador deixa, o Esc abre a pausa sem sair da tela cheia, e segurar o Esc sai.
 - **Motivo:** o dono pediu para desligar pela pausa a tela cheia do F11. A do navegador não pode ser desligada por uma página: medido no Chrome, nem ligando e desligando a do jogo por cima.

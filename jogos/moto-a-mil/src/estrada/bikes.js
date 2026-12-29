@@ -4,8 +4,9 @@ import {shadowCasters,riderLights} from './contact.js'
 import {bakeOcclusion} from './occlusion.js'
 import {cockpit} from './cockpit.js'
 import {point, heading, smooth} from './track.js'
-import {materials,group,lightBike} from './model.js'
+import {materials,group,lightBike,guardarMoldes} from './model.js'
 import {superbike} from './superbike.js'
+import {relevosProntos} from './leathers.js'
 import {racer} from './rider.js'
 import {compactShadows,distantFittings} from './fittings.js'
 import {peso} from './arquivos.js'
@@ -47,7 +48,9 @@ function pose(root,machine,animate,b,other,race,pixels=0,eye){
   return scale
 }
 
-export async function motorcycles(scene,bike,maps,renderer,race){
+// `depoisDaPrimeira` corre quando a primeira moto ja existe: a placa comeca a preparar os programas dela, que servem para as outras tres.
+export async function motorcycles(scene,bike,maps,renderer,race,depoisDaPrimeira){
+  guardarMoldes(true)
   const ride=cockpit(bike,materials(maps),renderer)
   ride(race.player,false)
   await bakeOcclusion(renderer,bike)
@@ -74,7 +77,9 @@ export async function motorcycles(scene,bike,maps,renderer,race){
     contacts.push(machine.contacts)
     // No celular as pecas repetidas se juntam a cada moto, para as quatro nunca ficarem inteiras na memoria ao mesmo tempo.
     if(peso.leve)shareStaticBuffers(bike,pack)
+    if(!i)await depoisDaPrimeira?.()
   }
+  guardarMoldes(false)
   // Only the motorcycles live together for the whole race. Disposing
   // a streamed geometry also releases every buffer it references.
   shareStaticBuffers(bike,pack)
@@ -95,6 +100,7 @@ export async function motorcycles(scene,bike,maps,renderer,race){
     for(const key in g.attributes)soltar(g.attributes[key])
     soltar(g.index)
   })
+  await relevosProntos()
   return (r,camera)=>{
     if(!onGridCamera(r))ride(r.player,r.standing&&r.time<0)
     const pixels=.5*renderer.domElement.height*camera.projectionMatrix.elements[5]

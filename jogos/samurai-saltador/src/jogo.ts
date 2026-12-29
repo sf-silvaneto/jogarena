@@ -6,6 +6,7 @@ import { criarDesenho } from './desenho.ts';
 import CAMINHOS from './caminhos.json';
 import { DURACAO, Partida, ZONES, type Aviso, type Comando } from './partida.ts';
 import { Sound } from './som.js';
+import { adiantar } from '../../comum/adiantar.ts';
 import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
@@ -38,7 +39,7 @@ function semJogo(motivo: string) {
   h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
-function comecar() {
+async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches, desenho = criarDesenho($<HTMLCanvasElement>('cena'), leve), som = new Sound(comecaMudo(), volumeGeral());
   type Fase = 'abertura' | 'jogo' | 'fim';
   let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, robo = false, t = 0;
@@ -222,7 +223,7 @@ function comecar() {
   colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }
-  avancar(1 / 60); desenhar(); $('carga').hidden = true; mostrarTelas();
+  avancar(1 / 60); await adiantar(desenho.renderer, desenhar); desenhar(); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();
   // Atalhos que mudam a partida so existem na versao de teste.
   if (TESTE) Object.assign(window, { __jogo: {
@@ -242,5 +243,5 @@ function comecar() {
 document.documentElement.dataset.abriu = '1'; // ver ferramentas/montar/aviso-de-carga.mjs
 // Um respiro antes do trabalho pesado, para a tela de carregamento aparecer.
 requestAnimationFrame(() => setTimeout(() => {
-  try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo.'); }
+  comecar().catch(e => { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo.'); });
 }, 30));

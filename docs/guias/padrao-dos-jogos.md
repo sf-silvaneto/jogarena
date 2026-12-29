@@ -230,11 +230,13 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 | Primeira visita, jogo de celular | até 5 MB | 20 MB, com motivo na ficha |
 | Primeira visita, só computador | até 60 MB | o que o dono aprovar |
 | Um arquivo | | menos de 25 MiB, regra da Cloudflare |
-| Celular simples | 30 quadros por segundo | |
+| Abrir | até 5 s; 15 s no celular simples | sem limite, com motivo na ficha |
+| Partida | 55 quadros por segundo; 30 no celular simples | |
 
-Os alvos de peso e de quadros são nossa referência; os quatro jogos atuais cabem neles, mas os 30 quadros ainda não foram medidos em um Android simples de verdade.
+Os alvos são nossa referência; os do celular simples ainda não foram medidos em um Android simples de verdade.
 
-- Meça com o processador 6 vezes mais lento, em 390x844, antes e depois de cada melhoria.
+- **Todo jogo é medido** com `npm run medir <id> -- --anotar`, antes e depois de cada melhoria, e as medidas ficam na ficha: o teste cobra. O que fazer para melhorar está em [otimizar.md](otimizar.md).
+- Jogo com three.js prepara os programas de imagem antes do primeiro quadro (`adiantar`, em `jogos/comum/adiantar.ts`).
 - A imagem começa nítida, cai sozinha quando o jogo pesa, volta quando sobra folga e lembra o que o aparelho aguentou (`criarNitidez`, em `jogos/comum/nitidez.ts`). O molde já traz isso.
 - A análise de imagem no celular, jogo por jogo, e o passo a passo estão em [nitidez-no-celular.md](nitidez-no-celular.md).
 - Prefira cenário, textura e som gerados em código. Imagem pesada: AVIF ou WebP; modelo 3D: comprimido sem perda.

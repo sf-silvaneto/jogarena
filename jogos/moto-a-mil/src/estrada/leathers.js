@@ -2,6 +2,7 @@ import * as T from 'three'
 import {TAU,grid,canvasMap} from './geometry.js'
 import {smooth,mix,rng} from './track.js'
 import {mesh,finish} from './model.js'
+import {relevo} from './relevo.js'
 
 function emblem(c,x,y,w,h) {
   c.save()
@@ -249,19 +250,43 @@ function suitMap(kind,{number,kit}) {
 }
 
 
+// O relevo de cada roupa sai em um processo auxiliar enquanto o resto das motos e montado. A textura ja existe e recebe os
+// pontos quando ficam prontos: `relevosProntos` espera por eles antes do primeiro quadro.
+let ajudante,esperas=new Map(),pedidos=[]
+function pedirRelevo(molde){
+  if(ajudante===undefined)try{
+    ajudante=new Worker(new URL('./relevo.worker.js',import.meta.url),{type:'module'})
+    ajudante.onmessage=({data:{id,p}})=>{esperas.get(id).pronto(p);esperas.delete(id)}
+    // Sem o processo auxiliar, a conta sai aqui mesmo. Por isso a pagina guarda o molde ate a resposta.
+    ajudante.onerror=()=>{
+      ajudante.terminate();ajudante=null
+      for(const {molde,pronto} of esperas.values())pronto(relevo(molde))
+      esperas.clear()
+    }
+  }catch{ajudante=null}
+  if(!ajudante)return Promise.resolve(relevo(molde))
+  return new Promise(pronto=>{
+    const id=pedidos.length
+    esperas.set(id,{molde,pronto})
+    ajudante.postMessage({id,...molde})
+  })
+}
+export async function relevosProntos(){
+  await Promise.all(pedidos)
+  ajudante?.terminate()
+  ajudante=undefined;pedidos=[]
+}
+
 // Combine the photographed leather grain with relief from the cut edges,
 // stitching and perforations. Work in the same UV space as each garment
 // so these features follow the folds as the rider moves.
 function embossed(hide,panel,kind) {
   const w=panel.image.width,h=panel.image.height
   const ink=panel.image.getContext('2d').getImageData(0,0,w,h).data
-  const height=new Float32Array(w*h)
   const canvas=document.createElement('canvas')
   canvas.width=w;canvas.height=h
   const ctx=canvas.getContext('2d')
   const span=kind==='back'?2:1
-  // As medidas abaixo sao do molde de 1536 de altura; no celular a imagem tem metade.
-  const k=1536/h
   // Preserve the scale of the grain around the body as well as along
   // the sleeves. The panels, stitching and folds have a separate scale.
   const columns=span,rows=kind==='leg'?3:2
@@ -269,37 +294,15 @@ function embossed(hide,panel,kind) {
     ctx.drawImage(hide.image,Math.round(w*i/columns),Math.round(h*j/rows),
       Math.round(w*(i+1)/columns)-Math.round(w*i/columns),Math.round(h*(j+1)/rows)-Math.round(h*j/rows))
   const image=ctx.getImageData(0,0,w,h)
-  const p=image.data
-  for(let j=0;j<height.length;j++){
-    const i=j*4
-    height[j]=.9*ink[i]+.407*ink[i+1]+.247*ink[i+2]
-  }
-  for(let y=4;y<h-4;y++){
-    for(let x=4;x<w-4;x++){
-      const j=x+y*w,i=j*4
-      const dx=height[j-1]-height[j+1]+.57*(height[j-4]-height[j+4])
-      const dy=height[j-w]-height[j+w]+.57*(height[j-4*w]-height[j+4*w])
-      const grainStrength=.0161-.0047*smooth(63,184,ink[i+1])
-      const nx=(p[i]-127.5)*grainStrength+dx*.0032
-      const ny=(p[i+1]-127.5)*grainStrength+dy*.0032
-      const grain=(p[i+2]-251)*.681
-      const inv=127/Math.sqrt(1+nx*nx+ny*ny)
-      p[i]=128+inv*nx;p[i+1]=128+inv*ny;p[i+2]=128+inv
-      // Smooth, dyed panels polish at the high points. Stitching,
-      // perforations and the darker stretch inserts stay rough.
-      const lacquer=smooth(29,202,ink[i])*(1-.38*smooth(61,211,ink[i+1]))
-      const insert=kind==='back'?smooth(144,241,k*Math.abs(x-w*.5))*(1-smooth(901,1120,k*y))
-        :kind==='leg'?smooth(423,525,k*y)*(1-smooth(719,829,k*y)):0
-      p[i+3]=194-99*lacquer+31*insert-grain*lacquer
-        +Math.min(48,.133*(Math.abs(dx)+Math.abs(dy)))
-    }
-  }
-  const grain=new T.DataTexture(new Uint8Array(image.data.buffer),w,h)
+  const grain=new T.DataTexture(null,w,h)
   grain.generateMipmaps=true
   grain.magFilter=T.LinearFilter
   grain.minFilter=T.LinearMipmapLinearFilter
-  grain.needsUpdate=true
   grain.anisotropy=12
+  pedidos.push(pedirRelevo({ink,p:image.data,w,h,kind}).then(p=>{
+    grain.image.data=new Uint8Array(p.buffer)
+    grain.needsUpdate=true
+  }))
   return grain
 }
 export function leather(m,kind){

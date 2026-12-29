@@ -80,6 +80,14 @@ As metas do dia saíram daí: 400 a 700 pontos, e 1.200 para a terceira estrela.
 - Conferir o nome no INPI
 - A ilha fica só no aparelho, sem cópia na conta da pessoa
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 0,7 s | 240 | 0 de 0, 0,0 s parado |
+| Celular | 0,4 s | 240 | 0 de 0, 0,0 s parado |
+| Celular simples | 1,4 s | 139 | 0 de 0, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/vida-na-ilha/src/`:

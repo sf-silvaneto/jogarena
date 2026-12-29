@@ -54,6 +54,14 @@ function lookAhead(survey){
       this.prepare(ids)
       while(worker&&busy&&wanted===ids)await new Promise(requestAnimationFrame)
     },
+    // Na abertura, a pagina monta do fim para o comeco o que o processo auxiliar ainda nao pegou, em vez de so esperar.
+    async completar(){
+      while(worker&&busy){
+        const falta=wanted.filter(id=>!ready.has(id)).slice(1)
+        if(falta.length)ready.set(falta.at(-1),buildSection(falta.at(-1),survey))
+        await new Promise(f=>setTimeout(f,4))
+      }
+    },
     take(id){
       const data=ready.get(id)
       ready.delete(id)
@@ -214,7 +222,13 @@ export async function mountainCourse(world,moving,maps,frontages,renderer){
     world.userData.ridges=Array.from(sections.values()).flatMap(part=>part.ridges)
     world.userData.revision++
   }
-  load(0)
+  // Os primeiros trechos saem no processo auxiliar enquanto a primeira moto e montada: `iniciar` junta os dois.
+  stream.prepare(Array.from(windowAt(0)))
+  async function iniciar(){
+    await stream.completar()
+    load(0)
+    return courseShaders(world,materials)
+  }
   function update(race,contacts,warmup){
     const s=race.player.s
     if(warmup)stage(stream.upcoming)
@@ -229,5 +243,5 @@ export async function mountainCourse(world,moving,maps,frontages,renderer){
     meeting.time.value=race.elapsed
     for(const [index,bike] of race.riders.entries())crowd.field.value.setComponent(index,bike.s)
   }
-  return {update,prepare,shaders:courseShaders(world,materials)}
+  return {update,prepare,iniciar}
 }

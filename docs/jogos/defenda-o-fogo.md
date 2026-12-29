@@ -66,6 +66,16 @@ O nome diz o que se faz (até 2026-12-25 era Defenda o Fogo), e os textos seguem
 - Conferir se o mapa de neve está escuro demais no celular
 - Saber se as metas do desafio (ondas 6 a 8) estão fáceis ou difíceis
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 1,0 s | 238 | 21 de 21, 2,6 s parado |
+| Celular | 0,6 s | 240 | 25 de 25, 0,1 s parado |
+| Celular simples | 2,5 s | 231 | 25 de 25, 0,1 s parado |
+
+Abre dentro do alvo. No computador, ainda há programas usados sem preparo logo no começo. Segue na fila de otimização de [otimizar.md](../guias/otimizar.md).
+
 ## Como funciona por dentro
 
 ### Montagem

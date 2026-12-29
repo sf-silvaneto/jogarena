@@ -30,7 +30,7 @@ Cria um jogo que **já roda no padrão**, com um exemplo simples no lugar das re
 | Arquivo | O que fazer com ele |
 | --- | --- |
 | `jogos/<id>/src/partida.ts` | As regras. **Troque primeiro** |
-| `jogos/<id>/src/desenho.ts` | O que aparece na tela. É em 2D; para 3D, veja o Resgate no Temporal |
+| `jogos/<id>/src/desenho.ts` | O que aparece na tela. É em 2D; para 3D, veja o Rasante na Montanha, que já prepara a imagem antes de abrir |
 | `jogos/<id>/src/comandos.ts` e `som.ts` | Ajuste aos comandos e aos sons do seu jogo |
 | `jogos/<id>/src/jogo.ts` | A ligação com as peças comuns. Mexa por último e só no necessário |
 | `jogos/<id>/rascunho.ts` | Nome, cor, metas, textos das telas e tutorial |
@@ -115,6 +115,8 @@ Escolha um caminho e registre em [decisoes.md](../decisoes.md):
 - [ ] A qualidade cai sozinha em aparelho fraco e volta quando sobra folga
 - [ ] Imagem nítida no celular: faça o passo a passo de [nitidez-no-celular.md](nitidez-no-celular.md) e anote na ficha
 - [ ] Mensagem clara quando o navegador não consegue abrir
+- [ ] Otimizado sem mudar o jogo: siga [otimizar.md](otimizar.md). Em jogo com three.js, `adiantar` entra em `comecar()` já aqui
+- [ ] `npm run medir <id> -- --anotar`: abre em até 5 s (15 s no celular simples), com 55 quadros (30 no simples). Fora disso, o motivo vai na ficha
 
 **Texto**
 - [ ] Tudo em português do Brasil, com acentos
@@ -172,6 +174,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 
 - [ ] `ferramentas/testar/testar-<id>.mjs`, criado pelo molde e ajustado às suas regras, incluído em `partes.mjs` numa parte só (`'<id>': ['<id>']`), com partida até o fim no computador e no celular. A lista de `testar.mjs` e a dos tipos saem de `jogos/cadastro.ts`
 - [ ] O jogo em `testar-tutorial.mjs`, no fim de `TUTORIAIS` (`partes.mjs`) e nas contagens de `testar-site.mjs`. A versão publicada ele abre sozinho, em `testar-publicados.mjs`
+- [ ] Meça de novo com o jogo pronto: `npm run medir <id> -- --anotar`. Sem as medidas na ficha, o teste não passa
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros
 - [ ] As regras passam nos desafios de vários dias, e não só no de hoje: o plano muda com a data, e um limite apertado falha semanas depois

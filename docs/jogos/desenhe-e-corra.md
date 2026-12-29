@@ -85,6 +85,14 @@ As metas do dia (3.000 a 5.000) saíram daí. São estimativas: ainda não houve
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 0,6 s | 238 | 0 de 0, 0,0 s parado |
+| Celular | 0,3 s | 240 | 0 de 1, 0,0 s parado |
+| Celular simples | 0,9 s | 239 | 0 de 1, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/desenhe-e-corra/src/`:

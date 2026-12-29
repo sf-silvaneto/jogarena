@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { FICHAS, IDS } from '../../jogos/cadastro.ts';
-import { faltaCadastrar, lugares } from '../o-que-falta.mjs';
+import { faltaCadastrar, lugares, medido } from '../o-que-falta.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 let pesados = 0;
@@ -23,6 +23,7 @@ for (const id of prontos) {
   if (!existsSync(join(raiz, ficha))) { erros.push(`falta a ficha ${ficha}; copie docs/jogos/_modelo.md`); continue; }
   const tem = titulos(ler(ficha));
   for (const t of pedidos) if (!tem.includes(t)) erros.push(`${ficha}: falta a parte "${t}"`);
+  if (!medido(ler(ficha))) erros.push(`${ficha}: falta medir o desempenho; rode npm run medir ${id} -- --anotar (docs/guias/otimizar.md)`);
   if (!painel.includes(`(${id}.md)`)) erros.push(`docs/jogos/README.md nao cita ${id}`);
 }
 // Todo jogo pronto esta em cada arquivo da tabela "Onde cadastrar" de docs/guias/padrao-dos-jogos.md.

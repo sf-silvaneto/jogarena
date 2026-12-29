@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { IDS } from '../jogos/cadastro.ts';
-import { faltaCadastrar } from './o-que-falta.mjs';
+import { faltaCadastrar, medido } from './o-que-falta.mjs';
 import { RASCUNHOS } from './rascunhos.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), molde = join(raiz, 'ferramentas', 'molde');
@@ -21,6 +21,8 @@ function falta(id) {
   if (!existsSync(join(raiz, 'public/img', `${id}-trailer.mp4`))) l.push([`public/img/${id}-trailer.mp4`, 'Trailer de 6 segundos: acrescente o jogo em ferramentas/imagens/trailers.mjs e rode']);
   if (RASCUNHOS.includes(id) || existsSync(join(raiz, 'jogos', id, 'Pagina.tsx'))) l.push([`jogos/${id}/Pagina.tsx`, 'Levar para site/src/paginas/, com uma linha em site/src/paginas.ts']);
   if (IDS.includes(id) && existsSync(join(raiz, 'jogos', id, 'rascunho.ts'))) l.push([`jogos/${id}/rascunho.ts`, 'Ja esta no cadastro: apagar']);
+  const ficha = `docs/jogos/${id}.md`;
+  if (!existsSync(join(raiz, ficha)) || !medido(readFileSync(join(raiz, ficha), 'utf8'))) l.push([ficha, `Medir a abertura e os quadros: npm run medir ${id} -- --anotar. Fora do alvo, siga docs/guias/otimizar.md`]);
   if (!l.length) return console.log(`${id}: tudo cadastrado. Confira tambem a lista "Tambem precisam de atencao" em docs/guias/padrao-dos-jogos.md.`);
   console.log(`Falta para ${id} entrar no site (${l.length}):\n`);
   for (const [arquivo, oQue] of l) console.log(`- ${arquivo}\n    ${oQue}`);
@@ -46,7 +48,7 @@ function criar(id, nome) {
   }
   // A ficha pode ter nascido na fase 0: nesse caso, fica como esta.
   const ficha = `docs/jogos/${id}.md`, tinha = existsSync(join(raiz, ficha));
-  if (!tinha) writeFileSync(join(raiz, ficha), readFileSync(join(raiz, 'docs/jogos/_modelo.md'), 'utf8').replace('# Nome do jogo', `# ${nome}`).replace(/^> Copie.*\r?\n\r?\n/m, '').replace('/jogar/<id>/', `/jogar/${id}/`).replace('Fase atual, de', 'Em construção, na fase 0 de'));
+  if (!tinha) writeFileSync(join(raiz, ficha), readFileSync(join(raiz, 'docs/jogos/_modelo.md'), 'utf8').replace('# Nome do jogo', `# ${nome}`).replace(/^> Copie.*\r?\n\r?\n/m, '').replaceAll('<id>', id).replace('Fase atual, de', 'Em construção, na fase 0 de'));
   console.log(`Pronto: ${nome} (${id}) esta em construcao, com um jogo de exemplo que ja roda.
 
   jogos/${id}/src/partida.ts     as regras: comece por aqui
@@ -55,6 +57,7 @@ function criar(id, nome) {
   ${ficha}     a ficha${tinha ? ' (ja existia, nao mexi)' : ''}
 
 Para jogar:   npm run abrir   e abra /jogar/${id}/
+Para medir:   npm run medir ${id}   (abertura e quadros; docs/guias/otimizar.md)
 Para testar:  node ferramentas/montar/construir-${id}.mjs --dev && node ferramentas/testar/testar-${id}.mjs
 O que falta:  npm run novo-jogo falta ${id}
 

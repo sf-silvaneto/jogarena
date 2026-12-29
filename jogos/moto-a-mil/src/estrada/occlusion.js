@@ -32,16 +32,22 @@ export async function bakeOcclusion(renderer,object) {
   const normals=new T.BufferAttribute(new Float32Array(count*3),3)
   const indices=new Uint32Array(tri)
   const world=new T.Matrix4().copy(object.matrixWorld).invert()
-  const m=new T.Matrix4(),rotation=new T.Matrix3(),p=new T.Vector3()
+  const m=new T.Matrix4(),rotation=new T.Matrix3(),P=positions.array,N=normals.array
   let k=0
   for(const {o,g,n,offset} of parts){
     m.multiplyMatrices(world,o.matrixWorld)
     rotation.getNormalMatrix(m)
-    for(let i=0;i<n;i++){
-      p.fromBufferAttribute(g.attributes.position,i).applyMatrix4(m)
-      positions.setXYZ(offset+i,p.x,p.y,p.z)
-      p.fromBufferAttribute(g.attributes.normal,i).applyNormalMatrix(rotation)
-      normals.setXYZ(offset+i,p.x,p.y,p.z)
+    const e=m.elements,r=rotation.elements,p=g.attributes.position.array,q=g.attributes.normal.array
+    for(let i=0,j=3*offset;i<3*n;i+=3,j+=3){
+      let x=p[i],y=p[i+1],z=p[i+2]
+      const w=1/(e[3]*x+e[7]*y+e[11]*z+e[15])
+      P[j]=(e[0]*x+e[4]*y+e[8]*z+e[12])*w
+      P[j+1]=(e[1]*x+e[5]*y+e[9]*z+e[13])*w
+      P[j+2]=(e[2]*x+e[6]*y+e[10]*z+e[14])*w
+      x=q[i];y=q[i+1];z=q[i+2]
+      const u=r[0]*x+r[3]*y+r[6]*z,v=r[1]*x+r[4]*y+r[7]*z,t=r[2]*x+r[5]*y+r[8]*z
+      const s=1/(Math.sqrt(u*u+v*v+t*t)||1)
+      N[j]=u*s;N[j+1]=v*s;N[j+2]=t*s
     }
     if(g.index)for(const i of g.index.array)indices[k++]=offset+i
     else for(let i=0;i<n;i++)indices[k++]=offset+i

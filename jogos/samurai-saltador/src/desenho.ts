@@ -95,8 +95,8 @@ export function criarDesenho(tela: HTMLCanvasElement, leve: boolean) {
       camera.fov = abertura; camera.updateProjectionMatrix(); this.desenhar();
     },
     desenhar() { r.clear(); r.render(mundo.bg, camera); r.render(cena, camera); },
-    /** Prepara as pinturas antes da primeira partida, sem travar a tela de carregamento. */
-    async preparar() { await r.compileAsync(cena, camera); },
+    /** Quem pinta, para preparar os programas antes do primeiro quadro (jogos/comum/adiantar.ts). */
+    renderer: r,
     get info() { return { chamadas: r.info.render.calls, triangulos: r.info.render.triangles }; }, camera, get foco() { return foco; }, get cena() { return cena; },
   };
 }

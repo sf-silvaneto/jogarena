@@ -58,6 +58,13 @@ O que foge de [padrao-dos-jogos.md](../guias/padrao-dos-jogos.md), e por quê.
 
 ## Pendências
 
+## Desempenho medido
+
+`npm run medir <id> -- --anotar` preenche a tabela. Fora do alvo de [otimizar.md](../guias/otimizar.md)? Diga aqui por quê.
+
+| Medido em | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+
 ## Como funciona por dentro
 
 Montagem, arquivos principais, opções do endereço e chaves guardadas no aparelho.
