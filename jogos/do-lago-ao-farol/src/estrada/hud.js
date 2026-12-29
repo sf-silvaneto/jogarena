@@ -53,6 +53,7 @@ export class HUD{
         </aside>
         <div class="quick">
           <button class="tapCamera" data-hold="back" aria-label="Segure para olhar para trás">`+icon('rear',18)+`</button>
+          <button class="tapCamera" data-do="recover" aria-label="Consertar e voltar à pista">`+icon('restart',18)+`</button>
           <button class="tapCamera" data-do="camera" aria-label="Trocar a câmera">`+icon('view',18)+`</button>
 `+`        </div>
         <div id="fps" hidden></div>

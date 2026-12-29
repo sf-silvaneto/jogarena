@@ -77,20 +77,21 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 .voando #no-ar{opacity:1;visibility:visible}
 #no-ar button{position:static;padding:0 9px}
 #no-ar button:nth-child(5){grid-column:1/-1}
-#ver#ver{left:var(--e);top:calc(var(--c) + 92px)}
+#ver#ver,#refazer#refazer{left:var(--e);top:calc(var(--c) + 92px)}
+#refazer#refazer{left:calc(var(--e) + 56px)}
 @media(pointer:coarse){#velocidade{bottom:calc(var(--b) + 76px);min-width:112px;padding:6px 10px}#kmh{font-size:26px}#manobra{bottom:auto;top:31%}}
-@media(pointer:coarse) and (orientation:landscape){#manobra{top:42%}#no-ar{bottom:calc(var(--b) + 132px);grid-template-columns:repeat(4,auto)}#no-ar button:nth-child(5){grid-column:auto}#guidao#guidao{width:min(30vw,230px)}#guidao i{transform:translateX(calc(var(--steer,0)*min(9vw,74px)))}#no-chao button{width:84px}#no-chao button:nth-child(2){right:calc(var(--d) + 92px)}#no-chao button:first-child{right:calc(var(--d) + 92px)}#ver#ver{top:var(--c);left:calc(var(--e) + 330px)}}
+@media(pointer:coarse) and (orientation:landscape){#manobra{top:42%}#no-ar{bottom:calc(var(--b) + 132px);grid-template-columns:repeat(4,auto)}#no-ar button:nth-child(5){grid-column:auto}#guidao#guidao{width:min(30vw,230px)}#guidao i{transform:translateX(calc(var(--steer,0)*min(9vw,74px)))}#no-chao button{width:84px}#no-chao button:nth-child(2){right:calc(var(--d) + 92px)}#no-chao button:first-child{right:calc(var(--d) + 92px)}#ver#ver,#refazer#refazer{top:var(--c);left:calc(var(--e) + 330px)}#refazer#refazer{left:calc(var(--e) + 386px)}}
 @media(orientation:portrait) and (max-width:645px){#proximo{max-width:calc(100vw - 210px)}#salto{font-size:17px}#tipo,#conselho{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#no-ar{transition:none}}
 /* quatro opcoes na pausa: no celular em pe, linhas mais justas para nao rolar */
 @media(max-width:645px) and (orientation:portrait){#pausa#pausa .p-lista>:is(button,a),#pausa#pausa .p-chave{min-height:44px;margin-bottom:0;padding-block:0}}
 @media(max-width:645px) and (orientation:portrait){#tela:has(#titulo.fim) :is(#roupa,#dica){display:none}#tela:has(#titulo.fim):not(.treinou) #treino{display:none}#tela:has(#titulo.fim) #escolha{gap:4px;margin-bottom:6px}#tela:has(#titulo.fim) #escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#tela:has(#titulo.fim) #escolha button{width:44px;height:44px}#tela:has(#titulo.fim) #escolha>div p{font-size:0}#tela:has(#titulo.fim) #escolha strong{font-size:16px}}
 /* em pe, a camera fica em cima da velocidade; em tela baixa, recado e manobra sobem para dar lugar aos botoes */
-@media(pointer:coarse) and (orientation:portrait){#ver#ver{top:auto;bottom:calc(var(--b) + 162px)}}
+@media(pointer:coarse) and (orientation:portrait){:is(#ver#ver,#refazer#refazer){top:auto;bottom:calc(var(--b) + 162px)}}
 @media(max-height:700px) and (orientation:portrait){#recado{top:calc(var(--c) + 90px);font-size:17px}#manobra{bottom:auto;top:calc(var(--c) + 146px);gap:0}#manobra strong{font-size:20px}#manobra span{font-size:15px}#velocidade{min-width:98px}#kmh{font-size:22px}#no-ar{grid-template-columns:repeat(2,minmax(68px,auto));gap:4px;bottom:calc(var(--b) + 126px)}#no-ar button{height:44px;padding:0 5px;font-size:13px}}
 /* deitado e baixo: as manobras ficam entre a barra e os pedais, e o recado da lugar ao nome da manobra */
 @media(max-height:700px) and (orientation:portrait),(max-height:480px){.mostra #recado{display:none}}
 @media(max-height:480px){#davez{right:auto;left:var(--e);top:calc(var(--c) + 76px)}#recado{top:calc(var(--c) + 58px);max-width:calc(100% - 380px);font-size:17px}#manobra{bottom:auto;top:calc(var(--c) + 56px);gap:0;max-width:calc(100% - 380px)}#manobra strong{font-size:18px}#manobra span{font-size:14px}}
-@media(max-height:480px) and (pointer:coarse){#proximo{max-width:min(36vw,320px)}#salto{font-size:17px}#manobra{top:calc(var(--c) + 56px)}#velocidade{min-width:98px;padding:4px 10px}#kmh{font-size:20px}#no-ar#no-ar{right:calc(var(--d) + 184px);bottom:var(--b);gap:6px}#ver#ver{left:calc(var(--e) + min(36vw,320px) + 8px)}}
+@media(max-height:480px) and (pointer:coarse){#proximo{max-width:min(36vw,320px)}#salto{font-size:17px}#manobra{top:calc(var(--c) + 56px)}#velocidade{min-width:98px;padding:4px 10px}#kmh{font-size:20px}#no-ar#no-ar{right:calc(var(--d) + 184px);bottom:var(--b);gap:6px}#ver#ver{left:calc(var(--e) + min(36vw,320px) + 8px)}#refazer#refazer{left:calc(var(--e) + min(36vw,320px) + 64px)}}
 @media(max-height:480px) and (max-width:700px) and (pointer:coarse){#no-ar#no-ar{grid-template-columns:repeat(2,auto);gap:4px}#no-ar#no-ar button{height:44px;padding:0 4px;font-size:13px}#no-ar#no-ar button:nth-child(5){grid-column:1/-1}}
 @media(max-height:360px){#escolha #roupa{display:none}}

@@ -28,6 +28,8 @@ export function criarComandos() {
         for (const [i, t] of TECLAS) if (p.buttons[i]?.pressed) quer.add(t);
         const curva = (v: number) => v * Math.abs(v) * 1150 * dt * e.giro; e.look.x += curva(eixo(2)); e.look.y += curva(eixo(3)) * .7;
       }
+      // sem mouse: F e H olham para os lados, T e G para cima e para baixo
+      const tecla = (t: string) => Number(e.keys.has(t)); e.look.x += (tecla('KeyH') - tecla('KeyF')) * 620 * dt * e.giro; e.look.y += (tecla('KeyG') - tecla('KeyT')) * 430 * dt * e.giro;
       for (const t of quer) if (!presas.has(t)) { presas.add(t); e.apertar(t); }
       for (const t of [...presas]) if (!quer.has(t)) { presas.delete(t); e.keys.delete(t); }
       const l = !!p && !!(p.buttons[7]?.pressed || p.buttons[2]?.pressed), d = !!p && !!(p.buttons[6]?.pressed || p.buttons[1]?.pressed);

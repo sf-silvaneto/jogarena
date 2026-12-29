@@ -12,6 +12,7 @@
 | Endereço | `/jogar/pesca-em-alto-mar/` e página em `/jogos/pesca-em-alto-mar/` |
 | Tarefa | #256 |
 | Situação | No ar desde 2026-12-28. Falta testar em computador simples e com controle de verdade (#7) |
+| Comandos novos | #306: F, H, T e G olham em volta sem o mouse |
 
 ## Origem e licença
 

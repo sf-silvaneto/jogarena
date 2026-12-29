@@ -83,7 +83,7 @@ export function criarComandos(o: {
         const d = Math.hypot(dedo.dx, dedo.dz);
         if (d > (dedo.mouse ? 12 : 4)) { const f = 1 / Math.max(dedo.mouse ? 67 : 37, d); x = dedo.dx * f; z = dedo.dz * f; }
       }
-      const p = controle(), ax = p?.axes[0] ?? 0, az = p?.axes[1] ?? 0;
+      const p = controle(), d = (i: number) => Number(!!p?.buttons[i]?.pressed), ax = d(15) - d(14) || (p?.axes[0] ?? 0), az = d(13) - d(12) || (p?.axes[1] ?? 0);
       if (!x && !z && Math.hypot(ax, az) > .15) { x = ax; z = az; }
       return [x, z];
     },

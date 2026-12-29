@@ -77,7 +77,7 @@ async function partida(nome, viewport, celular) {
   }
   await p.evaluate(() => __jogo.robo(12, true)); await passar(p, .1); await conferirTela(p, nome, PAINEL); await foto('2-jogo');
   await tocar('#pausar'); const parado = await p.evaluate(() => __jogo.partida().time); await passar(p, 1); e = await estado(p); exigir(e.pausado && await p.evaluate(() => __jogo.partida().time) === parado, 'o jogo andou na pausa');
-  await conferirTela(p, nome + ' pausa', '#pausa button, #pausa a'); await foto('3-pausa'); for (const o of ['mira', 'tremor']) { const antes = e[o]; await tocar('#' + o); exigir((await estado(p))[o] !== antes, `a opcao ${o} nao muda`); }
+  await conferirTela(p, nome + ' pausa', '#pausa button, #pausa a'); await foto('3-pausa'); for (const o of [celular ? 'mira' : 'miraMouse', 'tremor']) { const antes = e[o]; await tocar('#' + (o === 'miraMouse' ? 'mira-mouse' : o)); exigir((await estado(p))[o] !== antes, `a opcao ${o} nao muda`); }
   await tocar('#continuar'); await passar(p, .1);
   // Desce um andar: escolhe um implante e chega ao andar 2, com os pontos.
   // O combate sorteia: se o robo demorar demais em um andar, tenta outro.

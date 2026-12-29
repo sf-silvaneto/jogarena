@@ -4,10 +4,10 @@ const TECLAS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp
 export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean; lado: number }
 
 export function criarComandos(jogando: () => boolean) {
-  const $ = (id: string) => document.getElementById(id)!, manche = $('manche'), bola = $('bola'), mais = $('mais'), menos = $('menos');
-  const teclas = new Set<string>(); let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, dedo = -1, x0 = 0, y0 = 0, dx = 0, dy = 0, acelera = 0;
-  const pintar = () => { bola.style.transform = `translate(${dx * DESENHO}px,${dy * DESENHO}px)`; manche.classList.toggle('aceso', dedo >= 0); mais.classList.toggle('aceso', acelera > 0); menos.classList.toggle('aceso', acelera < 0); };
-  const soltar = () => { teclas.clear(); dedo = -1; dx = dy = 0; acelera = 0; pintar(); };
+  const $ = (id: string) => document.getElementById(id)!, manche = $('manche'), bola = $('bola'), mais = $('mais'), menos = $('menos'), giros = [[$('giro-esq'), -1], [$('giro-dir'), 1]] as const;
+  const teclas = new Set<string>(); let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, dedo = -1, x0 = 0, y0 = 0, dx = 0, dy = 0, acelera = 0, giro = 0;
+  const pintar = () => { bola.style.transform = `translate(${dx * DESENHO}px,${dy * DESENHO}px)`; manche.classList.toggle('aceso', dedo >= 0); mais.classList.toggle('aceso', acelera > 0); menos.classList.toggle('aceso', acelera < 0); for (const [b, n] of giros) b.classList.toggle('aceso', giro === n); };
+  const soltar = () => { teclas.clear(); dedo = -1; dx = dy = 0; acelera = giro = 0; pintar(); };
   addEventListener('keydown', e => {
     if (!TECLAS.has(e.code)) return; tocou = false; if (!jogando() || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (e.repeat) return;
     teclas.add(e.code);
@@ -22,8 +22,9 @@ export function criarComandos(jogando: () => boolean) {
     if (Math.hypot(e.clientX - mx, e.clientY - my) < r.width * .8) { x0 = mx; y0 = my; } else { x0 = e.clientX; y0 = e.clientY; } levar(e);
   });
   $('area').addEventListener('pointermove', e => { if (e.pointerId === dedo) levar(e); });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) { $('area').addEventListener(ev, e => { if (e.pointerId === dedo) { dedo = -1; dx = dy = 0; pintar(); } }); for (const b of [mais, menos]) b.addEventListener(ev, () => { acelera = 0; pintar(); }); }
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) { $('area').addEventListener(ev, e => { if (e.pointerId === dedo) { dedo = -1; dx = dy = 0; pintar(); } }); for (const b of [mais, menos]) b.addEventListener(ev, () => { acelera = 0; pintar(); }); for (const [b] of giros) b.addEventListener(ev, () => { giro = 0; pintar(); }); }
   for (const [b, n] of [[mais, 1], [menos, -1]] as const) b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); acelera = n; pintar(); });
+  for (const [b, n] of giros) b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); giro = n; pintar(); });
   addEventListener('pointerdown', e => { tocou = e.pointerType === 'touch'; }, true);
   document.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -39,7 +40,7 @@ export function criarComandos(jogando: () => boolean) {
       return {
         bank: um(tem('KeyD', 'ArrowRight') - tem('KeyA', 'ArrowLeft') + dx + eixo(0) + b(15) - b(14)),
         pitch: um(tem('KeyW', 'ArrowUp') - tem('KeyS', 'ArrowDown') - dy - eixo(1) + b(12) - b(13)) * (invertido ? -1 : 1),
-        yaw: um(tem('KeyE') - tem('KeyQ') + b(5) - b(4)),
+        yaw: um(tem('KeyE') - tem('KeyQ') + giro + b(5) - b(4)),
         thrust: um(tem('Space') - tem('ShiftLeft', 'ShiftRight') + acelera + b(7) + b(0) - b(6)),
       };
     },

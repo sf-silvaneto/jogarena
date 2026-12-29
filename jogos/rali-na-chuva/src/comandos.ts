@@ -23,6 +23,7 @@ export function criarComandos(jogando: () => boolean) {
     for (const b of ['mao', 'frear'] as const) $(b).addEventListener(ev, () => { preso[b] = false; $(b).classList.remove('aceso'); });
   }
   for (const b of ['mao', 'frear'] as const) $(b).addEventListener('pointerdown', e => { e.preventDefault(); $(b).setPointerCapture(e.pointerId); preso[b] = true; $(b).classList.add('aceso'); });
+  $('volta-pista').addEventListener('pointerdown', e => { e.preventDefault(); quer = true; }); $('outra-camera').addEventListener('pointerdown', e => { e.preventDefault(); troca = true; });
   addEventListener('pointerdown', e => { tocou = e.pointerType === 'touch'; }, true);
   document.addEventListener('contextmenu', e => e.preventDefault());
 

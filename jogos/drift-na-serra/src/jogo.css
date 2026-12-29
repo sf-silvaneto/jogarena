@@ -35,6 +35,8 @@ h1,.placar strong,.painel strong,#recado,#combo{font-weight:800;letter-spacing:-
 .pedais{right:var(--d);align-items:flex-end;gap:10px}
 .pedais button{width:60px;height:60px;padding:0;border-radius:50%;font:700 14px/1 Rubik,system-ui,-apple-system,Roboto,sans-serif}
 .pedais [data-acao=mao]{width:84px;height:84px;border-color:#fffc;font-size:16px}
+#volta-pista{position:absolute;right:var(--d);top:calc(var(--c) + 56px);display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid #ffffff59;border-radius:12px;background:#0d0a1494;color:#fff;pointer-events:auto;touch-action:manipulation}
+#volta-pista svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #toque .aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
 .com-toque .painel{display:flex;flex-wrap:wrap;gap:4px 6px;width:136px;bottom:auto;top:calc(var(--c) + 56px);left:var(--e);right:auto;text-align:left}
 .com-toque .painel strong{font-size:26px}
@@ -50,6 +52,7 @@ h1,.placar strong,.painel strong,#recado,#combo{font-weight:800;letter-spacing:-
   .volta{top:calc(var(--c) + 62px);left:auto;right:var(--d);width:122px;transform:none}
   #mapa{top:calc(var(--c) + 88px);right:var(--d)}
   #recado{top:29%}
+  #volta-pista{right:auto;left:var(--e);top:calc(var(--c) + 124px)}
   .placar strong{font-size:clamp(25px,8.6vw,36px)}
   .placar{gap:6px}
   .pedais{display:grid;grid-template-columns:repeat(2,58px);justify-items:end}

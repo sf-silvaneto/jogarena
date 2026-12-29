@@ -181,7 +181,7 @@ function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela();
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; $('hud').classList.toggle('alto', innerHeight > innerWidth); esconderSeta(!menu && !pausado);
-    $('dica').textContent = cmd.temControle ? 'Analógico vira o barco, gatilho direito acelera.' : cmd.toque ? 'O barco anda sozinho. Você só vira.' : 'Setas ou WASD levam o barco.';
+    $('dica').textContent = cmd.temControle ? 'Analógico esquerdo vira o barco, RT (R2) acelera.' : cmd.toque ? 'O barco anda sozinho. Você só vira.' : 'Setas ou WASD levam o barco.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, quem já chegou ao farol continua contando.'; opcoes();
       const salvos = partida?.salvos ?? 0; mostrarEstado(String(salvos), salvos === 1 ? 'pescador no farol' : 'pescadores no farol', linhaDaMeta(ALVO ? pescadores(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? pescadores(recorde) : ''));

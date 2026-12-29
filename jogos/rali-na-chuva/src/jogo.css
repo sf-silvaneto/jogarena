@@ -48,6 +48,9 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #toque b{position:absolute;right:var(--d);display:grid;place-items:center;align-content:center;gap:2px;width:76px;height:76px;border:2px solid #ffffff66;border-radius:50%;background:#0d0a1494;color:#fff;font-size:13px;font-weight:700;line-height:1.1;pointer-events:auto;touch-action:none}
 #frear{bottom:var(--b);width:88px!important;height:88px!important}
 #mao{right:calc(var(--d) + 100px)!important;bottom:var(--b);width:56px!important;height:56px!important}
+#volta-pista,#outra-camera{top:calc(var(--c) + 78px);right:auto!important;width:48px!important;height:48px!important;border-radius:12px!important}
+#volta-pista{left:var(--e)}
+#outra-camera{left:calc(var(--e) + 56px)}
 #toque b>svg{width:26px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #toque b.aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
 :focus{outline:none}
@@ -58,7 +61,7 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 .sem-seta,.sem-seta *{cursor:none!important}
 @media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 body:has(#pausa:not([hidden])) #hud{visibility:hidden}
-@media(max-width:640px) and (orientation:portrait){#notas{top:calc(var(--c) + 78px)}.painel{bottom:auto;top:var(--c);left:calc(50% + 34px);padding:6px 10px;font-size:14px;gap:4px}#recado{top:calc(var(--c) + 192px)}#trilha{top:calc(var(--c) + 78px)}}
+@media(max-width:640px) and (orientation:portrait){#volta-pista,#outra-camera{top:calc(var(--c) + 252px)}#notas{top:calc(var(--c) + 78px)}.painel{bottom:auto;top:var(--c);left:calc(50% + 34px);padding:6px 10px;font-size:14px;gap:4px}#recado{top:calc(var(--c) + 192px)}#trilha{top:calc(var(--c) + 78px)}}
 @media(max-width:360px) and (orientation:portrait){#tempo{font-size:28px}.painel{left:auto;right:calc(var(--d) + 54px);transform:none;padding:6px 8px}#notas li{width:66px}#notas li:first-child{width:90px}}
 @media(max-height:360px){#frear{width:76px!important;height:76px!important}#recado{top:calc(var(--c) + 122px);font-size:17px}#notas li{font-size:12px;width:70px}#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha span{display:none}}
 /* celular pequeno em pe: a escolha fica so com o nome */

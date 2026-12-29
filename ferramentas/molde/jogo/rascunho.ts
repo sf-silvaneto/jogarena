@@ -64,8 +64,8 @@ export const tutorial: (typeof tutoriais)['resgate-no-temporal'] = {
   comandos: {
     toque: [['Setas na tela', 'Levam o cesto para os lados'], ['Botão de pausa', 'Pausa e ajusta o som']],
     teclado: [['← → ou A D', 'Levam o cesto para os lados'], ['P ou Esc', 'Pausa'], ['M', 'Liga ou desliga o som']],
-    controle: [['Analógico ou direcional', 'Leva o cesto para os lados'], ['Start ou Options', 'Pausa']],
+    controle: [['Analógico esquerdo ou direcional', 'Leva o cesto para os lados'], ['Start ou Options', 'Pausa']],
   },
   // Os comandos que aparecem na primeira vez, com o nome igual ao de cima.
-  essenciais: ['Setas na tela', '← → ou A D', 'Analógico ou direcional'],
+  essenciais: ['Setas na tela', '← → ou A D', 'Analógico esquerdo ou direcional'],
 }

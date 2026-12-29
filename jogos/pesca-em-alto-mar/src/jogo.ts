@@ -163,7 +163,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(); entrada.enabled = jogando(); seta();
     $('tela').hidden = fase !== 'abertura'; $('fim').hidden = fase !== 'fim'; $('hud').hidden = menu; $('pausa').hidden = !pausado;
-    $('dica').textContent = cmd.temControle ? 'RT lança, fisga e recolhe. Y pega a vara.' : 'O mouse olha, e o clique lança, fisga e recolhe.';
+    $('dica').textContent = cmd.temControle ? 'RT (R2) lança, fisga e recolhe. Y (△) pega a vara.' : 'O mouse olha, e o clique lança, fisga e recolhe.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou || !doDia; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + (doDia ? ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.' : ' Seus peixes e moedas ficam salvos sozinhos.');
       opcoes(); if (doDia) mostrarEstado(partida.pontos.toLocaleString('pt-BR'), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

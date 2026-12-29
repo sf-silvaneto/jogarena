@@ -12,6 +12,7 @@
 | Endereço | `/jogar/kart-dos-bichos/` e página em `/jogos/kart-dos-bichos/` |
 | Tarefa | #240 |
 | Situação | No ar desde 2026-12-27. Falta testar em iPhone, Android simples e controle de verdade (#7) |
+| Comandos novos | #306: botão do olho, no celular, para olhar para trás |
 
 ## Origem e licença
 
