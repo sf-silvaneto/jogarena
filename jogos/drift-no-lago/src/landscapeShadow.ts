@@ -51,13 +51,19 @@ function depthTarget(w: number, h: number) {
   return new T.WebGLRenderTarget(w, h, { format: T.RedFormat, depthTexture })
 }
 
-export function bakeSunlight(renderer: T.WebGLRenderer, scene: T.Scene, sun: T.DirectionalLight, road: T.BufferGeometry) {
-  const shadow = sun.shadow
+/** Reserva o mapa de sombra detalhado. `detalhar` avisa os materiais antes de ele ser pintado: assim os programas ja saem certos. */
+export function prepareSunlight(renderer: T.WebGLRenderer) {
   const limit = renderer.capabilities.maxTextureSize
   const { tiles, lookup, extent } = shadowTiles()
   // Smaller GPUs still get the full static wide map.
   const atlas = extent <= limit ? depthTarget(extent, extent) : null
+  const depth = atlas?.depthTexture, seen = new Set<T.Material>()
   if (atlas) renderer.initRenderTarget(atlas)
+  return { limit, tiles, atlas, detalhar(scene: T.Scene) { if (depth) installDetail(scene, lookup, depth, seen) } }
+}
+
+export function bakeSunlight(renderer: T.WebGLRenderer, scene: T.Scene, sun: T.DirectionalLight, road: T.BufferGeometry, { limit, tiles, atlas }: ReturnType<typeof prepareSunlight>) {
+  const shadow = sun.shadow
   shadow.mapSize.set(resolution, resolution)
   const local = depthTarget(resolution, resolution)
   shadow.map = local
@@ -102,10 +108,8 @@ export function bakeSunlight(renderer: T.WebGLRenderer, scene: T.Scene, sun: T.D
       if (tiles.length === remaining) throw new Error('Shadow tile outside its own projection')
     }
     // Keep only the depth attachment after packing.
-    const depth = atlas.depthTexture!
     atlas.depthTexture = null
     atlas.dispose()
-    installDetail(scene, lookup, depth)
   }
   local.dispose()
   const coarse = Math.min(40, Math.floor(limit / width))
@@ -157,8 +161,7 @@ const detailGLSL = `
     #define getShadow landscapeShadow
   #endif`
 
-export function installDetail(root: T.Scene, lookup: T.Texture, depth: T.DepthTexture) {
-  const seen = new Set<T.Material>()
+export function installDetail(root: T.Scene, lookup: T.Texture, depth: T.DepthTexture, seen: Set<T.Material>) {
   root.traverse(node => {
     if (!(node instanceof T.Mesh && node.receiveShadow)) return
     const m = node.material

@@ -850,7 +850,9 @@ export function preloadScene(signal: AbortSignal, progresso?: (fracao: number) =
 
 // Decode only when entering the world. Keep the same bytes for the HTML
 // image fallback on browsers that cannot decode a tile with createImageBitmap.
-async function decodeTile(blob: Blob) {
+async function decodeTile(blob: Blob, abrir?: (blob: Blob) => Promise<ImageBitmap | null>) {
+  const pronta = await abrir?.(blob)
+  if (pronta) return pronta
   if (typeof createImageBitmap === 'function') {
     try {
       return await createImageBitmap(blob, {
@@ -866,16 +868,39 @@ async function decodeTile(blob: Blob) {
   }
 }
 
+/** Ajudantes que abrem as imagens em segundo plano. Sem eles, ou se um falhar, decodeTile abre aqui mesmo. */
+function ajudantes() {
+  const pedidos = new Map<number, (imagem: ImageBitmap | null) => void>()
+  let vez = 0, quebrou = false
+  const parar = () => { quebrou = true; for (const w of todos) w.terminate(); for (const ok of pedidos.values()) ok(null); pedidos.clear() }
+  const todos: Worker[] = []
+  try {
+    for (let i = 0; i < 3; i++) {
+      const w = new Worker(new URL('./imagens.worker.ts', import.meta.url), { type: 'module' })
+      w.onmessage = ({ data }) => { pedidos.get(data.n)?.(data.imagem); pedidos.delete(data.n) }
+      w.onerror = parar
+      todos.push(w)
+    }
+  } catch { parar() }
+  return { parar, abrir: (blob: Blob) => new Promise<ImageBitmap | null>(ok => {
+    if (quebrou) return ok(null)
+    const n = vez++
+    pedidos.set(n, ok)
+    todos[n % todos.length].postMessage({ n, blob })
+  }) }
+}
+
 export async function uploadArtwork(renderer:T.WebGLRenderer, progress:(fraction:number)=>void){
   let uploaded=0
   const sources = new Set([...arrays.values()].flat())
+  const { abrir, parar } = ajudantes()
   await Promise.all(Array.from(artwork, async ([map, url]) => {
-    map.image = await decodeTile(await assetBlob(url))
+    map.image = await decodeTile(await assetBlob(url), abrir)
     map.flipY = map.image instanceof HTMLImageElement
     map.needsUpdate = true
     if(!sources.has(map))renderer.initTexture(map)
     progress(++uploaded/artwork.size)
-  }))
+  })).finally(parar)
   const fillArrays=()=>{
     for (const [pair,layers] of arrays) {
       // Size the immutable storage from the decoded artwork. A partial

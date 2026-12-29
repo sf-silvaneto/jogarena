@@ -79,8 +79,9 @@ const twine = new T.MeshLambertMaterial({ map: hemp, color: new T.Color(1.74, 1.
 const uv = cord.attributes.uv
 for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), 0.24 + 0.059 * uv.getX(i))
 
-export async function moorings(scene: T.Scene, envMap: T.Texture) {
-  const { scene: source } = await loadAsset(sceneModels.boats, new GLTFLoader())
+export const loadBoats = () => loadAsset(sceneModels.boats, new GLTFLoader())
+export async function moorings(scene: T.Scene, envMap: T.Texture, model: ReturnType<typeof loadBoats>) {
+  const { scene: source } = await model
   const materials = finishes(envMap)
   const t = new T.Object3D()
   const a = new T.Vector3(),

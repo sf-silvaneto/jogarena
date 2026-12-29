@@ -47,7 +47,17 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
     pararComAviso(motivo, () => { som.update(undefined, 0, 1, []); aoFalhar() })
   }
   canvas.addEventListener('webglcontextlost', () => pararJogo('video'))
-  const { scene, sun, skyLight, sky, probe, props, time, roadMesh, flutter, showMeadow, vehicle, floatBoats, reflectMountains } = await buildWorld(renderer, progresso)
+  const fog = new T.FogExp2(0xbde2fa, .00091)
+  /** Um alvo igual ao do filme da corrida: os programas dependem dele, da neblina e das luzes. */
+  const warmup = new T.WebGLRenderTarget(16, 16, filmFormat(renderer))
+  function preparar(scene: T.Scene) {
+    scene.fog = fog
+    renderer.setRenderTarget(warmup)
+    renderer.compile(scene, new T.PerspectiveCamera())
+    renderer.setRenderTarget(null)
+    scene.fog = null
+  }
+  const { scene, sun, skyLight, sky, probe, props, time, roadMesh, flutter, showMeadow, vehicle, floatBoats, reflectMountains } = await buildWorld(renderer, progresso, { preparar })
   const warmSun = sun.color.clone(), clearSun = new T.Color(1, .801, .568)
   const reflectBoats = harbourMirror(renderer, scene)
   const spray = glassSpray(bed)
@@ -58,7 +68,6 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   roadStones(scene, roadMesh.geometry, camera)
   const dust = gravelDust(renderer, scene, roadMesh.geometry, sun.shadow, spray, camera)
   installTerrainOcclusion(scene, camera, props.cover.terrain)
-  const fog = new T.FogExp2(0xbde2fa, .00091)
   const north = document.querySelector<SVGElement>('#north svg')!
 
   let car = spawn(largada), previous = { ...car }, lap = new Lap(largada)
@@ -425,7 +434,6 @@ export async function abrir(som: ReturnType<typeof sound>, largada: number, prog
   reflectMountains(renderer, camera.position)
   probe.update(vehicle.car)
   sky.position.copy(camera.position)
-  const warmup = new T.WebGLRenderTarget(16, 16, filmFormat(renderer))
   renderer.setRenderTarget(warmup)
   await renderer.compileAsync(scene, camera)
   renderer.render(scene, camera)

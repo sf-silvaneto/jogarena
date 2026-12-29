@@ -22,10 +22,12 @@ const fracao = (f: number) => { carga.style.setProperty('--ready', String(f)); c
 
 document.documentElement.dataset.abriu = '1' // ver ferramentas/montar/aviso-de-carga.mjs
 let largada = DIA ? DESAFIO.largada * length : 0, comecou = false, baixa: Promise<void> | undefined
-/** Baixa os arquivos da pista uma vez so. O que falhar aqui e pedido de novo na hora de jogar. */
+/** Quanto ja desceu e quanto ja subiu para a placa: as duas coisas andam juntas. */
+const parte = { desceu: 0, subiu: 0 }
+const andou = (qual: keyof typeof parte, f: number) => { parte[qual] = f; fracao(.05 + .6 * parte.desceu + .33 * parte.subiu) }
+/** Poe os arquivos da pista na fila de download, uma vez so. O que falhar aqui e pedido de novo por quem precisar dele. */
 function baixar() {
-  baixa ??= import('./materials.ts').then(m => m.preloadScene(parar.signal, f => fracao(.05 + .65 * f)))
-  return baixa
+  return baixa ??= import('./materials.ts').then(m => { m.preloadScene(parar.signal, f => andou('desceu', f)).catch(() => {}) })
 }
 /** Sem placa de video, o navegador desenha pelo processador: a pista baixaria inteira para travar ou nem abrir. */
 function videoFraco(): boolean {
@@ -45,9 +47,10 @@ async function jogar() {
   // Na primeira vez, da para ler enquanto a pista abre.
   if (!tutorial.visto) tutorial.primeira(() => { som.unlock(); document.querySelector('canvas')!.focus({ preventScroll: true }) }, META, DIA)
   try {
+    // O cenario vai sendo montado enquanto os arquivos descem.
     await baixar().catch(() => { baixa = undefined })
     const { abrir } = await import('./jogo.ts')
-    await abrir(som, largada, f => fracao(.7 + .28 * f))
+    await abrir(som, largada, f => andou('subiu', f))
     carga.hidden = true
     if (tutorial.aberto) tutorial.focar()
   } catch (e) {
