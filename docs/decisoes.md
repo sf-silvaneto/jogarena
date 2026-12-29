@@ -12,7 +12,7 @@ Modelo:
 ```
 
 ## 2026-12-29: a ilha e a pescaria ficam na conta e no código (#312)
-- **Decisão:** a ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar são salvas no servidor, na conta de quem entra com Google, e vão no código de 6 letras. O arquivo fica como cópia de reserva. Se os dois aparelhos mudaram, a pessoa escolhe qual fica.
+- **Decisão:** a ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar são salvas no servidor, na conta de quem entra com Google, e vão no código de 6 letras. Não há arquivo para baixar em Meu progresso. Cada perfil tem o seu código. Se os dois aparelhos mudaram, a pessoa escolhe qual fica.
 - **Motivo:** o dono preferiu o servidor, por ser mais fácil e não perder o progresso.
 - **Consequência:** a conta passa a guardar os nomes escritos na ilha, e a Privacidade diz isso. Guardar no servidor não impede trapaça, porque o jogo roda no aparelho: por isso nada dali entra em ranking, carta ou gincana.
 

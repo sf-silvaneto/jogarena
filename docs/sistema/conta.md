@@ -49,7 +49,7 @@ O `BANCO` também precisa estar ligado ([ranking.md](ranking.md)). Depois, em **
 | `DELETE /api/conta` | Apaga a conta e todas as sessões |
 
 - **Regras do progresso:** `jogos/comum/progresso.ts`, usado pelo site e pelo servidor. Juntar fica com o melhor recorde, soma as cartas e vale a lista de favoritos mexida por último. O teto do recorde de cada jogo vem de `jogos/cadastro.ts`.
-- **Ilha e vida de pescador:** não se juntam. Só um lado mudou: vale ele. Os dois mudaram: Meu progresso pergunta. Com o jogo aberto em outra aba, o site não troca o salvo. Também vão no código de 6 letras. Até 400 mil caracteres cada; `lerMundo` recusa moedas impossíveis e tira sinais de código.
+- **Ilha e vida de pescador:** não se juntam. Só um lado mudou: vale ele. Os dois mudaram: Meu progresso pergunta. Com o jogo aberto em outra aba, o site não troca o salvo. Também vão no código de 6 letras, que é de um perfil só. Até 400 mil caracteres cada; `lerMundo` recusa moedas impossíveis e tira sinais de código.
 - **Quando salva:** ao abrir qualquer página do site, ao voltar de um jogo e ao mudar um favorito. O jogo em si não salva na conta: quem fecha a aba no meio salva na próxima visita.
 - **Dados:** só o número do Google, embaralhado, o progresso e o último dia de uso. A ilha leva os nomes que a pessoa escreveu nela. O Google não nos dá nome, e-mail ou foto. Sessão de 90 dias, ou de 4 horas em aparelho emprestado; conta parada por um ano é apagada.
 - **Fora da conta:** o limite e o tempo de jogo, que são um combinado do aparelho, e o ranking.

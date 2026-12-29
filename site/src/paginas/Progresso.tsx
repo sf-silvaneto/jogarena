@@ -167,7 +167,7 @@ async function pedirCodigo(endereco: string, corpo: unknown): Promise<RespostaCo
 const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) ? e.message : SEM_REDE);
 
 function LevarDaqui({ p }: { p: Dados }) {
-  const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
+  const nome = useGuardado('jogarena.nome'), [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
   // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
   const reserva = paraCodigo(p), agora = reserva + marcaDosMundos(), vale = feito && feito.de === agora ? feito : null;
   async function criar() {
@@ -182,6 +182,7 @@ function LevarDaqui({ p }: { p: Dados }) {
   return (
     <>
       <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto. A ilha e a pescaria vão.</p>
+      <p><strong>Cada perfil tem o seu código.</strong> Este leva só {nome ? <>o de <span translate="no">{nome}</span></> : 'o perfil que está jogando'}. Para levar outro, troque em <a href="#perfis">Quem está jogando?</a> e crie mais um.</p>
       <div role="status">
         {vale && (
           <>
@@ -198,13 +199,14 @@ function LevarDaqui({ p }: { p: Dados }) {
           </>
         ) : <button type="button" className="botao" disabled={ocupado} aria-disabled={segura > 0} onClick={() => void criar()}>{ocupado ? 'Criando…' : segura ? `Novo código em ${segura} s` : 'Criar código'}</button>}
       </p>
-      <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu. A ilha e a pescaria têm cópia própria, mais abaixo.')}>Copiar reserva que não vence</button></p>
+      <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu. Ela não leva a ilha nem a pescaria: para isso, use o código ou a conta.')}>Copiar reserva que não vence</button></p>
       <Recado texto={recado} tom={falhou ? 'erro' : 'certo'} />
     </>
   );
 }
 
 function Codigo({ p }: { p: Dados | null }) {
+  const nome = useGuardado('jogarena.nome');
   const [texto, setTexto] = useState(''), [aviso, setAviso] = useState(''), [achado, setAchado] = useState<{ codigo: string; p?: Dados; mundos?: string[]; erro?: string } | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null), pequeno = curto(texto), busca = achado?.codigo === pequeno ? achado : null;
   const mundos = busca?.mundos ?? [], nomes = mundos.flatMap(t => lerMundo(t)?.nome ?? []);
@@ -237,6 +239,7 @@ function Codigo({ p }: { p: Dados | null }) {
         </div>
         <div>
           <h3 ref={titulo} tabIndex={-1}>De outro aparelho para este</h3>
+          <p>O que vier entra {nome ? <>no perfil de <strong translate="no">{nome}</strong></> : 'no perfil que está jogando'}. O código é de outra pessoa da casa? Antes de digitar, crie ou escolha o perfil dela em <a href="#perfis">Quem está jogando?</a>.</p>
           <label htmlFor="colar">Digite o código</label>
           <input id="colar" type="text" placeholder="K7M 4P9" spellCheck={false} autoComplete="off" autoCapitalize="characters" aria-describedby="colar-ajuda" value={texto} onChange={e => { setTexto(e.target.value); setAviso(''); }} />
           <p className="miudo" id="colar-ajuda">São 6 letras e números, e a busca começa sozinha. A cópia de reserva também entra aqui, inteira.</p>

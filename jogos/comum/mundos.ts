@@ -1,4 +1,4 @@
-// A ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar fora do aparelho: na conta, no código e em arquivo.
+// A ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar fora do aparelho: na conta e no código. O jogo da ilha também abre a cópia que ele mesmo guarda.
 // O site, o servidor e o jogo leem por aqui, porque o texto pode vir de qualquer lugar.
 export type Mundo = 'vida-na-ilha' | 'pesca-em-alto-mar'
 export const CHAVE_DO_MUNDO: Record<Mundo, string> = { 'vida-na-ilha': 'vida-na-ilha.ilha', 'pesca-em-alto-mar': 'pesca-em-alto-mar.ilha' }

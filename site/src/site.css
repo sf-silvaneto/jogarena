@@ -114,7 +114,6 @@ a.botao:active{transform:translateY(2px)}
 .recado.certo{background:var(--certo-fundo);color:var(--certo)}
 .cartao input[aria-invalid=true]{border-color:var(--erro)}
 .pergunta{margin-top:16px;padding-top:4px;border-top:2px solid var(--linha)}
-.pergunta+h3{margin-top:28px}
 
 .vitrine{display:grid;gap:clamp(18px,2.4vw,28px);padding-block:clamp(28px,4vw,56px)}
 .vitrine+.faixa{padding-top:0}

@@ -106,4 +106,4 @@ Em `jogos/pesca-em-alto-mar/src/`:
 | 2026-12-29 | #290 | Abre em 12 s em vez de 18: os programas da placa de vídeo são pedidos logo no começo, com a imagem idêntica |
 | 2026-12-28 | #256 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
 | 2026-12-29 | #310 | Página, tutorial e dúvidas dizem o que cada erro na fisgada faz (o equipamento nunca se perde) e os sinais além da cor. A página ganhou os pontos das 18 espécies, conferidos pelo teste |
-| 2026-12-29 | #312 | A vida de pescador vai na conta e no código, com cópia de reserva em arquivo |
+| 2026-12-29 | #312 | A vida de pescador vai na conta e no código |
