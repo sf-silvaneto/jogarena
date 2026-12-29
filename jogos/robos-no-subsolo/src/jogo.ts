@@ -71,7 +71,7 @@ interface Bagagem { hp: number; maxHp: number; armor: number; guns: GunId[]; gun
 
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let tremor = ler(`${ID}.tremor`) ? ler(`${ID}.tremor`) === 'sim' : !calmo, mira = ler(`${ID}.mira`) !== 'nao', mudo = comecaMudo();
+  let tremor = ler(`${ID}.tremor`) ? ler(`${ID}.tremor`) === 'sim' : !calmo, mira = ler(`${ID}.mira`) !== 'nao', comMusica = ler(`${ID}.musica`) !== 'nao', mudo = comecaMudo();
   const NIVEIS = leve ? NIVEIS_CELULAR : NIVEIS_PC, tela = $<HTMLCanvasElement>('cena');
   const qualidade = { half: leve, scale: NIVEIS[0][0] as number, maxDpr: 2, reflections: true, reflScale: NIVEIS[0][1] as number, msaa: leve ? 2 : 4, fino: !leve };
   const imagem = new Renderer(tela, qualidade); imagem.resize(); setMaxAnisotropy(imagem.gl.capabilities.getMaxAnisotropy()); imagem.setNoise(makeNoiseTexture());
@@ -160,6 +160,8 @@ async function comecar() {
     if (cmd.device === 'touch') { if (tremor) navigator.vibrate?.(Math.round(18 + 30 * k)); return; }
     if (cmd.device === 'pad' && tremor) for (const p of navigator.getGamepads?.() ?? []) void (p as any)?.vibrationActuator?.playEffect?.('dual-rumble', { startDelay: 0, duration: Math.round(90 + 120 * k), weakMagnitude: .35 + .4 * k, strongMagnitude: .2 + .6 * k })?.catch?.(() => {});
   };
+  /** Desligada na pausa, so a musica cala: tiros, passos e radio continuam. */
+  const tocarMusica = () => som.setVolumes(comMusica ? .8 : 0, som.volSfx); tocarMusica();
   let tocando = ''; const musica = (nome: string, seg: number) => { tocando = nome; som.setMusic(nome, seg); };
   function avisar(e: GameEvent) {
     switch (e.type) {
@@ -229,7 +231,7 @@ async function comecar() {
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { for (const [id, x] of [['mira', mira], ['tremor', tremor]] as const) $(id).setAttribute('aria-pressed', String(x)); }
+  function opcoes() { for (const [id, x] of [['musica', comMusica], ['mira', mira], ['tremor', tremor]] as const) $(id).setAttribute('aria-pressed', String(x)); }
   function pausar(x: boolean) {
     if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; guardarTempo(); if (!x) { som.unlock(); cmd.reset(); } ouvir(); mostrarTelas();
     if (!x && escolhendo) ($('cartas').firstChild as HTMLElement | null)?.focus({ preventScroll: true });
@@ -245,6 +247,7 @@ async function comecar() {
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(true); });
   setasNasTelas();
   ligarSom({ get mudo() { return mudo; }, ajustar(m) { mudo = m; ouvir(); } });
+  $('musica').addEventListener('click', () => { comMusica = !comMusica; gravar(`${ID}.musica`, comMusica ? 'sim' : 'nao'); tocarMusica(); opcoes(); });
   $('mira').addEventListener('click', () => { mira = cmd.settings.assist = !mira; gravar(`${ID}.mira`, mira ? 'sim' : 'nao'); opcoes(); });
   $('tremor').addEventListener('click', () => { tremor = !tremor; gravar(`${ID}.tremor`, tremor ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { const n = Number(e.key); if (escolhendo && !pausado && n >= 1 && n <= 3) ($('cartas').children[n - 1] as HTMLElement).click(); });
@@ -328,7 +331,7 @@ async function comecar() {
   if (TESTE) Object.assign(window, { __jogo: {
     avancar, desenhar, imagem, cmd, som, GUNS, IMPLANTS,
     partida: () => partida, feitos,
-    estado: () => ({ fase, pausado, descendo, escolhendo, mira, tremor, semente: partida.seed, zona: partida.theme?.key, pontos: partida.score, vida: partida.player.hp, modo: partida.mode, nivel: nitidez.nivel, aparelho: cmd.device, ...feitos() }),
+    estado: () => ({ fase, pausado, descendo, escolhendo, mira, musica: comMusica, tremor, semente: partida.seed, zona: partida.theme?.key, pontos: partida.score, vida: partida.player.hp, modo: partida.mode, nivel: nitidez.nivel, aparelho: cmd.device, ...feitos() }),
     /** Joga sozinho por `seg` segundos, pelo mesmo caminho de quem joga, sem desenhar. `forte`: nada acerta a Rin. */
     comecar(s: number) { proxima = s; fase = 'abertura'; iniciar(); },
     erro: errar,

@@ -45,10 +45,10 @@ function semJogo(motivo: string) {
 
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo; const parado = () => !balanco;
+  let musica = ler(`${ID}.musica`) !== 'nao'; let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo; const parado = () => !balanco;
   const cena = $<HTMLCanvasElement>('cena'), gl = cena.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('sem WebGL 2');
   const renderer = new WebGLRenderer({ canvas: cena, context: gl }), mundo: any = await makeWorld(renderer, leve, parado);
-  const som: any = createSound(createMusic); som.setVolume(volumeGeral()); som.toggle(!comecaMudo());
+  const som: any = createSound(createMusic); som.setVolume(volumeGeral()); som.toggle(!comecaMudo()); som.setMusic(musica);
   type Fase = 'abertura' | 'jogo' | 'fim';
   let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, robo = false, t = 0, queda = 0;
   // O desafio tem um percurso por dia, igual para todos; a partida livre sorteia um dos mesmos percursos ja conferidos.
@@ -144,7 +144,7 @@ async function comecar() {
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { $('balanco').setAttribute('aria-pressed', String(balanco)); }
+  function opcoes() { $('musica').setAttribute('aria-pressed', String(musica)); $('balanco').setAttribute('aria-pressed', String(balanco)); }
   function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); if (x) som.pause(); else som.unlock(); mostrarTelas(); }
 
   // --- botoes, teclas e troca de aba
@@ -157,6 +157,7 @@ async function comecar() {
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(true); });
   setasNasTelas();
   ligarSom({ get mudo() { return som.muted; }, ajustar(mudo) { som.setVolume(volumeGeral()); som.toggle(!mudo); if (jogando()) som.unlock(); } });
+  $('musica').addEventListener('click', () => { musica = !musica; gravar(`${ID}.musica`, musica ? 'sim' : 'nao'); som.setMusic(musica); opcoes(); });
   $('balanco').addEventListener('click', () => { balanco = !balanco; gravar(`${ID}.balanco`, balanco ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
@@ -223,7 +224,7 @@ async function comecar() {
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) { t += 1 / 30; mover(1 / 30); } robo = false; if (fase === 'jogo') painel(); },
     /** Um quadro com o piloto jogando, com imagem. */
     quadro(dt: number) { t += dt; robo = true; mover(dt); robo = false; painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } desenhar(); },
-    estado: () => ({ fase, pausado, balanco, s: partida.run.s, base: partida.run.base, x: partida.run.x, alvo: partida.run.target, altura: partida.run.height, carga: partida.run.charge, metros: partida.metros, cristais: partida.cristais, bichos: partida.acertos, mundos: partida.mundos.size, mundo: partida.mundo, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, motivo: partida.motivo, percurso, itens: partida.run.items.map((i: any) => [i.kind, i.species ?? '', Math.round(i.s * 10), Math.round(i.x * 10)].join()).join(' '), toque: cmd.toque, recorde }),
+    estado: () => ({ fase, pausado, balanco, musica, s: partida.run.s, base: partida.run.base, x: partida.run.x, alvo: partida.run.target, altura: partida.run.height, carga: partida.run.charge, metros: partida.metros, cristais: partida.cristais, bichos: partida.acertos, mundos: partida.mundos.size, mundo: partida.mundo, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, motivo: partida.motivo, percurso, itens: partida.run.items.map((i: any) => [i.kind, i.species ?? '', Math.round(i.s * 10), Math.round(i.x * 10)].join()).join(' '), toque: cmd.toque, recorde }),
     partida: () => partida, mundo, MUNDOS, flight,
     /** Para as fotos: outra partida, com esta semente, a partir deste metro da pista, ja depois de `seg` segundos do piloto. */
     ir(semente: number, inicio: number, seg: number) { partida = new Partida([semente, inicio]); mundo.field.reset(); queda = 0; fase = 'jogo'; mundo.recuar(false, true); for (let n = 0; n < seg * 60 && !partida.acabou; n++) { t += 1 / 60; robo = true; mover(1 / 60); robo = false; } painel(); },

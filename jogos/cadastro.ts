@@ -275,7 +275,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Construa torres, segure as ondas de monstros e não deixe o fogo apagar.', ids: 'tela', ranking: true,
       pe: '<p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida', certeza: 'Encerrar esta partida? A onda em que você está fica guardada.', aviso: 'Se você sair, esta partida termina.',
-      opcoes: [{ id: 'claroes', nome: 'Clarões mais fracos' }, { id: 'vibra', nome: 'Vibração', ligada: true, escondida: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'claroes', nome: 'Clarões mais fracos' }, { id: 'vibra', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
   'drift-na-serra': {
@@ -382,7 +382,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Corra por mundos de tinta fresca. Desvie, pule e pinte os bichos do caminho.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Câmera que balança', ligada: true }],
     },
   },
   'bike-na-ladeira': {
@@ -397,7 +397,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Junte as estrelas, faça manobras nos saltos e chegue logo à praça.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Câmera que balança', ligada: true }],
     },
   },
   'rasante-na-montanha': {
@@ -412,7 +412,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Desça a montanha voando. Quanto mais perto do chão, mais pontos.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }, { id: 'inverter', nome: 'Inverter subir e descer', ligada: false }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Câmera que balança', ligada: true }, { id: 'inverter', nome: 'Inverter subir e descer', ligada: false }],
     },
   },
   'manobras-na-neve': {
@@ -427,7 +427,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Desça a montanha, estoure os balões e faça manobras nos saltos.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Câmera que balança', ligada: true }],
     },
   },
   'kart-dos-bichos': {
@@ -442,7 +442,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Escolha um bicho, derrape nas curvas e passe os sete rivais.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar corrida',
-      opcoes: [{ id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
     },
   },
   'rali-na-chuva': {
@@ -472,7 +472,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Desça os nove andares, destrua os robôs e derrote a Matriarca.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'mira', nome: 'Ajuda na mira', ligada: true }, { id: 'tremor', nome: 'Tremor', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'mira', nome: 'Ajuda na mira', ligada: true }, { id: 'tremor', nome: 'Tremor', ligada: true }],
     },
   },
   'do-lago-ao-farol': {
@@ -527,6 +527,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Pesque, cace insetos, plante e decore uma ilha só sua.', fim: true, ids: 'inicio',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }],
     },
   },
   'pesca-em-alto-mar': {

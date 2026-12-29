@@ -44,6 +44,7 @@ export class AudioEngine {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this.musicOn = true;
     this.volume = 0.8;
     this.gameplay = false;       // gameplay SFX/engine active (race states)
     this.paused = false;
@@ -86,7 +87,9 @@ export class AudioEngine {
     this.comp.attack.value = 0.004; this.comp.release.value = 0.2;
     this.master.connect(this.comp); this.comp.connect(ctx.destination);
 
-    this.musicGain = ctx.createGain(); this.musicGain.gain.value = 0.42; this.musicGain.connect(this.master);
+    this.musicGain = ctx.createGain(); this.musicGain.gain.value = 0.42;
+    // so a musica: a chave da pausa
+    this.musicSwitch = ctx.createGain(); this.musicSwitch.gain.value = this.musicOn ? 1 : 0; this.musicGain.connect(this.musicSwitch); this.musicSwitch.connect(this.master);
     this.sfxGain = ctx.createGain(); this.sfxGain.gain.value = 0.9; this.sfxGain.connect(this.master);
 
     // shared noise buffer (2 s)
@@ -167,6 +170,8 @@ export class AudioEngine {
   }
   setVolume(v) { this.volume = clamp(v, 0, 1); if (this.master && !this.muted) this.master.gain.value = this.volume; }
 
+  /** Liga e desliga so a musica. */
+  setMusicOn(on) { this.musicOn = !!on; if (this.musicSwitch) this.musicSwitch.gain.value = on ? 1 : 0; }
   playMusic(name) {
     if (!this.ctx) { this._pendingSong = name; return; }
     if (name === this.songName) return;
@@ -370,7 +375,7 @@ export class AudioEngine {
 
   // ------------------------------------------------------------------ music sequencer
   _schedule() {
-    if (!this.ctx || !this.songName || this.ctx.state !== 'running') return;
+    if (!this.ctx || !this.musicOn || !this.songName || this.ctx.state !== 'running') return;
     const song = SONGS[this.songName];
     if (!song) return;
     const now = this.ctx.currentTime;

@@ -40,6 +40,7 @@ function comecar() {
   let mudo = comecaMudo();
   // O motor usa o Math.random dele por ACASO; na gincana, o sorteio tem semente. O volume da Jogarena passa por cima da musica e dos efeitos da ilha.
   const som = { get mudo() { return mudo; }, ajustar(m: boolean) { mudo = m; som.acertar(); }, acertar() { ilha.volume(mudo ? 0 : volumeGeral(), fase !== 'jogo' || pausado || document.hidden); } };
+  if (ler(`${ID}.musica`) === 'nao') ilha.musica(false);
   type Fase = 'abertura' | 'jogo' | 'fim';
   let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, t = 0;
   /** Gincana: 3 minutos valendo ponto. Senao, e a ilha da pessoa. */
@@ -152,6 +153,7 @@ function comecar() {
     $('dica').textContent = cmd.temControle ? 'O analógico anda, e A usa a ferramenta.' : cmd.toque ? 'O direcional anda, e o botão A usa a ferramenta.' : 'Setas andam, e Espaço usa a ferramenta.';
     if (criando) return;
     if (pausado) {
+      $('musica').setAttribute('aria-pressed', String(ilha.musica()));
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou || !gincana; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + (gincana ? ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.' : ' Sua ilha fica salva sozinha.');
       if (gincana) mostrarEstado(partida.pontos.toLocaleString('pt-BR'), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));
       else { const e = ilha.eu(); mostrarEstado((e?.moedas ?? 0).toLocaleString('pt-BR'), 'moedas', `Ilha ${e?.ilha ?? ''}`); }
@@ -170,6 +172,7 @@ function comecar() {
   $('mais-tempo').addEventListener('click', () => { maisTempo(); esgotou = false; pausar(false); });
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(true); });
   setasNasTelas();
+  $('musica').addEventListener('click', () => { $('musica').setAttribute('aria-pressed', String(ilha.musica(!ilha.musica()))); });
   ligarSom({ get mudo() { return som.mudo; }, ajustar: som.ajustar });
   // Esc fecha primeiro o que estiver aberto na ilha. So depois abre a pausa.
   addEventListener('keydown', e => {

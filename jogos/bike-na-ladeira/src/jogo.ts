@@ -44,7 +44,7 @@ function freando(b: any, t: number) {
 
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo;
+  let musica = ler(`${ID}.musica`) !== 'nao'; let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo;
   const tela = $<HTMLCanvasElement>('cena'), gl = tela.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('sem WebGL 2');
   const cena: any = await criarCena(tela, gl, leve, () => balanco), som: any = createAudio(); let mudo = comecaMudo();
   type Fase = 'abertura' | 'jogo' | 'fim';
@@ -157,7 +157,7 @@ async function comecar() {
       $(esgotou ? (podePedirMais() ? 'mais-tempo' : 'encerrar') : 'continuar').focus({ preventScroll: true });
     } else if (menu) $(fim ? 'voltar' : 'jogar').focus({ preventScroll: true });
   }
-  function opcoes() { $('balanco').setAttribute('aria-pressed', String(balanco)); }
+  function opcoes() { $('musica').setAttribute('aria-pressed', String(musica)); $('balanco').setAttribute('aria-pressed', String(balanco)); }
   function pausar(x: boolean) { if (fase !== 'jogo' || (!x && esgotou)) return; pausado = x; cmd.soltar(); guardarTempo(); ouvir(0); if (!x) som.unlock(); mostrarTelas(); }
 
   // --- botoes, teclas e troca de aba
@@ -170,6 +170,7 @@ async function comecar() {
   encerrarComCerteza(() => esgotou, () => { esgotou = false; pausado = false; terminar(true); });
   setasNasTelas();
   ligarSom({ get mudo() { return mudo; }, ajustar(m) { mudo = m; if (jogando()) som.unlock(); ouvir(0); } });
+  $('musica').addEventListener('click', () => { musica = !musica; gravar(`${ID}.musica`, musica ? 'sim' : 'nao'); ouvir(0); opcoes(); });
   $('balanco').addEventListener('click', () => { balanco = !balanco; gravar(`${ID}.balanco`, balanco ? 'sim' : 'nao'); opcoes(); });
   addEventListener('keydown', e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.code === 'Escape') && fase === 'jogo') { e.preventDefault(); pausar(!pausado); } });
   for (const ev of ['pointerup', 'keydown', 'touchend'] as const) addEventListener(ev, () => { if (jogando()) som.unlock(); }, { passive: true });
@@ -206,7 +207,7 @@ async function comecar() {
     const c: Comando | null = robo ? null : cmd.ler(), avisos = partida.passo(dt, c); for (const e of partida.eventos) if (e.type !== 'split') som.play(e); for (const a of avisos) avisar(a);
   }
   /** O som acompanha a bicicleta: pneu, vento, plateia e musica. Nas telas, so a musica, baixinha, e nada na abertura. */
-  function ouvir(dt: number) { som.update(figura(), dt, { screen: pausado ? 'pause' : fase === 'jogo' ? partida.acabou ? 'runout' : 'ride' : 'results', volume: mudo || fase === 'abertura' ? 0 : volumeGeral(), sound: !mudo, music: true, camera: 'chase' }); }
+  function ouvir(dt: number) { som.update(figura(), dt, { screen: pausado ? 'pause' : fase === 'jogo' ? partida.acabou ? 'runout' : 'ride' : 'results', volume: mudo || fase === 'abertura' ? 0 : volumeGeral(), sound: !mudo, music: musica, camera: 'chase' }); }
   const figura = () => partida.chegou ? freando(partida.b, parou) : partida.b;
   /** real: o tempo de verdade desde o ultimo quadro. Em aparelho lento ele passa do dt, e e ele que vale para o limite do dia. */
   function avancar(dt: number, real = dt) {
@@ -244,7 +245,7 @@ async function comecar() {
     robo(seg: number) { robo = true; for (let n = 0; n < seg * 30 && fase === 'jogo'; n++) { t += 1 / 30; mover(1 / 30); } robo = false; if (fase === 'jogo') painel(); },
     /** Um quadro com o piloto jogando, com imagem. */
     quadro(dt: number) { t += dt; robo = true; mover(dt); robo = false; if (fase === 'jogo') painel(); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } desenhar(dt); },
-    estado: () => { const b = partida.b; return { fase, pausado, balanco, trecho: atual.trecho, luz: atual.luz, semente: atual.semente, inicio: partida.inicio, fim: partida.fim, s: b.s, x: b.x, rumo: b.yaw, velocidade: b.speed, noChao: b.grounded, caido: b.crash, falta: partida.falta, estrelas: partida.pegas, manobras: partida.manobras, saltos: partida.saltos, quedas: partida.quedas, rapidez: partida.rapidez, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, venceu, nivel: cena.nivel, som: som.debug() }; },
+    estado: () => { const b = partida.b; return { fase, pausado, balanco, musica, trecho: atual.trecho, luz: atual.luz, semente: atual.semente, inicio: partida.inicio, fim: partida.fim, s: b.s, x: b.x, rumo: b.yaw, velocidade: b.speed, noChao: b.grounded, caido: b.crash, falta: partida.falta, estrelas: partida.pegas, manobras: partida.manobras, saltos: partida.saltos, quedas: partida.quedas, rapidez: partida.rapidez, pontos: partida.pontos, segundos: partida.segundos, acabou: partida.acabou, chegou: partida.chegou, venceu, nivel: cena.nivel, som: som.debug() }; },
     partida: () => partida, cena, TRECHOS,
     /** Para as fotos: outra descida, neste trecho e luz, ja depois de `s` metros da ladeira. */
     ir(n: number, luz: Luz, semente: number, s = 0) { atual = { trecho: n, luz, semente }; partida = new Partida(n, semente, luz); cena.carregar(partida.trecho.line, luz); parou = 0; fase = 'jogo'; robo = true; for (let k = 0; k < 9000 && !partida.acabou && partida.b.s < s; k++) { t += 1 / 60; partida.passo(1 / 60, null); } robo = false; cena.recuar(false); painel(); },

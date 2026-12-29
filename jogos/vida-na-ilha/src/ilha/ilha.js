@@ -3529,7 +3529,7 @@ $('pClose').onclick=closePanel;
 $('panel').addEventListener('pointerdown',e=>{if(e.target.id==='panel')closePanel()});
 $('pBody').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=PA[el.dataset.a];if(f){const keep=f(el.dataset,el);if(PAN.open&&keep!==false)refreshPanel();uiDirty()}});
 const pct=v=>Math.round(v*100)+'%';
-$('pBody').addEventListener('input',e=>{const el=e.target;if(el.dataset.set){S.set[el.dataset.set]=+el.value;applyVol();const v=pct(+el.value),o=el.nextElementSibling;el.setAttribute('aria-valuetext',v);if(o&&o.tagName==='OUTPUT')o.textContent=v}});
+$('pBody').addEventListener('input',e=>{const el=e.target;if(el.dataset.set){S.set[el.dataset.set]=+el.value;if(el.dataset.set==='music'&&+el.value>0)musica(true);applyVol();const v=pct(+el.value),o=el.nextElementSibling;el.setAttribute('aria-valuetext',v);if(o&&o.tagName==='OUTPUT')o.textContent=v}});
 // volume sticks on release (change, not every input step); the Effects slider plays a short preview
 $('pBody').addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.set){S.set[el.dataset.set]=+el.value;applyVol();if(el.dataset.set==='sfx')sfx('pick');save()}});
 const tabs=list=>`<div class="tabs" role="tablist">${list.map(([k,l])=>`<button role="tab" aria-selected="${PAN.tab===k}" class="${PAN.tab===k?'on':''}" data-a="tab" data-t="${k}">${l}</button>`).join('')}</div>`;
@@ -3868,7 +3868,7 @@ function renderPhone(){
       SONGS.map(([id,nm,,,bpm])=>{const o=own(id),hd=S.gig.heard[id];return li(o?'💿':hd?'🎵':'❔',o||hd?esc(nm):'???',o?`É seu · ${bpm} bpm`:hd?'Ouvida em um show de sábado':'Ainda não ouvida',o?`<button class="btn alt" data-a="songpv" data-id="${id}">▶ Ouvir um trecho</button>`:'')}).join('')+'</div>'}
     case 'cam':return back+'<p>O modo foto esconde os menus para você tirar uma foto da ilha.</p><button class="btn" data-a="photo"><span aria-hidden="true">📷</span> Ligar o modo foto</button>';
     case 'set':{const local=new Date(nowMs()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
-      return back+`<h3>Som</h3>${[['music','Música'],['sfx','Efeitos']].map(([k,l])=>{const v=pct(S.set[k]);return `<label class="row">${l} <input type="range" min="0" max="1" step="0.05" value="${S.set[k]}" data-set="${k}" aria-valuetext="${v}"><output>${v}</output></label>`}).join('')}
+      return back+`<h3>Som</h3>${[['music','Música'],['sfx','Efeitos']].map(([k,l])=>{const x=k==='music'&&!AU.mus?0:S.set[k],v=pct(x);return `<label class="row">${l} <input type="range" min="0" max="1" step="0.05" value="${x}" data-set="${k}" aria-valuetext="${v}"><output>${v}</output></label>`}).join('')}
       <h3>Movimento</h3><div class="row" role="group" aria-label="Menos movimento"><span>Menos movimento:</span>${[['auto','Automático',S.set.rm==null],['1','Ligado',S.set.rm===true],['0','Desligado',S.set.rm===false]].map(([v,l,on])=>`<button class="btn ${on?'':'alt'}" data-a="rm" data-v="${v}" aria-pressed="${on}">${l}</button>`).join('')}</div><p class="mute">No automático, segue o seu aparelho. Ligado, tira tremores, árvores balançando e vibração.</p>
       <h3>Letras</h3><div class="row" role="group" aria-label="Velocidade do texto"><span>Velocidade:</span>${['Lento','Normal','Rápido','Na hora'].map((l,i)=>`<button class="btn ${S.set.ts===i?'':'alt'}" data-a="ts" data-v="${i}" aria-pressed="${S.set.ts===i}">${l}</button>`).join('')}</div>
       <div class="row" role="group" aria-label="Tamanho do texto" style="margin-top:8px"><span>Tamanho:</span>${FS_STEPS.map((v,i)=>`<button class="btn ${S.set.fs===v?'':'alt'}" data-a="fs" data-v="${v}" aria-pressed="${S.set.fs===v}">${['Normal','Grande','Maior'][i]}</button>`).join('')}</div>
@@ -3956,16 +3956,17 @@ function computeHint(){
 }
 
 /* =============================== AUDIO =============================== */
-const AU={vol:.5,preso:false,g:null,c:null,s:null,m:null,nb:null,next:0,step:0,timer:0};
+const AU={mus:true,am:null,vol:.5,preso:false,g:null,c:null,s:null,m:null,nb:null,next:0,step:0,timer:0};
 function auInit(){
   if(AU.c){if(AU.c.state==='suspended'&&!AU.preso)AU.c.resume().catch(()=>{});return}if(AU.preso)return;
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  try{AU.c=new C();AU.s=AU.c.createGain();AU.m=AU.c.createGain();const comp=AU.c.createDynamicsCompressor();AU.s.connect(comp);AU.m.connect(comp);AU.g=AU.c.createGain();AU.g.gain.value=AU.vol;comp.connect(AU.g);AU.g.connect(AU.c.destination);
+  try{AU.c=new C();AU.s=AU.c.createGain();AU.m=AU.c.createGain();AU.am=AU.c.createGain();const comp=AU.c.createDynamicsCompressor();AU.s.connect(comp);AU.m.connect(comp);AU.am.connect(comp);AU.g=AU.c.createGain();AU.g.gain.value=AU.vol;comp.connect(AU.g);AU.g.connect(AU.c.destination);
     const len=AU.c.sampleRate*.5,b=AU.c.createBuffer(1,len,AU.c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=acaso()*2-1;AU.nb=b;applyVol();
     AU.timer=setInterval(musicTick,90);AU.ambi=setInterval(ambiTick,1400)}catch(e){AU.c=null}
 }
 function applyCalm(){document.body.classList.toggle('calm',!!calm());document.documentElement.style.setProperty('--fs',String(S&&S.set.fs||1))}   // also applies the text size setting
-function applyVol(){if(!AU.c)return;AU.s.gain.value=S?S.set.sfx:.7;AU.m.gain.value=(S?S.set.music:.45)*.55}
+// a chave Musica da pausa cala so a musica (AU.m); o mar, a chuva e os grilos (AU.am) continuam no volume escolhido no celular da ilha
+function applyVol(){if(!AU.c)return;AU.s.gain.value=S?S.set.sfx:.7;AU.am.gain.value=(S?S.set.music:.45)*.55;AU.m.gain.value=AU.mus?AU.am.gain.value:0}
 function tone(f,d,type='sine',v=.2,t0=0,dest,f2){const c=AU.c;if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(dest||AU.s);o.start(t);o.stop(t+d+.05)}
 function noise(d,v=.2,t0=0,freq=1200,type='lowpass',dest){const c=AU.c;if(!c||!AU.nb)return;const t=c.currentTime+t0,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.nb;f.type=type;f.frequency.value=freq;
@@ -3996,7 +3997,7 @@ function sfx(n){if(!AU.c||!S||S.set.sfx<=0)return;switch(n){
   case 'wellwish':{const f=FR_();tone(1400*f,.18,'sine',.1*VL_(),0,null,700*f);tone(1050,.4,'sine',.09*VL_(),.15);[1568,2093,2637].forEach((q,i)=>tone(q,.3,'sine',.05*VL_(),i*.07+.3));break}}}
 function blip(ch,p){if(!AU.c||!S||S.set.sfx<=0)return;const k=(ch.toLowerCase().charCodeAt(0)-97+26)%26,f=(190+((k*7)%12)*18)*p;tone(f,.055,'triangle',.07,0,null,f*1.12)}
 const SCALES=[[0,2,4,7,9],[0,3,5,7,10],[0,2,4,5,7,9,11],[0,2,3,5,7,9,10]];
-function musicTick(){const c=AU.c;if(!c||c.state==='suspended'||!S||document.hidden||S.set.music<=0||!ativo)return;
+function musicTick(){const c=AU.c;if(!c||c.state==='suspended'||!S||document.hidden||S.set.music<=0||!AU.mus||!ativo)return;
   const h=clk().h,sid=songNow(),sg=sid&&SONG_BY[sid],tourK=isTour()?W.kind:'',bpm=sg?sg[4]:tourK==='tour_atoll'?116:tourK==='tour_caldera'?92:tourK?104:h>=22||h<5?64:h<9?80:h<17?96:76,spb=60/bpm/2;
   if(AU.next<c.currentTime)AU.next=c.currentTime+.05;
   // track-change bridge: a soft ascending motif smooths the cut between music tracks (house ↔ outdoors, gig start/end)
@@ -4057,7 +4058,7 @@ function playTourStep(st,kind,t0,spb){
 
 /* =============================== AMBIENCE =============================== */
 function ambiTick(){const c=AU.c;if(!c||c.state==='suspended'||!S||document.hidden||S.set.music<=0||!ativo||G.scene!=='island')return;
-  if(!AU.a){AU.a=c.createGain();AU.a.connect(AU.m)}
+  if(!AU.a){AU.a=c.createGain();AU.a.connect(AU.am)}
   AU.a.gain.value=calm()?.12:.32;   // reduced-motion users get a quieter ambience bed (audio equivalent of quiet mode)
   // ocean wave swells: slow-attack noise every ~7 s (quiet in calm mode; rain/snow patter already covers it there)
   AU.wv=(AU.wv||0)+1;
@@ -4260,6 +4261,8 @@ export function porToque(x){isTouch=x;if(ativo)document.body.classList.toggle('t
 export const joy=v=>{G.joy=v};
 export const correr=v=>{G.runT=v};
 export function volume(v,preso){AU.vol=v;AU.preso=preso;if(!preso&&ativo)auInit();const c=AU.c;if(!c)return;AU.g.gain.setTargetAtTime(v,c.currentTime,.02);quiet(()=>preso?c.suspend():c.resume())}
+/** A chave Musica da pausa. Sem valor, so diz se ha musica. Ligar com o volume dela no zero volta ao de fabrica. */
+export function musica(x){if(x!==undefined){AU.mus=x;quiet(()=>localStorage.setItem('vida-na-ilha.musica',x?'sim':'nao'));if(x&&S&&S.set.music<=0)S.set.music=.45;applyVol()}return AU.mus&&!(S&&S.set.music<=0)}
 export const ouvir=o=>Object.assign(AVISA,o);
 export const ganhou=n=>{G.ganhou=n};
 /** O que a pessoa ja fez nesta ilha, para as conquistas. */
