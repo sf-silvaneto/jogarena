@@ -1,11 +1,11 @@
 import { Realce } from './Realce';
-import type { ReactNode } from 'react';
 import tutoriais from '../../jogos/tutoriais.json';
+import { OQuePrecisa } from './Selos';
 
 const modos = [['toque', 'Celular ou tablet'], ['teclado', 'Computador'], ['controle', 'Controle de videogame']] as const;
 
 /** Resumo, passo a passo e comandos. O texto é o mesmo que aparece dentro do jogo. */
-export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; children?: ReactNode }) {
+export function Tutorial({ jogo }: { jogo: keyof typeof tutoriais }) {
   const { resumo, passos } = tutoriais[jogo], comandos: Partial<Record<(typeof modos)[number][0], string[][]>> = tutoriais[jogo].comandos;
   return (
     <>
@@ -27,7 +27,7 @@ export function Tutorial({ jogo, children }: { jogo: keyof typeof tutoriais; chi
               {m === 'controle' && <p className="nota">Se o jogo não responder, aperte qualquer botão do controle para o navegador reconhecê-lo.</p>}
             </div>
           ))}
-          {children}
+          <OQuePrecisa id={jogo} />
         </div>
         <ul className="lembretes">
           <li><strong>Menu de pausa:</strong> é nele que você recomeça, encerra, volta ao site e ajusta o som. No controle, o direcional escolhe e o A ou ✕ confirma.</li>

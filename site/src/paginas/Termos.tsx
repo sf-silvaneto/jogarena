@@ -3,7 +3,7 @@ import { RESPONSAVEL } from '../responsavel';
 
 export function Termos() {
   return (
-    <Regras endereco="/termos/" titulo="Termos de uso" bicho="jabuti" atualizada="27 de dezembro de 2026"
+    <Regras endereco="/termos/" titulo="Termos de uso" bicho="jabuti" atualizada="29 de dezembro de 2026"
       texto="As regras para jogar e participar da Jogarena, em português simples. Ao usar o site, você concorda com elas."
       resumo={[
         { titulo: 'Jogue de verdade', texto: 'Nada de robô, programa ou falha do jogo para subir no ranking.' },
@@ -55,7 +55,7 @@ export function Termos() {
         <p>Achou uma falha de segurança? Avise por e-mail antes de contar a outras pessoas.</p>
         </> },
         { id: 'autores', titulo: 'De quem são os jogos', corpo: <>
-        <p>A Jogarena é de Silva Neto, com todos os direitos reservados. Alguns jogos partem de projetos de outras pessoas, que permitem modificar e publicar: a parte delas continua delas, e os autores estão nos créditos, no fim da página de cada jogo. O nome Jogarena, o mascote e os desenhos feitos para o site não podem ser usados como se fossem de outro produto. Você pode gravar e publicar vídeos jogando. Se tem menos de 18 anos, combine antes com um responsável: o vídeo pode mostrar voz, rosto e nome, e recebe comentários de quem você não conhece.</p>
+        <p>A Jogarena é de Silva Neto, com todos os direitos reservados. Alguns jogos partem de projetos de outras pessoas, que permitem modificar e publicar: a parte delas continua delas, e os autores estão nos créditos, no fim da página de cada jogo. O nome Jogarena, o mascote e os desenhos feitos para o site não podem ser usados como se fossem de outro produto. Se você pensa em publicar um vídeo jogando, cuidado: ele pode mostrar voz, rosto e nome, e recebe comentários de quem você não conhece. Com menos de 18 anos, só com um responsável.</p>
         </> },
         { id: 'falhas', titulo: 'Se algo falhar', corpo: <>
         <p>Cuidamos para o site funcionar bem, mas ele é grátis e pode ficar fora do ar, mudar ou deixar de ter um jogo. O desempenho depende do seu aparelho e da sua internet. Os jogos têm movimento e luzes: se sentir enjoo, tontura ou mal-estar, pare. Os jogos com clarões têm opções para suavizá-los. Nada aqui tira direitos que a lei brasileira garante a você, como os do Código de Defesa do Consumidor e do Estatuto da Criança e do Adolescente.</p>

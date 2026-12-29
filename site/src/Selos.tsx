@@ -1,6 +1,7 @@
 import { Realce } from './Realce';
 import type { ReactNode } from 'react';
-import type { Compatibilidade, Entrada, JogoPronto } from './jogos';
+import type { Jogo } from '../../jogos/cadastro';
+import { PESADO, prontos, type Compatibilidade, type Entrada, type JogoPronto } from './jogos';
 
 const desenhos: Record<Entrada, { nome: string; icone: ReactNode }> = {
   celular: { nome: 'Celular', icone: <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.2h3" /></> },
@@ -32,8 +33,26 @@ export function Peso({ mb }: { mb: number }) {
   return (
     <p className="peso">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 16.5V20h16v-3.5" /></svg>
-      <span><span className="so-leitor">Baixa cerca de </span>{mb.toLocaleString('pt-BR')} MB</span>
+      <span><span className="so-leitor">Baixa cerca de </span>{mb.toLocaleString('pt-BR')} MB{mb >= PESADO && ': prefira o Wi-Fi'}</span>
     </p>
+  );
+}
+
+/** O que o aparelho precisa ter, igual em todas as páginas de jogo. A faixa é uma estimativa até alguém jogar no aparelho de verdade. */
+export function OQuePrecisa({ id }: { id: Jogo }) {
+  const { onde, peso, medio, precisa } = prontos.find(j => j.id === id)!, mb = peso.toLocaleString('pt-BR');
+  const linhas = [
+    ['Celular', precisa?.celular ?? (medio ? 'Médio para cima. Em um celular simples, pode travar ou não abrir' : 'Um celular simples já deve dar conta. Tablet também serve')],
+    ['Computador', precisa?.computador ?? (medio ? 'Médio para cima. Em um computador simples, a imagem perde nitidez para não travar' : 'Um computador simples já deve dar conta')],
+    ['Navegador', precisa?.navegador ?? 'Chrome, Edge, Firefox ou Safari atualizado'],
+    ['Internet', peso >= PESADO ? `O jogo é pesado: baixa cerca de ${mb} MB na primeira vez. Prefira o Wi-Fi. Depois, abre mais rápido` : `Baixa cerca de ${mb} MB na primeira vez`],
+  ];
+  return (
+    <div>
+      <h3>O que precisa</h3>
+      <dl>{linhas.map(([nome, texto]) => <div key={nome}><dt>{nome}</dt><dd>{texto}</dd></div>)}</dl>
+      {(onde.celular ?? onde.computador) === 'em-teste' && <p className="nota">É uma estimativa: ainda falta confirmar em mais aparelhos.</p>}
+    </div>
   );
 }
 

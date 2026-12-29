@@ -63,6 +63,12 @@ export interface Ficha {
   resumo: string
   /** Quanto baixa na primeira visita, em MB. O teste compara com os arquivos montados. */
   peso: number
+  /** O jogo pede celular ou computador médio para cima. Quem não tem isto roda nos simples, pela medida de docs/desempenho.md. */
+  medio?: true
+  /** O que foge do comum em "O que precisa", na página do jogo. */
+  precisa?: { celular?: string; computador?: string; navegador?: string }
+  /** O dia em que entrou no site: por uma semana, o álbum mostra "Novo". */
+  desde?: string
   /** O que aparece no jogo, para os pais decidirem. Uma ou duas frases. */
   paraPais: string
   /** Luz, movimento e som, em uma frase curta: aparece junto do botão Jogar, para quem é sensível a isso. */
@@ -89,7 +95,8 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${SERRA}: um carro verde derrapa em uma estrada de terra vermelha`,
   },
   'drift-no-lago': {
-    categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60,
+    categoria: 'Corrida', genero: 'Derrapagem à beira do lago', peso: 60, medio: true,
+    precisa: { computador: 'De preferência com placa de vídeo dedicada. Se ficar lento, o jogo baixa a resolução sozinho. Chromebook e notebook simples podem não abrir', celular: `Não funciona: a pista e o carro são pesados demais. Jogue ${SERRA}, que tem a mesma pista em outro cenário e ajuda na direção. Recorde e ranking são separados` },
     resumo: 'Derrape em alta velocidade entre o lago, a mata e uma vila florida. O carro não tem ajuda na direção e roda fácil. Quem segura a curva e emenda a próxima faz muito mais pontos.',
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
@@ -121,7 +128,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${SAMURAI}: um samurai em um pula-pula salta entre bambus altos sobre um lago`,
   },
   'voo-na-costa': {
-    categoria: 'Aventura', genero: 'Voo por dentro dos aros', peso: 11,
+    categoria: 'Aventura', genero: 'Voo por dentro dos aros', peso: 11, medio: true,
     resumo: 'Pilote um avião por dentro dos aros, sobre o mar, a serra e as ilhas. São cinco aviões, cada um com seu jeito de voar. Passe bem no centro e acelere para marcar mais.',
     paraPais: 'É um passeio de avião contra o relógio. Quem bate volta ao último aro, sem explosão nem feridos.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
@@ -139,7 +146,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
   'bike-na-ladeira': {
     categoria: 'Corrida', genero: 'Descida de bicicleta', peso: 0.9,
     resumo: 'Desça de bicicleta as ladeiras coloridas de Valparaíso. Passe por escadarias, vielas e telhados até a praça. Junte estrelas, acerte manobras nos saltos e freie antes das curvas.',
-    paraPais: 'O ciclista cai, balança e volta para a rua inteiro. Não tem sangue nem outras pessoas para enfrentar.',
+    paraPais: 'O ciclista cai, balança e volta para a rua inteiro. Não tem sangue nem outras pessoas para enfrentar. Descer escadas e telhados é só no jogo: na rua, é perigoso.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     descricao: `Comandos e dicas de ${BIKE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${BIKE}: uma bicicleta descendo entre casas coloridas, com o mar ao fundo`,
@@ -177,7 +184,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${RALI}: o painel de um carro de rali e uma estrada molhada no meio da mata`,
   },
   'robos-no-subsolo': {
-    categoria: 'Aventura', genero: 'Tiro visto de cima', peso: 20,
+    categoria: 'Aventura', genero: 'Tiro visto de cima', peso: 20, medio: true,
     resumo: 'Desça nove andares cheios de robôs com a agente Rin. As portas trancam, eles atiram, e cada sala tem uma surpresa. Quem destrói vários em sequência faz mais pontos.',
     paraPais: 'É um jogo de tiro: a agente Rin atira em robôs e drones, que explodem, e ela cai quando a vida acaba. Não tem sangue nem outras pessoas.',
     sentidos: 'Tem muita ação na tela, clarões, tremor e som.',
@@ -185,7 +192,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${ROBOS}: a agente Rin atira em robôs em um corredor alagado`,
   },
   'do-lago-ao-farol': {
-    categoria: 'Corrida', genero: 'Corrida na serra', peso: 40,
+    categoria: 'Corrida', genero: 'Corrida na serra', peso: 40, medio: true,
     resumo: 'Corra na serra, do lago até o farol, contra cinco rivais. A chuva molha o asfalto, e há túneis, pontes e vilas no caminho. Deixe rivais para trás e chegue sem bater para somar mais.',
     paraPais: 'É corrida em estrada, com batidas que amassam o carro e soltam fumaça. Ninguém aparece ferido, e não há conversa com outras pessoas.',
     sentidos: 'Tem velocidade, batidas com barulho forte, chuva e som.',
@@ -201,7 +208,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${CANION}: um ciclista no ar, com as pedras vermelhas do cânion ao fundo`,
   },
   'duelo-de-dragoes': {
-    categoria: 'Aventura', genero: 'Combate no ar', peso: 14,
+    categoria: 'Aventura', genero: 'Combate no ar', peso: 14, medio: true,
     resumo: 'Monte em um dragão e lute contra outros cinco em volta de um castelo gigante. Atire bolas de fogo, sopre de perto e use o poder de cada dragão. Quem derruba mais em três minutos vence.',
     paraPais: 'É combate de fantasia entre dragões, com fogo, explosões e quedas, sem sangue. Os rivais são do computador, e não há conversa com outras pessoas.',
     sentidos: 'Tem clarões, câmera que treme e som.',
@@ -217,7 +224,8 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${ILHA}: uma vila com casas coloridas, árvores e praia`,
   },
   'pesca-em-alto-mar': {
-    categoria: 'Aventura', genero: 'Pescaria em uma ilha', peso: 20,
+    categoria: 'Aventura', genero: 'Pescaria em uma ilha', peso: 20, medio: true, desde: '2026-12-28',
+    precisa: { computador: 'De preferência com placa de vídeo dedicada. A primeira abertura demora mais, porque a imagem é preparada', celular: 'Não funciona: o mar usa um tipo de imagem que pede placa de vídeo, e os comandos são de teclado, mouse ou controle', navegador: 'Chrome ou Edge atualizado, com WebGPU, que é a parte do navegador que desenha este mar' },
     resumo: 'Lance a linha, espere a boia afundar e fisgue na hora certa. Puxe sem arrebentar, porque peixe grande briga. Venda na banca, equipe o barco e procure a baleia em alto-mar.',
     paraPais: 'É uma pescaria realista: os peixes são fisgados, guardados na caixa e vendidos. As moedas são do jogo e não custam dinheiro. Não tem conversa com outras pessoas.',
     sentidos: 'Tem movimento de câmera, balanço do mar e som.',
@@ -225,17 +233,17 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${PESCA}: um píer de madeira, um barco e o mar ao entardecer`,
   },
   'moto-a-mil': {
-    categoria: 'Corrida', genero: 'Corrida de moto', peso: 24,
+    categoria: 'Corrida', genero: 'Corrida de moto', peso: 24, medio: true, desde: '2026-12-28',
     resumo: 'Corra de moto pelas estradas de uma ilha, vendo tudo de dentro do capacete. Há vilas, muros de pedra e uma serra, a mais de 250 km/h. Passe os três rivais e chegue sem cair.',
-    paraPais: 'É corrida de moto em estrada fechada. Quem cai vê a tela escurecer e volta à pista, sem sangue. Não há conversa com outras pessoas.',
+    paraPais: 'É corrida de moto em estrada fechada. Quem cai vê a tela escurecer e volta à pista, sem sangue. Não há conversa com outras pessoas. Correr assim é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem muita velocidade, câmera que balança e som.',
     descricao: `Comandos e trechos de ${MOTO}, jogo de corrida de moto grátis no navegador.`,
     capaTexto: `Cena do jogo ${MOTO}: o painel de uma moto em uma estrada estreita, com um rival na frente`,
   },
   'monstro-guloso': {
-    categoria: 'Aventura', genero: 'Comer a cidade', peso: 0.4,
+    categoria: 'Aventura', genero: 'Comer a cidade', peso: 0.4, desde: '2026-12-28',
     resumo: 'Você é um monstro cor-de-rosa que come uma cidade à beira-mar. Comece pelos lanches e devore carros, lojas e torres. Emende mordidas para multiplicar pontos e pegue o hambúrguer.',
-    paraPais: 'É um monstro de desenho que engole coisas da cidade, sem sangue nem gente. Não tem conversa com outras pessoas.',
+    paraPais: 'É um monstro de desenho que engole lanches, carros, lojas e torres de uma cidade vazia. Não tem sangue nem gente. Não tem conversa com outras pessoas.',
     sentidos: 'Tem movimento rápido, câmera que balança um pouco e som.',
     descricao: `Comandos e dicas de ${MONSTRO}, jogo grátis de comer a cidade, no navegador.`,
     capaTexto: `Cena do jogo ${MONSTRO}: um monstro cor-de-rosa de boca aberta na frente de um hambúrguer`,

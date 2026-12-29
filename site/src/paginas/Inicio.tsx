@@ -11,7 +11,7 @@ import { RankingGeral } from '../Ranking';
 // Valem para qualquer jogo: o que é de um jogo só fica na página dele.
 const perguntas: { p: string; r: ReactNode }[] = [
   { p: 'Preciso pagar ou me cadastrar?', r: <p>Não. Todos os jogos são grátis, sem compra, assinatura nem propaganda. É só abrir e jogar.</p> },
-  { p: 'Funciona no meu celular?', r: <p>A maioria dos jogos abre no celular e no computador, direto no navegador. A página de cada um, em “Como jogar”, mostra onde ele funciona, os comandos e quanto ele baixa de internet.</p> },
+  { p: 'Funciona no meu celular?', r: <p>A maioria dos jogos abre no celular e no computador, direto no navegador. A página de cada um, em “Como jogar”, mostra os comandos, o aparelho que ele precisa e quanto ele baixa de internet. Se o seu celular é simples, escolha “Leves” no álbum de jogos.</p> },
   { p: 'Como funciona o desafio do dia?', r: <p>Todo dia cada jogo ganha uma meta nova, igual para todo mundo. Você pode tentar quantas vezes quiser até a meia-noite de Brasília, e a partida vale para o dia em que começou. Quem vence ganha uma carta. Batida a meta, continuar é só se quiser.</p> },
   { p: 'Como desafio um amigo?', r: <p>Jogue o desafio do dia e toque em “Desafiar no WhatsApp”. A mensagem já vai pronta, com a sua marca. Quem abrir o link joga o mesmo desafio e tenta passar você. O WhatsApp é outro aplicativo: criança pede a um responsável para mandar.</p> },
   { p: 'Para que servem as cartas?', r: <p>Cada dia do mês tem um bicho brasileiro. O primeiro desafio que você vence no dia dá a carta de hoje, e cada outro recupera uma que ficou para trás. Conquistas também dão carta e liberam peças para o seu avatar. Nada é sorteado nem vendido.</p> },
@@ -28,9 +28,9 @@ export function Inicio() {
       <main id="conteudo" tabIndex={-1}>
         <Palco />
         <div className="faixa vitrine">
+          {muitosJogos && <Album />}
           <CartaDoDia />
           <RankingGeral />
-          {muitosJogos && <Album />}
           {muitosJogos && <MaisJogados />}
         </div>
         <section className="faixa" aria-labelledby="combinado">

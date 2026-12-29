@@ -3,7 +3,7 @@ import { RESPONSAVEL } from '../responsavel';
 
 export function Privacidade() {
   return (
-    <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="27 de dezembro de 2026"
+    <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="29 de dezembro de 2026"
       texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
       resumo={[
         { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Recebemos só que uma partida começou, sem saber de quem. No desafio do dia, guardamos também a hora, por cerca de dois dias. Para entregar o site e barrar abusos, usamos dados técnicos da conexão.' },
@@ -14,7 +14,7 @@ export function Privacidade() {
       ]}
       secoes={[
         { id: 'so-jogar', titulo: 'Se você só joga', corpo: <>
-        <p>Estas coisas ficam guardadas só no seu aparelho. A Jogarena só recebe alguma se você <a href="#ranking">entrar no ranking</a>, <a href="#codigo">criar um código</a> ou <a href="#conta">entrar com Google</a>:</p>
+        <p>Estas coisas ficam guardadas só no seu aparelho. Para nós, vai só o aviso de que uma partida começou, sem dizer de quem, e a hora em que o desafio do dia começou, apagada em cerca de dois dias. O resto da lista só vem se você <a href="#ranking">entrar no ranking</a>, <a href="#codigo">criar um código</a> ou <a href="#conta">entrar com Google</a>:</p>
         <ul>
           <li>seu recorde e até onde você chegou nos desafios do dia;</li>
           <li>suas cartas e os dias em que você venceu desafios;</li>
