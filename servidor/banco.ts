@@ -61,9 +61,12 @@ const tabelas = [
   `CREATE INDEX IF NOT EXISTS contas_vista ON contas (vista)`,
   `CREATE TABLE IF NOT EXISTS sessoes (chave TEXT PRIMARY KEY, conta TEXT NOT NULL, validade INTEGER NOT NULL) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS sessoes_conta ON sessoes (conta)`,
+  // A ilha e a vida de pescador de quem tem conta. "versao" sobe a cada envio.
+  `CREATE TABLE IF NOT EXISTS mundos (conta TEXT NOT NULL, mundo TEXT NOT NULL, dados TEXT NOT NULL, versao INTEGER NOT NULL, PRIMARY KEY (conta, mundo))`,
   // Progresso à espera do outro aparelho. "ate" é a hora em que o código deixa de valer.
   `CREATE TABLE IF NOT EXISTS codigos (codigo TEXT PRIMARY KEY, progresso TEXT NOT NULL, ate INTEGER NOT NULL) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS codigos_ate ON codigos (ate)`,
+  `CREATE TABLE IF NOT EXISTS codigos_mundos (codigo TEXT NOT NULL, mundo TEXT NOT NULL, dados TEXT NOT NULL, PRIMARY KEY (codigo, mundo))`,
   // Até 26/12/2026 os jogos tinham outros códigos. O que estava guardado com eles passa para os de hoje. Dá para tirar daqui depois de uns dias no ar.
   ...(['rodadas.jogo', 'resultados.jogo', 'recordes.lista', 'jogadas.jogo'].map(x => x.split('.') as [string, string])).map(([tabela, coluna]) =>
     `UPDATE OR IGNORE ${tabela} SET ${coluna} = CASE ${coluna} WHEN 'brasa' THEN 'defenda-o-fogo' WHEN 'poeira' THEN 'drift-na-serra' WHEN 'cerejeira' THEN 'drift-no-lago' ELSE 'resgate-no-temporal' END WHERE ${coluna} IN ('brasa', 'poeira', 'cerejeira', 'mar-bravo')`),

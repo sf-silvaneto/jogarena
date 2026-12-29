@@ -1,8 +1,15 @@
-// A ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar em um arquivo, para levar a outro aparelho.
-// Vai por arquivo, e não por código ou conta: são grandes e têm nomes escritos pela pessoa, que assim não passam pelo servidor.
+// A ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar fora do aparelho: na conta, no código e em arquivo.
+// O site, o servidor e o jogo leem por aqui, porque o texto pode vir de qualquer lugar.
 export type Mundo = 'vida-na-ilha' | 'pesca-em-alto-mar'
 export const CHAVE_DO_MUNDO: Record<Mundo, string> = { 'vida-na-ilha': 'vida-na-ilha.ilha', 'pesca-em-alto-mar': 'pesca-em-alto-mar.ilha' }
-export const MAIOR_ARQUIVO = 3_000_000
+export const MUNDOS = Object.keys(CHAVE_DO_MUNDO) as Mundo[]
+export const ehMundo = (v: unknown): v is Mundo => MUNDOS.includes(v as Mundo)
+/** Uma ilha nova tem uns 20 mil caracteres. */
+export const MAIOR_ARQUIVO = 3_000_000, MAIOR_NO_SERVIDOR = 400_000
+/** Moedas acima disto ninguém junta jogando. */
+const MAIS_MOEDAS = 1_000_000_000
+/** Um resumo curto, só para saber se o texto mudou. */
+export function marcaDe(s: string): string { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return `${s.length.toString(36)}.${(h >>> 0).toString(36)}` }
 
 type Objeto = Record<string, unknown>
 const objeto = (v: unknown): v is Objeto => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -26,6 +33,7 @@ export function lerMundo(texto: string): MundoLido | null {
     if (texto.length > MAIOR_ARQUIVO) return null
     const o = semCodigo(JSON.parse(texto)), mundo = qualMundo(o); if (!mundo) return null
     const d = o as Objeto; delete d.gincana
+    if ([d.coins, d.bank, d.money].some(n => n !== undefined && !(typeof n === 'number' && n >= 0 && n <= MAIS_MOEDAS))) return null
     const especies = objeto(d.log) ? Object.keys(d.log).length : 0, curto = (v: unknown, n: number) => String(v ?? '').slice(0, n)
     return { mundo, texto: JSON.stringify(d), nome: mundo === 'vida-na-ilha' ? `a ilha ${curto(d.island, 14)}, de ${curto(d.name, 12)}` : `a vida de pescador com ${Math.floor(Number(d.money)).toLocaleString('pt-BR')} moedas e ${especies} ${especies === 1 ? 'espécie' : 'espécies'} no caderno` }
   } catch { return null }

@@ -1,6 +1,7 @@
 // O progresso de uma pessoa: ler do aparelho, juntar dois sem perder nada e virar código. O site e o servidor usam este arquivo.
 // O limite de tempo e o tempo jogado ficam de fora de propósito: são um combinado de cada perfil neste aparelho.
 import { abrirGuardado, APOSENTADAS, BICHOS, CONQUISTAS, diaDeHoje } from './album.ts'
+import { CHAVE_DO_MUNDO } from './mundos.ts'
 import { limparAvatar } from './avatar.ts'
 import { IDS, REGRAS } from '../cadastro.ts'
 
@@ -73,7 +74,7 @@ export function gravarNoAparelho(p: Progresso): boolean {
   } catch { return false }
 }
 export function apagarDoAparelho(): void {
-  try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.avatar', 'jogarena.avatar-em', 'jogarena.ultimo', ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
+  try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.avatar', 'jogarena.avatar-em', 'jogarena.ultimo', 'jogarena.mundos', ...Object.values(CHAVE_DO_MUNDO).flatMap(c => [c, `${c}.bak`]), ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
 }
 
 /** Se a chave é nossa. Os quatro últimos são códigos usados até 26/12/2026, que ainda podem estar no navegador de alguém. */

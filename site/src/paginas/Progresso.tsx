@@ -12,7 +12,9 @@ import { useGuardado, useSementeDoDia } from '../desafio';
 import { Conforto } from '../Conforto';
 import { Espaco } from '../Espaco';
 import { MaisPerto } from '../Conquistas';
+import { lerMundo } from '../../../jogos/comum/mundos';
 import { Mundos } from '../Mundos';
+import { daqui, marcaDosMundos, receberMundos, sincronizarMundos } from '../mundos-na-conta';
 import { EditorAvatar } from '../EditorAvatar';
 import { Perfis } from '../Perfis';
 import { useEspera } from '../espera';
@@ -89,6 +91,7 @@ function Conta() {
   async function encerrar(limparAparelho: boolean) {
     const apagar = passo === 'apagar';
     // Só limpa o aparelho depois de garantir que a conta tem tudo.
+    if (limparAparelho && !(await sincronizarMundos(true))) { setRecado('A sua ilha ou pescaria ainda não está igual na conta, então nada foi apagado. Feche o jogo, veja a parte “Sua ilha e sua pescaria” e tente de novo.'); return; }
     if (limparAparelho && (await sincronizar(true)) !== 'salvo') { setRecado('Não deu para salvar antes de limpar, então nada foi apagado. Tente de novo.'); return; }
     try {
       const r = await (apagar ? chamar('DELETE') : chamar('POST', '/api/conta/sair'));
@@ -104,7 +107,7 @@ function Conta() {
       <h2 id="conta"><Realce texto={entrou ? 'Sua *conta*' : 'Salve em *todos os aparelhos*'} /></h2>
       {entrou ? (
         <>
-          <p><strong>Entre com o mesmo Google</strong> no celular e no computador. Recordes, cartas, favoritos e avatar ficam iguais nos dois.</p>
+          <p><strong>Entre com o mesmo Google</strong> no celular e no computador. Recordes, cartas, favoritos, avatar, a ilha e a pescaria ficam iguais nos dois.</p>
           <p className="miudo">Aparelho da escola ou de outra pessoa? Ao terminar, toque em Sair e escolha “É de outro”.</p>
           <Recado texto={avisos[situacao]} tom={situacao === 'falhou' || situacao === 'saiu' ? 'erro' : situacao === 'salvo' ? 'certo' : 'neutro'} />
           {passo === '' && (
@@ -135,7 +138,7 @@ function Conta() {
         </>
       ) : (
         <>
-          <p>Jogar continua sem precisar de conta. Entrando, seus recordes, cartas, favoritos e avatar aparecem em qualquer aparelho.</p>
+          <p>Jogar continua sem precisar de conta. Entrando, seus recordes, cartas, favoritos, avatar, a ilha e a pescaria aparecem em qualquer aparelho.</p>
           <p className="acoes">
             <a className="google" href={emprestado ? '/api/conta/entrar?emprestado=1' : '/api/conta/entrar'}>
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z" /><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z" /><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z" /><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z" /></svg>
@@ -145,7 +148,7 @@ function Conta() {
           <label className="marcar"><input type="checkbox" checked={emprestado} onChange={e => setEmprestado(e.target.checked)} /> Este aparelho é da escola ou de outra pessoa</label>
           {emprestado && <p className="miudo">A entrada vale por até 4 horas ou até fechar o navegador. Ao terminar, toque em Sair e escolha “É de outro”, para o seu progresso não ficar aqui.</p>}
           {!emprestado && <p className="miudo">Neste aparelho, a entrada vale por até 90 dias. Para sair antes, volte aqui e toque em Sair.</p>}
-          <p className="miudo">O Google só nos diz que é você: não recebemos seu nome, e-mail nem foto. Tem menos de 16 anos? Entre junto com um responsável. <a href="/privacidade/#conta">O que fica guardado</a></p>
+          <p className="miudo">O Google só nos diz que é você: ele não nos dá seu nome, e-mail nem foto. Tem menos de 16 anos? Entre junto com um responsável. <a href="/privacidade/#conta">O que fica guardado</a></p>
         </>
       )}
       <Recado texto={recado} tom={recado === chegadas.nao ? 'neutro' : undefined} />
@@ -166,11 +169,11 @@ const motivo = (e: unknown) => (e instanceof Error && !(e instanceof TypeError) 
 function LevarDaqui({ p }: { p: Dados }) {
   const [feito, setFeito] = useState<{ codigo: string; ate: number; de: string } | null>(null), [recado, setRecado] = useState(''), [falhou, setFalhou] = useState(false), [ocupado, setOcupado] = useState(false), [segura, segurar] = useEspera('codigo');
   // Quem jogou mais depois de criar o código precisa de outro: o antigo levaria o progresso velho.
-  const reserva = paraCodigo(p), vale = feito && feito.de === reserva ? feito : null;
+  const reserva = paraCodigo(p), agora = reserva + marcaDosMundos(), vale = feito && feito.de === agora ? feito : null;
   async function criar() {
     if (segura) return;
     setOcupado(true); setRecado('');
-    try { const d = await pedirCodigo('/api/codigo', { progresso: p }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: reserva }); segurar(); } catch (e) { setFalhou(true); setRecado(motivo(e)); }
+    try { const d = await pedirCodigo('/api/codigo', { progresso: p, mundos: [daqui('vida-na-ilha')?.texto, daqui('pesca-em-alto-mar')?.texto].filter(Boolean) }); setFeito({ codigo: d.codigo!, ate: d.ate!, de: agora }); segurar(); } catch (e) { setFalhou(true); setRecado(motivo(e)); }
     setOcupado(false);
   }
   async function copiar(texto: string, ok: string) {
@@ -178,7 +181,7 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto. A ilha e a pescaria vão em <a href="#mundos">um arquivo</a>.</p>
+      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto. A ilha e a pescaria vão.</p>
       <div role="status">
         {vale && (
           <>
@@ -195,15 +198,16 @@ function LevarDaqui({ p }: { p: Dados }) {
           </>
         ) : <button type="button" className="botao" disabled={ocupado} aria-disabled={segura > 0} onClick={() => void criar()}>{ocupado ? 'Criando…' : segura ? `Novo código em ${segura} s` : 'Criar código'}</button>}
       </p>
-      <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu.')}>Copiar reserva que não vence</button></p>
+      <p className="miudo">Vai limpar o navegador? <button type="button" className="simples" onClick={() => void copiar(reserva, 'Cópia de reserva copiada. É um texto comprido, que não vence: guarde em um lugar seu. A ilha e a pescaria têm cópia própria, mais abaixo.')}>Copiar reserva que não vence</button></p>
       <Recado texto={recado} tom={falhou ? 'erro' : 'certo'} />
     </>
   );
 }
 
 function Codigo({ p }: { p: Dados | null }) {
-  const [texto, setTexto] = useState(''), [aviso, setAviso] = useState(''), [achado, setAchado] = useState<{ codigo: string; p?: Dados; erro?: string } | null>(null);
+  const [texto, setTexto] = useState(''), [aviso, setAviso] = useState(''), [achado, setAchado] = useState<{ codigo: string; p?: Dados; mundos?: string[]; erro?: string } | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null), pequeno = curto(texto), busca = achado?.codigo === pequeno ? achado : null;
+  const mundos = busca?.mundos ?? [], nomes = mundos.flatMap(t => lerMundo(t)?.nome ?? []);
   const chegou = pequeno ? busca?.p ?? null : texto.trim() ? deCodigo(texto) : null;
   useEffect(() => {
     const abrir = () => {
@@ -220,7 +224,7 @@ function Codigo({ p }: { p: Dados | null }) {
     // O código some do servidor ao abrir: o que já chegou não é pedido de novo.
     if (!pequeno || achado?.codigo === pequeno) return;
     let vale = true;
-    pedirCodigo('/api/codigo/abrir', { codigo: pequeno }).then(d => { if (vale) setAchado({ codigo: pequeno, p: limpar(d.progresso) }); }, e => { if (vale) setAchado({ codigo: pequeno, erro: motivo(e) }); });
+    pedirCodigo('/api/codigo/abrir', { codigo: pequeno }).then(d => { if (vale) setAchado({ codigo: pequeno, p: limpar(d.progresso), mundos: d.mundos ?? [] }); }, e => { if (vale) setAchado({ codigo: pequeno, erro: motivo(e) }); });
     return () => { vale = false; };
   }, [pequeno, achado]);
   return (
@@ -239,11 +243,11 @@ function Codigo({ p }: { p: Dados | null }) {
           <div role="status">
             {pequeno && !busca && <p>Procurando…</p>}
             {busca?.erro && <Recado texto={busca.erro} tom="erro" />}
-            {chegou && !vazio(chegou) && <p><Par nome="Este código traz">{descrever(chegou)}.</Par> Dos dois, fica o melhor resultado.{pequeno && ' Junte agora: este código já foi usado e não abre de novo.'}</p>}
+            {chegou && (!vazio(chegou) || nomes.length > 0) && <p><Par nome="Este código traz">{[descrever(chegou), ...nomes].filter(Boolean).join('; ')}.</Par> Dos dois, fica o melhor resultado.{nomes.length > 0 && ' Se já houver ilha ou pescaria aqui, você escolhe qual fica.'}{pequeno && ' Junte agora: este código já foi usado e não abre de novo.'}</p>}
             {!pequeno && texto.trim() && (!chegou || vazio(chegou)) && <p>O código tem 6 letras e números. A cópia de reserva precisa estar inteira.</p>}
             {aviso && <Recado texto={aviso} />}
           </div>
-          {chegou && !vazio(chegou) && <p className="acoes"><button type="button" className="botao" onClick={() => { const ok = receber(chegou); if (ok) setTexto(''); setAviso(ok ? 'Pronto! O progresso já está neste aparelho.' : SEM_GUARDAR); }}>Juntar com o meu</button></p>}
+          {chegou && (!vazio(chegou) || nomes.length > 0) && <p className="acoes"><button type="button" className="botao" onClick={() => { const ok = receber(chegou) && receberMundos(mundos); if (ok) setTexto(''); setAviso(ok ? 'Pronto! O progresso já está neste aparelho.' : SEM_GUARDAR); }}>Juntar com o meu</button></p>}
         </div>
       </div>
     </section>

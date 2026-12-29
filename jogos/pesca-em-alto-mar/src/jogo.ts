@@ -46,6 +46,8 @@ function semJogo(motivo: string, ajuda = '') {
 }
 
 async function comecar() {
+  // Enquanto o jogo esta aberto, o site nao troca o salvo por baixo (site/src/mundos-na-conta.ts).
+  void navigator.locks?.request('jogarena.pesca-em-alto-mar', { mode: 'shared' }, () => new Promise(() => {}));
   // A barra anda sozinha durante a preparacao da luz, que e a parte longa e nao diz quanto falta.
   let parte = .03, teto = .03; const anda = setInterval(() => contar(parte += (teto - parte) * .035), 250);
   const app = await (async () => {

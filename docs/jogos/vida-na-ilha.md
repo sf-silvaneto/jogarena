@@ -108,4 +108,4 @@ Em `jogos/vida-na-ilha/src/`:
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-27 | #254 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
-| 2026-12-29 | #312 | A ilha vai para outro aparelho em um arquivo, baixado em Meu progresso, e a página diz como ganhar moedas e os preços |
+| 2026-12-29 | #312 | A ilha vai na conta e no código, com cópia de reserva em arquivo, e a página diz como ganhar moedas e os preços |

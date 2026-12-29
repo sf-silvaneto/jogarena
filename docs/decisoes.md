@@ -11,10 +11,10 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
-## 2026-12-29: a ilha e a pescaria vão por arquivo (#312)
-- **Decisão:** Vida na Ilha e a vida de pescador de Pesca em Alto-Mar vão inteiras para outro aparelho em um arquivo, baixado e aberto em Meu progresso. Não entram no código nem na conta. Abrir um arquivo pergunta antes de trocar o que já existe.
-- **Motivo:** o dono pediu que a ilha fosse inteira. Ela é grande e tem nomes escritos pela pessoa, muitas vezes criança: por arquivo, nada disso passa pelo servidor.
-- **Consequência:** o arquivo pode vir de qualquer lugar, então `jogos/comum/mundos.ts` tira os sinais que virariam código na tela, também quando a ilha é aberta de dentro do jogo.
+## 2026-12-29: a ilha e a pescaria ficam na conta e no código (#312)
+- **Decisão:** a ilha de Vida na Ilha e a vida de pescador de Pesca em Alto-Mar são salvas no servidor, na conta de quem entra com Google, e vão no código de 6 letras. O arquivo fica como cópia de reserva. Se os dois aparelhos mudaram, a pessoa escolhe qual fica.
+- **Motivo:** o dono preferiu o servidor, por ser mais fácil e não perder o progresso.
+- **Consequência:** a conta passa a guardar os nomes escritos na ilha, e a Privacidade diz isso. Guardar no servidor não impede trapaça, porque o jogo roda no aparelho: por isso nada dali entra em ranking, carta ou gincana.
 
 ## 2026-12-29: bicho do dia surpresa e avisos além da cor (#310)
 - **Decisão:** o bicho ainda não ganho é surpresa: no álbum, na página inicial e no convite aparece a carta virada (`.carta-virada`), sem nome e sem desenho; nome e curiosidade só depois de ganhar. Os avisos que dependiam só de cor ganham texto: Corre!/Cheio! nas placas urgentes do Resgate; Giro pronto! no Rasante. No Rasante, o aro pego encostando no chão no mesmo instante conta 60 e o toque não desconta os 100 do voo limpo.

@@ -23,7 +23,7 @@ const vida = [
   { nome: 'Moedas', texto: 'Você começa com 1.500 e ganha mais vendendo na loja: um peixe vale de 100 a 15.000, um inseto, de 80 a 10.000, e um fóssil, de 1.000 a 6.000.' },
   { nome: 'Preços', texto: 'Um móvel custa de 900 a 300.000 moedas. Aumentar a casa custa 49.800 na primeira vez e 398.000 na última, e você paga quando quiser, sem juros.' },
   { nome: 'Passeios', texto: 'Do píer, dá para visitar ilhas misteriosas, um atol e um vulcão. A Prefeitura troca 2.000 Pontos da Maré, que você ganha nas tarefas do dia, por uma passagem.' },
-  { nome: 'Sem perder', texto: 'A ilha fica salva neste aparelho e vai para outro em um arquivo, por Meu progresso. Ficar dias sem jogar não estraga a coleção.' },
+  { nome: 'Sem perder', texto: 'A ilha fica salva neste aparelho e, para quem entra com Google, também na conta. Ficar dias sem jogar não estraga a coleção.' },
 ];
 const gincana = [
   { nome: 'Peixe', texto: 'Vale de 60 a 100 pontos.' },

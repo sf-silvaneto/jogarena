@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { deCodigo, gravarNoAparelho, juntar, lerDoAparelho, limpar, paraCodigo, type Progresso } from '../../jogos/comum/progresso';
 import type { RespostaConta } from '../../servidor/conta';
+import { esquecerMundos, sincronizarMundos } from './mundos-na-conta';
 import { assinar, esquecer, useGuardado } from './desafio';
 
 /** Só um lembrete de que há conta, para não perguntar ao servidor em toda visita. Quem prova a entrada é o cookie, que a página não lê. */
@@ -56,7 +57,7 @@ export function useSincronia(): void {
   useEffect(() => {
     if (!tem) return;
     let espera = 0;
-    const logo = () => { clearTimeout(espera); espera = window.setTimeout(() => void sincronizar(), 1200); };
+    const logo = () => { clearTimeout(espera); espera = window.setTimeout(() => { void sincronizar(); void sincronizarMundos(); }, 1200); };
     logo();
     window.addEventListener('jogarena:guardado', logo);
     window.addEventListener('pageshow', logo);
@@ -74,4 +75,4 @@ export function useConta(): [RespostaConta | null, (r: RespostaConta) => void] {
   return [conta, setConta];
 }
 /** O sair e o apagar esquecem a conta neste aparelho. */
-export const esquecerConta = () => { ultimo = ''; esquecer(LEMBRETE); };
+export const esquecerConta = () => { ultimo = ''; esquecerMundos(); esquecer(LEMBRETE); };

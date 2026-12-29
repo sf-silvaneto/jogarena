@@ -43,15 +43,18 @@ O `BANCO` também precisa estar ligado ([ranking.md](ranking.md)). Depois, em **
 | `GET /api/conta/volta` | Confere a resposta do Google e abre a sessão |
 | `GET /api/conta` | Diz se o login está aberto e se a pessoa entrou |
 | `PUT /api/conta` | Recebe o progresso, junta com o guardado e devolve o resultado |
+| `GET /api/conta/mundos` | Versões da ilha e da vida de pescador na conta. Com `?mundo=`, o que está guardado |
+| `PUT /api/conta/mundos` | Guarda uma delas, se a conta ainda está na versão de que o aparelho partiu; senão, 409 |
 | `POST /api/conta/sair` | Fecha a sessão daquele aparelho |
 | `DELETE /api/conta` | Apaga a conta e todas as sessões |
 
 - **Regras do progresso:** `jogos/comum/progresso.ts`, usado pelo site e pelo servidor. Juntar fica com o melhor recorde, soma as cartas e vale a lista de favoritos mexida por último. O teto do recorde de cada jogo vem de `jogos/cadastro.ts`.
+- **Ilha e vida de pescador:** não se juntam. Só um lado mudou: vale ele. Os dois mudaram: Meu progresso pergunta. Com o jogo aberto em outra aba, o site não troca o salvo. Também vão no código de 6 letras. Até 400 mil caracteres cada; `lerMundo` recusa moedas impossíveis e tira sinais de código.
 - **Quando salva:** ao abrir qualquer página do site, ao voltar de um jogo e ao mudar um favorito. O jogo em si não salva na conta: quem fecha a aba no meio salva na próxima visita.
-- **Dados:** só o número do Google, embaralhado, o progresso e o último dia de uso. Sem nome, e-mail ou foto. Sessão de 90 dias, ou de 4 horas em aparelho emprestado; conta parada por um ano é apagada.
+- **Dados:** só o número do Google, embaralhado, o progresso e o último dia de uso. A ilha leva os nomes que a pessoa escreveu nela. O Google não nos dá nome, e-mail ou foto. Sessão de 90 dias, ou de 4 horas em aparelho emprestado; conta parada por um ano é apagada.
 - **Fora da conta:** o limite e o tempo de jogo, que são um combinado do aparelho, e o ranking.
 - **Perfis:** com a conta aberta, não dá para trocar de perfil, porque ela juntaria o progresso de duas pessoas.
-- **Trapaça:** o progresso vem do aparelho, então dá para inventar um recorde. Ele só aparece para a própria pessoa. Não use esses números em ranking.
+- **Trapaça:** o progresso vem do aparelho, então dá para inventar um recorde. Ele só aparece para a própria pessoa. Vale o mesmo para as moedas da ilha e da pescaria, que não entram em ranking, carta nem gincana. Não use esses números em ranking.
 
 ## Testar
 

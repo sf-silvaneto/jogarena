@@ -37,6 +37,8 @@ function semJogo(motivo: string) {
 }
 
 function comecar() {
+  // Enquanto o jogo esta aberto, o site nao troca o salvo por baixo (site/src/mundos-na-conta.ts).
+  void navigator.locks?.request('jogarena.vida-na-ilha', { mode: 'shared' }, () => new Promise(() => {}));
   let mudo = comecaMudo();
   // O motor usa o Math.random dele por ACASO; na gincana, o sorteio tem semente. O volume da Jogarena passa por cima da musica e dos efeitos da ilha.
   const som = { get mudo() { return mudo; }, ajustar(m: boolean) { mudo = m; som.acertar(); }, acertar() { ilha.volume(mudo ? 0 : volumeGeral(), fase !== 'jogo' || pausado || document.hidden); } };
