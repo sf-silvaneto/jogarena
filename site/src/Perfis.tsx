@@ -5,6 +5,7 @@ import { conferirNome, NOME_MAX } from '../../jogos/comum/apelidos';
 import { Avatar, useMeuAvatar } from './Avatar';
 import { chamar, useTemConta } from './conta';
 import { useGuardado } from './desafio';
+import { PedirSenha, useTemSenha } from './Senha';
 import { criarPerfil, MAXIMO, nomeDe, removerPerfil, trocarPara, useOutros } from './outros-perfis';
 
 const SEM_GUARDAR = 'Este navegador não deixou guardar. Nada mudou.';
@@ -12,7 +13,9 @@ const SEM_GUARDAR = 'Este navegador não deixou guardar. Nada mudou.';
 /** Irmãos no mesmo aparelho: cada um com os seus recordes, cartas, avatar e apelido. */
 export function Perfis() {
   const outros = useOutros(), nome = useGuardado('jogarena.nome'), avatar = useMeuAvatar(), temConta = useTemConta();
-  const [novo, setNovo] = useState(''), [recado, setRecado] = useState(''), [tirar, setTirar] = useState(-1), [ocupado, setOcupado] = useState(false);
+  const [novo, setNovo] = useState(''), [recado, setRecado] = useState(''), [tirar, setTirar] = useState(-1), [ocupado, setOcupado] = useState(false), temSenha = useTemSenha(), [pedido, setPedido] = useState<{ para: string; fazer: () => void } | null>(null);
+  /** Com a senha do responsável ligada, criar e remover perfil pedem por ela: seria um jeito de fugir do limite. */
+  const comSenha = (para: string, fazer: () => void) => { if (temSenha) setPedido({ para, fazer }); else fazer(); };
   // Recarrega para o tema, o avatar do topo e as listas começarem com os dados de quem entrou.
   const depois = (ok: boolean) => { if (ok) location.reload(); else setRecado(SEM_GUARDAR); };
   function criar(e: FormEvent) {
@@ -20,7 +23,7 @@ export function Perfis() {
     const r = conferirNome(novo);
     if ('motivo' in r) { document.getElementById('novo-perfil')?.focus(); return setRecado(r.motivo); }
     if ([nome, ...outros.map(nomeDe)].some(n => n.toLowerCase() === r.nome.toLowerCase())) return setRecado('Já há um perfil com esse apelido neste navegador.');
-    depois(criarPerfil(r.nome));
+    comSenha('criar o perfil', () => depois(criarPerfil(r.nome)));
   }
   async function remover(i: number) {
     const jogador = outros[i]?.['jogarena.jogador'];
@@ -48,7 +51,7 @@ export function Perfis() {
               <div className="pergunta" role="group" aria-label={`Remover ${nomeDe(p)}`}>
                 <p>Remover {nomeDe(p)}? Os recordes e as cartas se perdem, e isso não tem volta.</p>
                 <div className="acoes">
-                  <button type="button" className="botao" disabled={ocupado} onClick={() => void remover(i)}>Sim, remover</button>
+                  <button type="button" className="botao" disabled={ocupado} onClick={() => comSenha('remover o perfil', () => void remover(i))}>Sim, remover</button>
                   <button type="button" className="simples" disabled={ocupado} autoFocus onClick={() => setTirar(-1)}>Cancelar</button>
                 </div>
               </div>
@@ -69,8 +72,9 @@ export function Perfis() {
             <button type="submit" className="botao" aria-disabled={!novo.trim()}>Criar e trocar</button>
           </form>
         )}
+      {pedido && <PedirSenha para={pedido.para} cancelar={() => setPedido(null)} certo={() => { setPedido(null); pedido.fazer(); }} />}
       <Recado id="perfis-recado" texto={recado} tom={recado === 'Perfil removido.' ? 'certo' : 'erro'} />
-      <p id="perfis-ajuda" className="miudo">Antes de trocar, feche os jogos abertos em outras abas. Os perfis ficam só neste navegador e não têm senha. O <a href="/tempo/">tempo de jogo e o limite</a> valem para todos juntos.</p>
+      <p id="perfis-ajuda" className="miudo">Antes de trocar, feche os jogos abertos em outras abas. Os perfis ficam só neste navegador, e quem usa o aparelho pode trocar de um para o outro. Cada um tem o seu <a href="/tempo/">tempo de jogo e o seu limite</a>.</p>
     </section>
   );
 }

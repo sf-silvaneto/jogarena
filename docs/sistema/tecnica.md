@@ -70,6 +70,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `DesafioDoDia.tsx` | A carta de hoje, os próximos bichos e o fim da página |
 | `Logo.tsx` | O logo desenhado |
 | `Perfis.tsx`, `outros-perfis.ts` | Mais de uma pessoa no mesmo navegador |
+| `Senha.tsx` | A senha do responsável, que protege o limite e os perfis |
 | `conta.ts`, `Conforto.tsx`, `EditorAvatar.tsx` | Partes de Meu progresso: login, menos movimento e som, avatar e apelido |
 | `public/aviso.js` | Faixa com "Tentar de novo" quando o programa ou o estilo do site não chega. `cliente.tsx` avisa que abriu |
 | `tema.ts` e `public/tema.js` | Tema escuro, até a pessoa escolher o claro. O segundo roda antes de a página aparecer, para não piscar |

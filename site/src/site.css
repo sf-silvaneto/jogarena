@@ -485,6 +485,7 @@ details p+p{margin-top:10px}
 .limite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;font-weight:600}
 .limite select{min-height:48px;max-width:100%;padding:0 14px;border:2px solid var(--tinta);border-radius:10px;background:var(--fundo);color:var(--tinta);font:inherit;cursor:pointer}
 .limite select:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.senha{display:grid;gap:8px;max-width:26rem;margin-top:16px;justify-items:start}.senha label{font-weight:600}.senha input{width:12rem;max-width:100%;min-height:48px;padding:0 14px;border:2px solid var(--tinta);border-radius:10px;background:var(--fundo);color:var(--tinta);font:inherit}.senha input:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}.agora>.simples{display:block;margin-top:12px;padding:0;text-align:left}
 @media(max-width:22.4375em){.placar small{display:inline;margin-left:6px}}
 @media(max-width:30em){.placar li{gap:6px 9px;padding-inline:8px;font-size:1rem}.placar .lugar{min-width:1.7em}}
 
