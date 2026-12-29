@@ -23,7 +23,7 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
   ],
   'resgate-no-temporal': [
     ['O que conta para a meta?', 'Cada pescador que chega ao farol vale 1. Quem for levado por outro barco não conta.'],
-    ['Quanto tempo um bote espera?', 'De 55 a 80 segundos. Nos últimos 15, a placa dele ganha borda branca.'],
+    ['Quanto tempo um bote espera?', 'De 55 a 80 segundos. Nos últimos 15, a placa dele ganha borda branca e a palavra “Corre!”. Quando o seu barco enche, a placa Farol ganha a palavra “Cheio!”. A placa do farol tem o nome Farol; as dos botes mostram quantas pessoas esperam.'],
     ['No celular o barco anda sozinho. Vale igual?', 'Vale: a meta e o ranking são os mesmos em todos os aparelhos.'],
     ['Dá para tirar os relâmpagos antes de jogar?', 'Dá. Em Meu progresso, “Menos movimento e luzes” vale para todos os jogos. Cada perfil guarda a sua escolha.'],
   ],
@@ -51,7 +51,7 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
   'axolote-na-tinta': [
     ['Como se pega um cristal?', 'É só passar por cima. Eles mostram o caminho livre.'],
     ['A tinta acaba?', 'Não. Só precisa recarregar por um segundo e meio entre os tiros.'],
-    ['Quanto tempo tenho para fugir da mão?', 'Pouco mais de 1 segundo depois do aviso, que aparece escrito na tela e diz o lado.'],
+    ['Quanto tempo tenho para fugir da mão?', 'O aviso escrito na tela, que diz para que lado ir, aparece 1,3 segundo antes. Dá tempo de trocar de faixa duas vezes; a mão sempre deixa uma ponta livre.'],
     ['O bicho de espinhos e o escudo são a mesma coisa?', 'São. O bicho carrega o escudo dourado, que segura a tinta. Mude de faixa.'],
   ],
   'bike-na-ladeira': [
@@ -64,7 +64,7 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Quanto rende voar rente ao chão?', 'Abaixo de 8 metros, 25 pontos a cada 100 metros voados. Abaixo de 4 metros, 50.'],
     ['O voo limpo pode ficar negativo?', 'Não. Depois de cinco toques, ele vale zero, e os outros pontos ficam.'],
     ['Preciso abrir o paraquedas?', 'Não. Ele abre sozinho no fim, e o lugar do pouso não muda os pontos.'],
-    ['O céu do dia muda o voo?', 'Só a vista. O caminho e os aros são os mesmos para todos.'],
+    ['O céu do dia muda o voo?', 'Quase nada: o céu é a vista, e no inverno a neve perdoa alguns encostos de raspão. O caminho, os aros e as metas são os mesmos para todos.'],
     ['Qual caminho para começar?', 'A Encosta Branca, que é aberta e larga.'],
   ],
   'manobras-na-neve': [
@@ -108,7 +108,7 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
   'saltos-no-canion': [
     ['Quanto vale cada nota?', 'De 100: manobras até 32, trilha até 20, altura e controle até 18 cada, e ritmo até 12. Cada ponto da nota vale 90 pontos no jogo.'],
     ['Qual é o máximo?', 'São 9.000 da nota, mais 1.000 da manobra da vez.'],
-    ['Como sei se é para pedalar ou frear?', 'O painel escreve o que fazer antes de cada salto e mostra a faixa da velocidade certa.'],
+    ['Como sei se é para pedalar ou frear?', 'Quando a velocidade importa, o painel de cima escreve o que fazer, com a faixa em km/h, como “Pedale: 57 a 62”, “Freie: 63 a 70” ou “Velocidade certa: 57 a 62”. A barra da velocidade acende a mesma faixa. Se não aparece nada, siga como está.'],
     ['O treino conta?', 'Não dá pontos nem carta. O tempo de jogo dele conta no limite do dia.'],
     ['A roupa ou a câmera mudam a nota?', 'Não. São só para ver.'],
   ],
@@ -126,8 +126,8 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['A ilha vai junto no código ou na conta?', 'Ainda não. Ela fica só neste aparelho; o código e a conta levam os recordes e as cartas.'],
   ],
   'pesca-em-alto-mar': [
-    ['Quanto vale cada peixe?', 'De uns 26 pontos, nos menores, a mais de 100, em albacorinha e dourado-do-mar grandes. O peso e o preço da espécie decidem.'],
-    ['Errei a fisgada. Perco o equipamento?', 'Não. Só o peixe escapa. Na hora certa aparece um ponto de exclamação, além do som.'],
+    ['Quanto vale cada peixe?', 'De uns 26 pontos, nos menores, a mais de 100, em albacorinha e dourado-do-mar grandes. O peso e o preço da espécie decidem. A lista completa está nesta página.'],
+    ['Errei a fisgada. Perco o equipamento?', 'Não. Fisgar na beliscada só avisa “Ainda não: espere a boia afundar”, e o peixe continua beliscando. Se demorar, ele leva a isca e foge. Na briga, a linha arrebenta se você segurar esticado demais, e a tela avisa “A linha vai arrebentar: solte!”. O equipamento nunca se perde. Na hora certa aparece um ponto de exclamação e a frase “Fisgue agora!”, além do som.'],
     ['O que acontece sem diesel?', 'O motor para. A Marta vende diesel na loja do cais.'],
     ['Como se mergulha?', 'Olhe para baixo e ande para a frente. Espaço sobe. Não há fôlego para acabar.'],
     ['A baleia é para pescar?', 'Não, só para encontrar.'],

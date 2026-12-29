@@ -43,7 +43,7 @@ export class Partida {
   /** Segundos que faltam para voltar ao ar depois de encostar. Zero em voo. */
   volta = 0; ultimaBatida = '';
   readonly caminho: number; readonly ceu: number; private mundo: Mundo;
-  private sobra = 0; private soma = 0; private quer = 0; private proxima = 0; private girouEm = -99; private contados = 0; private longe = 0; private colado = 0; /** Mais segundos seguidos rente ao chao, para as conquistas. */ maiorRente = 0;
+  private sobra = 0; private soma = 0; private quer = 0; private proxima = 0; private girouEm = -99; private contados = 0; private longe = 0; private colado = 0; private perdoadas = 0; /** Mais segundos seguidos rente ao chao, para as conquistas. */ maiorRente = 0;
   constructor(mundo: Mundo, caminho: number, semente: number, ceu = 0) {
     this.mundo = mundo; this.caminho = caminho; this.ceu = ceu; this.s = newPilot(EXIT + 1, 0); this.s.winter = ceu === 4; launch(this.s); this.aros = porAros(mundo, caminho, semente);
   }
@@ -52,7 +52,8 @@ export class Partida {
   /** 2: colado no chao. 1: baixo. 0: alto demais para valer. */
   get faixa() { return this.s.phase !== 'flight' || this.volta || this.s.t < 7 ? 0 : this.s.agl < RENTE ? 2 : this.s.agl < BAIXO ? 1 : 0; }
   get recarga() { return clamp((this.s.t - this.girouEm) / RECARGA); }
-  get limpo() { return this.chegou ? Math.max(0, LIMPO - 100 * this.quedas) : 0; }
+  /** Voar limpo: cada toque tira 100, ate zero. O toque que pega um aro no mesmo instante nao desconta. */
+  get limpo() { return this.chegou ? Math.max(0, LIMPO - 100 * (this.quedas - this.perdoadas)) : 0; }
   get pontos() { return Math.floor(TRECHO * clamp(this.longe / PULL)) + Math.floor(this.rasantes) + this.pegas * POR_ARO + this.giros * POR_GIRO + this.limpo; }
   /** Avanca em passos fixos. Sem comando, voa o piloto. */
   passo(dt: number, c: Comando | null): Aviso[] {
@@ -70,18 +71,20 @@ export class Partida {
     if (this.quer && s.t > 7 && this.recarga >= 1 && trick(s, false, s.steer < 0 ? -1 : 1)) { this.girouEm = s.t; this.quer = 0; }
     stepFlight(s, u, DT); this.pico = Math.max(this.pico, s.speed); this.alto = Math.max(this.alto, s.agl);
     const bateu = contact(s, this.mundo.grid); s.zone = zoneAt(s.d);
-    if (bateu && bateu !== 'brush') { this.bater(bateu); a.push('bateu'); return; }
+    // O aro conta mesmo que a pessoa encoste no chao no mesmo instante; esse toque fica perdoado e nao desconta os 100 do voo limpo.
+    let noAro = false;
+    for (let i = this.proxima; i < this.aros.length && this.aros[i]!.d < s.d + 1; i++) {
+      const q = this.aros[i]!; if (!q.pega && q.d >= antes - 2 && Math.hypot(q.x - s.x, q.y - s.y) < PEGA) { q.pega = true; this.pegas++; noAro = true; a.push('aro'); }
+    }
+    if (bateu && bateu !== 'brush') { this.bater(bateu, noAro); a.push('bateu'); return; }
     if ((s.tricks || 0) > this.contados) { this.contados = s.tricks; this.giros++; a.push('giro'); }
     const anda = Math.max(0, Math.min(s.d, PULL) - this.longe); this.longe += anda;
     if (this.faixa) { this.rasantes += anda * (this.faixa === 2 ? .5 : .25); this.metrosRente += anda; const era = this.colado; this.colado += DT; this.maiorRente = Math.max(this.maiorRente, this.colado); if (era < 3 && this.colado >= 3) a.push('rasante'); } else this.colado = 0;
-    for (let i = this.proxima; i < this.aros.length && this.aros[i]!.d < s.d + 1; i++) {
-      const q = this.aros[i]!; if (!q.pega && q.d >= antes - 2 && Math.hypot(q.x - s.x, q.y - s.y) < PEGA) { q.pega = true; this.pegas++; a.push('aro'); }
-    }
     while (this.proxima < this.aros.length && this.aros[this.proxima]!.d < s.d - 30) this.proxima++;
     if (s.d >= PULL) { deploy(s); this.acabou = this.chegou = true; a.push('chegou'); } else if (s.t >= LIMITE) this.parar(a);
   }
   private parar(a: Aviso[]) { this.acabou = true; a.push('tempo'); }
-  private bater(em: string) { this.quedas++; this.ultimaBatida = em; this.volta = .9; this.colado = 0; this.quer = 0; }
+  private bater(em: string, noAro = false) { this.quedas++; if (noAro) this.perdoadas++; this.ultimaBatida = em; this.volta = .9; this.colado = 0; this.quer = 0; }
   /** Volta ao ar sobre o caminho, mais alto e um pouco adiante, em um lugar sem nada na frente. */
   private porNoAr() {
     const s = this.s, l = this.caminho; let d = Math.max(420, s.d + 6), sobe = 16;

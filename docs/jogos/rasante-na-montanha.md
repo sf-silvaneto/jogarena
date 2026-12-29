@@ -125,3 +125,4 @@ Em `jogos/rasante-na-montanha/src/`:
 | 2026-12-27 | #203 | Ajuda de direção mais fraca, aviso "Arraste para voar", aros no lugar das pipas e metas refeitas |
 | 2026-12-27 | #195 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
 | 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: planadora |
+| 2026-12-29 | #310 | Giro pronto! e botão Giro aceso no fim dos 8 s; o aro pego encostando no chão conta 60 e não desconta o voo limpo; faixas, embalo e chegada explicados na página |

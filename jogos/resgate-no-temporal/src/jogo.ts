@@ -22,7 +22,7 @@ import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
-import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { colorir, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
@@ -94,8 +94,8 @@ function comecar() {
   function recado(texto: string, seg = 1.8) { const r = $('recado'); r.textContent = texto; r.className = 'vivo'; recadoAte = relogioGeral + seg; }
   const placas = Array.from({ length: 7 }, (_, i) => {
     const p = document.createElement('div'); p.className = i ? 'placa' : 'placa farol'; p.hidden = true;
-    p.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-5-8 5z"/></svg><b></b><span></span>'; $('placas').append(p);
-    return { p, seta: p.firstElementChild as SVGElement, nome: p.children[1], longe: p.children[2] };
+    p.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-5-8 5z"/></svg><b></b><span></span><em></em>'; $('placas').append(p);
+    return { p, seta: p.firstElementChild as SVGElement, nome: p.children[1], longe: p.children[2], aviso: p.children[3] };
   });
   const v = new Vector3(), postas: { x: number; y: number }[] = [], usadas = new Set<number>();
   function placa(i: number, x: number, y: number, z: number, nome: string, urgente: boolean) {
@@ -107,13 +107,14 @@ function comecar() {
     // Uma placa nunca cobre a outra: a que chega depois se afasta para o meio da tela.
     const xi = (px + 1) / 2 * l, yi = (1 - py) / 2 * a, y1 = (1 - topo) / 2 * a - 1, y2 = (1 - baixo) / 2 * a + 1, dentro = xi > l / 2 ? -1 : 1; let x0 = xi, y0 = yi, coube = false;
     achou: for (let c = 0; c < 2; c++) for (let n = 0; n < 60; n++) {
-      x0 = xi + dentro * 132 * c; y0 = yi + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 9;
-      if (x0 > 66 && x0 < l - 66 && y0 >= y1 && y0 <= y2 && !postas.some(q => Math.abs(q.x - x0) < 130 && Math.abs(q.y - y0) < 34)) { coube = true; break achou; }
+      x0 = xi + dentro * 150 * c; y0 = yi + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 9;
+      const meia = urgente ? 104 : 78;
+      if (x0 > meia && x0 < l - meia && y0 >= y1 && y0 <= y2 && !postas.some(q => Math.abs(q.x - x0) < 150 && Math.abs(q.y - y0) < 34)) { coube = true; break achou; }
     }
     if (!coube) return;
     postas.push({ x: x0, y: y0 }); usadas.add(i);
     if (o.p.hidden) o.p.hidden = false; o.p.style.transform = `translate(${x0.toFixed(1)}px,${y0.toFixed(1)}px) translate(-50%,-50%)`;
-    o.seta.style.transform = `rotate(${giro.toFixed(0)}deg)`; const m = `${Math.round(Math.hypot(x - navio.position.x, z - navio.position.z) / 10) * 10} m`; if (o.nome.textContent !== nome) o.nome.textContent = nome; if (o.longe.textContent !== m) o.longe.textContent = m; o.p.classList.toggle('urgente', urgente);
+    o.seta.style.transform = `rotate(${giro.toFixed(0)}deg)`; const m = `${Math.round(Math.hypot(x - navio.position.x, z - navio.position.z) / 10) * 10} m`; if (o.nome.textContent !== nome) o.nome.textContent = nome; if (o.longe.textContent !== m) o.longe.textContent = m; o.p.classList.toggle('urgente', urgente); const dica = urgente ? (i ? 'Corre!' : 'Cheio!') : ''; if (o.aviso.textContent !== dica) o.aviso.textContent = dica;
   }
   function painel() {
     const r = partida; if (!r) return;
@@ -267,7 +268,7 @@ function comecar() {
   // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela.
   const quadro = (agora: number) => { const menu = fase !== 'jogo'; if (menu && agora - ultimo < 30) return; const inicio = performance.now(), real = agora - (ultimo || agora), ms = Math.min(250, real), dt = Math.min(.067, ms / 1000); ultimo = agora; avancar(dt, real / 1000); if (pausado) return; desenhar(dt); if (ms && !(menu && ms < 40)) cuidarDoQuadro(ms, performance.now() - inicio); };
   if (META) $('texto').textContent = `Você foi desafiado! Resgate mais de ${pescadores(META)} antes do tempo acabar.${cartaNoConvite('resgate-no-temporal', DIA)}`;
-  else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
+  else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: resgate ${pescadores(ALVO)} e ganhe uma carta surpresa.` : `Desafio de outro dia: resgate ${pescadores(ALVO)}. Este não dá mais carta.`;
   colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${pescadores(recorde)}`; $('recorde').hidden = false; }

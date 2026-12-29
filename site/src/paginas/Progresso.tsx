@@ -143,6 +143,7 @@ function Conta() {
           </p>
           <label className="marcar"><input type="checkbox" checked={emprestado} onChange={e => setEmprestado(e.target.checked)} /> Este aparelho é da escola ou de outra pessoa</label>
           {emprestado && <p className="miudo">A entrada vale por até 4 horas ou até fechar o navegador. Ao terminar, toque em Sair e escolha “É de outro”, para o seu progresso não ficar aqui.</p>}
+          {!emprestado && <p className="miudo">Neste aparelho, a entrada vale por até 90 dias. Para sair antes, volte aqui e toque em Sair.</p>}
           <p className="miudo">O Google só nos diz que é você: não recebemos seu nome, e-mail nem foto. Tem menos de 16 anos? Entre junto com um responsável. <a href="/privacidade/#conta">O que fica guardado</a></p>
         </>
       )}

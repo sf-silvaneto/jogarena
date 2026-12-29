@@ -167,3 +167,4 @@ O teste é `ferramentas/testar/testar-resgate-no-temporal.mjs`. Na versão de te
 | 2026-12-26 | #156 | Aviso em desafio de outro dia e regras do resgate na página, com o 193 para o mar de verdade |
 | 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844); o começo da partida não conta, e a nitidez fica lembrada pelo aparelho |
 | 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: pescador |
+| 2026-12-29 | #310 | A placa urgente ganha a palavra Corre! (e Cheio! no farol), além da borda branca; tutoriais e dúvidas explicam |

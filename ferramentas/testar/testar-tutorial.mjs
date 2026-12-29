@@ -73,11 +73,11 @@ async function primeira(jogo, viewport, celular) {
 }
 /** Quem chega pelo desafio ou pelo convite de um amigo ve a meta antes de comecar. */
 async function comMeta(jogo) {
-  const dia = diaDeHoje(), alvo = lerValor(jogo, desafioDe(jogo, dia).meta), { url, pronto } = JOGOS[jogo], carta = BICHOS[dataDe(dia).diaDoMes - 1].nome, chave = jogo === 'defenda-o-fogo' ? 'semente' : 'dia';
+  const dia = diaDeHoje(), alvo = lerValor(jogo, desafioDe(jogo, dia).meta), { url, pronto } = JOGOS[jogo], bicho = BICHOS[dataDe(dia).diaDoMes - 1].nome, chave = jogo === 'defenda-o-fogo' ? 'semente' : 'dia';
   const p = await (await p1.nav.newContext({ ...(SO_COMPUTADOR.includes(jogo) ? { viewport: { width: 1024, height: 600 } } : { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true }), primeiraVez: true })).newPage();
-  for (const [fim, titulo, texto] of [[`&${chave}=${dia}`, alvo, `vale a carta ${carta}.`], [`&${chave}=${dia}&meta=9`, lerValor(jogo, 9), 'Você foi desafiado!']]) {
+  for (const [fim, titulo, texto] of [[`&${chave}=${dia}`, alvo, 'vale uma carta surpresa.'], [`&${chave}=${dia}&meta=9`, lerValor(jogo, 9), 'Você foi desafiado!']]) {
     await p.goto('about:blank'); await p.goto(url + fim); await p.waitForFunction(pronto, null, { timeout: 90000 }); await p.locator('#tutorial').waitFor();
-    const t = await p.textContent('#tt-titulo'), m = await p.textContent('#tt-meta'); exigir(t.includes(titulo) && m.includes(texto), `${jogo}: meta errada no tutorial: ${t} / ${m}`); exigir(await p.locator('#tt-meta .rotulo').count() === 1 && await p.textContent('#tt-meta .carta') === carta, `${jogo}: meta do tutorial em uma cor so`); await caber(p, `${jogo} com meta`, true);
+    const t = await p.textContent('#tt-titulo'), m = await p.textContent('#tt-meta'); exigir(t.includes(titulo) && m.includes(texto) && !m.includes(bicho), `${jogo}: meta errada no tutorial, ou o bicho apareceu antes de ganhar: ${t} / ${m}`); exigir(await p.locator('#tt-meta .rotulo').count() === 1 && await p.locator('#tt-meta .carta').count() === 0, `${jogo}: meta do tutorial em uma cor so, ou com o nome do bicho`); await caber(p, `${jogo} com meta`, true);
     await p.screenshot({ path: join(fotos, `tutorial-${jogo}-${fim.includes('meta') ? 'amigo' : 'desafio'}.png`) });
   }
   await p.context().close();

@@ -8,7 +8,7 @@ import { createAudio } from './mundo/audio.js';
 import { preflight } from './mundo/preflight.js';
 import { createWorld } from './mundo/world.js';
 import { adiantar } from '../../comum/adiantar.ts';
-import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
+import { colorir, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar, type Jogo } from '../../comum/album.ts';
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
@@ -75,13 +75,16 @@ async function comecar() {
   // --- recados
   let recadoAte = 0, falaEm = 0;
   function recado(texto: string, seg = 1.8) { const r = $('recado'); r.textContent = texto; r.className = 'vivo'; recadoAte = t + seg; }
-  let vistos = -1, kmh = -1, metros = -1, faixa = -1, ensinou = 0, parado = 0, mexeu = false;
+  let vistos = -1, kmh = -1, metros = -1, faixa = -1, ensinou = 0, parado = 0, mexeu = false, giroPronto = false;
   function painel() {
     { const m = missoes.ver(partida.pontos, feitos); if (m) { venceu ||= m.startsWith('Desafio'); recado(m, 2.4); $('falado').textContent = m; } }
     const s = partida.s, p = partida.pontos; if (p !== vistos) { vistos = p; $('pontos').textContent = String(p); }
     $('falta').textContent = `${partida.falta} m`; $('aros').textContent = String(partida.pegas); const v = Math.round(s.speed * 3.6), h = Math.max(0, Math.round(s.agl)), f = partida.faixa || (h < 8 ? 3 : 0); // 3: na largada, antes de voar
     if (v !== kmh) { kmh = v; $('kmh').textContent = String(v); } if (h !== metros) { metros = h; $('altura').textContent = String(h); }
     if (f !== faixa) { faixa = f; $('rente').textContent = ['Alto', 'Rasante', 'Rente!', 'Salto'][f]!; $('rente').parentElement!.dataset.faixa = String(f); }
+    // Fim da espera do giro: o botao acende e, depois do primeiro giro, um recado avisa que ja da para girar de novo.
+    const pronto = fase === 'jogo' && !partida.acabou && !partida.volta && s.phase === 'flight' && s.t > 7 && partida.recarga >= 1;
+    if (pronto !== giroPronto) { giroPronto = pronto; $('giro').classList.toggle('pronto', pronto); if (pronto && partida.giros > 0 && t > recadoAte) recado('Giro pronto!', 1.2); }
     $('veu').classList.toggle('fechado', partida.volta > .16); ensinar();
   }
   const dizer = (f: string, seg = 1.1) => { recado(f, seg); if (t > falaEm) { falaEm = t + 3; $('falado').textContent = f; } };
@@ -237,7 +240,7 @@ async function comecar() {
   const protegido = protegerQuadro(quadro, pararJogo), girar = (agora: number) => { protegido(agora); if (andando >= 0) andando = requestAnimationFrame(girar); };
 
   if (META) $('texto').textContent = `Você foi desafiado! ${FACA} mais de ${valor(META)}.${cartaNoConvite(ID, DIA)}`;
-  else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: ${FACA.toLowerCase()} ${valor(ALVO)} e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: ${FACA.toLowerCase()} ${valor(ALVO)}. Este não dá mais carta.`;
+  else if (DIA) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: ${FACA.toLowerCase()} ${valor(ALVO)} e ganhe uma carta surpresa.` : `Desafio de outro dia: ${FACA.toLowerCase()} ${valor(ALVO)}. Este não dá mais carta.`;
   colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }

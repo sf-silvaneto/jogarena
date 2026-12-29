@@ -20,7 +20,7 @@ const regras = [
   { nome: 'Sequência', texto: 'Destruir outro robô em menos de 3 segundos soma 10% ao valor, até ele chegar a quatro vezes.' },
   { nome: 'Salas', texto: 'As portas trancam até o último robô cair. Cofres, geradores e salas com relógio pagam mais.' },
   { nome: 'Andares', texto: 'São nove. Alguns pedem um cartão ou geradores ligados, e os andares 3, 6 e 9 têm guardião.' },
-  { nome: 'Implantes', texto: 'Entre um andar e outro, você escolhe uma melhoria entre três. Ela vale até o fim da partida.' },
+  { nome: 'Implantes', texto: 'Entre um andar e outro, você escolhe uma melhoria entre três, sem pressa: o jogo espera você ler. Exemplos: Estrutura de titânio (+25 de vida), Mira assistida (+18% de dano) e Servomotores (anda mais rápido). Ela vale até o fim da partida e não se troca depois.' },
   { nome: 'Quando você cai', texto: 'A partida acaba. Na partida livre, dá para tentar o mesmo andar de novo.' },
   { nome: 'Desafio do dia', texto: 'Os andares e os implantes são iguais para todo mundo e mudam no dia seguinte.' },
 ];

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: bicho do dia surpresa e avisos além da cor (#310)
+- **Decisão:** o bicho ainda não ganho é surpresa: no álbum, na página inicial e no convite aparece a carta virada (`.carta-virada`), sem nome e sem desenho; nome e curiosidade só depois de ganhar. Os avisos que dependiam só de cor ganham texto: Corre!/Cheio! nas placas urgentes do Resgate; Giro pronto! no Rasante. No Rasante, o aro pego encostando no chão no mesmo instante conta 60 e o toque não desconta os 100 do voo limpo.
+- **Motivo:** respostas do dono em 29/12/2026.
+- **Consequência:** os testes conferem a carta virada e as palavras de urgência; o convite de desafio não diz mais o nome da carta.
+
 ## 2026-12-29: botões trocados de lado, sem troca de teclas (#308)
 - **Decisão:** uma chave na pausa, só em tela de toque, espelha a camada de botões. A escolha fica em `jogarena.canhoto` e vale para todos os jogos. O espelho está em `jogos/comum/telas.css`, e cada jogo só ajusta o que foge dele. No teclado, setas e WASD continuam valendo juntos, sem tela para trocar teclas.
 - **Motivo:** resposta do dono em 29/12/2026: dar prioridade a canhotos. As setas atendem a mão direita, e o WASD, a esquerda.

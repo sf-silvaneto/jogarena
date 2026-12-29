@@ -45,6 +45,8 @@ h1,#salvos,#resta,#recado{font-weight:800;letter-spacing:-.02em}
 .placa span{font-size:14px;font-weight:600}
 .placa.farol svg{fill:var(--ipe)}
 .placa.urgente{outline:2.5px solid #fff}
+.placa em{display:none;padding:1px 6px;border-radius:6px;background:#ffc933;color:#2b0f3a;font-style:normal;font-size:14px;font-weight:800;line-height:1.2}
+.placa.urgente em{display:inline}
 #re{right:var(--d);place-items:center;width:76px;height:76px;padding:0;border-radius:50%;font:700 15px/1 Rubik,system-ui,-apple-system,Roboto,sans-serif}
 #volante b{width:min(22vw,78px)}
 @media(max-height:480px){#volante b{height:72px}#re{width:72px;height:72px}#salvos{font-size:36px}#resta{font-size:30px}}

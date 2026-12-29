@@ -1,7 +1,7 @@
 // Desafios do dia, cartas e conquistas. O site, os jogos e os testes usam este mesmo arquivo; por isso ele so importa o cadastro
 // (o Defenda o Fogo recebe uma copia sem os tipos, na montagem). Fica tudo no aparelho.
 // Album do mes: cada dia do mes tem o seu bicho, e cada bicho entra uma vez por mes. Nada e sorteado nem se perde por faltar:
-// a carta aparece antes de jogar, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
+// a carta e surpresa ate ser ganha, e cada desafio a mais no mesmo dia recupera um bicho que ficou para tras.
 import { IDS, REGRAS, type Jogo } from '../cadastro.ts'
 export type { Jogo }
 export interface Guardado { cartas: Record<string, number>; dias: number[]; vencidos: number; hoje: { dia: number; jogos: string[]; /** Os bichos ganhos hoje, para mostrar todos. */ cartas?: string[] }; /** Por mes ("202612"), um bit para cada bicho ganho. */ meses: Record<string, number> }
@@ -251,7 +251,7 @@ export const lerValor = (jogo: Jogo, n: number): string => jogo === 'defenda-o-f
 export function cartaNoConvite(jogo: Jogo, dia: number): string {
   if (!dia || dia !== diaDeHoje()) return ''
   const alvo = lerValor(jogo, desafioDe(jogo, dia).meta)
-  return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha a carta de hoje, ${cartaDoDia(dia).nome}.`
+  return ` ${jogo === 'defenda-o-fogo' ? `Chegando à ${alvo}` : `Com ${alvo}`}, você também ganha uma carta surpresa.`
 }
 /** Nas telas dos jogos: o rotulo do desafio e o nome da carta ganham cor propria (telas.css). O texto nao muda. */
 export function colorir(el: Element) {
@@ -263,9 +263,9 @@ export function colorir(el: Element) {
 /** A meta desta partida, para a primeira tela de cada jogo. amigo: a marca de quem desafiou, ou zero. Nulo em partida livre. */
 export function metaDaPartida(jogo: Jogo, amigo: number, dia: number): { titulo: string; texto: string } | null {
   const alvo = dia ? lerValor(jogo, desafioDe(jogo, dia).meta) : '', carta = dia && dia === diaDeHoje() ? proximaCarta(carregar(), dia) : null
-  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${REGRAS[jogo].verbo[0]} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha a carta ${carta.nome}.` : ''}` }
+  if (amigo) return { titulo: jogo === 'defenda-o-fogo' ? `Passe da ${lerValor(jogo, amigo)}` : `${REGRAS[jogo].verbo[0]} mais de ${lerValor(jogo, amigo)}`, texto: `Você foi desafiado!${carta ? ` ${jogo === 'defenda-o-fogo' ? 'Na' : 'Com'} ${alvo}, ganha uma carta.` : ''}` }
   if (!dia) return null
-  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? `Desafio de hoje: vale a carta ${carta.nome}.` : 'Desafio de hoje.' }
+  return { titulo: `${REGRAS[jogo].verbo[0]} ${alvo}${REGRAS[jogo].largadaMuda ? ' em uma volta' : ''}`, texto: dia !== diaDeHoje() ? 'Desafio de outro dia: não dá mais carta.' : carta ? 'Desafio de hoje: vale uma carta surpresa.' : 'Desafio de hoje.' }
 }
 const paraWhatsApp = (texto: string): string => `https://wa.me/?text=${encodeURIComponent(texto)}`
 /** O jogo que nao abre no celular avisa antes do endereco. */

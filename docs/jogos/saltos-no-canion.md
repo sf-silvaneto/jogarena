@@ -109,3 +109,4 @@ Em `jogos/saltos-no-canion/src/`:
 | --- | --- | --- |
 | 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: de 4,2 para 3,8 segundos no computador, com os programas de imagem preparados de uma vez |
 | 2026-12-27 | #249 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
+| 2026-12-29 | #310 | Página e tutorial explicam o painel escrito (Pedale/Freie/velocidade certa) e quando segurar e soltar o embalo |

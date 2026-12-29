@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #310 | O bicho do dia virou surpresa: álbum, página inicial e convite mostram a carta virada, sem nome nem desenho, até ganhar. No Resgate, a placa urgente ganha a palavra Corre! (e Cheio! no farol). No Rasante, Giro pronto! avisa o fim da espera e o aro pego encostando no chão conta 60 sem descontar o voo limpo. Páginas e dúvidas explicam Moto, Farol, Pesca (com os pontos de cada peixe), Axolote, Cânion e Robôs. O botão do Google diz que a entrada vale até 90 dias |
 | 2026-12-29 | #308 | No celular, a pausa tem "Botões trocados de lado", para canhotos. A escolha vale em todos os jogos com botões na tela, e os textos dos comandos acompanham |
 | 2026-12-29 | #306 | O que faltava no celular ganhou botão: olhar para trás no Kart, voltar e câmera no Rali, voltar na Serra e no Cânion, consertar no Farol, girar no Voo e olhar em volta no Duelo. Robôs tem mira automática opcional para touchpad, a Pesca olha em volta pelo teclado e o Monstro anda pelo direcional do controle. Os comandos que já existiam e não estavam escritos agora estão. No Farol, consertar o carro voltou a tirar o amassado e a avisar |
 | 2026-12-29 | #304 | Todo jogo mostra o nível de dificuldade e a duração, no álbum e na página. Cada página ganhou dúvidas rápidas com os números tirados do código e diz o que Menos movimento muda. [Moto a Mil](jogos/moto-a-mil.md) lista os doze trechos |

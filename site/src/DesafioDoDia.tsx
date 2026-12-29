@@ -1,4 +1,4 @@
-import { Par, Realce } from './Realce';
+import { Par } from './Realce';
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria, useNoAlto } from './hoje';
@@ -35,8 +35,7 @@ function Caramelo({ festa }: { festa: boolean }) {
   );
 }
 
-const PROXIMOS = [1, 2, 3, 4, 5];
-/** A carta que o desafio de hoje vale, as já ganhas hoje e os bichos dos próximos dias. */
+/** A carta que o desafio de hoje vale, ainda virada até a primeira vitória do dia, e as já ganhas hoje. */
 export function CartaDoDia() {
   const { toque, dia, album, faltam } = useDesafiosDeHoje(), completo = dia !== null && !faltam.length;
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
@@ -44,18 +43,14 @@ export function CartaDoDia() {
   return (
     <section className="carta-do-dia" aria-labelledby="carta-do-dia">
       <div className="premio-do-dia">
-        {(tem ? ganhas : carta ? [carta] : []).map(c => <img key={c.id} src={`/img/cartas/${c.id}.svg`} alt={ganhas.length > 1 ? c.nome : ''} width={200} height={200} />)}
+        {tem ? ganhas.map(c => <img key={c.id} src={`/img/cartas/${c.id}.svg`} alt={ganhas.length > 1 ? c.nome : ''} width={200} height={200} />) : carta && <span className="carta-virada" aria-hidden="true">?</span>}
       </div>
       <div className="sobre-a-carta">
-        <h2 id="carta-do-dia">{completo ? 'Você venceu todos!' : ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje` : tem && carta ? <><span className="destaque-do-titulo">{carta.nome}</span> já é sua carta</> : carta ? <>Carta de hoje: <span className="destaque-do-titulo">{carta.nome}</span></> : 'Uma carta nova todo dia'}</h2>
-        <p>{completo ? `${ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje. ` : ''}Não sobrou desafio de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um desafio até a meia-noite de Brasília, em qualquer jogo, para guardar este bicho no seu álbum.' : proxima ? <>Vença outro desafio e ganhe também a carta <strong>{proxima.nome}</strong>.</> : 'Amanhã tem outra.'}</p>
+        <h2 id="carta-do-dia">{completo ? 'Você venceu todos!' : ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje` : tem && carta ? <><span className="destaque-do-titulo">{carta.nome}</span> já é sua carta</> : carta ? 'Carta surpresa de hoje' : 'Uma carta nova todo dia'}</h2>
+        <p>{completo ? `${ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje. ` : ''}Não sobrou desafio de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um desafio até a meia-noite de Brasília, em qualquer jogo, para descobrir qual é o bicho de hoje e guardá-lo no seu álbum.' : proxima ? 'Vença outro desafio e ganhe também a carta surpresa.' : 'Amanhã tem outra.'}</p>
         <a href="/cartas/">{data && doMes > 0 ? <span>Minhas cartas <span className="junto">({doMes} de {data.tamanho})</span></span> : 'Ver os bichos do mês'}</a>
       </div>
       <Caramelo festa={completo} />
-      <div className="proximos">
-        <h3><Realce texto="Os próximos *bichos*" /></h3>
-        <ul role="list">{PROXIMOS.map(n => { const c = dia === null ? null : cartaDoDia(dia + n); return <li key={n}>{c && <><img src={`/img/cartas/${c.id}.svg`} alt="" width={200} height={200} loading="lazy" /><span>{c.nome}</span></>}</li>; })}</ul>
-      </div>
     </section>
   );
 }

@@ -118,3 +118,4 @@ Em `jogos/axolote-na-tinta/src/`:
 | 2026-12-27 | #230 | Imagem mais nítida no celular (775x1677 em tela de 390x844), com bordas suaves; a nitidez cai, volta e fica lembrada pelo aparelho |
 | 2026-12-27 | #191 | Fases 0 a 5 e testes automáticos: o jogo completo |
 | 2026-12-27 | #238 | Oito conquistas com cenas do jogo e só uma de pontos; a lendária dá o personagem: axolote |
+| 2026-12-29 | #310 | Avanço da mão dito em segundos (1,3 s) e o aviso escrito na tela, na página e no tutorial |

@@ -81,7 +81,7 @@ async function telas() {
 async function dia() { // mesmos botes para todos, vencer da a carta, e o link de outro dia nao vale
   const hoje = Math.floor((Date.now() - 3 * 3600000) / 86400000), inicio = async (d, extra = '') => { const o = await abrir({ width: 390, height: 844 }, true, `&dia=${d}${extra}`); const texto = await o.p.textContent('#texto'); await o.p.tap('#jogar'); const b = await o.p.evaluate(() => __mar.botes().map(b => [b.x, b.z, b.gente])); await passar(o.p, .2); return { ...o, texto, b: JSON.stringify(b) }; };
   const [a, b, c] = await Promise.all([inicio(hoje), inicio(hoje, '&meta=3'), inicio(hoje - 1)]);
-  exigir(a.b === b.b && a.b !== c.b, 'o desafio nao traz os mesmos botes, ou nao muda com o dia'); exigir(/^Desafio do dia: resgate [5-8] pescadores e ganhe a carta/.test(a.texto) && b.texto.includes('mais de 3') && /ganha a carta de hoje/.test(b.texto), 'a abertura nao explica o desafio: ' + a.texto);
+  exigir(a.b === b.b && a.b !== c.b, 'o desafio nao traz os mesmos botes, ou nao muda com o dia'); exigir(/^Desafio do dia: resgate [5-8] pescadores e ganhe uma carta surpresa/.test(a.texto) && b.texto.includes('mais de 3') && /ganha uma carta surpresa/.test(b.texto), 'a abertura nao explica o desafio: ' + a.texto);
   { const o = await abrir({ width: 320, height: 568 }, true, `&dia=${hoje}&meta=12`); await conferirTela(o.p, 'convite do dia', '#tela button, #tela a'); await o.p.screenshot({ path: join(fotos, 'mar-convite.png') }); await o.fim(); }
   await conferirTela(a.p, 'desafio', PAINEL); exigir(/^de [5-8]$/.test(await a.p.textContent('#rotulo')) && await b.p.textContent('#rotulo') === 'de 4', 'a meta nao aparece no placar'); await a.p.screenshot({ path: join(fotos, 'mar-desafio-1.png') });
   for (const o of [a, c]) { await o.p.evaluate(() => __mar.robo(200)); await passar(o.p, .6); exigir((await estado(o.p)).fase === 'fim', 'o desafio nao terminou'); }
@@ -124,11 +124,17 @@ async function controle() {
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log('ok  resgate-no-temporal: controle');
 }
+async function aviso() { // a placa urgente avisa com palavra, alem do contorno: Corre! no bote e Cheio! no farol
+  const { p, fim } = await abrir({ width: 900, height: 600 }, false); await p.click('#jogar');
+  const vistos = await p.evaluate(() => { const v = new Set(); for (let i = 0; i < 1500 && !(v.has('Corre!') && v.has('Cheio!')); i++) { __mar.avancar(.1); __mar.desenhar(0); if (__mar.estado().fase !== 'jogo') break; for (const q of document.querySelectorAll('.placa.urgente')) { const em = q.querySelector('em'), t = em?.textContent; if (t && getComputedStyle(em).display !== 'none' && (q.classList.contains('farol') ? t === 'Cheio!' : t === 'Corre!')) v.add(t); } if (!v.has('Cheio!')) __mar.robo(.1); } return [...v]; });
+  exigir(vistos.includes('Corre!') && vistos.includes('Cheio!'), 'a placa urgente nao mostra a palavra: ' + vistos);
+  await fim(); console.log('ok  resgate-no-temporal: placa urgente avisa com palavra');
+}
 { // O caminho dito em texto: rumo 0 aponta para o norte (-z), e o leste (+x) fica a direita.
   const b = (x, z, gente = 1) => ({ x, z, gente }), diz = (botes, aBordo, rumo = 0) => { const p = paraOnde({ botes, aBordo }, 0, 100, rumo); return p && `${p.alvo}, ${p.lado}, ${p.metros}`; };
   for (const [veio, quer] of [[diz([b(200, 100)], 0), 'Bote com 1, à direita, 200'], [diz([b(200, 100)], 0, Math.PI / 2), 'Bote com 1, em frente, 200'], [diz([b(-60, 40, 2), b(300, 100)], 1), 'Bote com 2, um pouco à esquerda, 80'], [diz([b(0, 300)], 0), 'Bote com 1, atrás, 200'], [diz([b(0, 90)], 4), 'Farol, em frente, 100'], [diz([], 0), null]]) exigir(veio === quer, `o rumo falado errou: ${veio}, e era ${quer}`);
 }
 try {
-  const provas = escolherProvas([async () => regras(), () => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio, erro], process.argv[2]);
+  const provas = escolherProvas([async () => regras(), () => partida('pc', { width: 1280, height: 720 }, false), () => partida('celular', { width: 390, height: 844 }, true), telas, dia, pedras, limite, controle, noMeio, erro, aviso], process.argv[2]);
   if (process.env.SEM_GPU) for (const f of provas) await f(); else { await Promise.all(provas.slice(0, 4).map(f => f())); await Promise.all(provas.slice(4).map(f => f())); }
 } catch (e) { console.error('FALHOU: resgate-no-temporal: ' + e.message); process.exitCode = 1; } finally { await fechar(); }

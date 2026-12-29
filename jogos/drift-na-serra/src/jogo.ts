@@ -16,7 +16,7 @@ import { estilos, piloto } from './nucleo/piloto.ts';
 import { encerrarComCerteza, esconderSeta, linhaDaMeta, mostrarEstado, setasNasTelas } from '../../comum/menu-de-pausa.ts';
 import { ligarSom, passoNoVolume } from '../../comum/som-geral.ts';
 import { criarSom } from './som.ts';
-import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
+import { colorir, cartaNoConvite, comecou, conviteDaPartida, desafioDe, diaDeHoje, fraseDoResultado, lerValor, registrar } from '../../comum/album.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
@@ -280,7 +280,7 @@ async function comecar() {
   let ultimo = 0;
   // Na abertura e no resultado, metade dos quadros basta. Na pausa, a ultima imagem fica na tela e a placa de video descansa.
   const quadro = (agora: number) => { const menu = fase === 'abertura' || fase === 'fim'; if (menu && agora - ultimo < 30) return; const real = agora - (ultimo || agora), ms = Math.min(250, real); ultimo = agora; avancar(Math.min(.1, ms / 1000), real / 1000); if (pausado) return; desenhar(ms / 1000); nitidez.quadro(correndo() ? real : 0); };
-  if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta e ganhe a carta ${cartaDoDia(DIA).nome}.` : `Desafio de outro dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
+  if (DIA && !META) $('texto').textContent = DIA === diaDeHoje() ? `Desafio do dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta e ganhe uma carta surpresa.` : `Desafio de outro dia: faça ${lerValor('drift-na-serra', DESAFIO.meta)} em uma volta. Este não dá mais carta.`;
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('drift-na-serra', DIA)}`;
   colorir($('texto'));
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }

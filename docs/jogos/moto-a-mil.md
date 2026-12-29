@@ -113,3 +113,4 @@ Em `jogos/moto-a-mil/src/`:
 | 2026-12-28 | #279 | Bem mais nítido no celular: até 1 milhão de pontos na tela, bordas suaves e texturas maiores no que passa perto |
 | 2026-12-28 | #270 | Bem menos memória no celular, onde a página fechava sozinha |
 | 2026-12-28 | #260 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
+| 2026-12-29 | #310 | Regra publicada: o bônus sem cair zera e não fica negativo |

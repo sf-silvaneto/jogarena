@@ -4,6 +4,7 @@
 import { escolherProvas } from './provas.mjs';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { FISH } from '../../jogos/pesca-em-alto-mar/src/mar/game/FishTable.js';
 import { DURACAO, Partida, ROTEIROS, pontosDe } from '../../jogos/pesca-em-alto-mar/src/partida.ts';
 import { REGRAS } from '../../jogos/cadastro.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
@@ -21,6 +22,13 @@ const hoje = diaDeHoje();
 function regras() {
   exigir(JSON.parse(readFileSync(ARQUIVO, 'utf8')).origem === origemDosProgramas(), 'a lista de programas da placa ficou velha, e o jogo abre mais devagar. Rode: node ferramentas/programas-da-pesca.mjs');
   exigir(ROTEIROS.length === REGRAS[ID].metas.length, 'ha mais metas do que roteiros');
+  // A tabela da pagina do jogo: cada especie no seu grupo, dentro dos pontos escritos ali, e todas as 18 citadas uma vez.
+  const pagina = readFileSync(join(raiz, 'site/src/paginas/PescaEmAltoMar.tsx'), 'utf8'), citadas = [];
+  for (const [, de, ate, nomes] of pagina.matchAll(/De (\d+) a (\d+) pontos: ([^.]+)\./g)) {
+    const l = nomes.split(/, | e /).map(n => Object.keys(FISH).find(e => FISH[e].name.toLowerCase() === n) ?? exigir(false, 'a pagina cita um peixe que nao existe: ' + n)), v = l.map(e => FISH[e].kg.map(kg => pontosDe(e, kg))); citadas.push(...l);
+    exigir(Math.min(...v.map(x => x[0])) === +de && Math.max(...v.map(x => x[1])) === +ate, `a pagina diz ${de} a ${ate} pontos, e o jogo da ${JSON.stringify(v)}: ${nomes}`);
+  }
+  exigir(citadas.length === 18 && new Set(citadas).size === 18 && pagina.includes(`entre ${Math.min(...REGRAS[ID].metas)} e ${Math.max(...REGRAS[ID].metas)} pontos`), 'a pagina nao cita as 18 especies uma vez, ou a meta mudou: ' + citadas);
   const p = new Partida(0), base = pontosDe('jack', 2); const a = p.pegar('jack', 2); exigir(a.dobro && a.nova && !a.grande && a.pontos === base * 2 + 15, 'o xareu do dia nao vale o dobro: ' + JSON.stringify(a));
   exigir(p.pegar('jack', 2).pontos === base * 2, 'a especie repetida ganhou bonus'); exigir(pontosDe('jack', 6) > base, 'peixe maior nao vale mais'); p.perder(); exigir(p.melhorSeguidos === 2 && p.seguidos === 0 && p.peixes === 2 && p.especies === 1, 'a conta de seguidos esta errada');
   const n = p.pontos; p.passo(DURACAO + 1); exigir(p.acabou && !p.pegar('tuna', 5).pontos && p.pontos === n, 'depois do fim ainda conta ponto'); console.log(`ok  ${ID}: regras da partida`);

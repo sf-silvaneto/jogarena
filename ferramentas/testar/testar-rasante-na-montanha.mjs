@@ -3,6 +3,8 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createWorld } from '../../jogos/rasante-na-montanha/src/mundo/world.js';
+import { DT } from '../../jogos/rasante-na-montanha/src/mundo/flight.js';
+import { groundAt } from '../../jogos/rasante-na-montanha/src/mundo/terrain.js';
 import { CAMINHOS, CEUS, Partida, AROS, planoDoDia } from '../../jogos/rasante-na-montanha/src/partida.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
 import { erroNoMeio } from './erro-de-teste.mjs';
@@ -31,6 +33,13 @@ async function regras() {
     // O piloto pega quase tudo. O servidor segura acima de 7.000 pontos ou de 50 por segundo: quem joga muito bem nao pode cair ali.
     const p = voar(d, 1 / 60, null); exigir(p.chegou && p.pegas >= 28 && p.giros >= 8 && p.pontos >= 4000 && p.pontos <= 7000 && p.pontos / p.segundos < 45, `${onde}: o piloto nao alcanca a maior meta, ou passa do limite do servidor: ${p.pontos} em ${p.segundos.toFixed(0)} s, ${p.pegas} aros, ${p.giros} giros`);
   }
+  // O aro pego encostando no chao no mesmo instante conta os 60 e nao desconta os 100 do voo limpo.
+  { const c = { lado: 0, sobe: 0, giro: false }, p = new Partida(mundo, 0, 1, 0); for (let i = 0; i < 1200 && p.s.t < 12; i++) p.passo(1 / 60, c);
+    const q = p.aros.find(a => a.d > p.s.d + 40 && a.y - groundAt(a.x, a.d) < 5.1);
+    exigir(q && p.s.phase === 'flight' && !p.quedas && p.pegas === 0, 'o voo reto nao chegou limpo ao aro da prova');
+    p.s.d = q.d - .4; p.s.x = q.x; p.s.y = groundAt(q.x, q.d) + .31; const av = p.passo(DT, c);
+    exigir(av.includes('aro') && av.includes('bateu') && p.pegas === 1 && p.quedas === 1 && p.perdoadas === 1, 'o aro com toque nao contou os 60: ' + av);
+    p.chegou = true; exigir(p.limpo === 500, 'o toque no aro descontou o voo limpo: ' + p.limpo); }
   console.log(`ok  ${ID}: regras, caminhos e aros do dia`);
 }
 
@@ -73,6 +82,9 @@ async function partida(nome, viewport, celular) {
     const a = await lado(arrastar(-50), solta), b = await lado(arrastar(50), solta); exigir(b > a + .03, `arrastar nao vira o voo: ${a} e ${b}`); await foto('2-toque');
     const meio = async s => { const b = await p.locator(s).boundingBox(); return [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }]; };
     await toque('touchStart', await meio('#giro')); await p.waitForTimeout(300); exigir(await p.locator('#giro.aceso').count() === 1, 'o botao Giro nao responde'); await solta(); await passar(p, 2.4); exigir((await estado(p)).giros === 1, 'o botao Giro nao gira');
+    // Fim da espera do giro: o botao acende e um recado avisa que ja da para girar de novo.
+    const aviso = await p.evaluate(() => { for (let i = 0; i < 400; i++) { const b = document.getElementById('giro'), r = document.getElementById('recado'); if (b.classList.contains('pronto')) return { pronto: true, recado: r.textContent, vivo: r.classList.contains('vivo') }; __jogo.avancar(1 / 30); } return { pronto: false }; });
+    exigir(aviso.pronto && aviso.recado === 'Giro pronto!' && aviso.vivo, 'o botao Giro nao avisa quando a espera acaba: ' + JSON.stringify(aviso));
   } else {
     const tecla = k => [() => p.keyboard.down(k), () => p.keyboard.up(k)], a = await lado(...tecla('ArrowLeft')), b = await lado(...tecla('KeyD')); exigir(b > a + .03, `as teclas nao viram o voo: ${a} e ${b}`);
     // Subir levanta o voo; mergulhar desce mais; e a opcao de inverter troca os dois.

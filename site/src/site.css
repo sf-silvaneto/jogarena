@@ -143,6 +143,7 @@ a.botao:active{transform:translateY(2px)}
 .carta.ganha{border:3px solid #ffc933;background:var(--folha);box-shadow:0 10px 22px -10px var(--sombra)}
 .carta.ganha img{filter:none}
 .carta.ganha.bicho img{background:#7a3fa6}
+.carta-virada{display:grid;place-items:center;aspect-ratio:1;padding:6px;border-radius:12px;background:#7a3fa6;color:#fff;font-size:clamp(2rem,6vw,3rem);font-weight:800;line-height:1;user-select:none}
 .mes{margin-top:28px}
 .conta-do-mes{margin-top:10px;font-size:1.25rem}
 .mes progress{display:block;width:min(100%,520px);height:18px;margin-top:10px;border:0;border-radius:9px;overflow:hidden;background:var(--vaga);appearance:none}
@@ -593,18 +594,14 @@ details p+p{margin-top:10px}
 /* carta do dia e ranking, lado a lado */
 .carta-do-dia{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px 28px;padding:clamp(20px,2.8vw,34px);border-radius:22px;background:var(--folha)}
 .premio-do-dia{display:flex;flex-wrap:wrap;gap:8px;min-width:150px;max-width:310px}
-.premio-do-dia img{width:150px;height:150px;padding:10px;border-radius:20px;background:#7a3fa6}
+.premio-do-dia img,.premio-do-dia .carta-virada{width:150px;height:150px;padding:10px;border-radius:20px;background:#7a3fa6}
+.premio-do-dia .carta-virada{font-size:3.5rem}
 .premio-do-dia img:not(:only-child){width:92px;height:92px;padding:6px}
 .premio-do-dia:has(img:nth-child(4)){max-width:192px}
 .sobre-a-carta p{max-width:30em;margin-top:10px;text-wrap:pretty}
 .sobre-a-carta a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600}
 .caramelo{position:relative;align-self:end;width:132px;margin-bottom:calc(-1*clamp(20px,2.8vw,34px))}
 .caramelo img{width:100%}
-.proximos{grid-column:1/-1}
-.proximos h3{font-size:1.0625rem;letter-spacing:0}
-.proximos ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px;padding:0;list-style:none}
-.proximos li{min-height:7rem;padding:10px 6px;border-radius:14px;background:var(--ladrilho);font-size:.9375rem;font-weight:500;line-height:1.2;text-align:center}
-.proximos img{width:72px;height:72px;margin:0 auto 6px}
 .ranking-vago{display:block;margin:0;padding:clamp(20px,2.8vw,34px);border-radius:22px;background:var(--folha);font-size:1.0625rem}
 .ranking-vago :is(p,.regra){margin:8px 0 6px}
 .ranking-vago :is(a,button){margin-right:18px}
@@ -676,14 +673,13 @@ details p+p{margin-top:10px}
   .elenco>p{margin:8px 20px 0}
   .carta-do-dia{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
   .premio-do-dia{min-width:0;max-width:92px}
-  .premio-do-dia img{width:92px;height:92px;padding:6px;border-radius:16px}
+  .premio-do-dia img,.premio-do-dia .carta-virada{width:92px;height:92px;padding:6px;border-radius:16px}
+  .premio-do-dia .carta-virada{font-size:2.5rem}
   .premio-do-dia:has(img+img){grid-column:1/-1;flex-wrap:nowrap;max-width:none}
   .carta-do-dia .premio-do-dia img:not(:only-child){flex:none;width:min(84px,16.5vw);height:min(84px,16.5vw)}
   .premio-do-dia:has(img+img)+.sobre-a-carta{grid-column:1/-1}
   .sobre-a-carta h2{font-size:1.375rem}
   .carta-do-dia .caramelo{display:none}
-  .proximos ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .proximos li:nth-child(n+4){display:none}
   .final.com-arte{min-height:20rem;align-content:flex-end}
   .final.com-arte>img{-webkit-mask:linear-gradient(#000c 20%,#0002 75%);mask:linear-gradient(#000c 20%,#0002 75%)}
   .cabeca{flex-wrap:wrap;min-height:0;border-radius:20px}

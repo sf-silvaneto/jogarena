@@ -17,6 +17,8 @@ const cenas = [
 // Os números saem de jogos/saltos-no-canion/src/partida.ts. Mudou lá, mude aqui.
 const regras = [
   { nome: 'Nota dos juízes', texto: 'São cinco notas: trilha, altura, manobras, controle e ritmo. Juntas, valem até 9.000 pontos.' },
+  { nome: 'Painel', texto: 'O painel de cima mostra o nome e a distância do próximo trecho. Quando a velocidade importa, ele escreve o que fazer, com a faixa em km/h, como “Pedale: 57 a 62”, “Freie: 63 a 70” ou “Velocidade certa: 57 a 62”. A barra da velocidade acende a mesma faixa.' },
+  { nome: 'Embalo', texto: 'Segure o embalo na subida da rampa e solte na ponta, logo antes de sair do chão: o pulo sai mais alto. Na Boca do Cânion, o vão mais largo da trilha Ventania, o painel também lembra: “segure o embalo”.' },
   { nome: 'Pouso', texto: 'Solte a manobra e deixe a bike reta antes do chão. Pouso torto vale menos ou vira queda.' },
   { nome: 'Repetir', texto: 'A mesma manobra vale cada vez menos. Misture.' },
   { nome: 'Manobra da vez', texto: 'Cada partida pede uma manobra. Acertar vale 500 pontos a mais, até duas vezes.' },
