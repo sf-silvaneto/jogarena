@@ -89,6 +89,7 @@ const pausa = j => linhas(
   '  <div class="p-ajustes" role="group" aria-label="Opções">',
   `    ${volume()}`,
   chave({ id: 'tela-cheia', nome: 'Tela cheia', escondida: true }),
+  chave({ id: 'canhoto', nome: 'Botões trocados de lado', escondida: true }),
   (j.opcoes ?? []).map(chave),
   `    <div class="p-pe"><p class="so-teclado"><kbd>Esc</kbd> volta ao jogo</p>${j.aviso ? `<p id="sair-aviso">${j.aviso}</p>` : ''}<p id="pausa-tempo"></p></div>`,
   '  </div>',

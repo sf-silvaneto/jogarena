@@ -141,7 +141,7 @@ async function comecar() {
   /** Nos primeiros segundos, o que fazer, um recado por vez. */
   function ensinar() {
     if (partida.acabou) return;
-    if (!partida.largou) { if (!ensinou && partida.falta < 5) { ensinou = 1; dizer(`Na luz verde, acelere: ${cmd.temControle ? 'RT' : cmd.toque ? 'botão da direita' : 'seta para cima ou W'}.`, 9); } return; }
+    if (!partida.largou) { if (!ensinou && partida.falta < 5) { ensinou = 1; dizer(`Na luz verde, acelere: ${cmd.temControle ? 'RT' : cmd.toque ? 'botão Acelera' : 'seta para cima ou W'}.`, 9); } return; }
     if (ensinou === 1) { ensinou = 2; recadoAte = Math.min(recadoAte, t); }
   }
 

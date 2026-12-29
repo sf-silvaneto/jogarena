@@ -239,6 +239,9 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 #recorde::before{content:"";flex:none;width:19px;height:19px;background:currentColor;--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5a3.5 3.5 0 0 0 4 4.5M17 6h3.5a3.5 3.5 0 0 1-4 4.5M12 14v4M8 20.5h8'/%3E%3C/svg%3E");-webkit-mask:var(--t) center/contain no-repeat;mask:var(--t) center/contain no-repeat}
 .cuidado{margin:0;color:#fff;font-size:14px;line-height:1.35;opacity:.85}
 :is(#desafiar,#rk-chamar)[hidden]+.cuidado{display:none!important}
+/* canhoto: a camada de toque inteira vira ao contrario, e cada peca volta a ficar de frente. Quem fica em outro lugar se ajusta no jogo. */
+body.canhoto :is(#toque,#touch,.pp-touch){scale:-1 1}
+body.canhoto :is(#toque,#touch,.pp-touch)>*{scale:-1 1}
 #pausa{pointer-events:none}#pausa>div{pointer-events:auto}
 body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b;outline-offset:3px}
 </style>
@@ -325,6 +328,7 @@ body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #ffd76b
   <div class="p-ajustes" role="group" aria-label="Opções">
     <div class="p-volume"><button id="som" class="p-som" type="button" aria-pressed="true">Som</button><input id="volume" class="volume" type="range" min="0" max="100" step="5" value="50" aria-label="Volume"><output id="volume-valor" for="volume">50%</output></div>
     <button id="tela-cheia" class="p-chave" type="button" aria-pressed="false" hidden><span>Tela cheia</span></button>
+    <button id="canhoto" class="p-chave" type="button" aria-pressed="false" hidden><span>Botões trocados de lado</span></button>
     <button id="musica" class="p-chave" type="button" aria-pressed="true"><span>Música</span></button>
     <button id="claroes" class="p-chave" type="button" aria-pressed="false"><span>Clarões mais fracos</span></button>
     <button id="vibra" class="p-chave" type="button" aria-pressed="true" hidden><span>Vibração</span></button>
@@ -5044,7 +5048,7 @@ const linhaDaMeta = (meta        , deHoje         , recorde        )         => 
 /** Setas para cima e para baixo andam pelos botões da tela aberta: tutorial, pausa, resultado ou abertura. O Enter já é do navegador, e as setas para os lados mudam o volume. */
 function setasNasTelas() {
   const telas = ['tutorial', 'pausa', 'fim', 'tela'].map(id => document.getElementById(id)).filter(e => e !== null)
-  telaCheia(telas)
+  telaCheia(telas); canhoto()
   // O item embaixo do mouse ganha a faixa, como no teclado. Só com o mouse andando: parado, um menu que muda de altura não troca a escolha.
   let onde = ''
   for (const t of telas) t.addEventListener('pointermove', e => { const antes = onde; onde = `${e.screenX},${e.screenY}`; if (e.pointerType === 'mouse' && antes && antes !== onde) (e.target               ).closest             ('.p-lista > button, .p-lista > a')?.focus({ preventScroll: true }) })
@@ -5063,6 +5067,17 @@ function setasNasTelas() {
     const tela = telas.find(t => t.getClientRects().length), sair = tela?.querySelector             ('#voltar, #fim-sair')
     if (sair) { e.preventDefault(); sair.click() }
   }, true)
+}
+
+/** Botões trocados de lado, para canhotos. Vale em todos os jogos, e a chave só aparece em tela de toque. O espelho fica em telas.css. */
+function canhoto() {
+  const b = document.getElementById('canhoto'), CHAVE = 'jogarena.canhoto'
+  let ligado = false
+  try { ligado = localStorage.getItem(CHAVE) === 'sim' } catch { /* sem guardar, vale só nesta partida */ }
+  const pintar = () => { document.body.classList.toggle('canhoto', ligado); b?.setAttribute('aria-pressed', String(ligado)) }
+  if (!b || !document.querySelector('#toque, #touch, .pp-touch, [data-toque]') || !matchMedia('(pointer:coarse)').matches) return
+  b.hidden = false; pintar()
+  b.addEventListener('click', () => { ligado = !ligado; pintar(); try { localStorage.setItem(CHAVE, ligado ? 'sim' : 'nao') } catch { /* idem */ } })
 }
 
 /** Tela cheia, na pausa. A chave só aparece onde o navegador permite: no iPhone, não. */
@@ -5202,9 +5217,12 @@ function criarTutorial(jogo      , modo            ) {
     $('tt-passos').hidden = curto
     $('tt-mais').hidden = $('tt-sair').hidden = !curto
     $('tt-mais').textContent = modo() === 'teclado' ? 'Esc abre o menu, com mais dicas.' : 'Na pausa há mais dicas.'
+    // canhoto (menu-de-pausa.ts): os botoes trocaram de lado, e os textos do toque acompanham
+    const OUTRO                         = { esquerd: 'direit', direit: 'esquerd' }, trocado = modo() === 'toque' && document.body.classList.contains('canhoto')
+    const lado = (s        ) => trocado ? s.replace(/esquerd|direit/g, q => OUTRO[q] ) : s
     $('tt-comandos').replaceChildren(...(comandos[modo()] ?? comandos.teclado ).filter(([tecla]) => !curto || dados.essenciais.includes(tecla)).map(([tecla, acao]) => {
       const d = document.createElement('div')
-      d.append(criar('dt', tecla), criar('dd', acao))
+      d.append(criar('dt', lado(tecla)), criar('dd', lado(acao)))
       return d
     }))
     el.hidden = false

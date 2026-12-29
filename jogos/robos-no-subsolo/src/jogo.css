@@ -285,3 +285,8 @@ body.touch:not(.upright) .tover{right:calc(30px + var(--sr));bottom:calc(138px +
 }
 /* tela muito estreita: a vida precisa do numero inteiro */
 @media(max-width:350px){body.upright{--armsW:118px}body.upright .bars .bar-row{grid-template-columns:48px 0 auto}body.upright .bars .bar{visibility:hidden}}
+/* canhoto: o que muda alem do espelho de telas.css */
+.lado{position:absolute;inset:0;pointer-events:none}.lado>*{pointer-events:auto}
+body.canhoto #toque,body.canhoto #toque>.touch-layer{scale:none!important}
+body.canhoto.upright .dock{left:auto;right:calc(10px + var(--sr))}body.canhoto.touch:not(.upright) .radio{left:calc(240px + var(--sl));right:calc(16px + var(--sr))}
+body.canhoto #toque :is(.deck,.lado),body.canhoto #toque :is(.deck,.lado)>*{scale:-1 1}

@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #308 | No celular, a pausa tem "Botões trocados de lado", para canhotos. A escolha vale em todos os jogos com botões na tela, e os textos dos comandos acompanham |
 | 2026-12-29 | #306 | O que faltava no celular ganhou botão: olhar para trás no Kart, voltar e câmera no Rali, voltar na Serra e no Cânion, consertar no Farol, girar no Voo e olhar em volta no Duelo. Robôs tem mira automática opcional para touchpad, a Pesca olha em volta pelo teclado e o Monstro anda pelo direcional do controle. Os comandos que já existiam e não estavam escritos agora estão. No Farol, consertar o carro voltou a tirar o amassado e a avisar |
 | 2026-12-29 | #304 | Todo jogo mostra o nível de dificuldade e a duração, no álbum e na página. Cada página ganhou dúvidas rápidas com os números tirados do código e diz o que Menos movimento muda. [Moto a Mil](jogos/moto-a-mil.md) lista os doze trechos |
 | 2026-12-29 | #302 | Em Meu progresso: o código para outro aparelho funciona uma vez só, dá para ver e liberar o espaço dos jogos, um botão apaga perfil, conta e ranking juntos, e a entrada em aparelho emprestado vence em 4 horas |

@@ -79,6 +79,12 @@ async function partida(nome, viewport, celular) {
     await arrastar(1)(); await solta(); await reta(); await passar(p, 1.5); exigir((await estado(p)).velocidade > 15, 'no toque, o carro nao acelera sozinho');
     const a = await virar(arrastar(-60), solta), b = await virar(arrastar(60), solta); exigir(a > .1 && b < -.1, `arrastar nao vira o carro: ${a} e ${b}`);
     await reta(); await passar(p, 2); await toque('touchStart', await meio('#frear')); await passar(p, 1.2); await solta(); exigir((await estado(p)).velocidade < 8, 'o botao de frear nao freia');
+    { // canhoto: a chave da pausa troca os lados, e o manche do lado direito vira para o lado certo
+      const x = async s => (await p.locator(s).boundingBox()).x, antes = await x('#derrapar'); await p.tap('#pausar'); await p.tap('#canhoto'); await p.tap('#continuar'); await passar(p, .1);
+      exigir(antes > 195 && await x('#derrapar') < 100 && await x('#manche') > 195, 'a chave nao troca os botoes de lado'); const [{ x: mx, y: my }] = await meio('#manche');
+      const c = await virar(async () => { await toque('touchStart', [{ x: mx, y: my }]); await toque('touchMove', [{ x: mx + 40, y: my }]); }, solta); exigir(c < -.1, `com os lados trocados, arrastar para a direita nao vira para a direita: ${c}`); await foto('2-canhoto');
+      await p.tap('#pausar'); await p.tap('#canhoto'); await p.tap('#continuar'); await passar(p, .1); exigir(await x('#derrapar') === antes, 'a chave nao volta os lados');
+    }
     await reta(); await toque('touchStart', await meio('#tras')); await passar(p, .3); exigir(await p.evaluate(() => __jogo.partida().eu.input.lookBack), 'o botao do olho nao olha para tras'); await foto('2-tras'); await solta(); await passar(p, .1); exigir(!await p.evaluate(() => __jogo.partida().eu.input.lookBack), 'o olho ficou preso');
     await reta(); await passar(p, 1.6); const [d] = await meio('#derrapar'); await toque('touchStart', [{ x: 100, y: 600 }]); await toque('touchMove', [{ x: 160, y: 600 }]); await toque('touchStart', [{ x: 160, y: 600, id: 0 }, { ...d, id: 1 }]); await passar(p, .5); exigir((await estado(p)).derrapando, 'o botao Derrapar nao derrapa'); await foto('2-toque'); await solta();
     await reta(); await p.evaluate(() => { const k = __jogo.partida().eu; k.item = 'cana'; k.itemCount = 1; }); await passar(p, .1); exigir(await p.locator('#usar.tem svg').count() === 1, 'o objeto nao aparece no botao'); await p.tap('#usar'); await passar(p, .3); exigir((await estado(p)).usados === 1, 'o botao nao usa o objeto');

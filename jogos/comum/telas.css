@@ -198,3 +198,6 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 #recorde::before{content:"";flex:none;width:19px;height:19px;background:currentColor;--t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5a3.5 3.5 0 0 0 4 4.5M17 6h3.5a3.5 3.5 0 0 1-4 4.5M12 14v4M8 20.5h8'/%3E%3C/svg%3E");-webkit-mask:var(--t) center/contain no-repeat;mask:var(--t) center/contain no-repeat}
 .cuidado{margin:0;color:#fff;font-size:14px;line-height:1.35;opacity:.85}
 :is(#desafiar,#rk-chamar)[hidden]+.cuidado{display:none!important}
+/* canhoto: a camada de toque inteira vira ao contrario, e cada peca volta a ficar de frente. Quem fica em outro lugar se ajusta no jogo. */
+body.canhoto :is(#toque,#touch,.pp-touch){scale:-1 1}
+body.canhoto :is(#toque,#touch,.pp-touch)>*{scale:-1 1}

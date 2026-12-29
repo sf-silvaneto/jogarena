@@ -66,6 +66,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] A chave da pausa desliga a tela cheia ligada com F11 (#284)
 - [x] O volume de Desenhe e Corra vale durante a corrida, e a chave Tela cheia percebe o F11 (#282)
 - [x] Drift na Serra e Monstro Guloso mais bonitos e melhores de jogar, sem pesar (#288)
+- [x] Botões trocados de lado para canhotos (#308)
 - [x] Mesmas ações no celular, no teclado e no controle, e mira automática opcional em Robôs (#306)
 - [x] Nível, duração e dúvidas rápidas na página de cada jogo (#304)
 - [x] Código de uso único, liberar espaço, apagar tudo com a conta e entrada temporária (#302)

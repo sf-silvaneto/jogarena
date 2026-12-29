@@ -62,3 +62,6 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 @media(max-height:360px){#usar{bottom:calc(var(--b) + 90px);width:64px!important;height:64px!important}#derrapar{width:76px!important;height:76px!important}#mapa{display:none}.painel{bottom:auto;top:var(--c)}#recado{top:calc(var(--c) + 74px);font-size:18px}}
 @media(max-width:360px) and (orientation:portrait){.painel{left:auto;right:calc(var(--d) + 54px);transform:none;padding:6px 8px}#mapa{width:96px;height:96px;top:calc(var(--c) + 78px)}}
 @media(max-height:360px){#escolha{gap:4px;margin-bottom:4px}#escolha>div{padding:0;grid-template-columns:44px 1fr 44px}#escolha button{width:44px;height:44px}#escolha span{display:none}}
+/* canhoto: o que muda alem do espelho de telas.css */
+.canhoto #tras{right:auto!important;left:calc(var(--d) + 56px)}
+@media(max-width:640px) and (orientation:portrait){.canhoto #tras{left:auto;right:var(--e)!important}}

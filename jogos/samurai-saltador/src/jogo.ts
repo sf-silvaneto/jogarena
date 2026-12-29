@@ -145,7 +145,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela();
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('toque').hidden = menu || pausado || !cmd.toque; esconderSeta(!menu && !pausado);
-    $('dica').textContent = cmd.temControle ? 'Analógico esquerdo: direção. A (✕): pulo alto. X (□): corte.' : cmd.toque ? 'O lado esquerdo da tela leva. Os botões pulam alto e cortam.' : 'WASD ou setas: direção. Espaço: pulo alto. Shift ou clique: corte.';
+    $('dica').textContent = cmd.temControle ? 'Analógico esquerdo: direção. A (✕): pulo alto. X (□): corte.' : cmd.toque ? 'O círculo leva. Os botões pulam alto e cortam.' : 'WASD ou setas: direção. Espaço: pulo alto. Shift ou clique: corte.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(String(partida.pontos), REGRAS[ID].unidade[partida.pontos === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

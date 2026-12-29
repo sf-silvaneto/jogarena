@@ -95,3 +95,9 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 @media(max-height:480px) and (pointer:coarse){#proximo{max-width:min(36vw,320px)}#salto{font-size:17px}#manobra{top:calc(var(--c) + 56px)}#velocidade{min-width:98px;padding:4px 10px}#kmh{font-size:20px}#no-ar#no-ar{right:calc(var(--d) + 184px);bottom:var(--b);gap:6px}#ver#ver{left:calc(var(--e) + min(36vw,320px) + 8px)}#refazer#refazer{left:calc(var(--e) + min(36vw,320px) + 64px)}}
 @media(max-height:480px) and (max-width:700px) and (pointer:coarse){#no-ar#no-ar{grid-template-columns:repeat(2,auto);gap:4px}#no-ar#no-ar button{height:44px;padding:0 4px;font-size:13px}#no-ar#no-ar button:nth-child(5){grid-column:1/-1}}
 @media(max-height:360px){#escolha #roupa{display:none}}
+/* canhoto: o que muda alem do espelho de telas.css */
+.canhoto #toque{position:absolute;inset:0}
+body.canhoto #toque #no-chao{scale:none}.canhoto #no-chao>*{scale:-1 1}
+@media(pointer:coarse){.canhoto #velocidade{left:auto;right:var(--e)}}
+@media(pointer:coarse) and (orientation:landscape){.canhoto #ver#ver{left:auto;right:calc(var(--e) + 330px)}.canhoto #refazer#refazer{left:auto;right:calc(var(--e) + 386px)}}
+@media(max-height:480px) and (pointer:coarse){.canhoto #ver#ver{right:calc(var(--e) + min(36vw,320px) + 8px)}.canhoto #refazer#refazer{right:calc(var(--e) + min(36vw,320px) + 64px)}}

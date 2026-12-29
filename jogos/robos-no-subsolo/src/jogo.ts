@@ -224,7 +224,7 @@ async function comecar() {
   function mostrarTelas() {
     const menu = fase !== 'jogo', fim = menu && naTela(), toque = cmd.device === 'touch';
     $('tela').hidden = !menu; $('hud').hidden = menu; $('pausa').hidden = !pausado; $('implante').hidden = menu || !escolhendo; $('toque').hidden = menu || escolhendo || !toque; esconderSeta(!menu && !pausado && !escolhendo); cmd.setEnabled(jogando());
-    $('dica').textContent = cmd.device === 'pad' ? 'Analógico esquerdo: anda. Direito: mira. RT (R2): atira. A (✕): rola.' : toque ? 'Polegar esquerdo: anda. Direito: mira e atira.' : 'WASD: anda. Mouse: mira e atira. Espaço: rola.';
+    $('dica').textContent = cmd.device === 'pad' ? 'Analógico esquerdo: anda. Direito: mira. RT (R2): atira. A (✕): rola.' : toque ? 'Um polegar anda. O outro mira e atira.' : 'WASD: anda. Mouse: mira e atira. Espaço: rola.';
     if (pausado) {
       $('esgotou').hidden = !esgotou; $('continuar').hidden = esgotou; $('recomecar').hidden = esgotou; $('mais-tempo').hidden = !esgotou || !podePedirMais(); $('pausa-tempo').textContent = fraseDoTempo() + ' Se você recomeçar ou sair, os pontos desta partida continuam valendo.'; opcoes();
       mostrarEstado(partida.score.toLocaleString('pt-BR'), REGRAS[ID].unidade[partida.score === 1 ? 0 : 1], linhaDaMeta(ALVO ? valor(ALVO) : '', !META && DIA === diaDeHoje(), recorde ? valor(recorde) : ''));

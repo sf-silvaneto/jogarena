@@ -41,6 +41,7 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #mais{bottom:calc(var(--b) + 88px)}
 #toque .giro{bottom:calc(var(--b) + 176px);width:56px;height:56px}
 #toque #giro-esq{right:calc(var(--d) + 64px)}
+body.canhoto #toque #giro-esq{right:var(--d)}body.canhoto #toque #giro-dir{right:calc(var(--d) + 64px)}
 #toque svg{width:26px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #toque b.aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
 :focus{outline:none}
@@ -54,3 +55,5 @@ body:has(#pausa:not([hidden])) #hud{visibility:hidden}
 @media(max-width:640px) and (orientation:portrait){.meio{left:auto;right:calc(var(--d) + 60px);transform:none;flex-direction:column;align-items:flex-end;gap:0}.painel{left:var(--e);bottom:auto;top:calc(var(--c) + 78px);transform:none}#recado{top:calc(var(--c) + 126px)}}
 @media(max-width:360px) and (orientation:portrait){.placar{padding:5px 9px 6px}#pontos{font-size:30px}.meio{padding:5px 10px}.meio strong{font-size:18px}.meio span{font-size:16px}}
 @media(max-height:480px) and (max-width:700px){.painel{left:auto;right:var(--d);bottom:auto;top:calc(var(--c) + 58px);transform:none;padding:2px 10px;gap:10px;font-size:14px}.painel b{font-size:18px}#recado{top:calc(var(--c) + 92px);font-size:18px}}
+/* muitas opcoes na pausa: no celular em pe, linhas mais justas para nao rolar */
+@media(max-width:645px) and (orientation:portrait){#pausa#pausa .p-lista>:is(button,a),#pausa#pausa .p-chave{min-height:44px;margin-bottom:0;padding-block:0}}

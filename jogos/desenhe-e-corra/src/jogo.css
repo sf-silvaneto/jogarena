@@ -20,3 +20,6 @@ body:has(#tela:not([hidden])) :is(.sh-ui,.sh-ui *){visibility:hidden!important}
 @media(prefers-reduced-motion:reduce){#recado{transition:none}}
 .sem-seta,.sem-seta *{cursor:none!important}
 @media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,sans-serif}}
+/* canhoto: o que muda alem do espelho de telas.css */
+.canhoto .pp-t-keys{translate:-100%}.canhoto .pp-t-right{align-items:flex-start;padding:0 0 var(--mb) var(--ml)}
+@media(orientation:portrait){.canhoto .pp-t-keys{translate:none;left:auto;right:var(--ml)}}

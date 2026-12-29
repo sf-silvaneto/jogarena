@@ -17,7 +17,7 @@ export const linhaDaMeta = (meta: string, deHoje: boolean, recorde: string): str
 /** Setas para cima e para baixo andam pelos botões da tela aberta: tutorial, pausa, resultado ou abertura. O Enter já é do navegador, e as setas para os lados mudam o volume. */
 export function setasNasTelas() {
   const telas = ['tutorial', 'pausa', 'fim', 'tela'].map(id => document.getElementById(id)).filter(e => e !== null)
-  telaCheia(telas)
+  telaCheia(telas); canhoto()
   // O item embaixo do mouse ganha a faixa, como no teclado. Só com o mouse andando: parado, um menu que muda de altura não troca a escolha.
   let onde = ''
   for (const t of telas) t.addEventListener('pointermove', e => { const antes = onde; onde = `${e.screenX},${e.screenY}`; if (e.pointerType === 'mouse' && antes && antes !== onde) (e.target as HTMLElement).closest<HTMLElement>('.p-lista > button, .p-lista > a')?.focus({ preventScroll: true }) })
@@ -36,6 +36,17 @@ export function setasNasTelas() {
     const tela = telas.find(t => t.getClientRects().length), sair = tela?.querySelector<HTMLElement>('#voltar, #fim-sair')
     if (sair) { e.preventDefault(); sair.click() }
   }, true)
+}
+
+/** Botões trocados de lado, para canhotos. Vale em todos os jogos, e a chave só aparece em tela de toque. O espelho fica em telas.css. */
+function canhoto() {
+  const b = document.getElementById('canhoto'), CHAVE = 'jogarena.canhoto'
+  let ligado = false
+  try { ligado = localStorage.getItem(CHAVE) === 'sim' } catch { /* sem guardar, vale só nesta partida */ }
+  const pintar = () => { document.body.classList.toggle('canhoto', ligado); b?.setAttribute('aria-pressed', String(ligado)) }
+  if (!b || !document.querySelector('#toque, #touch, .pp-touch, [data-toque]') || !matchMedia('(pointer:coarse)').matches) return
+  b.hidden = false; pintar()
+  b.addEventListener('click', () => { ligado = !ligado; pintar(); try { localStorage.setItem(CHAVE, ligado ? 'sim' : 'nao') } catch { /* idem */ } })
 }
 
 /** Tela cheia, na pausa. A chave só aparece onde o navegador permite: no iPhone, não. */
