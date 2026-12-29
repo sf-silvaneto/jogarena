@@ -25,7 +25,7 @@ O tamanho de cada mudança e o número da tarefa seguem [fluxo-git.md](fluxo-git
 npm run novo-jogo separa-lixo "Separe o Lixo"
 ```
 
-Cria um jogo que **já roda no padrão**, com um exemplo simples no lugar das regras: apanhar jabuticabas com um cesto. Já vêm prontos e testados a tela de carregamento, a abertura, o tutorial, o menu do Esc, o som de 0 a 100%, o desafio do dia, o ranking, o recorde, o limite de tempo, o controle, os botões de toque e o aviso de erro.
+Cria um jogo que **já roda no padrão**, com um exemplo simples no lugar das regras: apanhar jabuticabas com um cesto. Já vêm prontos e testados a tela de carregamento, a abertura, o tutorial, o menu do Esc, o som de 0 a 100%, o desafio do dia, o ranking, o recorde, o limite de tempo, o controle, os botões de toque e a vibração e o aviso de erro.
 
 | Arquivo | O que fazer com ele |
 | --- | --- |
@@ -117,6 +117,8 @@ Escolha um caminho e registre em [decisoes.md](../decisoes.md):
 - [ ] Mensagem clara quando o navegador não consegue abrir
 - [ ] Otimizado sem mudar o jogo: siga [otimizar.md](otimizar.md). Em jogo com three.js, `adiantar` entra em `comecar()` já aqui
 - [ ] `npm run medir <id> -- --anotar`: abre em até 5 s (15 s no celular simples), com 55 quadros (30 no simples). Fora disso, o motivo vai na ficha
+- [ ] Melhorado sem pesar: siga [Melhorar sem pesar](otimizar.md#melhorar-sem-pesar) e preencha "Melhorias sem peso" na ficha. A vibração já vem no molde
+- [ ] Medido de novo depois das melhorias: sem piorar a abertura nem os quadros
 
 **Texto**
 - [ ] Tudo em português do Brasil, com acentos
@@ -174,7 +176,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 
 - [ ] `ferramentas/testar/testar-<id>.mjs`, criado pelo molde e ajustado às suas regras, incluído em `partes.mjs` numa parte só (`'<id>': ['<id>']`), com partida até o fim no computador e no celular. A lista de `testar.mjs` e a dos tipos saem de `jogos/cadastro.ts`
 - [ ] O jogo em `testar-tutorial.mjs`, no fim de `TUTORIAIS` (`partes.mjs`) e nas contagens de `testar-site.mjs`. A versão publicada ele abre sozinho, em `testar-publicados.mjs`
-- [ ] Meça de novo com o jogo pronto: `npm run medir <id> -- --anotar`. Sem as medidas na ficha, o teste não passa
+- [ ] Meça de novo com o jogo pronto: `npm run medir <id> -- --anotar`. As medidas vão para a ficha e para [desempenho.md](../desempenho.md), e sem elas o teste não passa
 - [ ] `npm run testar` passando
 - [ ] Prévia conferida no navegador, sem erros
 - [ ] As regras passam nos desafios de vários dias, e não só no de hoje: o plano muda com a data, e um limite apertado falha semanas depois

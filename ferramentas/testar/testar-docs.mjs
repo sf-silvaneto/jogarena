@@ -5,13 +5,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { FICHAS, IDS } from '../../jogos/cadastro.ts';
-import { faltaCadastrar, lugares, medido } from '../o-que-falta.mjs';
+import { ARQUIVO, documento } from '../documento-de-desempenho.mjs';
+import { faltaCadastrar, lugares, medido, semMelhoria } from '../o-que-falta.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 let pesados = 0;
 const titulos = t => [...t.matchAll(/^## (.+?)\r?$/gm)].map(m => m[1]);
 const prontos = IDS;
-const pedidos = titulos(ler('docs/jogos/_modelo.md')), painel = ler('docs/jogos/README.md');
+// "Melhorias sem peso" so e cobrada de jogo novo, por semMelhoria.
+const pedidos = titulos(ler('docs/jogos/_modelo.md')).filter(t => t !== 'Melhorias sem peso'), painel = ler('docs/jogos/README.md');
 // Resumos no mesmo molde: duas frases sobre o jogo, sem falar de aparelho nem de peso, que tem lugar proprio.
 for (const id of prontos) {
   const { resumo } = FICHAS[id];
@@ -24,8 +26,11 @@ for (const id of prontos) {
   const tem = titulos(ler(ficha));
   for (const t of pedidos) if (!tem.includes(t)) erros.push(`${ficha}: falta a parte "${t}"`);
   if (!medido(ler(ficha))) erros.push(`${ficha}: falta medir o desempenho; rode npm run medir ${id} -- --anotar (docs/guias/otimizar.md)`);
+  for (const m of semMelhoria(id, ler(ficha))) erros.push(`${ficha}: "${m}" sem resposta em "Melhorias sem peso" (docs/guias/otimizar.md, "Melhorar sem pesar")`);
   if (!painel.includes(`(${id}.md)`)) erros.push(`docs/jogos/README.md nao cita ${id}`);
 }
+// O resumo do desempenho sai das fichas e do cadastro: jogo novo ou medida nova precisa aparecer nele.
+if (prontos.every(id => existsSync(join(raiz, `docs/jogos/${id}.md`))) && (!existsSync(join(raiz, ARQUIVO)) || ler(ARQUIVO).replaceAll('\r\n', '\n') !== documento())) erros.push(`${ARQUIVO} esta velho: rode node ferramentas/documento-de-desempenho.mjs`);
 // Todo jogo pronto esta em cada arquivo da tabela "Onde cadastrar" de docs/guias/padrao-dos-jogos.md.
 if (lugares().length < 15) erros.push('docs/guias/padrao-dos-jogos.md: a tabela de cadastro nao foi lida');
 for (const id of prontos) for (const { arquivo, existe } of faltaCadastrar(id)) erros.push(`${id} ${existe ? 'nao esta em' : 'nao tem o arquivo'} ${arquivo} (docs/guias/padrao-dos-jogos.md, "Onde cadastrar")`);

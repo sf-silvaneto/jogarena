@@ -66,6 +66,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] A chave da pausa desliga a tela cheia ligada com F11 (#284)
 - [x] O volume de Desenhe e Corra vale durante a corrida, e a chave Tela cheia percebe o F11 (#282)
 - [x] Drift na Serra e Monstro Guloso mais bonitos e melhores de jogar, sem pesar (#288)
+- [x] Vibração em mais quatro jogos, documento de desempenho e melhorias sem peso cobradas de todo jogo novo (#294)
 - [x] Moto a Mil e Drift no Lago mais leves, sem mudar a imagem (#291)
 - [x] Pesca em Alto-Mar abre em 12 segundos, e não 18 (#290)
 - [x] Oito jogos abrem mais rápido, e todo jogo novo é medido e otimizado antes de entrar (#281)

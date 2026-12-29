@@ -1,6 +1,6 @@
 # Jogos
 
-Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo-jogo.md](../guias/novo-jogo.md).
+Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo-jogo.md](../guias/novo-jogo.md). A abertura e os quadros de todos, lado a lado, estão em [desempenho.md](../desempenho.md).
 
 ## No ar
 

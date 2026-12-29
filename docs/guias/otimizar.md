@@ -1,4 +1,4 @@
-# Otimizar sem mudar o jogo
+# Otimizar e melhorar sem pesar
 
 Todo jogo passa por aqui na fase 3 de [novo-jogo.md](novo-jogo.md), antes de entrar no site, e de novo quando ficar pesado. O jogo tem de continuar igual: mesma imagem, mesmas regras, mesma sensação. Se um ganho custa qualidade, não entra sem o dono aprovar.
 
@@ -10,7 +10,7 @@ npm run medir <id>
 npm run medir <id> -- --anotar
 ```
 
-A primeira medida mostra na tela; com `--anotar`, os números vão para "Desempenho medido", na ficha do jogo. Leva menos de um minuto. Feche o que estiver pesado no computador: com ele ocupado, a medida não vale.
+A primeira medida mostra na tela; com `--anotar`, os números vão para "Desempenho medido", na ficha do jogo, e para [desempenho.md](../desempenho.md), que mostra todos os jogos lado a lado. Leva menos de um minuto. Feche o que estiver pesado no computador: com ele ocupado, a medida não vale.
 
 | Caso | Abre em até | Quadros por segundo |
 | --- | --- | --- |
@@ -46,6 +46,25 @@ Faça uma coisa por vez e meça depois de cada uma. O que não deu ganho sai.
 - [ ] Fotos do mesmo momento, antes e depois, lado a lado: iguais, fora o que se mexe sozinho, como chuva e folhas
 - [ ] O teste do jogo passa no computador e no celular
 - [ ] As medidas novas estão na ficha, e o antes e depois no histórico dela
+
+## Melhorar sem pesar
+
+Depois de otimizar, use parte da folga para deixar o jogo mais bonito e gostoso de jogar. Todo jogo novo passa por aqui, e a resposta de cada linha vai para "Melhorias sem peso", na ficha: o teste cobra.
+
+| Melhoria | O que procurar | Exemplo pronto |
+| --- | --- | --- |
+| Imagem | Sombra, luz e cor melhores; formas redondas onde se vê a quina; tudo feito em código | Drift na Serra e Monstro Guloso (#288); bambu do Samurai Saltador (#294) |
+| Comandos | Botão apertado um instante antes da hora ainda vale; direção que responde logo | Monstro Guloso (#288) |
+| Resposta | Vibração (`jogos/comum/vibrar.ts`), som e movimento em cada acerto, batida e chegada | Voo na Costa e Axolote na Tinta (#294) |
+| Fluidez | Câmera e movimento sem tranco; o efeito sai sozinho em aparelho que não aguenta | Drift na Serra (#288) |
+
+A melhoria só entra se:
+
+- [ ] o download cresce no máximo alguns KB, sem arquivo novo de imagem, som ou modelo
+- [ ] `npm run medir <id>` mostra a mesma abertura e os quadros continuam acima do alvo, com folga
+- [ ] regras, pontuação e jeito de jogar continuam iguais; em jogo adaptado, a cara do original também
+
+Jogo já fora do alvo só recebe o que não custa nada por quadro, como vibração e resposta do botão.
 
 ## O que já rendeu
 

@@ -26,6 +26,7 @@ try {
   for (const f of [`jogos/${ID}/src/jogo.ts`, `jogos/${ID}/rascunho.ts`, `jogos/${ID}/index.html`, `jogos/${ID}/Pagina.tsx`, `ferramentas/testar/testar-${ID}.mjs`, `ferramentas/imagens/fotos-${ID}.mjs`]) exigir(!/molde/i.test(ler(f)), `${f} ainda fala do molde`);
   const falta = await precisa('falta', ['ferramentas/novo-jogo.mjs', 'falta', ID]);
   for (const f of ['jogos/cadastro.ts', 'jogos/tutoriais.json', 'package.json', 'Pagina.tsx', `${ID}-arte.webp`]) exigir(falta.includes(f), `"falta" nao citou ${f}`);
+  exigir(/sem resposta na ficha: Imagem, Comandos, Resposta, Fluidez\./.test(falta), '"falta" nao cobrou as melhorias sem peso');
   exigir(!falta.includes(`testar-${ID}.mjs\n`), '"falta" cobrou um arquivo que ja existe');
 
   // A pagina do site compila no lugar em que vai ficar.

@@ -11,6 +11,7 @@ import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafio
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
@@ -48,7 +49,7 @@ async function comecar() {
   // A partida que fica ao fundo da abertura, com ele pulando no lugar. A da pessoa nasce em iniciar().
   let numeroDoCaminho = DIA || sorteado(), partida = new Partida(semente(numeroDoCaminho)); desenho.usar(partida);
   let balanco = ler(`${ID}.balanco`) ? ler(`${ID}.balanco`) === 'sim' : !calmo, recorde = Math.max(0, Math.floor(Number(ler(`${ID}.recorde`))) || 0);
-  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
+  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando), vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- tamanho e nitidez: comeca nitido, desce um degrau se pesar, sobe quando sobra folga e lembra o que o aparelho aguentou
@@ -90,21 +91,21 @@ async function comecar() {
     desenho.avisar(a, !balanco || calmo);
     switch (a.type) {
       case 'land': {
-        const n = a.q.i as number; som.land(a.q, a.novo, a.center, a.imp); if (!a.novo) break;
+        const n = a.q.i as number; som.land(a.q, a.novo, a.center, a.imp); if (a.ponto) vibrar(.6, 60); else vibrar(Math.min(.5, .12 + a.imp * .015), 16); if (!a.novo) break;
         if (ALVO && !venceu && partida.pontos >= ALVO) { venceu = true; recado('Desafio vencido! Continue!', 2.4); som.venceu(); }
         else if (a.q.zone > zona) { zona = a.q.zone; recado(ZONES[zona]!.name, 2); som.zone(); }
         else if (a.ponto) { recado('Ponto de retorno!'); som.retorno(); } else ensinar(n);
         break; }
       case 'jump': som.jump(a.hi, a.auto); break;
-      case 'dash': cmd.cortou(); som.dash(); break;
-      case 'lantern': som.lantern(); break;
-      case 'gate': som.slice(6); break;
-      case 'bonk': som.bonk(a.power); if (a.gate) recado('Corte a cerca!', 1.4); break;
+      case 'dash': cmd.cortou(); som.dash(); vibrar(.35, 28); break;
+      case 'lantern': som.lantern(); vibrar(.6, 45); break;
+      case 'gate': som.slice(6); vibrar(.6, 45); break;
+      case 'bonk': som.bonk(a.power); vibrar(.5, 40); if (a.gate) recado('Corte a cerca!', 1.4); break;
       case 'crack': som.crack(); break;
       case 'fall': som.fall(); break;
-      case 'dead': som.agua(); $('falado').textContent = partida.retorno ? `Caiu na água. Volta ao bambu ${partida.retorno}.` : 'Caiu na água. Volta ao começo.'; falaEm = t + 12; break;
+      case 'dead': som.agua(); vibrar(.9, 90); $('falado').textContent = partida.retorno ? `Caiu na água. Volta ao bambu ${partida.retorno}.` : 'Caiu na água. Volta ao começo.'; falaEm = t + 12; break;
       case 'volta': som.volta(); break;
-      case 'win': som.bell(); recado('O sino tocou!', 3); break;
+      case 'win': som.bell(); vibrar(.9, 120); recado('O sino tocou!', 3); break;
     }
   }
   /** Diz o que fazer no proximo salto quando ele pede algo novo. Cada dica aparece duas vezes por partida. */

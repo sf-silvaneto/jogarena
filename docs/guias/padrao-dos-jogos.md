@@ -109,7 +109,7 @@ Pontos, comparação com a meta e o recorde, cartas ganhas e ranking de um lado;
 | Controle | Analógico e botões na partida, setas e A nos menus, Start pausa |
 | Mouse | Só entra na partida se o jogo precisa dele |
 
-Solte todos os comandos ao pausar ou trocar de aba, para nada continuar apertado. Vibração, quando houver, usa `criarVibracao`, de `jogos/comum/vibrar.ts`, com a opção `vibracao` no cadastro: a chave da pausa só aparece onde algo vibra.
+Solte todos os comandos ao pausar ou trocar de aba, para nada continuar apertado. A vibração já vem no molde e usa `criarVibracao`, de `jogos/comum/vibrar.ts`, com a opção `vibracao` no cadastro: a chave da pausa só aparece onde algo vibra.
 
 ## 4. Som
 

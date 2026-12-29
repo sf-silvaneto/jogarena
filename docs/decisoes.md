@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: todo jogo novo entra otimizado, melhorado e no documento de desempenho (#294)
+- **Decisão:** além de medido, o jogo novo passa por "Melhorar sem pesar", em [otimizar.md](guias/otimizar.md), e a ficha diz o que foi feito em imagem, comandos, resposta e fluidez. O teste reprova linha vazia. [desempenho.md](desempenho.md) é gerado das fichas, e o teste reprova se estiver velho. Melhoria leve que passou nos testes pode ser publicada sem o dono ver antes; isso muda essa parte da decisão da #288.
+- **Motivo:** o dono quer abertura, quadros e melhorias tratados em todo jogo que entrar, sem precisar pedir, e um lugar só para ver os números.
+- **Consequência:** os 21 jogos de antes ficam fora da cobrança das melhorias. O molde já nasce com a vibração.
+
 ## 2026-12-29: melhorar imagem e jogabilidade só com código (#288)
 - **Decisão:** melhoria de imagem ou de controle entra se o download não crescer mais que alguns KB, se a abertura não piorar e se o jogo continuar com folga acima do alvo de [otimizar.md](guias/otimizar.md). Regras e pontuação não mudam. O dono vê o antes e depois antes de publicar. Começa por Drift na Serra e Monstro Guloso, os de mais folga.
 - **Motivo:** o dono quer jogos mais bonitos e gostosos de jogar sem aumentar peso nem processamento.

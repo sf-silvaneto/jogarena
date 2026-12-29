@@ -348,7 +348,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Salte de bambu em bambu até o sino do templo. Caiu na água? Você volta ao último ponto de retorno.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+      opcoes: [{ id: 'balanco', nome: 'Câmera que balança', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
   'voo-na-costa': {
@@ -367,6 +367,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
         { id: 'balanco', nome: 'Câmera que inclina', ligada: true },
         { id: 'longe', nome: 'Câmera mais longe' },
         { id: 'inverter', nome: 'Inverter subir e descer' },
+        { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true },
       ],
     },
   },
@@ -382,7 +383,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Corra por mundos de tinta fresca. Desvie, pule e pinte os bichos do caminho.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Câmera que balança', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'balanco', nome: 'Câmera que balança', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
   'bike-na-ladeira': {
@@ -457,7 +458,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Ouça o copiloto, freie antes das curvas e chegue no melhor tempo.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar corrida',
-      opcoes: [{ id: 'ajuda', nome: 'Ajuda nas curvas', ligada: true }, { id: 'voz', nome: 'Voz do copiloto', ligada: true }, { id: 'balanco', nome: 'Balanço da câmera', ligada: true }],
+      opcoes: [{ id: 'ajuda', nome: 'Ajuda nas curvas', ligada: true }, { id: 'voz', nome: 'Voz do copiloto', ligada: true }, { id: 'balanco', nome: 'Balanço da câmera', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
   'robos-no-subsolo': {
