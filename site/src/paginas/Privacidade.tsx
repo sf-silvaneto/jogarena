@@ -6,11 +6,11 @@ export function Privacidade() {
     <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="29 de dezembro de 2026"
       texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
       resumo={[
-        { titulo: 'Só jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Recebemos só somas: que uma página abriu, que uma partida começou, de qual tipo de aparelho e de onde a pessoa chegou, sem saber de quem. No desafio do dia, guardamos também a hora, por cerca de dois dias. Para entregar o site e barrar abusos, usamos dados técnicos da conexão.' },
-        { titulo: 'Entrar no ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
-        { titulo: 'Criar um código', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
-        { titulo: 'Entrar com Google', texto: 'É opcional. Guardamos o seu progresso, sem nome, e-mail nem foto. Você apaga a conta quando quiser.' },
-        { titulo: 'Escrever para nós', texto: 'A mensagem é apagada até seis meses depois de resolver o assunto.' },
+        { titulo: 'Só jogar', onde: 'so-jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Para nós vão só somas, sem saber de quem.' },
+        { titulo: 'Entrar no ranking', onde: 'ranking', texto: 'Apelido, avatar e resultados aparecem para todos. Você apaga quando quiser, e nós apagamos depois de um ano sem você enviar pontos.' },
+        { titulo: 'Criar um código', onde: 'codigo', texto: 'Uma cópia do progresso fica conosco e deixa de valer em 24 horas.' },
+        { titulo: 'Entrar com Google', onde: 'conta', texto: 'É opcional. Guardamos o seu progresso, sem nome, e-mail nem foto. Você apaga a conta quando quiser.' },
+        { titulo: 'Escrever para nós', onde: '/contato/', texto: 'A mensagem é apagada até seis meses depois de resolver o assunto.' },
       ]}
       secoes={[
         { id: 'so-jogar', titulo: 'Se você só joga', corpo: <>
