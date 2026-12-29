@@ -1,5 +1,5 @@
 import { GPU } from '../gpu/GPU.js';
-import { composeShader, createShaderModule, group0ForBlock } from '../gpu/Shader.js';
+import { composeShader, createShaderModule, pipelineLayout, group0ForBlock } from '../gpu/Shader.js';
 import { FrameUniforms } from './Frame.js';
 import { commonModule } from './wgsl/common.js';
 import { blendState } from './Material.js';
@@ -44,7 +44,7 @@ export class FullscreenPass {
 		const module = createShaderModule( c.code, label );
 		const desc = {
 			label,
-			layout: GPU.device.createPipelineLayout( { bindGroupLayouts: [ c.group0.layout, c.bindings.layout ] } ),
+			layout: pipelineLayout( [ c.group0.layout, c.bindings.layout ] ),
 			vertex: { module, entryPoint: 'vs' },
 			fragment: { module, entryPoint: 'fs', targets: colorFormats.map( ( format, i ) => ( {
 				format,

@@ -2,11 +2,12 @@
 // O jogo pede WebGPU, que o GitHub nao tem. Por isso quase tudo roda com #sem-cena: a ilha, o pier, o barco e a pescaria de verdade, sem desenhar (ver src/semcena.ts).
 // A ultima prova abre o jogo com a imagem, em computador com placa de video. As imagens ficam em ferramentas/fotos/.
 import { escolherProvas } from './provas.mjs';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DURACAO, Partida, ROTEIROS, pontosDe } from '../../jogos/pesca-em-alto-mar/src/partida.ts';
 import { REGRAS } from '../../jogos/cadastro.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
+import { ARQUIVO, origemDosProgramas } from '../programas-da-pesca.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
@@ -18,6 +19,7 @@ const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const hoje = diaDeHoje();
 
 function regras() {
+  exigir(JSON.parse(readFileSync(ARQUIVO, 'utf8')).origem === origemDosProgramas(), 'a lista de programas da placa ficou velha, e o jogo abre mais devagar. Rode: node ferramentas/programas-da-pesca.mjs');
   exigir(ROTEIROS.length === REGRAS[ID].metas.length, 'ha mais metas do que roteiros');
   const p = new Partida(0), base = pontosDe('jack', 2); const a = p.pegar('jack', 2); exigir(a.dobro && a.nova && !a.grande && a.pontos === base * 2 + 15, 'o xareu do dia nao vale o dobro: ' + JSON.stringify(a));
   exigir(p.pegar('jack', 2).pontos === base * 2, 'a especie repetida ganhou bonus'); exigir(pontosDe('jack', 6) > base, 'peixe maior nao vale mais'); p.perder(); exigir(p.melhorSeguidos === 2 && p.seguidos === 0 && p.peixes === 2 && p.especies === 1, 'a conta de seguidos esta errada');

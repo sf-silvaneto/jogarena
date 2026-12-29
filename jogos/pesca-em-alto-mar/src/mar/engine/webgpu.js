@@ -2,7 +2,7 @@
 export { GPU, formatInfo, sampleTypeOf } from './gpu/GPU.js';
 export { UniformBlock } from './gpu/Uniforms.js';
 export { Texture, RenderTarget, StorageBuffer } from './gpu/Texture.js';
-export { ShaderModule, composeShader, preprocess, createShaderModule } from './gpu/Shader.js';
+export { ShaderModule, composeShader, preprocess, createShaderModule, pipelineLayout } from './gpu/Shader.js';
 export { ComputeKernel } from './gpu/Compute.js';
 export { Readback, readBuffer, readTexture } from './gpu/Readback.js';
 export { generateMipmaps } from './gpu/Mipmaps.js';

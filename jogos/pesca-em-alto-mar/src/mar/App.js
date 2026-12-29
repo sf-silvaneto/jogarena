@@ -1,5 +1,7 @@
 import { Vector3, Euler, Color, MathUtils, Mesh } from './engine/index.js';
 import { GPU } from './engine/gpu/GPU.js';
+import { adiantarProgramas } from './engine/gpu/Programas.js';
+import { baixar } from './core/arquivos.js';
 import { SunShadows } from './engine/render/Shadows.js';
 import { FrameUniforms } from './engine/render/Frame.js';
 
@@ -97,8 +99,10 @@ export class App {
 
 		};
 		await progress( 0.02, 'Ligando a placa de vídeo' );
+		const lista = baixar( 'programas.json' ).then( ( b ) => JSON.parse( new TextDecoder().decode( b ) ) );
 		const engine = this.engine = new Engine( document.getElementById( 'app' ) );
 		await engine.init();
+		lista.then( adiantarProgramas ).catch( () => {} ); // sem a lista, cada programa e pedido na sua hora
 		// systems take `renderer` first as in the three.js version: it is the Engine now (GPU access is global)
 		const renderer = engine;
 		const { scene, camera } = engine;

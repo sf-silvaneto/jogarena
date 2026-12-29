@@ -8,6 +8,8 @@
 // range written twice in one frame keeps only the last value for every pass. Anything that changes
 // between passes of a frame needs its own buffer (or its own offset).
 
+import { chaveDoPrograma } from './chaves.js';
+
 export const GPU = {
 
 	device: null,
@@ -139,6 +141,18 @@ export const GPU = {
 	// Handles are { pipeline, label }; `pipeline` is null until the compile finishes. Users that must
 	// run this frame (compute, post) call ready( handle ), which falls back to a synchronous create.
 	_pending: new Set(),
+	adiantados: new Map(), // programas pedidos antes da hora, por conteudo (Programas.js)
+	pedidos: new Set(), // o que o jogo ja pediu
+	aproveitados: 0,
+
+	// o que muda o texto dos programas de uma placa para outra: lista gravada com marca diferente nao serve
+	get marca() {
+
+		const L = this.limits;
+		return [ this.format, ...[ 'float32-filterable', 'shader-f16', 'clip-distances' ].filter( ( f ) => this.features.has( f ) ),
+			L.maxUniformBuffersPerShaderStage, L.maxStorageBuffersInVertexStage, L.maxStorageBuffersInFragmentStage, L.maxStorageBuffersPerShaderStage ].join( ' ' );
+
+	},
 	syncCompiles: [], // labels of pipelines needed before their async compile finished (diagnostics)
 
 	renderPipeline( desc ) {
@@ -156,13 +170,35 @@ export const GPU = {
 	_async( desc, kind ) {
 
 		const h = { pipeline: null, label: desc.label, desc, kind, failed: false };
+		const chave = chaveDoPrograma( desc ), vem = this.adiantados.get( chave );
+		if ( chave ) this.pedidos.add( chave );
+		if ( vem ) this.aproveitados ++;
+		if ( vem && vem.pipeline ) {
+
+			h.pipeline = vem.pipeline;
+			h.desc = null;
+			return h;
+
+		}
+
 		// started after the current task: a kernel dispatched right after it was made (a one-off bake)
 		// compiles once, synchronously, instead of twice
 		const p = Promise.resolve().then( () => {
 
 			if ( h.pipeline ) return;
 			const create = kind === 'render' ? this.device.createRenderPipelineAsync : this.device.createComputePipelineAsync;
-			return create.call( this.device, desc ).then( ( pipeline ) => {
+			const criar = () => create.call( this.device, desc );
+			// dois pedidos iguais dividem o mesmo programa
+			let igual = this.adiantados.get( chave );
+			if ( igual ) igual = igual.promessa.catch( criar );
+			else {
+
+				igual = criar();
+				if ( chave ) this.adiantados.set( chave, { promessa: igual, pipeline: null } );
+
+			}
+
+			return igual.then( ( pipeline ) => {
 
 				if ( ! h.pipeline ) h.pipeline = pipeline;
 				h.desc = null;

@@ -1,4 +1,5 @@
 import { GPU } from './GPU.js';
+import { marcar, idDe } from './chaves.js';
 import { UniformBlock } from './Uniforms.js';
 
 // WGSL composition.
@@ -310,12 +311,19 @@ export function getBindGroupLayout( entries, label ) {
 	let l = _layoutCache.get( key );
 	if ( ! l ) {
 
-		l = GPU.device.createBindGroupLayout( { label, entries } );
+		l = marcar( GPU.device.createBindGroupLayout( { label, entries } ), 'g' + _layoutCache.size );
 		_layoutCache.set( key, l );
 
 	}
 
 	return l;
+
+}
+
+// the layout of a whole pipeline, from its bind group layouts (group 0, 1, ...)
+export function pipelineLayout( bindGroupLayouts ) {
+
+	return marcar( GPU.device.createPipelineLayout( { bindGroupLayouts } ), bindGroupLayouts.map( idDe ).join() );
 
 }
 
@@ -655,7 +663,7 @@ export function createShaderModule( code, label ) {
 
 	let m = _moduleCache.get( code );
 	if ( m ) return m;
-	m = GPU.device.createShaderModule( { label, code } );
+	m = marcar( GPU.device.createShaderModule( { label, code } ), 'm' + _moduleCache.size );
 	_moduleCache.set( code, m );
 	if ( m.getCompilationInfo ) m.getCompilationInfo().then( ( info ) => {
 
