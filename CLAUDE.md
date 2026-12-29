@@ -25,6 +25,7 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 - `npm run construir`: monta a versão publicada.
 - `npm run testar`: monta tudo, confere os tipos e as páginas e joga uma partida inteira em tamanho de computador e de celular. Precisa do Chrome e, uma vez, de `npm install`.
 - `npm run novo-jogo <id> "Nome"`: cria um jogo no padrão, em construção (`jogos/<id>/rascunho.ts`). `npm run novo-jogo falta <id>` diz o que falta para ele entrar no site. Não comece copiando outro jogo.
+- `npm run medir <id>`: mede abertura e quadros; com `-- --anotar`, escreve na ficha. Todo jogo novo é medido e otimizado antes de entrar, por `docs/guias/otimizar.md`.
 - `npm run abrir`: servidor local, com endereço para testar no celular.
 
 ## Regras

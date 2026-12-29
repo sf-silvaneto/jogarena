@@ -81,6 +81,14 @@ As metas do dia (22 a 34) saíram daí. São estimativas: ainda não houve gente
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 1,9 s | 172 | 5 de 23, 0,0 s parado |
+| Celular | 1,2 s | 240 | 5 de 22, 0,0 s parado |
+| Celular simples | 5,2 s | 68 | 5 de 22, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/samurai-saltador/src/`:

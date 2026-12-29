@@ -74,6 +74,14 @@
 - Conferir o nome no INPI
 - Na partida livre, a volta inteira leva uns 17 minutos e não tem ponto para salvar
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 16,1 s | 56 | 31 de 110, 3,2 s parado |
+| Celular | 7,9 s | 75 | 29 de 108, 0,3 s parado |
+| Celular simples | 27,7 s | 11 | 29 de 108, 0,3 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/moto-a-mil/src/`:

@@ -84,6 +84,14 @@ As metas do dia (2.700 a 3.300) saíram daí. São estimativas: ainda não houve
 - Ajustar as metas e o ritmo dos rivais depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 2,3 s | 182 | 17 de 53, 0,6 s parado |
+| Celular | 1,4 s | 196 | 17 de 44, 0,1 s parado |
+| Celular simples | 4,3 s | 38 | 17 de 44, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/kart-dos-bichos/src/`:

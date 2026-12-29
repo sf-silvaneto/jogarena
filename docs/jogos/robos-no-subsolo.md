@@ -82,6 +82,14 @@ As metas do dia (4.000 a 6.000) saíram daí. São estimativas: ainda não houve
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 2,4 s | 240 | 11 de 24, 0,5 s parado |
+| Celular | 0,9 s | 240 | 8 de 22, 0,0 s parado |
+| Celular simples | 4,0 s | 77 | 8 de 22, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/robos-no-subsolo/src/`:

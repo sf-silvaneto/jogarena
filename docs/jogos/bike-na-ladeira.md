@@ -86,6 +86,14 @@ As metas do dia (3.200 a 3.900) saíram daí. São estimativas: ainda não houve
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 5,6 s | 239 | 8 de 41, 1,3 s parado |
+| Celular | 3,9 s | 240 | 8 de 41, 0,5 s parado |
+| Celular simples | 13,5 s | 98 | 8 de 41, 0,4 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/bike-na-ladeira/src/`:

@@ -84,6 +84,14 @@ A primeira abertura leva de 10 a 12 segundos no computador do dono, porque a pla
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 11,2 s | 137 | 12 de 69, 3,2 s parado |
+| Celular | 9,8 s | 221 | 8 de 62, 2,1 s parado |
+| Celular simples | 11,8 s | 34 | 7 de 61, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/duelo-de-dragoes/src/`:

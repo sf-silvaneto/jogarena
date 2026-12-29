@@ -80,6 +80,14 @@ O piloto automático completa os 49 trechos sem bater nem perder aro, com prédi
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 2,4 s | 159 | 28 de 53, 0,8 s parado |
+| Celular | 1,1 s | 186 | 28 de 53, 0,1 s parado |
+| Celular simples | 4,4 s | 81 | 28 de 53, 0,1 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/voo-na-costa/src/`:

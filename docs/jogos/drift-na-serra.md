@@ -62,6 +62,14 @@ Foi o primeiro com cenário todo nosso: cenário brasileiro, nome que diz o jogo
 - Testar em Android e iPhone de verdade, e confirmar o controle: o dono testou nos outros três jogos, não neste (#7)
 - Saber se as metas do desafio (4,5 a 7 mil pontos) estão fáceis ou difíceis
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 1,5 s | 240 | 23 de 23, 0,5 s parado |
+| Celular | 0,9 s | 239 | 19 de 19, 0,3 s parado |
+| Celular simples | 2,3 s | 227 | 19 de 19, 0,1 s parado |
+
 ## Como funciona por dentro
 
 `ferramentas/montar/construir-drift-na-serra.mjs` monta `jogos/drift-na-serra/` (TypeScript e three.js do npm) com o Vite, em `public/jogar/drift-na-serra/`, fora do Git. Com `--dev`, sai em `jogos/drift-na-serra/teste/`, com os atalhos `__serra` usados nos testes.

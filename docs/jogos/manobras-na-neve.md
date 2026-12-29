@@ -87,6 +87,14 @@ As metas do dia (2.600 a 3.200) saíram daí. São estimativas: ainda não houve
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 3,2 s | 183 | 4 de 37, 0,1 s parado |
+| Celular | 2,2 s | 213 | 4 de 35, 0,0 s parado |
+| Celular simples | 7,6 s | 81 | 4 de 35, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/manobras-na-neve/src/`:

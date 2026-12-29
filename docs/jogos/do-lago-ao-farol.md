@@ -78,6 +78,14 @@ As metas do dia (3.500 a 4.000) saíram daí. São estimativas: ainda não houve
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 7,8 s | 235 | 0 de 63, 0,0 s parado |
+| Celular | 2,3 s | 240 | 0 de 63, 0,0 s parado |
+| Celular simples | 9,2 s | 120 | 0 de 63, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/do-lago-ao-farol/src/`:

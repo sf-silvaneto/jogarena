@@ -85,6 +85,14 @@ Cada estrada tem de 19 a 22 curvas. As metas do dia (3.800 a 4.600) saíram daí
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 3,4 s | 169 | 10 de 33, 0,7 s parado |
+| Celular | 1,7 s | 240 | 7 de 20, 0,0 s parado |
+| Celular simples | 7,9 s | 164 | 7 de 20, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/rali-na-chuva/src/`:

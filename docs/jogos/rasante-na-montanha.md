@@ -89,6 +89,14 @@ As metas do dia (2.800 a 3.400) saíram daí. São estimativas: ainda não houve
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 5,2 s | 183 | 9 de 31, 0,2 s parado |
+| Celular | 3,0 s | 199 | 9 de 31, 0,1 s parado |
+| Celular simples | 11,2 s | 80 | 9 de 31, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/rasante-na-montanha/src/`:

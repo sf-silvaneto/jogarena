@@ -13,6 +13,7 @@
     "testar:site": "node ferramentas/montar/construir-site.mjs && node ferramentas/testar/testar-site.mjs",
     "testar:api": "node ferramentas/testar/testar-api.mjs",
     "novo-jogo": "node --disable-warning=ExperimentalWarning ferramentas/novo-jogo.mjs",
+    "medir": "node --disable-warning=ExperimentalWarning ferramentas/medir.mjs",
     "originais": "node ferramentas/originais.mjs",
     "abrir": "npm run construir && node ferramentas/servidor.mjs",
     "prepare": "git config core.hooksPath .githooks || exit 0"

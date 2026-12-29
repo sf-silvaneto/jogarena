@@ -79,6 +79,14 @@ As metas do dia saíram daí: 3.600 ou 4.000 na Colmeia, 3.000 na Lasca e 2.600 
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 4,2 s | 240 | 7 de 25, 0,1 s parado |
+| Celular | 3,2 s | 240 | 7 de 25, 0,0 s parado |
+| Celular simples | 14,2 s | 201 | 7 de 25, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/saltos-no-canion/src/`:

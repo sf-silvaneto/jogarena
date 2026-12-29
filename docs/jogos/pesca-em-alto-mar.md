@@ -72,6 +72,12 @@
 - Conferir o nome no INPI
 - O barco, o dinheiro e o caderno ficam só no aparelho
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 19,2 s | 131 | 0 de 0, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/pesca-em-alto-mar/src/`:

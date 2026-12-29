@@ -84,6 +84,14 @@ As metas do dia (700 a 1.100) saíram daí e contam com várias tentativas. São
 - Conferir o nome no INPI
 - Comparar em fotos com o original
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 3,3 s | 201 | 1 de 89, 0,0 s parado |
+| Celular | 1,6 s | 235 | 1 de 89, 0,0 s parado |
+| Celular simples | 7,7 s | 199 | 1 de 89, 0,0 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/axolote-na-tinta/src/`:

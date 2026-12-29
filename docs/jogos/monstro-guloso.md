@@ -80,6 +80,14 @@
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 1,5 s | 240 | 20 de 20, 0,5 s parado |
+| Celular | 0,8 s | 240 | 16 de 16, 0,2 s parado |
+| Celular simples | 1,9 s | 195 | 16 de 16, 0,1 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/monstro-guloso/src/`:

@@ -104,6 +104,14 @@ O barco para a 45 m do farol e a 440 m, antes dos morros. Os botes aparecem até
 - Conferir o nome no INPI
 - Ajustar as metas do dia (5 a 8 pescadores) e das cartas (5, 10 e 16), que são estimativas. O piloto automático faz de 13 a 17
 
+## Desempenho medido
+
+| Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
+| --- | --- | --- | --- |
+| Computador | 2,5 s | 183 | 18 de 18, 1,5 s parado |
+| Celular | 0,5 s | 240 | 17 de 17, 0,0 s parado |
+| Celular simples | 1,7 s | 59 | 18 de 18, 0,1 s parado |
+
 ## Como funciona por dentro
 
 Em `jogos/resgate-no-temporal/src/`:
