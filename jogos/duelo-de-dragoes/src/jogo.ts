@@ -59,7 +59,8 @@ async function comecar() {
   const plano = (): Plano => DIA ? planoDoDia(DIA) : { ...livre };
   // --- carga: o ceu, a ilha e o castelo do original
   const cmd = criarComandos(tela), mesa = cmd.mesa, palco: any = new World3D(tela), mundo: any = getWorld(), som: any = new Audio();
-  await palco.load('', (_: string, k: number) => contar(k * .6));
+  const niveis = leve ? NO_CELULAR : NO_COMPUTADOR, [qualidade] = niveis[Math.floor(Number(ler(`${ID}.nitidez`)))] ?? niveis[0];
+  await palco.load('', (_: string, k: number) => contar(k * .6), qualidade);
   palco.addSkyIslands(mundo); await palco.terrainReady; contar(.62);
   const painelDele: any = new (Hud as any)(); painelDele.audio = som; painelDele.buildRadarMap(palco.terrainData.data, palco.terrainData.n);
   let partida!: Partida, jogo: any = null, atual = plano(), chegando = 0, corrido = 0;

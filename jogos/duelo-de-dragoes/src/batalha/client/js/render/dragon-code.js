@@ -459,7 +459,7 @@ function makeTiles() {
   return tiles;
 }
 /** draws the three tiles; called from the first body material's onBeforeRender, which hands us the renderer */
-function bakeTiles(renderer) {
+export function bakeTiles(renderer) {
   const T = makeTiles();
   if (T.baked) return;
   T.baked = true;
