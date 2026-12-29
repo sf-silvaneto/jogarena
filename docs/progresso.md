@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #298 | O apelido recusa mais nomes completos, e o convite do WhatsApp só aparece no desafio do dia, com aviso de segurança |
 | 2026-12-29 | #296 | A página de cada jogo diz o que ele precisa, com aviso de Wi-Fi nos pesados. O álbum vem antes da carta e do ranking, com filtro de jogos leves e selo Novo. Botões do controle com letra e símbolo, licença nomeada nos créditos e textos de segurança mais claros |
 | 2026-12-29 | #294 | Vibração em [Samurai Saltador](jogos/samurai-saltador.md), [Axolote na Tinta](jogos/axolote-na-tinta.md), [Voo na Costa](jogos/voo-na-costa.md) e [Rali na Chuva](jogos/rali-na-chuva.md), e bambu redondo no celular. [desempenho.md](desempenho.md) mostra a abertura e os quadros de todos os jogos, e jogo novo só entra otimizado e melhorado |
 | 2026-12-29 | #291 | [Moto a Mil](jogos/moto-a-mil.md) mais fluido no celular e [Drift no Lago](jogos/drift-no-lago.md) montado durante o download, com a mesma imagem |

@@ -11,6 +11,11 @@ Modelo:
 - **Consequência:** (se houver)
 ```
 
+## 2026-12-29: WhatsApp só no desafio do dia (#298)
+- **Decisão:** depois da partida livre, o botão do WhatsApp não aparece. No desafio do dia, ele vem com o aviso "Só para quem você conhece. Criança pede a um responsável." A pista desenhada em Desenhe e Corra continua podendo ir a um amigo, porque só vai por esse convite. O filtro de apelido recusa nome com sobrenome em qualquer posição.
+- **Motivo:** resposta do dono em 29/12/2026, por causa das crianças.
+- **Consequência:** a equipe também usa apelido de fantasia no ranking. Quem já está na lista com nome completo precisa trocar no próximo envio.
+
 ## 2026-12-29: o site diz o aparelho que cada jogo pede (#296)
 - **Decisão:** toda página de jogo tem "O que precisa", com celular, computador, navegador e internet. Moto a Mil, Duelo de Dragões, Do Lago ao Farol, Robôs no Subsolo e Voo na Costa pedem celular médio para cima (`medio`, em `jogos/cadastro.ts`). A partir de 10 MB, a página pede Wi-Fi. "Leves" são os de até 2 MB que não pedem aparelho médio. O álbum de jogos vem antes da carta e do ranking, e jogo novo mostra "Novo" por uma semana (`desde`).
 - **Motivo:** respostas do dono em 29/12/2026. A faixa sai das medidas de [desempenho.md](desempenho.md) e aparece como estimativa até alguém testar em aparelho de verdade.

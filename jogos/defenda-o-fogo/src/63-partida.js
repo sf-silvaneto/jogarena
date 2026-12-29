@@ -76,7 +76,7 @@ const TELA = (() => {
     if (META && r.semente === +HASH.seed) $('tela-texto').textContent = r.onda > META ? 'Desafio vencido! Você passou da onda ' + META + '.' : r.onda === META ? 'Empatou na onda ' + META + '. Falta uma para vencer o desafio.' : G.encerrou ? 'Você parou na onda ' + r.onda + '. Para vencer o desafio, passe da onda ' + META + '.' : 'O fogo apagou antes da onda ' + META + '. Tente de novo!';
     $('recorde').textContent = 'Seu recorde: onda ' + G.best; $('recorde').hidden = !(G.best > 0);
     const frase = ALBUM.fraseDoResultado('defenda-o-fogo', G.album); $('ganhou').hidden = !frase; $('ganhou').firstChild.textContent = frase + ' ';
-    $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = G.encerrou && r.onda < 2; RANK.oferecer(r);
+    $('desafiar').href = ALBUM.conviteDoFogo(r.onda, r.semente); $('desafiar').hidden = !G.doDia || (G.encerrou && r.onda < 2); RANK.oferecer(r);
     $('jogar').textContent = 'Jogar de novo'; $('tela').hidden = false; T.aberta = true; $(TEMPO.naTela() ? 'voltar' : 'jogar').focus({ preventScroll: true });
   };
   return T;

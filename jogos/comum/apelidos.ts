@@ -35,7 +35,17 @@ const inteiras = new Set(`anal anus asshole bicha bosta bunda bundas cagado caga
 const reservadas = ['jogarena', 'admin', 'moderador', 'suporte', 'oficial'], reservadasInteiras = new Set(['staff', 'equipe']);
 // Menores jogam: nada que ajude um estranho a achar a pessoa.
 const contatos = new Set('arroba discord email escola colegio facebook gmail hotmail insta instagram snap snapchat telefone telegram tiktok twitter whats whatsapp zap'.split(' '));
-const sobrenomes = new Set('almeida alves araujo barbosa batista cardoso cavalcante cavalcanti fernandes ferreira gomes goncalves lopes martins mendes moraes moreira nascimento nunes oliveira pereira ribeiro rodrigues santos silva soares sousa souza teixeira vieira'.split(' '));
+const sobrenomes = new Set('almeida alves andrade araujo azevedo barbosa barros batista borges cardoso carvalho cavalcante cavalcanti correia dias farias fernandes ferreira freitas gomes goncalves guimaraes lopes machado marques martins medeiros melo mendes miranda monteiro moraes morais moreira moura nascimento nunes oliveira pereira pinheiro queiroz ramos reis ribeiro rodrigues santana santos silva siqueira soares sousa souza teixeira vasconcelos vieira'.split(' '));
+/** Depois de um nome, tambem viram nome completo. Sozinhos, sao bicho, lugar ou coisa: "Pedra Rocha" e "Lobo Branco" continuam podendo. */
+const sobrenomesComuns = new Set('branco campos coelho costa cruz cunha duarte figueiredo filho fonseca franco junior leal leite lima lobo macedo maia matos mota neto neves nogueira paiva pires prado rezende rocha sales sampaio tavares toledo torres vargas viana xavier'.split(' '));
+const nomes = new Set(`adriana adriano alessandra alexandre alice aline amanda ana anderson andre andrea antonia antonio arthur artur augusto beatriz benicio bernardo bianca breno bruna bruno caio camila carla carlos carolina caua cecilia
+  clara claudia claudio cristiane cristiano daniel daniela danilo davi debora diego diogo douglas eduarda eduardo elaine enzo erick fabiana fabio felipe fernanda fernando flavia flavio francisca francisco gabriel gabriela geovana giovana giovanna
+  guilherme gustavo heitor helena heloisa henrique hugo igor isaac isabel isabela isabella isadora jessica joana joao joaquim jonas jorge jose juliana juliano julia julio kaique karen karina katia kaua laura larissa leandro leonardo leticia
+  livia lorena lorenzo luan luana lucas lucia luciana luciano luis luisa luiz luiza manuela marcela marcelo marcia marcio marcos maria mariana marina mario mateus matheus mauricio melissa miguel milena monica murilo natalia nathalia
+  nicolas otavio pablo patricia paula paulo pedro pietro priscila rafael rafaela raquel raul rebeca regina renan renata renato ricardo roberta roberto rodrigo rogerio ronaldo samuel sandra sara sergio sofia sophia stefany tatiana thais theo thiago
+  tiago valentina vanessa vera vicente vinicius vitor vitoria wagner wallace wellington wesley william yago yasmin yuri`.split(/\s+/));
+/** Sobrenome depois do primeiro lugar, ou nome de gente seguido de palavra que tambem e sobrenome: "Ana Silva", "Silva Neto", "Pedro Rocha". */
+const pareceCompleto = (p: string[]) => p.length > 1 && (p.slice(1).some(x => sobrenomes.has(x)) || (sobrenomes.has(p[0]!) && sobrenomesComuns.has(p[p.length - 1]!)) || (nomes.has(p[0]!) && p.slice(1).some(x => sobrenomesComuns.has(x))));
 const trocas: Record<string, string> = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b' };
 const simples = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const semNumeros = (s: string) => s.replace(/[0134578]/g, c => trocas[c] ?? c);
@@ -64,6 +74,6 @@ export function conferirNome(v: unknown): { nome: string } | { motivo: string } 
   if (juntos.some(j => [...reservadas, ...proibidas].some(p => contem(j, p))) || palavras.some(p => inteiras.has(p) || reservadasInteiras.has(p)) || /(^|\D)(69|88)(\D|$)/.test(nome)) return { motivo: 'Este apelido não pode ser usado. Escolha outro.' };
   const escritas = base.split(/[^a-z]+/).filter(Boolean);
   if (escritas.some(p => contatos.has(p))) return { motivo: 'Não coloque contato, rede social nem escola no apelido.' };
-  if (escritas.length > 1 && sobrenomes.has(escritas[escritas.length - 1]!)) return { motivo: 'Parece nome completo. Use um apelido que não diga quem você é.' };
+  if (pareceCompleto(escritas)) return { motivo: 'Parece nome completo. Use um apelido que não diga quem você é.' };
   return { nome };
 }

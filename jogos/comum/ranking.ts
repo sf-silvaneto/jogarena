@@ -28,12 +28,12 @@ export function criarRanking(jogo: Exclude<Jogo, 'defenda-o-fogo'>, depoisDe: HT
 <input id="rk-nome" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" translate="no">
 <button id="rk-trocar" type="button">Sugerir outro</button><button id="rk-entrar" type="button">Entrar no ranking</button>
 <p id="rk-privado">Todos vão ver. Escreva um apelido: nada de nome completo, escola ou telefone. <a href="/privacidade/#ranking" target="_blank">Saiba mais</a></p></div>
-<p id="rk-aviso" role="status"></p><a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a><a id="rk-ver" href="/jogos/${jogo}/#ranking" hidden>Ver o ranking</a>`
+<p id="rk-aviso" role="status"></p><a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a><p class="cuidado">Só para quem você conhece. Criança pede a um responsável.</p><a id="rk-ver" href="/jogos/${jogo}/#ranking" hidden>Ver o ranking</a>`
   depoisDe.after(el)
   const $ = <E extends HTMLElement>(id: string) => el.querySelector<E>('#' + id)!
   const nome = $<HTMLInputElement>('rk-nome'), entrar = $<HTMLButtonElement>('rk-entrar'), escolha = $('rk-escolha'), ver = $('rk-ver'), chamar = $<HTMLAnchorElement>('rk-chamar')
   const aviso = (t: string) => { $('rk-aviso').textContent = t }
-  let vez = 0, partida = '', nomes: string[] = [], i = 0, pontos = 0, noFim = false
+  let vez = 0, doDia = false, partida = '', nomes: string[] = [], i = 0, pontos = 0, noFim = false
   const mostrar = () => { el.hidden = !partida || pontos < 1; escolha.hidden = false; ver.hidden = chamar.hidden = true; aviso('') }
 
   $('rk-trocar').addEventListener('click', () => { i = (i + 1) % nomes.length; nome.value = nomes[i]!; aviso('Nome sugerido: ' + nomes[i]) })
@@ -66,9 +66,9 @@ export function criarRanking(jogo: Exclude<Jogo, 'defenda-o-fogo'>, depoisDe: HT
   return {
     /** No comeco de cada partida. Fora do desafio de hoje, ou com o ranking fechado, nada aparece. */
     comecar(dia: number) {
-      const esta = ++vez
+      const esta = ++vez; doDia = dia === diaDeHoje()
       partida = ''; noFim = false; el.hidden = true
-      if (dia !== diaDeHoje() || !location.protocol.startsWith('http')) return
+      if (!doDia || !location.protocol.startsWith('http')) return
       enviar('partidas', { jogo, semente: dia }).then(({ ok, corpo: r }) => {
         if (esta !== vez || !ok || !r.ligado || !r.partida) return
         partida = r.partida
@@ -77,6 +77,10 @@ export function criarRanking(jogo: Exclude<Jogo, 'defenda-o-fogo'>, depoisDe: HT
         if (noFim) mostrar()
       }).catch(() => {})
     },
-    oferecer(n: number) { pontos = n; noFim = true; mostrar() },
+    oferecer(n: number) {
+      pontos = n; noFim = true; mostrar()
+      // O convite do WhatsApp e so do desafio de hoje. A pista desenhada em Desenhe e Corra e a excecao: o convite e o jeito de mostrar a pista a um amigo.
+      const convite = document.getElementById('desafiar'); if (convite && jogo !== 'desenhe-e-corra' && !doDia) convite.hidden = true
+    },
   }
 }

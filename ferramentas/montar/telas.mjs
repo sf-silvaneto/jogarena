@@ -4,7 +4,9 @@
 // Os textos e as opcoes de cada jogo ficam em jogos/cadastro.ts. Sem `fim`, o resultado aparece na abertura, com os mesmos botoes.
 import { MONTAGEM, REGRAS } from '../../jogos/cadastro.ts';
 
-const linhas = (...l) => l.flat().filter(Boolean).join('\n');
+/** Embaixo de todo botao do WhatsApp; some junto com ele (telas.css). O mesmo texto esta em jogos/comum/ranking.ts. */
+const CUIDADO = '      <p class="cuidado">Só para quem você conhece. Criança pede a um responsável.</p>';
+const linhas = (...l) => l.flat(2).filter(Boolean).join('\n');
 /** O que o resultado mostra. Nos jogos sem modulos o ranking ja vem na pagina; nos outros, jogos/comum/ranking.ts o cria. */
 const resultado = j => [
   j.numeros && `    <dl id="numeros"${j.fim ? '' : ' hidden'}>${j.numeros.map(n => `<div><dt>${n}</dt><dd id="n-${{ Tempo: 'tempo', Derrapou: 'metros', Medalha: 'medalha' }[n]}"></dd></div>`).join('')}</dl>`,
@@ -21,6 +23,7 @@ const resultado = j => [
 </div>
 <p id="rk-aviso" role="status"></p>
 <a id="rk-chamar" target="_blank" rel="noopener" hidden>Chamar amigos no WhatsApp</a>
+${CUIDADO.trim()}
 <a id="rk-ver" href="/jogos/defenda-o-fogo/#ranking" hidden>Ver o ranking</a>
 </section>`,
 ];
@@ -38,7 +41,7 @@ const abertura = j => {
     '  <div class="p-acoes">',
     '    <div class="p-lista">',
     '      <button id="jogar" class="p-um" type="button">Jogar</button>',
-    !j.fim && '      <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>',
+    !j.fim && ['      <a id="desafiar" target="_blank" rel="noopener" hidden>Desafiar no WhatsApp</a>', CUIDADO],
     '      <button id="como-jogar" type="button">Como jogar</button>',
     '      <a id="voltar" href="/">Sair</a>',
     '    </div>',
@@ -61,6 +64,7 @@ const fim = j => linhas(
   '      <button id="de-novo" class="p-um" type="button">Jogar de novo</button>',
   '      <button id="ver-replay" type="button">Ver o replay</button>',
   '      <a id="desafiar" target="_blank" rel="noopener">Desafiar no WhatsApp</a>',
+  CUIDADO,
   '      <a id="fim-sair" href="/">Sair</a>',
   '    </div>',
   '    <div class="p-pe"><p id="fim-tempo" hidden></p></div>',

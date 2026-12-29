@@ -5,6 +5,7 @@ import { REGRAS } from '../../jogos/cadastro.ts';
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 export async function entrarNoRanking(p, jogo, pontos, envios, fotos) {
   await p.locator('#ranking').waitFor({ timeout: 5000 }).catch(() => { throw new Error('o resultado nao ofereceu o ranking'); });
+  exigir(await p.isVisible('#desafiar') && await p.isVisible('#desafiar + .cuidado'), 'no desafio do dia, falta o convite do WhatsApp ou o aviso dele');
   const nome = p.locator('#rk-nome'), antes = await nome.inputValue(); exigir(antes, 'o ranking veio sem nome sugerido');
   await p.locator('#rk-trocar').click(); exigir(await nome.inputValue() !== antes, 'o nome sugerido nao trocou');
   // Letras que sao atalhos dos jogos precisam cair no campo, e so nele.
