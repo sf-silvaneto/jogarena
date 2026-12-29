@@ -290,7 +290,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Uma volta na serra. Quanto mais você derrapa, mais pontos faz.', numeros: ['Tempo', 'Derrapou', 'Medalha'],
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar a volta', encerrar: 'Encerrar corrida',
-      opcoes: [{ id: 'ajuda', nome: 'Ajuda na direção', explica: 'Freia antes das curvas e segura o carro', ligada: true }],
+      opcoes: [{ id: 'ajuda', nome: 'Ajuda na direção', explica: 'Freia antes das curvas e segura o carro', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
   'drift-no-lago': {
@@ -572,7 +572,7 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Coma a cidade em 45 segundos e cresça até pegar o hambúrguer.',
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-      opcoes: [{ id: 'musica', nome: 'Música no menu', ligada: true }],
+      opcoes: [{ id: 'musica', nome: 'Música no menu', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
 }

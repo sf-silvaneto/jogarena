@@ -1,6 +1,8 @@
 // Drift na Serra: uma volta na serra. Quem derrapa mais, pontua mais.
 import * as T from 'three';
 import './jogo.css';
+import { adiantar } from '../../comum/adiantar.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
 import { ajuda } from './ajuda.ts';
 import { criarCarro } from './carro.ts';
 import { criarComandos } from './comandos.ts';
@@ -43,7 +45,7 @@ function semJogo(motivo: string) {
   h.textContent = motivo; a.href = '/'; a.textContent = 'Sair'; c.querySelector('div')!.replaceChildren(h, a);
 }
 
-function comecar() {
+async function comecar() {
   const celular = matchMedia('(pointer:coarse)').matches, calmo = menosMovimento();
   const tela = $<HTMLCanvasElement>('gl');
   const pintor = new T.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' });
@@ -51,13 +53,13 @@ function comecar() {
   /** Guarda o que a pessoa ja fez e explica, em vez de deixar a imagem congelada. */
   const pararJogo = (motivo: 'erro' | 'video') => { pintor.setAnimationLoop(null); pararComAviso(motivo, () => { guardarNoMeio(); fase = 'fim'; }); };
   tela.addEventListener('webglcontextlost', e => { e.preventDefault(); pararJogo('video'); });
-  const mundo = criarMundo(), cena = mundo.cena, carro = criarCarro(), fx = criarEfeitos(cena, celular), som = criarSom();
+  const mundo = criarMundo(calmo ? 0 : 1), cena = mundo.cena, carro = criarCarro(), fx = criarEfeitos(cena, celular), som = criarSom();
   cena.add(carro.raiz);
-  let sombras = !celular;
-  if (sombras) {
+  let sombras = true;
+  {
     pintor.shadowMap.enabled = true; pintor.shadowMap.type = T.PCFShadowMap;
-    const s = mundo.sol; s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -.0006; s.shadow.normalBias = .12;
-    Object.assign(s.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 1, far: 260 });
+    const s = mundo.sol; s.castShadow = true; s.shadow.mapSize.setScalar(celular ? 1024 : 2048); s.shadow.bias = -.0006; s.shadow.normalBias = .12;
+    const q = celular ? 42 : 62; Object.assign(s.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: 1, far: 260 });
   }
   const cam = new T.PerspectiveCamera(60, 1, .3, 3200);
 
@@ -66,7 +68,7 @@ function comecar() {
   let car: Car = spawn(length * .72), anterior: Car = { ...car }, volta = new Lap(0), guia = piloto(estilos.bom, 7), ajudar = ajuda();
   let comAjuda = ler('drift-na-serra.ajuda') !== 'nao', recorde = Math.max(0, Number(ler('drift-na-serra.recorde')) || 0);
   const correndo = () => (fase === 'corrida' || fase === 'largada') && !pausado;
-  const cmd = criarComandos(correndo);
+  const cmd = criarComandos(correndo), vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial('drift-na-serra', () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- tamanho e qualidade
@@ -75,7 +77,7 @@ function comecar() {
     ? [{ pontos: 1.3e6, teto: 2, alcance: 430 }, { pontos: 9.5e5, teto: 1.6, alcance: 350 }, { pontos: 6.5e5, teto: 1.25, alcance: 280 }, { pontos: 4.2e5, teto: 1, alcance: 280 }, { pontos: 2.4e5, teto: .8, alcance: 280 }]
     : [{ pontos: 1e8, teto: 1.75, alcance: 720 }, { pontos: 1e8, teto: 1.75, alcance: 500 }, { pontos: 3e6, teto: 1.4, alcance: 400 }, { pontos: 1.6e6, teto: 1.1, alcance: 280 }, { pontos: 8e5, teto: .9, alcance: 280 }];
   let vfov = 60;
-  // No computador, a sombra sai no primeiro degrau e so volta na proxima visita.
+  // A sombra sai no primeiro degrau e so volta na proxima visita. No celular, quem ja desceu um degrau comeca sem ela.
   const nitidez = criarNitidez({ ultimo: DEGRAUS.length - 1, topo: celular ? 0 : 1, inicio: 0, aplicar: n => { if (n && sombras) { sombras = false; mundo.sol.castShadow = false; } medir(); }, ...(celular ? { ler: () => ler('drift-na-serra.nitidez'), gravar: (n: string) => gravar('drift-na-serra.nitidez', n) } : {}) });
   const razao = () => { const d = DEGRAUS[nitidez.nivel]!; return Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(d.pontos / (innerWidth * innerHeight))); };
   function medir() {
@@ -84,6 +86,7 @@ function comecar() {
     cam.aspect = prop; vfov = clamp(2 * Math.atan(Math.tan(37 * Math.PI / 180) / prop) * 180 / Math.PI, 44, 74); cam.fov = vfov; cam.updateProjectionMatrix();
     fx.altura(a * k, vfov);
   }
+  if (nitidez.nivel) { sombras = false; mundo.sol.castShadow = false; }
   addEventListener('resize', () => { medir(); if (pausado) desenhar(0); }); medir();
 
   // --- recados e painel
@@ -220,16 +223,21 @@ function comecar() {
   }
   /** Mistura dois passos da fisica, para o movimento sair liso em qualquer tela. */
   function entre(a: Car, b: Car, t: number): Car {
-    const v = { ...b }; for (const k of ['x', 'z', 'yaw', 'cameraYaw', 'heave', 'cameraGrade', 'cameraSpeed', 'cameraSurge', 'frontSpin', 'rearSpin', 'roll', 'pitch'] as const) v[k] = a[k] + (b[k] - a[k]) * t;
+    const v = { ...b }; for (const k of ['x', 'z', 'yaw', 'cameraYaw', 'heave', 'cameraGrade', 'cameraSpeed', 'cameraSurge', 'frontSpin', 'rearSpin', 'roll', 'pitch', 'cameraLean', 'camber', 'rake', 'wheelAngle', 'fl', 'fr', 'rl', 'rr'] as const) v[k] = a[k] + (b[k] - a[k]) * t;
     if (Math.hypot(a.x - b.x, a.z - b.z) > 4) return b;
     v.s = wrap(a.s + (wrap(b.s - a.s + length / 2) - length / 2) * t); return v;
   }
 
-  const avisoDoTeto = criarAvisoDoTeto(TETO);
+  const avisoDoTeto = criarAvisoDoTeto(TETO); let nitroEspera = 0, nitroApertado = false;
   function passo() {
     anterior = { ...car };
     if (fase === 'corrida') {
-      const i = cmd.entrada(), bateu = drive(car, comAjuda ? ajudar(car, i) : i);
+      const i = cmd.entrada(), antesDoNitro = car.nitroTicks;
+      // Nitro apertado um instante antes de recarregar espera e sai na hora, em vez de se perder.
+      if (i.nitro && !nitroApertado && car.cooldownTicks) nitroEspera = .3 / step; nitroApertado = !!i.nitro;
+      if (nitroEspera > 0) { nitroEspera--; i.nitro = !car.cooldownTicks; if (i.nitro) nitroEspera = 0; }
+      const bateu = drive(car, comAjuda ? ajudar(car, i) : i);
+      if (bateu) vibrar(clamp(car.impact * .12, .3, 1), 70); else if (car.nitroTicks && !antesDoNitro) vibrar(.5, 60); else if (car.lock > .5 && Math.abs(slip(car)) > .3) vibrar(.12, 22);
       // O relogio espera a pessoa acelerar: quem ainda esta lendo os comandos nao perde tempo.
       andou ||= Number(i.throttle) > 0 || Math.abs(car.forward) > .5; if (andou) volta.advance(car, bateu); maiorCombo = Math.max(maiorCombo, volta.combo); if (andou) extras.passo({ angulo: driftAngle(car), metros: volta.distance, combo: volta.combo, nitro: car.nitroTicks > 0, bateu: !!bateu, ponte: bridges.some(b => Math.abs(wrap(car.s - b.s + length / 2) - length / 2) < b.half) }); comentar();
       // Quem nao sabe como andar ve a tecla, e nao so o relogio correndo.
@@ -262,7 +270,7 @@ function comecar() {
   function desenhar(dt: number) {
     const v = entre(anterior, car, clamp(sobra / step, 0, 1));
     carro.atualizar(v, relogioGeral); carro.sombra.visible = !sombras; cena.updateMatrixWorld();
-    if (!pausado) fx.atualizar(car, carro.rodas, dt);
+    if (!pausado) { fx.atualizar(car, carro.rodas, dt); fx.vento(calmo || fase !== 'corrida' ? 0 : .55 * smooth(v.cameraSpeed, 30, 46) + (v.nitroTicks ? .45 : 0), dt); }
     camera(v, dt); mundo.atualizar(cam.position, relogioGeral, DEGRAUS[nitidez.nivel]!.alcance);
     if (sombras) { const s = mundo.sol, x = Math.round(v.x / 2) * 2, z = Math.round(v.z / 2) * 2, y = carro.raiz.position.y; s.target.position.set(x, y, z); s.position.set(x - 66, y + 60, z + 50.4); s.target.updateMatrixWorld(); }
     pintor.render(cena, cam);
@@ -275,7 +283,7 @@ function comecar() {
   if (META) $('texto').textContent = `Você foi desafiado! Faça mais de ${numero(META)} pontos em uma volta.${cartaNoConvite('drift-na-serra', DIA)}`;
   colorir($('texto'));
   if (recorde > 0) { $('recorde').textContent = `Seu recorde: ${numero(recorde)} pontos`; $('recorde').hidden = false; }
-  avancar(1 / 60); desenhar(0); $('carga').hidden = true; mostrarTelas();
+  avancar(1 / 60); await adiantar(pintor, () => desenhar(0)); desenhar(0); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();
   const robo = (derrapar: boolean): Input => {
     const veloz = Math.hypot(car.forward, car.sideways), p = at(car.s + Math.max(9, veloz * .75 + 4) / meters), erro = Math.sin(Math.atan2(p.x - car.x, car.z - p.z) - (car.yaw - slip(car)) - car.yawRate * .13);
@@ -311,5 +319,5 @@ function comecar() {
 
 // Um respiro antes do trabalho pesado, para o aviso de carga aparecer; e a letra, para o portal de largada.
 void Promise.race([document.fonts.load('800 40px Rubik', 'SERRA7'), new Promise(ok => setTimeout(ok, 1500))]).catch(() => null).then(() => requestAnimationFrame(() => setTimeout(() => {
-  try { comecar(); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo em 3D.'); }
+  comecar().catch(e => { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo em 3D.'); });
 }, 30)));

@@ -57,7 +57,14 @@ function santaHat(p) {
 
 export function creature(scene, index = 0) {
   const style = heroes[index]
-  const pink = shiny(style.skin, 0x271821, 34),
+  const pink = shiny(style.skin, 0x271821, 34)
+  // Um fio de luz no contorno separa o monstro da rua, sem luz nova na cena.
+  pink.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float fio = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.);
+      outgoingLight += vec3(.55, .3, .42) * fio * smoothstep(-.35, .7, normal.y);
+      #include <opaque_fragment>`)
+  }
+  const
     berry = shiny(style.feet, 0x260815, 23)
   const pearl = shiny(0xfff9eb, 0x231728, 19)
   const pupil = shiny(0x170e30, 0x331f50, 72)

@@ -17,6 +17,8 @@ import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
+import { adiantar } from '../../comum/adiantar.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
 
 /** O mesmo da pasta, do endereco e do que fica guardado. O tipo so conhece os jogos prontos; por isso a volta por string. */
@@ -48,7 +50,7 @@ function semJogo(motivo: string) {
 async function comecar() {
   const calmo = menosMovimento(), leve = matchMedia('(hover:none) and (pointer:coarse)').matches || navigator.maxTouchPoints > 1, tela = $<HTMLCanvasElement>('cena');
   let world: ReturnType<typeof makeWorld>;
-  try { world = makeWorld(tela, calmo, leve); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo.'); return; }
+  try { world = makeWorld(tela, calmo, leve, Number(ler(`${ID}.nitidez`)) || 0, (n: number) => gravar(`${ID}.nitidez`, String(n))); } catch (e) { console.error(e); semJogo('Este aparelho não conseguiu abrir o jogo.'); return; }
   // O world usa o proprio fôlego: cai a resolucao quando pesa e devolve quando sobra folga.
   type Fase = 'abertura' | 'jogo' | 'fim';
   let fase: Fase = 'abertura', pausado = false, esgotou = false, vale = false, robo = false, t = 0, pan = 0, fimEm = 0, mudo = comecaMudo();
@@ -63,6 +65,7 @@ async function comecar() {
     limparDestino: () => { run.destination = null; $('marcador').hidden = true; },
     impulso,
   });
+  const vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- som: o do original, com o volume e o liga-desliga que valem para todos os jogos
@@ -88,11 +91,13 @@ async function comecar() {
   // --- partida
   const missoes = criarMissoes(ID, DIA);
   const ranking = criarRanking(ID, $('ganhou'));
+  /** Apertou um instante antes de o impulso voltar: ele sai assim que der, em vez de se perder. */
+  let querImpulso = 0;
   function impulso() {
     if (!jogando()) return;
     const alvo = run.destination, [dx, dz] = alvo ? [alvo.x - run.x, alvo.z - run.z] : cmd.direcao(), d = Math.hypot(dx, dz);
     if (d > .07) { run.hx = dx / d; run.hz = dz / d; }
-    run.dash();
+    if (!run.dash() && run.cool > 0 && run.cool < .25) querImpulso = t + .3;
   }
   function iniciar() {
     if (naTela()) return;
@@ -111,16 +116,17 @@ async function comecar() {
       world.effect(ev);
       if (ev.type === 'chomp') maior = Math.max(maior, ev.it.tier);
       if (ev.type === 'large' && t > recadoAte) recado(`Precisa de tamanho ${ev.it.tier + 1}!`, 1.1);
-      if (ev.type === 'dash') som.dash();
-      if (ev.type === 'bump') som.bump();
+      if (ev.type === 'dash') { som.dash(); vibrar(.35, 30); }
+      if (ev.type === 'bump') { som.bump(); vibrar(.6, 45); }
       if (ev.type === 'grow' && !run.finish) {
-        som.up();
+        som.up(); vibrar(.8, 90);
         if (!run.boss && ev.level <= CHAMADAS.length - 1) recado(CHAMADAS[ev.level]!, 1.4);
       }
       if (ev.type === 'timeout') { terminar(); return; }
       if ((ev.type === 'island' || ev.type === 'goal') && !fimEm) { fimEm = t + 4.3; cmd.soltar(); som.up(true); }
     }
     if (maior >= 0) som.bite(maior, run.chain);
+    if (maior >= 1) vibrar(.15 + .17 * maior, 18 + 12 * maior);
     run.events.length = 0;
   }
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
@@ -223,6 +229,7 @@ async function comecar() {
     if (pan > 0.53) {
       const [x, z] = fimEm ? [0, 0] : robo ? piloto() : cmd.direcao();
       if (robo && run.cool <= 0 && fimEm === 0) run.dash();
+      if (querImpulso && run.cool <= 0) { const vale = querImpulso >= t; querImpulso = 0; if (vale) impulso(); }
       // O passo de colisao fica pequeno mesmo em quadro lento e no impulso.
       const partes = Math.ceil(dt * 100);
       for (let i = 0; i < partes && fase === 'jogo'; i++) run.step(dt / partes, x, z, real / partes);
@@ -270,7 +277,7 @@ async function comecar() {
   colorir($('texto'));
   if (ALVO) $('rotulo').textContent = `de ${ALVO}`;
   if (recorde) { $('recorde').textContent = `Seu recorde: ${valor(recorde)}`; $('recorde').hidden = false; }
-  avancar(1 / 60); desenhar(); $('carga').hidden = true; mostrarTelas();
+  avancar(1 / 60); await adiantar(world.renderer, desenhar); desenhar(); $('carga').hidden = true; mostrarTelas();
   if (HASH.has('direto') && !tempoAcabou()) jogar();
   // Atalhos que mudam a partida so existem na versao de teste.
   if (TESTE) Object.assign(window, { __jogo: {
