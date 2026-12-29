@@ -513,9 +513,16 @@ details p+p{margin-top:10px}
 @media(max-width:62.4375em){.topo nav{gap:0}.topo nav a{padding:0 9px}}
 @media(max-width:40em){.topo{gap:4px;padding-block:10px}.logo{height:min(1.875rem,9vw)}.topo nav{margin-left:auto}.topo .eu{margin-left:0;padding-right:12px}}
 @media(max-width:26em){.recordes li{grid-template-columns:72px minmax(0,1fr) auto;gap:10px}.recordes img{width:72px;height:54px}.recordes h3{font-size:1.0625rem}}
-@media(max-width:24em){.topo{padding-inline:14px}.logo{height:min(1.625rem,8.2vw)}.topo nav a{padding:0 7px}.topo .eu{padding-right:2px}.topo .eu .curto{display:none}}
+/* O botão Painel só aparece para o dono; no celular a marca e os textos encolhem para tudo caber em uma linha. */
+@media(max-width:40em){.topo{gap:4px;padding-inline:12px}.topo .eu .curto{display:none}}
+@media(max-width:24em){.topo{gap:2px;padding-inline:10px}.topo .marca{flex:0 1 auto;min-width:0}.logo{height:min(1.5rem,7vw)}.topo nav a{padding:0 6px}.topo .eu{padding-right:2px}}
 /* o menu que volta quando a pessoa sobe a página */
 :root{scroll-padding-top:84px}
+/* só na conta do dono */
+.topo .ir-ao-painel{position:relative;gap:8px;padding:0 14px;border-radius:22px;background:#ffc933;color:#2b0f3a;font-weight:700;text-decoration:none}
+.ir-ao-painel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.ir-ao-painel b{padding:1px 8px;border-radius:99px;background:#b01238;color:#fff;font-size:.9375rem}
+@media(max-width:62.4375em){.topo .ir-ao-painel{justify-content:center;width:44px;padding:0}.ir-ao-painel span{display:none}.ir-ao-painel b{position:absolute;top:-4px;right:-4px;padding:0 6px;font-size:.8125rem}}
 .topo.preso{position:fixed;inset:0 0 auto;z-index:30;background:var(--fundo);box-shadow:0 2px 16px #1c0b2833;animation:topo-desce .2s cubic-bezier(.16,1,.3,1)}
 .topo.saindo{transform:translateY(-102%);transition:transform .2s ease-in}
 .capa:has(>.preso){z-index:20}
@@ -851,7 +858,7 @@ details p+p{margin-top:10px}
 .presentes .acoes a{display:inline-flex;align-items:center;min-height:44px}
 /* denúncia no ranking e formulários do painel */
 .denunciar{margin-top:14px}
-:is(.denunciar,.painel-do-dono) :is(select,textarea,input[type=text]){display:block;width:100%;max-width:30rem;min-height:48px;margin-top:6px;padding:10px 14px;border:2px solid var(--linha);border-radius:12px;background:var(--fundo);color:var(--tinta);font:inherit;letter-spacing:0}
+:is(.denunciar,.painel-do-dono) :is(select,textarea,input[type=text],input[type=datetime-local]){display:block;width:100%;max-width:30rem;min-height:48px;margin-top:6px;padding:10px 14px;border:2px solid var(--linha);border-radius:12px;background:var(--fundo);color:var(--tinta);font:inherit;letter-spacing:0}
 :is(.denunciar,.painel-do-dono) :is(select,textarea,input):focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 :is(.denunciar,.painel-do-dono) fieldset{margin:16px 0 0;padding:0;border:0}
 :is(.denunciar,.painel-do-dono) legend{padding:0;font-weight:600}
@@ -860,25 +867,6 @@ details p+p{margin-top:10px}
 :is(.denunciar,.painel-do-dono) .acoes{align-items:center;margin-top:14px}
 :is(.denunciar,.painel-do-dono) .botao{border:0;font-family:inherit;cursor:pointer}
 :is(.denunciar,.painel-do-dono) button:disabled{opacity:.6;cursor:default}
-.painel-do-dono h2:not(:first-of-type){margin-top:36px}
-.painel-do-dono .fechado{margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--erro-fundo);color:var(--erro)}
-.painel-do-dono .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.painel-do-dono .abas button{min-height:44px;padding:0 16px;border:2px solid var(--linha);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
-.painel-do-dono .abas button[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
-.painel-do-dono .abas b{margin-left:8px;padding:1px 8px;border-radius:99px;background:#ffd25c;color:#2b0f3a;font-size:.9375rem}
-.painel-do-dono .linhas{margin:16px 0 0;padding:0;list-style:none}
-.painel-do-dono .linhas>li{padding:12px 0;border-top:2px solid var(--risco)}
-.painel-do-dono .linhas p{margin-top:0;overflow-wrap:anywhere}
-.painel-do-dono .linhas .acoes{gap:0 14px;margin-top:4px}
-.painel-do-dono .dentro{padding-left:16px}
-.painel-do-dono .certeza{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:4px 12px;border-radius:12px;background:var(--erro-fundo);color:var(--erro);font-weight:600}
-.painel-do-dono .chave{max-width:none;margin-top:0}
-.painel-do-dono>.miudo{margin-top:20px}
-.painel-do-dono .rolar{margin-top:16px;overflow-x:auto}
-.painel-do-dono table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.painel-do-dono caption{padding-bottom:8px;text-align:left;font-weight:600}
-.painel-do-dono :is(th,td){padding:9px 10px 9px 0;border-top:2px solid var(--risco);text-align:right}
-.painel-do-dono :is(th:first-child){text-align:left}
 /* o avatar e o nome da pessoa: o padrão nunca aparece antes deles (public/tema.js) */
 .meu-avatar{display:block;flex:none}
 [data-avatar] .meu-avatar:not([data-valor]),[data-espera] .progresso :is(.cabeca p,.retrato,.total,.partes,.caixa-pecas,.numeros,.recordes){visibility:hidden}

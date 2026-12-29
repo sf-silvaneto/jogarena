@@ -1,6 +1,7 @@
 // Rede de seguranca: um erro que se repete a cada quadro congelaria o jogo sem explicar nada.
 // O Defenda o Fogo recebe este arquivo pela montagem (construir-defenda-o-fogo.mjs); por isso, sem import aqui.
 
+let primeiro: unknown;
 /** Um erro solto passa, e o jogo segue. Dez, com menos de 2 segundos entre um e outro, param a partida. */
 export function protegerQuadro(quadro: (agora: number) => void, falhar: () => void): (agora: number) => void {
   let erros = 0, ultimo = 0, parou = false;
@@ -8,7 +9,7 @@ export function protegerQuadro(quadro: (agora: number) => void, falhar: () => vo
     if (parou) return;
     if (erros && agora - ultimo > 2000) erros = 0;
     try { quadro(agora); } catch (e) {
-      if (!erros) console.error(e);
+      if (!erros) { console.error(e); primeiro = e; }
       ultimo = agora;
       if (++erros >= 10) { parou = true; falhar(); }
     }
@@ -18,6 +19,8 @@ export function protegerQuadro(quadro: (agora: number) => void, falhar: () => vo
 /** Guarda o que der e mostra as duas saidas. Nada aqui pode depender do jogo, que ja quebrou. */
 export function pararComAviso(motivo: 'erro' | 'video', guardar: () => void): void {
   if (document.getElementById('deu-erro')) return;
+  // public/estado.js conta a parada para o painel do dono.
+  window.dispatchEvent(new CustomEvent('jogarena:erro', { detail: { tipo: motivo === 'video' ? 'video' : 'parou', erro: primeiro } }));
   let guardou = true;
   try { guardar(); } catch (e) { guardou = false; console.error(e); }
   const caixa = document.createElement('section'); caixa.id = 'deu-erro'; caixa.setAttribute('role', 'alert');

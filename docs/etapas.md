@@ -16,7 +16,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 **Depois que mais gente jogar**
 
 - [ ] Ajustar as metas do desafio nos jogos e a dificuldade de Resgate no Temporal
-- [ ] Medir visitas e retorno (as partidas já são contadas)
+- [x] Medir visitas e retorno (#323: só somas, por hora e por dia, no painel do dono; o retorno se vê pelos aparelhos por dia)
 
 **Jogos e ideias**
 

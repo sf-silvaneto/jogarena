@@ -20,8 +20,9 @@ rmSync(join(publico, 'assets'), { recursive: true, force: true }); // so arquivo
 const cliente = await build({ ...comum, build: { outDir: publico, emptyOutDir: false, target, rollupOptions: { input: join(raiz, 'site', 'src', 'cliente.tsx') } } });
 await build({ ...comum, build: { ssr: join(raiz, 'site', 'src', 'gerar.tsx'), outDir: temp, emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'gerar.mjs' } } } });
 
-const js = cliente.output.find(a => a.type === 'chunk' && a.isEntry).fileName;
-const css = cliente.output.filter(a => a.fileName.endsWith('.css')).map(a => a.fileName);
+const entrada = cliente.output.find(a => a.type === 'chunk' && a.isEntry), js = entrada.fileName;
+// So o estilo do site: o do painel do dono baixa com ele.
+const css = [...entrada.viteMetadata.importedCss];
 const fontes = cliente.output.filter(a => a.fileName.endsWith('.woff2')).map(a => a.fileName);
 const { gerar } = await import(pathToFileURL(join(temp, 'gerar.mjs')).href);
 const arquivos = gerar(js, css, fontes);

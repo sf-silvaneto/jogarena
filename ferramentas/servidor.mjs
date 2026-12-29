@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { abrirBanco } from './banco-local.mjs';
 import { abrirCodigo, criarCodigo } from '../servidor/codigos.ts';
 import { salvarMundo, verMundos } from '../servidor/mundos.ts';
-import { apagarConta, entrar, entrarNoPainel, sair, salvarConta, verConta, voltar } from '../servidor/conta.ts';
-import { agirNoPainel, verPainel, verPessoas } from '../servidor/painel.ts';
+import { abrirPelaConta, apagarConta, entrar, entrarNoPainel, sair, salvarConta, verConta, voltar } from '../servidor/conta.ts';
+import { contarErro, contarVisita } from '../servidor/contagem.ts';
+import { agirNoPainel, baixarPlanilha, verNomes, verNumeros, verPainel, verPessoas } from '../servidor/painel.ts';
 import { denunciar, verPresentes, verSite } from '../servidor/site.ts';
 import { contarJogada, verJogadas } from '../servidor/jogadas.ts';
 import { apagarJogador, comecarPartida, enviarPontos, verRanking } from '../servidor/ranking.ts';
@@ -39,7 +40,7 @@ function cabecalhos(caminho) {
 
 // Os mesmos enderecos de functions/api/. O ranking local some ao fechar; RANKING=desligado imita o site sem banco.
 const env = process.env.RANKING === 'desligado' ? {} : { BANCO: abrirBanco(), RANKING: 'ligado', CONTAS: 'ligado', GOOGLE_ID: 'google-de-mentira', GOOGLE_SEGREDO: 'nenhum', DONO_EMAIL: 'dono@teste.local' };
-const api = { 'POST /api/codigo': criarCodigo, 'POST /api/codigo/abrir': abrirCodigo, 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador, 'GET /api/conta': verConta, 'GET /api/conta/mundos': verMundos, 'PUT /api/conta/mundos': salvarMundo, 'PUT /api/conta': salvarConta, 'DELETE /api/conta': apagarConta, 'GET /api/conta/entrar': entrar, 'GET /api/conta/volta': voltar, 'POST /api/conta/sair': sair, 'GET /api/site': verSite, 'GET /api/presentes': verPresentes, 'POST /api/denuncias': denunciar, 'GET /api/painel': verPainel, 'POST /api/painel': agirNoPainel, 'GET /api/painel/pessoas': verPessoas, 'GET /api/painel/entrar': entrarNoPainel };
+const api = { 'POST /api/codigo': criarCodigo, 'POST /api/codigo/abrir': abrirCodigo, 'POST /api/partidas': comecarPartida, 'POST /api/pontos': enviarPontos, 'GET /api/ranking': verRanking, 'POST /api/jogadas': contarJogada, 'GET /api/jogadas': verJogadas, 'DELETE /api/jogador': apagarJogador, 'GET /api/conta': verConta, 'GET /api/conta/mundos': verMundos, 'PUT /api/conta/mundos': salvarMundo, 'PUT /api/conta': salvarConta, 'DELETE /api/conta': apagarConta, 'GET /api/conta/entrar': entrar, 'GET /api/conta/volta': voltar, 'POST /api/conta/sair': sair, 'GET /api/site': verSite, 'GET /api/presentes': verPresentes, 'POST /api/denuncias': denunciar, 'GET /api/painel': verPainel, 'POST /api/painel': agirNoPainel, 'GET /api/painel/pessoas': verPessoas, 'GET /api/painel/entrar': entrarNoPainel, 'POST /api/painel/abrir': abrirPelaConta, 'GET /api/painel/numeros': verNumeros, 'GET /api/painel/nomes': verNomes, 'GET /api/painel/planilha': baixarPlanilha, 'POST /api/visitas': contarVisita, 'POST /api/erros': contarErro };
 // Google de mentira: a tela de escolher a conta volta na hora, sempre com a mesma pessoa. Só existe neste servidor local.
 const deVerdade = globalThis.fetch;
 globalThis.fetch = async (url, o) => {

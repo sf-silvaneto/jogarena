@@ -2,6 +2,20 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: contagem de visitas sem cookie e painel novo (#323)
+- **Decisão:** visitas, páginas, origem (em categorias), tipo de aparelho, fim de partida e erros viram só somas em `contagens` e `erros`. Sem cookie de medição; o aparelho guarda só o número do dia em `jogarena.visita` para contar pessoas por dia. Navegador automático, o painel e o aparelho do dono ficam de fora.
+- **Motivo:** o dono pediu números para cuidar do site sem aumentar o que se sabe de quem joga; menores de idade jogam, e a privacidade promete o mínimo.
+- **Consequência:** a contagem para ao gastar 40 mil das 100 mil gravações diárias do banco gratuito, contando linhas. Os números começam do zero na publicação. A Privacidade descreve a coleta.
+
+## 2026-12-29: botão Painel só onde o dono entrou pelo Google (#323)
+- **Decisão:** o botão do topo e o atalho da conta comum só funcionam no aparelho em que o dono já entrou no painel pelo Google (marca de 90 dias, que sai ao sair do painel). Em outro aparelho e em sessão emprestada, o painel só abre pelo Google.
+- **Motivo:** a revisão de segurança mostrou que a conta comum de 90 dias virava chave do painel em qualquer computador com a conta aberta.
+- **Consequência:** depois de publicar, o dono entra uma vez no painel pelo Google em cada aparelho em que quiser o botão.
+
+## 2026-12-29: desfazer só quando nada mudou depois (#323)
+- **Decisão:** cada linha do histórico guarda a diferença, não o estado inteiro, e a volta é recusada se o ajuste já não é o que a ação deixou. Resultados voltam à situação anterior (`repor-resultado`), nunca entram direto na lista.
+- **Motivo:** as revisões acharam que desfazer jogos ou ajustes antigos atropelava mudanças posteriores e que desfazer "tirar" publicava resultado suspeito.
+
 Modelo:
 
 ```

@@ -149,7 +149,7 @@ function quadro(now) {
   _desenho = now;
   applyCamera(); renderFrame(); UI.draw();
   // O aviso de carga so sai depois que o mapa aparece.
-  if (_abrindo && R.fade > .5) { _abrindo = false; const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
+  if (_abrindo && R.fade > .5) { _abrindo = false; document.documentElement.setAttribute('data-abriu', ''); const ld = document.getElementById('load'); ld.classList.add('saiu'); setTimeout(() => ld.remove(), 400); }
   if (R.degraus) R.degraus.quadro(document.hidden || G.paused || G.demo ? 0 : raw * 1000);
   if (document.hidden || raw > .25 || G.paused || G.demo) { _acc = 0; _frames = 0; return; }
   _acc += raw; _frames++;

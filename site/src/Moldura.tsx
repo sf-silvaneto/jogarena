@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useSemMemoria } from './guardados';
 import { MeuAvatar } from './MeuAvatar';
-import { useSincronia, useTemConta } from './conta';
+import { usePainel, useSincronia, useTemConta } from './conta';
 import { Logo } from './Logo';
 import { EsperaControle } from './EsperaControle';
 import { AvisoDoSite, Presentes } from './Presentes';
@@ -45,6 +45,12 @@ function useVoltaAoSubir(topo: RefObject<HTMLElement | null>) {
   return { modo, alto };
 }
 
+/** Só existe na página de quem entrou com a conta do dono (servidor/conta.ts). */
+function BotaoDoPainel() {
+  const espera = usePainel();
+  if (espera === null) return null;
+  return <a className="ir-ao-painel" href="/painel/#abrir" aria-label={espera ? `Painel, ${espera} ${espera === 1 ? 'denúncia' : 'denúncias'} para ver` : 'Painel'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg><span>Painel</span>{espera > 0 && <b>{espera}</b>}</a>;
+}
 export function Topo({ atual }: { atual?: Atual }) {
   const tem = useTemConta(), topo = useRef<HTMLElement>(null), { modo, alto } = useVoltaAoSubir(topo);
   useSincronia();
@@ -64,6 +70,7 @@ export function Topo({ atual }: { atual?: Atual }) {
         <span className="curto">Eu</span>
         <span className="inteiro">Meu progresso</span>
       </a>
+      <BotaoDoPainel />
       <BotaoTema />
     </header>
     <EsperaControle />

@@ -31,11 +31,11 @@ const TAMANHO_DA_LISTA = 50;
 const VALOR_ALTO = 150;
 const PARTIDA_MAIS_LONGA = 6 * 3_600_000;
 /** Por hora e por conexão. É alto porque uma escola ou operadora inteira pode sair pela mesma. */
-const LIMITES = { partidas: 600, pontos: 300, apagar: 60, entrar: 300, salvar: 1200, mundos: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 40, trocas: 5, altas: 15, jogadas: 60, denuncias: 20, denunciaIgual: 1 };
+const LIMITES = { partidas: 600, pontos: 300, apagar: 60, entrar: 300, salvar: 1200, mundos: 1200, criarCodigo: 120, abrirCodigo: 60, nomes: 40, trocas: 5, altas: 15, jogadas: 60, denuncias: 20, denunciaIgual: 1, visitas: 300, fins: 60, erros: 30, presentes: 60 };
 /** Os que contam por dia, e não por hora. "nomes" são pessoas novas no ranking: cabe uma turma, mas não a lista inteira.
- * "altas" são pessoas com resultado alto: as que passarem disso esperam uma pessoa conferir. "jogadas" é quanto uma conexão soma em cada jogo; o resto não conta.
+ * "altas" são pessoas com resultado alto: as que passarem disso esperam uma pessoa conferir. "jogadas" e "fins" são quanto uma conexão soma em cada jogo; o resto não conta.
  * "trocas" é de cada pessoa, e não da conexão: quantas vezes o nome muda no ranking em um dia. Os Termos citam o número. */
-const POR_DIA = new Set<keyof typeof LIMITES>(['nomes', 'trocas', 'altas', 'jogadas', 'denuncias', 'denunciaIgual']);
+const POR_DIA = new Set<keyof typeof LIMITES>(['nomes', 'trocas', 'altas', 'jogadas', 'denuncias', 'denunciaIgual', 'fins', 'erros', 'presentes']);
 const CHEIO: Partial<Record<keyof typeof LIMITES, string>> = {
   nomes: 'Muita gente já entrou hoje no ranking por esta conexão. Tente amanhã ou por outra internet.',
   trocas: 'Você já trocou de nome 5 vezes hoje no ranking. Use o nome que está na lista ou tente amanhã.',
@@ -108,12 +108,15 @@ export const responder = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
 /** Trata o que é igual em todos: banco desligado, erro previsto e erro inesperado. */
-export function atender(desligado: unknown, fazer: (c: Contexto, banco: Banco) => Promise<Response>, { chave }: { chave?: 'RANKING' | 'CONTAS' } = {}) {
+export function atender(desligado: unknown, fazer: (c: Contexto, banco: Banco) => Promise<Response>, { chave }: { chave?: 'RANKING' | 'CONTAS' | 'PAINEL' } = {}) {
+  // O painel usa as mesmas chaves do login, mas continua aberto quando o dono desliga o login ou o ranking por ele.
+  const variavel = chave === 'PAINEL' ? 'CONTAS' : chave;
   return async (c: Contexto): Promise<Response> => {
     const banco = c.env.BANCO;
-    if (!banco || (chave && c.env[chave] !== 'ligado') || (chave === 'CONTAS' && !(c.env.GOOGLE_ID && c.env.GOOGLE_SEGREDO))) return responder(desligado);
+    if (!banco || (variavel && c.env[variavel] !== 'ligado') || (variavel === 'CONTAS' && !(c.env.GOOGLE_ID && c.env.GOOGLE_SEGREDO))) return responder(desligado);
     try {
       await preparar(banco);
+      if (chave === 'RANKING' && (await lerAjustes(banco)).semRanking || chave === 'CONTAS' && (await lerAjustes(banco)).semLogin) return responder(desligado);
       return await fazer(c, banco);
     } catch (e) {
       if (e instanceof Falha) return responder({ erro: { codigo: e.codigo, mensagem: e.message } }, e.status);
@@ -133,7 +136,7 @@ export const codigoValido = (v: unknown): v is string => typeof v === 'string' &
 /** O nome sem acento, espaço nem maiúscula: "Zé do Rio" e "ze-do-rio" são o mesmo nome barrado. */
 export const chaveDoNome = (nome: string) => nome.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Tudo o que há de uma pessoa do ranking. */
-export const apagarPessoa = (banco: Banco, quem: string) => ['perfis', 'resultados', 'recordes', 'denuncias', 'presentes'].map(t => banco.prepare(`DELETE FROM ${t} WHERE jogador = ?`).bind(quem));
+export const apagarPessoa = (banco: Banco, quem: string) => ['perfis', 'resultados', 'recordes', 'denuncias', 'presentes', 'historico'].map(t => banco.prepare(`DELETE FROM ${t} WHERE jogador = ? AND jogador <> ''`).bind(quem));
 
 export async function lerCorpo(request: Request, tamanho = 1000): Promise<Record<string, unknown>> {
   // Só o próprio site envia: outro site não consegue mandar JSON sem permissão do navegador.
@@ -171,7 +174,7 @@ async function chaveDoLimite(banco: Banco, request: Request, tipo: keyof typeof 
       banco.prepare('DELETE FROM sais WHERE dia < ?').bind(dia),
       banco.prepare('DELETE FROM limites WHERE dia < ?').bind(dia),
       banco.prepare('DELETE FROM rodadas WHERE dia < ?').bind(dia - 1),
-      ...['resultados', 'recordes', 'denuncias', 'presentes'].map(t => banco.prepare(`DELETE FROM ${t} WHERE jogador IN (SELECT jogador FROM perfis WHERE visto < ?)`).bind(dia - DIAS_DE_CONTA)),
+      ...['resultados', 'recordes', 'denuncias', 'presentes', 'historico'].map(t => banco.prepare(`DELETE FROM ${t} WHERE jogador IN (SELECT jogador FROM perfis WHERE visto < ?)`).bind(dia - DIAS_DE_CONTA)),
       banco.prepare('DELETE FROM perfis WHERE visto < ?').bind(dia - DIAS_DE_CONTA),
       // As listas dos períodos que já passaram.
       banco.prepare('DELETE FROM recordes WHERE periodo NOT IN (?, ?, ?, ?)').bind(...periodosDe(dia).map(p => p.chave)),
@@ -180,6 +183,9 @@ async function chaveDoLimite(banco: Banco, request: Request, tipo: keyof typeof 
       banco.prepare('DELETE FROM sessoes WHERE validade < ?').bind(agora),
       banco.prepare('DELETE FROM codigos WHERE ate < ?').bind(agora),
       banco.prepare('DELETE FROM sessoes_do_painel WHERE validade < ?').bind(agora),
+      banco.prepare('DELETE FROM erros WHERE dia < ?').bind(dia - 90),
+      banco.prepare('DELETE FROM historico WHERE quando < ?').bind(agora - 90 * 86_400_000),
+      banco.prepare("DELETE FROM contagens WHERE tipo = 'presente' AND item NOT IN (SELECT id FROM presentes)"),
       banco.prepare('DELETE FROM codigos_mundos WHERE codigo NOT IN (SELECT codigo FROM codigos)'),
     ]);
     sal = await banco.prepare('SELECT sal FROM sais WHERE dia = ?').bind(dia).first<{ sal: string }>();
@@ -257,7 +263,7 @@ export const enviarPontos = atender({ ligado: false }, async ({ request }, banco
   const p = await banco.prepare('SELECT dia, jogo, inicio, usada FROM rodadas WHERE id = ?').bind(partida).first<{ dia: number; jogo: Jogo; inicio: number; usada: number }>();
   if (!p || p.usada || agora - p.inicio > PARTIDA_MAIS_LONGA) throw new Falha(409, 'partida', 'Esta partida não vale mais para o ranking. Jogue de novo.');
   const quem = await resumo(`jogarena|${jogador}`), segundos = Math.round((agora - p.inicio) / 1000);
-  if (await banco.prepare('SELECT 1 AS ja FROM barrados WHERE nome = ?').bind(chaveDoNome(apelido)).first()) throw new Falha(422, 'apelido', 'Este apelido não pode ser usado. Escolha outro.');
+  if (await banco.prepare('SELECT 1 AS ja FROM barrados WHERE nome = ?1 UNION ALL SELECT 1 FROM palavras WHERE instr(?1, palavra) LIMIT 1').bind(chaveDoNome(apelido)).first()) throw new Falha(422, 'apelido', 'Este apelido não pode ser usado. Escolha outro.');
   const dono = await banco.prepare('SELECT 1 AS ja FROM perfis WHERE apelido = ? AND jogador <> ?').bind(apelido, quem).first();
   const nomeOcupado = () => new Falha(409, 'apelido-ocupado', 'Esse nome já é de alguém no ranking. Escolha outro.');
   if (dono) throw nomeOcupado();

@@ -13,11 +13,17 @@ const RANK = (() => {
   }
   const enviar = (rota, corpo) => fetch('/api/' + rota, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, corpo: await r.json() }));
   const T = {};
-  let ultima = -Infinity;
+  let ultima = -Infinity, valendo = false, desde = 0;
   /** Para a lista de mais jogados: manda so o nome do jogo, no maximo uma vez por minuto. Igual a jogos/comum/contar.ts. */
   T.contar = () => {
+    valendo = false;
     if (!location.protocol.startsWith('http') || performance.now() - ultima < 60000) return;
-    ultima = performance.now(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
+    ultima = performance.now(); valendo = true; desde = TEMPO.jogou(); enviar('jogadas', { jogo: 'defenda-o-fogo' }).catch(() => {});
+  };
+  /** Na tela de resultado, para o painel do dono: o tempo jogado e se venceu o desafio. Igual a contarFim, em jogos/comum/contar.ts. */
+  const contarFim = r => {
+    if (!valendo) return;
+    valendo = false; enviar('jogadas', { jogo: 'defenda-o-fogo', fim: true, segundos: Math.max(0, Math.round(TEMPO.jogou() - desde)), venceu: G.doDia && r.onda >= ALBUM.desafioDe('defenda-o-fogo', r.semente).meta }).catch(() => {});
   };
   T.comecar = () => {
     const esta = ++vez; partida = null;
@@ -31,6 +37,7 @@ const RANK = (() => {
   };
   const aviso = t => { $('rk-aviso').textContent = t; };
   T.oferecer = r => {
+    contarFim(r);
     onda = r.onda; $('ranking').hidden = !partida; if (!partida) return;
     $('rk-escolha').hidden = false; $('rk-ver').hidden = $('rk-chamar').hidden = true; aviso('');
   };

@@ -8,6 +8,7 @@ export class LimiteDeErro extends Component<{ children: ReactNode }, { comErro: 
   }
   override componentDidCatch(erro: unknown) {
     console.error('Erro ao exibir a página:', erro);
+    window.dispatchEvent(new CustomEvent('jogarena:erro', { detail: { tipo: 'pagina', erro } })); // public/estado.js conta
   }
   override render() {
     if (!this.state.comErro) return this.props.children;
