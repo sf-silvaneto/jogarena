@@ -19,7 +19,8 @@ const regras = [
   { nome: 'Pontos', texto: 'Cada bambu novo vale 1. São 107 até o templo, contando com o sino.' },
   { nome: 'Relógio', texto: 'A partida dura 2 minutos e meio. Quem toca o sino ganha mais 1 por segundo que sobrar.' },
   { nome: 'Cair na água', texto: 'Você volta ao último ponto de retorno, marcado por uma bandeira a cada 11 bambus. Os pontos ficam, e o relógio não para.' },
-  { nome: 'Bambus diferentes', texto: 'O amarelo e rachado quebra depois do pulo. Tambor e panda jogam o samurai para o alto.' },
+  { nome: 'Bambus diferentes', texto: 'O amarelo e rachado aguenta um pulo só: já saia dele para o próximo. Tambor e panda jogam o samurai para o alto.' },
+  { nome: 'Ventania', texto: 'O vento não empurra o samurai. Quem se mexe são alguns bambus, sempre no mesmo vaivém: espere ele chegar perto e caia em cima.' },
   { nome: 'Espada', texto: 'Só dá para cortar uma vez por pulo. Quem corta uma lanterna pode cortar de novo antes de cair.' },
   { nome: 'Caminho do dia', texto: 'No desafio, o caminho é igual para todo mundo e muda no dia seguinte. Na partida livre, ele muda a cada tentativa.' },
 ];

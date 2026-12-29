@@ -78,7 +78,6 @@ As metas do dia saíram daí: 400 a 700 pontos, e 1.200 para a terceira estrela.
 - Testar em iPhone, em Android simples e com controle de verdade (#7)
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
-- A ilha fica só no aparelho, sem cópia na conta da pessoa
 
 ## Desempenho medido
 
@@ -109,3 +108,4 @@ Em `jogos/vida-na-ilha/src/`:
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-27 | #254 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
+| 2026-12-29 | #312 | A ilha vai para outro aparelho em um arquivo, baixado em Meu progresso, e a página diz como ganhar moedas e os preços |

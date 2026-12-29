@@ -12,6 +12,7 @@ import { useGuardado, useSementeDoDia } from '../desafio';
 import { Conforto } from '../Conforto';
 import { Espaco } from '../Espaco';
 import { MaisPerto } from '../Conquistas';
+import { Mundos } from '../Mundos';
 import { EditorAvatar } from '../EditorAvatar';
 import { Perfis } from '../Perfis';
 import { useEspera } from '../espera';
@@ -177,7 +178,7 @@ function LevarDaqui({ p }: { p: Dados }) {
   }
   return (
     <>
-      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto.</p>
+      <p>Crie um código de 6 letras e números e digite no outro aparelho. Ele vale por um dia e <strong>funciona uma vez só</strong>. Serve também para trocar de navegador. <strong>Não dê a outra pessoa:</strong> quem abrir copia este perfil inteiro. O limite de tempo, o som e o tema não vão junto. A ilha e a pescaria vão em <a href="#mundos">um arquivo</a>.</p>
       <div role="status">
         {vale && (
           <>
@@ -308,6 +309,7 @@ export function Progresso() {
         <Resumo p={p} />
         <Conforto />
         <Codigo p={p} />
+        <Mundos />
         <Espaco />
         <Apagar aoApagarConta={() => setVez(v => v + 1)} />
       </main>

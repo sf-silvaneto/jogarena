@@ -3,6 +3,7 @@
 // Este e o motor da ilha: mundo, dias, bichos, vizinhos, menus e som. O laco, a pausa, o placar e o recorde ficam em ../jogo.ts.
 // Mudancas: um so jogo salvo, sem o fliperama, gincana com data e semente fixas (nova() com `gincana`), sorteios por ACASO,
 // volume geral da Jogarena e textos em portugues. O fim do arquivo diz o que o jogo.ts pode usar.
+import {lerMundo} from '../../../comum/mundos.ts';
 /** Sorteio de tudo o que acontece na ilha. Na gincana, jogo.ts troca por um com semente. */
 export const ACASO={f:Math.random};
 const acaso=()=>ACASO.f();
@@ -4272,6 +4273,6 @@ export const eu=()=>S&&({nome:S.name,ilha:S.island,look:S.look,moedas:S.coins,po
 export function ficha(){swatches('swSkin',SKINS,'skin');swatches('swHair',HAIRS,'hair');swatches('swShirt',SHIRTS,'shirt');styleChips();glassChips();hatChips();eyeSwatches();drawPreview()}
 export const aparencia=()=>Object.assign({},look);
 $('fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3e6){toast('Esse arquivo é grande demais para ser uma ilha.');return}
-  try{const txt=await f.text();if(!okSave(JSON.parse(txt)))throw 0;limpar();loadFrom(txt);save();startGame(false);toast('Ilha aberta!')}catch(err){toast('Esse arquivo não é uma ilha guardada.')}};
+  try{const m=lerMundo(await f.text());if(!m||m.mundo!=='vida-na-ilha')throw 0;limpar();loadFrom(m.texto);save();startGame(false);toast('Ilha aberta!')}catch(err){toast('Esse arquivo não é uma ilha guardada.')}};
 /** So para os testes e os roteiros de imagem. */
 export const interno={act,render,foto(z,x,y){Z=z;EMO.clear();P=null;G.cam.x=clamp(x-CW/z/2,0,W.W*TS-CW/z);G.cam.y=clamp(y-CH/z/2,0,W.H*TS-CH/z);render()},get S(){return S},get W(){return W},get ISLE(){return ISLE},G,AU,IT,FISH,BUGS,TS,fishes,bugs,balloons,keys,terAt,objAt,blockedTile,canStand,isWaterT,openShop,openMuseum,openHall,openMail,startTour,returnHome,enterHouse,exitHouse,stat,addItem,giveOrDrop,setObj,updBloom,learn,craft,processDays,spawnBug,spawnFishAt,PAN,DLG,computeHint,clk,APPS,VPOOL,villActors,talkTo,newGame,serialize,RECIPES,SHOP_RECIPES,weather,events};
