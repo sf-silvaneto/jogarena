@@ -18,6 +18,7 @@ O que vale agora. Fica nesta pasta.
 | Documento | Responde | Atualize quando |
 | --- | --- | --- |
 | [jogos/](jogos/README.md) | O que é cada jogo, de onde veio e o que falta nele? Quais são os próximos candidatos? | Mudar qualquer coisa em um jogo |
+| [desempenho.md](desempenho.md) | Em quantos segundos cada jogo abre, quantos quadros faz e quanto baixa? | Nunca à mão: sai de `npm run medir <id> -- --anotar` |
 | [originais/](originais/README.md) | O dono do original mudou algo? Perdemos qualidade? | Um original mudar, ou entrar jogo que parte de outro |
 
 ## Identidade visual

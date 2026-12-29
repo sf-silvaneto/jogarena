@@ -65,6 +65,17 @@ O que foge de [padrao-dos-jogos.md](../guias/padrao-dos-jogos.md), e por quê.
 | Medido em | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
 
+## Melhorias sem peso
+
+O que cada linha pede está em [Melhorar sem pesar](../guias/otimizar.md#melhorar-sem-pesar). Escreva o que foi feito ou por que não cabe; vazia, o teste não passa.
+
+| Melhoria | Exemplos | Feito, ou por que não |
+| --- | --- | --- |
+| Imagem | Sombra, luz, formas redondas, brilho | |
+| Comandos | Botão apertado um instante antes vale | |
+| Resposta | Vibração, som e movimento em cada acerto e batida | |
+| Fluidez | Câmera e movimento sem tranco | |
+
 ## Como funciona por dentro
 
 Montagem, arquivos principais, opções do endereço e chaves guardadas no aparelho.

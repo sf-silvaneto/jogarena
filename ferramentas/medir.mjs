@@ -1,6 +1,6 @@
 // Mede a abertura e os quadros de um jogo, e diz se cabe nos alvos de docs/guias/otimizar.md. Usa a versao de teste, montada antes por construir-<id>.mjs --dev.
 //   npm run medir <id>              mede no computador, no celular e em um celular simples (processador 4 vezes mais lento)
-//   npm run medir <id> -- --anotar  o mesmo, e escreve os numeros na ficha, em "Desempenho medido"
+//   npm run medir <id> -- --anotar  o mesmo, e escreve os numeros na ficha, em "Desempenho medido", e em docs/desempenho.md
 // Feche o que estiver pesado no computador: com ele ocupado, a medida nao vale.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,14 +8,13 @@ import { pathToFileURL } from 'node:url';
 
 const id = process.argv[2], anotar = process.argv.includes('--anotar');
 if (!id || !/^[a-z0-9-]+$/.test(id)) { console.error('Use: npm run medir <id> [-- --anotar]'); process.exit(1); }
-const { abrirTeste, raiz } = await import('./testar/jogo-de-teste.mjs'), { REGRAS } = await import('../jogos/cadastro.ts');
+const { abrirTeste, raiz } = await import('./testar/jogo-de-teste.mjs'), { REGRAS } = await import('../jogos/cadastro.ts'), { ALVOS, escrever } = await import('./documento-de-desempenho.mjs');
 // Defenda o Fogo e uma pagina so, aberta direto do arquivo.
 const FOGO = id === 'defenda-o-fogo', pagina = join(raiz, 'jogos', id, FOGO ? 'dev.html' : 'teste/index.html');
 if (!existsSync(pagina)) { console.error(`Falta a versao de teste: node ferramentas/montar/construir-${id}.mjs --dev`); process.exit(1); }
 
 const CELULAR = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/143.0.0.0 Mobile' }, PC = { viewport: { width: 1366, height: 768 } };
-/** abre: segundos ate dar para jogar. quadros: por segundo, na partida. */
-const CASOS = [{ nome: 'Computador', tela: PC, lento: 1, abre: 5, quadros: 55 }, { nome: 'Celular', tela: CELULAR, lento: 1, abre: 5, quadros: 55 }, { nome: 'Celular simples', tela: CELULAR, lento: 4, abre: 15, quadros: 30 }];
+const CASOS = [{ nome: 'Computador', tela: PC, lento: 1 }, { nome: 'Celular', tela: CELULAR, lento: 1 }, { nome: 'Celular simples', tela: CELULAR, lento: 4 }].map(c => ({ ...c, ...ALVOS[c.nome] }));
 /** Programas de imagem que o jogo usou antes de a placa terminar: cada um para a tela enquanto ela termina. Muitos, mas rapidos, nao atrapalham. */
 const SEM_PREPARO = 10, PARADO = 250;
 
@@ -63,6 +62,6 @@ if (anotar) {
   // So a tabela e trocada: o que foi escrito em volta dela, como o motivo de estar fora do alvo, fica.
   let a = i + 1; while (a < l.length && !l[a].startsWith('|') && !l[a].startsWith('## ')) a++;
   let b = a; while (b < l.length && l[b].startsWith('|')) b++;
-  l.splice(a, b - a, ...tabela, ...(a === b ? [''] : [])); writeFileSync(ficha, l.join(fim)); console.log(`Anotado em docs/jogos/${id}.md`);
+  l.splice(a, b - a, ...tabela, ...(a === b ? [''] : [])); writeFileSync(ficha, l.join(fim)); escrever(); console.log(`Anotado em docs/jogos/${id}.md e em docs/desempenho.md`);
 }
 console.log(fora ? '\nVeja docs/guias/otimizar.md. Se nao der para chegar no alvo sem mudar o jogo, escreva o motivo na ficha.' : `\nDentro dos alvos.${anotar ? '' : ' Para anotar na ficha, rode de novo com -- --anotar.'}`);

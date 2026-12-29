@@ -15,6 +15,8 @@
 /* a lista: o item com o foco ganha a faixa */
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista{flex:none}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){display:flex;align-items:center;justify-content:flex-start;gap:14px;width:calc(100% + 40px);min-width:0;height:auto;min-height:clamp(44px,6.6vh,52px);margin:0 -20px 2px;padding:0 20px;border:0;border-radius:12px;background:none;color:#fff;font:650 21px/1.2 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
+/* Pausa com cinco chaves ou mais: os botoes encolhem um pouco, para a ultima chave caber no celular. */
+#pausa>div:has(.p-chave:not([hidden])~.p-chave:not([hidden])~.p-chave:not([hidden])~.p-chave:not([hidden])~.p-chave:not([hidden])) .p-lista>:is(button,a){min-height:46px}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus{outline:0!important;background:#ffc933;color:#1c0b28}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):active{transform:translateY(1px)}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-som::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}

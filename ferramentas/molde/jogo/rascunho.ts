@@ -47,7 +47,7 @@ export const montagem: Montagem = {
     pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
     recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
     // Chave de liga e desliga na pausa. O `id` precisa de codigo em src/jogo.ts.
-    opcoes: [{ id: 'vento', nome: 'Vento nas folhas', ligada: true }],
+    opcoes: [{ id: 'vento', nome: 'Vento nas folhas', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
   },
 }
 

@@ -12,6 +12,7 @@ import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafio
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
@@ -53,7 +54,7 @@ async function comecar() {
   const opcao: Record<'balanco' | 'longe' | 'inverter', boolean> = { balanco: ajuste('balanco', !calmo), longe: ajuste('longe', false), inverter: ajuste('inverter', false) };
   const ver = { quality: TESTE && HASH.has('leve') ? 'low' : 'auto', adaptive: true, longe: opcao.longe, firme: !opcao.balanco, aros: true };
   let recorde = Math.max(0, Math.floor(Number(ler(`${ID}.recorde`))) || 0);
-  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
+  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando), vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- cenario e aviao
@@ -128,16 +129,15 @@ async function comecar() {
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   function avisar(a: Aviso) {
     switch (a.tipo) {
-      case 'aro': som.aro(a.centro, partida.seguidos); vibrar(12); if (a.centro) recado('No centro! +50', 1.1); break;
+      case 'aro': som.aro(a.centro, partida.seguidos); vibrar(a.centro ? .5 : .25, a.centro ? 28 : 16); if (a.centro) recado('No centro! +50', 1.1); break;
       case 'perdeu': som.perdeu(); recado('Perdeu esse. Siga o próximo!', 1.6); break;
-      case 'bateu': som.bateu(a.em === 'water'); vibrar(90); recado(a.em === 'boundary' ? 'Fim do mapa. De volta ao último aro!' : 'De volta ao último aro!', 2); break;
+      case 'bateu': som.bateu(a.em === 'water'); vibrar(1, 90); recado(a.em === 'boundary' ? 'Fim do mapa. De volta ao último aro!' : 'De volta ao último aro!', 2); break;
       case 'voltou': cena.rig.reset(); cena.refresh = true; cmd.soltar(); break;
       case 'lugar': recado(a.nome, 2); break;
       case 'etapa': som.etapa(); if (!partida.acabou) recado(`Etapa ${a.numero}: ${valor(a.pontos)}`, 3); break;
     }
     if (ALVO && !venceu && partida.pontos >= ALVO) { venceu = true; recado(partida.acabou ? 'Desafio vencido!' : 'Desafio vencido! Continue!', 2.6); som.venceu(); }
   }
-  const vibrar = (ms: number) => { if (cmd.toque && !calmo) navigator.vibrate?.(ms); };
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [], venceu = false, festa = 0;
   /** O que as conquistas, as estrelas e as missoes medem. */

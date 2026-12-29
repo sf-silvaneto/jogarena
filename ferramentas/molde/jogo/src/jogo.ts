@@ -19,6 +19,7 @@ import { criarMissoes } from '../../comum/missoes.ts';
 import { criarRanking } from '../../comum/ranking.ts';
 import { comecaMudo, ligarSom, passoNoVolume, volumeGeral } from '../../comum/som-geral.ts';
 import { avisoDoTempo, contarTempo, fraseDoTempo, gravar, guardarTempo, jogouHoje, ler, maisTempo, podePedirMais, tempoAcabou } from '../../comum/tempo.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
 import { criarTutorial } from '../../comum/tutorial.ts';
 
 /** O mesmo da pasta, do endereco e do que fica guardado. O tipo so conhece os jogos prontos; por isso a volta por string. */
@@ -45,7 +46,7 @@ function comecar() {
   // A partida que passeia ao fundo da abertura. A da pessoa nasce em iniciar().
   let partida = new Partida(1);
   let vento = ler(`${ID}.vento`) ? ler(`${ID}.vento`) === 'sim' : !calmo, recorde = Math.max(0, Math.floor(Number(ler(`${ID}.recorde`))) || 0);
-  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando);
+  const jogando = () => fase === 'jogo' && !pausado, cmd = criarComandos(jogando), vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // --- tamanho e nitidez: comeca nitido, desce um degrau se pesar, sobe quando sobra folga e lembra o que o aparelho aguentou.
@@ -82,8 +83,8 @@ function comecar() {
   }
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   function avisar(a: Aviso) {
-    if (a.tipo === 'caiu') { som.toque(180, .2); return; }
-    som.toque(520 + Math.min(10, partida.sequencia) * 40, .16);
+    if (a.tipo === 'caiu') { som.toque(180, .2); vibrar(.6, 45); return; }
+    som.toque(520 + Math.min(10, partida.sequencia) * 40, .16); vibrar(.3, 18);
     if (ALVO && partida.pontos === ALVO) { recado('Desafio vencido! Continue!', 2.4); som.toque(1047, .4, .1); }
     else if (partida.sequencia % 10 === 0) recado(`${partida.sequencia} seguidas!`);
   }

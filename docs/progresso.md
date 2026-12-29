@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #294 | Vibração em [Samurai Saltador](jogos/samurai-saltador.md), [Axolote na Tinta](jogos/axolote-na-tinta.md), [Voo na Costa](jogos/voo-na-costa.md) e [Rali na Chuva](jogos/rali-na-chuva.md), e bambu redondo no celular. [desempenho.md](desempenho.md) mostra a abertura e os quadros de todos os jogos, e jogo novo só entra otimizado e melhorado |
 | 2026-12-29 | #291 | [Moto a Mil](jogos/moto-a-mil.md) mais fluido no celular e [Drift no Lago](jogos/drift-no-lago.md) montado durante o download, com a mesma imagem |
 | 2026-12-29 | #290 | [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) abre em cerca de 12 segundos, em vez de 18, com a imagem idêntica |
 | 2026-12-29 | #288 | [Drift na Serra](jogos/drift-na-serra.md) e [Monstro Guloso](jogos/monstro-guloso.md) mais bonitos e com mais resposta, com 2 a 3 KB a mais cada: sombras no celular, poeira, migalhas, fogo no nitro e vibração, que se desliga na pausa. Abrem no mesmo tempo ou antes |

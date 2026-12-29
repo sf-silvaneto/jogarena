@@ -12,7 +12,7 @@ const chegar = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1
 const FOLHA = [0x7cc653, 0x4d9a42, 0xd8efb0], PETALA = [0xffb3c4, 0xffffff, 0xff8fa8], AGUA = [0xffffff, 0xbfeaf2, 0x7fd0e0], FESTA = [0xffc933, 0xffffff, 0x5ed08a];
 
 export function criarDesenho(tela: HTMLCanvasElement, leve: boolean) {
-  const r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.autoClear = false; if (leve) MALHA.lados = 16;
+  const r = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.autoClear = false; if (leve) MALHA.lados = 24;
   const camera = new THREE.PerspectiveCamera(56, 1, .1, 900), foco = new THREE.Vector3(), v3 = new THREE.Vector3(), w3 = new THREE.Vector3(), alvo = new THREE.Vector3(), dir = new THREE.Vector3();
   const ponta = new THREE.Vector3(), vel = new THREE.Vector3(), inclina = { x: 0, z: 0 };
   let cena: THREE.Scene, mundo: any, fx: any, heroi: any, postes: any[], cercas: any[], lanternas: any[], partida: Partida, T = 0, olha = 0, rosto = 0, treme = 0, abre = 0, longe = 9, aguaT = 0, festa = 0;

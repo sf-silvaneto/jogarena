@@ -10,6 +10,7 @@ import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafio
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
@@ -57,7 +58,7 @@ async function comecar() {
   const vitrine = () => { montar(plano()); embalar(); };
   vitrine();
   let recorde = Math.max(0, Math.floor(Number(ler(`${ID}.recorde`))) || 0);
-  const jogando = () => fase === 'jogo' && !pausado && !partida.acabou, cmd = criarComandos(jogando);
+  const jogando = () => fase === 'jogo' && !pausado && !partida.acabou, cmd = criarComandos(jogando), vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   addEventListener('resize', () => { cena.medir(); if (pausado) desenhar(); });
@@ -127,9 +128,9 @@ async function comecar() {
       case 'conta': recado(String(Math.ceil(p.falta)), .9); som.beep(440, .14); break;
       case 'largou': recado('Já!', .8); som.beep(880, .45); break;
       case 'curva': recado(p.seguidas >= 5 && p.seguidas % 5 === 0 ? `${p.seguidas} curvas limpas seguidas!` : `Curva limpa: +${p.ultimo}`, 1); break;
-      case 'saiu': recado('Saiu da estrada!', .9); break;
-      case 'bateu': cena.bater(p.carro.hit / 8); recado('Opa!', .8); break;
-      case 'salto': cena.bater(p.carro.land / 9); break;
+      case 'saiu': recado('Saiu da estrada!', .9); vibrar(.4, 60); break;
+      case 'bateu': cena.bater(p.carro.hit / 8); vibrar(Math.max(.4, Math.min(1, p.carro.hit / 8)), 80); recado('Opa!', .8); break;
+      case 'salto': cena.bater(p.carro.land / 9); vibrar(Math.max(.25, Math.min(.8, p.carro.land / 9)), 45); break;
       case 'preso': dizer(cmd.toque || cmd.temControle ? 'Já vamos voltar para a estrada.' : 'Aperte R para voltar à estrada.', 1.8); break;
       case 'voltou': cena.grudar(); recado('De volta à estrada: +3 segundos', 1.8); break;
       case 'metade': dizer('Metade do caminho!', 1.4); break;

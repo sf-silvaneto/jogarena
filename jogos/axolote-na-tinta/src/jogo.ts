@@ -14,6 +14,7 @@ import { colorir, cartaDoDia, cartaNoConvite, comecou, conviteDaPartida, desafio
 import { esconderAvisoDoTempo, mostrarAvisoDoTempo, OUTRO_DIA } from '../../comum/aviso-de-tempo.ts';
 import { REGRAS } from '../../cadastro.ts';
 import { menosMovimento } from '../../comum/conforto.ts';
+import { criarVibracao } from '../../comum/vibrar.ts';
 import { contarJogada } from '../../comum/contar.ts';
 import { vigiarQueda } from '../../comum/controle-caiu.ts';
 import { pararComAviso, protegerQuadro } from '../../comum/erro-no-meio.ts';
@@ -54,7 +55,7 @@ async function comecar() {
   // O desafio tem um percurso por dia, igual para todos; a partida livre sorteia um dos mesmos percursos ja conferidos.
   const sorteado = () => crypto.getRandomValues(new Uint32Array(1))[0]! % PERCURSOS.length; let percurso = DIA || sorteado(), partida = new Partida(percurso);
   let recorde = Math.max(0, Math.floor(Number(ler(`${ID}.recorde`))) || 0);
-  const jogando = () => fase === 'jogo' && !pausado && !partida.acabou, cmd = criarComandos(jogando, () => partida.run.target, x => { partida.run.target = x; });
+  const jogando = () => fase === 'jogo' && !pausado && !partida.acabou, cmd = criarComandos(jogando, () => partida.run.target, x => { partida.run.target = x; }), vibrar = criarVibracao(() => cmd.toque);
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
 
   // Comeca nitido, desce se pesar, sobe quando sobra folga, e o celular lembra o degrau: ver jogos/comum/nitidez.ts.
@@ -97,11 +98,11 @@ async function comecar() {
   function jogar() { if (!naTela() && !tutorial.visto) tutorial.primeira(iniciar, META, DIA); else iniciar(); }
   function avisar(a: Aviso) {
     switch (a) {
-      case 'cristal': som.gem(partida.cristais); break;
-      case 'salto': cmd.pulou(); som.jump(); break;
-      case 'tinta': cmd.atirou(); som.fire(); break;
+      case 'cristal': som.gem(partida.cristais); vibrar(.1, 10); break;
+      case 'salto': cmd.pulou(); som.jump(); vibrar(.25, 20); break;
+      case 'tinta': cmd.atirou(); som.fire(); vibrar(.4, 28); break;
       case 'mundo': if (!venceu || t > recadoAte) recado(partida.mundo, 1.6); break;
-      case 'bateu': mundo.field.impact(partida.run.impact, partida.run.s, t); som.end(partida.pontos > recorde); $('recado').classList.remove('vivo'); break;
+      case 'bateu': mundo.field.impact(partida.run.impact, partida.run.s, t); som.end(partida.pontos > recorde); vibrar(1, 110); $('recado').classList.remove('vivo'); break;
       case 'chegou': som.end(true); recado('Você foi até o fim!', 3); break;
     }
     if (ALVO && !venceu && partida.pontos >= ALVO && !partida.acabou) { venceu = true; recado('Desafio vencido! Continue!', 2.2); $('falado').textContent = 'Desafio vencido!'; }

@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { IDS } from '../jogos/cadastro.ts';
-import { faltaCadastrar, medido } from './o-que-falta.mjs';
+import { faltaCadastrar, medido, semMelhoria } from './o-que-falta.mjs';
 import { RASCUNHOS } from './rascunhos.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), molde = join(raiz, 'ferramentas', 'molde');
@@ -23,6 +23,8 @@ function falta(id) {
   if (IDS.includes(id) && existsSync(join(raiz, 'jogos', id, 'rascunho.ts'))) l.push([`jogos/${id}/rascunho.ts`, 'Ja esta no cadastro: apagar']);
   const ficha = `docs/jogos/${id}.md`;
   if (!existsSync(join(raiz, ficha)) || !medido(readFileSync(join(raiz, ficha), 'utf8'))) l.push([ficha, `Medir a abertura e os quadros: npm run medir ${id} -- --anotar. Fora do alvo, siga docs/guias/otimizar.md`]);
+  const melhorias = semMelhoria(id, existsSync(join(raiz, ficha)) ? readFileSync(join(raiz, ficha), 'utf8') : '');
+  if (melhorias.length) l.push([ficha, `Melhorias sem peso, sem resposta na ficha: ${melhorias.join(', ')}. Siga "Melhorar sem pesar", em docs/guias/otimizar.md`]);
   if (!l.length) return console.log(`${id}: tudo cadastrado. Confira tambem a lista "Tambem precisam de atencao" em docs/guias/padrao-dos-jogos.md.`);
   console.log(`Falta para ${id} entrar no site (${l.length}):\n`);
   for (const [arquivo, oQue] of l) console.log(`- ${arquivo}\n    ${oQue}`);
