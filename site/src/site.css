@@ -299,6 +299,8 @@ a.botao:active{transform:translateY(2px)}
 .regra{margin-top:8px;color:var(--suave)}
 .regra a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta);font-weight:600}
 .ranking .filtros{margin:0 0 14px}
+/* ao trocar de período, a lista anterior fica à vista esmaecida até a nova chegar */
+.placar-atualizando{opacity:.55}
 .placar .onda{text-align:right}
 .placar small{display:block;font-size:0.875rem;font-weight:500}
 .mais-jogados a.nome{display:flex;align-items:center;min-height:44px;color:inherit}

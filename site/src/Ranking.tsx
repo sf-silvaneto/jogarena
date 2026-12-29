@@ -17,13 +17,24 @@ const periodos: [PeriodoDoRanking, string][] = [['hoje', 'Hoje'], ['semana', 'Se
 
 /** Toda lista mostra dez. Quem está fora dela vê a própria linha embaixo, com a posição. */
 const PRIMEIROS = 10;
+/** O que já veio, por ranking e período: trocar de período, ou voltar à página, mostra na hora o que já tinha. */
+const jaVieram = new Map<string, Extract<Estado, { fase: 'pronto' }>>();
+const chave = (qual: Qual, periodo: PeriodoDoRanking) => `${qual}:${periodo}`;
 /** Busca um período por vez e guarda o que já veio, para trocar sem esperar. */
 function useRanking(qual: Qual, periodo: PeriodoDoRanking) {
-  const [vindos, setVindos] = useState<Partial<Record<PeriodoDoRanking, Estado>>>({});
+  const [vindos, setVindos] = useState<Partial<Record<PeriodoDoRanking, Estado>>>(() => {
+    const l: Partial<Record<PeriodoDoRanking, Estado>> = {};
+    for (const [p] of periodos) { const e = jaVieram.get(chave(qual, p)); if (e) l[p] = e; }
+    return l;
+  });
   const [vez, setVez] = useState(0);
   useEffect(() => {
     let vale = true;
-    const mudar = (e: Estado) => { if (vale) setVindos(v => ({ ...v, [periodo]: e })); };
+    const mudar = (e: Estado) => {
+      if (!vale) return;
+      if (e.fase === 'pronto') jaVieram.set(chave(qual, periodo), e);
+      setVindos(v => ({ ...v, [periodo]: e }));
+    };
     const buscar = () => {
       // Quem entrou no ranking manda o código do aparelho, para o servidor dizer em que lugar está.
       const codigo = ler('jogarena.jogador');
@@ -43,7 +54,11 @@ function useRanking(qual: Qual, periodo: PeriodoDoRanking) {
     };
   }, [vez, qual, periodo]);
   const estado: Estado = vindos[periodo] ?? { fase: 'carregando' };
-  return { estado, atualizar: useCallback(() => { setVindos({}); setVez(v => v + 1); }, []) };
+  // A última lista que chegou fica à vista, esmaecida, enquanto a nova não vem.
+  const ultima = useRef<Extract<Estado, { fase: 'pronto' }> | null>(null);
+  if (estado.fase === 'pronto') ultima.current = estado;
+  const anterior = estado.fase === 'carregando' ? ultima.current : null;
+  return { estado, anterior, atualizar: useCallback(() => { for (const [p] of periodos) jaVieram.delete(chave(qual, p)); setVindos({}); setVez(v => v + 1); }, [qual]) };
 }
 
 function LinhaDoPlacar({ qual, linha: l, eu, fora }: { qual: Qual; linha: Linha; eu: boolean; fora?: boolean }) {
@@ -84,17 +99,19 @@ export function intervalo(p: PeriodoDoRanking, dia: number): string {
   return `De ${curta(de)} a ${curta(p === 'semana' ? de + 6 : Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) / 86_400_000)}`;
 }
 
-/** Os botões de período e a lista. */
-function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
+type Pronto = Extract<Estado, { fase: 'pronto' }>;
+/** Os botões de período e a lista. Ao trocar de período, a lista anterior fica à vista esmaecida até a nova chegar. */
+function Quadro({ qual, estado, anterior, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; anterior: Pronto | null; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
   // Guardado como "dia:nome" quando a pessoa entra no ranking. O nome é de uma pessoa só.
   const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1), dia = useSementeDoDia();
+  const carregando = estado.fase === 'carregando', esmaecendo = carregando && !!anterior, mostrando = estado.fase === 'pronto' ? estado : esmaecendo ? anterior : null;
   return (
     <div>
       <div className="filtros" role="group" aria-label="Período do ranking">
         {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => mudar(p)}>{nome}</button>)}
       </div>
       {dia !== null && <p className="intervalo">{intervalo(periodo, dia)}</p>}
-      {estado.fase === 'carregando' && <p className="vazio" role="status">Buscando o ranking...</p>}
+      {carregando && <p className="vazio" role="status">{esmaecendo ? 'Atualizando…' : 'Buscando o ranking...'}</p>}
       {estado.fase === 'falhou' && (
         <div role="alert">
           <p className="vazio">O ranking não carregou. Confira a internet ou tente daqui a pouco.</p>
@@ -102,15 +119,15 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
         </div>
       )}
       <p className="so-leitor" role="status">{estado.fase === 'pronto' ? (estado.dados.lista.length ? (estado.dados.mais ? 'Ranking carregado: os primeiros de uma lista maior.' : `Ranking carregado: ${estado.dados.lista.length} ${estado.dados.lista.length === 1 ? 'resultado' : 'resultados'}.`) : 'Ranking vazio.') : ''}</p>
-      <div aria-busy={estado.fase === 'carregando'}>
-        {estado.fase === 'pronto' && (estado.dados.lista.length ? (
+      <div aria-busy={carregando} className={esmaecendo ? 'placar-atualizando' : undefined}>
+        {mostrando && (mostrando.dados.lista.length ? (
           <>
             <ol className="placar" role="list">
-              {estado.dados.lista.map(l => <LinhaDoPlacar key={l.apelido} qual={qual} linha={l} eu={meu === l.apelido} />)}
-              {estado.dados.eu && <LinhaDoPlacar qual={qual} linha={estado.dados.eu} eu fora />}
+              {mostrando.dados.lista.map(l => <LinhaDoPlacar key={l.apelido} qual={qual} linha={l} eu={meu === l.apelido} />)}
+              {mostrando.dados.eu && <LinhaDoPlacar qual={qual} linha={mostrando.dados.eu} eu fora />}
             </ol>
-            {estado.dados.eu && <p className="falta">{quantoFalta(qual, estado.dados.eu.faltam)} para você passar o {estado.dados.eu.posicao - 1}º lugar.</p>}
-            <Denunciar apelidos={estado.dados.lista.map(l => l.apelido).filter(a => a !== meu)} />
+            {mostrando.dados.eu && <p className="falta">{quantoFalta(qual, mostrando.dados.eu.faltam)} para você passar o {mostrando.dados.eu.posicao - 1}º lugar.</p>}
+            <Denunciar apelidos={mostrando.dados.lista.map(l => l.apelido).filter(a => a !== meu)} />
           </>
         ) : <Convite qual={qual} periodo={periodo} />)}
       </div>
@@ -135,7 +152,7 @@ function useAberto(estado: Estado) {
  * abaixo da tela, para nada pular sob o dedo. Com o dia vazio, mostra a semana.
  */
 export function RankingGeral() {
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking('geral', periodo);
+  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, anterior, atualizar } = useRanking('geral', periodo);
   const [hojeVago, setHojeVago] = useState(false), [aberta, abrir] = useState(false), linha = useRef<HTMLElement>(null), titulo = useRef<HTMLHeadingElement>(null);
   const [tentou, setTentou] = useState(false), pediu = useRef(false);
   const { dia, faltam, proximo } = useDesafiosDeHoje(), primeiro = estado.fase === 'pronto' ? estado.dados.lista[0] : undefined;
@@ -164,7 +181,7 @@ export function RankingGeral() {
         <p className="regra">{REGRA}</p>
         {hojeVago && <p className="regra">{vago} {jogar}</p>}
       </div>
-      <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
+      <Quadro qual="geral" {...{ estado, anterior, periodo, mudar, atualizar }} />
       <a className="ajuda" href="/ranking/">Ver o ranking de cada jogo</a>
     </section>
   );
@@ -173,7 +190,7 @@ export function RankingGeral() {
 /** Na página de cada jogo: só a lista dele. */
 export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
   const id = jogo.id as Jogo, dia = useSementeDoDia(), ancora = useRef<HTMLDivElement>(null);
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, atualizar } = useRanking(id, periodo), aberto = useAberto(estado);
+  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, anterior, atualizar } = useRanking(id, periodo), aberto = useAberto(estado);
   // Quem vem do jogo pelo "Ver o ranking" chega antes de a lista existir.
   useEffect(() => { if (aberto && window.location.hash === '#ranking') ancora.current?.scrollIntoView(); }, [aberto]);
   // A âncora existe mesmo com o ranking fechado, para o link nunca apontar para o nada.
@@ -189,7 +206,7 @@ export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
           <div className="ranking">
             <h2 id="ranking-do-jogo">Ranking de <span className="destaque-do-titulo">{jogo.nome}</span></h2>
             <MetaDeHoje jogo={id} />
-            <Quadro qual={id} {...{ estado, periodo, mudar, atualizar }} />
+            <Quadro qual={id} {...{ estado, anterior, periodo, mudar, atualizar }} />
             <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>
           </div>
         </section>
@@ -248,11 +265,11 @@ export function RankingCompleto() {
   }, []);
   const mudar = (p: PeriodoDoRanking) => { if (p === periodo) return; escolher(p); history.pushState(history.state, '', `#${p}`); };
   useEffect(() => { document.title = `Ranking geral${periodo === 'hoje' ? '' : `: ${periodos.find(([p]) => p === periodo)![1].toLowerCase()}`} | Jogarena`; }, [periodo]);
-  const { estado, atualizar } = useRanking('geral', periodo);
+  const { estado, anterior, atualizar } = useRanking('geral', periodo);
   if (estado.fase === 'pronto' && !estado.dados.ligado) return <p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p>;
   return (
     <>
-      <Quadro qual="geral" {...{ estado, periodo, mudar, atualizar }} />
+      <Quadro qual="geral" {...{ estado, anterior, periodo, mudar, atualizar }} />
       {estado.fase === 'pronto' && estado.dados.mais && <p>Aparecem os {estado.dados.lista.length} primeiros.</p>}
       {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
