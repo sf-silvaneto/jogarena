@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {canvasMap,color,TAU} from './geometry.js'
+import {canvasMap,color,TAU,resumir} from './geometry.js'
 import {heading,point,rng} from './track.js'
 
 const limestone=color(0xc9bca5), iron=color(0x252a28), cream=color(0xf5eace)
@@ -344,9 +344,10 @@ export function signPaint(){
     ctx.fillRect(-11,-129,22,166)
     ctx.rotate(2.16)
     ctx.fillRect(-8,-181,16,231)
-  })
+  },{manter:true})
   // Keep all the signs in the same 2048-unit UV grid as the sheet grows.
   map.repeat.x=2048/map.image.width
+  resumir(map)
   return new T.MeshStandardMaterial({map,roughness:.57,alphaTest:.48,side:T.DoubleSide})
 }
 

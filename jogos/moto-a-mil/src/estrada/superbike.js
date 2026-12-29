@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {bodywork} from './fairing.js'
-import {canvasMap, TAU, grid} from './geometry.js'
+import {canvasMap, resumir, TAU, grid} from './geometry.js'
 import {rng, bank, camber, surfaceY, roadRelief} from './track.js'
 import {profile,rearProfile,support,tyreDrop} from './tyres.js'
 import {SAG,slip} from './race.js'
@@ -47,7 +47,7 @@ function tireMaps(){
       ctx.ellipse(x,y,length,width,.54*(rnd()-.5),0,TAU);ctx.fill()
       ctx.fillStyle='#b1a49058';ctx.fillRect(x-.7*length,y-width,length,.72)
     }
-  })
+  },{manter:true})
   // The stencil, mould rings and dash of pit paint are part of the
   // carcass. They revolve with the rubber, including during free flight.
   for(const flip of [false,true]){
@@ -69,6 +69,7 @@ function tireMaps(){
     }
     ctx.restore()
   }
+  resumir(map)
   map.wrapS=T.RepeatWrapping
   // Wear polishes a broad arc, but leaves both sidewalls matte.
   const wear=canvasMap(1024,512,(ctx,w,h)=>{

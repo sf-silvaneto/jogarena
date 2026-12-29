@@ -40,7 +40,7 @@
 - **Três forças de rivais:** calmos, firmes e velozes, que são os do original
 - **Volta à pista** depois da queda, um pouco antes da curva
 - **Avisos de curva e de freada**, que podem ser desligados na pausa
-- **Imagens menores no celular** e nitidez que se ajusta ao aparelho
+- **Versão leve no celular**, com imagens e sombras menores e menos estrada montada de uma vez, e nitidez que se ajusta ao aparelho
 - Desafio do dia, ranking, oito conquistas com peças de avatar, missões, tutorial, volume e limite diário
 
 ## Cara da Jogarena
@@ -64,10 +64,12 @@
 
 - **Primeira abertura:** cerca de 20 segundos no computador de teste. Quase tudo é o navegador preparando a imagem.
 - **Cada quadro:** 11 ms no computador de teste.
+- **Memória no celular, medida no computador com tela de celular, durante a corrida:** a página caiu de 1.033 para cerca de 655 MB, e a placa de vídeo, de 2.942 para cerca de 1.020 MB. Bike na Ladeira, medido igual, usa 538 e 962 MB.
 - **Dificuldade, com o piloto automático:** quem dirige bem faz de 7.600 a 8.000; quem está começando, de 3.950 a 5.200; quem só acelera, de 2.000 a 2.700.
 
 ## Pendências
 
+- Confirmar em celular de verdade que a página não fecha mais (#270)
 - Testar em celular de verdade: tempo da primeira carga, fluidez e aquecimento (#7)
 - Ajustar as metas depois que mais gente jogar
 - Conferir o nome no INPI
@@ -86,6 +88,7 @@ Em `jogos/moto-a-mil/src/`:
 | `jogo.css` | As telas e o painel |
 | `estrada/` | O jogo do original: estrada, relevo, vilas, motos, física, rivais, imagem e sons |
 
+- **Memória no celular:** `peso`, em `estrada/arquivos.js`, liga a versão leve. `soltar` e `soltarImagem`, em `estrada/geometry.js`, tiram da memória o que já está na placa. Use só no que ninguém lê depois.
 - **Segurança:** `public/_headers` libera WebAssembly só para este jogo, usado para simplificar as peças das motos. Onde o navegador recusa, o jogo abre com as peças inteiras.
 - **Fotos:** `npm run construir:teste` e depois `fotos-moto-a-mil.mjs`, `artes.mjs`, `trailers.mjs`, `cenas-conquistas.mjs` e `miniaturas.mjs`, em `ferramentas/imagens/`. Precisa de placa de vídeo.
 - **Teste:** `ferramentas/testar/testar-moto-a-mil.mjs`; com números no fim, roda só essas provas. Sem placa de vídeo, ele usa `#sem-cena`, que anda sem desenhar e não existe na versão publicada.
@@ -94,4 +97,5 @@ Em `jogos/moto-a-mil/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-28 | #270 | Bem menos memória no celular, onde a página fechava sozinha |
 | 2026-12-28 | #260 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |

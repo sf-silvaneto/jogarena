@@ -1,7 +1,7 @@
-import {binarios} from './arquivos.js'
+import {binarios,peso} from './arquivos.js'
 import * as T from 'three'
 import {fieldRows,fieldGeometry} from './pasture.js'
-import {grid} from './geometry.js'
+import {grid,soltarImagem} from './geometry.js'
 import {ocean} from './coast.js'
 import {point,width,station,urban,paved,mountain,junctionClearance} from './track.js'
 import {LENGTH,position,roadCoordinates} from './course/survey.js'
@@ -206,7 +206,18 @@ export async function landCover(response){
   const data=new Uint8Array(await new Response(stream).arrayBuffer())
   const w=(columns-1)*4,h=(rows-1)*4
   if(data.length!==w*h*2)throw Error('Incomplete land cover data')
-  const texture=new T.DataTexture(data,w,h,T.RGFormat)
+  // No celular cada celula cobre dezesseis metros: um quarto da memoria.
+  const passo=peso.leve?2:1,u=w/passo,v=h/passo
+  let pontos=data
+  if(passo>1){
+    pontos=new Uint8Array(u*v*2)
+    for(let y=0,k=0;y<v;y++)for(let x=0;x<u;x++)for(let c=0;c<2;c++,k++){
+      const a=2*(2*y*w+2*x)+c
+      pontos[k]=(data[a]+data[a+2]+data[a+2*w]+data[a+2*w+2]+2)>>2
+    }
+  }
+  const texture=new T.DataTexture(pontos,u,v,T.RGFormat)
+  soltarImagem(texture)
   texture.generateMipmaps=true
   texture.minFilter=T.LinearMipmapLinearFilter
   texture.magFilter=T.LinearFilter

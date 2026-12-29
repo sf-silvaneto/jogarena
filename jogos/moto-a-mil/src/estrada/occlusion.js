@@ -50,12 +50,14 @@ export async function bakeOcclusion(renderer,object) {
   g.setIndex(new T.BufferAttribute(indices,1))
   g.computeBoundingSphere()
   const {center,radius}=g.boundingSphere
-  const depth=new T.WebGLRenderTarget(1536,1536,{depthTexture:new T.DepthTexture(1536,1536)})
+  // No celular a luz de cada moto sai em menos pixels e menos amostras: a abertura fica bem mais curta.
+  const lado=peso.leve?768:1536
+  const depth=new T.WebGLRenderTarget(lado,lado,{depthTexture:new T.DepthTexture(lado,lado)})
   const shadow=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:false}))
   const camera=new T.OrthographicCamera(-radius,radius,radius,-radius,0,4*radius)
   const w=1024,h=Math.ceil(count/w)
   const atlas=new T.WebGLRenderTarget(w,h,{depthBuffer:false})
-  const samples=64
+  const samples=peso.leve?24:64
   const dir=new T.Vector3()
   const points=new T.BufferGeometry()
   points.setAttribute('position',positions)

@@ -61,8 +61,8 @@ async function comecar() {
   const calmo = menosMovimento(), toque = matchMedia('(hover:none) and (pointer:coarse)').matches;
   let dicas = ler(`${ID}.dicas`) !== 'nao', mapa = ler(`${ID}.mapa`) !== 'nao', mudo = comecaMudo();
   // Celular, e computador que ja penou aqui, abrem com imagens menores, sombra menor e reflexos menores.
-  peso.semCena = SEM_CENA; peso.semPlaca = placaDoProcessador(); peso.leve = TESTE && HASH.has('leve') || peso.semPlaca || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque);
-  const CHEIA = () => Math.min(devicePixelRatio || 1, peso.leve ? 1.5 : 2); peso.escala = CHEIA() * NIVEIS[peso.leve ? 1 : 0]!;
+  peso.semCena = SEM_CENA; peso.semPlaca = placaDoProcessador(); peso.leve = TESTE && HASH.has('leve') || peso.semPlaca || (ler(`${ID}.leve`) ? ler(`${ID}.leve`) === 'sim' : toque); peso.minima = toque && peso.leve;
+  const CHEIA = () => Math.min(devicePixelRatio || 1, peso.leve ? 1.25 : 2); peso.escala = CHEIA() * NIVEIS[peso.leve ? 1 : 0]!;
   const tela = $<HTMLCanvasElement>('cena');
   // --- carga: imagens, estrada em volta da largada e um quadro de cada parte, para nada engasgar no meio da corrida
   const contar = (k: number) => { $('carga').style.setProperty('--ready', String(Math.max(.05, k))); const p = $('carga').querySelector('.c-parte'); if (p) p.textContent = `${Math.round(k * 100)}%`; };
@@ -93,7 +93,7 @@ async function comecar() {
   }
   function pintar(quadro: any, aquece = false) { cena.aim(quadro); if (SEM_CENA) return; const contatos = motos(quadro, camera); estrada(quadro, contatos, aquece); poeira(quadro, camera, aquece); bichos(quadro); cena.render(quadro); }
   // Aquece os quadros da largada para nada engasgar na primeira volta. Na placa do processador, cada quadro levaria segundos: pula.
-  if (!peso.semPlaca) { const v: any = newRace(), leva = v.rivals.map((b: any) => b.s - v.player.s); v.time = -1; let folga = .5 * renderer.domElement.height * camera.projectionMatrix.elements[5] / 50, k = .84; for (const s of [548, 321, 156, 17, 0]) { v.player.s = s; v.rivals.forEach((b: any, i: number) => { b.s = s + folga + leva[i]; }); pintar(v, true); folga = 0; await respiro(k += .03); } }
+  if (!peso.semPlaca) { const v: any = newRace(), leva = v.rivals.map((b: any) => b.s - v.player.s); v.time = -1; let folga = .5 * renderer.domElement.height * camera.projectionMatrix.elements[5] / 50, k = .84; for (const s of peso.leve ? [0] : [548, 321, 156, 17, 0]) { v.player.s = s; v.rivals.forEach((b: any, i: number) => { b.s = s + folga + leva[i]; }); pintar(v, true); folga = 0; await respiro(k += .03); } }
   /** Troca de corrida. Se a estrada ainda nao foi montada em volta da nova largada, espera sem travar a tela. */
   async function montar(p: Plano) { const n = ++preparando; atual = p; partida = new Partida(p); partida.antes = lembrar; parou = 0; lembrar(); const espera = prepare(partida.de); if (espera) { $('tela').classList.add('preparando'); await espera; if (n !== preparando) return false; $('tela').classList.remove('preparando'); } preparando = 0; return true; }
   await montar(atual); await respiro(.99);
