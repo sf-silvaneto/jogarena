@@ -124,11 +124,11 @@ async function controle() {
   await apertar(9); exigir((await estado(p)).pausado, 'Start nao pausa'); await passar(p, .6); await apertar(1); exigir(!(await estado(p)).pausado, 'B nao volta da pausa');
   await p.evaluate(() => { __pad = false; }); await passar(p, .1); exigir((await estado(p)).pausado && await p.isVisible('#sem-controle'), 'desconectar o controle nao pausou'); await fim(); console.log('ok  resgate-no-temporal: controle');
 }
-async function aviso() { // a placa urgente avisa com palavra, alem do contorno: Corre! no bote e Cheio! no farol
+async function aviso() { // so desenha quando ha urgencia, porque desenhar o mar sem placa de video e lento; a placa urgente avisa com palavra, alem do contorno: Corre! no bote e Cheio! no farol
   const { p, fim } = await abrir({ width: 900, height: 600 }, false); await p.click('#jogar');
-  const vistos = await p.evaluate(() => { const v = new Set(); for (let i = 0; i < 1500 && !(v.has('Corre!') && v.has('Cheio!')); i++) { __mar.avancar(.1); __mar.desenhar(0); if (__mar.estado().fase !== 'jogo') break; for (const q of document.querySelectorAll('.placa.urgente')) { const em = q.querySelector('em'), t = em?.textContent; if (t && getComputedStyle(em).display !== 'none' && (q.classList.contains('farol') ? t === 'Cheio!' : t === 'Corre!')) v.add(t); } if (!v.has('Cheio!')) __mar.robo(.1); } return [...v]; });
+  const vistos = await p.evaluate(() => { const v = new Set(); let desenhos = 0; for (let i = 0; i < 1500 && !(v.has('Corre!') && v.has('Cheio!')); i++) { __mar.avancar(.1); if (__mar.estado().fase !== 'jogo') break; const cheio = __mar.estado().aBordo === 4, corre = __mar.botes().some(b => b.resta < 15); if (!(cheio && !v.has('Cheio!') || corre && !v.has('Corre!') && i % 5 === 0)) { if (!v.has('Cheio!')) __mar.robo(.1); continue; } desenhos++; __mar.desenhar(0); for (const q of document.querySelectorAll('.placa.urgente')) { const em = q.querySelector('em'), t = em?.textContent; if (t && getComputedStyle(em).display !== 'none' && (q.classList.contains('farol') ? t === 'Cheio!' : t === 'Corre!')) v.add(t); } if (!v.has('Cheio!')) __mar.robo(.1); } return [...v, desenhos]; });
   exigir(vistos.includes('Corre!') && vistos.includes('Cheio!'), 'a placa urgente nao mostra a palavra: ' + vistos);
-  await fim(); console.log('ok  resgate-no-temporal: placa urgente avisa com palavra');
+  await fim(); console.log(`ok  resgate-no-temporal: placa urgente avisa com palavra (${vistos.at(-1)} desenhos)`);
 }
 { // O caminho dito em texto: rumo 0 aponta para o norte (-z), e o leste (+x) fica a direita.
   const b = (x, z, gente = 1) => ({ x, z, gente }), diz = (botes, aBordo, rumo = 0) => { const p = paraOnde({ botes, aBordo }, 0, 100, rumo); return p && `${p.alvo}, ${p.lado}, ${p.metros}`; };
