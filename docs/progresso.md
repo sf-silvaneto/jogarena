@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #286 | Em [Desenhe e Corra](jogos/desenhe-e-corra.md), a tecla H avisa quando muda o placar, e o placar escondido volta na visita seguinte |
 | 2026-12-29 | #284 | O F11 apertado em um jogo liga a tela cheia do próprio jogo, e a chave Tela cheia da pausa desliga. No Chrome e no Edge, o Esc abre a pausa sem sair da tela cheia |
 | 2026-12-29 | #282 | Em [Desenhe e Corra](jogos/desenhe-e-corra.md), mudar o volume passou a valer também com o carro andando; os outros 20 jogos foram conferidos e estavam certos. Em todos, a chave Tela cheia da pausa aparece ligada quando a tela cheia veio do teclado (F11), com o aviso de como sair |
 | 2026-12-28 | #279 | [Moto a Mil](jogos/moto-a-mil.md) bem mais nítido no celular: o dobro de pontos na tela, bordas suaves e asfalto, muros e grama com mais detalhe. Em todos os jogos, o aparelho guarda os arquivos e a segunda visita não os confere de novo |

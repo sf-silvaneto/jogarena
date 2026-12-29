@@ -22,9 +22,9 @@ export function tierFor(gpu: string, coarse: boolean): Quality {
 }
 
 export interface Prefs { quality?: Quality; gpu?: string; /** Best speed ever measured, see phoneSpeed(). */ speed?: number; camera?: CameraMode; hud?: HudMode }
-const KEY = 'desenhe-e-corra.imagem', QS = ['low', 'medium', 'high'], CAMS = ['chase', 'tcam', 'cockpit', 'tv'], HUDS = ['full', 'minimal', 'off'];
+const KEY = 'desenhe-e-corra.imagem', QS = ['low', 'medium', 'high'], CAMS = ['chase', 'tcam', 'cockpit', 'tv'], HUDS = ['full', 'minimal'];
 export function readPrefs(): Prefs {
-  try { const j = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; return { quality: QS.includes(j.quality) ? j.quality : undefined, gpu: typeof j.gpu === 'string' ? j.gpu : undefined, speed: Number.isFinite(j.speed) ? j.speed : undefined, camera: CAMS.includes(j.camera) ? j.camera : undefined, hud: HUDS.includes(j.hud) ? j.hud : undefined }; } catch { return {}; }
+  try { const j = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; return { quality: QS.includes(j.quality) ? j.quality : undefined, gpu: typeof j.gpu === 'string' ? j.gpu : undefined, speed: Number.isFinite(j.speed) ? j.speed : undefined, camera: CAMS.includes(j.camera) ? j.camera : undefined, hud: HUDS.includes(j.hud) ? j.hud : undefined /* escondido vale so nesta visita: quem apertou H sem querer nao fica sem placar */ }; } catch { return {}; }
 }
 export function writePrefs(p: Prefs) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode */ } }
 
