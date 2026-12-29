@@ -42,6 +42,7 @@ export function gerar(js: string, css: string[], fontes: string[]): { arquivo: s
 <meta name="description" content="${esc(p.descricao)}">
 <meta name="theme-color" content="#1c0b28">
 <script src="/tema.js"></script>
+<script src="/estado.js"></script>
 <script src="/aviso.js"></script>
 ${p.pessoal ? '<meta name="robots" content="noindex">\n' : ''}${p.endereco ? `<link rel="canonical" href="${SITE}${p.endereco}">
 <meta property="og:site_name" content="Jogarena">

@@ -62,5 +62,6 @@ Comece por `docs/contexto.md`, o resumo do projeto. O índice de tudo é `docs/R
 - Jogo, código ou arte de terceiros só entra com licença conferida e aviso em `public/licencas.txt`. O aviso do Cinderwatch e o do three.js não podem sair.
 - Os jogos de surfe e ladeira usados como referência não têm licença: só a ideia pode ser aproveitada.
 - Sem chat, sem caixa de recompensa, sem prêmio em dinheiro e com o mínimo de dados pessoais, porque menores de idade vão jogar.
-- Nunca versione senhas ou tokens.
+- Tela do portal que lista jogos ou conquistas usa `useProntos()` e `useConquistas()` (`site/src/ajustes.ts`), para respeitar o que o dono desligou no painel (`docs/sistema/painel.md`).
+- Nunca versione senhas ou tokens. O e-mail do dono também fica só na Cloudflare (`DONO_EMAIL`).
 - Ao concluir uma tarefa, atualize `docs/progresso.md` e `docs/etapas.md`; se mexeu em um jogo, a ficha em `docs/jogos/`; se mudou recurso ou serviço, também `docs/contexto.md`; se houve uma escolha, registre em `docs/decisoes.md`.

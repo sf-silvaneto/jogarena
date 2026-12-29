@@ -1,10 +1,11 @@
 // O alto e o fim da página de cada jogo. Os jogos e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
 import { useState } from 'react';
 import type { Jogo } from '../../jogos/cadastro';
+import { useProntos } from './ajustes';
 import { AntesDeJogar } from './Conforto';
 import { useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio } from './hoje';
-import { prontos, tamanhosDaArte, type JogoPronto } from './jogos';
+import { tamanhosDaArte, type JogoPronto } from './jogos';
 import { MetaEmCores } from './MetaDeHoje';
 import { Topo } from './Moldura';
 import { Recorde } from './Recorde';
@@ -12,7 +13,7 @@ import { Jeito, Peso, Selos } from './Selos';
 
 /** No celular, o jogo que só abre no computador oferece um parecido e leva o endereço para o outro aparelho. */
 export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
-  const [recado, setRecado] = useState(''), noCelular = prontos.filter(j => j.onde.celular), parecido = noCelular.find(j => j.categoria === jogo.categoria) ?? noCelular[0];
+  const [recado, setRecado] = useState(''), noCelular = useProntos().filter(j => j.onde.celular), parecido = noCelular.find(j => j.categoria === jogo.categoria) ?? noCelular[0];
   if (jogo.onde.celular) return null;
   const copiar = async () => {
     const endereco = location.origin + jogo.detalhes;

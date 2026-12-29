@@ -12,7 +12,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Jogos | Vinte e um no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
-| Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas, conforme [ranking.md](sistema/ranking.md) |
+| Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas no [painel](sistema/painel.md) |
 | Login com Google | Aberto e opcional desde 2026-12-26 | Revisão jurídica recomendada (#6), por causa das contas de menores |
 | Divulgação | Não começou | Depende dos itens acima |
 
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #317 | [Painel do dono](sistema/painel.md), que só abre para a conta Google dele: denúncias, manutenção, aviso no alto do site, ligar e desligar jogos (com carta, conquistas e ranking), conferir resultados, cuidar de apelidos, dar cartas de presente e ver números. No ranking, qualquer pessoa denuncia um apelido com um botão, sem e-mail |
 | 2026-12-29 | #316 | Dá para recuperar um bicho perdido por dia: o primeiro desafio vencido dá o bicho do dia, e o segundo, um que ficou para trás. Saíram os botões "Guardar uma cópia" e "Abrir uma cópia" de [Vida na Ilha](jogos/vida-na-ilha.md) e "Copiar reserva que não vence" de Meu progresso: a conta e o código já levam tudo |
 | 2026-12-29 | #314 | Meu progresso ficou mais simples: quem joga sozinho não vê mais nada sobre perfis. No fim da página, "Mais alguém joga neste aparelho?" abre a parte de criar outro. Com dois ou mais, tudo continua como antes, e o topo da página ganha um atalho para trocar |
 | 2026-12-29 | #312 | A ilha de [Vida na Ilha](jogos/vida-na-ilha.md) e a vida de pescador de [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) ficam salvas na conta de quem entra com Google e vão no código de 6 letras. Se os dois aparelhos mudaram, o site pergunta qual fica. A página diz de que perfil é o código. A página da ilha diz como ganhar moedas e os preços, e a de [Samurai Saltador](jogos/samurai-saltador.md), como são a ventania e o bambu rachado |

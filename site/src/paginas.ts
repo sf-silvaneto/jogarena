@@ -26,6 +26,7 @@ import { Inicio } from './paginas/Inicio';
 import { ResgateNoTemporal } from './paginas/ResgateNoTemporal';
 import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { DriftNaSerra } from './paginas/DriftNaSerra';
+import { Painel } from './paginas/Painel';
 import { Privacidade } from './paginas/Privacidade';
 import { Progresso } from './paginas/Progresso';
 import { Ranking } from './paginas/Ranking';
@@ -91,6 +92,9 @@ export const paginas: Record<string, Pagina> = {
     Componente: Progresso, arquivo: 'progresso/index.html', endereco: '/progresso/', pessoal: true, ...capaDoSite,
     titulo: 'Meu progresso | Jogarena',
     descricao: 'Seus recordes e cartas na Jogarena, e como levar tudo para outro aparelho.',
+  },
+  painel: {
+    Componente: Painel, arquivo: 'painel/index.html', titulo: 'Painel | Jogarena', descricao: 'Página de quem cuida da Jogarena.',
   },
   sobre: {
     Componente: Sobre, arquivo: 'sobre/index.html', endereco: '/sobre/', ...capaDoSite,

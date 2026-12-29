@@ -5,12 +5,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
 import { desafioDe, BICHOS, type Jogo } from '../../jogos/comum/album';
 import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
+import { useProntos } from './ajustes';
 import { useArrastarFileira, useArrastarParaPassar } from './arrastar';
 import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { AvisoDeFavorito, Coracao, useDeslizar } from './Favoritos';
 import { useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
-import { abrirDesafio, conviteDe, porNoAlto, provas, useDesafiosDeHoje } from './hoje';
+import { abrirDesafio, conviteDe, porNoAlto, useDesafiosDeHoje } from './hoje';
 import { lugarDoFavorito, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaCurta, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Recorde } from './Recorde';
@@ -109,9 +110,10 @@ function Escolha({ jogo, dia, ligada, escolher }: { jogo: JogoPronto; dia: numbe
 }
 
 export function Palco() {
+  const provas = useProntos();
   const { toque, dia, faltam, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), favoritos = useFavoritos(), palco = useRef<HTMLElement>(null), tira = useRef<HTMLUListElement>(null);
   // Começa pelo favorito que ainda falta vencer; sem favorito, pelo próximo desafio.
-  const jogo = escolhido ?? faltam.find(j => naFrente.includes(j.id)) ?? proximo, capa = capaDe(jogo);
+  const jogo = (escolhido && provas.includes(escolhido) ? escolhido : null) ?? faltam.find(j => naFrente.includes(j.id)) ?? proximo, capa = capaDe(jogo);
   // O favorito vem primeiro, e o que não abre neste aparelho, por último: na tela e para quem usa teclado ou leitor.
   const peso = (j: JogoPronto) => (toque && !j.onde.celular ? 100 : 0) + lugarDoFavorito(favoritos, j.id);
   const elenco = [...provas].sort((a, b) => peso(a) - peso(b));

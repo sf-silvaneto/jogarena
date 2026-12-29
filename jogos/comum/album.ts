@@ -370,6 +370,18 @@ export function conferirRecordes(): boolean {
   if (novas.length) salvar(g)
   return novas.length > 0
 }
+/** Cartas dadas pelo dono, no painel. O bicho entra tambem no mes de hoje. Ganhar de novo o que ja tem nao muda nada. */
+export function receberPresentes(ids: string[]): void {
+  const g = carregar(), dia = diaDeHoje(), { chave, tamanho } = dataDe(dia)
+  for (const id of ids) {
+    const i = BICHOS.findIndex(b => b.id === id)
+    if (i < 0 && !CONQUISTAS.some(c => c.id === id)) continue
+    g.cartas[id] ??= dia
+    if (i >= 0 && i < tamanho) g.meses[chave] = (g.meses[chave] ?? 0) | 1 << i
+  }
+  conquistar(g, dia, {})
+  salvar(g)
+}
 /** Para o "Continue jogando" da pagina inicial. */
 export const comecou = (jogo: Jogo): void => gravar('jogarena.ultimo', jogo)
 

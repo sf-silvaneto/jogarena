@@ -1,13 +1,13 @@
 import { Realce } from './Realce';
 import { useEffect, useState } from 'react';
 import type { Periodo, RespostaJogadas } from '../../servidor/jogadas';
-import { prontos, type JogoPronto } from './jogos';
+import { useProntos } from './ajustes';
 
 const periodos: [Periodo, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano'], ['tudo', 'Desde o começo']];
-const porId = new Map<string, JogoPronto>(prontos.map(j => [j.id, j]));
 
 /** Some por inteiro com o banco desligado, sem internet ou antes da primeira partida. */
 export function MaisJogados() {
+  const prontos = useProntos();
   const [dados, setDados] = useState<RespostaJogadas | null>(null);
   const [periodo, setPeriodo] = useState<Periodo>('semana');
   useEffect(() => {
@@ -28,7 +28,7 @@ export function MaisJogados() {
   if (!dados?.ligado || !dados.periodos.tudo.length) return null;
   // Só os dez mais jogados.
   const lista = dados.periodos[periodo].flatMap(({ jogo, vezes }) => {
-    const j = porId.get(jogo);
+    const j = prontos.find(p => p.id === jogo);
     return j ? [{ j, vezes }] : [];
   }).slice(0, 10);
   return (

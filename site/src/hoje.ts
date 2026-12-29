@@ -1,6 +1,7 @@
 // O desafio de hoje visto deste aparelho: o que falta vencer e para onde vai cada botão "Jogar".
 import { conviteDaPartida, conviteDoFogo, desafioDe, type Jogo } from '../../jogos/comum/album';
 import { useSyncExternalStore } from 'react';
+import { useAjustes, useProntos } from './ajustes';
 import { useSoToque } from './aparelho';
 import { linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { useAlbum } from './guardados';
@@ -16,7 +17,7 @@ export const useNoAlto = () => useSyncExternalStore(f => { ouvintes.add(f); retu
 
 /** Só conta o que dá para jogar neste aparelho: no celular, ninguém pode vencer o que não abre. */
 export function useDesafiosDeHoje() {
-  const toque = useSoToque(), dia = useSementeDoDia(), album = useAlbum(), venceuHoje = album.hoje.dia === dia ? album.hoje.jogos : [];
+  const toque = useSoToque(), provas = useProntos(), dia = useSementeDoDia(), album = useAlbum(), venceuHoje = album.hoje.dia === dia ? album.hoje.jogos : [];
   const abrem = provas.filter(j => j.onde.celular || !toque), faltam = abrem.filter(j => !venceuHoje.includes(j.id));
   return { toque, dia, album, faltam, /** O próximo a vencer; com todos vencidos, o primeiro que abre aqui. */ proximo: faltam[0] ?? abrem[0]! };
 }
@@ -26,9 +27,9 @@ export const conviteDe = (id: Jogo, feito: number, dia: number) => id === 'defen
 
 /** A vitória de hoje que mais passou da meta, para o convite do fim da página. Nulo se o resultado ficou em outro aparelho. */
 export function useMelhorVitoria(): { jogo: JogoPronto; valor: number; convite: string } | null {
-  const dia = useSementeDoDia(), feitos = provas.map(j => useGuardado(`${j.id}.desafio`).split(':').map(Number)); // provas é fixa: sempre os mesmos hooks
+  const dia = useSementeDoDia(), { fora } = useAjustes(), feitos = provas.map(j => useGuardado(`${j.id}.desafio`).split(':').map(Number)); // provas é fixa: sempre os mesmos hooks
   if (dia === null) return null;
-  const [melhor] = provas.map((jogo, i) => { const [d, valor = 0] = feitos[i]!; return { jogo, valor, vezes: d === dia ? valor / desafioDe(jogo.id as Jogo, dia).meta : 0 }; }).filter(v => v.vezes >= 1).sort((a, b) => b.vezes - a.vezes);
+  const [melhor] = provas.map((jogo, i) => { const [d, valor = 0] = feitos[i]!; return { jogo, valor, vezes: d === dia ? valor / desafioDe(jogo.id as Jogo, dia).meta : 0 }; }).filter(v => v.vezes >= 1 && !fora.includes(v.jogo.id)).sort((a, b) => b.vezes - a.vezes);
   return melhor ? { ...melhor, convite: conviteDe(melhor.jogo.id as Jogo, melhor.valor, dia) } : null;
 }
 

@@ -8,6 +8,8 @@ import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desa
 import { abrirDesafio, useDesafiosDeHoje } from './hoje';
 import { MetaDeHoje } from './MetaDeHoje';
 import { prontos, type JogoPronto } from './jogos';
+import { useProntos } from './ajustes';
+import { Denunciar } from './Denunciar';
 
 type Qual = 'geral' | Jogo;
 type Estado = { fase: 'carregando' } | { fase: 'falhou' } | { fase: 'pronto'; dados: RespostaRanking };
@@ -107,6 +109,7 @@ function Quadro({ qual, estado, periodo, mudar, atualizar }: { qual: Qual; estad
               {estado.dados.eu && <LinhaDoPlacar qual={qual} linha={estado.dados.eu} eu fora />}
             </ol>
             {estado.dados.eu && <p className="falta">{quantoFalta(qual, estado.dados.eu.faltam)} para você passar o {estado.dados.eu.posicao - 1}º lugar.</p>}
+            <Denunciar apelidos={estado.dados.lista.map(l => l.apelido).filter(a => a !== meu)} />
           </>
         ) : <Convite qual={qual} periodo={periodo} />)}
       </div>
@@ -216,6 +219,7 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
 }
 
 export function RankingCompleto() {
+  const noAr = useProntos();
   const [periodo, escolher] = useState<PeriodoDoRanking>('hoje');
   // O período fica no endereço, para recarregar ou mandar o link sem voltar para hoje.
   // Cada troca entra no histórico, e o Voltar do navegador passa por elas antes de sair da página.
@@ -236,7 +240,7 @@ export function RankingCompleto() {
       {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
       <SairDoRanking aoSair={atualizar} />
       <h2><Realce texto="Ranking *de cada jogo*" /></h2>
-      <ul>{prontos.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
+      <ul>{noAr.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
     </>
   );
 }

@@ -72,6 +72,16 @@ const tabelas = [
     `UPDATE OR IGNORE ${tabela} SET ${coluna} = CASE ${coluna} WHEN 'brasa' THEN 'defenda-o-fogo' WHEN 'poeira' THEN 'drift-na-serra' WHEN 'cerejeira' THEN 'drift-no-lago' ELSE 'resgate-no-temporal' END WHERE ${coluna} IN ('brasa', 'poeira', 'cerejeira', 'mar-bravo')`),
   `UPDATE contas SET progresso = replace(replace(replace(replace(replace(progresso, '"brasa', '"defenda-o-fogo'), '"poeira', '"drift-na-serra'), '"cerejeira', '"drift-no-lago'), '"mar-bravo', '"resgate-no-temporal'), '"mar-', '"resgate-no-temporal-')
     WHERE progresso LIKE '%"brasa%' OR progresso LIKE '%"poeira%' OR progresso LIKE '%"cerejeira%' OR progresso LIKE '%"mar-%'`,
+  // O painel do dono: como o site está, quem está dentro, denúncias por apelido e motivo, nomes que não podem voltar e presentes ("jogador" vazio é para todos).
+  `CREATE TABLE IF NOT EXISTS ajustes (chave TEXT PRIMARY KEY, valor TEXT NOT NULL) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS sessoes_do_painel (chave TEXT PRIMARY KEY, validade INTEGER NOT NULL) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS denuncias (
+    jogador TEXT NOT NULL, motivo TEXT NOT NULL CHECK (motivo IN ('ofensa', 'dados', 'pontos')), apelido TEXT NOT NULL, vezes INTEGER NOT NULL, desde INTEGER NOT NULL, PRIMARY KEY (jogador, motivo)
+  ) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS barrados (nome TEXT PRIMARY KEY) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS presentes (id TEXT PRIMARY KEY, jogador TEXT NOT NULL, carta TEXT NOT NULL, recado TEXT NOT NULL, quando INTEGER NOT NULL) WITHOUT ROWID`,
+  `CREATE INDEX IF NOT EXISTS presentes_quando ON presentes (quando)`,
+  `CREATE INDEX IF NOT EXISTS resultados_suspeitos ON resultados (dia) WHERE situacao = 'suspeita'`,
   // Contagem por conexão. A chave é embaralhada com o sal do dia, que é apagado no dia seguinte.
   `CREATE TABLE IF NOT EXISTS sais (dia INTEGER PRIMARY KEY, sal TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS limites (

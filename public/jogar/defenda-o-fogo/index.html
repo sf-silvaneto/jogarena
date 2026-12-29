@@ -3,6 +3,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script src="/estado.js"></script>
 <title>Defenda o Fogo: torres contra monstros | Jogarena</title>
 <meta name="description" content="Defenda o Fogo é um jogo grátis de defesa de torre em 3D, direto no navegador. Construa torres, segure as ondas de monstros e não deixe o fogo apagar.">
 <meta name="theme-color" content="#020308">
@@ -4058,6 +4059,18 @@ function conferirRecordes()          {
   if (novas.length) salvar(g)
   return novas.length > 0
 }
+/** Cartas dadas pelo dono, no painel. O bicho entra tambem no mes de hoje. Ganhar de novo o que ja tem nao muda nada. */
+function receberPresentes(ids          )       {
+  const g = carregar(), dia = diaDeHoje(), { chave, tamanho } = dataDe(dia)
+  for (const id of ids) {
+    const i = BICHOS.findIndex(b => b.id === id)
+    if (i < 0 && !CONQUISTAS.some(c => c.id === id)) continue
+    g.cartas[id] ??= dia
+    if (i >= 0 && i < tamanho) g.meses[chave] = (g.meses[chave] ?? 0) | 1 << i
+  }
+  conquistar(g, dia, {})
+  salvar(g)
+}
 /** Para o "Continue jogando" da pagina inicial. */
 const comecou = (jogo      )       => gravar('jogarena.ultimo', jogo)
 
@@ -4069,7 +4082,7 @@ function fraseDoResultado(jogo      , r           )         {
   return partes.join(' ')
 }
 
-return { diaDeHoje, BICHOS, NIVEIS, APOSENTADAS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, BICHOS_POR_DIA, vencidosNoDia, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, colorir, metaDaPartida, conviteDoFogo, conviteDaPartida, conviteDoRanking, abrirGuardado, andamento, maisPerto, registrar, conferirRecordes, comecou, fraseDoResultado };
+return { diaDeHoje, BICHOS, NIVEIS, APOSENTADAS, CONQUISTAS, dataDe, cartaDoDia, temNoMes, contarMes, vezes, brilho, BICHOS_POR_DIA, vencidosNoDia, proximaCarta, cartasDeHoje, desafioDe, lerValor, cartaNoConvite, colorir, metaDaPartida, conviteDoFogo, conviteDaPartida, conviteDoRanking, abrirGuardado, andamento, maisPerto, registrar, conferirRecordes, receberPresentes, comecou, fraseDoResultado };
 })();
 // As estrelas do dia e as missoes da partida livre: jogos/comum/missoes.ts.
 const MISSOES = (() => {
