@@ -649,6 +649,10 @@ details p+p{margin-top:10px}
 .pagina{display:grid;gap:clamp(16px,2vw,24px);padding-top:clamp(12px,2vw,24px)}
 .progresso,.cartas{padding-top:clamp(12px,2vw,24px)}
 .progresso .numeros{margin-top:clamp(16px,2vw,24px)}
+/* Meu progresso: a barra de atalhos no alto, âncoras de 44 px */
+.atalhos-do-progresso{margin-top:16px}
+.atalhos-do-progresso ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.atalhos-do-progresso a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--linha);border-radius:12px;background:var(--folha);font-weight:600;text-decoration:none}
 .pagina .texto{max-width:none;margin:0;padding:clamp(20px,2.8vw,36px)}
 .pagina .texto>:first-child{margin-top:0}
 .dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:inherit}

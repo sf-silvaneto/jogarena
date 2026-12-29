@@ -34,17 +34,28 @@ function descrever(p: Dados): string {
   return partes.join('; ');
 }
 
-function Resumo({ p }: { p: Dados | null }) {
-  const jogar = useJogar(), prontos = useProntos(), conquistas = useConquistas(), { fora } = useAjustes(), total = BICHOS.length + conquistas.length;
+/** Os três números e as saídas, logo no alto: o que a pessoa vem ver primeiro. */
+function Numeros({ p, aoSair }: { p: Dados | null; aoSair: () => void }) {
+  const conquistas = useConquistas(), { fora } = useAjustes(), temConta = useTemConta();
+  // O total desconta as conquistas dos jogos que o dono desligou, como as cartas contadas abaixo já fazem.
+  const total = BICHOS.length + conquistas.filter(c => !c.jogo || !fora.includes(c.jogo)).length;
   const dia = useSementeDoDia(), cartas = p ? Object.keys(p.cartas).filter(c => !fora.some(j => c.startsWith(`${j}-`))).length : 0, data = dia === null ? null : dataDe(dia), doMes = p && data ? contarMes(p.meses[data.chave] ?? 0, data.tamanho) : 0;
   return (
-    <>
+    <section className="resumo-do-progresso" id="resumo" aria-label="Resumo">
       <dl className="numeros">
         <div><dt>Cartas</dt><dd>{cartas}<small> de {total}</small></dd></div>
         <div><dt>Desafios vencidos</dt><dd>{p?.vencidos ?? 0}</dd></div>
         <div><dt>Bichos no mês</dt><dd>{doMes}<small> de {data?.tamanho ?? 31}</small></dd></div>
       </dl>
-      <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a></p>
+      <p className="acoes"><a href="/cartas/">Ver minhas cartas</a><a href="/tempo/">Ver o tempo de jogo</a>{temConta && <a href="#conta" onClick={aoSair}>Sair</a>}</p>
+    </section>
+  );
+}
+
+function Resumo({ p }: { p: Dados | null }) {
+  const jogar = useJogar(), prontos = useProntos();
+  return (
+    <>
       <h2><Realce texto="Próximas *conquistas*" /></h2>
       <MaisPerto />
       <h2><Realce texto="*Recordes*" /></h2>
@@ -72,9 +83,11 @@ const avisos: Record<Situacao, string> = {
 };
 const chegadas: Record<string, string> = { nao: 'Você voltou sem entrar. Nada mudou.', erro: 'Não deu para entrar com o Google. Tente de novo.' };
 
-function Conta() {
+function Conta({ pedirSaida }: { pedirSaida: number }) {
   const [conta, setConta] = useConta(), [situacao, setSituacao] = useState<Situacao>('parado'), [recado, setRecado] = useState(''), [passo, setPasso] = useState<'' | 'sair' | 'apagar'>(''), [emprestado, setEmprestado] = useState(false);
   const entrou = conta?.entrou ?? false;
+  // O "Sair" do resumo abre aqui a pergunta se o aparelho é seu ou de outra pessoa.
+  useEffect(() => { if (pedirSaida > 0 && entrou) { setRecado(''); setPasso('sair'); } }, [pedirSaida, entrou]);
   useEffect(() => {
     const veio = /entrou=(\w+)/.exec(location.hash)?.[1];
     if (!veio) return;
@@ -305,14 +318,19 @@ function Apagar({ aoApagarConta }: { aoApagarConta: () => void }) {
 }
 
 export function Progresso() {
-  const p = useProgresso(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, [vez, setVez] = useState(0);
+  const p = useProgresso(), nome = useGuardado('jogarena.nome'), varios = useOutros().length > 0, temConta = useTemConta(), [vez, setVez] = useState(0), [querSair, setQuerSair] = useState(0);
   useEffect(() => { if (conferirRecordes()) window.dispatchEvent(new Event('jogarena:guardado')); }, []);
+  const atalhos: [string, string][] = [['#resumo', 'Resumo'], ['#avatar', 'Avatar e apelido'], ...(temConta ? [['#conta', 'Conta'] as [string, string]] : []), ['#codigo', 'Código'], ['#mundos', 'Ilha e pescaria'], ['#apagar', 'Apagar'], ['#perfis', 'Perfis']];
   return (
     <Moldura atual="progresso">
       <main className="faixa progresso" id="conteudo" tabIndex={-1}>
         <Cabeca titulo="Meu progresso" texto={nome ? <>Oi, <span translate="no">{nome}</span>! Aqui ficam seu avatar, seus recordes e suas cartas.{varios && <> Não é você? <a href="#perfis">Troque de perfil</a>.</>}</> : 'Aqui ficam seu avatar, seus recordes e suas cartas.'} arte={<MeuAvatar tamanho={150} />} />
+        <nav className="atalhos-do-progresso" aria-label="Atalhos desta página">
+          <ul role="list">{atalhos.map(([href, texto]) => <li key={href}><a href={href}>{texto}</a></li>)}</ul>
+        </nav>
+        <Numeros p={p} aoSair={() => setQuerSair(n => n + 1)} />
         <EditorAvatar />
-        <Conta key={vez} />
+        <Conta key={vez} pedirSaida={querSair} />
         <Resumo p={p} />
         <Conforto />
         <Codigo p={p} />
