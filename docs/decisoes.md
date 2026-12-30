@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: uma lista só de jogos na página inicial (#331)
+- **Decisão:** a fileira de miniaturas do palco sai. O palco troca de jogo pelas setas, pelo arrasto ou pelo controle, e leva à lista completa, "Escolha seu jogo", a única da página. Substitui a parte da #204 que mantinha os jogos nos dois lugares.
+- **Motivo:** os mesmos vinte e um jogos apareciam duas vezes, e quem usa teclado ou leitor de tela passava por todos em dobro.
+- **Consequência:** as miniaturas continuam grandes, como pede a #199, e cada cartão mostra a meta de hoje e o sinal de desafio vencido, como pede a #280. Para trocar o palco direto para um jogo distante, a pessoa vai à lista.
+
 ## 2026-12-29: um arquivo de entrada por página (#329)
 - **Decisão:** `construir-site.mjs` cria uma entrada para cada arquivo de `site/src/paginas/`, que importa a base comum e só aquela tela. O HTML pede todos os arquivos dela de uma vez.
 - **Motivo:** toda página baixava as 33 telas. A importação dinâmica foi testada e descartada: a tela ganhava vida depois de a página dizer que carregou.

@@ -47,12 +47,12 @@ export function Controle() {
 
   const passarDeJogo = (lado: 1 | -1) => {
     if (jogo >= 0) return location.assign(prontos[(jogo + lado + prontos.length) % prontos.length]!.detalhes);
-    const l = [...document.querySelectorAll<HTMLButtonElement>('.elenco li>button:not(.coracao)')], novo = l[(l.findIndex(b => b.ariaPressed === 'true' || b.getAttribute('aria-pressed') === 'true') + lado + l.length) % l.length];
-    if (!novo) return;
-    const naFileira = !!emFoco()?.closest('.elenco');
-    novo.click();
+    const seta = document.querySelector<HTMLButtonElement>(`.troca [data-lado="${lado}"]`);
+    if (!seta) return;
+    const naTroca = !!emFoco()?.closest('.troca');
+    seta.click();
     // O painel é refeito a cada jogo: o foco volta para o botão de jogar do novo.
-    requestAnimationFrame(() => { const e = naFileira ? novo : achar('.painel .jogar'); if (e) focar(e); });
+    if (!naTroca) requestAnimationFrame(() => { const e = achar('.painel .jogar'); if (e) focar(e); });
   };
   const outraPagina = (lado: 1 | -1) => { const i = PAGINAS.indexOf(caminho); location.assign(PAGINAS[i < 0 ? 0 : (i + lado + PAGINAS.length) % PAGINAS.length]!); };
   const voltar = () => {
@@ -71,8 +71,6 @@ export function Controle() {
     if (!e) { const p = primeiro(); if (p) focar(p); return; }
     if (e instanceof HTMLSelectElement) return abrir({ que: 'lista', campo: e });
     if (ehTexto(e)) { if (!e.readOnly) abrir({ que: 'texto', campo: e }); return; }
-    // Na fileira, passar já mostra o jogo no palco; escolher é jogar.
-    if (e.matches('.elenco li>button:not(.coracao)[aria-pressed=true]')) { achar('.painel .jogar')?.click(); return; }
     // O navegador só deixa abrir outra aba com mouse, toque ou teclado.
     if (e instanceof HTMLAnchorElement && e.target === '_blank') return location.assign(e.href);
     e.click();
@@ -88,7 +86,7 @@ export function Controle() {
     const e = emFoco();
     if (!e) { const p = primeiro(); if (p) focar(p); return; }
     const v = vizinho(e, lado);
-    if (v) { focar(v); if (v.matches('.elenco li>button:not(.coracao)[aria-pressed=false]') && e.closest('.elenco')) v.click(); }
+    if (v) focar(v);
     else if (lado === 'cima' || lado === 'baixo') scrollBy({ top: lado === 'baixo' ? 220 : -220, behavior: document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   };
   const apertou = (i: number) => {

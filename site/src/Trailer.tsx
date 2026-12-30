@@ -5,7 +5,7 @@ const VERSAO = 2;
 /** Quem escolheu "Menos movimento" no site, ou poupar internet, fica com a foto. */
 const semTrailer = () => document.documentElement.dataset.calmo !== undefined || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 
-/** Um trecho de partida por cima da foto, na tira e no álbum. Só baixa se o mouse parar ali: quem passa direto não gasta nada. */
+/** Um trecho de partida por cima da foto, na lista de jogos. Só baixa se o mouse parar ali: quem passa direto não gasta nada. */
 export function useTrailer(id: string) {
   const [trailer, setTrailer] = useState(false), [rodando, setRodando] = useState(false), espera = useRef(0);
   // Com as animações do aparelho desligadas, a pessoa precisa parar por mais tempo: assim o vídeo nunca começa sem querer.
