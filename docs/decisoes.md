@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: Atkinson como letra padrão do texto (#327)
+- **Decisão:** o `body` usa a Atkinson (`--letra-texto`); títulos, botões, rótulos, menus, nomes e números usam a Rubik (`--letra-titulo`). Substitui a lista de telas que recebiam a letra de leitura.
+- **Motivo:** tela nova nascia fora da lista e ficava sem a letra feita para quem tem dificuldade de ler. O dono aprovou depois de ver a prévia.
+- **Consequência:** tela nova já nasce com a letra certa. Os atalhos de Meu progresso não falam em perfis para quem joga sozinho, como pede a #314.
+
 ## 2026-12-29: melhorias de design e UX em lotes (#325)
 - **Decisão:** as melhorias apontadas na análise das telas (documento local, fora do Git) entram em três lotes. O lote 1, aprovado pelo dono depois de ver a prévia, junta o que é barato e claro: textos e rótulos mais diretos, atalhos na página do jogo, confirmação com foco no ranking, contraste do anel de foco, menos movimento e o controle descendo do coração para o cartão. Os lotes 2 e 3 ficam para depois, cada um com sua prévia.
 - **Motivo:** o dono quer ver cada mudança antes de ela ir ao ar, e a maior parte do ganho vem de ajustes pequenos que não mudam o jeito do site.

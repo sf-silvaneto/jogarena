@@ -6,10 +6,10 @@ export function Termos() {
     <Regras endereco="/termos/" titulo="Termos de uso" bicho="jabuti" atualizada="29 de dezembro de 2026"
       texto="As regras para jogar e participar da Jogarena, em português simples. Ao usar o site, você concorda com elas."
       resumo={[
-        { titulo: 'Jogue de verdade', texto: 'Nada de robô, programa ou falha do jogo para subir no ranking.' },
-        { titulo: 'Escolha um bom apelido', texto: 'Sem ofensa e sem dados seus ou de outra pessoa. Todos veem.' },
-        { titulo: 'Nada é vendido', texto: 'Jogos, cartas e peças de avatar são grátis e não valem dinheiro.' },
-        { titulo: 'Menor de 18?', texto: 'Leia com um responsável e combinem o tempo de jogo.' },
+        { titulo: 'Jogue de verdade', onde: 'proibido', texto: 'Nada de robô, programa ou falha do jogo para subir no ranking.' },
+        { titulo: 'Escolha um bom apelido', onde: 'ranking', texto: 'Sem ofensa e sem dados seus ou de outra pessoa. Todos veem.' },
+        { titulo: 'Nada é vendido', onde: 'cartas', texto: 'Jogos, cartas e peças de avatar são grátis e não valem dinheiro.' },
+        { titulo: 'Menor de 18?', onde: 'menores', texto: 'Leia com um responsável e combinem o tempo de jogo.' },
       ]}
       secoes={[
         { id: 'o-site', titulo: 'O que é a Jogarena', corpo: <>
