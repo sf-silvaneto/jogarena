@@ -73,7 +73,7 @@ Erro e confirmação usam a peça `Recado.tsx`, sempre com desenho e texto junto
 
 O site nasce escuro. O claro é uma escolha da pessoa, no botão do topo.
 
-As cores ficam no começo de `site/src/site.css`. O teste do site mede o contraste dos textos nos dois temas.
+As cores ficam no começo de `site/src/site.css`: `--jabuticaba`, `--casca` (`#2b0f3a`, a letra sobre o ipê e o branco), `--ipe`, `--ipe-claro`, `--goiaba` e `--uva`. No estilo, use sempre o nome. O teste do site mede o contraste dos textos nos dois temas.
 
 ## Letra
 

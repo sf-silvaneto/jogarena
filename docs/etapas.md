@@ -21,7 +21,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Lote 3, primeira parte: um arquivo de JavaScript por página (#329)
 - [x] Lote 3, segunda parte: uma lista só de jogos na inicial (#331)
 - [x] Lote 3, terceira parte: uma moldura só para as páginas de jogo (#333)
-- [ ] Lote 3, o resto: cores em tokens, a partir da análise no computador do dono
+- [x] Lote 3, última parte: cores da marca com nome e uma peça só de filtro (#335)
 - [x] Medir visitas e retorno (#323: só somas, por hora e por dia, no painel do dono; o retorno se vê pelos aparelhos por dia)
 
 **Jogos e ideias**

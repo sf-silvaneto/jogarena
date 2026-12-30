@@ -6,6 +6,7 @@ import { Avatar } from './Avatar';
 import { useAjustes, useConquistas, useProntos } from './ajustes';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
+import { Filtros } from './Filtros';
 import { useAlbum } from './guardados';
 import type { JogoPronto } from './jogos';
 
@@ -57,9 +58,7 @@ export function Conquistas() {
       </div>
       <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. As de cada jogo valem em qualquer partida, livre ou do desafio. Cada uma libera uma peça do tema do jogo para o <a href="/progresso/#avatar">seu avatar</a>, e a lendária, também o personagem dele.</p>
       <MaisPerto />
-      <div className="filtro" role="group" aria-label="De qual jogo">
-        {GRUPOS.map(x => <button key={x.id} type="button" aria-pressed={x === grupo} onClick={() => setAberto(x.id)}>{x.nome} <small>{ganhas(x.lista)}/{x.lista.length}</small></button>)}
-      </div>
+      <Filtros classe="grupos" rotulo="De qual jogo" escolhida={grupo.id} escolher={setAberto} opcoes={GRUPOS.map(x => [x.id, <>{x.nome} <small>{ganhas(x.lista)}/{x.lista.length}</small></>] as const)} />
       <h3 className="grupo"><span className="so-leitor">{grupo.nome}</span></h3>
       {pronto && <p className="intro">{!pronto.onde.celular && <>Este jogo só abre no computador, mas as peças dele também saem vencendo desafios do dia em qualquer aparelho. </>}<a href={pronto.detalhes}>Ver {pronto.nome}</a></p>}
       <ul className="conquistas" role="list">

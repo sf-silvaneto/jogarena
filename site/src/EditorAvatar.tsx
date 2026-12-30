@@ -9,6 +9,7 @@ import { MeuAvatar } from './MeuAvatar';
 import { useProgresso } from './conta';
 import { useGuardado } from './desafio';
 import { useEspera } from './espera';
+import { Filtros } from './Filtros';
 import { useAlbum } from './guardados';
 import { Recado, type Tom } from './Recado';
 
@@ -116,9 +117,7 @@ export function EditorAvatar() {
         <p className="conta"><strong>{ganhas} de {total}</strong> são suas</p>
         <progress value={ganhas} max={total} aria-label="Peças do avatar que você já tem" />
       </div>
-      <div className="partes" role="group" aria-label="O que mudar">
-        {partes.map(p => <button key={p} type="button" aria-pressed={p === parte} onClick={() => { setParte(p); setProva(null); setRecado(''); }}>{TITULOS[p]} <small>{minhas(p).length}/{daParte(p).length}</small></button>)}
-      </div>
+      <Filtros classe="partes" rotulo="O que mudar" escolhida={parte} escolher={p => { setParte(p); setProva(null); setRecado(''); }} opcoes={partes.map(p => [p, <>{TITULOS[p]} <small>{minhas(p).length}/{daParte(p).length}</small></>] as const)} />
       {recado && <Recado texto={recado} tom="erro" papel="alert" />}
       <div className="caixa-pecas">
         <h4>Suas</h4>
