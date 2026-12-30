@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: um arquivo de entrada por página (#329)
+- **Decisão:** `construir-site.mjs` cria uma entrada para cada arquivo de `site/src/paginas/`, que importa a base comum e só aquela tela. O HTML pede todos os arquivos dela de uma vez.
+- **Motivo:** toda página baixava as 33 telas. A importação dinâmica foi testada e descartada: a tela ganhava vida depois de a página dizer que carregou.
+- **Consequência:** o arquivo em `paginas/` precisa ter o nome do componente que exporta; a montagem para se não tiver. A meta de 110 KB na inicial não foi atingida: só o React tem cerca de 70 KB, e os desenhos do avatar aparecem no topo de toda página.
+
 ## 2026-12-29: Atkinson como letra padrão do texto (#327)
 - **Decisão:** o `body` usa a Atkinson (`--letra-texto`); títulos, botões, rótulos, menus, nomes e números usam a Rubik (`--letra-titulo`). Substitui a lista de telas que recebiam a letra de leitura.
 - **Motivo:** tela nova nascia fora da lista e ficava sem a letra feita para quem tem dificuldade de ler. O dono aprovou depois de ver a prévia.
