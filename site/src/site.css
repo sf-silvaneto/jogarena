@@ -293,7 +293,8 @@ a.botao:active{transform:translateY(2px)}
 .surpresa img{width:clamp(84px,11vw,150px)}
 .surpresa p{font-family:var(--letra-titulo);font-size:1.25rem;line-height:1.25;text-wrap:balance}
 .surpresa>*{max-width:100%}
-@media(max-width:40em){.surpresa[data-em-2="1"]{grid-column:2/-1}.surpresa{padding-inline:12px}.surpresa .botao{width:100%;padding-inline:6px;font-size:1rem;overflow-wrap:anywhere}}
+@media(min-width:19em) and (max-width:40em){.surpresa[data-em-2="1"]{grid-column:2/-1}} /* com letra muito grande a lista tem uma coluna só */
+@media(max-width:40em){.surpresa{padding-inline:12px}.surpresa .botao{width:100%;padding-inline:6px;font-size:1rem;overflow-wrap:anywhere}}
 @media(min-width:40.0625em) and (max-width:62.5em){.surpresa[data-em-3="1"]{grid-column:2/-1}.surpresa[data-em-3="2"]{grid-column:3/-1}}
 @media(min-width:62.5625em){.surpresa[data-em-4="1"]{grid-column:2/-1}.surpresa[data-em-4="2"]{grid-column:3/-1}.surpresa[data-em-4="3"]{grid-column:4/-1}}
 @media(min-width:40.0625em) and (max-width:62.5em){.tres .figurinha:nth-child(3){grid-column:1/-1;flex-direction:row}.tres .figurinha:nth-child(3) .arte{flex:0 0 48%;align-self:start}}

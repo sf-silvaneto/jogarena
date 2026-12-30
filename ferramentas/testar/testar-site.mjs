@@ -508,7 +508,7 @@ try {
     await q.getByText('Você venceu: chegou à onda 9').waitFor({ timeout: 20000 });
     const convite = decodeURIComponent(await q.getByRole('link', { name: `Desafiar no WhatsApp em ${FOGO}` }).getAttribute('href'));
     exigir(convite === `https://wa.me/?text=Cheguei à onda 9 no jogo ${FOGO}. Duvido você passar! https://jogarena.pages.dev/jogar/defenda-o-fogo/#semente=${noJogo}&meta=9`, 'convite errado: ' + convite);
-    exigir((await q.locator('.painel .meta').textContent()).endsWith(nomes[noJogo % nomes.length]), `a terra do desafio em ${hora} nao e a do jogo`);
+    exigir((await q.locator('.painel .meta').textContent()).endsWith(`${nomes[noJogo % nomes.length]}.`), `a terra do desafio em ${hora} nao e a do jogo`);
     await q.close();
   }
   // No celular, quem venceu os quatro que abrem nele venceu tudo: ninguem pede o Drift no Lago, que so roda no computador.

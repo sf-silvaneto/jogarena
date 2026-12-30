@@ -46,12 +46,14 @@ async function controle(id, letra) {
   const foco = () => p.evaluate(() => { const e = document.activeElement; return e === document.body ? '' : e.getAttribute('aria-label') || e.textContent.trim(); });
   /** Anda ate o foco cair no que se procura; se nao chega, a tela nao da para alcancar. */
   const ate = async (seletor, passos) => { for (const i of passos) { if (await p.evaluate(s => document.activeElement.matches(s), seletor)) return; await apertar(i); } exigir(await p.evaluate(s => document.activeElement.matches(s), seletor), `nao chegou a ${seletor}; parou em "${await foco()}"`); };
-  /** Como uma pessoa: olha onde esta o alvo e vai para aquele lado; se nao andar, tenta de lado. */
+  /** Como uma pessoa: olha onde esta o alvo e vai para aquele lado; se nao andar ou passar do alvo, tenta de lado. */
   const irPara = async (seletor, maximo = 40) => {
-    let travou = 0;
+    let travou = 0, antesY = 0, volta = 0;
     for (let n = 0; n < maximo; n++) {
       const rumo = await p.evaluate(s => { const a = document.activeElement, e = document.querySelector(s), r = a.getBoundingClientRect(), q = e.getBoundingClientRect(); if (a === e) return -1; const x = q.left + q.width / 2 - r.left - r.width / 2, y = q.top + q.height / 2 - r.top - r.height / 2; return { x: x > 0 ? 15 : 14, y: y > 0 ? 13 : 12, linha: q.top < r.bottom && q.bottom > r.top }; }, seletor);
       if (rumo === -1) return;
+      // Passou do alvo: volta um passo e, de la, vai para o lado.
+      if (volta) { volta = 0; travou = rumo.linha ? 0 : 1; } else if (antesY && rumo.y !== antesY && !rumo.linha) { volta = 1; travou = 0; } antesY = rumo.y;
       const de = await foco(); await apertar((rumo.linha ? 1 : 0) ^ travou ? rumo.x : rumo.y); travou = await foco() === de ? travou ^ 1 : 0;
     }
     throw new Error(`nao chegou a ${seletor}; parou em "${await foco()}"`);
