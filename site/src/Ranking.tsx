@@ -6,6 +6,7 @@ import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ra
 import { Avatar } from './Avatar';
 import { esquecer, ler, linkDaProva, useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio, useDesafiosDeHoje } from './hoje';
+import { Filtros } from './Filtros';
 import { MetaDeHoje } from './MetaDeHoje';
 import { prontos, type JogoPronto } from './jogos';
 import { useProntos } from './ajustes';
@@ -107,9 +108,7 @@ function Quadro({ qual, estado, anterior, periodo, mudar, atualizar }: { qual: Q
   const carregando = estado.fase === 'carregando', esmaecendo = carregando && !!anterior?.dados.lista.length, mostrando = estado.fase === 'pronto' ? estado : esmaecendo ? anterior : null;
   return (
     <div>
-      <div className="filtros" role="group" aria-label="Período do ranking">
-        {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => mudar(p)}>{nome}</button>)}
-      </div>
+      <Filtros rotulo="Período do ranking" opcoes={periodos} escolhida={periodo} escolher={mudar} />
       {/* o aviso ocupa a linha das datas, para a lista não sair do lugar */}
       {dia !== null && <p className="intervalo">{esmaecendo ? 'Atualizando…' : intervalo(periodo, dia)}</p>}
       {carregando && !esmaecendo && <p className="vazio" role="status">Buscando o ranking...</p>}

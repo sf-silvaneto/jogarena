@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: cores da marca com nome e uma peça só de filtro (#335)
+- **Decisão:** as seis cores da marca ficam no começo de `site.css`, com nome, e o resto do estilo usa o nome. Todo grupo de botões em que um fica escolhido usa `site/src/Filtros.tsx`. As cores que aparecem em um lugar só, como as dos cenários, continuam escritas ali.
+- **Motivo:** a mesma cor estava escrita dezenas de vezes, e quatro receitas de filtro já tinham se separado: conquistas e painel não mostravam o escolhido em alto contraste.
+- **Consequência:** o teste do site recusa o código de uma cor da marca fora do começo do estilo. Os filtros das conquistas, do avatar e do painel ficaram com a cara dos do ranking.
+
 ## 2026-12-29: uma moldura só para as páginas de jogo (#333)
 - **Decisão:** `MolduraDoJogo` (`site/src/Chamada.tsx`) monta avisos, capa, chamada final, texto para os pais, créditos e rodapé. Cada página de jogo escreve só o que é dela. O molde dos jogos novos já usa a peça.
 - **Motivo:** as 21 páginas repetiam essa montagem à mão e ficaram sem o aviso de navegador que não guarda nada e sem os presentes, justo onde se ganham recordes e cartas.

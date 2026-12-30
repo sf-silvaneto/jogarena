@@ -19,7 +19,7 @@
 .abas button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-weight:500;text-align:left;cursor:pointer;touch-action:manipulation}
 @media(hover:hover){.abas button:hover{background:var(--vaga)}}
 .abas button[aria-current]{background:var(--tinta);color:var(--fundo);font-weight:700}
-.abas b{padding:1px 8px;border-radius:99px;background:#ffd25c;color:#2b0f3a;font-size:.875rem}
+.abas b{padding:1px 8px;border-radius:99px;background:#ffd25c;color:var(--casca);font-size:.875rem}
 .abas .sair-do-painel{color:var(--suave)}
 @media(max-width:56em){
   .corpo-do-painel{grid-template-columns:minmax(0,1fr);gap:0}
@@ -30,9 +30,6 @@
 }
 
 /* números que também escolhem o gráfico */
-.periodos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.periodos button{min-height:44px;padding:0 16px;border:2px solid var(--linha);border-radius:22px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
-.periodos button[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:var(--fundo)}
 .totais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:18px}
 .totais button{display:grid;align-content:start;gap:2px;padding:12px 14px;border:2px solid transparent;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
 @media(hover:hover){.totais button:hover{background:var(--barra-fundo)}}
@@ -96,7 +93,7 @@
 
 /* resumo */
 .pedem{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
-.pedem button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 16px;border:0;border-radius:12px;background:#ffd25c;color:#2b0f3a;font:inherit;font-weight:700;cursor:pointer}
+.pedem button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 16px;border:0;border-radius:12px;background:#ffd25c;color:var(--casca);font:inherit;font-weight:700;cursor:pointer}
 .pedem svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tudo-bem{color:var(--certo);font-weight:600}
 .contas{display:flex;gap:32px;margin-top:20px}

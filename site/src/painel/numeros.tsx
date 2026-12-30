@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { Medida, PeriodoDoPainel, RespostaNumeros } from '../../../servidor/numeros';
 import type { Origem } from '../../../servidor/contagem';
+import { Filtros } from '../Filtros';
 import { prontos } from '../jogos';
 import { Barras, Evolucao, Mudanca, PorHora, Totais } from './graficos';
 import { contar, dataDaHora, dataDoDia, Falhou, nomeDaPagina, nomeDoJogo, numero, tempo, usePedido, type Parte } from './pecas';
@@ -20,7 +21,7 @@ function useNumeros(periodo: PeriodoDoPainel) {
   return !pedido.buscando && pedido.dados && pedido.dados.periodo !== periodo ? { ...pedido, dados: null } : pedido;
 }
 function Periodos({ periodo, escolher }: { periodo: PeriodoDoPainel; escolher: (p: PeriodoDoPainel) => void }) {
-  return <div className="periodos" role="group" aria-label="Período">{PERIODOS.map(([p, nome]) => <button key={p} type="button" aria-pressed={p === periodo} onClick={() => escolher(p)}>{nome}</button>)}</div>;
+  return <Filtros rotulo="Período" opcoes={PERIODOS} escolhida={periodo} escolher={escolher} />;
 }
 const Esqueleto = () => <div className="esqueleto" role="status"><span className="so-leitor">Buscando os números…</span></div>;
 /** Quando a contagem começou, para ninguém ler um período pela metade como queda. */

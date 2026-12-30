@@ -26,7 +26,7 @@ export function DefendaOFogo() {
     <MolduraDoJogo jogo={fogo} titulo="Até que onda você segura?">
       <Tutorial jogo="defenda-o-fogo" />
 
-      <section className="faixa torres">
+      <section className="faixa regras-do-jogo">
         <h2><Realce texto="Quatro torres *para defender o fogo*" /></h2>
         <p className="intro">Você começa com 300 de ouro e ganha mais a cada monstro derrubado. É ouro de brincadeira: não se compra nem vale dinheiro. Cada torre tem três níveis.</p>
         <div className="lista">

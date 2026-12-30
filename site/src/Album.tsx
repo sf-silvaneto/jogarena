@@ -3,6 +3,7 @@ import { Recorde } from './Recorde';
 import { useRef, useState } from 'react';
 import { useProntos } from './ajustes';
 import { Coracao, useDeslizar } from './Favoritos';
+import { Filtros } from './Filtros';
 import { useFavoritos } from './guardados';
 import { useGuardado } from './desafio';
 import { useDesafiosDeHoje, useJogar } from './hoje';
@@ -52,12 +53,8 @@ function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Proc
     <>
       <div className="procurar">
         <input type="search" aria-label="Buscar jogo" placeholder="Buscar jogo" autoComplete="off" value={busca} onChange={e => mudar({ ...procura, busca: e.target.value })} />
-        <div className="filtros" role="group" aria-label="Categoria">
-          {tipos.map(([t, nome]) => <button key={nome} type="button" aria-pressed={tipo === t} onClick={() => mudar({ ...procura, tipo: t })}>{nome}</button>)}
-        </div>
-        <div className="filtros" role="group" aria-label="Mostrar jogos para">
-          {aparelhos.map(([a, nome]) => <button key={nome} type="button" aria-pressed={aparelho === a} onClick={() => mudar({ ...procura, aparelho: a })}>{nome}</button>)}
-        </div>
+        <Filtros rotulo="Categoria" opcoes={tipos} escolhida={tipo} escolher={t => mudar({ ...procura, tipo: t })} />
+        <Filtros rotulo="Mostrar jogos para" opcoes={aparelhos} escolhida={aparelho} escolher={a => mudar({ ...procura, aparelho: a })} />
       </div>
       <p className="so-leitor" role="status">{filtrando && `${total} ${total === 1 ? 'jogo' : 'jogos'}`}</p>
     </>

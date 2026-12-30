@@ -1,6 +1,7 @@
 import { Realce } from './Realce';
 import { useEffect, useState } from 'react';
 import type { Periodo, RespostaJogadas } from '../../servidor/jogadas';
+import { Filtros } from './Filtros';
 import { useProntos } from './ajustes';
 
 const periodos: [Periodo, string][] = [['hoje', 'Hoje'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano'], ['tudo', 'Desde o começo']];
@@ -35,9 +36,7 @@ export function MaisJogados() {
     <section className="ranking mais-jogados" aria-labelledby="mais-jogados">
       <h2 id="mais-jogados"><Realce texto="Mais *jogados*" /></h2>
       <div>
-        <div className="filtros" role="group" aria-label="Período">
-          {periodos.map(([p, nome]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => setPeriodo(p)}>{nome}</button>)}
-        </div>
+        <Filtros rotulo="Período" opcoes={periodos} escolhida={periodo} escolher={setPeriodo} />
         <div aria-live="polite">
           {lista.length ? (
             <ol className="placar" role="list">

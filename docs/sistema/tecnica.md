@@ -67,6 +67,7 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `MeuAvatar.tsx` | O avatar de quem está usando, que `public/tema.js` desenha antes de a página aparecer. Para o avatar dos outros, `Avatar.tsx` |
 | `Regras.tsx` | Desenho comum de Sobre, Contato, Denúncias, Termos e Privacidade |
 | `Palco.tsx` | O jogo em tela cheia da página inicial e as setas que o trocam |
+| `Filtros.tsx` | Grupo de botões em que um fica escolhido: períodos, categorias, conquistas e partes do avatar |
 | `arrastar.ts` | Arrastar para passar os jogos: a arte grande passa de jogo com o dedo ou o mouse |
 | `Chamada.tsx` | `MolduraDoJogo`: os avisos, o alto e o fim da página de cada jogo, com o desafio em destaque, e o que oferecer no celular quando o jogo só abre no computador |
 | `DesafioDoDia.tsx` | A carta de hoje (virada até a primeira vitória do dia) e o fim da página |

@@ -54,6 +54,13 @@ function semToquePreso() {
   }
 }
 
+// Cor da marca so pelo nome: o codigo dela aparece uma vez, onde o nome e criado.
+function coresComNome() {
+  const css = ['site/src/site.css', 'site/src/painel/painel.css'].map(p => readFileSync(join(raiz, p), 'utf8')).join('\n'), nomes = [...css.match(/:root\{(--jabuticaba:[^}]*)\}/)[1].matchAll(/--([\w-]+):(#[0-9a-f]{6})/g)];
+  exigir(nomes.length === 6, 'site.css: faltam cores da marca');
+  for (const [, nome, cor] of nomes) exigir(css.match(new RegExp(`${cor}(?![0-9a-f])`, 'gi')).length === 1, `site.css: use var(--${nome}) no lugar de ${cor}`);
+}
+
 // O que o Google le (schema.org): so nas paginas certas, e igual ao que a pagina mostra.
 function dadosDoGoogle() {
   const ler = p => [...readFileSync(join(raiz, 'public', p, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -219,7 +226,7 @@ try {
     for (const dono of ['kevintngo', 'Heldeneye', 'Diffusion Studio Inc.', 'three.js authors', 'Meta Platforms']) exigir(avisos.includes(dono), `o aviso de ${dono} saiu de licencas.txt`);
     for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'kart-dos-bichos', 'rali-na-chuva', 'robos-no-subsolo', 'do-lago-ao-farol', 'saltos-no-canion', 'duelo-de-dragoes', 'vida-na-ilha', 'pesca-em-alto-mar', 'moto-a-mil', 'monstro-guloso']) exigir(/<!--[^>]*Copyright[^>]*licencas\.txt/.test(ler(`public/jogar/${j}/index.html`)), `${j}: o HTML perdeu o aviso do original`);
     for (const p of ['index.html', 'sobre/index.html', 'termos/index.html']) { const h = ler('public/' + p); exigir(!h.includes('href="/licencas.txt"') && h.includes('Todos os direitos reservados') && h.includes('href="https://github.com/sf-silvaneto" target="_blank"') && !h.includes('Feito no Brasil'), `${p}: rodape sem direitos ou com o link antigo`); } }
-  album(); semToquePreso(); dadosDoGoogle();
+  album(); semToquePreso(); coresComNome(); dadosDoGoogle();
   await Promise.race([
     Promise.all([servidor, semBanco].map(s => new Promise(ok => s.stdout.once('data', ok)))),
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
@@ -517,7 +524,9 @@ try {
   await v.getByRole('link', { name: `Minhas cartas (${doMes} de ${tamanho})` }).tap(); await v.locator('.carta.ganha', { hasText: 'Fogo que não apaga' }).waitFor({ timeout: 20000 });
   exigir(await v.locator('.mes .carta').count() === tamanho && await v.locator('.mes .carta.ganha').count() === doMes && await v.locator('.conquistas .carta.ganha').count() === 1 && await v.locator('.conquistas .carta').count() === 8 && await v.locator('.perto li').count() === 3 && !(await v.locator('.perto').textContent()).includes(LAGO) && await v.locator('.mes .hoje.ganha').count() === 1, 'cartas erradas');
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'o album do mes passa da largura'); await v.screenshot({ path: join(fotos, 'site-album-do-mes.png') });
-  { const [n, total] = (await v.locator('.total strong').textContent()).split(' de ').map(Number); let ganhas = 0, todas = 0; for (const b of await v.locator('.filtro button').all()) { exigir((await b.boundingBox()).height >= 44, 'filtro de conquistas pequeno'); await b.tap(); ganhas += await v.locator('.conquistas .carta.ganha').count(); todas += await v.locator('.conquistas .carta').count(); exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'as conquistas passam da largura'); } exigir(ganhas === n && todas === total && n === 2, `a conta das conquistas nao bate: ${ganhas}/${todas} e ${n}/${total}`); }
+  { const [n, total] = (await v.locator('.total strong').textContent()).split(' de ').map(Number); let ganhas = 0, todas = 0; for (const b of await v.locator('.filtros.grupos button').all()) { exigir((await b.boundingBox()).height >= 44, 'filtro de conquistas pequeno'); await b.tap(); ganhas += await v.locator('.conquistas .carta.ganha').count(); todas += await v.locator('.conquistas .carta').count(); exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'as conquistas passam da largura'); } exigir(ganhas === n && todas === total && n === 2, `a conta das conquistas nao bate: ${ganhas}/${todas} e ${n}/${total}`); }
+  // Em alto contraste, o filtro escolhido continua diferente dos outros.
+  await v.emulateMedia({ forcedColors: 'active' }); exigir(await v.evaluate(() => { const cor = e => getComputedStyle(e).backgroundColor, g = document.querySelector('.filtros.grupos'); return cor(g.querySelector('[aria-pressed=true]')) !== cor(g.querySelector('[aria-pressed=false]')); }), 'alto contraste: nao da para ver o filtro escolhido'); await v.emulateMedia({ forcedColors: null });
   // Avatar: peca liberada entra, peca presa explica como ganhar, e o topo mostra o resultado.
   await v.goto(base + '/progresso/'); await v.locator('.pecas button', { hasText: 'Onça-pintada' }).tap(); await v.locator('.partes button', { hasText: 'Enfeite' }).tap(); await v.locator('.pecas button:has(span:text-is("Coroa"))').tap(); await v.getByText('Para ganhar: junte 20 bichos').waitFor({ timeout: 20000 });
   exigir(await v.evaluate(() => { const r = document.querySelector('.provando').getBoundingClientRect(); return localStorage['jogarena.avatar'] === 'onca.uva.nada.papel' && r.bottom <= innerHeight && r.top >= 0; }), 'provar uma peca presa trocou o avatar ou abriu fora da tela'); await v.locator('.provando').screenshot({ path: join(fotos, 'site-provando.png') });
