@@ -2,6 +2,7 @@
 //   npm run construir:teste && node ferramentas/imagens/fotos-drift-na-serra.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acabar } from './acabamento.mjs';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
@@ -10,7 +11,7 @@ const img = n => join(raiz, 'public', 'img', n);
 // nome, largura, altura, trecho da pista, giro, distancia, altura da camera, mira, lado
 const fotos = [
   ['drift-na-serra-figurinha.webp', 1000, 750, 2560, .62, 7, 1.9, .7, 0],
-  ['drift-na-serra-serra.webp', 960, 640, 1000, 2.5, 9.5, 2.6, .8, 0], ['drift-na-serra-ipes.webp', 960, 640, 3420, -.75, 8.6, 1.5, .8, 0], ['drift-na-serra-vila.webp', 960, 640, 20, 2.7, 11, 3.2, 1.5, 0], ['capa-drift-na-serra-link-2.jpg', 1200, 630, 2560, .62, 8.4, 1.9, .9, -1.6],
+  ['drift-na-serra-serra.webp', 960, 640, 1000, 2.5, 9.5, 2.6, .8, 0], ['drift-na-serra-ipes.webp', 960, 640, 3420, -.75, 8.6, 1.5, .8, 0], ['drift-na-serra-vila.webp', 960, 640, 20, 2.7, 11, 3.2, 1.5, 0], ['capa-drift-na-serra-link-3.jpg', 1200, 630, 2560, .62, 8.4, 1.9, .9, -1.6],
 ].filter(([nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {
   await Promise.all(fotos.map(async ([nome, width, height, s, ...foto]) => {
@@ -26,8 +27,8 @@ try {
     if (nome.endsWith('.jpg')) { await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 }); }
     else {
       const png = (await p.screenshot()).toString('base64');
-      const w = await p.evaluate(async b => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', .8).split(',')[1]; }, png);
-      writeFileSync(img(nome), Buffer.from(w, 'base64'));
+      const w = await acabar(nav, png, 'drift-na-serra', [width, height], .8);
+      writeFileSync(img(nome), w);
     }
     await p.close();
   }));

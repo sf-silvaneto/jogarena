@@ -11,7 +11,7 @@ export async function abrirDuelo(p, base) {
  * foto: a camera, contada a partir do dragao: { lado, frente, alto, olhar }. desvio: quanto a cena anda para a direita, para o texto da pagina nao cobrir o dragao.
  */
 export const cenaDoDuelo = async ([{ dragao = 0, semente = 7, filme, rugido, de = 4, quando = 'ja', mais = 0 }, foto]) => {
-  const j = __jogo, { palco } = j, cam = palco.camera, livre = () => new Promise(r => setTimeout(r, 0)), id = j.DRAGOES[dragao].id; window.__dragonAces ??= {}; palco.fx.q = { ...palco.fx.q, haze: false };
+  const j = __jogo, { palco } = j, cam = palco.camera, livre = () => new Promise(r => setTimeout(r, 0)), id = j.DRAGOES[dragao].id; window.__dragonAces ??= {}; if (foto?.lado != null && palco.lens) palco.lens.render = () => {}; /* a lupa de quem joga */ palco.fx.q = { ...palco.fx.q, haze: false };
   const desviar = () => { if (!foto?.desvio) return; const c = document.getElementById('cena') ?? palco.renderer.domElement, w = c.width, h = c.height; cam.clearViewOffset(); cam.setViewOffset(w, h, -w * foto.desvio, 0, w, h); };
   if (filme != null || rugido != null) {
     if (j.estado().fase !== 'abertura') { j.abertura(); j.filme.clearEffects(); } const f = j.filme; f.setBreed(id, rugido != null); if (filme != null) f.seek(filme); if (foto?.lado != null) window.__dragonAces.showcaseCam = [foto.lado, foto.frente, foto.alto, foto.olhar ?? 0];

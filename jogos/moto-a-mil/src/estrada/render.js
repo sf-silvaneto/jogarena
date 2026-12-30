@@ -787,7 +787,12 @@ export function cameraRig(canvas,maps) {
     camera.quaternion.multiply(delta.setFromEuler(vibration))
     // Track in beside the rider, then cut to the helmet while there's
     // still time to check the instruments before the first red.
-    if(onGridCamera(race)){
+    if(race.olho){
+      // Da Jogarena, para as fotos: câmera de fora com a moto andando. [atras, lado, altura, mira à frente, mira ao lado, altura da mira, abertura]
+      const [back,side,height,lead,aside,lift]=race.olho
+      camera.position.set(...point(s-back,b.x+side,height))
+      camera.lookAt(...point(s+lead,b.x+aside,lift))
+    }else if(onGridCamera(race)){
       // Drift around the tail while choosing a race. Push in from
       // that exact angle when the rider starts the countdown.
       const t=smooth(-GRID_TIME,HELMET_AT+.45,race.time)

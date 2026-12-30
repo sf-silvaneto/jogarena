@@ -3,6 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { acabar } from './acabamento.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
 const { nav, fechar } = await abrirTeste('defenda-o-fogo');
@@ -24,7 +25,7 @@ try {
       document.querySelectorAll('canvas').forEach((e, i) => { if (i) e.style.visibility = 'hidden'; });
     }, [chefe, zoom, dx, dz]);
     const png = (await p.screenshot()).toString('base64'); await p.close(); const f = await nav.newPage();
-    const b = await f.evaluate(async ([b, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }); c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, chefe ? .8 : .6]);
-    await f.close(); const d = Buffer.from(b, 'base64'); writeFileSync(join(raiz, arquivo), d); console.log(arquivo, Math.round(d.length / 1024) + ' KB');
+    const b = await acabar(nav, png, 'defenda-o-fogo', [width, height], chefe ? .8 : .6);
+    const d = b; writeFileSync(join(raiz, arquivo), d); console.log(arquivo, Math.round(d.length / 1024) + ' KB');
   }
 } finally { await fechar(); }

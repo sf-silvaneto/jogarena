@@ -2,6 +2,7 @@
 //   npm run construir:teste && node ferramentas/imagens/fotos-pesca-em-alto-mar.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acabar } from './acabamento.mjs';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirMar, cenaDoMar } from './pescar-pesca-em-alto-mar.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
@@ -16,7 +17,7 @@ const fotos = [
   [img, 'pesca-em-alto-mar-recife.webp', 960, 640, { camera: [-30, -4, 60, -44, -7, 72], hora: 12 }],
   [img, 'pesca-em-alto-mar-baleia.webp', 960, 640, { baleia: ['blow', 14, 3.6, 10], hora: 10 }],
   // por ultimo: a capa de link escreve por cima da pagina
-  [img, 'capa-pesca-em-alto-mar-link-2.jpg', 1200, 630, BRIGA],
+  [img, 'capa-pesca-em-alto-mar-link-3.jpg', 1200, 630, BRIGA],
 ].filter(([, nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {
   // Uma pagina so: abrir o jogo leva uns 20 segundos.
@@ -25,7 +26,7 @@ try {
     await p.setViewportSize({ width, height }); await p.evaluate(() => { document.getElementById('hud').style.visibility = ''; }); console.log(nome, await p.evaluate(cenaDoMar, cena)); const onde = join(raiz, pasta, nome);
     if (nome.endsWith('.jpg')) { await escreverCapa(p, capaDe('pesca-em-alto-mar')); await p.screenshot({ path: onde, type: 'jpeg', quality: 84 }); break; }
     const png = (await p.screenshot()).toString('base64');
-    const w = await p.evaluate(async ([b, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, nome.startsWith('carga') ? .45 : .78]);
-    writeFileSync(onde, Buffer.from(w, 'base64'));
+    const w = await acabar(nav, png, 'pesca-em-alto-mar', [width, height], nome.startsWith('carga') ? .45 : .78);
+    writeFileSync(onde, w);
   }
 } finally { await fechar(); }

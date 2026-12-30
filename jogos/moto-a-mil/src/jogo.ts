@@ -278,7 +278,7 @@ async function comecar() {
   }
   /** `fora`: a camera de fora, a da largada, para as fotos. */
   let fora: any = null;
-  function desenhar() { if (preparando) return; const q = calmo && fase === 'abertura' ? partida.corrida : entre(); if (fora) { const { standing, time } = q; q.standing = true; q.time = Math.min(HELMET_AT - 1, -7.9); q.elapsed = fora.volta ?? 0; pintar(q); q.standing = standing; q.time = time; } else pintar(q); }
+  function desenhar() { if (preparando) return; const q = calmo && fase === 'abertura' ? partida.corrida : entre(); if (fora?.olho) { q.olho = fora.olho; pintar(q); q.olho = null; } else if (fora) { const { standing, time } = q; q.standing = true; q.time = Math.min(HELMET_AT - 1, -7.9); q.elapsed = fora.volta ?? 0; pintar(q); q.standing = standing; q.time = time; } else pintar(q); }
   let ultimo = 0, andando = 0, par = false;
   const quadro = (agora: number) => {
     const real = agora - (ultimo || agora), dt = Math.min(.067, real / 1000); ultimo = agora; cena.ritmo(fase === 'jogo' ? real : 0);
@@ -312,7 +312,7 @@ async function comecar() {
     async ir(p: Plano, seg = 0, h = .94) { await montar(p); fase = 'jogo'; mostrarTelas(); partida.adiantar(.01); for (let n = 0; n < seg * 60; n++) partida.passo(1 / 60, null, h); await prepare(partida.corrida.player.s); painel(); },
     /** Parado em um ponto da estrada, com os rivais logo a frente, para ver o cenario. `v`: a velocidade, em m/s. */
     async para(s: number, v = 9) { const r = partida.corrida; levantar(r, s); r.player.v = v; r.rivals.forEach((b: any, i: number) => { b.s = s + 9 + i * 7; b.x = i % 2 ? -1.6 : 1.4; b.v = v; b.result = ''; }); lembrar(); await prepare(s); for (let n = 0; n < 3; n++) desenhar(); },
-    /** A camera de fora, para as fotos: { volta }, os segundos do passeio em volta da moto. Sem nada, a do capacete. */
+    /** A camera de fora, para as fotos: { volta }, os segundos do passeio em volta da moto; ou { olho }, a moto andando (ver aim, em estrada/render.js). Sem nada, a do capacete. */
     foto(o: any = null) { fora = o; for (let n = 0; n < 3; n++) desenhar(); },
   } });
   if (!(TESTE && HASH.has('manual'))) andando = requestAnimationFrame(girar);
