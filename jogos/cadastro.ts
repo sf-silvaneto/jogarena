@@ -322,8 +322,8 @@ export const FICHAS: Record<Jogo, Ficha> = {
     capaTexto: `Cena do jogo ${BASQUETE}: a bola voa para a cesta em uma quadra no alto de um prédio, ao pôr do sol`,
   },
   'golfe-das-capivaras': {
-    categoria: 'Esporte', genero: 'Golfe em três buracos', peso: 1, desde: '2026-12-30',
-    resumo: 'Mire, escolha o taco e leve a bola até o buraco em poucas tacadas. São três buracos por partida, em sete paisagens: palmeiras, montanha, floresta, deserto e outras. O vento muda a cada buraco, e as capivaras passeiam pela grama.',
+    categoria: 'Esporte', genero: 'Golfe em três buracos', peso: 1.4, desde: '2026-12-30',
+    resumo: 'Leve a bola até o buraco em poucas tacadas, cada uma com três toques. São três buracos por partida, em sete paisagens. O vento muda, e as capivaras passeiam pela grama.',
     paraPais: 'É só golfe, com capivaras na grama. Não tem violência, compra nem conversa com outras pessoas.',
     sentidos: 'Tem câmera que acompanha a bola e som.',
     calmo: 'A câmera não segue a bola no ar', dificuldade: 'médio', dura: '4 minutos',

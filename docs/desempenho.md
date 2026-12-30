@@ -54,7 +54,7 @@ O asterisco (*) marca o que está fora do alvo. O motivo está na ficha do jogo.
 | [Drift na Serra](jogos/drift-na-serra.md) | 0,35 MB | menos de 1 s | computador, celular, controle | 29/12/2026 |
 | [Drift no Lago](jogos/drift-no-lago.md) | 60 MB | 24 s | computador, controle | 29/12/2026 |
 | [Duelo de Dragões](jogos/duelo-de-dragoes.md) | 14 MB | 6 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |
-| [Golfe das Capivaras](jogos/golfe-das-capivaras.md) | 1 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
+| [Golfe das Capivaras](jogos/golfe-das-capivaras.md) | 1,4 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
 | [Kart dos Bichos](jogos/kart-dos-bichos.md) | 0,4 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Manobras na Neve](jogos/manobras-na-neve.md) | 0,5 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Monstro Guloso](jogos/monstro-guloso.md) | 0,4 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |

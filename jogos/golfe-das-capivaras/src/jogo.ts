@@ -162,7 +162,8 @@ async function comecar() {
   /** Cartas ganhas por quem recomecou no meio: aparecem no proximo resultado. */
   let ganhas: string[] = [];
   /** O que as conquistas, as estrelas e as missoes medem: todo "mede" usado neste jogo precisa estar aqui. */
-  const feitos = () => partida.feitos;
+  /** O que as conquistas e as missoes medem. */
+  const feitos = () => { const f = partida.feitos; return { pares: f.pares, birdies: f.birdies, umaSo: f.umaSo, putt: f.putt, longe: f.longe, perto: f.perto, green: f.green, secos: f.secos, capivaras: f.capivaras, areia: f.areia, mosca: f.mosca, buracos: f.buracos }; };
   /** Guarda recorde, desafio e cartas. Vale tambem para quem recomeca ou sai no meio. */
   function guardarPontos() {
     const n = partida.pontos, novo = n > recorde; if (novo) { recorde = n; gravar(`${ID}.recorde`, String(n)); }

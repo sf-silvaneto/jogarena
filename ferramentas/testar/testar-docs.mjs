@@ -36,8 +36,9 @@ if (lugares().length < 15) erros.push('docs/guias/padrao-dos-jogos.md: a tabela 
 for (const id of prontos) for (const { arquivo, existe } of faltaCadastrar(id)) erros.push(`${id} ${existe ? 'nao esta em' : 'nao tem o arquivo'} ${arquivo} (docs/guias/padrao-dos-jogos.md, "Onde cadastrar")`);
 // O que so baixa quando a pessoa escolhe nao entra na conta do peso.
 const DEPOIS = { 'voo-na-costa': /^(finch|marlin|moth|vector)-/ };
+// Golfe das Capivaras baixa so a paisagem da partida e tres dos quatro buracos dela: conta a mais pesada.
 // Robos no Subsolo baixa cada zona quando a pessoa chega nela, e a imagem pela metade so no celular. Conta so ate o segundo andar.
-const ZONAS_DEPOIS = { 'do-lago-ao-farol': /-meia\.|musicas\/highline/, 'robos-no-subsolo': /-meia\.|^tex\/(hydro|core|servers|labs)\/|^audio\/music\/(hydro|core|servers|labs|boss|market)\./ };
+const ZONAS_DEPOIS = { 'golfe-das-capivaras': /^(bosque|palmeiras|ilha|cactos|montanha|campina)[-.]|-3\.campo$/, 'do-lago-ao-farol': /-meia\.|musicas\/highline/, 'robos-no-subsolo': /-meia\.|^tex\/(hydro|core|servers|labs)\/|^audio\/music\/(hydro|core|servers|labs|boss|market)\./ };
 const pesoDe = (pasta, serve) => readdirSync(pasta, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && serve(f)).reduce((t, f) => t + gzipSync(readFileSync(join(f.parentPath, f.name)), { level: 1 }).length, 0) / 1e6;
 // O peso anunciado acompanha os arquivos montados, compactados como na internet. Precisa de npm run construir antes.
 for (const id of prontos) {

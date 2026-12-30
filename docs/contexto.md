@@ -37,7 +37,7 @@ No ar em https://jogarena.pages.dev.
 | Monstro Guloso | Monstrinho cor-de-rosa que come a cidade em 45 segundos, 0,4 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/monstro-guloso/` |
 | Sinuca do Caramelo | Sinuca de bola 8 contra o computador ou um amigo ao lado, 0,15 MB | Celular, computador, controle, em teste | TypeScript e JavaScript em 2D, `jogos/sinuca-do-caramelo/` |
 | Basquete no Terraço | Arremessos de basquete em um minuto, 0,2 MB | Celular, computador, controle, em teste | TypeScript e JavaScript com WebGL próprio, `jogos/basquete-no-terraco/` |
-| Golfe das Capivaras | Três buracos de golfe em sete paisagens, cerca de 1,2 MB por partida | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/golfe-das-capivaras/` |
+| Golfe das Capivaras | Três buracos de golfe em sete paisagens, até 1,5 MB por partida | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/golfe-das-capivaras/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 

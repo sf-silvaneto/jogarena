@@ -8,7 +8,7 @@
 | Categoria | Esporte |
 | Onde funciona | Celular, computador e controle, em teste |
 | Pontuação | Birdie vale 160, par 100 e bogey 60; em uma tacada só, 400. Bola perto da bandeira soma até 30, e a última tacada de longe, até 40. Teto de 1.200 |
-| Peso | De 0,9 a 1,4 MB por partida, conforme a paisagem |
+| Peso | De 1 a 1,5 MB por partida, conforme a paisagem |
 | Endereço | `/jogar/golfe-das-capivaras/` e página em `/jogos/golfe-das-capivaras/` |
 | Tarefa | #353 |
 | Situação | No ar desde 2026-12-30. Falta testar em celular de verdade (#7) |

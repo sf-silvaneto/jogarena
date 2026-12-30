@@ -88,7 +88,7 @@ export const PARTES = {
     { id: 'cone-na-cabeca', nome: 'Cone de trânsito', carta: 'monstro-guloso-tamanho3' }, { id: 'guardanapo', nome: 'Guardanapo no peito', carta: 'monstro-guloso-sequencia' },
     { id: 'triangulo', nome: 'Triângulo de bolas', carta: 'sinuca-do-caramelo-vitoria' }, { id: 'giz-azul', nome: 'Giz azul', carta: 'sinuca-do-caramelo-sete' },
     { id: 'cesta-na-cabeca', nome: 'Cesta na cabeça', carta: 'basquete-no-terraco-tabela' }, { id: 'testeira', nome: 'Testeira', carta: 'basquete-no-terraco-seguidas' },
-    { id: 'viseira', nome: 'Viseira', carta: 'golfe-das-capivaras-birdie' }, { id: 'bandeirinha', nome: 'Bandeirinha', carta: 'golfe-das-capivaras-putt' },
+    { id: 'viseira-de-golfe', nome: 'Viseira de golfe', carta: 'golfe-das-capivaras-birdie' }, { id: 'bandeirinha', nome: 'Bandeirinha', carta: 'golfe-das-capivaras-putt' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
