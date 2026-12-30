@@ -629,7 +629,7 @@
   },
   "sinuca-do-caramelo": {
     "resumo": "Sinuca de bola 8: derrube as suas sete bolas, lisas ou listradas, e depois a 8.",
-    "primeira": "Derrube as suas sete bolas e depois a 8. A primeira que cair diz se você fica com as lisas ou as listradas.",
+    "primeira": "Derrube as suas sete bolas e depois a 8. A primeira que cair, fora a saída, diz se as suas são as lisas ou as listradas.",
     "passos": [
       ["Mire na sua bola.", "O círculo branco mostra onde a branca vai bater, e o risco, para onde a sua bola vai."],
       ["Puxe e solte.", "Quanto mais você puxa o taco, mais forte ele bate."],

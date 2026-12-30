@@ -10,7 +10,7 @@ const cenas = [
 
 // Os números saem de jogos/sinuca-do-caramelo/src/partida.ts. Mudou lá, mude aqui.
 const regras = [
-  { nome: 'Suas bolas', texto: 'A primeira que cair decide: você fica com as lisas ou com as listradas. As suas aparecem com um anel.' },
+  { nome: 'Suas bolas', texto: 'A primeira que cair depois da saída decide: lisas ou listradas. As que você pode acertar aparecem com um anel. Bola que cai na saída conta pontos, mas ainda não decide.' },
   { nome: 'A vez', texto: 'Encaçapou uma bola sua, joga de novo. Errou, a vez passa.' },
   { nome: 'Bola 8', texto: 'É a última. Se ela cair antes das suas sete, ou junto com uma falta, a partida acaba e o outro ganha.' },
   { nome: 'Falta', texto: 'Derrubar a branca ou acertar primeiro uma bola que não é sua. O outro põe a branca onde quiser.' },
