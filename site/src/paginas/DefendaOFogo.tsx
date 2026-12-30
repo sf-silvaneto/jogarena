@@ -2,8 +2,6 @@ import { Realce } from '../Realce';
 import { MolduraDoJogo } from '../Chamada';
 import { fogo } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Tutorial } from '../Tutorial';
 import { terras } from '../terras';
 
 const torres = [
@@ -21,12 +19,13 @@ const regras = [
   { nome: 'Quem voa', texto: 'Morcego, Gárgula e Fogo-fátuo passam por cima da estrada. O Canhão e os Guardas não alcançam: tenha Arqueiros ou Raio.' },
   { nome: 'Quem é pesado', texto: 'Trol, Golem e Aranha-mãe são grandes e lentos, tiram 2 de vida e valem mais ouro. Junte várias torres no mesmo trecho.' },
 ];
+
+const sobre = { titulo: 'Cinco terras, *um chefe em cada passagem*', texto: 'Cada terra tem cinco ondas, e o chefe vem na última. Se você vencer, o mapa desaba e outra terra se ergue no lugar. Depois da quinta, elas voltam mais difíceis: vale ir o mais longe que der.' };
+
 export function DefendaOFogo() {
   return (
-    <MolduraDoJogo jogo={fogo} titulo="Até que onda você segura?">
-      <Tutorial jogo="defenda-o-fogo" />
-
-      <section className="faixa regras-do-jogo">
+    <MolduraDoJogo jogo={fogo} titulo="Até que onda você segura?" cenas={terras} sobre={sobre}>
+      <section className="regras-do-jogo">
         <h2><Realce texto="Quatro torres *para defender o fogo*" /></h2>
         <p className="intro">Você começa com 300 de ouro e ganha mais a cada monstro derrubado. É ouro de brincadeira: não se compra nem vale dinheiro. Cada torre tem três níveis.</p>
         <div className="lista">
@@ -42,21 +41,6 @@ export function DefendaOFogo() {
       </section>
 
       <ListaDeRegras titulo="Regras que ajudam *a ir mais longe*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Cinco terras, *um chefe em cada passagem*" /></h2>
-        <p className="intro">Cada terra tem cinco ondas, e o chefe vem na última. Se você vencer, o mapa desaba e outra terra se ergue no lugar. Depois da quinta, elas voltam mais difíceis: vale ir o mais longe que der.</p>
-        <div className="terras">
-          {terras.map(t => (
-            <figure key={t.arquivo}>
-              <img src={`/img/${t.arquivo}.webp`} alt={t.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{t.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={fogo} />
     </MolduraDoJogo>
   );
 }

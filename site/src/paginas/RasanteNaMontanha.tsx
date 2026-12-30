@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { rasante } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'rasante-na-montanha-gelo', nome: 'Paredes de gelo', alt: 'O piloto voa rente à neve, ao lado de um paredão de gelo azul' },
@@ -22,27 +19,12 @@ const regras = [
   { nome: 'Desafio do dia', texto: 'O caminho, o céu e os aros são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 
+const sobre = { titulo: 'Três caminhos, *uma montanha*', texto: 'Você salta do alto da neve e chega ao vale com paraquedas. A Encosta Branca é larga, o Vale do Riacho tem curvas e o Passo das Agulhas é estreito. Na partida livre, você escolhe.' };
+
 export function RasanteNaMontanha() {
   return (
-    <MolduraDoJogo jogo={rasante} titulo="Desce sem encostar?">
-      <Tutorial jogo="rasante-na-montanha" />
-
+    <MolduraDoJogo jogo={rasante} titulo="Desce sem encostar?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *do voo*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Três caminhos, *uma montanha*" /></h2>
-        <p className="intro">Você salta do alto da neve e chega ao vale com paraquedas. A Encosta Branca é larga, o Vale do Riacho tem curvas e o Passo das Agulhas é estreito. Na partida livre, você escolhe.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={rasante} />
     </MolduraDoJogo>
   );
 }

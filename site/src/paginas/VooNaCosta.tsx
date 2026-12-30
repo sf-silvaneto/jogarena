@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { voo } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'voo-na-costa-praia', nome: 'A praia', alt: 'Um hidroavião azul e branco sobrevoa morros verdes à beira de uma praia' },
@@ -21,27 +18,12 @@ const regras = [
   { nome: 'Partida livre', texto: 'São 60 aros em cinco etapas. Você escolhe o avião, e vale a sua melhor etapa.' },
 ];
 
+const sobre = { titulo: 'Cinco aviões, *uma costa inteira*', texto: 'O esportivo é o mais fácil de nivelar. O biplano faz curvas fechadas, o ultraleve dá tempo de mirar e o hidroavião é pesado e firme. O jato é para quem já treinou. Cada um só é baixado quando você escolhe.' };
+
 export function VooNaCosta() {
   return (
-    <MolduraDoJogo jogo={voo} titulo="Quantos aros você acerta?">
-      <Tutorial jogo="voo-na-costa" />
-
+    <MolduraDoJogo jogo={voo} titulo="Quantos aros você acerta?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *do voo*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Cinco aviões, *uma costa inteira*" /></h2>
-        <p className="intro">O esportivo é o mais fácil de nivelar. O biplano faz curvas fechadas, o ultraleve dá tempo de mirar e o hidroavião é pesado e firme. O jato é para quem já treinou. Cada um só é baixado quando você escolhe.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={voo} />
     </MolduraDoJogo>
   );
 }

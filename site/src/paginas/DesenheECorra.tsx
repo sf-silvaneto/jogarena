@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { desenhe } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'desenhe-e-corra-papel', nome: 'O traço no papel', alt: 'Uma volta desenhada a lápis em papel quadriculado, com as curvas numeradas' },
@@ -21,27 +18,12 @@ const regras = [
   { nome: 'Ajuda para dirigir', texto: 'Já vem ligada: freia antes das curvas e, no ritmo Calmo, segura um pouco o volante. Dá para desligar nos ajustes da folha.' },
 ];
 
+const sobre = { titulo: 'Do papel *à bandeirada*', texto: 'Solte o lápis, e a volta vira uma pista de verdade, com morros, árvores e arquibancada. Se o traço cruzar com ele mesmo, nasce uma ponte. Uma corrida de duas voltas leva cerca de 2 minutos.' };
+
 export function DesenheECorra() {
   return (
-    <MolduraDoJogo jogo={desenhe} titulo="Que pista você desenha hoje?">
-      <Tutorial jogo="desenhe-e-corra" />
-
+    <MolduraDoJogo jogo={desenhe} titulo="Que pista você desenha hoje?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Do papel *à bandeirada*" /></h2>
-        <p className="intro">Solte o lápis, e a volta vira uma pista de verdade, com morros, árvores e arquibancada. Se o traço cruzar com ele mesmo, nasce uma ponte. Uma corrida de duas voltas leva cerca de 2 minutos.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={desenhe} />
     </MolduraDoJogo>
   );
 }

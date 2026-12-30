@@ -3,8 +3,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { prontos } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Tutorial } from '../Tutorial';
 
 // Os números saem de jogos/molde-id/src/partida.ts. Mudou lá, mude aqui.
 const regras = [
@@ -13,15 +11,12 @@ const regras = [
   { nome: 'Fim da partida', texto: 'A partida dura 45 segundos. No fim, as jabuticabas caem mais juntas e mais rápido.' },
 ];
 
+// Com as cenas prontas (fase 7), passe também `cenas` e `sobre`, como nas outras páginas.
 export function NomeDoMolde() {
   const jogo = prontos.find(j => (j.id as string) === 'molde-id')!;
   return (
     <MolduraDoJogo jogo={jogo} titulo="Quantas você apanha?">
-      <Tutorial jogo={jogo.id} />
-
       <ListaDeRegras titulo="Regras" regras={regras} />
-
-      <RankingDoJogo jogo={jogo} />
     </MolduraDoJogo>
   );
 }

@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { monstro } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'monstro-guloso-lanches', nome: 'Rua dos lanches', alt: 'Um monstro cor-de-rosa de boca aberta na frente de lanches, rosquinhas e pizzas' },
@@ -25,28 +22,13 @@ const pontos = [
   { nome: 'Desafio do dia', texto: 'A cidade é a mesma para todos. A sequência e o hambúrguer são os mesmos.' },
 ];
 
+const sobre = { titulo: 'Do lanche à *cidade inteira*', texto: 'Comece pequeno e cresça até caber uma torre na boca.' };
+
 export function MonstroGuloso() {
   return (
-    <MolduraDoJogo jogo={monstro} titulo="Consegue pegar o hambúrguer?">
-      <Tutorial jogo="monstro-guloso" />
-
-      <ListaDeRegras id="regras" titulo="Coma a cidade em 45 segundos" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="Como os *pontos* contam" regras={pontos} />
-
-      <section className="faixa">
-        <h2><Realce texto="Do lanche à *cidade inteira*" /></h2>
-        <p className="intro">Comece pequeno e cresça até caber uma torre na boca.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={monstro} />
+    <MolduraDoJogo jogo={monstro} titulo="Consegue pegar o hambúrguer?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Coma a cidade em 45 segundos" regras={regras} />
+      <ListaDeRegras titulo="Como os *pontos* contam" regras={pontos} />
     </MolduraDoJogo>
   );
 }

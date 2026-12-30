@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { bike } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'bike-na-ladeira-telhados', nome: 'Rampas nos telhados', alt: 'O ciclista salta de uma rampa entre telhados, com o mar ao fundo' },
@@ -21,27 +18,12 @@ const regras = [
   { nome: 'Desafio do dia', texto: 'A ladeira, a luz e as estrelas são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 
+const sobre = { titulo: 'Uma cidade *de verdade*', texto: 'As ruas são de Valparaíso, no Chile, uma cidade de morros coloridos que descem até o mar. São cinco descidas em dois morros, por escadarias, vielas, telhados e rampas. Na partida livre, você escolhe por onde começar.' };
+
 export function BikeNaLadeira() {
   return (
-    <MolduraDoJogo jogo={bike} titulo="Chega à praça sem cair?">
-      <Tutorial jogo="bike-na-ladeira" />
-
+    <MolduraDoJogo jogo={bike} titulo="Chega à praça sem cair?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *da descida*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Uma cidade *de verdade*" /></h2>
-        <p className="intro">As ruas são de Valparaíso, no Chile, uma cidade de morros coloridos que descem até o mar. São cinco descidas em dois morros, por escadarias, vielas, telhados e rampas. Na partida livre, você escolhe por onde começar.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={bike} />
     </MolduraDoJogo>
   );
 }

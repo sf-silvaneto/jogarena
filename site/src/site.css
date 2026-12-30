@@ -284,7 +284,7 @@ a.botao:active{transform:translateY(2px)}
   .album .muitos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .muitos .figurinha{grid-column:auto}.muitos .figurinha{gap:14px}
   .muitos .figurinha h3{font-size:1.375rem}
-  .muitos .legenda,.muitos .legenda .peso,.muitos .acoes>*{min-width:0;overflow-wrap:anywhere}
+  .muitos .legenda,.muitos .acoes>*{min-width:0;overflow-wrap:anywhere}
   .muitos .acoes{padding-top:14px}.muitos .botao{padding-inline:16px}
 }
 @media(min-width:62.5625em){.album .muitos{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -304,8 +304,6 @@ a.botao:active{transform:translateY(2px)}
 .selo-do-aparelho{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 .selos svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* barras cheias = mais pesado */
-.peso,.album .peso{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:1rem;font-weight:600;line-height:1.3}
-.peso svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ranking */
 .ranking-vago{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:clamp(20px,3vw,32px);font-size:1.125rem}
@@ -348,7 +346,7 @@ button.botao:disabled{background:#8a7f91;color:#fff;box-shadow:none;opacity:.6;c
 .combinado>div{flex:1 1 280px}
 .combinado h2{font-size:clamp(1.375rem,2.6vw,1.875rem)}
 .combinado p{margin-top:8px;max-width:36em}
-.duvidas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding-top:0}
+.duvidas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}.duvidas.faixa{padding-top:0}
 details{border-radius:16px;background:var(--folha)}
 details+details{margin-top:10px}
 summary{overflow-wrap:anywhere;hyphens:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px;text-wrap:balance;font-size:1.125rem;font-weight:700;cursor:pointer;list-style:none}
@@ -362,41 +360,64 @@ details p+p{margin-top:10px}
 .duvidas-ao-lado a.botao.contorno{color:var(--link)}
 .duvidas-ao-lado p{margin:12px 0 18px;color:var(--suave);font-size:1.0625rem}
 
-/* capa do jogo: é noite nos dois temas */
-.capa{overflow:clip;position:relative;display:flex;flex-direction:column;min-height:min(100svh,920px);isolation:isolate;--tinta:#fff;--fundo:var(--jabuticaba);background:var(--jabuticaba);color:#fff}
-.capa picture,.capa::before{position:absolute;inset:0;z-index:-1}
-.capa picture{z-index:-2}
-.capa picture img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
-.capa::before{content:"";background:linear-gradient(#1c0b28d9,#1c0b2866 5rem,#1c0b2800 12rem,#1c0b2800 70%,var(--jabuticaba))}
-/* cores da foto, para o topo não ficar vazio enquanto ela chega */
-.de-defenda-o-fogo{background-image:linear-gradient(#5b2f33,#8a4a35 38%,var(--jabuticaba) 85%)}
-.de-drift-na-serra{background-image:linear-gradient(#5f8fa8,#4f7f3d 32%,#a4502c 55%,var(--jabuticaba) 88%)}
-.de-drift-no-lago{background-image:linear-gradient(#3f86c4,#8fb9d6 38%,#3b5a72 52%,var(--jabuticaba) 88%)}
-.de-resgate-no-temporal{background-image:linear-gradient(#26364d,#3b5068 40%,#12303f 60%,var(--jabuticaba) 88%)}
-.chamada{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-block:24vh clamp(36px,6vh,72px)}
-.chamada h1{color:#fff;max-width:6em;font-size:clamp(min(3.5rem,14vw),6.4vw,6rem);line-height:.96;letter-spacing:-.035em}
-.chamada h1.longo{max-width:9em;font-size:clamp(min(3rem,12.4vw),7.4vw,6rem);line-height:.98}
-/* o escuro começa logo acima do título, seja qual for a altura do texto */
-.letreiro{position:relative}
-.letreiro::before{content:"";position:absolute;inset:-6rem -100vw -100vh;z-index:-1;background:linear-gradient(#1c0b2800,#1c0b28b8 6rem,#1c0b28e6 14rem,var(--jabuticaba))}
-@media(min-width:62.5em){.letreiro::before{-webkit-mask:linear-gradient(90deg,#000 calc(100vw + 26rem),#0000 calc(100vw + 50rem));mask:linear-gradient(90deg,#000 calc(100vw + 26rem),#0000 calc(100vw + 50rem))}}
-.chamada p{max-width:27em;margin-top:24px;font-size:1.1875rem;text-wrap:pretty}
-.chamada .acoes{margin-top:20px}
-.chamada .botao{color:var(--casca)}.chamada .botao.contorno{color:#fff;background:#0004}
-.chamada .recado-do-link,.painel .recado-do-link{flex-basis:100%;margin:0;font-size:1rem}
-.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.etiquetas .selos{display:contents}
-.etiquetas :is(li,.peso,.jeito){display:flex;align-items:center;min-height:36px;margin:0;padding:4px 14px 4px 10px;border-radius:99px;background:#ffffff1f;color:#fff;font:600 1rem/1.3 Rubik,system-ui,sans-serif}
-.etiquetas svg,.antes-de-jogar svg{color:var(--titulo)}
-.antes-de-jogar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:39rem;margin-top:14px}
-.antes-de-jogar a{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:14px;background:#ffffff14;color:#fff;text-decoration:none}
-.antes-de-jogar svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.antes-de-jogar strong{display:block;font-weight:600;line-height:1.25}
-.antes-de-jogar small{display:block;margin-top:3px;color:var(--texto);font:400 .9375rem/1.35 Atkinson,Rubik,system-ui,sans-serif}
-@media(hover:hover){.antes-de-jogar a:hover{background:#ffffff29}.antes-de-jogar a:hover strong{text-decoration:underline;text-underline-offset:3px}}
-.chamada .meta-de-hoje{margin-top:14px;font-weight:700}
-
-.regras-do-jogo{background:var(--folha)}
+/* página do jogo: fotos de um lado, painel na cor do jogo do outro, e o resto em abas. O alto é noite nos dois temas */
+.capa{position:relative;isolation:isolate;--tinta:#fff;--fundo:var(--jabuticaba);background:var(--jabuticaba);color:#fff}
+.chamada{display:grid;gap:16px;padding-block:4px 24px}
+.fotos-do-jogo{display:flex;flex-direction:column;gap:12px}
+.foto-grande{width:100%;height:min(66vw,34svh);border-radius:18px;background:#351a47;object-fit:cover;object-position:62% 60%}
+.miniaturas{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:clamp(6px,1vw,12px)}
+.miniaturas button{position:relative;display:flex;flex-direction:column;min-height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--depois);font-size:.9375rem;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;touch-action:manipulation}
+.miniaturas img{flex:none;width:100%;height:clamp(44px,7vw,92px);border:3px solid transparent;border-radius:12px;object-fit:cover}
+.miniaturas span{margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:40em){.miniaturas span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+.miniaturas [aria-pressed=true]{color:#fff}.miniaturas [aria-pressed=true] img{border-color:var(--ipe)}
+@media(hover:hover){.miniaturas button:hover{color:#fff}.miniaturas button:hover img{border-color:#ffffff80}.miniaturas [aria-pressed=true]:hover img{border-color:var(--ipe)}}
+.painel-do-jogo{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:var(--cor);overflow-wrap:anywhere}
+.painel-do-jogo h1{font-size:clamp(min(2.125rem,11vw),4vw,2.875rem);line-height:1;letter-spacing:-.03em}
+.painel-do-jogo .frase{color:#f1e9f6;font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
+.painel-do-jogo .meta-de-hoje{padding-top:12px;border-top:1px solid #ffffff42;font:400 1rem/1.3 var(--letra-titulo)}
+.painel-do-jogo .meta-de-hoje .rotulo{display:block;color:#f1e9f6;font-weight:400}
+.painel-do-jogo .meta-de-hoje strong{color:#fff;font-size:1.5rem;font-weight:700;line-height:1.2}
+.painel-do-jogo .aviso-computador{font-weight:600}
+.painel-do-jogo .acoes{flex-direction:column;align-items:stretch;gap:10px;margin:0}
+.painel-do-jogo .botao{width:100%;padding-inline:16px;color:var(--casca)}.painel-do-jogo .botao.contorno{color:#fff;background:none}
+.painel-do-jogo .recado-do-link,.painel .recado-do-link{flex-basis:100%;margin:0;font-size:1rem}
+.painel-do-jogo .recorde{margin:0;background:#0000003d;color:#fff}.painel-do-jogo .recorde .rotulo{color:#fff}
+/* celular, computador e controle: o desenho em cima e o nome embaixo */
+.painel-do-jogo .selos{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:8px;margin:0;padding:14px 0 0;border-top:1px solid #ffffff42;list-style:none}
+.painel-do-jogo .selo-do-aparelho{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font:600 .9375rem/1.2 var(--letra-titulo);text-align:center}
+.painel-do-jogo .selos svg{flex:none;width:32px;height:32px;fill:none;stroke:var(--ipe);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ficha-curta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.25rem),1fr));gap:10px;padding-top:14px;border-top:1px solid #ffffff42;font-family:var(--letra-titulo);text-align:center}
+.ficha-curta dt{color:#f1e9f6;font-size:.9375rem}
+.ficha-curta dd{font-weight:600;line-height:1.3}.ficha-curta small{display:block;color:#ffd76b;font-size:.875rem;font-weight:500}
+.aviso-de-conforto{display:flex;align-items:center;gap:10px;min-height:44px;color:#f1e9f6;font-size:1rem;line-height:1.35;text-decoration:none}
+.aviso-de-conforto u{color:#fff;text-underline-offset:3px}
+.aviso-de-conforto svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fila-de-abas{position:relative;display:flex;gap:clamp(20px,2.4vw,32px);padding-inline:max(20px,5vw,calc((100% - 1240px)/2));border-bottom:1px solid var(--risco);overflow-x:auto;scrollbar-width:none}
+.fila-de-abas button{flex:none;min-height:60px;padding:4px 0 0;border:0;border-bottom:4px solid transparent;background:none;color:var(--suave);font-size:1.0625rem;font-weight:600;cursor:pointer;touch-action:manipulation}
+.fila-de-abas [aria-selected=true]{border-color:var(--acao);color:var(--tinta)}
+.fila-de-abas button:focus-visible{outline-offset:-3px}
+@media(hover:hover){.fila-de-abas button:hover{color:var(--tinta)}}
+.parte-do-jogo{padding-block:clamp(28px,3.4vw,44px) clamp(36px,5vw,64px);scroll-margin-top:62px}
+.parte-do-jogo:not([hidden]){display:grid;gap:clamp(32px,4vw,52px)}
+.parte-do-jogo .ranking{margin:0}
+@media(min-width:62em){
+  .chamada{grid-template-columns:minmax(0,1fr) 24.5rem;gap:24px;padding-block:8px 28px}
+  .foto-grande{flex:1;height:0;min-height:26rem}
+  .painel-do-jogo{padding:26px 28px}
+}
+/* celular deitado: a foto ao lado, e o botão do desafio cabe na primeira tela */
+@media(max-height:30em) and (min-width:40.0625em){
+  .topo{padding-block:4px}
+  .chamada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:16px}
+  .foto-grande{flex:none;height:48svh;min-height:0}
+  .painel-do-jogo{gap:10px;padding:14px 18px}.painel-do-jogo h1{font-size:1.75rem}.painel-do-jogo .frase{display:none}
+}
+/* telas baixas, em pé: a foto encolhe para o botão caber */
+@media(orientation:portrait) and (max-height:48em) and (max-width:40em){
+  .foto-grande{height:22svh}
+  .painel-do-jogo{gap:10px;padding:16px}.painel-do-jogo h1{font-size:min(1.875rem,10vw)}
+}
 .lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
 .lista p{margin-top:6px}
 .lista .custo{font-weight:700;font-variant-numeric:tabular-nums}
@@ -404,13 +425,6 @@ details p+p{margin-top:10px}
 .passos li{counter-increment:passo}
 .passos li::before{content:counter(passo);display:grid;place-items:center;width:2.125rem;height:2.125rem;margin-bottom:10px;border-radius:9px;background:var(--tinta);color:var(--fundo);font:800 1.3125rem/1 Rubik,system-ui,sans-serif}
 .passos p{margin-top:4px}
-.comandos .intro+h2{margin-top:40px}
-.terras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
-.terras figure{display:flex;flex-direction:column;grid-column:span 2;padding:6px;border-radius:14px;background:#fff;color:var(--casca);box-shadow:0 8px 18px -8px #2b0f3a80}
-.terras:not(.tres) figure:nth-child(-n+2){grid-column:span 3}
-.terras.tres figure{grid-column:span 2}
-.terras img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px}
-.terras figcaption{padding:8px 8px 4px;font-size:1.125rem;font-weight:700}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
 .modos dl>div{display:contents}
 .modos dl{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:10px 16px;margin-top:16px}
@@ -476,26 +490,8 @@ details p+p{margin-top:10px}
   .favorito{top:7px;right:7px;width:44px;height:44px}
   .rodape{grid-template-columns:minmax(0,1fr)}
   .lista,.modos{grid-template-columns:minmax(0,1fr);gap:26px}
-  .terras figure,.terras:not(.tres) figure:nth-child(-n+2),.terras.tres figure{grid-column:1/-1}
-  .chamada .acoes,.chamada .botao,.final .botao{width:100%}
-  .antes-de-jogar{grid-template-columns:minmax(0,1fr)}
-  .etiquetas :is(li,.peso,.jeito){padding:4px 11px 4px 8px;font-size:.9375rem}
+  .final .botao{width:100%}
   .texto{margin-inline:12px}
-}
-/* em pé: nome e botão mais perto do topo, e o começo do tutorial já aparece */
-@media(orientation:portrait){
-  .capa{min-height:0}
-  .capa picture{bottom:auto;height:min(120vw,62svh)}
-  .capa picture::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(#1c0b2800,var(--jabuticaba))}
-  .capa picture img{object-position:62% 50%}
-  .chamada{padding-block:clamp(120px,32svh,420px) 32px}
-}
-/* celular deitado: o botão do desafio cabe na primeira tela */
-@media(max-height:30em) and (min-width:40.0625em){
-  .topo{padding-block:4px}
-  .chamada{padding-block:12px 20px}
-  .chamada h1,.chamada h1.longo{font-size:3.25rem}
-  .chamada p,.chamada .acoes,.chamada .meta-de-hoje{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -749,7 +745,6 @@ details p+p{margin-top:10px}
 .texto ol{margin-top:14px;padding-left:1.4em}
 .texto .destaque{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:700;overflow-wrap:anywhere}
 .atualizada{margin-top:32px!important;color:var(--suave)}
-.para-pais{padding-bottom:0}
 .para-pais p{max-width:44em;margin-top:12px}
 @media(hover:hover){.rodape a:hover,.indice a:hover{color:inherit;text-decoration:underline}.rodape a:hover{color:#fff}}
 @media(max-width:56em){.com-indice{grid-template-columns:minmax(0,1fr)}.indice{position:static}.indice ul{columns:2;column-gap:24px}.indice-largo{display:none}.indice-curto{display:block}}
@@ -780,13 +775,10 @@ details p+p{margin-top:10px}
 :is(.passos,.lista,.modos,.lembretes,.para-pais,.combinado) :is(p,dd,li){text-wrap:pretty}
 /* tela estreita ou letra muito ampliada: o comando em cima, o que ele faz embaixo */
 @media(max-width:19.9em){.modos dl{grid-template-columns:minmax(0,1fr);gap:2px}.modos dd{margin-bottom:10px}}
-/* telas baixas: o botão da página do jogo cabe na primeira tela */
-@media(orientation:portrait) and (max-height:42em){.chamada{padding-top:72px}.chamada h1.longo{font-size:min(2.5rem,11.5vw)}.chamada p{margin-top:12px;font-size:1.0625rem;line-height:1.4}.chamada .meta-de-hoje{margin-top:8px}.chamada .acoes{margin-top:14px}}
-@media(orientation:landscape) and (max-height:50em) and (min-height:30.0625em){.chamada{padding-top:12vh}.chamada h1.longo{font-size:min(6.4vw,4.75rem)}.chamada p{margin-top:14px}}
 
 /* leitura: o site inteiro usa a Atkinson, feita para quem tem dificuldade de ler; títulos, botões, rótulos, menus, nomes e números são Rubik */
-:root :is(h1,h2,h3,h4,button,.botao,summary,label,dt,legend,select,input,textarea,.topo,.rodape a,.abas,.atalhos-do-progresso,.atalhos-do-jogo,.placar,.total,.janela-do-controle,.barra-do-controle){font-family:var(--letra-titulo)}
-:where(.texto,.cartao,.lista,.lembretes,.passos,.resumo-da-pagina,.sobre-a-carta,.ranking-vago,.combinado,.para-pais,.modos,.letreiro,.painel) :where(p,li,dd):not([class]),details>div,.painel .resumo{color:var(--texto)}
+:root :is(h1,h2,h3,h4,button,.botao,summary,label,dt,legend,select,input,textarea,.topo,.rodape a,.abas,.atalhos-do-progresso,.placar,.total,.janela-do-controle,.barra-do-controle){font-family:var(--letra-titulo)}
+:where(.texto,.cartao,.lista,.lembretes,.passos,.resumo-da-pagina,.sobre-a-carta,.ranking-vago,.combinado,.para-pais,.modos,.painel) :where(p,li,dd):not([class]),details>div,.painel .resumo{color:var(--texto)}
 .texto :is(p:not([class]),:is(ul,ol):not(.placar)>li),details>div{font-size:1.125rem;line-height:1.55}
 .texto h2,.resumo-da-pagina h3{color:var(--titulo)}
 :is(.texto,.lembretes,.combinado,.cartao,.ranking-vago,.sobre-a-carta) p strong,:is(.texto,.lembretes) li strong{color:var(--tinta);font-weight:700}
@@ -830,8 +822,6 @@ details p+p{margin-top:10px}
 .album .arte .selos svg{width:18px;height:18px}
 /* no celular, o desenho do coração encolhe e a área de toque continua com 44 px */
 @media(max-width:40em){.figurinha .favorito{top:4px;right:4px;width:46px;height:46px;border:6px solid transparent;background-clip:padding-box}.figurinha .favorito svg{width:20px;height:20px}.figurinha .legenda .tipo{font-size:.9375rem}.figurinha .legenda .recorde{padding:6px 9px 6px 7px}.album .arte .selos{left:5px;bottom:5px;padding:4px 7px}.album .arte .selos svg{width:16px;height:16px}}
-/* celular deitado: so a primeira frase, para o botao caber na primeira tela */
-@media(max-height:480px) and (orientation:landscape){.letreiro .resto{display:none}}
 
 /* favoritos: coracao cheio em vermelho e o aviso no pe da tela */
 .figurinha .favorito[data-ligado]{background-color:var(--goiaba);color:#fff}
@@ -907,11 +897,6 @@ details p+p{margin-top:10px}
 .janela-do-controle .botao{border:0;font-family:inherit}
 /* estados do "menos movimento" que dependem do botão do site, e não só do sistema */
 :root[data-calmo] .topo.preso,:root[data-calmo] .topo.saindo{animation:none;transition:none}
-/* atalhos no alto da página do jogo: "Ver: Comandos · Regras · Ranking · Para pais" */
-p.atalhos-do-jogo{max-width:none;margin-top:14px;font-size:.9375rem;line-height:1.9;text-wrap:wrap}
-.atalhos-do-jogo a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;background:#ffffff1f;color:#fff;font-weight:600;text-decoration:none}
-.atalhos-do-jogo a+a{margin-left:8px}
-@media(hover:hover){.atalhos-do-jogo a:hover{background:#ffffff38}}
 /* "Ranking de cada jogo": alvos de 44 px no celular, duas colunas no computador */
 .texto .jogos-do-ranking{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .texto .jogos-do-ranking li{margin:0}

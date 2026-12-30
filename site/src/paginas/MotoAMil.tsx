@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { moto } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'moto-a-mil-vila', nome: 'A vila', alt: 'Uma rua estreita entre casas, vista por cima do painel da moto' },
@@ -36,28 +33,13 @@ const pontos = [
   { nome: 'Desafio do dia', texto: 'O trecho e os rivais são os mesmos para todos.' },
 ];
 
+const sobre = { titulo: 'Uma ilha *a toda velocidade*', texto: 'São 60 km de estrada, da vila até o alto da serra.' };
+
 export function MotoAMil() {
   return (
-    <MolduraDoJogo jogo={moto} titulo="Chega na frente dos três?">
-      <Tutorial jogo="moto-a-mil" />
-
-      <ListaDeRegras id="regras" titulo="Doze trechos e *uma volta*" regras={trechos} />
-      <ListaDeRegras id="regras-2" titulo="Como os *pontos* contam" regras={pontos} />
-
-      <section className="faixa">
-        <h2><Realce texto="Uma ilha *a toda velocidade*" /></h2>
-        <p className="intro">São 60 km de estrada, da vila até o alto da serra.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={moto} />
+    <MolduraDoJogo jogo={moto} titulo="Chega na frente dos três?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Doze trechos e *uma volta*" regras={trechos} />
+      <ListaDeRegras titulo="Como os *pontos* contam" regras={pontos} />
     </MolduraDoJogo>
   );
 }

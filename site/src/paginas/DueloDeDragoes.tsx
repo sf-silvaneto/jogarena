@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { duelo } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'duelo-de-dragoes-castelo', nome: 'O castelo', alt: 'Um dragão voando rente às torres de um castelo gigante' },
@@ -28,28 +25,13 @@ const escolhas = [
   { nome: 'Em times', texto: 'Na partida livre, também dá para lutar em times de três contra três.' },
 ];
 
+const sobre = { titulo: 'Um céu aberto *em volta do castelo*', texto: 'Voe entre as torres, esconda-se nas nuvens e passe pelas ilhas do céu para recuperar a vida.' };
+
 export function DueloDeDragoes() {
   return (
-    <MolduraDoJogo jogo={duelo} titulo="Quem manda no céu?">
-      <Tutorial jogo="duelo-de-dragoes" />
-
-      <ListaDeRegras id="regras" titulo="Como ganhar *pontos*" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="Quatro dragões, *quatro poderes*" regras={escolhas} />
-
-      <section className="faixa">
-        <h2><Realce texto="Um céu aberto *em volta do castelo*" /></h2>
-        <p className="intro">Voe entre as torres, esconda-se nas nuvens e passe pelas ilhas do céu para recuperar a vida.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={duelo} />
+    <MolduraDoJogo jogo={duelo} titulo="Quem manda no céu?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Como ganhar *pontos*" regras={regras} />
+      <ListaDeRegras titulo="Quatro dragões, *quatro poderes*" regras={escolhas} />
     </MolduraDoJogo>
   );
 }

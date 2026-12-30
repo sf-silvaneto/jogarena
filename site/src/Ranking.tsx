@@ -140,13 +140,6 @@ const REGRA = 'Bater a meta do dia vale 100 pontos. Metade da meta vale 50, e o 
 
 const semNinguem = (e: Estado) => e.fase === 'pronto' && !e.dados.lista.length;
 
-/** Some por inteiro enquanto o ranking não estiver ligado; depois de aberto, trocar de período não some com ele. */
-function useAberto(estado: Estado) {
-  const [abriu, setAbriu] = useState(false), ligado = estado.fase === 'pronto' && estado.dados.ligado;
-  if (ligado && !abriu) setAbriu(true);
-  return ligado || abriu;
-}
-
 /**
  * Na página inicial: só a lista geral. Começa como uma linha, que já vem na página, e vira lista quando há gente e ela ainda está
  * abaixo da tela, para nada pular sob o dedo. Com o dia vazio, mostra a semana.
@@ -187,31 +180,25 @@ export function RankingGeral() {
   );
 }
 
-/** Na página de cada jogo: só a lista dele. */
+/** Na página de cada jogo, em uma aba: só a lista dele. */
 export function RankingDoJogo({ jogo }: { jogo: JogoPronto }) {
-  const id = jogo.id as Jogo, dia = useSementeDoDia(), ancora = useRef<HTMLDivElement>(null);
-  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, anterior, atualizar } = useRanking(id, periodo), aberto = useAberto(estado);
-  // Quem vem do jogo pelo "Ver o ranking" chega antes de a lista existir.
-  useEffect(() => { if (aberto && window.location.hash === '#ranking') ancora.current?.scrollIntoView(); }, [aberto]);
-  // A âncora existe mesmo com o ranking fechado, para o link nunca apontar para o nada.
+  const id = jogo.id as Jogo, dia = useSementeDoDia(), secao = useRef<HTMLElement>(null);
+  const [periodo, mudar] = useState<PeriodoDoRanking>('hoje'), { estado, anterior, atualizar } = useRanking(id, periodo), pronto = estado.fase === 'pronto', fechado = pronto && !estado.dados.ligado;
+  // Quem vem do jogo pelo "Ver o ranking" chega antes de a lista existir, e a página ainda é curta para rolar até aqui.
+  useEffect(() => { if (pronto && window.location.hash === '#ranking') secao.current?.closest('[role=tabpanel]')?.scrollIntoView(); }, [pronto]);
   return (
-    <div id="ranking" ref={ancora}>
-      {estado.fase === 'pronto' && !estado.dados.ligado && (
-        <section className="faixa" aria-labelledby="ranking-do-jogo">
-          <div className="ranking"><h2 id="ranking-do-jogo">Ranking de <span className="destaque-do-titulo">{jogo.nome}</span></h2><p>O ranking está fechado por enquanto. Jogue o desafio do dia e volte depois.</p></div>
-        </section>
+    <section className="ranking" ref={secao}>
+      <div>
+        <h2>Ranking de <span className="destaque-do-titulo">{jogo.nome}</span></h2>
+        {!fechado && <MetaDeHoje jogo={id} />}
+      </div>
+      {fechado ? <p>O ranking está fechado por enquanto. Jogue o desafio do dia e volte depois.</p> : (
+        <>
+          <Quadro qual={id} {...{ estado, anterior, periodo, mudar, atualizar }} />
+          <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>
+        </>
       )}
-      {aberto && (
-        <section className="faixa" aria-labelledby="ranking-do-jogo">
-          <div className="ranking">
-            <h2 id="ranking-do-jogo">Ranking de <span className="destaque-do-titulo">{jogo.nome}</span></h2>
-            <MetaDeHoje jogo={id} />
-            <Quadro qual={id} {...{ estado, anterior, periodo, mudar, atualizar }} />
-            <p className="sob-placar">{!semNinguem(estado) && <>Vale o desafio do dia: <a href={linkDaProva(jogo, dia)}>jogue o de hoje</a>. </>}Veja também o <a href="/ranking/">ranking geral</a>.</p>
-          </div>
-        </section>
-      )}
-    </div>
+    </section>
   );
 }
 

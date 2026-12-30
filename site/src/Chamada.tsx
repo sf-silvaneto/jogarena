@@ -1,16 +1,21 @@
 // O alto e o fim da página de cada jogo. Os jogos e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
 import { useState, type ReactNode } from 'react';
 import type { Jogo } from '../../jogos/cadastro';
+import { Abas } from './Abas';
 import { useProntos } from './ajustes';
-import { AntesDeJogar } from './Conforto';
+import { AvisoDeConforto } from './Conforto';
 import { Creditos } from './Creditos';
 import { useGuardado, useSementeDoDia } from './desafio';
+import { Fotos, type Cena } from './Fotos';
 import { abrirDesafio } from './hoje';
-import { tamanhosDaArte, type JogoPronto } from './jogos';
-import { MetaEmCores } from './MetaDeHoje';
+import type { JogoPronto } from './jogos';
+import { metaDoDia } from './MetaDeHoje';
 import { Avisos, Rodape, Topo } from './Moldura';
+import { RankingDoJogo } from './Ranking';
+import { Realce } from './Realce';
 import { Recorde } from './Recorde';
-import { Jeito, ParaPais, Peso, Selos } from './Selos';
+import { comMaiuscula, FichaCurta, ParaPais, Selos } from './Selos';
+import { ComoJogar, Comandos } from './Tutorial';
 
 /** No celular, o jogo que só abre no computador oferece um parecido e leva o endereço para o outro aparelho. */
 export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
@@ -32,33 +37,24 @@ export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | nu
 
 const soNoComputador = (jogo: JogoPronto) => (jogo.onde.celular ? '' : ' so-computador');
 
-function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
-  const dia = useSementeDoDia(), so = soNoComputador(jogo), frases = jogo.resumo.split(/(?<=\.) /), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
+/** O painel na cor do jogo: nome, desafio, os botões e a ficha curta. */
+function PainelDoJogo({ jogo }: { jogo: JogoPronto }) {
+  const dia = useSementeDoDia(), so = soNoComputador(jogo), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, meta = metaDoDia(jogo.id as Jogo, dia).split(': ')[1] ?? 'um novo todo dia';
   return (
-    <div className={`capa de-${jogo.id}`}>
-      <picture>
-        <source media="(orientation:portrait),(max-width:640px)" srcSet={`/img/${jogo.id}-arte-celular.webp`} />
-        <img src={`/img/${jogo.id}-arte.webp`} srcSet={tamanhosDaArte(`/img/${jogo.id}-arte`)} sizes="100vw" alt="" width={1600} height={900} fetchPriority="high" />
-      </picture>
-      <Topo />
-      <main className="faixa chamada" id="conteudo" tabIndex={-1}>
-        <div className="letreiro">
-          <h1 className="longo" translate="no">{jogo.nome}</h1>
-          <p>{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
-          <p className="meta-de-hoje"><MetaEmCores jogo={jogo.id as Jogo} dia={dia} /></p>
-          {so && <p className="so-toque">Este jogo só abre no computador.</p>}
-          <div className="acoes" id="desafio">
-            <a className={`botao ipe${so}`} data-jogar="" {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>
-            <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Jogar sem desafio<span className="so-leitor">, sem a meta de hoje e sem carta</span></a>
-            <OutroCaminho jogo={jogo} dia={dia} />
-          </div>
-          {jogo.onde.celular && <p className="deitado so-toque">Com o celular deitado, você vê mais.</p>}
-          <p className="atalhos-do-jogo">Ver: <a href="#como-jogar">Como jogar</a> · <a href="#comandos">Comandos</a> · <a href="#regras">Regras</a> · <a href="#ranking">Ranking</a> · <a href="#para-pais">Para pais e responsáveis</a></p>
-          {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
-          <div className="etiquetas"><Selos onde={jogo.onde} /><Jeito jogo={jogo} /><Peso mb={jogo.peso} /></div>
-          <AntesDeJogar jogo={jogo} />
-        </div>
-      </main>
+    <div className="painel-do-jogo" data-jogo={jogo.id}>
+      <h1 translate="no">{jogo.nome}</h1>
+      <p className="frase">{jogo.resumo.split(/(?<=\.) /)[0]}</p>
+      <p className={`meta-de-hoje${so}`}><span className="rotulo">Desafio de hoje<span className="so-leitor">: </span></span> <strong>{comMaiuscula(meta)}</strong></p>
+      {so && <p className="so-toque aviso-computador">Este jogo só abre no computador.</p>}
+      <div className="acoes" id="desafio">
+        <a className={`botao ipe${so}`} data-jogar="" {...abrirDesafio(jogo, dia)}>Jogar o desafio</a>
+        <a className={`botao contorno${so}`} href={`${jogo.endereco}#direto=1`}>Jogar sem desafio<span className="so-leitor">, sem a meta de hoje e sem carta</span></a>
+        <OutroCaminho jogo={jogo} dia={dia} />
+      </div>
+      {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
+      <Selos onde={jogo.onde} />
+      <FichaCurta jogo={jogo} />
+      <AvisoDeConforto jogo={jogo} />
     </div>
   );
 }
@@ -74,16 +70,31 @@ function FinalDoJogo({ jogo, titulo }: { jogo: JogoPronto; titulo: string }) {
   );
 }
 
-/** A página inteira de um jogo: os avisos, a capa com o menu e o desafio, o que é só daquele jogo, e o fim igual para todos. */
-export function MolduraDoJogo({ jogo, titulo, children }: { jogo: JogoPronto; titulo: string; children: ReactNode }) {
+/** O que a página conta do lugar do jogo. O título leva a parte em cor entre asteriscos. */
+export interface SobreOJogo { titulo: string; texto: string }
+
+/** A página inteira de um jogo: as fotos e o painel no alto, as partes em abas, com as regras de cada um em `children`, e o fim igual para todos. */
+export function MolduraDoJogo({ jogo, titulo, cenas = [], sobre, children }: { jogo: JogoPronto; titulo: string; cenas?: readonly Cena[]; sobre?: SobreOJogo; children: ReactNode }) {
+  const id = jogo.id as Jogo;
   return (
     <>
       <Avisos />
-      <CapaDoJogo jogo={jogo} />
-      {children}
+      <div className="capa">
+        <Topo />
+        <main className="faixa chamada" id="conteudo" tabIndex={-1}>
+          <Fotos jogo={jogo} cenas={cenas} />
+          <PainelDoJogo jogo={jogo} />
+        </main>
+      </div>
+      <Abas rotulo={`Sobre ${jogo.nome}`} abas={[
+        { id: 'como-jogar', nome: 'Como jogar', conteudo: <ComoJogar jogo={id} /> },
+        { id: 'comandos', nome: 'Comandos', conteudo: <Comandos jogo={id} /> },
+        { id: 'regras', nome: 'Regras', conteudo: <>{children}{sobre && <section><h2><Realce texto={sobre.titulo} /></h2><p className="intro">{sobre.texto}</p></section>}</> },
+        { id: 'ranking', nome: 'Ranking', conteudo: <RankingDoJogo jogo={jogo} />, aoAbrir: true },
+        { id: 'para-pais', nome: 'Para pais e responsáveis', conteudo: <ParaPais jogo={jogo} /> },
+      ]} />
       <FinalDoJogo jogo={jogo} titulo={titulo} />
-      <ParaPais jogo={jogo} />
-      <Creditos jogo={jogo.id as Jogo} />
+      <Creditos jogo={id} />
       <Rodape />
     </>
   );

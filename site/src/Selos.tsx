@@ -31,15 +31,15 @@ export const Jeito = ({ jogo }: { jogo: JogoPronto }) => <p className="jeito">N�
 /** O mesmo em poucas palavras, para a miniatura da escolha. O controle fica na página do jogo. */
 export const lerAparelhos = (onde: Compatibilidade) => (onde.celular ? (onde.computador ? 'Celular e computador' : 'Só no celular') : 'Só no computador');
 
-/** Quanto o jogo baixa na primeira visita. Só na página do jogo. */
-export function Peso({ mb }: { mb: number }) {
-  return (
-    <p className="peso">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 16.5V20h16v-3.5" /></svg>
-      <span><span className="so-leitor">Baixa cerca de </span>{mb.toLocaleString('pt-BR')} MB{mb >= PESADO && ': prefira o Wi-Fi'}</span>
-    </p>
-  );
-}
+export const comMaiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** Nível, duração e quanto baixa na primeira visita. Só na página do jogo. */
+export const FichaCurta = ({ jogo: { dificuldade, dura, peso } }: { jogo: JogoPronto }) => (
+  <dl className="ficha-curta">
+    <div><dt>Nível</dt><dd>{comMaiuscula(dificuldade)}</dd></div>
+    <div><dt>Partida</dt><dd>{dura}</dd></div>
+    <div><dt>Baixa</dt><dd>{peso.toLocaleString('pt-BR')} MB{peso >= PESADO && <small>Prefira o Wi-Fi</small>}</dd></div>
+  </dl>
+);
 
 /** Nas listas, só no toque e só para jogo pesado: quem está no pacote de dados sabe antes de abrir. */
 export const AvisoDePeso = ({ jogo }: { jogo: JogoPronto }) => (jogo.onde.celular && jogo.peso >= PESADO ? <p className="so-toque aviso-de-peso">{jogo.peso.toLocaleString('pt-BR')} MB: prefira o Wi-Fi</p> : null);
@@ -64,8 +64,8 @@ export function OQuePrecisa({ id }: { id: Jogo }) {
 
 /** O que os pais precisam saber do conteúdo. Fica na página do jogo. */
 export const ParaPais = ({ jogo }: { jogo: JogoPronto }) => (
-  <section className="faixa para-pais" aria-labelledby="para-pais">
-    <h2 id="para-pais"><Realce texto="Para *pais e responsáveis*" /></h2>
+  <section className="para-pais">
+    <h2><Realce texto="Para *pais e responsáveis*" /></h2>
     <p>{jogo.paraPais} Não há chat, compra nem propaganda. Combinem um <a href="/tempo/">limite de tempo</a>.</p>
   </section>
 );

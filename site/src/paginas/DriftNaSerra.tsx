@@ -1,9 +1,6 @@
-import { Realce } from '../Realce';
 import { MolduraDoJogo } from '../Chamada';
 import { serra } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Tutorial } from '../Tutorial';
 
 const lugares = [
   { arquivo: 'drift-na-serra-vila', nome: 'Vila da represa', alt: 'Carro verde na rua da vila, entre casas coloridas de telha' },
@@ -18,27 +15,12 @@ const regras = [
   { nome: 'Relógio', texto: 'Começa no “Vai!”, mesmo com o carro parado. A câmera segue o carro sozinha.' },
 ];
 
+const sobre = { titulo: 'Da represa *ao alto da serra*', texto: 'Uma volta leva de 2 a 3 minutos, e o tempo máximo é de 8 minutos: se ele acabar antes, os pontos feitos valem. O nitro dura 2 segundos e volta em 5. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil. A ajuda na direção já vem ligada: ela freia antes das curvas, e você pode desligar na pausa.' };
+
 export function DriftNaSerra() {
   return (
-    <MolduraDoJogo jogo={serra} titulo="Quanta serra você levanta?">
-      <Tutorial jogo="drift-na-serra" />
-
+    <MolduraDoJogo jogo={serra} titulo="Quanta serra você levanta?" cenas={lugares} sobre={sobre}>
       <ListaDeRegras titulo="Regras *da volta*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Da represa *ao alto da serra*" /></h2>
-        <p className="intro">Uma volta leva de 2 a 3 minutos, e o tempo máximo é de 8 minutos: se ele acabar antes, os pontos feitos valem. O nitro dura 2 segundos e volta em 5. Medalha de bronze com 4 mil pontos, prata com 10 mil e ouro com 18 mil. A ajuda na direção já vem ligada: ela freia antes das curvas, e você pode desligar na pausa.</p>
-        <div className="terras tres">
-          {lugares.map(l => (
-            <figure key={l.arquivo}>
-              <img src={`/img/${l.arquivo}.webp`} alt={l.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{l.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={serra} />
     </MolduraDoJogo>
   );
 }

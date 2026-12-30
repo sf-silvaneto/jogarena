@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { neve } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'manobras-na-neve-sol', nome: 'Dia de sol', alt: 'A pessoa desce de snowboard ao sol e deixa um rastro na neve' },
@@ -21,27 +18,12 @@ const regras = [
   { nome: 'Desafio do dia', texto: 'A descida, o tempo e os balões são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 
+const sobre = { titulo: 'Três descidas, *uma montanha*', texto: 'A Encosta Aberta é larga e tem saltos baixos. A Fenda Azul é estreita, entre paredões. A Crista dos Saltos é para voar alto. Na partida livre, você escolhe, e o tempo muda a cada vez.' };
+
 export function ManobrasNaNeve() {
   return (
-    <MolduraDoJogo jogo={neve} titulo="Desce sem cair?">
-      <Tutorial jogo="manobras-na-neve" />
-
+    <MolduraDoJogo jogo={neve} titulo="Desce sem cair?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *da descida*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Três descidas, *uma montanha*" /></h2>
-        <p className="intro">A Encosta Aberta é larga e tem saltos baixos. A Fenda Azul é estreita, entre paredões. A Crista dos Saltos é para voar alto. Na partida livre, você escolhe, e o tempo muda a cada vez.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={neve} />
     </MolduraDoJogo>
   );
 }
