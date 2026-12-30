@@ -1,33 +1,33 @@
 import { Realce } from './Realce';
 import { Recorde } from './Recorde';
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useProntos } from './ajustes';
 import { Coracao, useDeslizar } from './Favoritos';
 import { Filtros } from './Filtros';
 import { useFavoritos } from './guardados';
 import { useGuardado } from './desafio';
-import { useDesafiosDeHoje, useJogar } from './hoje';
-import { categorias, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
+import { abrirDesafio, useDesafiosDeHoje, useJogar } from './hoje';
+import { montarAlbum, muitosJogos, nomeDoTipo, novo, PESADO, prontos as todosOsJogos, semProcura, sugestoes, tiposPara, type JogoPronto, type Procura, type Tipo } from './jogos';
 import { metaCurta } from './MetaDeHoje';
 import { useHoje } from './Palco';
-import { Jeito, Selos } from './Selos';
+import { AvisoDePeso, Jeito, Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
-function Figurinha({ jogo, dia, abrir }: { jogo: JogoPronto; dia: number | null; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
-  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, { id, venceu } = useHoje(jogo, dia);
-  const { video, mostrar, parar } = useTrailer(jogo.id), novo = dia !== null && !!jogo.desde && dia - Date.parse(jogo.desde) / 86_400_000 < 7;
+function Figurinha({ jogo, dia, venceu: jaVenceu }: { jogo: JogoPronto; dia: number | null; venceu: boolean }) {
+  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, { id, venceu: aqui } = useHoje(jogo, dia), venceu = aqui || jaVenceu;
+  const { video, mostrar, parar } = useTrailer(jogo.id);
   return (
     <li className={jogo.onde.celular ? 'figurinha' : 'figurinha so-no-computador'} onPointerEnter={e => { if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <div className="arte">
         <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 45vw, 300px" alt="" width={1000} height={750} loading="lazy" decoding="async" />
         {video}
-        <Selos onde={jogo.onde} soIcone />
+        {!jogo.onde.celular && <Selos onde={jogo.onde} soIcone />}
         {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
       </div>
       <Coracao jogo={jogo} classe="favorito" />
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
-        <p className="tipo">{novo && <span className="novo">Novo</span>}{jogo.categoria}: {jogo.genero.toLowerCase()}</p>
+        <p className="tipo">{novo(jogo, dia) && <span className="novo">Novo</span>}{jogo.categoria}: {jogo.genero.toLowerCase()}</p>
         <Jeito jogo={jogo} />
         <p className="resumo">{jogo.resumo.split(/(?<=\.) /)[0]}</p>
         <p className={venceu ? 'meta-curta venceu' : 'meta-curta'}>{dia === null ? '\u00a0' : venceu ? 'Desafio vencido' : <><span className="rotulo">Hoje:</span> {metaCurta(id, dia)}</>}</p>
@@ -35,7 +35,8 @@ function Figurinha({ jogo, dia, abrir }: { jogo: JogoPronto; dia: number | null;
         <div className="acoes">
           {/* a figurinha inteira abre a página do jogo (ver .cobre no CSS); só o botão abre a partida */}
           {!jogo.onde.celular && <p className="so-toque">Só no computador</p>}
-          <a className={jogo.onde.celular ? 'botao ipe' : 'botao ipe so-computador'} {...abrir.link}>{abrir.desafio ? 'Jogar o desafio' : 'Jogar sem desafio'}<span className="so-leitor"> de {jogo.nome}</span></a>
+          <AvisoDePeso jogo={jogo} />
+          <a className={jogo.onde.celular ? 'botao discreto' : 'botao discreto so-computador'} {...abrirDesafio(jogo, dia)}>{venceu ? 'Jogar de novo' : 'Jogar'}<span className="so-leitor"> de {jogo.nome}</span></a>
           <a className="ajuda cobre" href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
         </div>
       </div>
@@ -43,44 +44,60 @@ function Figurinha({ jogo, dia, abrir }: { jogo: JogoPronto; dia: number | null;
   );
 }
 
-const listar = new Intl.ListFormat('pt-BR');
-const aparelhos: [Entrada | null, string][] = [[null, 'Todos'], ['celular', 'Celular'], ['computador', 'Computador'], ['controle', 'Controle']];
-const tipos: [Procura['tipo'], string][] = [[null, 'Todas'], ...categorias.map((c): [Categoria, string] => [c, c]), ['leves', 'Leves'], ['favoritos', 'Favoritos']];
+const PROCURA = 'jogarena.procura';
+/** Quem volta de um jogo encontra a lista como deixou. Vale só para esta aba, e some quando ela fecha. */
+function lembrada(): Procura {
+  try { const { tipo, busca } = JSON.parse(sessionStorage.getItem(PROCURA) ?? '{}') as Partial<Procura>; return { tipo: [...tiposPara(todosOsJogos, null), 'novos'].includes(tipo ?? null) ? tipo ?? null : null, busca: typeof busca === 'string' ? busca : '' }; }
+  catch { return semProcura; }
+}
 
-function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Procura) => void; total: number }) {
-  const { aparelho, tipo, busca } = procura, filtrando = !!(aparelho || tipo || busca.trim());
+function Procurar({ procura, mudar, total, tipos }: { procura: Procura; mudar: (p: Procura) => void; total: number; tipos: Tipo[] }) {
   return (
     <>
       <div className="procurar">
-        <input type="search" aria-label="Buscar jogo" placeholder="Buscar jogo" autoComplete="off" value={busca} onChange={e => mudar({ ...procura, busca: e.target.value })} />
-        <Filtros rotulo="Categoria" opcoes={tipos} escolhida={tipo} escolher={t => mudar({ ...procura, tipo: t })} />
-        <Filtros rotulo="Mostrar jogos para" opcoes={aparelhos} escolhida={aparelho} escolher={a => mudar({ ...procura, aparelho: a })} />
+        <input type="search" name="busca" aria-label="Buscar jogo" placeholder="Buscar jogo" autoComplete="off" value={procura.busca} onChange={e => mudar({ ...procura, busca: e.target.value })} />
+        <Filtros rotulo="Mostrar" classe="em-fileira" opcoes={tipos.map(t => [t, nomeDoTipo(t)] as const)} escolhida={procura.tipo} escolher={tipo => mudar({ ...procura, tipo })} />
       </div>
-      <p className="so-leitor" role="status">{filtrando && `${total} ${total === 1 ? 'jogo' : 'jogos'}`}</p>
+      <p className="quantos" role="status">{total} {total === 1 ? 'jogo' : 'jogos'}</p>
     </>
+  );
+}
+
+/** Ocupa o que sobra da última fileira e abre um desafio qualquer que ainda falta vencer. No toque, só os que baixam pouco. */
+function Surpresa({ total }: { total: number }) {
+  const { toque, dia, faltam } = useDesafiosDeHoje(), servem = faltam.filter(j => !toque || j.peso < PESADO);
+  if (!servem.length) return null;
+  const sortear = () => { location.href = abrirDesafio(servem[Math.floor(Math.random() * servem.length)]!, dia).href; };
+  return (
+    <li className="surpresa" data-em-4={total % 4} data-em-3={total % 3} data-em-2={total % 2}>
+      <img src="/img/caramelo.svg" alt="" width={220} height={226} loading="lazy" />
+      <p><strong>Não sabe qual escolher?</strong></p>
+      <button type="button" className="botao discreto" onClick={sortear}>Escolha por mim</button>
+    </li>
   );
 }
 
 export function Album() {
   const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), jogar = useJogar(), { toque, dia } = useDesafiosDeHoje(), ul = useRef<HTMLUListElement>(null);
-  const prontos = useProntos(), soComputador = prontos.filter(j => !j.onde.celular).map(j => j.nome);
-  const lista = montarAlbum(prontos, favoritos, procura, toque), total = lista.length;
-  const filtros = [tipos.find(([t]) => t && t === procura.tipo)?.[1], aparelhos.find(([a]) => a && a === procura.aparelho)?.[1]].filter(f => f !== undefined);
+  const prontos = useProntos(), achados = montarAlbum(prontos, favoritos, procura, toque, dia), total = achados.length, lista = total ? achados : sugestoes(prontos);
+  const mudar = (p: Procura) => { setProcura(p); try { sessionStorage.setItem(PROCURA, JSON.stringify(p)); } catch { /* aba anônima */ } };
+  useLayoutEffect(() => setProcura(lembrada()), []);
   useDeslizar(ul, favoritos);
+  const busca = procura.busca.trim();
   return (
     <section className="album" id="jogos" aria-labelledby="escolha-o-jogo">
       <h2 id="escolha-o-jogo"><Realce texto="Escolha *seu jogo*" /></h2>
-      <p className="como-abrem">{soComputador.length ? `Todos abrem no celular, menos ${listar.format(soComputador)}, que ${soComputador.length > 1 ? 'são' : 'é'} só para computador.` : 'Todos abrem no celular e no computador.'} Em “Leves” ficam os que baixam pouco e devem rodar bem em celular simples.</p>
-      {muitosJogos && <Procurar procura={procura} mudar={setProcura} total={total} />}
+      {muitosJogos && <Procurar procura={procura} mudar={mudar} total={total} tipos={tiposPara(prontos, dia)} />}
       {total === 0 && (
         <div className="nada">
-          <p>{procura.tipo === 'favoritos' && !favoritos.length ? 'Você ainda não tem favoritos. Toque no coração de um jogo para guardar aqui.' : `Nenhum jogo combina${procura.busca.trim() ? ` com “${procura.busca.trim()}”` : ''}${filtros.length ? ` com o filtro ${listar.format(filtros)} ligado` : ''}.`}</p>
-          <button type="button" className="botao escuro" onClick={() => setProcura(semProcura)}>Ver todos os jogos</button>
+          <p>{procura.tipo === 'favoritos' && !favoritos.length ? 'Você ainda não tem favoritos. Toque no coração de um jogo para guardar aqui.' : `Nenhum jogo combina${busca ? ` com “${busca}”` : ''}${procura.tipo ? ` no filtro ${nomeDoTipo(procura.tipo)}` : ''}.`} Que tal um destes?</p>
+          <button type="button" className="botao escuro" onClick={() => mudar(semProcura)}>Ver todos os jogos</button>
         </div>
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
       <ul role="list" ref={ul} className={muitosJogos ? 'muitos' : lista.length % 3 === 0 ? 'tres' : undefined}>
-        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} dia={dia} abrir={jogar(jogo)} />)}
+        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} dia={dia} venceu={!jogar(jogo).desafio} />)}
+        {muitosJogos && total === prontos.length && <Surpresa total={total} />}
       </ul>
       <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um em “Como jogar”.</p></noscript>
     </section>

@@ -38,10 +38,10 @@ export function primeiro(): HTMLElement | undefined {
   const l = alcancaveis(), naTela = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   return l.find(e => e.matches('[data-comeco]')) ?? l.find(e => e.matches('[data-jogar]') && naTela(e)) ?? l.find(e => !!e.closest('main') && naTela(e)) ?? l.find(naTela) ?? l[0];
 }
-/** O vizinho mais perto naquele lado. De lado, só na mesma linha; para cima e para baixo, vale o mais alinhado. */
+/** O vizinho mais perto naquele lado. De lado, só na mesma linha; no palco, sem ninguém nela, o lado leva do painel às setas, que ficam em lugar fixo, e das setas ao painel. Para cima e para baixo, vale o mais alinhado. */
 export function vizinho(de: HTMLElement, lado: Lado): HTMLElement | undefined {
-  const a = de.getBoundingClientRect(), deitado = lado === 'esquerda' || lado === 'direita', frente = lado === 'direita' || lado === 'baixo', fila = de.closest('ul'), noTopo = !!de.closest('.topo');
-  let melhor: HTMLElement | undefined, menor = Infinity;
+  const a = de.getBoundingClientRect(), deitado = lado === 'esquerda' || lado === 'direita', frente = lado === 'direita' || lado === 'baixo', fila = de.closest('ul'), noTopo = !!de.closest('.topo'), palco = de.closest('.palco'), setas = de.closest('.troca');
+  let melhor: HTMLElement | undefined, menor = Infinity, torto: HTMLElement | undefined, menorTorto = Infinity;
   for (const e of alcancaveis()) {
     if (e === de || e.contains(de) || de.contains(e)) continue;
     // O menu preso no alto não está de verdade acima do conteúdo que já rolou.
@@ -55,11 +55,11 @@ export function vizinho(de: HTMLElement, lado: Lado): HTMLElement | undefined {
     const envolve = !deitado && b1 <= a1 + 1 && b2 >= a2 - 1;
     if (frente ? meioB <= meioA + 1 || (!envolve && b1 < a1 + 1) : meioB >= meioA - 1 || (!envolve && b2 > a2 - 1)) continue;
     const longe = Math.max(0, frente ? b1 - a2 : a1 - b2), desvio = Math.max(0, d1 - c2, c1 - d2);
-    if (deitado && desvio > 0) continue;
     const nota = longe + desvio * 2 + Math.abs((c1 + c2) / 2 - (d1 + d2) / 2) * .15;
+    if (deitado && desvio > 0) { if (palco?.contains(e) && e.closest('.troca') !== setas && nota < menorTorto) { menorTorto = nota; torto = e; } continue; }
     if (nota < menor) { menor = nota; melhor = e; }
   }
-  return melhor;
+  return melhor ?? torto;
 }
 
 /** Troca o valor como se a pessoa tivesse escrito: o React só percebe pelo valor do próprio elemento e pelo evento. */

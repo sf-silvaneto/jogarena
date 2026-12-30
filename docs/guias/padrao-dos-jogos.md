@@ -199,7 +199,7 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
   3. O que faz pontuar ou ir mais longe.
   - Exemplo: "Desça de bicicleta as ladeiras coloridas de Valparaíso. Passe por escadarias, vielas e telhados até a praça. Junte estrelas, acerte manobras nos saltos e freie antes das curvas."
   - Só entra o que existe no jogo. Evite "divertido", "incrível" e frase que serviria para qualquer jogo.
-- **Cartão do álbum:** é montado sozinho por `site/src/Album.tsx`. Nome em branco, gênero em cor, resumo mais claro, recorde em destaque com troféu e aparelhos em ícones sobre a foto. Fotos retas e botões na mesma linha em toda a fileira. O recorde usa sempre o mesmo quadro: `site/src/Recorde.tsx` no site e `#recorde` nas telas dos jogos. O botão amarelo joga; o resto do cartão abre a página do jogo.
+- **Cartão do álbum:** é montado sozinho por `site/src/Album.tsx`. Nome em branco, gênero em cor, resumo mais claro, recorde em destaque com troféu e botão de contorno, porque o amarelo é só da ação principal da tela. Ícones de aparelho sobre a foto só no jogo que não abre em celular. Fotos retas e botões na mesma linha em toda a fileira. O recorde usa sempre o mesmo quadro: `site/src/Recorde.tsx` no site e `#recorde` nas telas dos jogos. O botão amarelo joga; o resto do cartão abre a página do jogo.
 - **Para os pais:** uma ou duas frases sobre o que aparece no jogo, inclusive o que pode preocupar.
 - **Voz:** a de [identidade visual](../marca/README.md). Botão começa com verbo; erro diz o que fazer.
 - Outros jogos e originais só são citados na página do próprio jogo.

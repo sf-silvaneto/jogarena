@@ -1,7 +1,7 @@
 // A lista do portal, montada a partir de jogos/cadastro.ts, onde ficam o nome, os textos e os números de cada jogo.
-import { FICHAS, IDS, REGRAS, type Categoria, type Compatibilidade, type Entrada, type Ficha, type Jogo as Id } from '../../jogos/cadastro.ts';
+import { FICHAS, IDS, REGRAS, categorias, type Categoria, type Compatibilidade, type Ficha, type Jogo as Id } from '../../jogos/cadastro.ts';
 import { lerValor } from '../../jogos/comum/album.ts';
-export { categorias, type Categoria, type Compatibilidade, type Entrada } from '../../jogos/cadastro.ts';
+export { type Categoria, type Compatibilidade, type Entrada } from '../../jogos/cadastro.ts';
 
 interface Base {
   nome: string;
@@ -37,13 +37,49 @@ export const leve = (j: JogoPronto) => !!j.onde.celular && !j.medio && j.peso <=
 /** A busca, os filtros e os mais jogados só aparecem com esta quantidade de jogos prontos. Com menos, é mais rápido olhar o álbum. */
 export const JOGOS_PARA_FILTRAR = 10;
 export const muitosJogos = prontos.length >= JOGOS_PARA_FILTRAR;
+/** Entrou no site há menos de uma semana. `dia` é o de hoje, contado como no desafio. */
+export const novo = (j: JogoPronto, dia: number | null) => dia !== null && !!j.desde && dia - Date.parse(j.desde) / 86_400_000 < 7;
+/** A partida do desafio cabe em dois minutos: "45 segundos", "1 a 2 minutos", "2 minutos". */
+export const rapido = (j: JogoPronto) => /segundos$/.test(j.dura) || /^(1 a )?2 minutos$/.test(j.dura);
+const filtros = {
+  novos: { nome: 'Novos', serve: novo },
+  favoritos: { nome: 'Favoritos', serve: (j: JogoPronto, _dia: number | null, favoritos: string[]) => favoritos.includes(j.id) },
+  faceis: { nome: 'Fáceis', serve: (j: JogoPronto) => j.dificuldade === 'fácil' },
+  rapidos: { nome: 'Rápidos', serve: rapido },
+  leves: { nome: 'Leves', serve: leve },
+};
+export type Tipo = Categoria | keyof typeof filtros | null;
 export interface Procura {
-  aparelho: Entrada | null;
-  tipo: Categoria | 'favoritos' | 'leves' | null;
+  tipo: Tipo;
   busca: string;
 }
-export const semProcura: Procura = { aparelho: null, tipo: null, busca: '' };
+export const semProcura: Procura = { tipo: null, busca: '' };
+const daCategoria = (t: Tipo): t is Categoria => (categorias as readonly (string | null)[]).includes(t);
+export const nomeDoTipo = (t: Tipo) => (t === null ? 'Todos' : daCategoria(t) ? t : filtros[t].nome);
+/** Os filtros que valem a pena mostrar: "Novos" só quando há novidade, e categoria só com mais de um jogo. */
+export const tiposPara = (todos: JogoPronto[], dia: number | null): Tipo[] => [null, ...(todos.some(j => novo(j, dia)) ? ['novos' as const] : []), 'favoritos', 'faceis', 'rapidos', ...categorias.filter(c => todos.filter(j => j.categoria === c).length > 1), 'leves'];
+
 const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+/** As palavras de um texto, sem acento e no singular: "Dragões" e "dragão" viram a mesma. */
+const separar = (t: string) => simples(t).split(/[^a-z0-9]+/).filter(Boolean).map(p => (p.length > 3 ? p.replace(/oes$/, 'ao').replace(/s$/, '') : p));
+/** Palavras que não ajudam a achar nada. */
+const VAZIAS = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'em', 'e', 'o', 'a', 'com', 'para', 'jogo', 'jogar']);
+/** Uma letra a mais, a menos ou trocada, em palavra de cinco letras ou mais: "corida" acha "corrida". */
+function quase(a: string, b: string) {
+  if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+/** Todas as palavras escritas precisam aparecer, em qualquer ordem. O resumo e o erro de digitação só entram quando nada mais serviu. */
+function buscar(jogos: JogoPronto[], busca: string) {
+  const escritas = separar(busca), uteis = escritas.filter(p => !VAZIAS.has(p)), procura = uteis.length ? uteis : escritas;
+  if (!procura.length) return jogos;
+  const achar = (textos: (j: JogoPronto) => string, igual: (escrita: string, palavra: string) => boolean) => jogos.filter(j => { const l = separar(textos(j)); return procura.every(e => l.some(p => igual(e, p))); });
+  const ficha = (j: JogoPronto) => [j.nome, j.categoria, j.genero, j.palavras, j.dificuldade].join(' '), comeca = (e: string, p: string) => p.startsWith(e);
+  const certo = achar(ficha, comeca); if (certo.length) return certo;
+  const noResumo = achar(j => `${ficha(j)} ${j.resumo}`, comeca); if (noResumo.length) return noResumo;
+  return achar(ficha, quase);
+}
 
 /** O lugar de um jogo na lista: os favoritos na frente, o mais novo primeiro, e os outros na ordem de sempre. */
 export const lugarDoFavorito = (favoritos: string[], id: string) => { const i = favoritos.lastIndexOf(id); return i < 0 ? favoritos.length : favoritos.length - 1 - i; };
@@ -53,11 +89,11 @@ export function emOrdem(jogos: JogoPronto[], favoritos: string[], toque: boolean
   return [...jogos].sort((a, b) => peso(a) - peso(b));
 }
 /** O que o álbum mostra, com os favoritos primeiro. */
-export function montarAlbum(todos: JogoPronto[], favoritos: string[], { aparelho, tipo, busca }: Procura, toque = false) {
-  const procura = simples(busca), achou = (...textos: string[]) => simples(textos.join(' ')).includes(procura);
-  return emOrdem(todos
-    .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : tipo === 'leves' ? leve(j) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo)), favoritos, toque);
+export function montarAlbum(todos: JogoPronto[], favoritos: string[], { tipo, busca }: Procura, toque = false, dia: number | null = null) {
+  return emOrdem(buscar(todos.filter(j => tipo === null || (daCategoria(tipo) ? j.categoria === tipo : filtros[tipo].serve(j, dia, favoritos))), busca), favoritos, toque);
 }
+/** Para quem não achou nada: três fáceis e leves, que abrem em qualquer aparelho. */
+export const sugestoes = (todos: JogoPronto[]) => todos.filter(j => j.dificuldade === 'fácil' && leve(j)).slice(0, 3);
 
 /** A arte em dois tamanhos: o navegador baixa a grande (2560 px) só em tela grande ou muito nítida. */
 export const tamanhosDaArte = (arte: string) => `${arte}.webp 1600w, ${arte}-grande.webp 2560w`;

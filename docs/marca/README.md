@@ -48,7 +48,7 @@ Não use pacotes surpresa, figurinhas sorteadas nem raridade: lembram caixa de r
 | Lilás | `#f1e8f7` | Fundo do tema claro, com cartões brancos |
 | Goiaba | `#d41f4c` | Lenço do mascote e, no tema claro, o botão principal |
 | Uva | `#7a3fa6` | Alto das páginas de dentro e fundo da carta ganha. No tema claro, títulos dentro dos textos (`#7a2a94`) |
-| Cor do jogo | `[data-jogo]` | Palco e fim da página, e carregamento do jogo; dentro da partida, as telas são escuras e transparentes |
+| Cor do jogo | `[data-jogo]` | Sempre escura, para o texto branco por cima. Palco e fim da página, e carregamento do jogo; dentro da partida, as telas são escuras e transparentes |
 
 Cada texto tem a cor do papel que cumpre, nos dois temas:
 

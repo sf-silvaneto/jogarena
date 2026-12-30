@@ -3,19 +3,19 @@
 import { Par } from './Realce';
 import { useEffect, useRef, useState } from 'react';
 import { REGRAS } from '../../jogos/cadastro';
-import { desafioDe, BICHOS, type Jogo } from '../../jogos/comum/album';
+import { desafioDe, BICHOS, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
 import { useDestaque, useProntos } from './ajustes';
 import { useArrastarParaPassar } from './arrastar';
 import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
-import { AvisoDeFavorito, Coracao } from './Favoritos';
-import { useAlbum, useFavoritos, useFavoritosDaChegada } from './guardados';
+import { Coracao } from './Favoritos';
+import { useAlbum, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, porNoAlto, useDesafiosDeHoje } from './hoje';
 import { emOrdem, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia, MetaEmCores } from './MetaDeHoje';
 import { Recorde } from './Recorde';
-import { Selos } from './Selos';
+import { AvisoDePeso, Jeito } from './Selos';
 
 const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
@@ -23,9 +23,9 @@ export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="
 /** A carta que uma vitória neste desafio já deu neste aparelho hoje. A que ainda vale é surpresa. */
 function useCarta(id: Jogo, dia: number | null) {
   const album = useAlbum();
-  if (dia === null) return { ganhou: null };
+  if (dia === null) return { ganhou: null, vale: true };
   const { dia: d, jogos: venceu, cartas = [] } = album.hoje, vez = d === dia && venceu.length === cartas.length ? venceu.indexOf(id) : -1;
-  return { ganhou: BICHOS.find(b => b.id === cartas[vez]) ?? null };
+  return { ganhou: BICHOS.find(b => b.id === cartas[vez]) ?? null, /** Vencer mais um desafio hoje ainda dá carta. */ vale: proximaCarta(album, dia) !== null };
 }
 
 /** O que a pessoa já fez no desafio de hoje deste jogo. */
@@ -42,7 +42,7 @@ function Andamento({ id, dia }: { id: Jogo; dia: number | null }) {
   if (dia === null || !ganhas && !missoes) return null;
   return (
     <p className="andamento">
-      {ganhas > 0 && <span className="estrelas" role="img" aria-label={`Estrelas de hoje: ${[0, 1, 2].filter(i => ganhas >> i & 1).length} de 3`}>{estrelasDe(id, dia).map((a, i) => <i key={i} title={a[2]} data-ganha={ganhas >> i & 1 ? '' : undefined} />)}</span>}
+      {ganhas > 0 && <span className="das-estrelas"><Par nome="Estrelas de hoje">{`${[0, 1, 2].filter(i => ganhas >> i & 1).length} de 3`}</Par><span className="estrelas" aria-hidden="true">{estrelasDe(id, dia).map((a, i) => <i key={i} title={a[2]} data-ganha={ganhas >> i & 1 ? '' : undefined} />)}</span></span>}
       {missoes > 0 && <Par nome="Missões">{`${missoes} de ${total}`}</Par>}
     </p>
   );
@@ -50,7 +50,7 @@ function Andamento({ id, dia }: { id: Jogo; dia: number | null }) {
 
 function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
   const { id, feito, venceu } = useHoje(jogo, dia), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
-  const { ganhou } = useCarta(id, dia);
+  const { ganhou, vale } = useCarta(id, dia);
   const oQueFez = `${REGRAS[id].verbo[1]} ${lerJunto(id, feito)}`;
   const convite = dia === null ? '' : conviteDe(id, feito, dia), abre = jogo.onde.celular ? '' : ' so-computador';
   return (
@@ -58,18 +58,19 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       <h1>Jogue grátis e desafie seus amigos</h1>
       <h2 translate="no">{jogo.nome}</h2>
       <p className="resumo">{jogo.resumo.split('. ')[0]}.</p>
-      <p className="meta"><MetaEmCores jogo={id} dia={dia} /></p>
+      <Jeito jogo={jogo} />
       {feito > 0 && <p className={venceu ? 'marca-do-dia venceu' : 'marca-do-dia'}>{venceu ? `Você venceu: ${oQueFez}.${ganhou ? ` Ganhou a carta ${ganhou.nome}.` : ''}` : `Hoje você ${oQueFez}.`}</p>}
       {!jogo.onde.celular && <p className="so-toque aviso-computador">Este jogo só abre no computador.</p>}
       <div className="acoes">
         {/* quem venceu já tem o que provocar: chamar o amigo passa a ser o botão cheio */}
         {venceu && <a className="botao ipe desafiar" href={convite} target="_blank" rel="noopener"><Balao />Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
-        <a className={`botao ${venceu ? 'contorno' : 'ipe'} jogar${abre}`} data-jogar="" {...abrirDesafio(jogo, dia)}>{venceu ? 'Jogar de novo' : feito > 0 ? 'Tentar de novo' : 'Jogar o desafio'}<span className="so-leitor"> de {jogo.nome}</span></a>
+        <a className={`botao ${venceu ? 'contorno' : 'ipe'} jogar${abre}`} data-jogar="" {...abrirDesafio(jogo, dia)}>{venceu ? 'Jogar de novo' : feito > 0 ? 'Tentar de novo' : 'Jogar'}<span className="so-leitor"> {jogo.nome}</span></a>
         <OutroCaminho jogo={jogo} dia={dia} />
       </div>
-      {venceu
-        ? <p className="nota-do-desafio">Criança? Peça a um responsável para mandar.</p>
-        : <p className={`nota-do-desafio${abre}`}>Vale uma carta surpresa. {feito > 0 ? '' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>}
+      <AvisoDePeso jogo={jogo} />
+      <p className="meta"><MetaEmCores jogo={id} dia={dia} />{!venceu && vale && <span className={abre.trim() || undefined}>{dia === null ? ', valendo uma carta surpresa' : ' e ganhe uma carta surpresa'}</span>}.</p>
+      {/* o aviso às crianças acompanha o convite sempre que ele aparece (#298) */}
+      <p className={`nota-do-desafio${feito > 0 ? '' : abre}`}>{feito > 0 ? 'Criança? Peça a um responsável para mandar o convite.' : 'Depois, mande sua marca para um amigo tentar passar.'}</p>
       <div className="outras">
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Jogar sem desafio<span className="so-leitor"> de {jogo.nome}: partida livre, sem a meta de hoje e sem carta</span></a>
@@ -78,7 +79,6 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
       </div>
       <Andamento id={id} dia={dia} />
       {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
-      <Selos onde={jogo.onde} />
     </div>
   );
 }
@@ -87,10 +87,11 @@ const Seta = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7
 
 export function Palco() {
   const provas = useProntos(), destaque = useDestaque();
-  const { toque, dia, faltam, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), favoritos = useFavoritos(), palco = useRef<HTMLElement>(null);
+  const { toque, dia, faltam, proximo } = useDesafiosDeHoje(), naFrente = useFavoritosDaChegada(), [escolhido, escolher] = useState<JogoPronto | null>(null), palco = useRef<HTMLElement>(null);
   // Começa pelo destaque do dono, se ainda falta vencer. Depois, pelo favorito que ainda falta vencer; sem favorito, pelo próximo desafio.
   const jogo = (escolhido && provas.includes(escolhido) ? escolhido : null) ?? faltam.find(j => j.id === destaque) ?? faltam.find(j => naFrente.includes(j.id)) ?? proximo, capa = capaDe(jogo);
-  const elenco = emOrdem(provas, favoritos, toque), lugar = elenco.findIndex(j => j.id === jogo.id);
+  // A ordem é a de quando a página abriu: tocar no coração não muda o vizinho nem a contagem.
+  const elenco = emOrdem(provas, naFrente, toque), lugar = elenco.findIndex(j => j.id === jogo.id);
   useEffect(() => porNoAlto(jogo.id), [jogo.id]);
   // O jogo escolhido fica no endereço, para recarregar ou mandar o link sem perder a escolha.
   useEffect(() => { const pasta = /^#jogo=([\w-]+)$/.exec(location.hash)?.[1], j = pasta && provas.find(p => p.id === pasta); if (j) escolher(j); }, []);
@@ -105,7 +106,6 @@ export function Palco() {
   const passar = (lado: 1 | -1) => { const j = elenco[(lugar + lado + elenco.length) % elenco.length]; if (j) trocar(j); };
   useArrastarParaPassar(palco, passar);
   return (
-    <>
       <section className="palco" id="desafio" data-jogo={jogo.id} aria-label="Desafio do dia" ref={palco}>
         <picture>
           <source media="(max-width:40em)" srcSet={`${capa}-celular.webp`} />
@@ -117,10 +117,8 @@ export function Palco() {
           <button type="button" data-lado="-1" aria-label="Jogo anterior" onClick={() => passar(-1)}><Seta /></button>
           <span aria-hidden="true">{lugar + 1} de {elenco.length}</span>
           <button type="button" data-lado="1" aria-label="Próximo jogo" onClick={() => passar(1)}><Seta /></button>
-          <a href="#jogos">Ver todos os jogos</a>
         </div>
+        <a className="ver-todos" href="#jogos">Ver todos os jogos</a>
       </section>
-      <AvisoDeFavorito />
-    </>
   );
 }

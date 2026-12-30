@@ -1,23 +1,31 @@
-import { Par } from './Realce';
+import { Par, Realce } from './Realce';
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria, useNoAlto } from './hoje';
+import { prontos, type JogoPronto } from './jogos';
 import { lerJunto } from './MetaDeHoje';
 import { Balao } from './Palco';
+import { Jeito } from './Selos';
 
-/** O fim da página abre o próximo desafio; para quem venceu todos, manda a melhor marca do dia a um amigo. */
+/** O fim da página oferece outro jogo, diferente do que está no alto: fácil e de outro tipo. Para quem venceu todos, manda a melhor marca do dia a um amigo. */
 export function ChamadaFinal() {
-  const { dia, faltam, proximo: primeiro } = useDesafiosDeHoje(), noAlto = useNoAlto(), proximo = faltam.find(j => j.id === noAlto) ?? primeiro, falta = faltam.length > 0, melhor = useMelhorVitoria();
-  const arte = falta ? proximo.id : melhor?.jogo.id ?? proximo.id; // a cena é a do jogo de que o texto fala
+  const { dia, faltam, proximo } = useDesafiosDeHoje(), noAlto = useNoAlto() || proximo.id, falta = faltam.length > 0, melhor = useMelhorVitoria();
+  const doAlto = faltam.find(j => j.id === noAlto) ?? prontos.find(j => j.id === noAlto), nota = (j: JogoPronto) => (j.dificuldade === 'fácil' ? 2 : 0) + (j.categoria === doAlto?.categoria ? 0 : 1);
+  const outro = faltam.filter(j => j.id !== noAlto).sort((a, b) => nota(b) - nota(a))[0] ?? proximo;
+  const arte = falta ? outro.id : melhor?.jogo.id ?? proximo.id; // a cena é a do jogo de que o texto fala
   return (
     <section className="faixa final com-arte" data-jogo={arte}>
-      <img src={`/img/${arte}-arte.webp`} alt="" width={1600} height={900} loading="lazy" />
+      <picture>
+        <source media="(max-width:40em)" srcSet={`/img/${arte}-arte-celular.webp`} />
+        <img src={`/img/${arte}-arte.webp`} alt="" width={1600} height={900} loading="lazy" />
+      </picture>
       <div>
-        <h2>{falta ? <>Topa o desafio de <span translate="no">{proximo.nome}</span> hoje?</> : 'Você venceu todos. E seus amigos?'}</h2>
-        {!falta && melhor && <p><Par nome="Sua melhor marca de hoje">{lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</Par></p>}
+        <h2>{falta ? <>Que tal jogar <span translate="no">{outro.nome}</span>?</> : 'Você venceu todos. E seus amigos?'}</h2>
+        {falta && <Jeito jogo={outro} />}
+        {!falta && melhor && <><p><Par nome="Sua melhor marca de hoje">{lerJunto(melhor.jogo.id as Jogo, melhor.valor)} em {melhor.jogo.nome}.</Par></p><p>Criança? Peça a um responsável para mandar o convite.</p></>}
       </div>
       {dia !== null && falta
-        ? <a className="botao" {...abrirDesafio(proximo, dia)}>Jogar o desafio de {proximo.nome}</a>
+        ? <a className="botao" {...abrirDesafio(outro, dia)}>Jogar {outro.nome}</a>
         : melhor && !falta
           ? <a className="botao desafiar" href={melhor.convite} target="_blank" rel="noopener"><Balao />Desafiar no WhatsApp<span className="so-leitor"> em {melhor.jogo.nome}</span></a>
           : <a className="botao" href="#desafio">{falta ? 'Escolher um desafio' : 'Ver os desafios de hoje'}</a>}
@@ -46,7 +54,7 @@ export function CartaDoDia() {
         {tem ? ganhas.map(c => <img key={c.id} src={`/img/cartas/${c.id}.svg`} alt={ganhas.length > 1 ? c.nome : ''} width={200} height={200} />) : carta && <span className="carta-virada" aria-hidden="true">?</span>}
       </div>
       <div className="sobre-a-carta">
-        <h2 id="carta-do-dia">{completo ? 'Você venceu todos!' : ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje` : tem && carta ? <><span className="destaque-do-titulo">{carta.nome}</span> já é sua carta</> : carta ? 'Carta surpresa de hoje' : 'Uma carta nova todo dia'}</h2>
+        <h2 id="carta-do-dia">{completo ? <Realce texto="Você venceu *todos!*" /> : ganhas.length > 1 ? <Realce texto={`Você ganhou *${ganhas.length} cartas* hoje`} /> : tem && carta ? <><span className="destaque-do-titulo">{carta.nome}</span> já é sua carta</> : carta ? <Realce texto="Carta *surpresa* de hoje" /> : <Realce texto="Uma *carta nova* todo dia" />}</h2>
         <p>{completo ? `${ganhas.length > 1 ? `Você ganhou ${ganhas.length} cartas hoje. ` : ''}Não sobrou desafio de hoje${toque ? ' neste aparelho' : ''}. Amanhã tem outros.` : !tem ? 'Vença um desafio até a meia-noite de Brasília, em qualquer jogo, para descobrir qual é o bicho de hoje e guardá-lo no seu álbum.' : proxima ? 'Vença outro desafio e ganhe também a carta surpresa.' : 'Amanhã tem outra.'}</p>
         <a href="/cartas/">{data && doMes > 0 ? <span>Minhas cartas <span className="junto">({doMes} de {data.tamanho})</span></span> : 'Ver os bichos do mês'}</a>
       </div>

@@ -89,7 +89,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 **Aprovado, não mudar sem perguntar**
 
 - Nome: Jogarena.
-- Página inicial como palco: um jogo por vez, com a arte grande, e miniaturas que trocam o jogo.
+- Página inicial como palco: um jogo por vez, com a arte grande. As setas e o arrasto trocam o jogo, e a lista com todos fica logo abaixo.
 - Cartas de bichos como prêmio, sem pacote surpresa, sorteio ou raridade.
 - Jeito de falar: como amigo, direto, sem gíria forçada, urgência falsa ou culpa por não voltar. Privacidade e regras são sempre sérias e claras.
 

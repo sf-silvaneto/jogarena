@@ -111,5 +111,6 @@ Em `jogos/monstro-guloso/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-30 | #341 | Fundo do palco, do carregamento e das telas em azul-escuro, no lugar do azul-claro: o texto branco tinha contraste de 2,2 para 1 e passou de 9 para 1 |
 | 2026-12-29 | #288 | Mais bonito e com mais resposta, só com código: imagem mais nítida, bordas lisas e sombra no celular, migalhas da cor do que é comido, poeira no impulso, festa ao crescer, espuma na praia e vibração. O impulso apertado até 0,25 s antes de voltar não se perde. A nitidez fica lembrada no aparelho |
 | 2026-12-28 | #264 | Fases 0 a 5, testes automáticos e publicação: o jogo completo |
