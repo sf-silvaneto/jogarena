@@ -2,6 +2,7 @@
 //   npm run construir:teste && node ferramentas/imagens/fotos-bike-na-ladeira.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acabar } from './acabamento.mjs';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { descer } from './descer-bike-na-ladeira.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
@@ -12,7 +13,7 @@ const telhado = { s: 386 };
 const fotos = [
   [jogo, 'carga.webp', 1600, 900, telhado, [-.2, 0, 1.1]], [jogo, 'carga-celular.webp', 800, 1200, telhado, [0, .04, 1]],
   [img, 'bike-na-ladeira-figurinha.webp', 1000, 750, { s: 146 }, [0, 0, 1.2]],
-  [img, 'capa-bike-na-ladeira-link-2.jpg', 1200, 630, telhado, [-.2, 0, 1.1]],
+  [img, 'capa-bike-na-ladeira-link-3.jpg', 1200, 630, telhado, [-.2, 0, 1.1]],
   [img, 'bike-na-ladeira-telhados.webp', 960, 640, telhado, [0, 0, 1.05]],
   [img, 'bike-na-ladeira-viela.webp', 960, 640, { n: 1, luz: 'dusk', semente: 3, s: 345 }, [0, 0, 1.05]],
   [img, 'bike-na-ladeira-torcida.webp', 960, 640, { s: 1100 }, [0, 0, 1.05]],
@@ -24,8 +25,8 @@ try {
     if (nome.endsWith('.jpg')) { await escreverCapa(p, capaDe('bike-na-ladeira')); await p.screenshot({ path: onde, type: 'jpeg', quality: 84 }); }
     else {
       const png = (await p.screenshot()).toString('base64');
-      const w = await p.evaluate(async ([b, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, nome.startsWith('carga') ? .5 : .8]);
-      writeFileSync(onde, Buffer.from(w, 'base64'));
+      const w = await acabar(nav, png, 'bike-na-ladeira', [width, height], nome.startsWith('carga') ? .5 : .8);
+      writeFileSync(onde, w);
     }
     await p.close();
   } }));

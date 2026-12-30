@@ -55,7 +55,7 @@ export function rollingStart(){
 export const GRID_TIME=8
 export const LIGHTS=3
 export const HELMET_AT=-5.25
-export const onGridCamera=race=>race.standing&&race.time<HELMET_AT
+export const onGridCamera=race=>!!race.olho||race.standing&&race.time<HELMET_AT
 export function standingStart(event=fullCourse){
   function grid(number,lead,x){
     return {...bike(event.from+lead,x,0),number,lungs:number,gear:1,rpm:1650,gas:0,power:0,clutch:0,launching:1,

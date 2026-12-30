@@ -104,7 +104,9 @@ async function descanso() {
   const p = await nav.newPage({ viewport: { width: 800, height: 600 } }); await p.goto(pathToFileURL(join(jogo, 'dev.html')).href + '#seed=4&noscale=1'); await p.waitForFunction(() => window.__cw, null, { timeout: 90000 }); await p.click('#jogar'); await p.waitForTimeout(1500);
   // Conta quadros desenhados em 1,5 s. O limite da pausa e fixo, porque sem placa de video (GitHub) a partida ja anda a poucos quadros.
   await p.evaluate(() => { const d = __cw.UI.draw; window.__q = 0; __cw.UI.draw = function () { window.__q++; return d.apply(this, arguments); }; });
-  const ritmo = async mexer => { const a = await p.evaluate(() => window.__q); for (let i = 0; i < 15; i++) { if (mexer) await p.mouse.move(300 + i * 5, 300); await p.waitForTimeout(100); } return await p.evaluate(() => window.__q) - a; };
+  const ler = () => p.evaluate(() => [window.__q, performance.now()]);
+  // Com o computador ocupado, a espera estica: 1,5 s ja durou 3 s. Divide pelo tempo que passou de verdade.
+  const ritmo = async mexer => { const [q, t] = await ler(); for (let i = 0; i < 15; i++) { if (mexer) await p.mouse.move(300 + i * 5, 300); await p.waitForTimeout(100); } const [q2, t2] = await ler(); return Math.round((q2 - q) / (t2 - t) * 1500); };
   // Os primeiros quadros preparam a imagem e demoram: mede so depois deles.
   const jogando = await p.waitForFunction(() => window.__q >= 3, null, { timeout: 60000 }).then(async () => Math.max(1, await ritmo()), () => 0); await p.evaluate(() => { __cw.G.paused = true; }); await p.waitForTimeout(1300);
   const parado = await ritmo(), mexendo = await ritmo(true);

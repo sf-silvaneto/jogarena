@@ -19,7 +19,7 @@ export function porCabecalho(html, id) {
 <meta property="og:title" content="${titulo}">
 <meta property="og:description" content="${esc(m.link)}">
 <meta property="og:url" content="${endereco}">
-<meta property="og:image" content="${SITE}/img/capa-${id}-link-2.jpg">
+<meta property="og:image" content="${SITE}/img/capa-${id}-link-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(m.linkTexto)}">

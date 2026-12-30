@@ -4,7 +4,7 @@ import { ListaDeRegras } from '../ListaDeRegras';
 
 const lugares = [
   { arquivo: 'drift-no-lago-vila', nome: 'Vila', alt: 'Carro azul na rua da vila, entre casas de madeira e uma árvore florida' },
-  { arquivo: 'drift-no-lago-mata', nome: 'Subida na mata', alt: 'Carro azul derrapando em uma curva de terra molhada, entre árvores altas' },
+  { arquivo: 'drift-no-lago-mata', nome: 'Subida na mata', alt: 'Carro azul em uma curva de terra molhada, com o lago e a montanha nevada ao fundo' },
   { arquivo: 'drift-no-lago-beira', nome: 'Beira do lago', alt: 'Carro azul na estrada de terra, com o lago, uma casa de madeira e árvores floridas ao fundo' },
 ];
 

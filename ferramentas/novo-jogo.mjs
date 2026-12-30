@@ -16,7 +16,7 @@ const USO = 'Use: npm run novo-jogo <id> "Nome do Jogo"\n     npm run novo-jogo 
 function falta(id) {
   if (!IDS.includes(id) && !RASCUNHOS.includes(id)) parar(`Nao achei o jogo "${id}". Em construcao: ${RASCUNHOS.join(', ') || 'nenhum'}.`);
   const l = faltaCadastrar(id).map(({ arquivo, oQue }) => [arquivo, oQue.replaceAll('**', '').replaceAll('`', '')]);
-  for (const f of [`${id}-figurinha.webp`, `${id}-arte.webp`, `${id}-arte-grande.webp`, `${id}-arte-celular.webp`, `capa-${id}-link-2.jpg`]) if (!existsSync(join(raiz, 'public/img', f))) l.push([`public/img/${f}`, `Foto do jogo: node ferramentas/imagens/fotos-${id}.mjs`]);
+  for (const f of [`${id}-figurinha.webp`, `${id}-arte.webp`, `${id}-arte-grande.webp`, `${id}-arte-celular.webp`, `capa-${id}-link-3.jpg`]) if (!existsSync(join(raiz, 'public/img', f))) l.push([`public/img/${f}`, `Foto do jogo: node ferramentas/imagens/fotos-${id}.mjs`]);
   if (!existsSync(join(raiz, 'public/img', `${id}-figurinha-480.webp`))) l.push([`public/img/${id}-figurinha-480.webp`, `Figurinha pequena: node ferramentas/imagens/miniaturas.mjs ${id}`]);
   if (!existsSync(join(raiz, 'public/img', `${id}-trailer.mp4`))) l.push([`public/img/${id}-trailer.mp4`, 'Trailer de 6 segundos: acrescente o jogo em ferramentas/imagens/trailers.mjs e rode']);
   if (RASCUNHOS.includes(id) || existsSync(join(raiz, 'jogos', id, 'Pagina.tsx'))) l.push([`jogos/${id}/Pagina.tsx`, 'Levar para site/src/paginas/, com uma linha em site/src/paginas.ts']);

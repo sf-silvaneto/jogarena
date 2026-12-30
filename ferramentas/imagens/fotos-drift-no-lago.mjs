@@ -2,34 +2,31 @@
 //   npm run construir:teste && node ferramentas/imagens/fotos-drift-no-lago.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acabar } from './acabamento.mjs';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
+import { abrirDrift, cenaDoDrift } from './derrapar-drift-no-lago.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
 const { nav, base, fechar } = await abrirTeste('drift-no-lago');
 const img = n => join(raiz, 'public', 'img', n);
-// nome, largura, altura, trecho da pista, giro da camera, altura, quanto aproxima
+// nome, largura, altura, cena (ver cenaDoDrift)
 const fotos = [
-  ['drift-no-lago-figurinha.webp', 1000, 750, 3245, -.5, -.02, 10],
-  ['drift-no-lago-beira.webp', 960, 640, 3435, -.5, .01, 8], ['drift-no-lago-mata.webp', 960, 640, 1345, -.4, .01, 8], ['drift-no-lago-vila.webp', 960, 640, 4005, -.5, .01, 8], ['capa-drift-no-lago-link-2.jpg', 1200, 630, 3245, -.42, -.03, 4],
+  ['drift-no-lago-figurinha.webp', 1000, 750, { s: 3185, foto: [-1.9, -.05, 10] }],
+  ['drift-no-lago-beira.webp', 960, 640, { s: 3435, seg: 2, foto: [-.7, -.02, 8] }], ['drift-no-lago-mata.webp', 960, 640, { s: 1345, foto: [-2.2, -.05, 8] }], ['drift-no-lago-vila.webp', 960, 640, { s: 4005, seg: 3, foto: [-.7, -.02, 8] }], ['capa-drift-no-lago-link-3.jpg', 1200, 630, { s: 3245, foto: [-2.2, -.05, 6, .2] }],
 ].filter(([nome]) => !process.argv[2] || nome.includes(process.argv[2]));
 try {
   const p = await nav.newPage({ viewport: { width: 960, height: 640 } });
-  await p.goto(base + '#direto=1'); await p.waitForFunction(() => window.__lago && document.getElementById('loading').hidden, null, { timeout: 90000 });
-  await p.addStyleTag({ content: 'header,#lap-hud,#speedometer,#north,#pausar,#tela,#fim,#aviso{display:none!important}' });
-  for (const [nome, width, height, s, ...foto] of fotos) {
+  await abrirDrift(p, base);
+  for (const [nome, width, height, cena] of fotos) {
     await p.setViewportSize({ width, height });
-    await p.evaluate(([s, giro, alt, perto]) => {
-      const j = window.__lago; dispatchEvent(new Event('resize')); j.ir(s); let e;
-      for (let i = 0; i < 160; i++) { j.correr(.05, true); e = j.estado(); if (i > 12 && (Math.abs(e.angulo) > 24 && e.v > 10 || s === 3435 && i > 40 || s === 4005 && i > 60)) break; }
-      j.foto(giro * Math.sign(e.angulo || 1), alt, perto);
-    }, [s, ...foto]);
+    console.log(nome, await p.evaluate(cenaDoDrift, cena));
     if (nome.endsWith('.jpg')) {
       await escreverCapa(p, capaDe('drift-no-lago'));
       await p.screenshot({ path: img(nome), type: 'jpeg', quality: 84 });
     } else {
       const png = (await p.screenshot()).toString('base64');
-      const w = await p.evaluate(async b => { const r = await fetch('data:image/png;base64,' + b), i = await createImageBitmap(await r.blob()), c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', .8).split(',')[1]; }, png);
-      writeFileSync(img(nome), Buffer.from(w, 'base64'));
+      const w = await acabar(nav, png, 'drift-no-lago', [width, height], .8);
+      writeFileSync(img(nome), w);
     }
   }
 } finally { await fechar(); }

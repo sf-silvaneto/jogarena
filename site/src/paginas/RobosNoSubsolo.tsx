@@ -3,9 +3,9 @@ import { robos } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 
 const cenas = [
-  { arquivo: 'robos-no-subsolo-estacao', nome: 'Estação do Rio', alt: 'A agente Rin atira em robôs em uma estação de trem escura' },
+  { arquivo: 'robos-no-subsolo-estacao', nome: 'Estação do Rio', alt: 'A agente Rin cercada por robôs em forma de abelha, em uma estação escura' },
   { arquivo: 'robos-no-subsolo-mercado', nome: 'Mercado Alagado', alt: 'Robôs cercam a agente Rin entre barracas e poças de água' },
-  { arquivo: 'robos-no-subsolo-fundo', nome: 'Andares de baixo', alt: 'Explosão no meio de vários robôs em um dos últimos andares' },
+  { arquivo: 'robos-no-subsolo-fundo', nome: 'Andares de baixo', alt: 'A agente Rin atira em vários robôs em um dos últimos andares' },
 ];
 
 // Os números saem de jogos/robos-no-subsolo/src/descida/game/game.ts. Mudou lá, mude aqui.

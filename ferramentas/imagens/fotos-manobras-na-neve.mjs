@@ -2,6 +2,7 @@
 //   npm run construir:teste && node ferramentas/imagens/fotos-manobras-na-neve.mjs        (com um pedaco do nome no fim, refaz so essas)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acabar } from './acabamento.mjs';
 import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { descer } from './descer-manobras-na-neve.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
@@ -11,8 +12,8 @@ const { nav, base, fechar } = await abrirTeste('manobras-na-neve'), img = 'publi
 const salto = { n: 2, d: 600, ar: 1 };
 const fotos = [
   [jogo, 'carga.webp', 1600, 900, salto, [-.13, -.02, 1.8, 'drone']], [jogo, 'carga-celular.webp', 800, 1200, salto, [-.02, .08, 1.5, 'drone']],
-  [img, 'manobras-na-neve-figurinha.webp', 1000, 750, salto, [-.05, -.02, 2, 'drone']],
-  [img, 'capa-manobras-na-neve-link-2.jpg', 1200, 630, salto, [-.13, -.02, 1.8, 'drone']],
+  [img, 'manobras-na-neve-figurinha.webp', 1000, 750, salto, [0, .02, 1.6, 'pole']],
+  [img, 'capa-manobras-na-neve-link-3.jpg', 1200, 630, salto, [-.115, -.03, 2.6, 'drone']],
   [img, 'manobras-na-neve-sol.webp', 960, 640, { d: 300 }, [0, 0, 1.3]],
   [img, 'manobras-na-neve-amanhecer.webp', 960, 640, { n: 2, tempo: 1, d: 400, ar: .8 }, [0, .03, 1.7]],
   [img, 'manobras-na-neve-nevando.webp', 960, 640, { n: 2, tempo: 2, d: 300 }, [0, 0, 1.3]],
@@ -24,8 +25,8 @@ try {
     if (nome.endsWith('.jpg')) { await escreverCapa(p, capaDe('manobras-na-neve')); await p.screenshot({ path: onde, type: 'jpeg', quality: 84 }); }
     else {
       const png = (await p.screenshot()).toString('base64');
-      const w = await p.evaluate(async ([b, q]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', q).split(',')[1]; }, [png, nome.startsWith('carga') ? .5 : .8]);
-      writeFileSync(onde, Buffer.from(w, 'base64'));
+      const w = await acabar(nav, png, 'manobras-na-neve', [width, height], nome.startsWith('carga') ? .5 : .8);
+      writeFileSync(onde, w);
     }
     await p.close();
   } }));
