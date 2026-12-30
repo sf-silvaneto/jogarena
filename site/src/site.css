@@ -639,13 +639,13 @@ details p+p{margin-top:10px}
 .palco picture img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .palco picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#1c0b28cc,#1c0b2800 7rem),linear-gradient(0deg,var(--jabuticaba) 6rem,#1c0b2800 20rem),linear-gradient(90deg,#1c0b28e6,#1c0b28c4 28%,#1c0b2800 60%)}
 .painel{max-width:42rem;margin-block:auto;padding-bottom:28px;text-shadow:0 1px 12px var(--jabuticaba)}
-.painel h2{max-width:7.5em;font-size:clamp(2.875rem,min(6.4vw,11.5svh),5.75rem);line-height:.98;letter-spacing:-.035em}
-.painel .resumo{max-width:22em;margin-top:16px;font-size:1.3125rem;line-height:1.45;text-wrap:pretty}
+.painel h2{max-width:7.5em;font-size:clamp(2.875rem,min(6.2vw,10svh),5.25rem);line-height:.98;letter-spacing:-.035em}
+.painel .resumo{max-width:34em;margin-top:14px;font-size:1.25rem;line-height:1.4;text-wrap:pretty}
 .painel .meta{margin-top:20px;font-size:1rem;line-height:1.3}
 .painel .meta .rotulo{display:block;color:var(--texto);font-weight:400}
 .painel .meta strong{display:block;color:#fff;font-size:1.75rem;font-weight:700;line-height:1.2}
 .premio-da-meta{display:block;margin-top:3px;color:#ffd25c}
-.painel :is(.meta,.marca-do-dia,.andamento,.recorde,.aviso-de-peso){font-family:var(--letra-titulo)} /* números lisos: o zero da Atkinson é cortado */
+.painel :is(.meta,.marca-do-dia,.andamento,.recorde){font-family:var(--letra-titulo)} /* números lisos: o zero da Atkinson é cortado */
 .painel .marca-do-dia{margin-top:6px;color:var(--ipe);font-weight:600}
 .painel .marca-do-dia.venceu{color:var(--certo)}
 .painel .aviso-computador{margin-top:10px;font-weight:600}
@@ -661,9 +661,17 @@ details p+p{margin-top:10px}
 .outras a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .outras a.so-computador{display:inline-flex}
 .aviso-de-peso{font-weight:600}
-.painel .aviso-de-peso{margin-top:10px}
+/* embaixo do Jogar: onde o jogo abre, o nível, a duração e quanto baixa */
+.infos-do-jogo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:12px;font-family:var(--letra-titulo)}
+.infos-do-jogo .selos{flex-wrap:nowrap;gap:22px;margin:0;font-size:.9375rem}
+.infos-do-jogo .selo-do-aparelho{flex-direction:column;gap:3px}
+.infos-do-jogo .selos svg{width:26px;height:26px;stroke:var(--ipe);stroke-width:1.8}
+.infos-do-jogo .ficha-curta small{display:none}
+.infos-do-jogo .ficha-curta{display:flex;gap:22px;padding:0 0 0 22px;border-top:0;border-left:1px solid #ffffff59;text-align:left}
 .painel .nota-do-desafio{max-width:30em;margin-top:6px;font-size:1rem;line-height:1.4;text-wrap:pretty}
 .painel .so-toque{font-weight:600}
+/* quem não pode abrir o jogo aqui não precisa saber quanto ele baixa */
+@media(hover:none) and (pointer:coarse){.so-no-computador .infos-do-jogo .ficha-curta{display:none}}
 
 /* a fila de jogos: fica embaixo, no mesmo lugar em todos eles */
 .fila-de-jogos{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:16px}
@@ -745,7 +753,7 @@ details p+p{margin-top:10px}
 
 @media(max-width:40em){
   /* a arte em cima, o painel embaixo, e a fila de jogos no fim da tela */
-  .palco{--alto:clamp(38.5rem,calc(100svh - 3.75rem),48.75rem);padding:8px 20px 14px}
+  .palco{--alto:clamp(42.75rem,calc(100svh - 3.75rem),48.75rem);padding:8px 20px 14px}
   .palco picture{bottom:auto;height:min(29.5rem,62svh)}
   .palco picture img{object-position:62% 50%}
   .palco picture::after{background:linear-gradient(#1c0b28b3,#1c0b2800 6.5rem),linear-gradient(#1c0b2800 38%,#1c0b28d9 74%,var(--jabuticaba) 98%)}
@@ -755,9 +763,12 @@ details p+p{margin-top:10px}
   .painel .meta{margin-top:12px}.painel .meta strong{font-size:1.5rem}
   .painel .acoes{gap:10px;margin-top:14px}
   .painel .botao{flex:1 1 100%;min-width:min-content;min-height:54px;padding-inline:14px;font-size:1.125rem}
-  .painel .jogar.ipe{flex:1 1 6.5rem;padding-inline:12px}.painel .como-jogar{flex:1 1 auto;padding-inline:14px}
+  .painel .jogar{flex:1 1 6.5rem;padding-inline:12px}
   .painel .favorito{flex:none;width:54px;height:54px}
   .outras{gap:0 20px;margin-top:4px}
+  .infos-do-jogo{gap:6px 18px;margin-top:4px}
+  .infos-do-jogo .selo-do-aparelho{flex-direction:row;gap:6px}.infos-do-jogo .selos{gap:16px}.infos-do-jogo .selos svg{width:22px;height:22px}
+  .infos-do-jogo .ficha-curta{flex-wrap:wrap;gap:2px 16px;padding:0;border:0}.infos-do-jogo .ficha-curta div{display:flex;gap:5px}.painel:not(.so-no-computador) .ficha-curta small{display:inline;margin-left:5px}
   .fila-de-jogos{grid-template-columns:minmax(0,1fr);gap:0}
   .miniaturas-do-palco{grid-auto-columns:6.5rem;gap:12px;margin:-6px -20px;padding:6px 20px;scroll-padding-inline:20px}
   .miniaturas-do-palco button{font-size:.875rem;line-height:1.2}.miniaturas-do-palco img{height:4.5rem}.miniaturas-do-palco span{min-height:2.4em}
@@ -778,13 +789,13 @@ details p+p{margin-top:10px}
 @media(min-width:40.0625em) and (max-width:62.5em){
   .palco picture::after{background:linear-gradient(#1c0b28cc,#1c0b2800 7rem),linear-gradient(0deg,var(--jabuticaba) 6rem,#1c0b2800 20rem),linear-gradient(90deg,#1c0b28e6 30%,#1c0b28b3 58%,#1c0b2800 94%)}
 }
-@media(max-width:22.5em){.outras{gap:0 12px}.painel .botao{font-size:1.0625rem}.painel .como-jogar{padding-inline:6px}.painel .jogar.ipe{flex-basis:5.5rem;padding-inline:8px}.painel .acoes{gap:8px}}
-@media(max-width:21em){.palco{min-height:41rem}.palco picture::after{background:linear-gradient(#1c0b28cc,#1c0b2866 5rem,#1c0b28d9 13rem,var(--jabuticaba) 98%)}.topo nav a{padding:0 4px;font-size:.9375rem}}
+@media(max-width:22.5em){.outras{gap:0 12px}.infos-do-jogo .selos{gap:10px;font-size:.875rem}.infos-do-jogo .selo-do-aparelho{gap:4px}.infos-do-jogo .selos svg{width:18px;height:18px}.painel .botao{font-size:1.0625rem}.painel .jogar.ipe{flex-basis:5.5rem;padding-inline:8px}.painel .acoes{gap:8px}}
+@media(max-width:21em){.palco{min-height:44rem}.palco picture::after{background:linear-gradient(#1c0b28cc,#1c0b2866 5rem,#1c0b28d9 13rem,var(--jabuticaba) 98%)}.topo nav a{padding:0 4px;font-size:.9375rem}}
 /* computador com a tela baixa: o painel aperta, para o palco ter a mesma altura em todos os jogos */
-@media(max-height:48em) and (min-width:62.5625em){.painel{padding-bottom:16px}.painel .resumo{margin-top:12px;font-size:1.1875rem}.painel .meta{margin-top:14px}.painel .acoes{margin-top:14px}}
+@media(max-height:48em) and (min-width:62.5625em){.painel{padding-bottom:16px}.painel h2{max-width:none;font-size:4.25rem}.painel .resumo{margin-top:12px;font-size:1.1875rem}.painel .meta{margin-top:14px}.painel .acoes{margin-top:14px}}
 /* celular deitado: nome, meta e botão na primeira tela */
 @media(max-height:30em) and (min-width:40.0625em){
-  .palco{min-height:29rem;padding-block:0 16px}
+  .palco{min-height:32.25rem;padding-block:0 16px}
   .painel{margin-block:0 auto;padding-bottom:12px}
   .painel h2{max-width:none;font-size:2.375rem}
   .painel .resumo{display:none}

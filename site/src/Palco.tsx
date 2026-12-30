@@ -6,7 +6,7 @@ import { REGRAS } from '../../jogos/cadastro';
 import { desafioDe, BICHOS, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { estrelasDe, PLANOS } from '../../jogos/comum/missoes';
 import { useDestaque, useProntos } from './ajustes';
-import { useArrastarParaPassar } from './arrastar';
+import { useArrastarFila, useArrastarParaPassar } from './arrastar';
 import { OutroCaminho } from './Chamada';
 import { useGuardado } from './desafio';
 import { Coracao } from './Favoritos';
@@ -15,7 +15,7 @@ import { abrirDesafio, conviteDe, porNoAlto, useDesafiosDeHoje } from './hoje';
 import { emOrdem, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia } from './MetaDeHoje';
 import { Recorde } from './Recorde';
-import { AvisoDePeso, comMaiuscula } from './Selos';
+import { comMaiuscula, FichaCurta, Selos } from './Selos';
 
 const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
@@ -68,16 +68,16 @@ function Painel({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
         {venceu && <a className="botao ipe desafiar" href={convite} target="_blank" rel="noopener"><Balao />Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={`botao ${venceu ? 'contorno' : 'ipe'} jogar${abre}`} data-jogar="" {...abrirDesafio(jogo, dia)}>{!venceu && <Tocar />}{venceu ? 'Jogar de novo' : feito > 0 ? 'Tentar de novo' : 'Jogar'}<span className="so-leitor"> {jogo.nome}</span></a>
         <OutroCaminho jogo={jogo} dia={dia} />
-        <a className="botao contorno como-jogar" href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
         <Coracao jogo={jogo} classe="favorito" />
       </div>
-      <AvisoDePeso jogo={jogo} />
       <div className="outras">
         {feito > 0 && !venceu && <a href={convite} target="_blank" rel="noopener">Desafiar no WhatsApp<span className="so-leitor"> em {jogo.nome}</span></a>}
         <a className={abre.trim() || undefined} href={`${jogo.endereco}#direto=1`}>Jogar sem desafio<span className="so-leitor"> de {jogo.nome}: partida livre, sem a meta de hoje e sem carta</span></a>
+        <a href={jogo.detalhes}>Como jogar<span className="so-leitor"> {jogo.nome}</span></a>
       </div>
       {/* o aviso às crianças acompanha o convite sempre que ele aparece (#298) */}
       {feito > 0 && <p className="nota-do-desafio">Criança? Peça a um responsável para mandar o convite.</p>}
+      <div className="infos-do-jogo"><Selos onde={jogo.onde} /><FichaCurta jogo={jogo} /></div>
       <Andamento id={id} dia={dia} />
       {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
     </div>
@@ -94,6 +94,7 @@ function Fila({ elenco, jogo, trocar }: { elenco: JogoPronto[]; jogo: JogoPronto
     f.scrollTo({ left: e.offsetLeft - (f.clientWidth - e.offsetWidth) / 2, behavior: abriu.current && !calmo ? 'smooth' : 'instant' });
     abriu.current = true;
   }, [jogo.id, elenco[0]?.id]);
+  useArrastarFila(fila);
   return (
     <div className="fila-de-jogos">
       <div className="miniaturas-do-palco" role="group" aria-label="Trocar o jogo em destaque" ref={fila} data-rola="">

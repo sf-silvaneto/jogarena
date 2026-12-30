@@ -32,7 +32,7 @@ export const Jeito = ({ jogo }: { jogo: JogoPronto }) => <p className="jeito">N�
 export const lerAparelhos = (onde: Compatibilidade) => (onde.celular ? (onde.computador ? 'Celular e computador' : 'Só no celular') : 'Só no computador');
 
 export const comMaiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-/** Nível, duração e quanto baixa na primeira visita. Só na página do jogo. */
+/** Nível, duração e quanto baixa na primeira visita. Na página do jogo e no palco. */
 export const FichaCurta = ({ jogo: { dificuldade, dura, peso } }: { jogo: JogoPronto }) => (
   <dl className="ficha-curta">
     <div><dt>Nível</dt><dd>{comMaiuscula(dificuldade)}</dd></div>
