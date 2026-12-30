@@ -15,7 +15,7 @@
 
 ## Origem e licença
 
-- **Original:** [Blind Crest](https://github.com/zavrenn/blind-crest), de zavrenn, commit `f53b465`, mais o desempenho e o cenário de `4a563e7` (#337)
+- **Original:** [Blind Crest](https://github.com/zavrenn/blind-crest), de zavrenn, commit `f53b465`, mais o desempenho, o cenário (#337) e a câmera (#339) de `4a563e7`
 - **Licença:** MIT, conferida no repositório em 2026-12-28. O mapa é do OpenStreetMap (ODbL), o relevo é do Copernicus, e as imagens são do Poly Haven (CC0).
 - **Avisos:** em `public/licencas.txt` e na página do jogo. O crédito do mapa não pode sair.
 - **Caminho escolhido:** adaptar inteiro, mantendo a estrada, a física e a vista do capacete.
@@ -78,9 +78,9 @@
 
 | Medido em 2026-12-29 | Abre em | Quadros por segundo | Programas sem preparo |
 | --- | --- | --- | --- |
-| Computador | 13,1 s | 65 | 29 de 112, 1,1 s parado |
-| Celular | 7,2 s | 112 | 27 de 110, 0,1 s parado |
-| Celular simples | 20,8 s | 18 | 27 de 110, 0,1 s parado |
+| Computador | 13,1 s | 65 | 29 de 112, 0,9 s parado |
+| Celular | 7,1 s | 111 | 27 de 110, 0,1 s parado |
+| Celular simples | 22,0 s | 18 | 27 de 110, 0,1 s parado |
 
 Fora do alvo na abertura e no celular simples: o peso está no processador, que monta a estrada e os pilotos e desenha a cena, os reflexos e as sombras a cada quadro. Os 18 quadros do celular simples são na largada, com os três rivais perto; na pista livre são perto de 28. Antes da #291 eram 11. Ir além disso pede mudar a imagem.
 
@@ -108,6 +108,7 @@ Em `jogos/moto-a-mil/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-29 | #339 | O piloto se abaixa atrás do para-brisa na velocidade e levanta ao frear, e todas as fotos do jogo são novas. A corrida é idêntica: 24 corridas com o piloto automático deram os mesmos pontos, tempo e quedas |
 | 2026-12-29 | #337 | Cenário mais bonito e quadro cerca de 7% mais rápido, com o que o dono do original publicou em 28/12: serra verde, cercas, refletores nas curvas, asfalto mais frio e menos coisa escondida desenhada. Física, rivais e pontos iguais |
 | 2026-12-29 | #291 | Mais fluido e abre antes, com a mesma imagem: em celular simples simulado, de 11 para 18 quadros por segundo e de 28 para 21 segundos |
 | 2026-12-29 | #281 | Abre mais rápido, sem mudar o jogo: em celular simples simulado, de 34 para 26 segundos. Peças iguais são feitas uma vez só, e o relevo é calculado à parte |
