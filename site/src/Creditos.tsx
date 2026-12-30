@@ -26,6 +26,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'pesca-em-alto-mar': <>Baseado em <a href="https://github.com/dgreenheck/tidewater">Tidewater</a>, da DRG Software Solutions, na licença {MIT}.</>,
   'moto-a-mil': <>Baseado em <a href="https://github.com/zavrenn/blind-crest">Blind Crest</a>, de zavrenn, na licença {MIT}. Relevo do <a href="https://dataspace.copernicus.eu/">Copernicus</a> e mapa de © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</>,
   'monstro-guloso': <>Baseado em <a href="https://github.com/AnasLakhani/eat-everything">Eat Everything</a>, de Anas Lakhani, na licença {MIT}.</>,
+  'sinuca-do-caramelo': <>Baseado em <a href="https://github.com/TobiasMue91/tobiasmue91.github.io">8-Ball Pool</a>, da coleção GPTGames, de Tobias Müller, na licença {MIT}.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

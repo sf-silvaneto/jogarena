@@ -25,6 +25,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Pesca em Alto-Mar](../jogos/pesca-em-alto-mar.md) | [Tidewater](tidewater.md) | `4811ba4` | 2026-12-28 | Não | Não que se saiba: mesmo mar, ilha, peixes e sons |
 | [Moto a Mil](../jogos/moto-a-mil.md) | [Blind Crest](blind-crest.md) | `4a563e7` | 2026-12-29 | Sim: desempenho, cenário e câmera trazidos; pneus e rivais dispensados | Imagens menores; no celular, menos nitidez |
 | [Monstro Guloso](../jogos/monstro-guloso.md) | [Eat Everything](eat-everything.md) | `bb09886` | 2026-12-28 | Não | Não que se saiba: mesma cidade, monstro e sons |
+| [Sinuca do Caramelo](../jogos/sinuca-do-caramelo.md) | [8-Ball Pool](8-ball-pool.md) | `f5e49c0` | 2026-12-30 | Não | Não que se saiba: mesma mesa, física, adversários e sons |
 
 ## Conferência a cada 7 dias
 

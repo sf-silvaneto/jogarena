@@ -626,5 +626,40 @@
       "Analógico esquerdo",
       "A ou ✕"
     ]
+  },
+  "sinuca-do-caramelo": {
+    "resumo": "Sinuca de bola 8: derrube as suas sete bolas, lisas ou listradas, e depois a 8.",
+    "primeira": "Derrube as suas sete bolas e depois a 8. A primeira que cair, fora a saída, diz se as suas são as lisas ou as listradas.",
+    "passos": [
+      ["Mire na sua bola.", "O círculo branco mostra onde a branca vai bater, e o risco, para onde a sua bola vai."],
+      ["Puxe e solte.", "Quanto mais você puxa o taco, mais forte ele bate."],
+      ["Encaçapou? Jogue de novo.", "Cada bola vale 100 pontos, e as seguidas valem mais."],
+      ["A 8 é a última.", "Se ela cair antes das suas sete, ou junto com uma falta, você perde."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Arraste na mesa", "Mira"],
+        ["Barra do taco, ao lado", "Puxe para baixo e solte para bater"],
+        ["Roda abaixo da barra", "Mira fina"],
+        ["Bola branca, ao lado", "Escolhe o efeito"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["Mouse", "Mira. Aperte, puxe para trás e solte para bater"],
+        ["← →", "Mira fina. Com Shift, gira rápido"],
+        ["Espaço", "Segure para dar força e solte"],
+        ["W A S D", "Efeito, ou leva a branca quando ela está na mão"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico esquerdo", "Mira"],
+        ["Direcional", "Mira fina"],
+        ["A ou RT", "Segure para dar força e solte"],
+        ["Analógico direito", "Efeito, ou leva a branca quando ela está na mão"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Arraste na mesa", "Barra do taco, ao lado", "Mouse", "Espaço", "Analógico esquerdo", "A ou RT"]
   }
 }

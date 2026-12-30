@@ -145,4 +145,12 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['A sequência multiplica o hambúrguer?', 'Não. Ela multiplica as mordidas: a cada quatro seguidas, uma vez a mais, até cinco.'],
     ['O impulso come o que atravessa?', 'Come tudo que já couber na boca, e isso mantém a sequência. Também ajuda a alcançar o hambúrguer.'],
   ],
+  'sinuca-do-caramelo': [
+    ['Não conheço sinuca. Como se ganha?', 'Derrube as suas sete bolas, lisas ou listradas, e só depois a 8. Quem derruba a 8 antes da hora perde.'],
+    ['Perdi a partida. Os pontos valem?', 'Valem para a meta, o recorde e o ranking. Ganhar soma de 300 a 800 pontos, conforme o adversário.'],
+    ['O que é falta?', 'A branca cair, não acertar nenhuma bola, acertar primeiro uma bola que não é sua ou nenhuma bola chegar à tabela depois da batida. Falta tira 50 pontos, e o outro põe a branca onde quiser.'],
+    ['Contra quem é o desafio do dia?', 'Contra o Veterano, na mesma mesa para todos. Na partida livre dá para escolher Novato, Veterano, Craque ou um amigo.'],
+    ['Dá para jogar com um amigo?', 'Dá, no mesmo aparelho, um de cada vez. Essa partida é só pela diversão: não conta pontos nem recorde.'],
+    ['Como dou efeito?', 'Toque na bola branca ao lado da mesa e escolha onde o taco bate. Embaixo, ela volta; em cima, ela segue.'],
+  ],
 };

@@ -27,6 +27,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Pesca em Alto-Mar](pesca-em-alto-mar.md) | Pronto | Pronto | Pronto | Pronto | Faltam computadores e controle de verdade | No ar, só para computador |
 | [Moto a Mil](moto-a-mil.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Monstro Guloso](monstro-guloso.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
+| [Sinuca do Caramelo](sinuca-do-caramelo.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 
 ## Na fila
 

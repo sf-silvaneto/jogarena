@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ShaderChunk } from 'three';
 import { IDS, REGRAS } from '../../jogos/cadastro.ts';
-import { marca, montarAviso } from '../aviso-de-originais.mjs';
+import { marca, montarAviso, soDoArquivo } from '../aviso-de-originais.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), ler = p => readFileSync(join(raiz, p), 'utf8'), erros = [];
 const lista = JSON.parse(ler('docs/originais/originais.json')), indice = ler('docs/originais/README.md');
@@ -22,6 +22,9 @@ if (montarAviso(lista[0], { total_commits: 0, commits: [], files: [] }) !== null
 const aviso = montarAviso(lista[0], { total_commits: 2, commits: [commit('aaaaaaa1', 'primeira'), commit('bbbbbbb2', 'troca ```\n@alguem <!-- x -->')], files: [{ filename: 'src/map.ts', additions: 3, deletions: 1 }] });
 if (aviso.cabeca !== 'bbbbbbb' || !aviso.texto.includes(marca(lista[0], 'bbbbbbb')) || !aviso.texto.includes('src/map.ts (+3 -1)') || !aviso.texto.includes('Nada foi aplicado')) erros.push('aviso da semana incompleto');
 if (aviso.texto.split('```').length !== 5 || aviso.texto.includes('@alguem')) erros.push('o texto do original escapou do bloco no aviso');
+// Repositorio com muitos jogos: so o arquivo do nosso conta.
+const so = { ...lista[0], arquivo: 'games/x.html', conferido: 'aaaaaaa' }, novos = soDoArquivo(so, [commit('ccccccc3', 'nova'), commit('aaaaaaa1', 'vista'), commit('0000000a', 'velha')]);
+if (novos.total_commits !== 1 || montarAviso(so, novos).cabeca !== 'ccccccc' || montarAviso(so, soDoArquivo(so, [commit('aaaaaaa1', 'vista')])) !== null) erros.push('a conferencia de um arquivo so avisa do que ja foi visto');
 const rotina = ler('.github/workflows/originais.yml');
 if (!/cron: '\d+ \d+ \* \* \d'/.test(rotina) || !rotina.includes('contents: read') || !rotina.includes('originais.mjs avisar')) erros.push('a conferencia semanal mudou: ela so pode ler o codigo e abrir tarefa');
 if (erros.length) { for (const e of erros) console.error('FALHOU: originais: ' + e); process.exitCode = 1; }
