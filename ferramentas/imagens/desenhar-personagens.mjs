@@ -78,6 +78,9 @@ const P = {
   'monstro-rosa': { contorno: '<path d="M100 22c54 0 82 40 80 88-2 44-34 76-80 76s-78-32-80-76c-2-48 26-88 80-88z"/>',
     dentro: forma('#ff7eb6', 'M100 22c54 0 82 40 80 88-2 44-34 76-80 76s-78-32-80-76c-2-48 26-88 80-88z') + forma('#ff9cc8', 'M54 52q14-22 34-24-16 12-22 32z') + '<ellipse cx="70" cy="70" rx="20" ry="23" fill="#fff" /><ellipse cx="130" cy="70" rx="20" ry="23" fill="#fff" />' + olhos(72, 30, 9) + bochechas(128, '#e04f88', 52) + forma('#4a1030', 'M52 114q48-14 96 0 0 54-48 54t-48-54z') + forma('#c9316a', 'M86 150q14-12 28 0 2 16-14 17-16-1-14-17z') + forma('#fff', 'M56 118l14 4-6 14zM144 118l-14 4 6 14zM78 114l9 2-4 10zM122 114l-9 2 4 10z') + linha('M78 30q-4-12 4-18M122 30q4-12-4-18', '#ff7eb6', 6) },
   // Sinuca do Caramelo.
+  // Golfe das Capivaras: a bolinha no pino, com as covinhas.
+  'bola-de-golfe': { contorno: rosto('#fff', 92, 72) + '<path d="M66 156h68l-14 16-10 26h-20l-10-26z"/>',
+    dentro: forma('#e2574c', 'M66 154h68l-14 18-10 26h-20l-10-26z') + rosto('#ffffff', 92, 72) + [[66, 44], [92, 34], [120, 36], [142, 54], [46, 66], [38, 94], [160, 82], [160, 108], [48, 122], [146, 134], [100, 150], [74, 144], [124, 148]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#d5dfe6"/>`).join('') + olhos(90, 27, 11) + linha('M84 114q16 14 32 0') + bochechas(110, '#ff9a8a', 48) },
   'bola-oito': { contorno: rosto('#fff', 104, 78),
     dentro: rosto('#1d1d23', 104, 78) + forma('#3a3a45', 'M50 62q18-28 50-30-30 12-40 38z') + rosto('#fff', 66, 27) + `<g fill="none" stroke="${ESCURO}" stroke-width="6"><circle cx="100" cy="58" r="8"/><circle cx="100" cy="75" r="9.5"/></g>` + '<circle cx="72" cy="118" r="17" fill="#fff"/><circle cx="128" cy="118" r="17" fill="#fff"/>' + olhos(119, 27, 10) + forma('#fff', 'M80 144q20 8 40 0-4 20-20 20t-20-20z') + bochechas(142, '#e2664f', 48) },
   // Basquete no Terraço: a caixa-d'agua dos predios do fundo.

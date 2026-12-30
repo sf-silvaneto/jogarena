@@ -28,6 +28,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'monstro-guloso': <>Baseado em <a href="https://github.com/AnasLakhani/eat-everything">Eat Everything</a>, de Anas Lakhani, na licença {MIT}.</>,
   'sinuca-do-caramelo': <>Baseado em <a href="https://github.com/TobiasMue91/tobiasmue91.github.io">8-Ball Pool</a>, da coleção GPTGames, de Tobias Müller, na licença {MIT}.</>,
   'basquete-no-terraco': <>Baseado em <a href="https://github.com/TobiasMue91/tobiasmue91.github.io">Sunset Hoops</a>, da coleção GPTGames, de Tobias Müller, na licença {MIT}. Sons de kyles, qubodup, Anthousai, PerMagnusLindborg, vhschool2019 e zmobie, do Freesound, em domínio público.</>,
+  'golfe-das-capivaras': <>Baseado em <a href="https://github.com/doberloh/fairway-golf-simulator">Fairway Golf Simulator</a>, de Dustin Oberloh, na licença {MIT}: os campos, as árvores e a física da bola vêm de lá.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

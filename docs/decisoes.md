@@ -2,6 +2,14 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: Golfe das Capivaras usa campos já gravados e conta pontos (#353)
+
+- **Decisão:** aproveitar a física e o cenário do Fairway Golf Simulator em um jogo curto: três buracos, sete paisagens, tacada em três toques. Os 28 campos são gerados no nosso computador e gravados prontos.
+- **Motivo:** o original gera o campo no aparelho, o que leva mais de um minuto em alguns celulares, e desenha de 4 a 10 milhões de triângulos por quadro. O nosso abre em cerca de um segundo e usa de 60 a 300 mil.
+- **Visual:** o pedido do dono foi ficar o mais parecido possível com o original, sem pesar. Luz, sombra tingida, paleta, nuvens e modelos são os dele; ao longe, cada árvore vira uma figura de dois triângulos.
+- **Pontos em vez de tacadas:** o ranking do site ordena do maior para o menor, e no golfe vence quem tem menos. Birdie vale 160, par 100 e bogey 60, mais bônus.
+- **Metas:** 220, 260, 300 e 260, tiradas de partidas simuladas. O servidor marca como suspeito quem passa de 1.200 ou de 200 + 6 por segundo.
+
 ## 2026-12-30: Basquete no Terraço vale igual nos três jeitos de arremessar (#351)
 
 - **Decisão:** adaptar Sunset Hoops inteiro, com os pontos do original: 2 no aro, 3 limpa, 4 de tabela, 1 a mais da terceira seguida em diante e 1 a mais nos últimos 20 segundos. No desafio do dia, os lugares e o vento são os mesmos para todos, e cada um arremessa como preferir.

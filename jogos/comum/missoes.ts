@@ -80,6 +80,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'basquete-no-terraco': { craque: 45,
     doDia: [['sequencia', 3, 'Acerte 3 seguidas'], ['limpas', 4, 'Faça 4 cestas limpas'], ['cestas', 8, 'Faça 8 cestas'], ['vento', 5, 'Faça 5 cestas com vento'], ['sequencia', 4, 'Acerte 4 seguidas']],
     missoes: [['cestas', 1, 'Faça uma cesta'], ['pontos', 10, 'Faça 10 pontos'], ['limpas', 2, 'Faça 2 cestas limpas'], ['sequencia', 3, 'Acerte 3 seguidas'], ['pontos', 20, 'Faça 20 pontos'], ['vento', 4, 'Faça 4 cestas com vento'], ['cestas', 9, 'Faça 9 cestas'], ['sequencia', 5, 'Acerte 5 seguidas'], ['limpas', 7, 'Faça 7 cestas limpas'], ['pontos', 40, 'Faça 40 pontos']] },
+  'golfe-das-capivaras': { craque: 380,
+    doDia: [['green', 2, 'Chegue ao green no tempo do par em 2 buracos'], ['pares', 2, 'Faça o par em 2 buracos'], ['birdies', 1, 'Faça um birdie, uma tacada abaixo do par'], ['mosca', 2, 'Acerte 2 tacadas seguidas na mosca'], ['pares', 3, 'Faça o par nos 3 buracos']],
+    missoes: [['buracos', 1, 'Termine um buraco'], ['pontos', 100, 'Faça 100 pontos'], ['green', 1, 'Chegue ao green no tempo do par'], ['pares', 1, 'Faça um par'], ['pontos', 200, 'Faça 200 pontos'], ['putt', 4, 'Acerte um putt de 4 metros'], ['birdies', 1, 'Faça um birdie'], ['pares', 3, 'Faça o par nos 3 buracos'], ['perto', 1, 'Chegue ao green a menos de 3 metros do buraco'], ['pontos', 400, 'Faça 400 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

@@ -161,4 +161,12 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Para que serve o vento?', 'Ele empurra a bola a partir dos 20 segundos. A seta mostra para que lado: mire um pouco para o outro. No Pulo, a mira já desconta o vento.'],
     ['O desafio do dia é igual para todos?', 'É. Os lugares e o vento são os mesmos para todo mundo naquele dia, e cada um arremessa do jeito que preferir.'],
   ],
+  'golfe-das-capivaras': [
+    ['O que é o par?', 'É o número de tacadas esperado para o buraco. Terminar uma abaixo é um birdie, e vale mais. Uma acima é um bogey, e ainda dá pontos.'],
+    ['Quanto vale cada buraco?', 'O par vale 100, o birdie 160 e o bogey 60. Chegar perto da bandeira no tempo certo soma até 30, e acertar de longe soma até 40. Acertar em uma tacada só vale 400.'],
+    ['O que é a bandeirinha na barra?', 'A força que leva a bola até o buraco sem vento. Com vento contra, bata um pouco mais forte; a favor, mais fraco.'],
+    ['O que acontece se a bola cair na água?', 'Conta uma tacada a mais, e você joga da beira. Fora do campo também conta uma a mais, e você repete do mesmo lugar.'],
+    ['Pode acertar uma capivara?', 'A bola encosta, a capivara dá um pulinho e segue pastando. Ela não se machuca, mas a sua bola para por ali.'],
+    ['O desafio do dia é igual para todos?', 'É. Os buracos, as bandeiras, o vento e as capivaras são os mesmos para todo mundo naquele dia. A paisagem muda a cada dia da semana.'],
+  ],
 };

@@ -14,6 +14,7 @@ import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
+import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
@@ -73,6 +74,16 @@ const JOGOS = {
     return { chegada: c({ percurso: 11, quando: 'chegando', de: 30, mais: 30 }), salto: c({ percurso: 5, quando: 'ar', de: 5, mais: 0 }), podio: c({ percurso: 4, quando: 'atras', de: 10 }), limpa: c({ percurso: 7, quando: 'deitado', de: 12 }),
       vitoria: c({ percurso: 9, quando: 'atras', de: 15, rivais: 2 }), foguete: c({ percurso: 6, quando: 'rapido', de: 12 }), ouro: c({ volta: 6 }), volta: c({ percurso: 9, de: 30 }) };
   })() },
+  'golfe-das-capivaras': { abrir: abrirCampo, cenas: Object.fromEntries(Object.entries({
+    primeira: { dia: 7, bola: [.13, .1], olho: [.7, .75, 1.5], alvo: [.05, .32, 0], bichos: [[-1.1, -2.6, 2.7, 'olha', 1]] },
+    par: { dia: 2, olho: [-5, 7, 24], alvo: [0, .6, -4] },
+    birdie: { dia: 1, bola: [.55, .7], olho: [1.5, 1.1, 3.6], alvo: [-.1, .85, 0], bichos: [[-.35, -.9, 2.6, 'olha', 1.1]] },
+    putt: { dia: 6, bola: [.35, 2.6], olho: [.62, .5, 3.9], alvo: [.02, .16, 0], bichos: [[-1, -4, 1.4, 'pasta', 1], [.9, -4.6, -1.2, 'pasta', .9]] },
+    mosca: { dia: 4, buraco: 1, olho: [-9, 5, 34], alvo: [0, 3.6, 0] },
+    longe: { dia: 5, olho: [10, 17, 64], alvo: [-2, 6, 0] },
+    ouro: { dia: 3, olho: [1.9, 1.5, 7], alvo: [-.1, 1.2, 0], bichos: [[1.1, 1.6, -2.4, 'olha', 1.1], [-1.5, -1, 1.7, 'pasta', .9]] },
+    rei: { dia: 4, olho: [.55, .95, 2.9], alvo: [-.28, .72, 0], bichos: [[-.45, .3, 2.75, 'olha', 1.15]] },
+  }).map(([k, c]) => [k, [cenaDoCampo, c]])) },
   'sinuca-do-caramelo': { abrir: abrirMesa, cenas: (() => {
     // Bolas nos lugares dados, em partes da mesa, com o taco puxado no rumo da cacapa de um canto.
     const c = cena => [cenaDaMesa, cena], ne = -Math.PI / 4, b = [0, .82, .36], x = [.89, .22];

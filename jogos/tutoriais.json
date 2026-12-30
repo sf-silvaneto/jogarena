@@ -694,5 +694,42 @@
       ]
     },
     "essenciais": ["Deslizar", "Estilingue", "Mouse", "Espaço", "A ou Cruz", "Analógico esquerdo ou direcional"]
+  },
+  "golfe-das-capivaras": {
+    "resumo": "São três buracos. Leve a bola até cada um em poucas tacadas: quanto menos, mais pontos.",
+    "primeira": "Toque para começar, toque na força e toque na linha. São três buracos.",
+    "passos": [
+      ["Mire na bandeira.", "O taco já vem escolhido. Se houver vento de lado, mire um pouco para o outro."],
+      ["Trave a força.", "Toque para começar e de novo na marca da bandeira, que não conta o vento."],
+      ["Acerte a linha.", "Toque na faixa amarela. Cedo, a bola vai para a esquerda; tarde, para a direita."],
+      ["No green, só a força.", "Vire até a linha pontilhada passar pelo buraco e toque na marca."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Arrastar", "Vira a mira. As setas na tela fazem o acerto fino"],
+        ["Botão Tacada", "Começa a barra, trava a força e acerta a linha"],
+        ["− e +", "Trocam o taco"],
+        ["Botão do olho", "Mostra o buraco de cima"],
+        ["Segurar a tela", "Adianta a bola no ar"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["← → ou A D", "Viram a mira. Com o mouse, arraste"],
+        ["Espaço ou clique", "Começa a barra, trava a força e acerta a linha"],
+        ["↑ ↓ ou W S", "Trocam o taco"],
+        ["V", "Mostra o buraco de cima"],
+        ["Segurar Espaço", "Adianta a bola no ar"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico esquerdo ou direcional", "Vira a mira"],
+        ["A ou Cruz", "Começa a barra, trava a força e acerta a linha"],
+        ["LB e RB ou L1 e R1", "Trocam o taco"],
+        ["Y ou Triângulo", "Mostra o buraco de cima"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Arrastar", "Botão Tacada", "← → ou A D", "Espaço ou clique", "Analógico esquerdo ou direcional", "A ou Cruz"]
   }
 }

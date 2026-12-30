@@ -59,6 +59,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Monstro Guloso | Tempo da primeira carga no celular, fluidez e aquecimento, e se tocar no chão, arrastar e o raio respondem bem |
 | Sinuca do Caramelo | Se a mira com o dedo e a barra do taco são fáceis de acertar, e se o computador pensa sem travar a tela |
 | Basquete no Terraço | Se deslizar com o dedo dá para acertar depois de umas partidas, e se o som sai junto com a batida |
+| Golfe das Capivaras | Se os três toques da barra saem na hora do dedo, e se a Floresta Alta roda lisa em celular simples |
 
 ## Controle
 
