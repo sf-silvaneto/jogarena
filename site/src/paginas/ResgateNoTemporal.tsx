@@ -4,7 +4,7 @@ import { ListaDeRegras } from '../ListaDeRegras';
 
 const lugares = [
   { arquivo: 'resgate-no-temporal-bote', nome: 'Bote com sinalizador', alt: 'Pescador de colete laranja em um bote amarelo, com uma luz vermelha acesa no meio das ondas' },
-  { arquivo: 'resgate-no-temporal-popa', nome: 'Resgatados a bordo', alt: 'Barco azul e vermelho visto de trás, com pescadores e um vira-lata caramelo na popa' },
+  { arquivo: 'resgate-no-temporal-popa', nome: 'Resgatados a bordo', alt: 'Barco azul e vermelho visto de trás, com pescadores resgatados na popa' },
   { arquivo: 'resgate-no-temporal-farol', nome: 'Vila do farol', alt: 'Casinhas coloridas sobre estacas, coqueiros e barcos de pesca em volta do farol listrado de vermelho e branco' },
 ];
 

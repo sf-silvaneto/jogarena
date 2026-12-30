@@ -15,10 +15,10 @@
 /jogos/cerejeira/* /jogos/drift-no-lago/:splat 301
 /jogos/mar-bravo /jogos/resgate-no-temporal/ 301
 /jogos/mar-bravo/* /jogos/resgate-no-temporal/:splat 301
-/img/capa-brasa-link-2.jpg /img/capa-defenda-o-fogo-link-2.jpg 301
-/img/capa-poeira-link-2.jpg /img/capa-drift-na-serra-link-2.jpg 301
-/img/capa-cerejeira-link-2.jpg /img/capa-drift-no-lago-link-2.jpg 301
-/img/capa-mar-bravo-link-2.jpg /img/capa-resgate-no-temporal-link-2.jpg 301
+/img/capa-brasa-link-2.jpg /img/capa-defenda-o-fogo-link-3.jpg 301
+/img/capa-poeira-link-2.jpg /img/capa-drift-na-serra-link-3.jpg 301
+/img/capa-cerejeira-link-2.jpg /img/capa-drift-no-lago-link-3.jpg 301
+/img/capa-mar-bravo-link-2.jpg /img/capa-resgate-no-temporal-link-3.jpg 301
 /capa-brasa.jpg /img/capa-defenda-o-fogo.jpg 301
 /capa-defenda-o-fogo.jpg /img/capa-defenda-o-fogo.jpg 301
 # Quem encurta o endereço de um jogo cai na lista de jogos.
@@ -26,3 +26,26 @@
 /jogos/ /#jogos 302
 /jogar /#jogos 302
 /jogar/ /#jogos 302
+
+# Capas de link refeitas na #345
+/img/capa-axolote-na-tinta-link-2.jpg /img/capa-axolote-na-tinta-link-3.jpg 301
+/img/capa-bike-na-ladeira-link-2.jpg /img/capa-bike-na-ladeira-link-3.jpg 301
+/img/capa-defenda-o-fogo-link-2.jpg /img/capa-defenda-o-fogo-link-3.jpg 301
+/img/capa-desenhe-e-corra-link-2.jpg /img/capa-desenhe-e-corra-link-3.jpg 301
+/img/capa-do-lago-ao-farol-link-2.jpg /img/capa-do-lago-ao-farol-link-3.jpg 301
+/img/capa-drift-na-serra-link-2.jpg /img/capa-drift-na-serra-link-3.jpg 301
+/img/capa-drift-no-lago-link-2.jpg /img/capa-drift-no-lago-link-3.jpg 301
+/img/capa-duelo-de-dragoes-link-2.jpg /img/capa-duelo-de-dragoes-link-3.jpg 301
+/img/capa-kart-dos-bichos-link-2.jpg /img/capa-kart-dos-bichos-link-3.jpg 301
+/img/capa-manobras-na-neve-link-2.jpg /img/capa-manobras-na-neve-link-3.jpg 301
+/img/capa-monstro-guloso-link-2.jpg /img/capa-monstro-guloso-link-3.jpg 301
+/img/capa-moto-a-mil-link-2.jpg /img/capa-moto-a-mil-link-3.jpg 301
+/img/capa-pesca-em-alto-mar-link-2.jpg /img/capa-pesca-em-alto-mar-link-3.jpg 301
+/img/capa-rali-na-chuva-link-2.jpg /img/capa-rali-na-chuva-link-3.jpg 301
+/img/capa-rasante-na-montanha-link-2.jpg /img/capa-rasante-na-montanha-link-3.jpg 301
+/img/capa-resgate-no-temporal-link-2.jpg /img/capa-resgate-no-temporal-link-3.jpg 301
+/img/capa-robos-no-subsolo-link-2.jpg /img/capa-robos-no-subsolo-link-3.jpg 301
+/img/capa-saltos-no-canion-link-2.jpg /img/capa-saltos-no-canion-link-3.jpg 301
+/img/capa-samurai-saltador-link-2.jpg /img/capa-samurai-saltador-link-3.jpg 301
+/img/capa-vida-na-ilha-link-2.jpg /img/capa-vida-na-ilha-link-3.jpg 301
+/img/capa-voo-na-costa-link-2.jpg /img/capa-voo-na-costa-link-3.jpg 301

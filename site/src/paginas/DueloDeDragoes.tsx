@@ -4,7 +4,7 @@ import { ListaDeRegras } from '../ListaDeRegras';
 
 const cenas = [
   { arquivo: 'duelo-de-dragoes-castelo', nome: 'O castelo', alt: 'Um dragão voando rente às torres de um castelo gigante' },
-  { arquivo: 'duelo-de-dragoes-combate', nome: 'Combate', alt: 'Um dragão soltando bolas de fogo em outro, entre as nuvens' },
+  { arquivo: 'duelo-de-dragoes-combate', nome: 'Combate', alt: 'Um dragão vermelho solta fogo em um dragão roxo, no alto das montanhas' },
   { arquivo: 'duelo-de-dragoes-ilhas', nome: 'Ilhas do céu', alt: 'Um dragão passando por uma ilha que flutua no céu, com um facho de luz' },
 ];
 
