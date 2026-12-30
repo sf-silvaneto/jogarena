@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #339 | No Moto a Mil, o piloto se abaixa atrás do para-brisa na velocidade e levanta ao frear. Fotos, trailer e conquistas refeitos com o visual novo |
 | 2026-12-29 | #337 | Moto a Mil com cenário mais bonito, principalmente na serra, e um pouco mais fluido. A pilotagem, os rivais e os pontos não mudam |
 | 2026-12-29 | #335 | Os botões de filtro têm a mesma cara no site todo e mostram qual está escolhido também em alto contraste. No código, as cores da marca têm nome e ficam em um lugar só |
 | 2026-12-29 | #333 | As páginas dos jogos também mostram os presentes e avisam quando o navegador não guarda recordes e cartas. As 21 usam a mesma moldura no código, e o visual não muda |

@@ -19,7 +19,7 @@ Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <
 | [Kart dos Bichos](jogos/kart-dos-bichos.md) | 2,3 s | 182 | 1,4 s | 196 | 4,3 s | 38 |
 | [Manobras na Neve](jogos/manobras-na-neve.md) | 3,2 s | 183 | 2,2 s | 213 | 7,6 s | 81 |
 | [Monstro Guloso](jogos/monstro-guloso.md) | 1,5 s | 240 | 0,7 s | 240 | 2,1 s | 139 |
-| [Moto a Mil](jogos/moto-a-mil.md) | 13,1 s* | 65 | 7,2 s* | 112 | 20,8 s* | 18* |
+| [Moto a Mil](jogos/moto-a-mil.md) | 13,1 s* | 65 | 7,1 s* | 111 | 22,0 s* | 18* |
 | [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) | 11,8 s* | 140 | só computador | - | - | - |
 | [Rali na Chuva](jogos/rali-na-chuva.md) | 3,4 s | 169 | 1,7 s | 240 | 7,9 s | 164 |
 | [Rasante na Montanha](jogos/rasante-na-montanha.md) | 5,2 s* | 183 | 3,0 s | 199 | 11,2 s | 80 |

@@ -14,7 +14,8 @@ Dez mudanças em 2026-12-28 (#268):
 | Desempenho: morro escondido, piloto de longe, painel da moto | Entrou (#337). As árvores ficaram com a nossa versão, que já junta mais desenhos |
 | Cenário: serra, cercas, refletores, sombra, neblina e asfalto | Entrou (#337) |
 | Poste da placa de freada atrás do número | Entrou (#337) |
-| Câmera que abaixa e levanta, pneus que escorregam, rivais que disputam mais | Espera o dono: muda a pilotagem, as metas e o ranking |
+| Câmera que abaixa na velocidade e levanta na freada | Entrou (#339) |
+| Pneus que escorregam e rivais que disputam mais | Dispensado: muda a pilotagem, as metas e o ranking (#339) |
 | Treino por trecho, replay e mostradores da tela | Dispensado por enquanto: as nossas telas são outras |
 
 ## Perdemos qualidade?
