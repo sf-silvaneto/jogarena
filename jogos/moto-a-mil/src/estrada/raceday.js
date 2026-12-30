@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {Batch,canvasMap,color,vec} from './geometry.js'
-import {point,width,heading,rng,airFences,boards} from './track.js'
-import {roadCoordinates} from './course/survey.js'
+import {point,width,heading,rng,airFences,boards,mountain,paved,junctionClearance,boundaries,buildings} from './track.js'
+import {roadCoordinates,bankReach} from './course/survey.js'
 import {ground,landPoint} from './terrain.js'
 import {landmarks} from './landmarks.js'
 
@@ -631,9 +631,92 @@ export function raceDay(){
   return {time,flag:cloth,flagDepth:depth,print}
 }
 
+// Weathered stock fences on the open moor. Anchor each span to the
+// same two posts even across a streaming boundary. Leave side roads,
+// buildings and existing dry stone enclosures clear.
+export function stockFence(trim,from,to,heights){
+  const wire=color(0x64625c),foot=color(0x43392d)
+  const local=buildings.filter(([s])=>s>=from-40&&s<=to+40)
+  for(const side of [-1,1]){
+    const walls=boundaries(side).filter(([a,b])=>a<to+6&&b>from-6)
+    function post(s){
+      if(!mountain(s)||Math.sin(s*.009+side*1.7)+.57*Math.cos(.022*s)<.14)return
+      const d=4.87+1.34*Math.cos(.043*s+side)+.68*Math.sin(.087*s)
+      const x=side*(width(s)+d)
+      if(bankReach(s,side)<Math.abs(x)+1||junctionClearance(s,side,d)<4||
+        walls.some(([a,b])=>s>a-2&&s<b+2)||
+        local.some(([u,y,w,h])=>Math.abs(u-s)<w/2+4&&Math.abs(y-x)<h/2+4))return
+      const p=landPoint(heights,s,x)
+      return h=>[p[0]+h*.051*Math.sin(s),p[1]+h,p[2]+h*.043*Math.cos(s*.377)]
+    }
+    const pitch=3.2
+    let prev
+    for(let k=Math.ceil(from/pitch)-1;k*pitch<to;k++){
+      const s=k*pitch,next=post(s)
+      if(next&&s>=from){
+        const wood=color(0x948877).multiplyScalar(.71+.33*Math.cos(s*.94))
+        const end=next(1.14+.069*Math.sin(.67*s))
+        trim.line(next(-.32),end,.071,wood,.058,5)
+        trim.line(next(-.32),next(.19),.073,foot,.072,5)
+        trim.line(end,[end[0],end[1]+.026,end[2]],.058,wood,.012,5)
+        if(prev){
+          for(const h of [.28,.57,.84,1.015])trim.line(prev(h),next(h),.006,wire,.006,3)
+          if(k%11===0)trim.line(prev(.06),next(.88),.048,wood,.049,5)
+        }
+      }
+      prev=next
+    }
+  }
+}
+
+// Mark the downhill edge of open moor and the outside of sharper bends.
+// Sample well beyond the drainage channel to read the hillside, and use
+// course distance for the spacing so adjacent sections share one rhythm.
+export function guidePosts(trim,from,to,heights){
+  const rubber=color(0x24272a),white=color(0xdeddd6),lens=color(0xb9c3ca)
+  for(const side of [-1,1]){
+    const walls=boundaries(side).filter(([a,b])=>a<to+3&&b>from-3)
+    for(let s=Math.ceil(from/16)*16;s<to;s+=16){
+      const d=1.23+.06*Math.sin(s)
+      if(!mountain(s)||paved(s,side)||junctionClearance(s,side,d)<4||
+        walls.some(([a,b])=>s>a-3&&s<b+3))continue
+      const w=width(s),x=side*(w+d)
+      const [east,y,south]=landPoint(heights,s,x)
+      const drop=y-landPoint(heights,s,side*(w+20))[1]
+      const bend=side*(heading(s+40)-heading(s-40))
+      if(drop<1&&bend>-.21)continue
+      const a=heading(s),sn=Math.sin(a),cs=Math.cos(a)
+      const p=(u,h,z=0)=>[east+cs*u-sn*z,y+h,south+sn*u+cs*z]
+      const top=1.09+.032*Math.cos(s*.71)
+      trim.box(p(0,-.15),.153,.42,.083,a,rubber)
+      trim.box(p(0,.27),.148,top-.58,.078,a,white,steel)
+      // Fit the reflector into the black surround. Overlapping a dark
+      // face makes it flicker in the distance on the approach.
+      const panel=(l,r,b,t,c,z=.04)=>trim.quad(p(l,top+b,z),p(r,top+b,z),p(r,top+t,z),p(l,top+t,z),c)
+      panel(.075,-.075,-.31,-.03,rubber,-.04)
+      panel(-.075,.075,-.31,-.259,rubber)
+      panel(-.075,-.045,-.259,-.057,rubber)
+      panel(-.045,.045,-.259,-.057,side<0?red:lens)
+      panel(.045,.075,-.259,-.057,rubber)
+      panel(-.075,.075,-.057,-.03,rubber)
+      for(const i of [-1,1]){
+        const cap=(u,h)=>p(u*i,top+h,.04*i)
+        trim.quad(cap(.075,-.31),p(.075*i,top-.31,-.04*i),p(.075*i,top-.03,-.04*i),cap(.075,-.03),rubber)
+        trim.quad(cap(-.075,-.03),cap(.075,-.03),cap(.041,0),cap(-.041,0),rubber)
+        trim.quad(cap(.075,-.03),p(.075*i,top-.03,-.04*i),p(.041*i,top,-.04*i),cap(.041,0),rubber)
+      }
+      trim.quad(p(-.041,top,.04),p(.041,top,.04),p(.041,top,-.04),p(-.041,top,-.04),rubber)
+    }
+  }
+}
+
 export function raceFurniture(section,batch,from,to,heights){
   batch.print=new RaceSigns()
   landmarks(batch,from,to)
+  if(mountain(from)||mountain(to)){
+    stockFence(batch.trim,from,to,heights)
+    guidePosts(batch.trim,from,to,heights)
+  }
   if(to>27521&&from<27580){
     for(const [s,x,angle,paint,estate] of [[27525,-8.6,.39,0x3d4050,1],[27527.8,-8.5,.4,0xd9d9db],
       [27530.6,-8.8,.34,0x384a6c,1],[27533.5,-8.4,.22,0x272731],[27537.2,-8.9,.34,0xf1dfb1],
@@ -713,7 +796,9 @@ export function raceFurniture(section,batch,from,to,heights){
     for(const side of [-1,1]){
       const x=side*(width(s)+.84)
       const p=(d,y)=>point(s,x+d,y)
-      batch.trim.line(p(0,0),p(0,1.65),.043,steel)
+      // The printed face marks the braking distance. Mount its post
+      // behind it, clear of the numerals on both sides of the road.
+      batch.trim.line(point(s+.055,x,0),point(s+.055,x,1.61),.043,steel)
       batch.print.sign(6+i,p(-.5,.88),p(.5,.88),p(.5,1.66),p(-.5,1.66))
     }
   }

@@ -3,11 +3,19 @@
 - **Original:** [zavrenn/blind-crest](https://github.com/zavrenn/blind-crest), de zavrenn, licença MIT
 - **Nosso jogo:** [Moto a Mil](../jogos/moto-a-mil.md)
 - **Partimos de:** `f53b465`
-- **Última versão conferida:** `f53b465`, em 2026-12-28
+- **Última versão conferida:** `4a563e7`, em 2026-12-29
 
 ## O que o dono mudou depois
 
-Nada até a última conferência.
+Dez mudanças em 2026-12-28 (#268):
+
+| Mudança | Situação |
+| --- | --- |
+| Desempenho: morro escondido, piloto de longe, painel da moto | Entrou (#337). As árvores ficaram com a nossa versão, que já junta mais desenhos |
+| Cenário: serra, cercas, refletores, sombra, neblina e asfalto | Entrou (#337) |
+| Poste da placa de freada atrás do número | Entrou (#337) |
+| Câmera que abaixa e levanta, pneus que escorregam, rivais que disputam mais | Espera o dono: muda a pilotagem, as metas e o ranking |
+| Treino por trecho, replay e mostradores da tela | Dispensado por enquanto: as nossas telas são outras |
 
 ## Perdemos qualidade?
 
