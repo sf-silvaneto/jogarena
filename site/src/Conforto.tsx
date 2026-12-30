@@ -1,4 +1,3 @@
-import { Realce } from './Realce';
 import { useState, useSyncExternalStore } from 'react';
 import { escolherMovimento, menosMovimento } from '../../jogos/comum/conforto';
 import { comecaMudo } from '../../jogos/comum/som-geral';
@@ -33,9 +32,9 @@ export function Conforto() {
     avisar();
   }
   return (
-    <section className="cartao" aria-labelledby="conforto">
-      <h2 id="conforto"><Realce texto="Luzes, movimento *e som*" /></h2>
-      <p>Vale para todos os jogos neste navegador. Dentro de cada um, dá para mudar no menu de pausa.</p>
+    <section aria-labelledby="conforto">
+      <h2 id="conforto">Som e movimento</h2>
+      <p>Vale para todos os jogos neste navegador.</p>
       <button type="button" className="chave" aria-pressed={calmo} onClick={movimento}><span>Menos movimento e luzes<small>Tira o balanço da câmera, os relâmpagos e os clarões fortes</small></span></button>
       <button type="button" className="chave" aria-pressed={mudo} onClick={som}><span>Começar sem som<small>A tecla M ou o menu de pausa ligam de novo</small></span></button>
       <Recado texto={recado} />

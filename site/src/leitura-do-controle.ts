@@ -38,17 +38,18 @@ export function primeiro(): HTMLElement | undefined {
   const l = alcancaveis(), naTela = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   return l.find(e => e.matches('[data-comeco]')) ?? l.find(e => e.matches('[data-jogar]') && naTela(e)) ?? l.find(e => !!e.closest('main') && naTela(e)) ?? l.find(naTela) ?? l[0];
 }
-/** O vizinho mais perto naquele lado. De lado, só na mesma linha; no palco, sem ninguém nela, o lado leva do painel às setas, que ficam em lugar fixo, e das setas ao painel. Para cima e para baixo, vale o mais alinhado. */
+/** O vizinho mais perto naquele lado. De lado, só na mesma linha. Para cima e para baixo, vale o mais alinhado. */
 export function vizinho(de: HTMLElement, lado: Lado): HTMLElement | undefined {
-  const a = de.getBoundingClientRect(), deitado = lado === 'esquerda' || lado === 'direita', frente = lado === 'direita' || lado === 'baixo', fila = de.closest('ul'), noTopo = !!de.closest('.topo'), palco = de.closest('.palco'), setas = de.closest('.troca');
-  let melhor: HTMLElement | undefined, menor = Infinity, torto: HTMLElement | undefined, menorTorto = Infinity;
+  const a = de.getBoundingClientRect(), deitado = lado === 'esquerda' || lado === 'direita', frente = lado === 'direita' || lado === 'baixo', fila = de.closest('ul,[data-rola]'), noTopo = !!de.closest('.topo');
+  let melhor: HTMLElement | undefined, menor = Infinity;
   for (const e of alcancaveis()) {
     if (e === de || e.contains(de) || de.contains(e)) continue;
     // O menu preso no alto não está de verdade acima do conteúdo que já rolou.
     if (!noTopo && e.closest('.topo.preso')) continue;
     const b = e.getBoundingClientRect();
     // Miniatura escondida na fileira que rola só conta para quem já está na fileira.
-    if ((b.right <= 0 || b.left >= innerWidth) && e.closest('ul') !== fila) continue;
+    const dela = e.closest('ul,[data-rola]'), corre = e.closest('[data-rola]')?.getBoundingClientRect(), meio = (b.left + b.right) / 2;
+    if (dela !== fila && (b.right <= 0 || b.left >= innerWidth || (corre && (meio < corre.left || meio > corre.right)))) continue;
     const [a1, a2, b1, b2, c1, c2, d1, d2] = deitado ? [a.left, a.right, b.left, b.right, a.top, a.bottom, b.top, b.bottom] : [a.top, a.bottom, b.top, b.bottom, a.left, a.right, b.left, b.right];
     const meioA = (a1 + a2) / 2, meioB = (b1 + b2) / 2;
     // Para cima e para baixo, um bloco que já envolve o item atual também conta (um cartão atrás do seu coração), mesmo começando antes dele.
@@ -56,10 +57,10 @@ export function vizinho(de: HTMLElement, lado: Lado): HTMLElement | undefined {
     if (frente ? meioB <= meioA + 1 || (!envolve && b1 < a1 + 1) : meioB >= meioA - 1 || (!envolve && b2 > a2 - 1)) continue;
     const longe = Math.max(0, frente ? b1 - a2 : a1 - b2), desvio = Math.max(0, d1 - c2, c1 - d2);
     const nota = longe + desvio * 2 + Math.abs((c1 + c2) / 2 - (d1 + d2) / 2) * .15;
-    if (deitado && desvio > 0) { if (palco?.contains(e) && e.closest('.troca') !== setas && nota < menorTorto) { menorTorto = nota; torto = e; } continue; }
+    if (deitado && desvio > 0) continue;
     if (nota < menor) { menor = nota; melhor = e; }
   }
-  return melhor ?? torto;
+  return melhor;
 }
 
 /** Troca o valor como se a pessoa tivesse escrito: o React só percebe pelo valor do próprio elemento e pelo evento. */

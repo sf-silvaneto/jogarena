@@ -1,5 +1,5 @@
 import { Realce } from './Realce';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { lerValor, type Jogo } from '../../jogos/comum/album';
 import { REGRAS } from '../../jogos/cadastro';
 import type { Linha, PeriodoDoRanking, RespostaRanking } from '../../servidor/ranking';
@@ -11,6 +11,8 @@ import { MetaDeHoje } from './MetaDeHoje';
 import { prontos, type JogoPronto } from './jogos';
 import { useProntos } from './ajustes';
 import { Denunciar } from './Denunciar';
+import { MeuAvatar } from './MeuAvatar';
+import { Cabeca } from './Moldura';
 
 type Qual = 'geral' | Jogo;
 type Estado = { fase: 'carregando' } | { fase: 'falhou' } | { fase: 'pronto'; dados: RespostaRanking };
@@ -67,7 +69,7 @@ function LinhaDoPlacar({ qual, linha: l, eu, fora }: { qual: Qual; linha: Linha;
     <li className={eu ? (fora ? 'eu fora' : 'eu') : undefined}>
       <span className="lugar">{l.posicao}º</span>
       <Avatar valor={l.avatar} tamanho={40} />
-      <span className="nome"><span translate="no">{l.apelido}</span>{eu && ' (você)'}</span>
+      <span className="nome"><span translate="no">{l.apelido}</span>{eu && <> <em>você</em></>}</span>
       <span className="onda">{qual === 'geral' ? <>{l.pontos.toLocaleString('pt-BR')} pontos<small>{l.jogos === 1 ? 'em 1 jogo' : `em ${l.jogos} jogos`}</small></> : lerValor(qual, l.pontos)}</span>
     </li>
   );
@@ -102,7 +104,7 @@ export function intervalo(p: PeriodoDoRanking, dia: number): string {
 
 type Pronto = Extract<Estado, { fase: 'pronto' }>;
 /** Os botões de período e a lista. Ao trocar de período, a lista anterior fica à vista esmaecida até a nova chegar. */
-function Quadro({ qual, estado, anterior, periodo, mudar, atualizar }: { qual: Qual; estado: Estado; anterior: Pronto | null; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void }) {
+function Quadro({ qual, estado, anterior, periodo, mudar, atualizar, faltaAoLado }: { qual: Qual; estado: Estado; anterior: Pronto | null; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; atualizar: () => void; /** Quem mostra a posição em um painel não repete aqui quanto falta. */ faltaAoLado?: boolean }) {
   // Guardado como "dia:nome" quando a pessoa entra no ranking. O nome é de uma pessoa só.
   const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1), dia = useSementeDoDia();
   const carregando = estado.fase === 'carregando', esmaecendo = carregando && !!anterior?.dados.lista.length, mostrando = estado.fase === 'pronto' ? estado : esmaecendo ? anterior : null;
@@ -126,7 +128,7 @@ function Quadro({ qual, estado, anterior, periodo, mudar, atualizar }: { qual: Q
               {mostrando.dados.lista.map(l => <LinhaDoPlacar key={l.apelido} qual={qual} linha={l} eu={meu === l.apelido} />)}
               {mostrando.dados.eu && <LinhaDoPlacar qual={qual} linha={mostrando.dados.eu} eu fora />}
             </ol>
-            {mostrando.dados.eu && <p className="falta">{quantoFalta(qual, mostrando.dados.eu.faltam)} para você passar o {mostrando.dados.eu.posicao - 1}º lugar.</p>}
+            {mostrando.dados.eu && !faltaAoLado && <p className="falta">{quantoFalta(qual, mostrando.dados.eu.faltam)} para você passar o {mostrando.dados.eu.posicao - 1}º lugar.</p>}
             <Denunciar apelidos={mostrando.dados.lista.map(l => l.apelido).filter(a => a !== meu)} />
           </>
         ) : <Convite qual={qual} periodo={periodo} />)}
@@ -229,7 +231,7 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
             <button type="button" className="simples" autoFocus onClick={cancelar}>Cancelar</button>
           </div>
         </div>
-      ) : <button ref={gatilho} type="button" className="botao claro" disabled={fase === 'enviando'} onClick={() => mudar('confirmar')}>Apagar meu nome e meus pontos</button>)}
+      ) : <button ref={gatilho} type="button" className="simples" disabled={fase === 'enviando'} onClick={() => mudar('confirmar')}>Apagar meu nome e meus pontos</button>)}
       <p role="status" tabIndex={-1} ref={recado}>
         {fase === 'enviando' && 'Apagando...'}
         {fase === 'saiu' && 'Pronto. Seu nome e seus pontos saíram do ranking.'}
@@ -239,29 +241,73 @@ function SairDoRanking({ aoSair }: { aoSair: () => void }) {
   );
 }
 
-export function RankingCompleto() {
-  const noAr = useProntos();
-  const [periodo, escolher] = useState<PeriodoDoRanking>('hoje');
-  // O período fica no endereço, para recarregar ou mandar o link sem voltar para hoje.
+const quando: Record<PeriodoDoRanking, string> = { hoje: 'hoje', semana: 'nesta semana', mes: 'neste mês', tudo: 'desde o começo' };
+/** Onde a pessoa está na lista e quanto falta para subir. Quem ainda não entrou vê como entrar. */
+function SuaPosicao({ qual, periodo, dados }: { qual: Qual; periodo: PeriodoDoRanking; dados?: RespostaRanking }) {
+  const guardado = useGuardado('jogarena.apelido'), meu = guardado.slice(guardado.indexOf(':') + 1), dia = useSementeDoDia(), jogo = prontos.find(j => j.id === qual);
+  const lugar = dados?.lista.findIndex(l => l.apelido === meu) ?? -1, naLista = lugar >= 0 ? dados!.lista[lugar]! : null, eu = naLista ?? dados?.eu;
+  // Na lista, a conta sai da linha de cima; fora dela, vem do servidor.
+  const faltam = naLista ? (lugar > 0 ? dados!.lista[lugar - 1]!.pontos - naLista.pontos + 1 : 0) : dados?.eu?.faltam ?? 0, soComputador = jogo && !jogo.onde.celular;
+  return (
+    <div className="sua-posicao cor-viva">
+      <MeuAvatar tamanho={84} />
+      <h2>{eu ? `Você está em ${eu.posicao}º ${quando[periodo]}` : 'Quer entrar na lista?'}</h2>
+      {eu ? (faltam > 0 ? <p className="falta">{quantoFalta(qual, faltam)} para você passar o {eu.posicao - 1}º lugar.</p> : <p>Ninguém está na sua frente.</p>)
+        : <p>Jogue um desafio do dia e, no fim, toque em “Entrar no ranking”. É opcional, e não precisa bater a meta.</p>}
+      {soComputador && <p className="so-toque">Este jogo só funciona no computador.</p>}
+      <a className={soComputador ? 'botao ipe so-computador' : 'botao ipe'} {...(jogo ? abrirDesafio(jogo, dia) : { href: '/#desafio' })}>{jogo ? 'Jogar o desafio de hoje' : 'Escolher um desafio'}</a>
+    </div>
+  );
+}
+
+/** A lista de um jogo, ou a geral, e ao lado a posição de quem está usando o aparelho. */
+function Tabela({ qual, periodo, mudar, regras }: { qual: Qual; periodo: PeriodoDoRanking; mudar: (p: PeriodoDoRanking) => void; regras: ReactNode }) {
+  const { estado, anterior, atualizar } = useRanking(qual, periodo), dados = estado.fase === 'pronto' ? estado.dados : anterior?.dados;
+  if (estado.fase === 'pronto' && !estado.dados.ligado) return <div className="tabela-e-posicao"><p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p><aside>{regras}</aside></div>;
+  return (
+    <div className="tabela-e-posicao">
+      <div className="lista-do-ranking">
+        <Quadro qual={qual} faltaAoLado {...{ estado, anterior, periodo, mudar, atualizar }} />
+        {estado.fase === 'pronto' && estado.dados.mais && <p className="miudo">Aparecem os {estado.dados.lista.length} primeiros.</p>}
+      </div>
+      <aside>
+        {/* na lista vazia, o convite para ser o primeiro já está no lugar dela */}
+        {!semNinguem(estado) && <SuaPosicao qual={qual} periodo={periodo} dados={dados} />}
+        <SairDoRanking aoSair={atualizar} />
+        {regras}
+      </aside>
+    </div>
+  );
+}
+
+/** A página do ranking: uma lista por vez, a geral ou a de um jogo. */
+export function RankingCompleto({ regras }: { regras: ReactNode }) {
+  const noAr = useProntos(), [qual, escolherLista] = useState<Qual>('geral'), [periodo, escolher] = useState<PeriodoDoRanking>('hoje');
+  // A lista e o período ficam no endereço (#semana ou #semana=moto-a-mil), para recarregar ou mandar o link sem voltar para hoje.
   // Cada troca entra no histórico, e o Voltar do navegador passa por elas antes de sair da página.
   useEffect(() => {
-    const ler = () => { const p = periodos.find(([p]) => location.hash === `#${p}`)?.[0] ?? (location.hash ? null : 'hoje'); if (p) escolher(p); };
+    const ler = () => {
+      const [quando = '', lista] = location.hash.slice(1).split('='), p = periodos.find(([p]) => quando === p)?.[0] ?? (quando ? null : 'hoje');
+      if (p) { escolher(p); escolherLista(prontos.find(j => j.id === lista)?.id ?? 'geral'); }
+    };
     ler();
     addEventListener('popstate', ler);
     return () => removeEventListener('popstate', ler);
   }, []);
-  const mudar = (p: PeriodoDoRanking) => { if (p === periodo) return; escolher(p); history.pushState(history.state, '', `#${p}`); };
-  useEffect(() => { document.title = `Ranking geral${periodo === 'hoje' ? '' : `: ${periodos.find(([p]) => p === periodo)![1].toLowerCase()}`} | Jogarena`; }, [periodo]);
-  const { estado, anterior, atualizar } = useRanking('geral', periodo);
-  if (estado.fase === 'pronto' && !estado.dados.ligado) return <p>O ranking ainda não abriu. Enquanto isso, jogue o desafio do dia e mande para um amigo no WhatsApp.</p>;
+  const ir = (q: Qual, p: PeriodoDoRanking) => { if (q === qual && p === periodo) return; escolherLista(q); escolher(p); history.pushState(history.state, '', `#${p}${q === 'geral' ? '' : `=${q}`}`); };
+  const nome = prontos.find(j => j.id === qual)?.nome;
+  useEffect(() => { document.title = `Ranking ${nome ? `de ${nome}` : 'geral'}${periodo === 'hoje' ? '' : `: ${periodos.find(([p]) => p === periodo)![1].toLowerCase()}`} | Jogarena`; }, [periodo, nome]);
   return (
     <>
-      <Quadro qual="geral" {...{ estado, anterior, periodo, mudar, atualizar }} />
-      {estado.fase === 'pronto' && estado.dados.mais && <p>Aparecem os {estado.dados.lista.length} primeiros.</p>}
-      {!semNinguem(estado) && <p><a className="botao" href="/#desafio">Ver os desafios de hoje</a></p>}
-      <SairDoRanking aoSair={atualizar} />
-      <h2><Realce texto="Ranking *de cada jogo*" /></h2>
-      <ul className="jogos-do-ranking" role="list">{noAr.map(j => <li key={j.id}><a href={`${j.detalhes}#ranking`} translate="no">{j.nome}</a></li>)}</ul>
+      <Cabeca titulo="Ranking" lado={(
+        <p className="escolha-de-lista"><label htmlFor="lista">Lista de</label>
+          <select id="lista" value={qual} onChange={e => ir(e.target.value as Qual, periodo)}>
+            <option value="geral">Todos os jogos</option>
+            {noAr.map(j => <option key={j.id} value={j.id}>{j.nome}</option>)}
+          </select>
+        </p>
+      )} />
+      <Tabela key={qual} qual={qual} periodo={periodo} mudar={p => ir(qual, p)} regras={regras} />
     </>
   );
 }

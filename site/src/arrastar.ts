@@ -1,4 +1,4 @@
-// Passar os jogos arrastando, na página inicial. Clicar e usar as setas continuam valendo.
+// Passar os jogos arrastando a arte, na página inicial. Tocar em uma miniatura continua valendo.
 import { useEffect, useRef, type RefObject } from 'react';
 
 /** Menos que isto é um clique com a mão tremida. */
@@ -49,7 +49,8 @@ export function useArrastarParaPassar(onde: RefObject<HTMLElement | null>, passa
   useEffect(() => {
     const e = onde.current; if (!e) return;
     return ouvir(e, {
-      serve: p => p.isPrimary && p.button === 0,
+      // A fila de miniaturas corre de lado sozinha: ali, arrastar não troca de jogo.
+      serve: p => p.isPrimary && p.button === 0 && !(p.target as Element).closest('[data-rola]'),
       soltar: (dx, dy) => { if (Math.abs(dx) >= PASSO && Math.abs(dx) > Math.abs(dy) * 1.5) agora.current(dx < 0 ? 1 : -1); },
     });
   }, []);

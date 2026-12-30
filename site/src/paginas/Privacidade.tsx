@@ -3,7 +3,7 @@ import { RESPONSAVEL } from '../responsavel';
 
 export function Privacidade() {
   return (
-    <Regras endereco="/privacidade/" titulo="Privacidade" bicho="tatu" atualizada="29 de dezembro de 2026"
+    <Regras endereco="/privacidade/" titulo="Privacidade" atualizada="29 de dezembro de 2026"
       texto="Você joga sem cadastro e sem dizer quem é. Não há anúncios, e ninguém acompanha o que você faz em outros sites."
       resumo={[
         { titulo: 'Só jogar', onde: 'so-jogar', texto: 'Recordes, cartas e escolhas ficam no seu aparelho. Para nós vão somas, sem saber de quem, a hora em que o desafio do dia começou e dados técnicos da conexão.' },
@@ -30,7 +30,7 @@ export function Privacidade() {
           <li>o dia da sua última visita, guardado só como um número, para contar quantos aparelhos diferentes vieram hoje. Ele não diz quem é você;</li>
           <li>os arquivos dos jogos mais pesados, para eles abrirem mais rápido na próxima vez.</li>
         </ul>
-        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar tudo”. Sai tudo o que está nesta lista e, se você entrou no ranking, também seu nome e seus pontos. Ficam só os outros perfis, o tempo jogado, o limite e a senha dele. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
+        <p>Para apagar, abra <a href="/progresso/#apagar">Meu progresso</a> e toque em “Apagar o que é meu”. Sai tudo o que está nesta lista e, se você entrou no ranking, também seu nome e seus pontos. Ficam só os outros perfis, o tempo jogado, o limite e a senha dele. Cada perfil é apagado separado. O limite de tempo só sai na página <a href="/tempo/">Tempo de jogo</a> ou limpando os dados deste site no navegador. A Jogarena não usa cookies de propaganda nem de medição.</p>
         </> },
         { id: 'conta', titulo: 'Se você entrar com Google', corpo: <>
         <p>Entrar é opcional e fica em <a href="/progresso/">Meu progresso</a>. Você joga tudo sem conta. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
@@ -41,7 +41,7 @@ export function Privacidade() {
           <li>o último dia em que a conta foi usada.</li>
         </ul>
         <p>Um cookie mantém você dentro por até 90 dias e só serve para isso. Se você marcar que o aparelho é da escola ou de outra pessoa, são no máximo 4 horas, ou até fechar o navegador. O limite e o tempo de jogo não vão para a conta. Ninguém vê o seu progresso, e a conta não cria perfil público. O que aparece para todos é só o ranking, se você entrar nele.</p>
-        <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta” ou, para tirar também o perfil e os pontos do ranking, em “Apagar tudo, com a conta”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
+        <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta” ou, para tirar também o perfil e os pontos do ranking, em “Apagar o que é meu”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
         </> },
         { id: 'codigo', titulo: 'Código para outro aparelho', corpo: <>
         <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos, avatar, da sua ilha e da sua vida de pescador, para o outro aparelho buscar. Na ilha vão os nomes que você escreveu nela: use nomes inventados. Fora isso, não vai nada que diga quem é você. Quem tiver o código consegue copiar tudo isso. Ele funciona uma vez só, e a cópia é apagada na hora em que alguém o abre. Se ninguém abrir, ele deixa de valer em 24 horas, e a cópia sai quando alguém volta a usar o serviço depois disso.</p>

@@ -27,10 +27,10 @@ async function avatar() {
   // Com o programa do site atrasado, o avatar certo ja esta na tela.
   await p.route('**/assets/cliente-*.js', async r => { await new Promise(ok => setTimeout(ok, 1500)); await r.continue().catch(() => {}); });
   await p.goto(base + '/progresso/', { waitUntil: 'commit' }); await p.waitForFunction(() => window.__vistos.size, null, { timeout: 1400 }); exigir((await figura()).endsWith('gato.svg'), 'o avatar esperou o programa chegar');
-  exigir(await p.locator('.progresso .cabeca p').evaluate(e => getComputedStyle(e).visibility) === 'hidden', 'o texto sem o nome apareceu antes');
-  await p.getByText('Oi, Boto Feliz 33').waitFor(); await p.unroute('**/assets/cliente-*.js');
+  exigir(await p.locator('.quem-sou h1').evaluate(e => getComputedStyle(e).visibility) === 'hidden', 'o texto sem o nome apareceu antes');
+  await p.locator('.quem-sou h1', { hasText: 'Boto Feliz 33' }).waitFor(); await p.unroute('**/assets/cliente-*.js');
   // Trocar o avatar muda no topo na hora e continua certo ao atualizar.
-  await p.locator('.pecas button', { hasText: 'Galinha' }).click(); await p.waitForFunction(() => document.querySelector('.topo .meu-avatar image').getAttribute('href').endsWith('galinha.svg'));
+  await p.getByRole('button', { name: 'Mudar avatar e apelido' }).click(); await p.locator('.pecas button', { hasText: 'Galinha' }).click(); await p.waitForFunction(() => document.querySelector('.topo .meu-avatar image').getAttribute('href').endsWith('galinha.svg'));
   await p.reload(); await p.waitForTimeout(400); exigir((await p.evaluate(() => [...window.__vistos])).every(h => h.endsWith('galinha.svg')), 'o avatar antigo piscou');
   await p.context().close(); console.log('ok  avatar: certo desde o primeiro desenho');
 }
@@ -66,11 +66,11 @@ async function controle(id, letra) {
   await pronto(); await p.locator('.aviso-do-controle', { hasText: `escolha com ${letra}` }).waitFor(); await p.waitForTimeout(100);
   if (letra !== 'A') { await p.screenshot({ path: join(fotos, 'controle-ps.png') }); await p.context().close(); return; }
 
-  // Palco: comeca no botao de jogar, os botoes de cima e as setas passam de jogo.
+  // Palco: comeca no botao de jogar, os botoes de cima e as miniaturas passam de jogo.
   await apertar(13); exigir((await foco()).startsWith('Jogar '), `comecou em "${await foco()}"`);
   const nome = () => p.locator('.palco h2').textContent(), um = await nome(); await apertar(5); await p.waitForTimeout(100); const dois = await nome(); exigir(um !== dois && (await foco()).includes(dois), `RB: de ${um} para ${dois}, foco em "${await foco()}"`); await apertar(4); await p.waitForTimeout(100); exigir(await nome() === um, 'LB nao voltou');
   await apertar(3); await p.waitForFunction(() => !!localStorage.getItem('jogarena.favoritos'));
-  await irPara('.troca [data-lado="1"]'); const antes = await nome(); await apertar(0, 2); await p.waitForTimeout(400); exigir(await nome() !== antes && await foco() === 'Próximo jogo', 'a seta nao trocou o palco ou perdeu o foco');
+  await irPara('.miniaturas-do-palco [aria-pressed=true]'); const antes = await nome(); await apertar(15, 2); await apertar(0); await p.waitForTimeout(400); exigir(await nome() !== antes && await foco() === await nome(), 'a miniatura nao trocou o palco ou perdeu o foco');
   await p.screenshot({ path: join(fotos, 'controle-inicio.png') });
   { const f = await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { cabe: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight - 40, seta: getComputedStyle(document.activeElement).outlineWidth }; }); exigir(f.cabe && f.seta === '4px', `o foco saiu da tela: ${JSON.stringify(f)}`); }
   // Desce a pagina inteira ate o rodape: nada prende o foco. Depois volta ao menu do alto.
@@ -82,15 +82,17 @@ async function controle(id, letra) {
 
   // Outra pagina pelo gatilho; a barra ja vem; lista de opcoes sem mouse.
   await Promise.all([p.waitForURL('**/tempo/'), apertar(6)]); await pronto(); await p.waitForTimeout(150);
-  await irPara('#limite'); await apertar(0); await p.locator('.janela-do-controle .opcoes').waitFor(); await p.waitForTimeout(80); await p.screenshot({ path: join(fotos, 'controle-lista.png') }); await apertar(13, 2); await apertar(0); await p.waitForFunction(() => Number(localStorage.getItem('jogarena.limite')) > 0);
+  await irPara('.limites button:nth-of-type(3)'); await apertar(0); await p.waitForFunction(() => Number(localStorage.getItem('jogarena.limite')) > 0);
   // Escrever o apelido pelo teclado na tela.
   await Promise.all([p.waitForURL('**/progresso/'), apertar(6)]); await pronto(); await p.waitForTimeout(150);
-  await irPara('#meu-nome'); await apertar(0); await p.locator('.teclas').first().waitFor(); await p.waitForTimeout(80);
+  await irPara('.quem-sou .botao'); await apertar(0); await p.locator('#meu-nome').waitFor(); await p.waitForTimeout(100); await irPara('#meu-nome'); await apertar(0); await p.locator('.teclas').first().waitFor(); await p.waitForTimeout(80);
   const tecla = async t => { await p.locator('.teclas button').filter({ hasText: new RegExp(`^${t}$`, 'i') }).first().evaluate(e => e.focus()); await apertar(0); };
   await apertar(13); exigir(/^[QqWw]$/.test(await foco()), `o teclado nao anda: "${await foco()}"`); await p.screenshot({ path: join(fotos, 'controle-teclado.png') });
   for (const t of 'tatux') await tecla(t); await apertar(2); await apertar(3); await tecla('7'); await tecla('8'); exigir(await p.locator('#meu-nome').inputValue() === 'Tatu 78', `escreveu "${await p.locator('#meu-nome').inputValue()}"`);
   await apertar(9); await p.locator('.janela-do-controle').waitFor({ state: 'detached' }); await p.waitForTimeout(80); exigir(await p.evaluate(() => document.activeElement.id) === 'meu-nome', 'o foco nao voltou ao campo');
   await irPara('.apelido button');
+  // Uma lista de opcoes sem mouse: as conquistas de outro jogo.
+  await p.goto(base + '/cartas/'); await pronto(); await p.waitForTimeout(150); const grupo = await p.locator('#conquistas-de').inputValue(); await irPara('#conquistas-de'); await apertar(0); await p.locator('.janela-do-controle .opcoes').waitFor(); await p.waitForTimeout(80); await p.screenshot({ path: join(fotos, 'controle-lista.png') }); await apertar(13, 2); await apertar(0); await p.waitForFunction(g => document.querySelector('#conquistas-de').value !== g, grupo);
   // Voltar, pagina de jogo, trocar de jogo e jogar.
   await p.goto(base + '/jogos/drift-na-serra/'); await pronto(); await p.waitForTimeout(150); await Promise.all([p.waitForURL('**/jogos/drift-no-lago/'), apertar(5)]); await pronto(); await p.waitForTimeout(150);
   await Promise.all([p.waitForURL('**/jogos/drift-na-serra/'), apertar(4)]); await pronto(); await p.waitForTimeout(150); await Promise.all([p.waitForURL('**/jogar/drift-na-serra/**'), apertar(9)]);

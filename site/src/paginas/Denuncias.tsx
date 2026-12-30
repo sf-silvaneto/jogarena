@@ -2,16 +2,16 @@ import { Email, Regras } from '../Regras';
 
 export function Denuncias() {
   return (
-    <Regras endereco="/denuncias/" titulo="Denúncias" bicho="coruja" texto="Viu algo errado na Jogarena? Conte para a gente. Você não precisa escrever seu nome."
+    <Regras endereco="/denuncias/" titulo="Denúncias" texto="Viu algo errado na Jogarena? Conte para a gente. Você não precisa escrever seu nome."
       secoes={[
-        { id: 'perigo', titulo: 'Alguém em perigo agora?', corpo: <><p>Se uma criança ou um adolescente corre risco neste momento, ligue 190. Para denunciar violência ou abuso, ligue 100, de graça e a qualquer hora.</p><p className="acoes"><a className="botao" href="tel:190">Ligar para o 190</a><a className="botao escuro" href="tel:100">Ligar para o 100</a></p></> },
+        { id: 'perigo', sempre: 'alerta', titulo: 'Alguém em perigo agora?', corpo: <><p>Se uma criança ou um adolescente corre risco neste momento, ligue 190. Para denunciar violência ou abuso, ligue 100, de graça e a qualquer hora.</p><p className="acoes"><a className="botao" href="tel:190">Ligar para o 190</a><a className="botao escuro" href="tel:100">Ligar para o 100</a></p></> },
         { id: 'o-que', titulo: 'O que denunciar', corpo: <ul>
           <li>Apelido que ofende, ameaça, discrimina ou mostra dados de alguém.</li>
           <li>Pontuação falsa ou uso de programa para ganhar.</li>
           <li>Qualquer coisa no site que seja um risco para crianças e adolescentes.</li>
           <li>Alguém se passando pela Jogarena.</li>
         </ul> },
-        { id: 'como', titulo: 'Como denunciar', corpo: <>
+        { id: 'como', aberta: true, titulo: 'Como denunciar', corpo: <>
           <p><strong>Um apelido do ranking?</strong> Abra o <a href="/ranking/">ranking</a> e toque em “Denunciar um apelido”, embaixo da lista. Não precisa de e-mail, e não guardamos quem denunciou.</p>
           <p><strong>Outra coisa?</strong> Escreva para <Email assunto="Denúncia na Jogarena" /> com o assunto “Denúncia” e conte:</p>
           <ol>

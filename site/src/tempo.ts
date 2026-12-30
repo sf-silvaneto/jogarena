@@ -38,3 +38,9 @@ export function escolherLimite(minutos: number): boolean {
   window.dispatchEvent(new Event('jogarena:guardado'));
   return true;
 }
+/** Para botão e anel: "45 min", "1 hora", "1h30". */
+export function curto(minutos: number): string {
+  if (minutos < 60) return `${minutos} min`;
+  const h = Math.floor(minutos / 60), m = minutos % 60;
+  return m ? `${h}h${String(m).padStart(2, '0')}` : h === 1 ? '1 hora' : `${h} horas`;
+}

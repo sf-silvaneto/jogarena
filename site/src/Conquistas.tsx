@@ -1,4 +1,4 @@
-import { Realce, Par } from './Realce';
+import { Par } from './Realce';
 import { useMemo, useState } from 'react';
 import { andamento, maisPerto, NIVEIS, type Conquista, type Jogo } from '../../jogos/comum/album';
 import { fecharAvatar, pecasDe, premioDe } from '../../jogos/comum/avatar';
@@ -6,7 +6,6 @@ import { Avatar } from './Avatar';
 import { useAjustes, useConquistas, useProntos } from './ajustes';
 import { useSoToque } from './aparelho';
 import { useProgresso } from './conta';
-import { Filtros } from './Filtros';
 import { useAlbum } from './guardados';
 import type { JogoPronto } from './jogos';
 
@@ -50,16 +49,22 @@ export function Conquistas() {
   const album = useAlbum(), recordes = useProgresso()?.recordes ?? {}, [aberto, setAberto] = useState<string>(GRUPOS[0]!.id);
   const ganhas = (l: Conquista[]) => l.filter(c => album.cartas[c.id]).length, grupo = GRUPOS.find(x => x.id === aberto) ?? GRUPOS[0]!, pronto = prontos.find(j => j.id === grupo.id);
   return (
-    <>
-      <h2 id="conquistas"><Realce texto="*Conquistas*" /></h2>
-      <div className="total">
-        <p className="conta-do-mes"><strong>{ganhas(CONQUISTAS)} de {CONQUISTAS.length}</strong> conquistas</p>
-        <progress value={ganhas(CONQUISTAS)} max={CONQUISTAS.length} aria-label="Conquistas ganhas" />
-      </div>
-      <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. As de cada jogo valem em qualquer partida, livre ou do desafio. Cada uma libera uma peça do tema do jogo para o <a href="/progresso/#avatar">seu avatar</a>, e a lendária, também o personagem dele.</p>
+    <section className="parte-das-conquistas" aria-labelledby="conquistas">
+      <h2 id="conquistas">Conquistas quase suas</h2>
       <MaisPerto />
-      <Filtros classe="grupos" rotulo="De qual jogo" escolhida={grupo.id} escolher={setAberto} opcoes={GRUPOS.map(x => [x.id, <>{x.nome} <small>{ganhas(x.lista)}/{x.lista.length}</small></>] as const)} />
-      <h3 className="grupo"><span className="so-leitor">{grupo.nome}</span></h3>
+      <div className="alto-da-lista">
+        <div className="total">
+          <h2>Todas as conquistas</h2>
+          <p><strong>{ganhas(CONQUISTAS)} de {CONQUISTAS.length}</strong> são suas</p>
+        </div>
+        <p className="escolha-de-lista"><label htmlFor="conquistas-de">Conquistas de</label>
+          <select id="conquistas-de" value={grupo.id} onChange={e => setAberto(e.target.value)}>
+            {GRUPOS.map(x => <option key={x.id} value={x.id}>{x.nome} ({ganhas(x.lista)} de {x.lista.length})</option>)}
+          </select>
+        </p>
+      </div>
+      <p className="intro">Vão de fácil a lendária e não vencem: jogue no seu ritmo. As de cada jogo valem em qualquer partida, livre ou do desafio, e liberam peças para o <a href="/progresso/#avatar">seu avatar</a>. A lendária libera também o personagem do jogo.</p>
+      <h3 className="so-leitor">{grupo.nome}</h3>
       {pronto && <p className="intro">{!pronto.onde.celular && <>Este jogo só abre no computador, mas as peças dele também saem vencendo desafios do dia em qualquer aparelho. </>}<a href={pronto.detalhes}>Ver {pronto.nome}</a></p>}
       <ul className="conquistas" role="list">
         {grupo.lista.map(c => {
@@ -76,6 +81,6 @@ export function Conquistas() {
           );
         })}
       </ul>
-    </>
+    </section>
   );
 }

@@ -217,7 +217,7 @@ async function noNavegador() {
     // Desliga um jogo: sai de toda parte, e a pagina dele explica.
     await daAba('Jogos'); await caber('jogos'); await dono.locator('.chave', { hasText: REGRAS[FOGO].nome }).click(); await certo('saiu do ar');
     const some = async (caminho, seletor) => { await visitar(caminho); await gente.locator(seletor).first().waitFor(); await gente.waitForFunction(([s, n]) => ![...document.querySelectorAll(s)].some(e => e.textContent.includes(n)), [seletor, REGRAS[FOGO].nome]); };
-    await some('/', '.figurinha'); await some('/ranking/', '.faixa button'); await some('/cartas/', 'main button');
+    await some('/', '.figurinha'); await some('/ranking/', '#lista'); await some('/cartas/', '#conquistas-de');
     await visitar(`/jogos/${FOGO}/`); await gente.getByRole('heading', { name: 'Este jogo está fora do ar' }).waitFor(); await gente.screenshot({ path: join(fotos, 'jogo-fora.png') });
     await gente.goto(`${base}/jogar/${FOGO}/`); await gente.waitForURL(`**/jogos/${FOGO}/`);
     await visitar(`/jogos/${SERRA}/`); await gente.getByRole('heading', { level: 1 }).first().waitFor(); exigir(!await gente.locator('#fora-do-ar').count(), 'fechou o jogo errado');

@@ -16,7 +16,7 @@ export function Mundos() {
   }
   if (!recado && !MUNDOS.some(m => duvidas[m])) return null;
   return (
-    <section className="cartao" aria-labelledby="mundos">
+    <section className="quadro inteiro" aria-labelledby="mundos">
       <h2 id="mundos"><Realce texto="Sua ilha *e sua pescaria*" /></h2>
       {MUNDOS.map(m => { const d = duvidas[m], a = d && daqui(m); return d && a && (
         <div key={m} className="pergunta" role="group" aria-label={`Qual fica, em ${NOMES[m]}`}>
