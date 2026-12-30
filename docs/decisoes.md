@@ -2,6 +2,13 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: imagens dos jogos refeitas, com acabamento leve (#345)
+- **Decisão:** as imagens dos 21 jogos passam por um acabamento em shader: brilho no que já é claro, contraste, cor, nitidez e cantos mais escuros. Dez jogos com capa fraca ganharam cena nova. O dono pediu imagens que chamem mais atenção, "sem exagerar", e gostou da ideia do shader.
+- **Limite:** a cena sai sempre do próprio jogo, e o acabamento é de leve. A foto não pode prometer um visual que a pessoa não encontra ao jogar.
+- **Onde roda:** só ao fazer a imagem, em `ferramentas/imagens/acabamento.mjs`. O site e os jogos não ficam mais pesados.
+- **Capas de link:** mudam de nome, de `link-2` para `link-3`, porque o WhatsApp guarda a antiga. Os endereços antigos levam aos novos. As outras imagens ficam com o mesmo nome, e quem visitou há pouco pode ver as antigas por até um dia.
+- **Moto a Mil:** a câmera de fora com a moto andando (`olho`) existe só para as fotos. A partida não muda.
+
 ## 2026-12-30: desenho novo do site, escolhido em modelos (#343)
 - **Decisão:** o dono viu três modelos de cada tela e escolheu: página do jogo em vitrine (B), palco com fila de miniaturas (A), cartas em calendário (A), Meu progresso em quadros (B), Ranking (B), Tempo de jogo em relógio (A) e textos (B). A lista de jogos da página inicial fica como estava.
 - **Palco:** saem as setas. O jogo troca pela fila de miniaturas, que se arrasta de lado, ou arrastando a arte grande. Embaixo do botão ficam os aparelhos com o nome, o nível, a duração e o tamanho. Substitui, na #341, as setas presas e o aviso de Wi-Fi à parte; a altura igual para todos os jogos continua.

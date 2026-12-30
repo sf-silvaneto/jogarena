@@ -214,12 +214,14 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 | `public/img/<id>-arte.webp` | 1600x900 | Página inicial e do jogo. O assunto fica à direita, porque o texto cobre a esquerda |
 | `public/img/<id>-arte-grande.webp` | 2560x1440 | As mesmas, em tela grande ou muito nítida |
 | `public/img/<id>-arte-celular.webp` | 1200x1200 | As mesmas, no celular, com o assunto no meio |
-| `public/img/capa-<id>-link-2.jpg` | 1200x630 | Link no WhatsApp |
+| `public/img/capa-<id>-link-3.jpg` | 1200x630 | Link no WhatsApp |
 | Cenas da página, em `public/img/` | 960x640 | Fotos da página do jogo, que trocam pela miniatura |
 | `public/img/<id>-arte-mini.webp` e `<cena>-mini.webp` | 320x213 | Fila do palco e miniaturas da página do jogo. Saem do mesmo `miniaturas.mjs`, depois das cenas prontas |
 | `carga.webp`, `carga-celular.webp` | deitada e em pé | Carregamento |
 
 - São cenas do jogo de verdade, tiradas por `ferramentas/imagens/fotos-<id>.mjs`, para refazer tudo quando o visual mudar.
+- Toda imagem do portal passa por `acabar`, de `ferramentas/imagens/acabamento.mjs`: um shader leve de luz, cor e nitidez. Se passar do ponto em um jogo, ajuste os valores dele em `DE_CADA`. A foto precisa parecer com o jogo.
+- Escolha o momento mais animado, com o personagem perto e visível, e nada importante embaixo do texto. A descrição da foto (`alt`) conta o que aparece nela.
 - As artes grandes saem de `node ferramentas/imagens/artes.mjs <id>`; acrescente a cena do jogo novo lá.
 - O texto da imagem de link vem de `ferramentas/imagens/capa-de-link.mjs`.
 - Trocou uma imagem já publicada? **Mude o nome do arquivo**: o navegador guarda a antiga.

@@ -108,6 +108,7 @@ Em `jogos/moto-a-mil/src/`:
 
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
+| 2026-12-30 | #345 | Fotos novas, com as motos em disputa. A câmera de fora (`olho`, em `estrada/race.js` e `render.js`) existe só para as fotos; a corrida não muda |
 | 2026-12-29 | #339 | O piloto se abaixa atrás do para-brisa na velocidade e levanta ao frear, e todas as fotos do jogo são novas. A corrida é idêntica: 24 corridas com o piloto automático deram os mesmos pontos, tempo e quedas |
 | 2026-12-29 | #337 | Cenário mais bonito e quadro cerca de 7% mais rápido, com o que o dono do original publicou em 28/12: serra verde, cercas, refletores nas curvas, asfalto mais frio e menos coisa escondida desenhada. Física, rivais e pontos iguais |
 | 2026-12-29 | #291 | Mais fluido e abre antes, com a mesma imagem: em celular simples simulado, de 11 para 18 quadros por segundo e de 28 para 21 segundos |
