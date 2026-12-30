@@ -77,6 +77,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'sinuca-do-caramelo': { craque: 1500,
     doDia: [['sequencia', 2, 'Encaçape 2 seguidas'], ['bolas', 4, 'Encaçape 4 bolas suas'], ['sequencia', 3, 'Encaçape 3 seguidas'], ['bolas', 5, 'Encaçape 5 bolas suas'], ['vitoria', 1, 'Ganhe a partida']],
     missoes: [['bolas', 1, 'Encaçape uma bola sua'], ['pontos', 200, 'Faça 200 pontos'], ['sequencia', 2, 'Encaçape 2 seguidas'], ['bolas', 3, 'Encaçape 3 bolas suas'], ['pontos', 600, 'Faça 600 pontos'], ['bolas', 5, 'Encaçape 5 bolas suas'], ['sequencia', 3, 'Encaçape 3 seguidas'], ['vitoria', 1, 'Ganhe a partida'], ['pontos', 1500, 'Faça 1.500 pontos'], ['sequencia', 5, 'Encaçape 5 seguidas']] },
+  'basquete-no-terraco': { craque: 45,
+    doDia: [['sequencia', 3, 'Acerte 3 seguidas'], ['limpas', 4, 'Faça 4 cestas limpas'], ['cestas', 8, 'Faça 8 cestas'], ['vento', 5, 'Faça 5 cestas com vento'], ['sequencia', 4, 'Acerte 4 seguidas']],
+    missoes: [['cestas', 1, 'Faça uma cesta'], ['pontos', 10, 'Faça 10 pontos'], ['limpas', 2, 'Faça 2 cestas limpas'], ['sequencia', 3, 'Acerte 3 seguidas'], ['pontos', 20, 'Faça 20 pontos'], ['vento', 4, 'Faça 4 cestas com vento'], ['cestas', 9, 'Faça 9 cestas'], ['sequencia', 5, 'Acerte 5 seguidas'], ['limpas', 7, 'Faça 7 cestas limpas'], ['pontos', 40, 'Faça 40 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

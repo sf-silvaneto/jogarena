@@ -223,9 +223,10 @@ function comecar() {
     if (fase === 'jogo') { contarTempo(real); if (tempoAcabou()) { esgotou = true; esconderAvisoDoTempo(); pausar(true); return; } mostrarAvisoDoTempo(avisoDoTempo()); }
     mover(dt); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } if (fase === 'jogo') painel();
   }
-  let tracos = '';
+  /** So as fotos do site trocam a camera e o lugar da bola (ver `posar`, nos atalhos de teste). */
+  let pose: Partial<ReturnType<typeof camera>> | null = null, tracos = '';
   function desenhar() {
-    sujo = false; if (!cena) return; const q = camera(partida, fase === 'jogo' ? mao.bola : partida.mao(), redeEm, segue); cena.desenhar(q.olho, q.alvo, q.bola, q.giro, q.puxa, q.balanco);
+    sujo = false; if (!cena) return; const q = camera(partida, fase === 'jogo' ? mao.bola : partida.mao(), redeEm, segue); if (TESTE && pose) Object.assign(q, pose); cena.desenhar(q.olho, q.alvo, q.bola, q.giro, q.puxa, q.balanco);
     if (mao.tracos !== tracos) { tracos = mao.tracos; $('tracos').innerHTML = tracos; }
   }
   let ultimo = 0, andando = 0;
@@ -255,6 +256,7 @@ function comecar() {
       partida = new Partida(semente, partida.estilo); for (let i = 0; i < n; i++) { partida.arremessar(partida.piloto()); while (partida.fase !== 'pronto') for (const a of partida.passo(1 / 240)) avisar(a); } partida.lugar.wind = vento; redeEm = -10; mao.descansar();
       if (seg >= 0) { partida.arremessar(partida.piloto()); for (let i = 0; i < seg * 240; i++) for (const a of partida.passo(1 / 240 + 1e-9)) avisar(a); } desenhar();
     },
+    posar(x: typeof pose) { pose = x; desenhar(); },
     origem: () => mao.origem(), partida: () => partida,
     estado: () => ({ fase, pausado, pontos: partida.pontos, resta: partida.resta, arremessos: partida.arremessos, cestas: partida.cestas, seguidas: partida.seguidas, naBola: partida.fase, estilo: partida.estilo, segura: mao.segura, pulo: mao.pulo, vento: partida.vento, feitos: feitos(), toque: cmd.toque, camera: segue, nivel: nitidez.nivel }),
   } });

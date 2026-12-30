@@ -661,5 +661,38 @@
       ]
     },
     "essenciais": ["Arraste na mesa", "Barra do taco, ao lado", "Mouse", "Espaço", "Analógico esquerdo", "A ou RT"]
+  },
+  "basquete-no-terraco": {
+    "resumo": "Você tem um minuto para fazer cestas. O tempo só começa no primeiro arremesso.",
+    "primeira": "Segure a bola, deslize para a cesta e solte. Você tem um minuto.",
+    "passos": [
+      ["Escolha o jeito.", "Deslizar, Estilingue ou Pulo. Dá para trocar antes do primeiro arremesso."],
+      ["Arremesse.", "Entrar pelo aro vale 2, cesta limpa vale 3 e de tabela vale 4."],
+      ["Não erre.", "Da terceira cesta seguida em diante, cada uma vale 1 a mais."],
+      ["Cuidado com o vento.", "Ele começa depois de 20 segundos. Nos últimos 20, toda cesta vale 1 a mais."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Deslizar", "Segure a bola, deslize para a cesta e solte em movimento"],
+        ["Estilingue", "Puxe para baixo, mire pelos pontinhos e solte"],
+        ["Pulo", "Segure para pular e solte quando os círculos se juntarem"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["Mouse", "Segure a bola, deslize ou puxe, e solte"],
+        ["Espaço", "Segure para pular e solte no alto. No Estilingue, solta a bola"],
+        ["Setas ou WASD", "Puxam a bola no Estilingue"],
+        ["1, 2 e 3", "Trocam o jeito, antes do primeiro arremesso"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["A ou Cruz", "Segure para pular e solte no alto. No Estilingue, solta a bola"],
+        ["Analógico esquerdo ou direcional", "Puxa a bola no Estilingue"],
+        ["Y ou Triângulo", "Troca o jeito, antes do primeiro arremesso"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Deslizar", "Estilingue", "Mouse", "Espaço", "A ou Cruz", "Analógico esquerdo ou direcional"]
   }
 }

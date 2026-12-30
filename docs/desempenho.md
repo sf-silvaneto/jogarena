@@ -1,6 +1,6 @@
 # Desempenho dos jogos
 
-Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 22 jogos.
+Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 23 jogos.
 
 Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <id> -- --anotar`, e o teste não passa se um jogo novo ficar de fora ou se um número estiver velho.
 
@@ -9,6 +9,7 @@ Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <
 | Jogo | Computador: abre em | FPS | Celular: abre em | FPS | Celular simples: abre em | FPS |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Axolote na Tinta](jogos/axolote-na-tinta.md) | 3,3 s | 201 | 1,6 s | 235 | 7,7 s | 199 |
+| [Basquete no Terraço](jogos/basquete-no-terraco.md) | 0,7 s | 240 | 0,3 s | 240 | 0,6 s | 240 |
 | [Bike na Ladeira](jogos/bike-na-ladeira.md) | 5,6 s* | 239 | 3,9 s | 240 | 13,5 s | 98 |
 | [Defenda o Fogo](jogos/defenda-o-fogo.md) | 1,0 s | 238 | 0,6 s | 240 | 2,5 s | 231 |
 | [Desenhe e Corra](jogos/desenhe-e-corra.md) | 0,6 s | 238 | 0,3 s | 240 | 0,9 s | 239 |
@@ -44,6 +45,7 @@ O asterisco (*) marca o que está fora do alvo. O motivo está na ficha do jogo.
 | Jogo | Tamanho do download | Para baixar, a 20 Mb/s | Funciona em | Medido em |
 | --- | --- | --- | --- | --- |
 | [Axolote na Tinta](jogos/axolote-na-tinta.md) | 0,5 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
+| [Basquete no Terraço](jogos/basquete-no-terraco.md) | 0,2 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
 | [Bike na Ladeira](jogos/bike-na-ladeira.md) | 0,9 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Defenda o Fogo](jogos/defenda-o-fogo.md) | 0,5 MB | menos de 1 s | computador, celular, controle | 29/12/2026 |
 | [Desenhe e Corra](jogos/desenhe-e-corra.md) | 0,9 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |

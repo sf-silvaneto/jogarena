@@ -29,6 +29,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'guara-motoqueiro', nome: 'Guará Motoqueiro', carta: 'moto-a-mil-volta' },
   { id: 'monstro-rosa', nome: 'Monstro Rosa', carta: 'monstro-guloso-hamburguer' },
   { id: 'bola-oito', nome: 'Bola Oito', carta: 'sinuca-do-caramelo-craque' },
+  { id: 'caixa-dagua', nome: 'Caixa-d’Água', carta: 'basquete-no-terraco-rei' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -57,6 +58,7 @@ export const PARTES = {
     { id: 'estrada-da-ilha', nome: 'Estrada da ilha', carta: 'moto-a-mil-chegada' }, { id: 'mirante-da-serra', nome: 'Mirante da serra', carta: 'moto-a-mil-podio' },
     { id: 'praia-da-cidade', nome: 'Praia da cidade', carta: 'monstro-guloso-primeira' }, { id: 'rua-dos-lanches', nome: 'Rua dos lanches', carta: 'monstro-guloso-impulso' },
     { id: 'pano-verde', nome: 'Pano verde', carta: 'sinuca-do-caramelo-primeira' }, { id: 'luz-da-mesa', nome: 'Luz da mesa', carta: 'sinuca-do-caramelo-seguidas' },
+    { id: 'terraco', nome: 'Terraço', carta: 'basquete-no-terraco-primeira' }, { id: 'cerca-da-quadra', nome: 'Cerca da quadra', carta: 'basquete-no-terraco-limpas' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -83,6 +85,7 @@ export const PARTES = {
     { id: 'capacete-de-moto', nome: 'Capacete de moto', carta: 'moto-a-mil-limpa' }, { id: 'ponte-em-arco', nome: 'Ponte em arco', carta: 'moto-a-mil-salto' },
     { id: 'cone-na-cabeca', nome: 'Cone de trânsito', carta: 'monstro-guloso-tamanho3' }, { id: 'guardanapo', nome: 'Guardanapo no peito', carta: 'monstro-guloso-sequencia' },
     { id: 'triangulo', nome: 'Triângulo de bolas', carta: 'sinuca-do-caramelo-vitoria' }, { id: 'giz-azul', nome: 'Giz azul', carta: 'sinuca-do-caramelo-sete' },
+    { id: 'cesta-na-cabeca', nome: 'Cesta na cabeça', carta: 'basquete-no-terraco-tabela' }, { id: 'testeira', nome: 'Testeira', carta: 'basquete-no-terraco-seguidas' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -108,6 +111,7 @@ export const PARTES = {
     { id: 'pneu-de-moto', nome: 'Pneu de moto', carta: 'moto-a-mil-vitoria' }, { id: 'ponteiro', nome: 'Conta-giros', carta: 'moto-a-mil-foguete' }, { id: 'muro-de-ouro', nome: 'Muro de ouro', carta: 'moto-a-mil-ouro' }, { id: 'volta-completa', nome: 'Volta completa', carta: 'moto-a-mil-volta' },
     { id: 'marcas-de-mordida', nome: 'Marcas de mordida', carta: 'monstro-guloso-tamanho4' }, { id: 'cidade-de-ouro', nome: 'Cidade de ouro', carta: 'monstro-guloso-ouro' }, { id: 'torres', nome: 'Torres', carta: 'monstro-guloso-tamanho5' }, { id: 'hamburguer', nome: 'Hambúrguer', carta: 'monstro-guloso-hamburguer' },
     { id: 'tabela-de-madeira', nome: 'Tabela de madeira', carta: 'sinuca-do-caramelo-limpa' }, { id: 'tacos-de-ouro', nome: 'Tacos de ouro', carta: 'sinuca-do-caramelo-ouro' }, { id: 'giro-de-bolas', nome: 'Giro de bolas', carta: 'sinuca-do-caramelo-embalo' }, { id: 'oitos', nome: 'Roda da oito', carta: 'sinuca-do-caramelo-craque' },
+    { id: 'rede-da-cesta', nome: 'Rede da cesta', carta: 'basquete-no-terraco-vento' }, { id: 'bolas-de-ouro', nome: 'Bolas de ouro', carta: 'basquete-no-terraco-ouro' }, { id: 'refletores', nome: 'Refletores', carta: 'basquete-no-terraco-buzina' }, { id: 'couro-da-bola', nome: 'Couro da bola', carta: 'basquete-no-terraco-rei' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

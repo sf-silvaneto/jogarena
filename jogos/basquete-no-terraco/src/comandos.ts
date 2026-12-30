@@ -9,19 +9,21 @@ const DIREITA = ['ArrowRight', 'KeyD'], ESQUERDA = ['ArrowLeft', 'KeyA'], CIMA =
 export function criarComandos(jogando: () => boolean, mao: ReturnType<typeof criarMao>, estilo: () => Estilo, mudar: (e: Estilo) => void) {
   const teclas = new Set<string>(), tela = document.getElementById('cena')!;
   let tocou = matchMedia('(hover:none) and (pointer:coarse)').matches, antes: boolean[] = [], repete = 0, ritmo = 0, apertado = false, travado = false, trocou = false;
-  const soltar = () => { teclas.clear(); travado = true; apertado = false; mao.cancelar(); };
+  /** Quem aperta com a bola ainda voltando ja pega a bola quando ela chegar, se continuar apertando. */
+  let cedo: { id: number; x: number; y: number } | null = null, teclaCedo = false;
+  const soltar = () => { teclas.clear(); travado = true; apertado = false; cedo = null; teclaCedo = false; mao.cancelar(); };
 
-  tela.addEventListener('pointerdown', e => { if (!jogando() || e.button || !mao.pode() || mao.segura) return; e.preventDefault(); tela.setPointerCapture(e.pointerId); mao.apertar(e.pointerId, e.clientX, e.clientY, e.timeStamp); });
-  tela.addEventListener('pointermove', e => { if (jogando()) mao.arrastar(e.pointerId, e.clientX, e.clientY, e.timeStamp); });
-  tela.addEventListener('pointerup', e => { if (jogando()) { mao.arrastar(e.pointerId, e.clientX, e.clientY, e.timeStamp); mao.levantar(e.pointerId, e.timeStamp); } });
-  for (const ev of ['pointercancel', 'lostpointercapture'] as const) tela.addEventListener(ev, e => { if (mao.id === e.pointerId) mao.cancelar(); });
+  tela.addEventListener('pointerdown', e => { if (!jogando() || e.button || mao.segura) return; e.preventDefault(); tela.setPointerCapture(e.pointerId); if (!mao.pode()) cedo = { id: e.pointerId, x: e.clientX, y: e.clientY }; else mao.apertar(e.pointerId, e.clientX, e.clientY, e.timeStamp); });
+  tela.addEventListener('pointermove', e => { if (cedo?.id === e.pointerId) { cedo.x = e.clientX; cedo.y = e.clientY; } else if (jogando()) mao.arrastar(e.pointerId, e.clientX, e.clientY, e.timeStamp); });
+  tela.addEventListener('pointerup', e => { if (cedo?.id === e.pointerId) cedo = null; else if (jogando()) { mao.arrastar(e.pointerId, e.clientX, e.clientY, e.timeStamp); mao.levantar(e.pointerId, e.timeStamp); } });
+  for (const ev of ['pointercancel', 'lostpointercapture'] as const) tela.addEventListener(ev, e => { if (cedo?.id === e.pointerId) cedo = null; if (mao.id === e.pointerId) mao.cancelar(); });
   document.addEventListener('contextmenu', e => { e.preventDefault(); if (mao.segura) mao.cancelar(); });
 
   addEventListener('keydown', e => {
     if (!TECLAS.has(e.code) || !jogando() || e.ctrlKey || e.metaKey || e.altKey) return; tocou = false; e.preventDefault(); if (e.repeat) return; teclas.add(e.code);
-    if (e.code.startsWith('Digit')) mudar(ESTILOS[Number(e.code[5]) - 1]!); else if (e.code === 'Space') acao();
+    if (e.code.startsWith('Digit')) mudar(ESTILOS[Number(e.code[5]) - 1]!); else if (e.code === 'Space') { if (mao.pode()) acao(); else teclaCedo = true; }
   });
-  addEventListener('keyup', e => { if (teclas.delete(e.code) && e.code === 'Space' && jogando() && mao.pulo) mao.soltarTecla(); });
+  addEventListener('keyup', e => { if (e.code === 'Space') teclaCedo = false; if (teclas.delete(e.code) && e.code === 'Space' && jogando() && mao.pulo) mao.soltarTecla(); });
   addEventListener('blur', soltar);
   addEventListener('pointerdown', e => { tocou = e.pointerType !== 'mouse'; }, true);
   /** Espaco ou A: no estilingue solta a bola; nos outros, segura para pular. */
@@ -36,10 +38,11 @@ export function criarComandos(jogando: () => boolean, mao: ReturnType<typeof cri
     get temControle() { return !!controle(); },
     /** Teclado e controle, a cada quadro da partida. */
     quadro(dt: number) {
+      if (mao.pode() && !mao.segura) { if (cedo) { const c = cedo; cedo = null; mao.apertar(c.id, c.x, c.y, performance.now()); } else if (teclaCedo) { teclaCedo = false; acao(); } }
       const p = controle(), tem = (l: string[], b: number) => l.some(t => teclas.has(t)) || !!p?.buttons[b]?.pressed, botao = !!p?.buttons[0]?.pressed || (p?.buttons[7]?.value ?? 0) > .3, troca = !!p?.buttons[3]?.pressed;
       // O botao que confirmou uma tela nao pode ja arremessar.
       if (travado && !botao) travado = false;
-      if (!travado) { if (botao && !apertado) acao(); else if (!botao && apertado && mao.pulo) mao.soltarTecla(); apertado = botao; }
+      if (!travado) { if (botao && !apertado) { if (!mao.pode()) return; acao(); } else if (!botao && apertado && mao.pulo) mao.soltarTecla(); apertado = botao; }
       if (troca && !trocou) mudar(ESTILOS[(ESTILOS.indexOf(estilo()) + 1) % 3]!); trocou = troca;
       if (estilo() === 'estilingue') {
         const x = Number(tem(DIREITA, 15)) - Number(tem(ESQUERDA, 14)) || eixo(p?.axes[0]), y = Number(tem(BAIXO, 13)) - Number(tem(CIMA, 12)) || eixo(p?.axes[1]);

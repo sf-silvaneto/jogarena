@@ -14,6 +14,7 @@ import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
+import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
@@ -73,6 +74,8 @@ const jogos = {
   'monstro-guloso': { hash: '#manual=1', async abrir(p) { await p.waitForFunction(() => window.__jogo && document.getElementById('carga').hidden, null, { timeout: 120000 }); console.log(await p.evaluate(cenaDoMonstro, { semente: 7, seg: 0 })); }, quadro: () => { __jogo.robo(1 / 30); __jogo.desenhar(); } },
   // A saida, vista de perto, e as bolas se espalhando.
   'sinuca-do-caramelo': { hash: '#manual&dia=1', async abrir(p, base) { await abrirMesa(p, base); console.log(await p.evaluate(cenaDaMesa, { armar: .9, rumo: 0, lente: [1.25, [.6, .5]] })); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => { const q = window.__q++; if (q < 20) __jogo.armar(0, q / 20); else if (q === 20) __jogo.tacar(0, 1); __jogo.avancar(1 / 30); __jogo.desenhar(); } },
+  // Tres arremessos do piloto, com a camera do jogo.
+  'basquete-no-terraco': { hash: '#manual&dia=1', async abrir(p, base) { await abrirQuadra(p, base); await p.evaluate(() => { __jogo.robo(8.1); }); }, quadro: () => { __jogo.robo(1 / 30); __jogo.desenhar(); } },
   'do-lago-ao-farol': { hash: '#manual', async abrir(p) { await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); await p.click('#jogar'); console.log(await p.evaluate(cenaDoLago, [{ percurso: 2, carro: 1, clima: 1, de: 18, quando: 'atras' }])); }, quadro: () => { __jogo.quadro(1 / 30); } },
   'robos-no-subsolo': { hash: '#manual', async abrir(p) { await p.waitForFunction(() => window.__jogo && document.getElementById('carga').hidden, null, { timeout: 60000 }); console.log(await p.evaluate(cenaDosRobos, [{ semente: 12, andar: 7, de: 4, quando: 'cerco' }, [16]])); }, quadro: () => { __jogo.quadro(1 / 30, true); } },
   'rali-na-chuva': { hash: '#manual', async abrir(p) { await p.waitForFunction(() => window.__jogo, null, { timeout: 60000 }); await p.click('#jogar'); console.log(await p.evaluate(cenaDoRali, [{ lugar: 0, semente: 4, de: 19, camera: 1 }])); }, quadro: () => { __jogo.quadro(1 / 30); } },

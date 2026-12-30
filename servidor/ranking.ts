@@ -92,6 +92,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'monstro-guloso') return pontos > 8_000 || pontos > 1_000 + segundos * 300;
   // O piloto Craque dos testes passa pouco de 3.000, e cada tacada leva uns segundos entre mirar e a mesa parar.
   if (jogo === 'sinuca-do-caramelo') return pontos > 5_000 || pontos > 1_200 + segundos * 50;
+  // Cada arremesso leva 2,4 segundos entre sair da mao e a bola voltar: cabem 26 em um minuto, de 6 pontos no maximo.
+  if (jogo === 'basquete-no-terraco') return pontos > 140 || pontos > 6 + segundos * 2.5;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

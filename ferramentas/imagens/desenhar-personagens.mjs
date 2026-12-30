@@ -80,6 +80,9 @@ const P = {
   // Sinuca do Caramelo.
   'bola-oito': { contorno: rosto('#fff', 104, 78),
     dentro: rosto('#1d1d23', 104, 78) + forma('#3a3a45', 'M50 62q18-28 50-30-30 12-40 38z') + rosto('#fff', 66, 27) + `<g fill="none" stroke="${ESCURO}" stroke-width="6"><circle cx="100" cy="58" r="8"/><circle cx="100" cy="75" r="9.5"/></g>` + '<circle cx="72" cy="118" r="17" fill="#fff"/><circle cx="128" cy="118" r="17" fill="#fff"/>' + olhos(119, 27, 10) + forma('#fff', 'M80 144q20 8 40 0-4 20-20 20t-20-20z') + bochechas(142, '#e2664f', 48) },
+  // Basquete no Terraço: a caixa-d'agua dos predios do fundo.
+  'caixa-dagua': { contorno: '<path d="M44 62h112l12 104q0 14-14 14H46q-14 0-14-14z"/><path d="M100 26q44 0 62 22 6 16-6 18H44q-12-2-6-18 18-22 62-22z"/>',
+    dentro: forma('#2f79c4', 'M44 62h112l12 104q0 14-14 14H46q-14 0-14-14z') + forma('#2466a8', 'M34 146h132l2 20q0 14-14 14H46q-14 0-14-14z') + linha('M42 82h116', '#2466a8', 5) + forma('#5aa5e6', 'M100 26q44 0 62 22 6 16-6 18H44q-12-2-6-18 18-22 62-22z') + forma('#8cc4f2', 'M58 44q18-12 42-12-24 6-34 18z') + olhos(110, 27, 11) + linha('M84 132q16 14 32 0') + bochechas(130, '#e2664f', 46) + forma('#ff7a2e', 'M148 160a17 17 0 1 0 34 0 17 17 0 1 0-34 0z') + linha('M148 160h34M165 143v34', '#3a1a14', 3) },
 };
 mkdirSync(pasta, { recursive: true });
 for (const [id, { contorno, dentro }] of Object.entries(P)) writeFileSync(join(pasta, `${id}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">${contorno}</g>${dentro}</svg>`);

@@ -9,10 +9,8 @@ import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
-import { carregarRascunho } from '../rascunhos.mjs';
 
 const ID = 'basquete-no-terraco';
-await carregarRascunho(ID);
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const hoje = diaDeHoje();
@@ -138,7 +136,9 @@ async function teclado() {
   const { p, fim } = await abrir(PC, false, '', { antes: SEMENTE }); await p.click('#jogar'); await passar(p, .1);
   // No jeito Deslizar, o teclado pula: segurar sobe, soltar no alto acerta, e soltar cedo erra.
   await p.keyboard.down('Space'); await passar(p, .51); await p.keyboard.up('Space'); await passar(p, 1.6); let e = await estado(p); exigir(e.cestas === 1, 'soltar o Espaco no alto nao faz cesta: ' + JSON.stringify(e)); await passar(p, 1.4);
-  await p.keyboard.down('Space'); await passar(p, .1); await p.keyboard.up('Space'); await passar(p, 1.8); e = await estado(p); exigir(e.arremessos === 2 && e.cestas === 1, 'soltar cedo tambem acerta: ' + JSON.stringify(e)); await fim();
+  await p.keyboard.down('Space'); await passar(p, .1); await p.keyboard.up('Space'); await passar(p, 1.8); e = await estado(p); exigir(e.arremessos === 2 && e.cestas === 1, 'soltar cedo tambem acerta: ' + JSON.stringify(e));
+  // Quem aperta com a bola ainda no ar ja pega a bola quando ela volta.
+  await passar(p, 1.5); await p.keyboard.down('Space'); await passar(p, .3); await p.keyboard.up('Space'); await passar(p, .4); await p.mouse.move(640, 560); await p.mouse.down(); exigir(!(await estado(p)).segura, 'pegou a bola no ar'); let n0 = 0; while (!(await estado(p)).segura && n0++ < 30) await passar(p, .2); exigir((await estado(p)).segura && await p.evaluate(() => __jogo.partida().fase) === 'pronto', 'o toque adiantado se perdeu'); await p.mouse.up(); await fim();
   const o = await abrir(PC, false, '', { antes: SEMENTE }), x = await (await o.p.click('#jogar'), passar(o.p, .1), certo(o.p)), falta = x.lugar.x * .34 / 7; await o.p.keyboard.press('2'); exigir((await estado(o.p)).estilo === 'estilingue', 'a tecla 2 nao escolhe o Estilingue');
   // As setas levam a mira aos poucos; o Espaco solta.
   await o.p.keyboard.down('ArrowRight'); const puxado = () => o.p.evaluate(() => { const c = document.querySelector('#tracos path').getAttribute('d').match(/-?[\d.]+/g).map(Number); return (c[2] - c[0]) / innerHeight; }); let n = 0; do { await passar(o.p, 1 / 60); } while (await puxado() < falta && n++ < 200); await o.p.keyboard.up('ArrowRight'); await passar(o.p, .05); await o.p.screenshot({ path: join(fotos, `${ID}-teclado.png`) });
