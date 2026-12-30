@@ -29,7 +29,7 @@ export function Inicio() {
       <main id="conteudo" tabIndex={-1}>
         <Palco />
         <div className="faixa vitrine">
-          {muitosJogos && <Album />}
+          <Album />
           <CartaDoDia />
           <RankingGeral />
           {muitosJogos && <MaisJogados />}

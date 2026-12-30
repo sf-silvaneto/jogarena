@@ -66,8 +66,8 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `leitura-do-controle.ts`, `Controle.tsx`, `EsperaControle.tsx` | O site pelo controle: ler e andar, o que aparece na tela e a espera por um controle, que só então baixa o resto. O botão principal de jogar leva `data-jogar`. Teste: `testar-controle.mjs` |
 | `MeuAvatar.tsx` | O avatar de quem está usando, que `public/tema.js` desenha antes de a página aparecer. Para o avatar dos outros, `Avatar.tsx` |
 | `Regras.tsx` | Desenho comum de Sobre, Contato, Denúncias, Termos e Privacidade |
-| `Palco.tsx` | O jogo em tela cheia da página inicial e as miniaturas que o trocam |
-| `arrastar.ts` | Arrastar para passar os jogos: a fileira corre com o mouse, e a arte grande passa de jogo com o dedo ou o mouse |
+| `Palco.tsx` | O jogo em tela cheia da página inicial e as setas que o trocam |
+| `arrastar.ts` | Arrastar para passar os jogos: a arte grande passa de jogo com o dedo ou o mouse |
 | `Chamada.tsx` | O alto e o fim da página de cada jogo, com o desafio em destaque, e o que oferecer no celular quando o jogo só abre no computador |
 | `DesafioDoDia.tsx` | A carta de hoje (virada até a primeira vitória do dia) e o fim da página |
 | `Logo.tsx` | O logo desenhado |

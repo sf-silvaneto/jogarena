@@ -564,42 +564,26 @@ details p+p{margin-top:10px}
 .painel .nota-do-desafio{max-width:30em;margin-top:12px;font-size:1rem;line-height:1.4;text-wrap:pretty}
 .painel .so-toque{font-weight:600}
 
-/* as miniaturas trocam o jogo do palco */
-.elenco{padding:28px max(20px,5vw,calc((100% - 1240px)/2)) 0}
-.cabeca-da-tira{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}
-.cabeca-da-tira h2{margin:0}
-.elenco .setas{display:flex;gap:10px}
-.elenco .setas button{display:grid;place-items:center;place-content:center;width:48px;height:48px;border:2px solid var(--linha);border-radius:50%;color:var(--tinta);transition:background .18s,color .18s,opacity .18s}
-.setas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.setas button:first-child svg{transform:scaleX(-1)}
-.elenco .setas [aria-disabled=true]{opacity:.35;cursor:default}
-@media(hover:hover){.elenco .setas button:not([aria-disabled=true]):hover{border-color:var(--botao);background:var(--botao);color:var(--botao-letra)}}
-/* uma linha só, com qualquer número de jogos: a tira corre de lado, e a última miniatura cortada mostra que há mais */
-.elenco ul{display:flex;gap:20px;margin:0 -5px;padding:8px 5px 10px;overflow-x:auto;list-style:none;scrollbar-width:none}
-.elenco ul::-webkit-scrollbar{display:none}
+/* as setas trocam o jogo do palco */
+.troca{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;font-weight:600;text-shadow:0 1px 12px var(--cor)}
+.troca button{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid #fff9;border-radius:50%;background:#0004;color:#fff;cursor:pointer}
+.troca svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.troca button:first-child svg{transform:scaleX(-1)}
+.troca span{min-width:4.5em;text-align:center}
+.troca a{display:inline-flex;align-items:center;min-height:44px;margin-left:8px}
+@media(hover:hover){.troca button:hover{border-color:#fff;background:#fff;color:#1c0b28}}
+.album .legenda .meta-curta{margin-top:8px;color:var(--texto);font-size:1rem;font-weight:600;line-height:1.35}
+.meta-curta .rotulo{color:var(--titulo);font-weight:700}
+.album .legenda .meta-curta.venceu{color:var(--certo)}
+.figurinha .adesivo{right:-12px;bottom:-12px}
+.vitrine .album{margin-top:0}
+@media(max-width:40em){.troca{gap:8px}.troca span{min-width:3.9em}.troca a{margin-left:4px}.album .legenda .meta-curta{font-size:.9375rem}.album .legenda .resumo{display:none}}
 /* passar arrastando (arrastar.ts): na arte grande, o dedo na vertical continua rolando a página */
 .palco{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 .palco a,.palco button{touch-action:pan-y pinch-zoom}
 [data-arrasta],[data-arrasta] *{cursor:grabbing!important}
-.elenco ul[data-arrasta]{-webkit-user-select:none;user-select:none}
-.elenco li{flex:0 0 clamp(15rem,21.6%,19rem)}
-.elenco button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
-.elenco .foto{position:relative;display:block;border-radius:16px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
-.elenco .foto img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px #ffffff3d;transition:box-shadow .18s}
-.elenco [aria-pressed=true] .foto img{box-shadow:0 0 0 4px var(--anel)}
-:root{--anel:#2b0f3a}
-:root[data-tema=escuro]{--anel:#ffc933}
-@media(hover:hover){.elenco li:hover button:not([aria-pressed=true]) .foto img{box-shadow:0 0 0 3px #fff9}}
-.elenco .nome{display:block;margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
-.elenco .tipo{margin-top:4px;color:var(--suave);font-size:.9375rem;line-height:1.3}
-.elenco span.tipo{display:block}
-.elenco .meta-curta{display:block;margin-top:6px;font-size:.9375rem;font-weight:600;line-height:1.3}
-.elenco .meta-curta .rotulo{color:var(--titulo);font-weight:700}
-.elenco .meta-curta.venceu{color:var(--certo)}
 .deitado{color:var(--texto);font-size:.9375rem}
 @media(orientation:landscape){.deitado{display:none!important}}
-.elenco>p{margin-top:20px;color:var(--suave)}
-.elenco noscript p{margin:14px 20px}.elenco noscript a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
 
 /* carta do dia e ranking, lado a lado */
 .carta-do-dia{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px 28px;padding:clamp(20px,2.8vw,34px);border-radius:22px;background:var(--folha)}
@@ -624,7 +608,7 @@ details p+p{margin-top:10px}
 .final.com-arte h2{max-width:14em}
 
 /* letra muito ampliada: a palavra quebra em vez de sair da tela */
-:is(.painel,.carta-do-dia,.ranking-vago,.cabeca,.faixa,.elenco) :is(h1,h2,h3,p,span,a){overflow-wrap:break-word}
+:is(.painel,.carta-do-dia,.ranking-vago,.cabeca,.faixa) :is(h1,h2,h3,p,span,a){overflow-wrap:break-word}
 
 /* alto das páginas de dentro */
 .cabeca{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;overflow:hidden;min-height:15rem;padding:clamp(22px,3.4vw,44px);border-radius:26px;background:#5b2a82 linear-gradient(100deg,#4a2170 20%,#7a3fa6);color:#fff}
@@ -676,14 +660,6 @@ details p+p{margin-top:10px}
   .painel .acoes{gap:10px;margin-top:14px}
   .painel .botao,.painel .botao.desafiar,.painel .botao.desafiar+.jogar{flex:1 1 100%;max-width:none}
   .outras{gap:0 20px;margin-top:6px}
-  .elenco{padding:18px 0 0}
-  .cabeca-da-tira{margin:0 20px 10px}
-  .elenco .setas{display:none} /* no celular, o dedo corre a tira */
-  .elenco ul{gap:14px;margin:0;padding:5px 20px 10px;scroll-padding:20px}
-  .elenco li{flex-basis:min(13rem,72vw)}
-  .elenco .foto img{aspect-ratio:4/3}
-  .elenco .nome{margin-top:10px;font-size:1.0625rem}
-  .elenco>p{margin:8px 20px 0}
   .carta-do-dia{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
   .premio-do-dia{min-width:0;max-width:92px}
   .premio-do-dia img,.premio-do-dia .carta-virada{width:92px;height:92px;padding:6px;border-radius:16px}
@@ -719,11 +695,10 @@ details p+p{margin-top:10px}
   .painel .acoes{margin-top:14px}
 }
 :root[data-calmo] :is(.palco picture,.adesivo,.chapeu){animation:none}
-:root[data-calmo] :is(.figurinha .arte,.elenco .foto){transition:none}
-@media(hover:hover){:root[data-calmo] :is(.figurinha:hover .arte,.elenco li:hover :is(.foto,.coracao)){transform:none}}
+:root[data-calmo] .figurinha .arte{transition:none}
+@media(hover:hover){:root[data-calmo] .figurinha:hover .arte{transform:none}}
 @media(prefers-reduced-motion:reduce){.topo.preso,.topo.saindo{animation:none;transition:none}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.figurinha:hover .arte,.elenco li:hover .foto,.elenco li:hover .coracao{transform:translateY(-6px)}}
-@media(forced-colors:active){.elenco [aria-pressed=true] .foto img{outline:4px solid Highlight}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.figurinha:hover .arte{transform:translateY(-6px)}}
 
 /* páginas sobre o site: Sobre, Contato, Denúncias, Termos e Privacidade */
 .abas ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
@@ -758,18 +733,10 @@ details p+p{margin-top:10px}
 .torres .nota{color:var(--suave);font-size:.9375rem}
 .intervalo{margin:2px 0 12px;color:var(--suave)}
 .sem-memoria{padding-block:14px;font-weight:600}
-.elenco li{position:relative}
-.elenco .coracao{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
-.elenco .coracao svg{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:50%;background:#1c0b28b3;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
-.elenco .coracao[data-ligado]{color:#fff}
-.elenco .coracao[data-ligado] svg{background:#d41f4c;fill:currentColor}
-@media(hover:hover){.elenco .coracao:not([data-ligado]):hover svg{background:#1c0b28;color:#ff8fae}}
 /* o trailer entra por cima da foto quando começa a andar */
-:is(.elenco,.figurinha) .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;pointer-events:none}.figurinha .trailer{border-radius:7px}
-:is(.elenco,.figurinha) .trailer.rodando{opacity:1;transition:opacity .25s}
+.figurinha .trailer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;opacity:0;pointer-events:none}.figurinha .trailer{border-radius:7px}
+.figurinha .trailer.rodando{opacity:1;transition:opacity .25s}
 /* com mouse, o coração só aparece na miniatura apontada, ou quando está ligado */
-@media(hover:hover){.elenco li:not(:hover,:focus-within) .coracao:not([data-ligado]){opacity:0}.elenco .coracao{transition:opacity .18s,transform .25s cubic-bezier(.16,1,.3,1)}}
-@media(hover:hover) and (prefers-reduced-motion:reduce){.elenco .coracao{transition:none}}
 .atalhos small{display:block;font-size:.875rem;font-weight:500}
 .bicho-de-hoje{margin:4px 0 12px}
 .curiosidades{margin:0 0 24px}.curiosidades summary{min-height:44px;padding-block:10px;font-weight:700;cursor:pointer}.curiosidades ul{display:grid;gap:8px;margin:8px 0 0;padding-left:1.2em}
@@ -831,15 +798,15 @@ details p+p{margin-top:10px}
 .figurinha .legenda .resumo{margin-bottom:12px}.figurinha .legenda .recorde{margin-top:auto}.figurinha .recorde+.acoes{margin-top:0}
 .figurinha .legenda .acoes{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:2px;padding-top:14px}
 .figurinha .acoes>.botao{flex:none;width:100%;justify-content:center;text-align:center}.figurinha .acoes>.ajuda{align-self:center;margin:0}
-:is(.album .arte,.elenco .foto) .selos{position:absolute;left:8px;bottom:8px;gap:8px;margin:0;padding:5px 9px;border-radius:9px;background:#1c0b28;color:#fff}
-:is(.album .arte,.elenco .foto) .selos svg{width:18px;height:18px}
-@media(max-width:40em){.figurinha .legenda .tipo{font-size:.9375rem}.figurinha .legenda .resumo{margin-top:6px;font-size:.9375rem;line-height:1.35}.figurinha .resumo .resto{display:none}.figurinha .legenda .resumo{margin-bottom:8px}.figurinha .legenda .recorde{padding:6px 9px 6px 7px}:is(.album .arte,.elenco .foto) .selos{left:5px;bottom:5px;padding:4px 7px}:is(.album .arte,.elenco .foto) .selos svg{width:16px;height:16px}}
+.album .arte .selos{position:absolute;left:8px;bottom:8px;gap:8px;margin:0;padding:5px 9px;border-radius:9px;background:#1c0b28;color:#fff}
+.album .arte .selos svg{width:18px;height:18px}
+@media(max-width:40em){.figurinha .legenda .tipo{font-size:.9375rem}.figurinha .legenda .recorde{padding:6px 9px 6px 7px}.album .arte .selos{left:5px;bottom:5px;padding:4px 7px}.album .arte .selos svg{width:16px;height:16px}}
 /* celular deitado: so a primeira frase, para o botao caber na primeira tela */
 @media(max-height:480px) and (orientation:landscape){.letreiro .resto{display:none}}
 
 /* favoritos: coracao cheio em vermelho e o aviso no pe da tela */
 .figurinha .favorito[data-ligado]{background:#d41f4c;color:#fff}
-:is(.figurinha .favorito,.elenco .coracao,.outras .favorito)[data-ligado] svg{animation:pulsar .35s cubic-bezier(.16,1,.3,1)}
+:is(.figurinha .favorito,.outras .favorito)[data-ligado] svg{animation:pulsar .35s cubic-bezier(.16,1,.3,1)}
 @keyframes pulsar{from{transform:scale(.6)}}
 .aviso-favorito{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(30rem,calc(100% - 24px));padding:10px 8px 10px 12px;border:1px solid #80598f;border-radius:16px;background:#2b0f3a;color:#fff;box-shadow:0 12px 30px -8px #0a0310cc;transform:translateX(-50%);animation:subir .3s cubic-bezier(.16,1,.3,1)}
 .aviso-favorito:not([data-fez]){padding:0;border:0;box-shadow:none;background:none}
@@ -853,8 +820,8 @@ details p+p{margin-top:10px}
 .aviso-favorito button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#ffc933;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
 .aviso-favorito button:focus-visible{outline:3px solid #fff}
 @media(hover:hover){.aviso-favorito button:hover{background:#ffffff1f}}
-@media(prefers-reduced-motion:reduce){.aviso-favorito,:is(.figurinha .favorito,.elenco .coracao,.outras .favorito)[data-ligado] svg{animation:none}}
-:root[data-calmo] :is(.aviso-favorito,.favorito svg,.coracao svg){animation:none}
+@media(prefers-reduced-motion:reduce){.aviso-favorito,:is(.figurinha .favorito,.outras .favorito)[data-ligado] svg{animation:none}}
+:root[data-calmo] :is(.aviso-favorito,.favorito svg){animation:none}
 /* aviso do dono e presentes, no alto de qualquer página; por cima da arte do palco, que sobe até o topo */
 :is(.aviso-do-site,.presentes){position:relative;z-index:1}
 .aviso-do-site{padding-block:14px;background:#ffd25c;color:#2b0f3a;font-weight:600;overflow-wrap:anywhere}
@@ -882,7 +849,6 @@ details p+p{margin-top:10px}
 /* quem usa controle: destaque forte, dicas embaixo e janelas próprias (Controle.tsx) */
 [data-controle],[data-controle] *{cursor:none}
 [data-controle] body{padding-bottom:60px}
-[data-controle] .elenco li>button{scroll-margin:24px 40px 84px}
 [data-controle] .aviso-favorito{bottom:72px}
 [data-controle] :is(a,button,summary,input,select,textarea):focus{outline:4px solid #ffc933;outline-offset:4px;box-shadow:0 0 0 4px #1c0b28}
 .barra-do-controle{position:fixed;right:0;bottom:0;left:0;z-index:66;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,32px);min-height:56px;padding:8px 16px max(8px,env(safe-area-inset-bottom,0px));background:#12061b;color:#fff;font-weight:600;white-space:nowrap}

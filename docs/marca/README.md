@@ -26,7 +26,7 @@ Não edite esses arquivos à mão: eles saem do desenho que o site usa, com `nod
 
 ## Ideia
 
-O site é a continuação dos menus dos jogos. A página inicial é um palco: um jogo por vez, com a arte grande, o painel na cor dele e a ação principal em amarelo. As miniaturas trocam o jogo.
+O site é a continuação dos menus dos jogos. A página inicial é um palco: um jogo por vez, com a arte grande, o painel na cor dele e a ação principal em amarelo. As setas e o arrasto trocam o jogo, e a lista com todos fica logo abaixo.
 
 As cartas de bichos são o prêmio do desafio do dia e das conquistas, na página Minhas cartas.
 

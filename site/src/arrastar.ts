@@ -6,17 +6,15 @@ const FOLGA = 6;
 /** Quanto a arte grande precisa ser arrastada para trocar de jogo. */
 const PASSO = 50;
 
-const calmo = () => document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches;
-
 /** Ouve um arrasto e engole o clique que o navegador manda quando ele termina. */
-function ouvir(e: HTMLElement, { serve, mover, soltar }: { serve: (p: PointerEvent) => boolean; mover?: (dx: number) => void; soltar: (dx: number, dy: number, rapidez: number) => void }) {
-  let dedo = -1, x = 0, y = 0, antes = 0, quando = 0, rapidez = 0, arrastou = false;
+function ouvir(e: HTMLElement, { serve, soltar }: { serve: (p: PointerEvent) => boolean; soltar: (dx: number, dy: number) => void }) {
+  let dedo = -1, x = 0, y = 0, arrastou = false;
   const fim = new AbortController(), em = { signal: fim.signal };
   e.addEventListener('pointerdown', p => {
     arrastou = false;
     // O segundo dedo é zoom, não arrasto.
     if (dedo !== -1 || !serve(p)) { dedo = -1; return; }
-    dedo = p.pointerId; x = antes = p.clientX; y = p.clientY; quando = p.timeStamp; rapidez = 0;
+    dedo = p.pointerId; x = p.clientX; y = p.clientY;
   }, em);
   e.addEventListener('pointermove', p => {
     if (p.pointerId !== dedo) return;
@@ -27,14 +25,11 @@ function ouvir(e: HTMLElement, { serve, mover, soltar }: { serve: (p: PointerEve
       // Segue o arrasto mesmo quando ele sai do elemento.
       e.setPointerCapture(dedo);
     }
-    const passou = p.timeStamp - quando;
-    if (passou > 0) { rapidez = (p.clientX - antes) / passou; antes = p.clientX; quando = p.timeStamp; }
-    mover?.(dx);
   }, em);
   const largar = (p: PointerEvent, valeu: boolean) => {
     if (p.pointerId !== dedo) return;
     dedo = -1; delete e.dataset.arrasta;
-    if (arrastou && valeu) soltar(p.clientX - x, p.clientY - y, p.timeStamp - quando < 80 ? rapidez : 0);
+    if (arrastou && valeu) soltar(p.clientX - x, p.clientY - y);
     // O clique do arrasto vem junto com o soltar; com o dedo, nem vem. Um Enter depois disto precisa valer.
     setTimeout(() => { arrastou = false; });
   };
@@ -46,20 +41,6 @@ function ouvir(e: HTMLElement, { serve, mover, soltar }: { serve: (p: PointerEve
   // Sem isto, o navegador arrasta a imagem ou o link no lugar.
   e.addEventListener('dragstart', d => d.preventDefault(), em);
   return () => fim.abort();
-}
-
-/** A fileira corre com o mouse. Com o dedo, o navegador já faz isso sozinho. */
-export function useArrastarFileira(onde: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const e = onde.current; if (!e) return;
-    let inicio = 0;
-    return ouvir(e, {
-      serve: p => { inicio = e.scrollLeft; return p.pointerType === 'mouse' && p.button === 0; },
-      mover: dx => { e.scrollLeft = inicio - dx; },
-      // Solta com impulso, como no celular, de no máximo uma tela.
-      soltar: (_dx, _dy, rapidez) => { if (Math.abs(rapidez) > .3 && !calmo()) e.scrollBy({ left: Math.max(-e.clientWidth, Math.min(e.clientWidth, -rapidez * 220)), behavior: 'smooth' }); },
-    });
-  }, []);
 }
 
 /** Arrastar para o lado chama `passar`: 1 vai ao próximo e -1 volta. Vale com o dedo e com o mouse. */

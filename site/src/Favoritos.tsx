@@ -1,4 +1,4 @@
-// Tudo do coração: o botão, a ordem da lista e o aviso no pé da tela. Usado no palco, na tira de miniaturas e no álbum.
+// Tudo do coração: o botão, a ordem da lista e o aviso no pé da tela. Usado no palco e na lista de jogos.
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import { alternarFavorito, guardarFavoritos, useFavoritos } from './guardados';
 import type { JogoPronto } from './jogos';

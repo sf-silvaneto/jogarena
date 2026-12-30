@@ -47,12 +47,16 @@ const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 
 /** O lugar de um jogo na lista: os favoritos na frente, o mais novo primeiro, e os outros na ordem de sempre. */
 export const lugarDoFavorito = (favoritos: string[], id: string) => { const i = favoritos.lastIndexOf(id); return i < 0 ? favoritos.length : favoritos.length - 1 - i; };
+/** O favorito vem primeiro, e o que não abre neste aparelho, por último: na tela e para quem usa teclado ou leitor. */
+export function emOrdem(jogos: JogoPronto[], favoritos: string[], toque: boolean): JogoPronto[] {
+  const peso = (j: JogoPronto) => (toque && !j.onde.celular ? 100 : 0) + lugarDoFavorito(favoritos, j.id);
+  return [...jogos].sort((a, b) => peso(a) - peso(b));
+}
 /** O que o álbum mostra, com os favoritos primeiro. */
-export function montarAlbum(todos: JogoPronto[], favoritos: string[], { aparelho, tipo, busca }: Procura) {
+export function montarAlbum(todos: JogoPronto[], favoritos: string[], { aparelho, tipo, busca }: Procura, toque = false) {
   const procura = simples(busca), achou = (...textos: string[]) => simples(textos.join(' ')).includes(procura);
-  return todos
-    .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : tipo === 'leves' ? leve(j) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo))
-    .sort((a, b) => lugarDoFavorito(favoritos, a.id) - lugarDoFavorito(favoritos, b.id));
+  return emOrdem(todos
+    .filter(j => (!aparelho || j.onde[aparelho]) && (!tipo || (tipo === 'favoritos' ? favoritos.includes(j.id) : tipo === 'leves' ? leve(j) : j.categoria === tipo)) && achou(j.nome, j.categoria, j.genero, j.resumo)), favoritos, toque);
 }
 
 /** A arte em dois tamanhos: o navegador baixa a grande (2560 px) só em tela grande ou muito nítida. */

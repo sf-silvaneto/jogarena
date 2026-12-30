@@ -4,28 +4,32 @@ import { useRef, useState } from 'react';
 import { useProntos } from './ajustes';
 import { Coracao, useDeslizar } from './Favoritos';
 import { useFavoritos } from './guardados';
-import { useGuardado, useSementeDoDia } from './desafio';
-import { useJogar } from './hoje';
+import { useGuardado } from './desafio';
+import { useDesafiosDeHoje, useJogar } from './hoje';
 import { categorias, montarAlbum, muitosJogos, semProcura, type Categoria, type Entrada, type JogoPronto, type Procura } from './jogos';
+import { metaCurta } from './MetaDeHoje';
+import { useHoje } from './Palco';
 import { Jeito, Selos } from './Selos';
 import { useTrailer } from './Trailer';
 
-function Figurinha({ jogo, abrir }: { jogo: JogoPronto; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
-  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, frases = jogo.resumo.split(/(?<=\.) /);
-  const { video, mostrar, parar } = useTrailer(jogo.id), dia = useSementeDoDia(), novo = dia !== null && !!jogo.desde && dia - Date.parse(jogo.desde) / 86_400_000 < 7;
+function Figurinha({ jogo, dia, abrir }: { jogo: JogoPronto; dia: number | null; abrir: ReturnType<ReturnType<typeof useJogar>> }) {
+  const recorde = Number(useGuardado(jogo.chaveRecorde)) || 0, { id, venceu } = useHoje(jogo, dia);
+  const { video, mostrar, parar } = useTrailer(jogo.id), novo = dia !== null && !!jogo.desde && dia - Date.parse(jogo.desde) / 86_400_000 < 7;
   return (
     <li className={jogo.onde.celular ? 'figurinha' : 'figurinha so-no-computador'} onPointerEnter={e => { if (e.pointerType === 'mouse') mostrar(); }} onPointerLeave={parar}>
       <div className="arte">
-        <img src={jogo.imagem} alt="" width={1000} height={750} loading="lazy" />
+        <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 45vw, 300px" alt="" width={1000} height={750} loading="lazy" decoding="async" />
         {video}
         <Selos onde={jogo.onde} soIcone />
+        {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
       </div>
       <Coracao jogo={jogo} classe="favorito" />
       <div className="legenda">
         <h3 translate="no">{jogo.nome}</h3>
         <p className="tipo">{novo && <span className="novo">Novo</span>}{jogo.categoria}: {jogo.genero.toLowerCase()}</p>
         <Jeito jogo={jogo} />
-        <p className="resumo">{frases[0]} <span className="resto">{frases.slice(1).join(' ')}</span></p>
+        <p className="resumo">{jogo.resumo.split(/(?<=\.) /)[0]}</p>
+        <p className={venceu ? 'meta-curta venceu' : 'meta-curta'}>{dia === null ? '\u00a0' : venceu ? 'Desafio vencido' : <><span className="rotulo">Hoje:</span> {metaCurta(id, dia)}</>}</p>
         {recorde > 0 && <Recorde>{jogo.lerRecorde(recorde)}</Recorde>}
         <div className="acoes">
           {/* a figurinha inteira abre a página do jogo (ver .cobre no CSS); só o botão abre a partida */}
@@ -61,14 +65,14 @@ function Procurar({ procura, mudar, total }: { procura: Procura; mudar: (p: Proc
 }
 
 export function Album() {
-  const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), jogar = useJogar(), ul = useRef<HTMLUListElement>(null);
+  const [procura, setProcura] = useState(semProcura), favoritos = useFavoritos(), jogar = useJogar(), { toque, dia } = useDesafiosDeHoje(), ul = useRef<HTMLUListElement>(null);
   const prontos = useProntos(), soComputador = prontos.filter(j => !j.onde.celular).map(j => j.nome);
-  const lista = montarAlbum(prontos, favoritos, procura), total = lista.length;
+  const lista = montarAlbum(prontos, favoritos, procura, toque), total = lista.length;
   const filtros = [tipos.find(([t]) => t && t === procura.tipo)?.[1], aparelhos.find(([a]) => a && a === procura.aparelho)?.[1]].filter(f => f !== undefined);
   useDeslizar(ul, favoritos);
   return (
-    <section className="album" aria-labelledby="album">
-      <h2 id="album"><Realce texto="Álbum de *jogos*" /></h2>
+    <section className="album" id="jogos" aria-labelledby="escolha-o-jogo">
+      <h2 id="escolha-o-jogo"><Realce texto="Escolha *seu jogo*" /></h2>
       <p className="como-abrem">{soComputador.length ? `Todos abrem no celular, menos ${listar.format(soComputador)}, que ${soComputador.length > 1 ? 'são' : 'é'} só para computador.` : 'Todos abrem no celular e no computador.'} Em “Leves” ficam os que baixam pouco e devem rodar bem em celular simples.</p>
       {muitosJogos && <Procurar procura={procura} mudar={setProcura} total={total} />}
       {total === 0 && (
@@ -79,8 +83,9 @@ export function Album() {
       )}
       {/* role: o Safari deixa de anunciar a lista quando ela não tem marcadores */}
       <ul role="list" ref={ul} className={muitosJogos ? 'muitos' : lista.length % 3 === 0 ? 'tres' : undefined}>
-        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} abrir={jogar(jogo)} />)}
+        {lista.map(jogo => <Figurinha key={jogo.id} jogo={jogo} dia={dia} abrir={jogar(jogo)} />)}
       </ul>
+      <noscript><p>Os jogos precisam de JavaScript, que está desligado neste navegador. Ligue-o para jogar. Enquanto isso, veja como é cada um em “Como jogar”.</p></noscript>
     </section>
   );
 }

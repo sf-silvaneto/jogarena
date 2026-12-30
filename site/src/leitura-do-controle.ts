@@ -25,10 +25,9 @@ export function alcancaveis(): HTMLElement[] {
 }
 const calmo = () => document.documentElement.dataset.calmo !== undefined || matchMedia('(prefers-reduced-motion:reduce)').matches;
 export function focar(e: HTMLElement): void {
-  // Na fileira de jogos, rola o mínimo, para o palco que muda junto continuar à vista.
   e.focus({ preventScroll: true, focusVisible: true } as FocusOptions);
   const r = e.getBoundingClientRect(), folga = Math.min(110, innerHeight / 5), fora = r.top < folga || r.bottom > innerHeight - folga;
-  e.scrollIntoView({ block: fora && !e.closest('.elenco') ? 'center' : 'nearest', inline: 'center', behavior: calmo() ? 'auto' : 'smooth' });
+  e.scrollIntoView({ block: fora ? 'center' : 'nearest', inline: 'center', behavior: calmo() ? 'auto' : 'smooth' });
 }
 export const emFoco = (): HTMLElement | null => {
   const e = document.activeElement as HTMLElement | null;
@@ -52,7 +51,7 @@ export function vizinho(de: HTMLElement, lado: Lado): HTMLElement | undefined {
     if ((b.right <= 0 || b.left >= innerWidth) && e.closest('ul') !== fila) continue;
     const [a1, a2, b1, b2, c1, c2, d1, d2] = deitado ? [a.left, a.right, b.left, b.right, a.top, a.bottom, b.top, b.bottom] : [a.top, a.bottom, b.top, b.bottom, a.left, a.right, b.left, b.right];
     const meioA = (a1 + a2) / 2, meioB = (b1 + b2) / 2;
-    // Para cima e para baixo, um bloco que já envolve o item atual também conta (o cartão da fileira atrás do coração), mesmo começando antes dele.
+    // Para cima e para baixo, um bloco que já envolve o item atual também conta (um cartão atrás do seu coração), mesmo começando antes dele.
     const envolve = !deitado && b1 <= a1 + 1 && b2 >= a2 - 1;
     if (frente ? meioB <= meioA + 1 || (!envolve && b1 < a1 + 1) : meioB >= meioA - 1 || (!envolve && b2 > a2 - 1)) continue;
     const longe = Math.max(0, frente ? b1 - a2 : a1 - b2), desvio = Math.max(0, d1 - c2, c1 - d2);

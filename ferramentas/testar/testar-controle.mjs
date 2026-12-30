@@ -64,11 +64,11 @@ async function controle(id, letra) {
   await pronto(); await p.locator('.aviso-do-controle', { hasText: `escolha com ${letra}` }).waitFor(); await p.waitForTimeout(100);
   if (letra !== 'A') { await p.screenshot({ path: join(fotos, 'controle-ps.png') }); await p.context().close(); return; }
 
-  // Palco: comeca no botao de jogar, os botoes de cima passam de jogo e a fileira troca o palco.
+  // Palco: comeca no botao de jogar, os botoes de cima e as setas passam de jogo.
   await apertar(13); exigir((await foco()).startsWith('Jogar o desafio'), `comecou em "${await foco()}"`);
   const nome = () => p.locator('.palco h2').textContent(), um = await nome(); await apertar(5); await p.waitForTimeout(100); const dois = await nome(); exigir(um !== dois && (await foco()).includes(dois), `RB: de ${um} para ${dois}, foco em "${await foco()}"`); await apertar(4); await p.waitForTimeout(100); exigir(await nome() === um, 'LB nao voltou');
   await apertar(3); await p.waitForFunction(() => !!localStorage.getItem('jogarena.favoritos'));
-  await ate('.elenco li>button:not(.coracao)', Array(8).fill(13)); const antes = await nome(); await apertar(15, 2); await p.waitForTimeout(400); exigir(await nome() !== antes, 'andar na fileira nao trocou o palco');
+  await irPara('.troca [data-lado="1"]'); const antes = await nome(); await apertar(0, 2); await p.waitForTimeout(400); exigir(await nome() !== antes && await foco() === 'Próximo jogo', 'a seta nao trocou o palco ou perdeu o foco');
   await p.screenshot({ path: join(fotos, 'controle-inicio.png') });
   { const f = await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { cabe: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight - 40, seta: getComputedStyle(document.activeElement).outlineWidth }; }); exigir(f.cabe && f.seta === '4px', `o foco saiu da tela: ${JSON.stringify(f)}`); }
   // Desce a pagina inteira ate o rodape: nada prende o foco. Depois volta ao menu do alto.
