@@ -153,4 +153,12 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Dá para jogar com um amigo?', 'Dá, no mesmo aparelho, um de cada vez. Essa partida é só pela diversão: não conta pontos nem recorde.'],
     ['Como dou efeito?', 'Toque na bola branca ao lado da mesa e escolha onde o taco bate. Embaixo, ela volta; em cima, ela segue.'],
   ],
+  'basquete-no-terraco': [
+    ['Quando o tempo começa a contar?', 'No primeiro arremesso. Antes dele, dá para escolher o jeito de arremessar com calma. A bola que já está no ar quando o tempo acaba ainda vale.'],
+    ['Qual é o jeito mais fácil?', 'O Pulo: a mira já vem pronta, e só falta soltar no alto. O Estilingue mostra o caminho da bola. Deslizar é o mais rápido, e pede mais treino.'],
+    ['Quanto vale cada cesta?', 'Entrar tocando no aro vale 2, limpa vale 3 e de tabela vale 4. Da terceira seguida em diante, cada uma vale 1 a mais. Nos últimos 20 segundos, também.'],
+    ['Como faço cesta de tabela?', 'Arremesse com um pouco mais de força, para a bola bater na tabela antes de cair no aro.'],
+    ['Para que serve o vento?', 'Ele empurra a bola a partir dos 20 segundos. A seta mostra para que lado: mire um pouco para o outro. No Pulo, a mira já desconta o vento.'],
+    ['O desafio do dia é igual para todos?', 'É. Os lugares e o vento são os mesmos para todo mundo naquele dia, e cada um arremessa do jeito que preferir.'],
+  ],
 };

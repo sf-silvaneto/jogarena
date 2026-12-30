@@ -27,6 +27,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'moto-a-mil': <>Baseado em <a href="https://github.com/zavrenn/blind-crest">Blind Crest</a>, de zavrenn, na licença {MIT}. Relevo do <a href="https://dataspace.copernicus.eu/">Copernicus</a> e mapa de © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.</>,
   'monstro-guloso': <>Baseado em <a href="https://github.com/AnasLakhani/eat-everything">Eat Everything</a>, de Anas Lakhani, na licença {MIT}.</>,
   'sinuca-do-caramelo': <>Baseado em <a href="https://github.com/TobiasMue91/tobiasmue91.github.io">8-Ball Pool</a>, da coleção GPTGames, de Tobias Müller, na licença {MIT}.</>,
+  'basquete-no-terraco': <>Baseado em <a href="https://github.com/TobiasMue91/tobiasmue91.github.io">Sunset Hoops</a>, da coleção GPTGames, de Tobias Müller, na licença {MIT}. Sons de kyles, qubodup, Anthousai, PerMagnusLindborg, vhschool2019 e zmobie, do Freesound, em domínio público.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

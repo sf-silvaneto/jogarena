@@ -58,6 +58,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Moto a Mil | Tempo da primeira carga no celular, fluidez e aquecimento, e se dá para virar com o polegar esquerdo e frear com o direito |
 | Monstro Guloso | Tempo da primeira carga no celular, fluidez e aquecimento, e se tocar no chão, arrastar e o raio respondem bem |
 | Sinuca do Caramelo | Se a mira com o dedo e a barra do taco são fáceis de acertar, e se o computador pensa sem travar a tela |
+| Basquete no Terraço | Se deslizar com o dedo dá para acertar depois de umas partidas, e se o som sai junto com a batida |
 
 ## Controle
 

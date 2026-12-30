@@ -36,6 +36,7 @@ No ar em https://jogarena.pages.dev.
 | Moto a Mil | Corrida de moto em uma ilha de 60 km, com doze trechos e três rivais, 24 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/moto-a-mil/` |
 | Monstro Guloso | Monstrinho cor-de-rosa que come a cidade em 45 segundos, 0,4 MB | Celular, computador, controle, em teste | TypeScript e JavaScript, `jogos/monstro-guloso/` |
 | Sinuca do Caramelo | Sinuca de bola 8 contra o computador ou um amigo ao lado, 0,15 MB | Celular, computador, controle, em teste | TypeScript e JavaScript em 2D, `jogos/sinuca-do-caramelo/` |
+| Basquete no Terraço | Arremessos de basquete em um minuto, 0,2 MB | Celular, computador, controle, em teste | TypeScript e JavaScript com WebGL próprio, `jogos/basquete-no-terraco/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -132,6 +133,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `moto-a-mil.*` | Último trecho e rivais, opções da pausa e se o aparelho abre com imagens menores |
 | `monstro-guloso.*` | Recorde, música do menu, desafio do dia e o tutorial visto |
 | `sinuca-do-caramelo.*` | Recorde, último adversário, guia de mira, cor do pano, nitidez, missões, desafio do dia e o tutorial visto |
+| `basquete-no-terraco.*` | Recorde, jeito de arremessar, câmera, nitidez, missões, desafio do dia e o tutorial visto |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.site`, `jogarena.presentes`, `jogarena.passe` | Jogos fora do ar, manutenção, aviso e destaque; o último presente visto; e, só no aparelho do dono, ver tudo aberto ([painel.md](sistema/painel.md)) |

@@ -35,7 +35,7 @@ const pronto = (id: Id): JogoPronto => ({
 });
 export const prontos = IDS.map(pronto);
 const jogo = (id: Id) => prontos.find(j => j.id === id)!;
-export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal'), desenhe = jogo('desenhe-e-corra'), samurai = jogo('samurai-saltador'), voo = jogo('voo-na-costa'), axolote = jogo('axolote-na-tinta'), bike = jogo('bike-na-ladeira'), rasante = jogo('rasante-na-montanha'), neve = jogo('manobras-na-neve'), kart = jogo('kart-dos-bichos'), rali = jogo('rali-na-chuva'), robos = jogo('robos-no-subsolo'), farol = jogo('do-lago-ao-farol'), canion = jogo('saltos-no-canion'), duelo = jogo('duelo-de-dragoes'), ilha = jogo('vida-na-ilha'), pesca = jogo('pesca-em-alto-mar'), moto = jogo('moto-a-mil'), monstro = jogo('monstro-guloso'), sinuca = jogo('sinuca-do-caramelo');
+export const fogo = jogo('defenda-o-fogo'), serra = jogo('drift-na-serra'), lago = jogo('drift-no-lago'), temporal = jogo('resgate-no-temporal'), desenhe = jogo('desenhe-e-corra'), samurai = jogo('samurai-saltador'), voo = jogo('voo-na-costa'), axolote = jogo('axolote-na-tinta'), bike = jogo('bike-na-ladeira'), rasante = jogo('rasante-na-montanha'), neve = jogo('manobras-na-neve'), kart = jogo('kart-dos-bichos'), rali = jogo('rali-na-chuva'), robos = jogo('robos-no-subsolo'), farol = jogo('do-lago-ao-farol'), canion = jogo('saltos-no-canion'), duelo = jogo('duelo-de-dragoes'), ilha = jogo('vida-na-ilha'), pesca = jogo('pesca-em-alto-mar'), moto = jogo('moto-a-mil'), monstro = jogo('monstro-guloso'), sinuca = jogo('sinuca-do-caramelo'), basquete = jogo('basquete-no-terraco');
 
 /** De quantos MB em diante a página avisa que o jogo é pesado e pede Wi-Fi. */
 export const PESADO = 10;
@@ -47,7 +47,7 @@ export const muitosJogos = prontos.length >= JOGOS_PARA_FILTRAR;
 /** Entrou no site há menos de uma semana. `dia` é o de hoje, contado como no desafio. */
 export const novo = (j: JogoPronto, dia: number | null) => dia !== null && !!j.desde && dia - Date.parse(j.desde) / 86_400_000 < 7;
 /** A partida do desafio cabe em dois minutos: "45 segundos", "1 a 2 minutos", "2 minutos". */
-export const rapido = (j: JogoPronto) => /segundos$/.test(j.dura) || /^(1 a )?2 minutos$/.test(j.dura);
+export const rapido = (j: JogoPronto) => /segundos$/.test(j.dura) || /^(1 minuto|(1 a )?2 minutos)$/.test(j.dura);
 const filtros = {
   novos: { nome: 'Novos', serve: novo },
   favoritos: { nome: 'Favoritos', serve: (j: JogoPronto, _dia: number | null, favoritos: string[]) => favoritos.includes(j.id) },

@@ -2,6 +2,13 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: Basquete no Terraço vale igual nos três jeitos de arremessar (#351)
+
+- **Decisão:** adaptar Sunset Hoops inteiro, com os pontos do original: 2 no aro, 3 limpa, 4 de tabela, 1 a mais da terceira seguida em diante e 1 a mais nos últimos 20 segundos. No desafio do dia, os lugares e o vento são os mesmos para todos, e cada um arremessa como preferir.
+- **Motivo:** os três jeitos chegam a quase o mesmo máximo (de 84 a 93 pontos com cestas limpas). O Pulo é mais fácil, mas não faz cesta de tabela, que é a que mais vale. É também o que serve ao teclado e ao controle.
+- **Metas:** 20, 25, 30 e 25, tiradas de 200 partidas simuladas por jeito. O servidor marca como suspeito quem passa de 140 ou de 6 + 2,5 por segundo.
+- **Sons:** seis gravações do Freesound, conferidas uma a uma na página do autor: todas em domínio público (CC0).
+
 ## 2026-12-30: Sinuca do Caramelo ganha pontos e joga o desafio contra o Veterano (#349)
 - **Decisão:** cada bola vale 100, e cada seguida, 50 a mais. Ganhar vale 300, 500 ou 800, conforme o adversário, mais 50 por bola que sobrou dele; falta tira 50. No desafio do dia e no convite, o adversário é sempre o Veterano, na mesma mesa. A partida contra um amigo não conta pontos.
 - **Motivo:** o original só tinha vitória e derrota, e o ranking precisa de um número que valha igual para todos. No mesmo aparelho, dois amigos poderiam combinar os pontos.
