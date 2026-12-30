@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { kart } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -34,9 +31,7 @@ const objetos = [
 
 export function KartDosBichos() {
   return (
-    <>
-      <CapaDoJogo jogo={kart} />
-
+    <MolduraDoJogo jogo={kart} titulo="Larga em último e chega na frente?">
       <Tutorial jogo="kart-dos-bichos" />
 
       <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
@@ -56,11 +51,6 @@ export function KartDosBichos() {
       </section>
 
       <RankingDoJogo jogo={kart} />
-
-      <FinalDoJogo jogo={kart} titulo="Larga em último e chega na frente?" />
-      <ParaPais jogo={kart} />
-      <Creditos jogo="kart-dos-bichos" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

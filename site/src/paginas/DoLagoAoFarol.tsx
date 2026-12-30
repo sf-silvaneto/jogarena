@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { farol } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -33,9 +30,7 @@ const escolhas = [
 
 export function DoLagoAoFarol() {
   return (
-    <>
-      <CapaDoJogo jogo={farol} />
-
+    <MolduraDoJogo jogo={farol} titulo="Você chega na frente?">
       <Tutorial jogo="do-lago-ao-farol" />
 
       <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
@@ -55,11 +50,6 @@ export function DoLagoAoFarol() {
       </section>
 
       <RankingDoJogo jogo={farol} />
-
-      <FinalDoJogo jogo={farol} titulo="Você chega na frente?" />
-      <ParaPais jogo={farol} />
-      <Creditos jogo="do-lago-ao-farol" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

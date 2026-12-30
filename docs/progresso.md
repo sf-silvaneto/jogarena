@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-29 | #333 | As páginas dos jogos também mostram os presentes e avisam quando o navegador não guarda recordes e cartas. As 21 usam a mesma moldura no código, e o visual não muda |
 | 2026-12-29 | #331 | A página inicial tem uma lista só de jogos, com miniatura grande, meta de hoje e sinal de vencido. O jogo em destaque troca pelas setas ou arrastando. A página ficou mais curta no celular e no computador, com menos paradas para quem usa teclado |
 | 2026-12-29 | #329 | Cada página do site baixa só o código que usa: de 200 KB para 144 KB na inicial e 126 KB em Privacidade e Cartas. O visual não muda |
 | 2026-12-29 | #327 | Trocar o período do ranking não apaga mais a lista: ela fica apagada no lugar até a nova chegar. Meu progresso começa pelos números, com atalhos para cada parte e Sair à mão. No celular, o texto da Privacidade e dos Termos começa na 2ª tela, com "Nesta página" fechado e os cartões do resumo levando à seção. A letra de leitura (Atkinson) vale em todo o texto do site. Um só relógio cuida do dia e do que está guardado |

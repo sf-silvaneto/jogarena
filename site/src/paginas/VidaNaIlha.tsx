@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { ilha } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -36,9 +33,7 @@ const gincana = [
 
 export function VidaNaIlha() {
   return (
-    <>
-      <CapaDoJogo jogo={ilha} />
-
+    <MolduraDoJogo jogo={ilha} titulo="Que cara vai ter a sua ilha?">
       <Tutorial jogo="vida-na-ilha" />
 
       <ListaDeRegras id="regras" titulo="Uma ilha *só sua*" regras={vida} />
@@ -58,11 +53,6 @@ export function VidaNaIlha() {
       </section>
 
       <RankingDoJogo jogo={ilha} />
-
-      <FinalDoJogo jogo={ilha} titulo="Que cara vai ter a sua ilha?" />
-      <ParaPais jogo={ilha} />
-      <Creditos jogo="vida-na-ilha" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

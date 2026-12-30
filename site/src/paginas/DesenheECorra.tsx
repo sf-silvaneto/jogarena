@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { desenhe } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -26,9 +23,7 @@ const regras = [
 
 export function DesenheECorra() {
   return (
-    <>
-      <CapaDoJogo jogo={desenhe} />
-
+    <MolduraDoJogo jogo={desenhe} titulo="Que pista você desenha hoje?">
       <Tutorial jogo="desenhe-e-corra" />
 
       <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
@@ -47,11 +42,6 @@ export function DesenheECorra() {
       </section>
 
       <RankingDoJogo jogo={desenhe} />
-
-      <FinalDoJogo jogo={desenhe} titulo="Que pista você desenha hoje?" />
-      <ParaPais jogo={desenhe} />
-      <Creditos jogo="desenhe-e-corra" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

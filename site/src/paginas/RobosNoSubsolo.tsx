@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { robos } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -36,9 +33,7 @@ const armas = [
 
 export function RobosNoSubsolo() {
   return (
-    <>
-      <CapaDoJogo jogo={robos} />
-
+    <MolduraDoJogo jogo={robos} titulo="Você chega até a Matriarca?">
       <Tutorial jogo="robos-no-subsolo" />
 
       <ListaDeRegras id="regras" titulo="Regras *da descida*" regras={regras} />
@@ -58,11 +53,6 @@ export function RobosNoSubsolo() {
       </section>
 
       <RankingDoJogo jogo={robos} />
-
-      <FinalDoJogo jogo={robos} titulo="Você chega até a Matriarca?" />
-      <ParaPais jogo={robos} />
-      <Creditos jogo="robos-no-subsolo" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { bike } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -26,9 +23,7 @@ const regras = [
 
 export function BikeNaLadeira() {
   return (
-    <>
-      <CapaDoJogo jogo={bike} />
-
+    <MolduraDoJogo jogo={bike} titulo="Chega à praça sem cair?">
       <Tutorial jogo="bike-na-ladeira" />
 
       <ListaDeRegras titulo="Regras *da descida*" regras={regras} />
@@ -47,11 +42,6 @@ export function BikeNaLadeira() {
       </section>
 
       <RankingDoJogo jogo={bike} />
-
-      <FinalDoJogo jogo={bike} titulo="Chega à praça sem cair?" />
-      <ParaPais jogo={bike} />
-      <Creditos jogo="bike-na-ladeira" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

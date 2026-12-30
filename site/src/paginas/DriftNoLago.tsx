@@ -1,11 +1,8 @@
 import { Realce } from '../Realce';
 import { lago } from '../jogos';
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -23,9 +20,7 @@ const regras = [
 
 export function DriftNoLago() {
   return (
-    <>
-      <CapaDoJogo jogo={lago} />
-
+    <MolduraDoJogo jogo={lago} titulo="Quanto você consegue derrapar?">
       <Tutorial jogo="drift-no-lago" />
 
       <ListaDeRegras titulo="Regras *da volta*" regras={regras} />
@@ -44,11 +39,6 @@ export function DriftNoLago() {
       </section>
 
       <RankingDoJogo jogo={lago} />
-
-      <FinalDoJogo jogo={lago} titulo="Quanto você consegue derrapar?" />
-      <ParaPais jogo={lago} />
-      <Creditos jogo="drift-no-lago" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

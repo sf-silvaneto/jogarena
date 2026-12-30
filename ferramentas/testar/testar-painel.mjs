@@ -242,6 +242,11 @@ async function noNavegador() {
     { const x = await gente.evaluate(() => { const c = document.querySelector('.presentes'), b = c.getBoundingClientRect(), f = c.querySelector('.acoes').getBoundingClientRect(), v = document.elementFromPoint(b.left + b.width / 2, b.bottom - 4); return { alto: b.height, botoes: f.bottom <= b.bottom, porCima: !c.contains(v) }; }); exigir(x.botoes && !x.porCima, `o cartao do presente esta cortado: ${JSON.stringify(x)}`); }
     exigir(await gente.evaluate(() => document.querySelector('.presentes img').naturalWidth > 0 && Object.keys(localStorage).some(c => localStorage[c].includes('coruja'))), 'o presente nao entrou no album ou veio sem figura');
     await visitar('/'); await gente.locator('.palco').waitFor(); await gente.waitForTimeout(300); exigir(!await gente.locator('.presentes').count(), 'o mesmo presente chegou duas vezes');
+    // A pagina de um jogo mostra os mesmos avisos que as outras: o presente e o navegador que nao guarda nada.
+    await gente.evaluate(() => localStorage.removeItem('jogarena.presentes')); await visitar('/jogos/defenda-o-fogo/'); await gente.getByRole('heading', { name: 'Você ganhou um presente!' }).waitFor();
+    exigir(await gente.evaluate(() => { const c = document.querySelector('.presentes'), b = c.getBoundingClientRect(); return c.contains(document.elementFromPoint(b.left + b.width / 2, b.bottom - 4)) && document.documentElement.scrollWidth <= innerWidth; }), 'o presente fica cortado na pagina do jogo');
+    await gente.screenshot({ path: join(fotos, 'presente-no-jogo.png') });
+    { const x = await gente.context().newPage(); await x.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('bloqueado'); }; }); await x.goto(base + '/jogos/defenda-o-fogo/'); await x.locator('.sem-memoria').waitFor(); await x.close(); }
 
     // As outras abas abrem e cabem; sair fecha.
     await daAba('Ranking'); await caber('ranking'); await daAba('Apelidos'); await dono.getByRole('button', { name: 'Procurar' }).click(); await dono.getByRole('button', { name: 'Resultados' }).click(); await dono.locator('.dentro li').waitFor(); await caber('apelidos');

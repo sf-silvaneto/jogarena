@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { rali } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -34,9 +31,7 @@ const avisos = [
 
 export function RaliNaChuva() {
   return (
-    <>
-      <CapaDoJogo jogo={rali} />
-
+    <MolduraDoJogo jogo={rali} titulo="Faz todas as curvas sem sair da estrada?">
       <Tutorial jogo="rali-na-chuva" />
 
       <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
@@ -56,11 +51,6 @@ export function RaliNaChuva() {
       </section>
 
       <RankingDoJogo jogo={rali} />
-
-      <FinalDoJogo jogo={rali} titulo="Faz todas as curvas sem sair da estrada?" />
-      <ParaPais jogo={rali} />
-      <Creditos jogo="rali-na-chuva" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

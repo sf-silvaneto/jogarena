@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { monstro } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -30,9 +27,7 @@ const pontos = [
 
 export function MonstroGuloso() {
   return (
-    <>
-      <CapaDoJogo jogo={monstro} />
-
+    <MolduraDoJogo jogo={monstro} titulo="Consegue pegar o hambúrguer?">
       <Tutorial jogo="monstro-guloso" />
 
       <ListaDeRegras id="regras" titulo="Coma a cidade em 45 segundos" regras={regras} />
@@ -52,11 +47,6 @@ export function MonstroGuloso() {
       </section>
 
       <RankingDoJogo jogo={monstro} />
-
-      <FinalDoJogo jogo={monstro} titulo="Consegue pegar o hambúrguer?" />
-      <ParaPais jogo={monstro} />
-      <Creditos jogo="monstro-guloso" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { moto } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -41,9 +38,7 @@ const pontos = [
 
 export function MotoAMil() {
   return (
-    <>
-      <CapaDoJogo jogo={moto} />
-
+    <MolduraDoJogo jogo={moto} titulo="Chega na frente dos três?">
       <Tutorial jogo="moto-a-mil" />
 
       <ListaDeRegras id="regras" titulo="Doze trechos e *uma volta*" regras={trechos} />
@@ -63,11 +58,6 @@ export function MotoAMil() {
       </section>
 
       <RankingDoJogo jogo={moto} />
-
-      <FinalDoJogo jogo={moto} titulo="Chega na frente dos três?" />
-      <ParaPais jogo={moto} />
-      <Creditos jogo="moto-a-mil" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

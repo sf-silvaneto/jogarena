@@ -85,15 +85,18 @@ function SemMemoria() {
   return useSemMemoria() ? <p className="faixa sem-memoria" role="status">Este navegador não está guardando nada. Você pode jogar, mas recordes e cartas se perdem ao fechar.</p> : null;
 }
 
+/** O que toda página avisa no alto, com a moldura comum ou a dos jogos. */
+export function Avisos() {
+  return <><SemMemoria /><AvisoDoSite /><Presentes /></>;
+}
+
 export function Moldura({ atual, children }: { atual?: Atual; children: ReactNode }) {
   // A página já mostra o que é da pessoa: public/tema.js pode parar de esconder.
   useEffect(() => document.documentElement.removeAttribute('data-espera'), []);
   return (
     <>
       <Topo atual={atual} />
-      <SemMemoria />
-      <AvisoDoSite />
-      <Presentes />
+      <Avisos />
       {children}
       <Rodape />
     </>

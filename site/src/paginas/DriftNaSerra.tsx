@@ -1,11 +1,8 @@
 import { Realce } from '../Realce';
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { serra } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -23,9 +20,7 @@ const regras = [
 
 export function DriftNaSerra() {
   return (
-    <>
-      <CapaDoJogo jogo={serra} />
-
+    <MolduraDoJogo jogo={serra} titulo="Quanta serra você levanta?">
       <Tutorial jogo="drift-na-serra" />
 
       <ListaDeRegras titulo="Regras *da volta*" regras={regras} />
@@ -44,11 +39,6 @@ export function DriftNaSerra() {
       </section>
 
       <RankingDoJogo jogo={serra} />
-
-      <FinalDoJogo jogo={serra} titulo="Quanta serra você levanta?" />
-      <ParaPais jogo={serra} />
-      <Creditos jogo="drift-na-serra" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

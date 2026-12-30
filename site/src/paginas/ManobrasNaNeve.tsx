@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { neve } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -26,9 +23,7 @@ const regras = [
 
 export function ManobrasNaNeve() {
   return (
-    <>
-      <CapaDoJogo jogo={neve} />
-
+    <MolduraDoJogo jogo={neve} titulo="Desce sem cair?">
       <Tutorial jogo="manobras-na-neve" />
 
       <ListaDeRegras titulo="Regras *da descida*" regras={regras} />
@@ -47,11 +42,6 @@ export function ManobrasNaNeve() {
       </section>
 
       <RankingDoJogo jogo={neve} />
-
-      <FinalDoJogo jogo={neve} titulo="Desce sem cair?" />
-      <ParaPais jogo={neve} />
-      <Creditos jogo="manobras-na-neve" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }
