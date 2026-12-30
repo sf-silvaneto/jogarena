@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { samurai } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'samurai-saltador-ventania', nome: 'A lanterna', alt: 'O samurai corta uma lanterna vermelha no ar, entre bambus verdes' },
@@ -22,27 +19,12 @@ const regras = [
   { nome: 'Caminho do dia', texto: 'No desafio, o caminho é igual para todo mundo e muda no dia seguinte. Na partida livre, ele muda a cada tentativa.' },
 ];
 
+const sobre = { titulo: 'Do primeiro bambu *ao sino*', texto: 'O caminho passa por cinco partes: bambuzal, ventania, bambu seco, sol vermelho e neve. Em cada uma aparece algo novo, como bambus que balançam, cercas para cortar e um panda que não se assusta com nada.' };
+
 export function SamuraiSaltador() {
   return (
-    <MolduraDoJogo jogo={samurai} titulo="Até que bambu você chega?">
-      <Tutorial jogo="samurai-saltador" />
-
+    <MolduraDoJogo jogo={samurai} titulo="Até que bambu você chega?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *do bambuzal*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Do primeiro bambu *ao sino*" /></h2>
-        <p className="intro">O caminho passa por cinco partes: bambuzal, ventania, bambu seco, sol vermelho e neve. Em cada uma aparece algo novo, como bambus que balançam, cercas para cortar e um panda que não se assusta com nada.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={samurai} />
     </MolduraDoJogo>
   );
 }

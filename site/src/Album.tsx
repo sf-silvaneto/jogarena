@@ -21,7 +21,7 @@ function Figurinha({ jogo, dia, venceu: jaVenceu }: { jogo: JogoPronto; dia: num
       <div className="arte">
         <img src={jogo.imagem} srcSet={`${jogo.miniatura} 480w, ${jogo.imagem} 1000w`} sizes="(max-width:40em) 45vw, 300px" alt="" width={1000} height={750} loading="lazy" decoding="async" />
         {video}
-        {!jogo.onde.celular && <Selos onde={jogo.onde} soIcone />}
+        <Selos onde={jogo.onde} soIcone />
         {venceu && <svg className="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>}
       </div>
       <Coracao jogo={jogo} classe="favorito" />

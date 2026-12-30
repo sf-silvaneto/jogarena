@@ -1,4 +1,3 @@
-import { Realce } from './Realce';
 import { Recado } from './Recado';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX } from '../../jogos/comum/apelidos';
@@ -46,10 +45,10 @@ export function Perfis() {
     setRecado(removerPerfil(i) ? 'Perfil removido.' : SEM_GUARDAR);
     setTirar(-1); setOcupado(false);
   }
-  if (!outros.length && !aberto && !recado) return <p className="mais-alguem" id="perfis"><button type="button" className="simples" onClick={() => setAberto(true)}>Mais alguém joga neste aparelho?</button></p>;
+  if (!outros.length && !aberto && !recado) return <p className="mais-alguem link-do-fim" id="perfis"><button type="button" className="simples" onClick={() => setAberto(true)}>Mais alguém joga neste aparelho?</button></p>;
   return (
-    <section className="cartao perfis" aria-labelledby="perfis">
-      <h2 id="perfis" ref={titulo} tabIndex={-1}><Realce texto="Quem está *jogando?*" /></h2>
+    <section className="quadro inteiro perfis" aria-labelledby="perfis">
+      <h2 id="perfis" ref={titulo} tabIndex={-1}>Quem está jogando?</h2>
       <p>Mais gente usa este aparelho? Cada pessoa pode ter o seu perfil, com recordes, cartas, avatar e escolhas de som e movimento separados.</p>
       <ul role="list">
         <li><Avatar valor={avatar} tamanho={56} /><p><strong translate="no">{nome || 'Sem apelido'}</strong><span>Jogando agora</span></p></li>

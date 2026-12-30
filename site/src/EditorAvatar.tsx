@@ -1,4 +1,4 @@
-import { Par, Realce } from './Realce';
+import { Par } from './Realce';
 import { useState, type FormEvent } from 'react';
 import { conferirNome, NOME_MAX, sortearApelido } from '../../jogos/comum/apelidos';
 import { NIVEIS } from '../../jogos/comum/album';
@@ -69,7 +69,7 @@ function Provando({ peca, valor, fechar }: { peca: Peca; valor: string; fechar: 
   );
 }
 
-export function EditorAvatar() {
+export function EditorAvatar({ fechar }: { fechar: () => void }) {
   const valor = useMeuAvatar(), album = useAlbum(), [parte, setParte] = useState<Parte>('bicho'), [recado, setRecado] = useState(''), [girando, girou] = useEspera('avatar'), [prova, setProva] = useState<Peca | null>(null);
   // De um jogo fora do ar, só aparece a peça que a pessoa já tem: ninguém consegue ganhar as outras.
   const { fora } = useAjustes(), daParte = (p: Parte) => PARTES[p].filter(x => { const j = conquistaDe(x)?.jogo; return !j || !fora.includes(j) || liberada(x, album); });
@@ -103,8 +103,8 @@ export function EditorAvatar() {
     );
   };
   return (
-    <section className="cartao perfil" aria-labelledby="avatar">
-      <h2 id="avatar"><Realce texto="Seu *avatar e apelido*" /></h2>
+    <div className="perfil">
+      <div className="alto-do-quadro"><h2>Seu avatar e apelido</h2><button type="button" className="simples" onClick={fechar}>Fechar</button></div>
       <div className="retrato">
         <div className="foto">
           <MeuAvatar tamanho={184} />
@@ -112,7 +112,7 @@ export function EditorAvatar() {
         </div>
         <Apelido />
       </div>
-      <h3 className="titulo-pecas"><Realce texto="Peças *do avatar*" /></h3>
+      <h3 className="titulo-pecas">Peças do avatar</h3>
       <div className="total">
         <p className="conta"><strong>{ganhas} de {total}</strong> são suas</p>
         <progress value={ganhas} max={total} aria-label="Peças do avatar que você já tem" />
@@ -126,6 +126,6 @@ export function EditorAvatar() {
       </div>
       {prova && <Provando peca={prova} valor={fecharAvatar({ ...avatar, [parte]: prova.id })} fechar={() => setProva(null)} />}
       <p className="miudo">Cada <a href="/cartas/#conquistas">conquista</a> dá uma peça do tema do jogo, e a lendária, também o personagem dele. Cada desafio do dia dá um bicho. As outras já vêm liberadas. Nenhuma peça é vendida nem ganha por sorte: “Sortear avatar” só mistura as que você já tem. O avatar é salvo assim que muda.</p>
-    </section>
+    </div>
   );
 }

@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { axolote } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'axolote-na-tinta-coral', nome: 'Bosque de Coral', alt: 'O axolote corre entre corais vermelhos debaixo da água' },
@@ -21,27 +18,12 @@ const regras = [
   { nome: 'Desafio do dia', texto: 'O mundo em que começa e os obstáculos são iguais para todo mundo e mudam no dia seguinte.' },
 ];
 
+const sobre = { titulo: 'Catorze mundos *em uma pista só*', texto: 'A pista passa por floresta de pincéis, cascatas, corais, lanternas e planetas, sem parar. Quanto mais longe, mais rápido o axolote corre. Na partida livre, cada tentativa começa em um mundo diferente.' };
+
 export function AxoloteNaTinta() {
   return (
-    <MolduraDoJogo jogo={axolote} titulo="Até que mundo você chega?">
-      <Tutorial jogo="axolote-na-tinta" />
-
+    <MolduraDoJogo jogo={axolote} titulo="Até que mundo você chega?" cenas={cenas} sobre={sobre}>
       <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Catorze mundos *em uma pista só*" /></h2>
-        <p className="intro">A pista passa por floresta de pincéis, cascatas, corais, lanternas e planetas, sem parar. Quanto mais longe, mais rápido o axolote corre. Na partida livre, cada tentativa começa em um mundo diferente.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={axolote} />
     </MolduraDoJogo>
   );
 }

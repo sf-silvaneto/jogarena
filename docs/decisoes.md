@@ -2,6 +2,13 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: desenho novo do site, escolhido em modelos (#343)
+- **Decisão:** o dono viu três modelos de cada tela e escolheu: página do jogo em vitrine (B), palco com fila de miniaturas (A), cartas em calendário (A), Meu progresso em quadros (B), Ranking (B), Tempo de jogo em relógio (A) e textos (B). A lista de jogos da página inicial fica como estava.
+- **Palco:** saem as setas. O jogo troca pela fila de miniaturas, que se arrasta de lado, ou arrastando a arte grande. Embaixo do botão ficam os aparelhos com o nome, o nível, a duração e o tamanho. Substitui, na #341, as setas presas e o aviso de Wi-Fi à parte; a altura igual para todos os jogos continua.
+- **Um só "Jogar":** a demonstração teve "Como jogar" ao lado de "Jogar desafio", e o dono preferiu como era. "Jogar sem desafio" e "Como jogar" são links embaixo.
+- **Lista:** os ícones dos aparelhos voltam a todos os cartões, a pedido do dono. Substitui, na #341, os ícones só nos jogos de computador.
+- **Página do jogo:** Como jogar, Regras, Ranking e o resto ficam em abas. O ranking só é buscado quando a aba abre, e o endereço (`#ranking`) abre a aba certa.
+
 ## 2026-12-30: página inicial depois da sexta crítica (#341)
 - **Decisão:** no palco, o botão diz só "Jogar" e abre o desafio, com a meta e a carta logo abaixo. O amarelo fica para a ação principal: os cartões da lista têm botão de contorno. No celular, jogo de 10 MB ou mais avisa o tamanho e pede Wi-Fi também na página inicial. O dono escolheu as três e pediu a correção dos outros achados.
 - **Setas do palco:** ficam presas a uma distância fixa do alto, e a altura do palco não muda de um jogo para outro.

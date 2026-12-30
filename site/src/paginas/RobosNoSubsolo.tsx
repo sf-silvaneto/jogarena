@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { robos } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'robos-no-subsolo-estacao', nome: 'Estação do Rio', alt: 'A agente Rin atira em robôs em uma estação de trem escura' },
@@ -31,28 +28,13 @@ const armas = [
   { nome: 'Descarga', texto: 'Enche com os robôs destruídos e acerta todos à vista.' },
 ];
 
+const sobre = { titulo: 'Nove andares, *cada vez mais fundo*', texto: 'Na partida livre, os andares mudam a cada descida. As salas, os robôs e as armas do caminho também.' };
+
 export function RobosNoSubsolo() {
   return (
-    <MolduraDoJogo jogo={robos} titulo="Você chega até a Matriarca?">
-      <Tutorial jogo="robos-no-subsolo" />
-
-      <ListaDeRegras id="regras" titulo="Regras *da descida*" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="Armas *e poderes*" regras={armas} />
-
-      <section className="faixa">
-        <h2><Realce texto="Nove andares, *cada vez mais fundo*" /></h2>
-        <p className="intro">Na partida livre, os andares mudam a cada descida. As salas, os robôs e as armas do caminho também.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={robos} />
+    <MolduraDoJogo jogo={robos} titulo="Você chega até a Matriarca?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Regras *da descida*" regras={regras} />
+      <ListaDeRegras titulo="Armas *e poderes*" regras={armas} />
     </MolduraDoJogo>
   );
 }

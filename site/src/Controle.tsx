@@ -47,12 +47,13 @@ export function Controle() {
 
   const passarDeJogo = (lado: 1 | -1) => {
     if (jogo >= 0) return location.assign(prontos[(jogo + lado + prontos.length) % prontos.length]!.detalhes);
-    const seta = document.querySelector<HTMLButtonElement>(`.troca [data-lado="${lado}"]`);
-    if (!seta) return;
-    const naTroca = !!emFoco()?.closest('.troca');
-    seta.click();
+    const fila = [...document.querySelectorAll<HTMLButtonElement>('.miniaturas-do-palco button')], um = fila[(fila.findIndex(b => b.getAttribute('aria-pressed') === 'true') + lado + fila.length) % fila.length];
+    if (!um) return;
+    const naTroca = !!emFoco()?.closest('.miniaturas-do-palco');
+    um.click();
+    if (naTroca) return focar(um);
     // O painel é refeito a cada jogo: o foco volta para o botão de jogar do novo.
-    if (!naTroca) requestAnimationFrame(() => { const e = achar('.painel .jogar'); if (e) focar(e); });
+    requestAnimationFrame(() => { const e = achar('.painel .jogar'); if (e) focar(e); });
   };
   const outraPagina = (lado: 1 | -1) => { const i = PAGINAS.indexOf(caminho); location.assign(PAGINAS[i < 0 ? 0 : (i + lado + PAGINAS.length) % PAGINAS.length]!); };
   const voltar = () => {

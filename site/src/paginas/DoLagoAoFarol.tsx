@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { farol } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'do-lago-ao-farol-lago', nome: 'Beira do lago', alt: 'Um carro verde na estrada à beira do lago, com montanhas de neve ao fundo' },
@@ -28,28 +25,13 @@ const escolhas = [
   { nome: 'Passeio', texto: 'Sem rivais e sem pontos, só para dirigir e olhar a paisagem.' },
 ];
 
+const sobre = { titulo: 'Uma estrada só, *do lago até o farol*', texto: 'São 24 km com vilas, túneis, pontes e o alto da serra. Na partida livre, você escolhe o trecho, o carro e o clima.' };
+
 export function DoLagoAoFarol() {
   return (
-    <MolduraDoJogo jogo={farol} titulo="Você chega na frente?">
-      <Tutorial jogo="do-lago-ao-farol" />
-
-      <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="O que dá *para escolher*" regras={escolhas} />
-
-      <section className="faixa">
-        <h2><Realce texto="Uma estrada só, *do lago até o farol*" /></h2>
-        <p className="intro">São 24 km com vilas, túneis, pontes e o alto da serra. Na partida livre, você escolhe o trecho, o carro e o clima.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={farol} />
+    <MolduraDoJogo jogo={farol} titulo="Você chega na frente?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
+      <ListaDeRegras titulo="O que dá *para escolher*" regras={escolhas} />
     </MolduraDoJogo>
   );
 }

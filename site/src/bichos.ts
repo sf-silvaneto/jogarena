@@ -32,3 +32,4 @@ export const CURIOSIDADES: Record<string, string> = {
   ariranha: 'É a maior lontra do mundo e vive em família nos rios.',
   'urubu-rei': 'Tem a cabeça colorida e ajuda a natureza comendo animais mortos.',
 };
+export const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];

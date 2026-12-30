@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { canion } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'saltos-no-canion-largada', nome: 'Largada', alt: 'A plataforma de madeira da largada vista de dentro do capacete, com o cânion ao fundo' },
@@ -30,28 +27,13 @@ const escolhas = [
   { nome: 'Treino', texto: 'Comece direto em qualquer salto. Não vale pontos, mas é o melhor jeito de aprender.' },
 ];
 
+const sobre = { titulo: 'Três trilhas, *do alto do cânion até a chegada*', texto: 'São 340 metros de descida, com rampas, degraus e vãos. Tem torcida na chegada e helicóptero filmando.' };
+
 export function SaltosNoCanion() {
   return (
-    <MolduraDoJogo jogo={canion} titulo="Que nota os juízes dão?">
-      <Tutorial jogo="saltos-no-canion" />
-
-      <ListaDeRegras id="regras" titulo="Como ganhar *pontos*" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="O que dá *para escolher*" regras={escolhas} />
-
-      <section className="faixa">
-        <h2><Realce texto="Três trilhas, *do alto do cânion até a chegada*" /></h2>
-        <p className="intro">São 340 metros de descida, com rampas, degraus e vãos. Tem torcida na chegada e helicóptero filmando.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={canion} />
+    <MolduraDoJogo jogo={canion} titulo="Que nota os juízes dão?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Como ganhar *pontos*" regras={regras} />
+      <ListaDeRegras titulo="O que dá *para escolher*" regras={escolhas} />
     </MolduraDoJogo>
   );
 }

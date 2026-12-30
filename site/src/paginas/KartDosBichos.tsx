@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { kart } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'kart-dos-bichos-praia', nome: 'Praia do Farol', alt: 'Bichos em karts coloridos disputam uma curva em um dia claro' },
@@ -29,28 +26,13 @@ const objetos = [
   { nome: 'Chuva', texto: 'Molha os rivais, que ficam mais lentos por uns 4 segundos.' },
 ];
 
+const sobre = { titulo: 'Oito bichos, *quatro percursos*', texto: 'Caramelo, onça, capivara, tucano, jacaré, mico, tamanduá e arara. Onça, jacaré e tamanduá correm mais na reta. Tucano, mico e arara viram melhor. Na partida livre, você escolhe o bicho e o percurso.' };
+
 export function KartDosBichos() {
   return (
-    <MolduraDoJogo jogo={kart} titulo="Larga em último e chega na frente?">
-      <Tutorial jogo="kart-dos-bichos" />
-
-      <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="O que vem *nos presentes*" regras={objetos} />
-
-      <section className="faixa">
-        <h2><Realce texto="Oito bichos, *quatro percursos*" /></h2>
-        <p className="intro">Caramelo, onça, capivara, tucano, jacaré, mico, tamanduá e arara. Onça, jacaré e tamanduá correm mais na reta. Tucano, mico e arara viram melhor. Na partida livre, você escolhe o bicho e o percurso.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={kart} />
+    <MolduraDoJogo jogo={kart} titulo="Larga em último e chega na frente?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
+      <ListaDeRegras titulo="O que vem *nos presentes*" regras={objetos} />
     </MolduraDoJogo>
   );
 }

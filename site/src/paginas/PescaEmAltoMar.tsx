@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { pesca } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'pesca-em-alto-mar-banca', nome: 'A banca do Joe', alt: 'Uma banca de madeira na areia, com a placa Peixe Fresco do Joe' },
@@ -40,29 +37,14 @@ const peixes = [
   { nome: 'Meta do dia', texto: 'Fica entre 260 e 380 pontos, conforme o lugar. Peixe mais pesado vale mais, e os bônus entram por cima.' },
 ];
 
+const sobre = { titulo: 'Uma ilha *para explorar*', texto: 'Dá para andar pela vila, mergulhar no recife e navegar em volta da ilha.' };
+
 export function PescaEmAltoMar() {
   return (
-    <MolduraDoJogo jogo={pesca} titulo="Vai voltar com que peixe?">
-      <Tutorial jogo="pesca-em-alto-mar" />
-
-      <ListaDeRegras id="regras" titulo="Vida de *pescador*" regras={vida} />
-      <ListaDeRegras id="regras-2" titulo="A pescaria de *4 minutos*" regras={rapida} />
-      <ListaDeRegras id="regras-3" titulo="Quanto vale *cada peixe*" regras={peixes} />
-
-      <section className="faixa">
-        <h2><Realce texto="Uma ilha *para explorar*" /></h2>
-        <p className="intro">Dá para andar pela vila, mergulhar no recife e navegar em volta da ilha.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={pesca} />
+    <MolduraDoJogo jogo={pesca} titulo="Vai voltar com que peixe?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Vida de *pescador*" regras={vida} />
+      <ListaDeRegras titulo="A pescaria de *4 minutos*" regras={rapida} />
+      <ListaDeRegras titulo="Quanto vale *cada peixe*" regras={peixes} />
     </MolduraDoJogo>
   );
 }

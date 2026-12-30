@@ -1,9 +1,6 @@
-import { Realce } from '../Realce';
 import { MolduraDoJogo } from '../Chamada';
 import { temporal } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Tutorial } from '../Tutorial';
 
 const lugares = [
   { arquivo: 'resgate-no-temporal-bote', nome: 'Bote com sinalizador', alt: 'Pescador de colete laranja em um bote amarelo, com uma luz vermelha acesa no meio das ondas' },
@@ -20,27 +17,12 @@ const regras = [
   { nome: 'No mar de verdade', texto: 'É diferente: não entre na água para socorrer. Chame um adulto e ligue 193, o número dos bombeiros.' },
 ];
 
+const sobre = { titulo: 'Do sinalizador *ao farol*', texto: 'A partida dura 2 minutos e meio e pode ganhar até 30 segundos. Ninguém se fere: quem espera demais é buscado por outro barco. O balanço do mar e os relâmpagos fracos podem ser mudados na pausa.' };
+
 export function ResgateNoTemporal() {
   return (
-    <MolduraDoJogo jogo={temporal} titulo="Quantos pescadores você resgata?">
-      <Tutorial jogo="resgate-no-temporal" />
-
+    <MolduraDoJogo jogo={temporal} titulo="Quantos pescadores você resgata?" cenas={lugares} sobre={sobre}>
       <ListaDeRegras titulo="Regras *do resgate*" regras={regras} />
-
-      <section className="faixa">
-        <h2><Realce texto="Do sinalizador *ao farol*" /></h2>
-        <p className="intro">A partida dura 2 minutos e meio e pode ganhar até 30 segundos. Ninguém se fere: quem espera demais é buscado por outro barco. O balanço do mar e os relâmpagos fracos podem ser mudados na pausa.</p>
-        <div className="terras tres">
-          {lugares.map(l => (
-            <figure key={l.arquivo}>
-              <img src={`/img/${l.arquivo}.webp`} alt={l.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{l.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={temporal} />
     </MolduraDoJogo>
   );
 }

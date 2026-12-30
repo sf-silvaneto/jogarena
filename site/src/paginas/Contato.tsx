@@ -2,9 +2,9 @@ import { Email, Regras } from '../Regras';
 
 export function Contato() {
   return (
-    <Regras endereco="/contato/" titulo="Contato" bicho="arara" texto="Ideia, dúvida ou erro em um jogo: escreva. Uma pessoa lê cada mensagem."
+    <Regras endereco="/contato/" titulo="Contato" texto="Ideia, dúvida ou erro em um jogo: escreva. Uma pessoa lê cada mensagem."
       secoes={[
-        { id: 'email', titulo: 'Escreva para a gente', corpo: <>
+        { id: 'email', sempre: 'comum', titulo: 'Escreva para a gente', corpo: <>
           <p className="destaque"><Email assunto="Contato pela Jogarena" /></p>
           <p>Se você tem menos de 18 anos, peça a um responsável para escrever.</p>
         </> },

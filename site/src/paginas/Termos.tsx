@@ -3,7 +3,7 @@ import { RESPONSAVEL } from '../responsavel';
 
 export function Termos() {
   return (
-    <Regras endereco="/termos/" titulo="Termos de uso" bicho="jabuti" atualizada="29 de dezembro de 2026"
+    <Regras endereco="/termos/" titulo="Termos de uso" atualizada="29 de dezembro de 2026"
       texto="As regras para jogar e participar da Jogarena, em português simples. Ao usar o site, você concorda com elas."
       resumo={[
         { titulo: 'Jogue de verdade', onde: 'proibido', texto: 'Nada de robô, programa ou falha do jogo para subir no ranking.' },

@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { ilha } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'vida-na-ilha-vila', nome: 'A vila', alt: 'Vizinhos conversando em frente à Prefeitura, com flores em volta' },
@@ -31,28 +28,13 @@ const gincana = [
   { nome: 'Desafio do dia', texto: 'A ilha é igual para todo mundo. Quase todo dia, uma coisa vale o dobro.' },
 ];
 
+const sobre = { titulo: 'Um dia *diferente do outro*', texto: 'O tempo muda, as flores crescem, e cada hora traz peixes e insetos diferentes.' };
+
 export function VidaNaIlha() {
   return (
-    <MolduraDoJogo jogo={ilha} titulo="Que cara vai ter a sua ilha?">
-      <Tutorial jogo="vida-na-ilha" />
-
-      <ListaDeRegras id="regras" titulo="Uma ilha *só sua*" regras={vida} />
-      <ListaDeRegras id="regras-2" titulo="A gincana de *3 minutos*" regras={gincana} />
-
-      <section className="faixa">
-        <h2><Realce texto="Um dia *diferente do outro*" /></h2>
-        <p className="intro">O tempo muda, as flores crescem, e cada hora traz peixes e insetos diferentes.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={ilha} />
+    <MolduraDoJogo jogo={ilha} titulo="Que cara vai ter a sua ilha?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Uma ilha *só sua*" regras={vida} />
+      <ListaDeRegras titulo="A gincana de *3 minutos*" regras={gincana} />
     </MolduraDoJogo>
   );
 }

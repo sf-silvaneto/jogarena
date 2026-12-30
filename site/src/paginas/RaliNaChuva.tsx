@@ -1,9 +1,6 @@
 import { MolduraDoJogo } from '../Chamada';
 import { rali } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
-import { RankingDoJogo } from '../Ranking';
-import { Realce } from '../Realce';
-import { Tutorial } from '../Tutorial';
 
 const cenas = [
   { arquivo: 'rali-na-chuva-mata', nome: 'Mata da Neblina', alt: 'Estrada molhada entre pinheiros, vista do volante do carro' },
@@ -29,28 +26,13 @@ const avisos = [
   { nome: 'Depois', texto: 'Quando o copiloto diz "depois", a curva seguinte vem colada.' },
 ];
 
+const sobre = { titulo: 'Três lugares, *três jeitos de ver*', texto: 'Na partida livre, você escolhe o lugar, e a estrada muda a cada corrida. A câmera pode ficar do lado do piloto, no volante ou na frente do carro.' };
+
 export function RaliNaChuva() {
   return (
-    <MolduraDoJogo jogo={rali} titulo="Faz todas as curvas sem sair da estrada?">
-      <Tutorial jogo="rali-na-chuva" />
-
-      <ListaDeRegras id="regras" titulo="Regras *da corrida*" regras={regras} />
-      <ListaDeRegras id="regras-2" titulo="O que diz *o copiloto*" regras={avisos} />
-
-      <section className="faixa">
-        <h2><Realce texto="Três lugares, *três jeitos de ver*" /></h2>
-        <p className="intro">Na partida livre, você escolhe o lugar, e a estrada muda a cada corrida. A câmera pode ficar do lado do piloto, no volante ou na frente do carro.</p>
-        <div className="terras tres">
-          {cenas.map(c => (
-            <figure key={c.arquivo}>
-              <img src={`/img/${c.arquivo}.webp`} alt={c.alt} width={960} height={640} loading="lazy" />
-              <figcaption>{c.nome}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <RankingDoJogo jogo={rali} />
+    <MolduraDoJogo jogo={rali} titulo="Faz todas as curvas sem sair da estrada?" cenas={cenas} sobre={sobre}>
+      <ListaDeRegras titulo="Regras *da corrida*" regras={regras} />
+      <ListaDeRegras titulo="O que diz *o copiloto*" regras={avisos} />
     </MolduraDoJogo>
   );
 }

@@ -199,7 +199,7 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
   3. O que faz pontuar ou ir mais longe.
   - Exemplo: "Desça de bicicleta as ladeiras coloridas de Valparaíso. Passe por escadarias, vielas e telhados até a praça. Junte estrelas, acerte manobras nos saltos e freie antes das curvas."
   - Só entra o que existe no jogo. Evite "divertido", "incrível" e frase que serviria para qualquer jogo.
-- **Cartão do álbum:** é montado sozinho por `site/src/Album.tsx`. Nome em branco, gênero em cor, resumo mais claro, recorde em destaque com troféu e botão de contorno, porque o amarelo é só da ação principal da tela. Ícones de aparelho sobre a foto só no jogo que não abre em celular. Fotos retas e botões na mesma linha em toda a fileira. O recorde usa sempre o mesmo quadro: `site/src/Recorde.tsx` no site e `#recorde` nas telas dos jogos. O botão amarelo joga; o resto do cartão abre a página do jogo.
+- **Cartão do álbum:** é montado sozinho por `site/src/Album.tsx`. Nome em branco, gênero em cor, resumo mais claro, recorde em destaque com troféu e botão de contorno, porque o amarelo é só da ação principal da tela. Ícones dos aparelhos sobre a foto, em todos os jogos. Fotos retas e botões na mesma linha em toda a fileira. O recorde usa sempre o mesmo quadro: `site/src/Recorde.tsx` no site e `#recorde` nas telas dos jogos. O botão amarelo joga; o resto do cartão abre a página do jogo.
 - **Para os pais:** uma ou duas frases sobre o que aparece no jogo, inclusive o que pode preocupar.
 - **Voz:** a de [identidade visual](../marca/README.md). Botão começa com verbo; erro diz o que fazer.
 - Outros jogos e originais só são citados na página do próprio jogo.
@@ -215,7 +215,8 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 | `public/img/<id>-arte-grande.webp` | 2560x1440 | As mesmas, em tela grande ou muito nítida |
 | `public/img/<id>-arte-celular.webp` | 1200x1200 | As mesmas, no celular, com o assunto no meio |
 | `public/img/capa-<id>-link-2.jpg` | 1200x630 | Link no WhatsApp |
-| Cenas da página, em `public/img/` | 960x640 | Página do jogo |
+| Cenas da página, em `public/img/` | 960x640 | Fotos da página do jogo, que trocam pela miniatura |
+| `public/img/<id>-arte-mini.webp` e `<cena>-mini.webp` | 320x213 | Fila do palco e miniaturas da página do jogo. Saem do mesmo `miniaturas.mjs`, depois das cenas prontas |
 | `carga.webp`, `carga-celular.webp` | deitada e em pé | Carregamento |
 
 - São cenas do jogo de verdade, tiradas por `ferramentas/imagens/fotos-<id>.mjs`, para refazer tudo quando o visual mudar.

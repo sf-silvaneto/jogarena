@@ -106,46 +106,53 @@ export function Moldura({ atual, children }: { atual?: Atual; children: ReactNod
 }
 
 // Os jogos não entram aqui, porque a lista vai crescer: quem procura um jogo vai à página inicial.
-const grupos: [string, [string, string][]][] = [
-  ['Jogar', [['/#jogos', 'Todos os jogos'], ['/ranking/', 'Ranking'], ['/cartas/', 'Minhas cartas'], ['/progresso/', 'Meu progresso'], ['/progresso/#conforto', 'Luzes, movimento e som']]],
-  ['Famílias e segurança', [['/tempo/', 'Limite de tempo'], ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia']]],
-  ['Jogarena', [['/sobre/', 'Sobre'], ['/#duvidas', 'Dúvidas'], ['/sobre/#acessibilidade', 'Acessibilidade'], ['/contato/', 'Contato']]],
+const links: [string, string][] = [
+  ['/#jogos', 'Todos os jogos'], ['/cartas/', 'Minhas cartas'], ['/ranking/', 'Ranking'], ['/progresso/', 'Meu progresso'], ['/progresso/#conforto', 'Som e movimento'], ['/tempo/', 'Limite de tempo'],
+  ['/privacidade/#menores', 'Crianças e adolescentes'], ['/denuncias/', 'Fazer uma denúncia'], ['/sobre/#acessibilidade', 'Acessibilidade'], ['/#duvidas', 'Dúvidas'], ['/sobre/', 'Sobre'], ['/contato/', 'Contato'], ['/termos/', 'Termos de uso'], ['/privacidade/', 'Privacidade'],
 ];
-const regras: [string, string][] = [['/termos/', 'Termos de uso'], ['/privacidade/', 'Privacidade']];
 
 export function Rodape() {
   return (
     <footer className="faixa rodape">
-      <div className="assina">
-        <p><Logo /></p>
-        <p>Jogos grátis em português, com um desafio novo todo dia. Escolha o seu e aperte jogar: abre direto no navegador, sem instalar nada.</p>
-        <BotaoTema noRodape />
-      </div>
-      <nav aria-label="Rodapé">
-        {grupos.map(([titulo, links]) => (
-          <div key={titulo}>
-            <h2>{titulo}</h2>
-            <ul role="list">{links.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul>
-          </div>
-        ))}
-      </nav>
+      <a className="marca" href="#" aria-label="Voltar ao topo"><Logo /></a>
+      <nav aria-label="Rodapé"><ul role="list">{links.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul></nav>
       <div className="fim-do-rodape">
-        <p>© 2026 Jogarena. Todos os direitos reservados.<br />Desenvolvido por <a href="https://github.com/sf-silvaneto" target="_blank" rel="author noopener">Silva Neto<span className="so-leitor"> (abre em outra aba)</span></a>.</p>
-        <ul role="list" aria-label="Regras do site">{regras.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}<li><a href="#">Voltar ao topo</a></li></ul>
+        <p>© 2026 Jogarena. Todos os direitos reservados. Desenvolvido por <a href="https://github.com/sf-silvaneto" target="_blank" rel="author noopener">Silva Neto<span className="so-leitor"> (abre em outra aba)</span></a>.</p>
+        <BotaoTema noRodape />
       </div>
     </footer>
   );
 }
 
-/** O alto das páginas de dentro: título, uma frase e um desenho. */
-export function Cabeca({ titulo, texto, arte }: { titulo: string; texto: ReactNode; arte: ReactNode }) {
+/** O alto das páginas de dentro: título, uma frase e, ao lado, um número ou uma escolha. */
+export function Cabeca({ titulo, texto, lado }: { titulo: ReactNode; texto?: ReactNode; lado?: ReactNode }) {
   return (
-    <div className="cabeca">
+    <div className="alto-da-pagina">
       <div>
         <h1>{titulo}</h1>
-        <p>{texto}</p>
+        {texto && <p>{texto}</p>}
       </div>
-      <div className="cabeca-arte" aria-hidden="true">{arte}</div>
+      {lado}
     </div>
   );
+}
+
+/** Perguntas que abrem com um toque: o texto continua inteiro na página, e só o título fica à vista. */
+export function Gavetas({ partes, nivel: Titulo = 'h3' }: { partes: { titulo: string; id?: string; aberta?: boolean; corpo: ReactNode }[]; nivel?: 'h2' | 'h3' }) {
+  return <div className="gavetas">{partes.map(p => <details key={p.titulo} id={p.id} open={p.aberta || undefined}><summary><Titulo>{p.titulo}</Titulo></summary><div>{p.corpo}</div></details>)}</div>;
+}
+/** Abre a gaveta em que está o endereço (#ranking), ao chegar e a cada link. Sem isto, o link levaria a uma parte fechada. */
+export function useGavetaDoEndereco() {
+  useEffect(() => {
+    const abrir = () => {
+      const alvo = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null, gaveta = alvo?.closest('details');
+      if (gaveta && !gaveta.open) gaveta.open = true;
+      if (gaveta) alvo!.scrollIntoView();
+    };
+    // Tocar de novo no mesmo link não muda o endereço, mas a pessoa pode ter fechado a gaveta.
+    const tocou = (e: MouseEvent) => { if ((e.target as Element).closest('main a[href^="#"]')) setTimeout(abrir); };
+    abrir();
+    addEventListener('hashchange', abrir); document.addEventListener('click', tocou);
+    return () => { removeEventListener('hashchange', abrir); document.removeEventListener('click', tocou); };
+  }, []);
 }
