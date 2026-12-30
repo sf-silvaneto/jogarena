@@ -1,5 +1,6 @@
 // Monta o portal (React + TypeScript, em site/) dentro de public/.
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
@@ -20,7 +21,11 @@ const entradas = { name: 'entrada-de-cada-tela', resolveId: id => (id.startsWith
   const tela = id.slice(6);
   return `import { abrir } from '${src}/cliente.tsx'; import { ${tela} } from '${src}/paginas/${tela}.tsx'; abrir(${tela});`;
 } };
-const comum = { root: join(raiz, 'site'), configFile: false, plugins: [cores], publicDir: false, logLevel: 'warn' };
+// O navegador guarda /img/ por um dia. A marca de cada jogo sai dos arquivos das fotos dele e vai no endereco (foto, em site/src/jogos.ts): trocou uma foto, todos veem a nova na hora.
+const imagens = readdirSync(join(publico, 'img')).filter(f => f.endsWith('.webp')).sort(), donoDaFoto = f => IDS.find(id => f.startsWith(`${id}-`)) ?? 'outras';
+const marca = dono => { const h = createHash('sha256'); for (const f of imagens) if (donoDaFoto(f) === dono) h.update(f).update(readFileSync(join(publico, 'img', f))); return h.digest('hex').slice(0, 8); };
+const define = { __MARCAS_DAS_FOTOS__: JSON.stringify(Object.fromEntries([...IDS, 'outras'].map(d => [d, marca(d)]))) };
+const comum = { define, root: join(raiz, 'site'), configFile: false, plugins: [cores], publicDir: false, logLevel: 'warn' };
 const target = 'safari14'; // iPhone mais antigo que o portal atende
 
 rmSync(join(publico, 'assets'), { recursive: true, force: true }); // so arquivos gerados aqui

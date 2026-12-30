@@ -21,9 +21,16 @@ export interface JogoPronto extends Base, Ficha {
   lerRecorde: (n: number) => string;
 }
 
+/** Uma marca por jogo, tirada dos arquivos das fotos ao montar o site (ferramentas/montar/construir-site.mjs). */
+declare const __MARCAS_DAS_FOTOS__: Record<string, string>;
+// Os testes leem este arquivo direto, sem montar o site: aí não há marca.
+const MARCAS: Record<string, string> = typeof __MARCAS_DAS_FOTOS__ === 'undefined' ? {} : __MARCAS_DAS_FOTOS__;
+/** O endereço de uma foto de public/img/, sem o `.webp` no nome. A marca muda quando a foto muda: sem ela, o navegador mostra a antiga por até um dia. */
+export const foto = (nome: string) => `/img/${nome}.webp?v=${MARCAS[IDS.find(id => nome.startsWith(`${id}-`)) ?? 'outras']}`;
+
 const pronto = (id: Id): JogoPronto => ({
   ...FICHAS[id], id, nome: REGRAS[id].nome, pasta: id, onde: REGRAS[id].onde,
-  imagem: `/img/${id}-figurinha.webp`, miniatura: `/img/${id}-figurinha-480.webp`, endereco: `/jogar/${id}/`, detalhes: `/jogos/${id}/`,
+  imagem: foto(`${id}-figurinha`), miniatura: foto(`${id}-figurinha-480`), endereco: `/jogar/${id}/`, detalhes: `/jogos/${id}/`,
   chaveRecorde: `${id}.recorde`, lerRecorde: n => lerValor(id, n).replace(/^onda /, 'onda\u00a0'),
 });
 export const prontos = IDS.map(pronto);
@@ -96,4 +103,4 @@ export function montarAlbum(todos: JogoPronto[], favoritos: string[], { tipo, bu
 export const sugestoes = (todos: JogoPronto[]) => todos.filter(j => j.dificuldade === 'fácil' && leve(j)).slice(0, 3);
 
 /** A arte em dois tamanhos: o navegador baixa a grande (2560 px) só em tela grande ou muito nítida. */
-export const tamanhosDaArte = (arte: string) => `${arte}.webp 1600w, ${arte}-grande.webp 2560w`;
+export const tamanhosDaArte = (arte: string) => `${foto(arte)} 1600w, ${foto(`${arte}-grande`)} 2560w`;

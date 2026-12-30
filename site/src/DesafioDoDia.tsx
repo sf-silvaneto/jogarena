@@ -2,7 +2,7 @@ import { Par, Realce } from './Realce';
 import { useEffect } from 'react';
 import { cartaDoDia, cartasDeHoje, conferirRecordes, contarMes, dataDe, proximaCarta, type Jogo } from '../../jogos/comum/album';
 import { abrirDesafio, useDesafiosDeHoje, useMelhorVitoria, useNoAlto } from './hoje';
-import { prontos, type JogoPronto } from './jogos';
+import { foto, prontos, type JogoPronto } from './jogos';
 import { lerJunto } from './MetaDeHoje';
 import { Balao } from './Palco';
 import { Jeito } from './Selos';
@@ -16,8 +16,8 @@ export function ChamadaFinal() {
   return (
     <section className="faixa final com-arte" data-jogo={arte}>
       <picture>
-        <source media="(max-width:40em)" srcSet={`/img/${arte}-arte-celular.webp`} />
-        <img src={`/img/${arte}-arte.webp`} alt="" width={1600} height={900} loading="lazy" />
+        <source media="(max-width:40em)" srcSet={foto(`${arte}-arte-celular`)} />
+        <img src={foto(`${arte}-arte`)} alt="" width={1600} height={900} loading="lazy" />
       </picture>
       <div>
         <h2>{falta ? <>Que tal jogar <span translate="no">{outro.nome}</span>?</> : 'Você venceu todos. E seus amigos?'}</h2>

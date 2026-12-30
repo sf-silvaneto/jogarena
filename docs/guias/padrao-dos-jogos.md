@@ -224,7 +224,8 @@ Leia e grave sempre com proteção (`ler` e `gravar`): em aba anônima, guardar 
 - Escolha o momento mais animado, com o personagem perto e visível, e nada importante embaixo do texto. A descrição da foto (`alt`) conta o que aparece nela.
 - As artes grandes saem de `node ferramentas/imagens/artes.mjs <id>`; acrescente a cena do jogo novo lá.
 - O texto da imagem de link vem de `ferramentas/imagens/capa-de-link.mjs`.
-- Trocou uma imagem já publicada? **Mude o nome do arquivo**: o navegador guarda a antiga.
+- Trocou uma foto `.webp` do portal já publicada? Mantenha o nome: a marca no fim do endereço (`?v=`) muda sozinha ao montar o site, e todos veem a nova na hora. No portal, use sempre `foto`, de `site/src/jogos.ts`, e nunca o endereço escrito à mão.
+- Trocou a capa do link ou uma cena de conquista já publicada? **Mude o nome do arquivo**: elas não têm a marca, e o WhatsApp e o navegador guardam a antiga. No trailer, aumente `VERSAO` em `site/src/Trailer.tsx`.
 
 ## 10. Peso e desempenho
 

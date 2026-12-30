@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: a foto trocada muda de endereço sozinha (#347)
+- **Decisão:** o endereço de cada foto de jogo no portal termina com uma marca (`?v=`), tirada dos arquivos das fotos daquele jogo ao montar o site. Trocou uma foto, a marca do jogo muda, e o navegador busca a nova.
+- **Motivo:** o navegador guarda `/img/` por um dia. Depois da #345, o dono abriu o site e viu as fotos antigas.
+- **Consequência:** as fotos que não mudam continuam guardadas, e o site segue rápido. Substitui, na #345, a espera de até um dia. Capas de link, cenas de conquista e trailers ficam como estavam.
+
 ## 2026-12-30: imagens dos jogos refeitas, com acabamento leve (#345)
 - **Decisão:** as imagens dos 21 jogos passam por um acabamento em shader: brilho no que já é claro, contraste, cor, nitidez e cantos mais escuros. Dez jogos com capa fraca ganharam cena nova. O dono pediu imagens que chamem mais atenção, "sem exagerar", e gostou da ideia do shader.
 - **Limite:** a cena sai sempre do próprio jogo, e o acabamento é de leve. A foto não pode prometer um visual que a pessoa não encontra ao jogar.

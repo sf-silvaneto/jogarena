@@ -71,6 +71,20 @@ function coresComNome() {
   for (const [, nome, cor] of nomes) exigir(css.match(new RegExp(`${cor}(?![0-9a-f])`, 'gi')).length === 1, `site.css: use var(--${nome}) no lugar de ${cor}`);
 }
 
+// O navegador guarda /img/ por um dia: foto de jogo sem a marca no endereco, ou com a marca de outro jogo, aparece antiga para quem ja visitou.
+function marcasDasFotos() {
+  const marcas = new Map(); let fotos = 0;
+  for (const p of ['', 'progresso', '404.html', ...prontos.map(j => j.detalhes)]) {
+    const html = readFileSync(join(raiz, 'public', p, p.endsWith('.html') ? '' : 'index.html'), 'utf8');
+    for (const [, nome, marca] of html.matchAll(/\/img\/([\w-]+)\.webp(?:\?v=(\w+))?/g)) {
+      fotos++; exigir(/^[0-9a-f]{8}$/.test(marca ?? ''), `/${p}: a foto ${nome} esta sem a marca no endereco (use foto, de site/src/jogos.ts)`);
+      exigir(existsSync(join(raiz, 'public/img', `${nome}.webp`)), `/${p}: a foto ${nome} nao existe`);
+      const dono = prontos.find(j => nome.startsWith(`${j.id}-`))?.id ?? 'outras'; exigir((marcas.get(dono) ?? marca) === marca, `${dono}: duas marcas diferentes`); marcas.set(dono, marca);
+    }
+  }
+  exigir(prontos.every(j => marcas.has(j.id)) && new Set(marcas.values()).size === marcas.size, 'cada jogo precisa da propria marca nas fotos'); console.log(`ok  fotos: marca no endereco de ${fotos}`);
+}
+
 // O que o Google le (schema.org): so nas paginas certas, e igual ao que a pagina mostra.
 function dadosDoGoogle() {
   const ler = p => [...readFileSync(join(raiz, 'public', p, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -263,7 +277,7 @@ try {
     for (const dono of ['kevintngo', 'Heldeneye', 'Diffusion Studio Inc.', 'three.js authors', 'Meta Platforms']) exigir(avisos.includes(dono), `o aviso de ${dono} saiu de licencas.txt`);
     for (const j of ['defenda-o-fogo', 'drift-na-serra', 'drift-no-lago', 'resgate-no-temporal', 'desenhe-e-corra', 'samurai-saltador', 'voo-na-costa', 'axolote-na-tinta', 'bike-na-ladeira', 'rasante-na-montanha', 'manobras-na-neve', 'kart-dos-bichos', 'rali-na-chuva', 'robos-no-subsolo', 'do-lago-ao-farol', 'saltos-no-canion', 'duelo-de-dragoes', 'vida-na-ilha', 'pesca-em-alto-mar', 'moto-a-mil', 'monstro-guloso']) exigir(/<!--[^>]*Copyright[^>]*licencas\.txt/.test(ler(`public/jogar/${j}/index.html`)), `${j}: o HTML perdeu o aviso do original`);
     for (const p of ['index.html', 'sobre/index.html', 'termos/index.html']) { const h = ler('public/' + p); exigir(!h.includes('href="/licencas.txt"') && h.includes('Todos os direitos reservados') && h.includes('href="https://github.com/sf-silvaneto" target="_blank"') && !h.includes('Feito no Brasil'), `${p}: rodape sem direitos ou com o link antigo`); } }
-  album(); semToquePreso(); coresComNome(); dadosDoGoogle();
+  album(); semToquePreso(); coresComNome(); marcasDasFotos(); dadosDoGoogle();
   await Promise.race([
     Promise.all([servidor, semBanco].map(s => new Promise(ok => s.stdout.once('data', ok)))),
     new Promise((_, no) => servidor.once('exit', () => no(new Error(`o servidor nao abriu; a porta ${porta} esta em uso?`)))),
