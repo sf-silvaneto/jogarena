@@ -160,7 +160,7 @@ Aqui o jogo deixa de ser rascunho: `regra`, `ficha` e `montagem`, de `rascunho.t
 - [ ] Estrelas do dia e missões em `jogos/comum/missoes.ts`, com números tirados de partidas simuladas
 - [ ] Cadastro em `jogos/cadastro.ts`: nome, cor, categoria, metas, textos e onde funciona. O que ninguém testou de verdade fica `em-teste`
 - [ ] Página em `site/src/paginas/<Nome>.tsx`, incluída em `site/src/paginas.ts`. O rodapé não lista jogos
-- [ ] `dificuldade`, `dura` e `calmo` em `jogos/cadastro.ts`, e as dúvidas rápidas em `site/src/duvidas.ts`, com os números conferidos no código
+- [ ] `dificuldade`, `dura`, `calmo` e `palavras` (o que alguém escreveria na busca) em `jogos/cadastro.ts`, e as dúvidas rápidas em `site/src/duvidas.ts`, com os números conferidos no código
 - [ ] `paraPais` em `jogos/cadastro.ts`: uma ou duas frases sobre o que aparece no jogo, para os pais decidirem
 - [ ] Tela de carregamento: `carga.webp` e `carga-celular.webp` na pasta do jogo, e as dicas em `jogos/cadastro.ts`
 - [ ] Desafio do dia: meta e conquistas em `jogos/comum/album.ts`, oito por jogo e só uma de pontos, com a cena de cada uma em `ferramentas/imagens/cenas-conquistas.mjs`

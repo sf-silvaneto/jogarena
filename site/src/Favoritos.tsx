@@ -46,6 +46,14 @@ export function AvisoDeFavorito() {
   }, []);
   useEffect(() => { if (!aviso || parado) return; const t = setTimeout(() => setAviso(null), 6000); return () => clearTimeout(t); }, [aviso, parado]);
   const fechar = () => { parar(false); setAviso(null); };
+  const desfazer = () => { tocouAte = performance.now() + 500; if (aviso) guardarFavoritos(aviso.antes); fechar(); }, desfaz = !!aviso && aviso.fez !== 'falhou', agora = useRef(desfazer); agora.current = desfazer;
+  // No teclado, Ctrl+Z desfaz sem sair do cartão: o botão fica longe na ordem do Tab.
+  useEffect(() => {
+    if (!desfaz) return;
+    const tecla = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !(e.target as HTMLElement).matches('input,textarea')) { e.preventDefault(); agora.current(); } };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [desfaz]);
   return (
     <div className="aviso-favorito" data-fez={aviso?.fez} onPointerEnter={e => { if (e.pointerType === 'mouse') parar(true); }} onPointerLeave={() => parar(false)} onFocus={() => parar(true)} onBlur={() => parar(false)}>
       {aviso && <span className="simbolo"><Desenho /></span>}
@@ -54,7 +62,7 @@ export function AvisoDeFavorito() {
         {aviso?.fez === 'saiu' && <><strong><span translate="no">{aviso.nome}</span> saiu dos favoritos</strong> Voltou para o lugar de antes.</>}
         {aviso?.fez === 'falhou' && <><strong>Não deu para guardar</strong> Este navegador não deixa o site lembrar seus favoritos.</>}
       </p>
-      {aviso && aviso.fez !== 'falhou' && <button type="button" onClick={() => { tocouAte = performance.now() + 500; guardarFavoritos(aviso.antes); fechar(); }}>Desfazer</button>}
+      {desfaz && <button type="button" aria-keyshortcuts="Control+Z Meta+Z" onClick={desfazer}>Desfazer</button>}
     </div>
   );
 }

@@ -31,6 +31,7 @@ export const ficha: Ficha = {
   paraPais: 'É só um cesto e frutas caindo. Não tem violência nem outras pessoas.',
   sentidos: 'Tem movimento leve e som.',
   calmo: 'As folhas param de balançar', dificuldade: 'fácil', dura: '45 segundos',
+  palavras: 'fruta árvore cesto pegar',
   descricao: `Comandos e dicas de ${NOME}, jogo grátis no navegador.`,
   capaTexto: `Cena do jogo ${NOME}: um cesto embaixo de uma jabuticabeira`,
 }

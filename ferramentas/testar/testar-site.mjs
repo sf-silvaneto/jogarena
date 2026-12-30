@@ -5,7 +5,7 @@ import { comTutorialVisto } from './tutorial-visto.mjs';
 import { existsSync, readdirSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prontos, montarAlbum, muitosJogos, semProcura } from '../../site/src/jogos.ts';
+import { prontos, montarAlbum, muitosJogos, semProcura, sugestoes, tiposPara } from '../../site/src/jogos.ts';
 import { cartaDoDia, diaDeHoje } from '../../jogos/comum/album.ts';
 import { REGRAS, FICHAS, IDS } from '../../jogos/cadastro.ts';
 import { tempoMinimo } from '../../servidor/ranking.ts';
@@ -32,10 +32,18 @@ let nav;
 function album() {
   const ver = (procura, favoritos = []) => montarAlbum(prontos, favoritos, { ...semProcura, ...procura }).map(jogo => jogo.nome).join();
   exigir(ver({}) === `${FOGO},${SERRA},${LAGO},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${KART},${RALI},${ROBOS},${FAROL},${CANION},${DUELO},${ILHA},${PESCA},${MOTO},${MONSTRO}`, 'album: sem procura faltou jogo');
-  exigir(ver({ aparelho: 'celular' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${VOO},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${KART},${RALI},${ROBOS},${FAROL},${CANION},${DUELO},${ILHA},${MOTO},${MONSTRO}`, 'album: filtro de celular errado');
+  exigir(ver({ tipo: 'faceis' }) === `${TEMPORAL},${DESENHE},${AXOLOTE},${BIKE},${KART},${ILHA},${MONSTRO}`, 'album: filtro de faceis errado');
+  exigir(ver({ tipo: 'rapidos' }) === `${DESENHE},${VOO},${BIKE},${NEVE},${CANION},${MOTO},${MONSTRO}`, 'album: filtro de rapidos errado');
+  { const d = Date.parse('2026-12-30') / 86_400_000, novos = dia => montarAlbum(prontos, [], { ...semProcura, tipo: 'novos' }, false, dia).map(j => j.nome).join(); exigir(novos(d) === `${PESCA},${MOTO},${MONSTRO}` && novos(d + 60) === '' && tiposPara(prontos, d).includes('novos') && !tiposPara(prontos, d + 60).includes('novos'), 'album: filtro de novos errado'); }
+  exigir(!tiposPara(prontos, null).includes('Estratégia') && tiposPara(prontos, null).includes('Corrida'), 'album: filtro de categoria com um jogo so');
   exigir(ver({ tipo: 'leves' }) === `${FOGO},${SERRA},${TEMPORAL},${DESENHE},${SAMURAI},${AXOLOTE},${BIKE},${RASANTE},${NEVE},${KART},${RALI},${CANION},${ILHA},${MONSTRO}`, 'album: filtro de jogos leves errado');
   exigir(ver({ tipo: 'Corrida' }) === `${SERRA},${LAGO},${DESENHE},${AXOLOTE},${BIKE},${KART},${RALI},${FAROL},${CANION},${MOTO}`, 'album: categoria errada');
   exigir(ver({ busca: ' ESTRATEGIA ' }) === FOGO && ver({ busca: 'defesa' }) === FOGO, 'album: a busca nao ignora acentos ou nao olha o tipo do jogo');
+  // Palavras do dia a dia, no plural, fora de ordem, com o nivel e com uma letra errada.
+  { const carros = `${SERRA},${LAGO},${DESENHE},${KART},${RALI},${FAROL}`; for (const b of ['carro', 'carros', 'Jogos de carro', 'carrinhos']) exigir(ver({ busca: b }) === carros, `album: "${b}" achou ${ver({ busca: b })}`); }
+  exigir(ver({ busca: 'corrida moto' }) === MOTO && ver({ busca: 'moto de corrida' }) === MOTO && ver({ busca: 'luta' }) === `${ROBOS},${DUELO}` && ver({ busca: 'dragao' }) === DUELO, 'album: a busca depende da ordem ou nao conhece a palavra');
+  exigir(ver({ busca: 'fácil' }) === ver({ tipo: 'faceis' }) && ver({ tipo: 'Corrida' }).split(',').every(n => ver({ busca: 'corida' }).includes(n)), 'album: a busca nao olha o nivel ou nao perdoa uma letra');
+  exigir(sugestoes(prontos).length === 3, 'album: sem sugestao para quem nao achou nada');
   exigir(ver({ busca: 'xadrez' }) === '' && ver({ tipo: 'favoritos' }) === '', 'album: achou o que nao existe');
   exigir(ver({ tipo: 'favoritos' }, ['drift-na-serra']) === SERRA && ver({}, ['drift-na-serra']).startsWith(`${SERRA},${FOGO}`), 'album: favoritos errados');
   exigir(ver({}, ['drift-na-serra', 'voo-na-costa']).startsWith(`${VOO},${SERRA},${FOGO}`), 'album: o favorito mais novo nao vem primeiro');
@@ -77,12 +85,12 @@ function dadosDoGoogle() {
 }
 
 // Contraste de cada texto sobre cor lisa, nos dois temas (4,5 no texto comum e 3 no grande). Sobre foto, vale a cor de base do cartao.
-const contrasteRuim = () => {
+const contrasteRuim = (dentro = 'body') => {
   const cor = s => { const m = s.match(/[\d.]+/g).map(Number); return { rgb: m.slice(0, 3), a: m[3] ?? 1 }; };
   const luz = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
   const ruins = [];
   for (const d of document.querySelectorAll('details')) d.open = true;
-  for (const el of document.querySelectorAll('body *')) {
+  for (const el of document.querySelectorAll(`${dentro} *`)) {
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || !el.checkVisibility()) continue;
     let pai = el, fundo = null;
     while (pai && !fundo) { if (pai.matches('.sobre-arte')) pai = document.querySelector('.palco'); const c = cor(getComputedStyle(pai).backgroundColor); if (c.a === 1) fundo = c.rgb; pai = pai.parentElement; }
@@ -111,14 +119,17 @@ async function pagina(caminho, nome, viewport) {
     // O palco mostra um jogo por vez; a seta troca o jogo, a arte e o endereco do desafio de hoje.
     const hoje = diaDeHoje(), escolher = n => trocarPara(p, n), abre = () => p.locator('.painel .jogar').getAttribute('href');
     exigir(await p.locator('.palco h2').textContent() === FOGO && await abre() === `/jogar/defenda-o-fogo/#semente=${hoje}&direto=1`, `${onde}: o palco nao comeca no desafio de ${FOGO}`);
-    exigir(await p.locator('.outras a', { hasText: 'Jogar sem desafio' }).getAttribute('href') === '/jogar/defenda-o-fogo/#direto=1' && await p.locator('.painel .jogar').textContent() === `Jogar o desafio de ${FOGO}`, `${onde}: partida livre ou nome do botao errado`);
+    exigir(await p.locator('.outras a', { hasText: 'Jogar sem desafio' }).getAttribute('href') === '/jogar/defenda-o-fogo/#direto=1' && await p.locator('.painel .jogar').textContent() === `Jogar ${FOGO}`, `${onde}: partida livre ou nome do botao errado`);
+    const setas = new Set(), alturas = new Set();
     for (const [n, id, capa] of [[SERRA, 'drift-na-serra', 'drift-na-serra-arte'], [TEMPORAL, 'resgate-no-temporal', 'resgate-no-temporal-arte'], [DESENHE, 'desenhe-e-corra', 'desenhe-e-corra-arte'], [SAMURAI, 'samurai-saltador', 'samurai-saltador-arte'], [VOO, 'voo-na-costa', 'voo-na-costa-arte'], [AXOLOTE, 'axolote-na-tinta', 'axolote-na-tinta-arte'], [BIKE, 'bike-na-ladeira', 'bike-na-ladeira-arte'], [RASANTE, 'rasante-na-montanha', 'rasante-na-montanha-arte'], [NEVE, 'manobras-na-neve', 'manobras-na-neve-arte'], [KART, 'kart-dos-bichos', 'kart-dos-bichos-arte'], [RALI, 'rali-na-chuva', 'rali-na-chuva-arte'], [ROBOS, 'robos-no-subsolo', 'robos-no-subsolo-arte'], [FAROL, 'do-lago-ao-farol', 'do-lago-ao-farol-arte'], [CANION, 'saltos-no-canion', 'saltos-no-canion-arte'], [DUELO, 'duelo-de-dragoes', 'duelo-de-dragoes-arte'], [ILHA, 'vida-na-ilha', 'vida-na-ilha-arte'], [PESCA, 'pesca-em-alto-mar', 'pesca-em-alto-mar-arte'], [MOTO, 'moto-a-mil', 'moto-a-mil-arte'], [MONSTRO, 'monstro-guloso', 'monstro-guloso-arte'], [LAGO, 'drift-no-lago', 'drift-no-lago-arte']]) {
       await escolher(n); exigir(await p.locator('.palco h2').textContent() === n && await abre() === `/jogar/${id}/#dia=${hoje}&direto=1`, `${onde}: a seta nao levou o palco a ${n}`);
+      { const ruins = await p.evaluate(contrasteRuim, '.palco'); exigir(!ruins.length, `${onde}: pouco contraste no palco de ${n}: ${ruins.join(', ')}`); setas.add(await p.evaluate(() => Math.round(document.querySelector('.troca').getBoundingClientRect().top + scrollY))); alturas.add(await p.evaluate(() => document.querySelector('.palco').offsetHeight)); }
       await p.waitForFunction(c => { const i = document.querySelector('.palco picture img'); return i.currentSrc.includes(c) && i.complete && i.naturalWidth > 0; }, capa, { timeout: 25000, polling: 100 }).catch(async () => { throw new Error(`${onde}: a arte de ${n} nao apareceu: ${await p.evaluate(() => { const i = document.querySelector('.palco picture img'); return `${i.currentSrc} ${i.complete} ${i.naturalWidth}`; })}`); });
       if (id === 'drift-na-serra') await p.getByText('Seu recorde: 12.345 pontos').first().waitFor({ timeout: 20000 });
       if (id === 'drift-no-lago') exigir(await p.locator('.painel .botao', { hasText: `Jogar ${SERRA}` }).isVisible() === celular && await p.getByRole('button', { name: 'Copiar link para o computador' }).isVisible() === celular, `${onde}: ${LAGO} sem saida no celular`);
       if (id === 'drift-no-lago') exigir(await p.locator('.painel .jogar').isVisible() === !celular && await p.locator('.aviso-computador').isVisible() === celular && await p.locator('.palco').getByText(/ MB/).count() === 0, `${onde}: ${LAGO} oferecido no aparelho errado, ou peso fora da pagina do jogo`);
     }
+    exigir(setas.size === 1 && alturas.size === 1, `${onde}: as setas ou a altura do palco mudam de um jogo para outro: ${[...setas]} | ${[...alturas]}`);
     await escolher(FOGO);
     // A figurinha do album abre a pagina do jogo; so o botao abre a partida.
     { const alvos = await p.evaluate(() => [...document.querySelectorAll('.figurinha')].map(f => { const em = (e, y = .5) => { e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height * y)?.closest('a')?.getAttribute('href') ?? ''; }, b = f.querySelector('.botao'); return [em(f.querySelector('.arte')), em(f.querySelector('h3')), b.checkVisibility() ? em(b) : '/jogar/']; }));
@@ -152,6 +163,12 @@ async function pagina(caminho, nome, viewport) {
     { const cartao = p.locator('.figurinha', { hasText: SAMURAI }), primeiro = () => p.locator('.figurinha h3').first().textContent(), cor = () => cartao.locator('.favorito').evaluate(e => getComputedStyle(e).backgroundColor); await cartao.locator('.favorito').click();
       exigir(await cor() === 'rgb(212, 31, 76)' && await primeiro() === SAMURAI, `${onde}: o favorito do album nao ficou vermelho ou nao subiu`); const r = await p.locator('.aviso-favorito').evaluate(async e => { await Promise.all(e.getAnimations().map(a => a.finished)); const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }); exigir(r, `${onde}: o aviso do favorito saiu da tela`);
       await p.locator('.aviso-favorito button').focus(); /* com o foco, o aviso espera: sozinho, some em 6 s, menos do que uma foto demora em computador ocupado */ await p.screenshot({ path: join(fotos, `site-favorito-${await p.evaluate(() => innerWidth)}.png`) }); await p.locator('.aviso-favorito').getByRole('button', { name: 'Desfazer' }).click(); exigir(await cor() === 'rgb(255, 255, 255)' && await primeiro() !== SAMURAI && await p.locator('.aviso-favorito p').textContent() === '', `${onde}: Desfazer nao desfez o favorito`); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
+    // Favoritar um jogo do fim da lista nao leva a tela junto com ele, nem muda a contagem do palco. Ctrl+Z desfaz.
+    { const longe = p.locator('.figurinha', { hasText: DUELO }).locator('.favorito'), y = () => p.evaluate(async () => { for (let i = 0; i < 4; i++) await new Promise(f => requestAnimationFrame(f)); return Math.round(scrollY); }), conta = () => p.locator('.troca span').textContent(), n = await conta(); await longe.scrollIntoViewIfNeeded(); const antes = await y(); await longe.click(); exigir(Math.abs(await y() - antes) < 60 && await conta() === n, `${onde}: favoritar levou a tela de ${antes} para ${await y()}, ou mudou a contagem`); await p.keyboard.press('Control+z'); await p.waitForFunction(() => localStorage.getItem('jogarena.favoritos') === '', null, { timeout: 5000 }).catch(() => { throw new Error(`${onde}: Ctrl+Z nao desfaz o favorito`); }); exigir(Math.abs(await y() - antes) < 60, `${onde}: desfazer o favorito mexeu na tela`); }
+    // A procura fica guardada nesta aba, para quem abre um jogo e volta. Sem resultado, a lista sugere tres.
+    { const filtro = n => p.locator('.procurar').getByRole('button', { name: n, exact: true }), quantos = n => p.locator('.quantos', { hasText: new RegExp(`^${n} jogos?$`) }).waitFor({ timeout: 5000 }).catch(() => { throw new Error(`${onde}: a lista nao mostra ${n}`); });
+      await filtro('Fáceis').click(); await quantos(7); await p.goto(base + '/sobre/'); await p.goBack(); await quantos(7); exigir(await filtro('Fáceis').getAttribute('aria-pressed') === 'true' && await p.locator('.surpresa').count() === 0, `${onde}: voltar perdeu o filtro`);
+      await p.locator('.procurar input').fill('xadrez'); await quantos(0); exigir(await p.locator('.figurinha').count() === 3 && await p.locator('.nada').getByText('Nenhum jogo combina com “xadrez” no filtro Fáceis. Que tal um destes?').isVisible(), `${onde}: sem resultado, a lista nao sugere jogos`); await p.getByRole('button', { name: 'Ver todos os jogos' }).click(); await quantos(21); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
     // O jogo escolhido fica no endereco: recarregar volta nele, e o endereco limpo volta ao do dia.
     exigir(p.url().endsWith('/#jogo=drift-na-serra'), `${onde}: a escolha nao foi para o endereco`); await p.reload(); await p.locator('.palco h2', { hasText: SERRA }).waitFor({ timeout: 20000 });
     await p.goto(base + '/'); await p.getByText('Seu recorde: onda 7').first().waitFor({ timeout: 20000 });
@@ -167,9 +184,9 @@ async function pagina(caminho, nome, viewport) {
       const l = await ordem(), i = l.indexOf(await nome()), depois = l[(i + 1) % l.length]; await puxar(await meio('.palco h2'), -160); await p.locator('.palco h2', { hasText: depois }).waitFor({ timeout: 5000 }).catch(() => { throw new Error(`${onde}: arrastar a arte nao passa ao proximo jogo`); });
       await puxar(await meio('.palco .jogar'), 160); await p.locator('.palco h2', { hasText: l[i] }).waitFor({ timeout: 5000 }).catch(() => { throw new Error(`${onde}: arrastar a arte nao volta ao jogo anterior`); }); exigir(new URL(p.url()).pathname === '/', `${onde}: arrastar em cima do botao abriu o jogo`);
       await puxar(await meio('.palco h2'), 10, -120); exigir(await nome() === l[i], `${onde}: rolar a pagina trocou de jogo`); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
-    exigir(await p.locator('.premio-do-dia img').count() === 0 && await p.locator('.premio-do-dia .carta-virada').count() === 1 && await p.locator('.proximos').count() === 0 && !(await p.locator('.carta-do-dia').textContent()).includes(cartaDoDia(diaDeHoje()).nome) && (await p.locator('.painel .nota-do-desafio').textContent()).includes('Vale uma carta surpresa'), `${onde}: o bicho de hoje ou os proximos bichos aparecem antes de ganhar`);
-    const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), cartas: document.querySelector('.topo a[href="/cartas/"]').checkVisibility() }; });
-    exigir(topo.linhas && topo.cartas, `${onde}: o topo quebrou em duas linhas ou perdeu as cartas`);
+    exigir(await p.locator('.premio-do-dia img').count() === 0 && await p.locator('.premio-do-dia .carta-virada').count() === 1 && await p.locator('.proximos').count() === 0 && !(await p.locator('.carta-do-dia').textContent()).includes(cartaDoDia(diaDeHoje()).nome) && (await p.locator('.painel .meta').textContent()).endsWith(' e ganhe uma carta surpresa.'), `${onde}: o bicho de hoje ou os proximos bichos aparecem antes de ganhar`);
+    const topo = await p.evaluate(() => { const c = [...document.querySelectorAll('.topo > *')].filter(e => e.checkVisibility() && !e.matches('.pular')).map(e => e.getBoundingClientRect()); return { linhas: Math.max(...c.map(r => r.top)) < Math.min(...c.map(r => r.bottom)), cartas: document.querySelector('.topo a[href="/cartas/"]').checkVisibility() && document.querySelector('.topo a[href="/ranking/"]').checkVisibility(), tema: [...document.querySelectorAll('.tema')].filter(e => e.checkVisibility()).length }; });
+    exigir(topo.linhas && topo.cartas && topo.tema === 1, `${onde}: o topo quebrou em duas linhas, ou faltam as cartas, o ranking ou o botao do tema`);
   }
   if (nome in REGRAS) { // na pagina do jogo, o botao cheio e o que vale a carta; e o que so abre no computador oferece outro no celular
     const abre = REGRAS[nome].onde.celular || !celular, cheio = p.locator('.chamada .botao.ipe:visible'), dia = diaDeHoje();
@@ -180,7 +197,7 @@ async function pagina(caminho, nome, viewport) {
   const d = await p.evaluate(largura => ({
     sobra: document.documentElement.scrollWidth - largura,
     h1: document.querySelectorAll('h1').length,
-    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .outras a, .troca button, .troca a, .filtros button, .favorito, .procurar input')].filter(a => a.checkVisibility()).filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
+    baixos: [...document.querySelectorAll('header a:not(.pular), header button, footer a, .botao, .outras a, .troca button, .ver-todos, .filtros button, .surpresa button, .favorito, .procurar input')].filter(a => a.checkVisibility()).filter(a => a.getBoundingClientRect().height < 44 || (a.matches('button') && a.getBoundingClientRect().width < 44)).map(a => a.textContent),
     cortados: [...document.querySelectorAll('h1, h2, h3, p:not(.selo, .so-leitor), .selo, .botao, summary, dt, dd, figcaption, nav a, .marca')].filter(e => getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || (e.matches('.vaga') && e.scrollHeight > e.clientHeight + 1))).map(e => e.textContent),
     links: [...document.querySelectorAll('a:not([href="#conteudo"])')].map(a => a.href),
   }), viewport.width);
@@ -212,7 +229,7 @@ async function pagina(caminho, nome, viewport) {
     await p.emulateMedia({ colorScheme: tema === 'claro' ? 'dark' : 'light', reducedMotion: 'reduce' });
     await p.evaluate(t => { if (t === 'claro') localStorage.setItem('jogarena.tema', t); else localStorage.removeItem('jogarena.tema'); dispatchEvent(new StorageEvent('storage', { key: 'jogarena.tema' })); }, tema);
     await p.waitForFunction(t => document.documentElement.dataset.tema === t, tema, { timeout: 10000 });
-    const ruins = await p.evaluate(contrasteRuim);
+    const ruins = await p.evaluate(contrasteRuim, 'body');
     exigir(!ruins.length, `${onde}, tema ${tema}: pouco contraste em ${ruins.join(', ')}`);
     await p.screenshot({ path: join(fotos, `site-${nome}-${viewport.width}-${tema}.png`), fullPage: true });
   }
@@ -343,9 +360,9 @@ try {
     await v.goto(base + '/', { waitUntil: 'networkidle' }); exigir(!baixou.length, 'o trailer baixou sem ninguem pedir'); const minis = v.locator('.figurinha');
     for (let i = 0; i < 21; i++) { await minis.nth(i).hover(); if (calmo) { await v.waitForTimeout(900); exigir(await v.locator('.trailer').count() === 0, 'trailer com menos movimento'); break; } await v.locator('.trailer.rodando').waitFor({ timeout: 20000 }); exigir(await v.locator('.trailer').count() === 1 && await v.locator('.trailer').evaluate(e => e.muted && e.loop && !e.paused && e.videoWidth === 640), 'o trailer nao anda mudo'); if (aparelho) break; }
     if (!calmo && !aparelho) { exigir(new Set(baixou).size === 21, 'faltou trailer de algum jogo'); await v.screenshot({ path: join(fotos, 'site-trailer.png') }); await v.mouse.move(5, 5); await v.locator('.trailer').waitFor({ state: 'detached', timeout: 5000 });
-      const f = v.locator('.figurinha').first(); exigir(await v.locator('.figurinha .numero').count() === 0 && !/Celular|Controle/.test(await f.locator('.selos').evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.so-leitor').forEach(s => s.remove()); return c.textContent; })), 'a figurinha voltou a ter numero ou o nome dos aparelhos');
+      const f = v.locator('.figurinha.so-no-computador').first(); exigir(await v.locator('.figurinha .numero').count() === 0 && !/Computador|Controle/.test(await f.locator('.selos').evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.so-leitor').forEach(s => s.remove()); return c.textContent; })), 'a figurinha voltou a ter numero ou o nome dos aparelhos');
       exigir(await v.evaluate(() => { const l = [...document.querySelectorAll('.album .figurinha')].map(f => ({ y: Math.round(f.getBoundingClientRect().top), b: Math.round(f.querySelector('.acoes .botao').getBoundingClientRect().top) })); return l.length > 3 && l.every(a => l.every(c => a.y !== c.y || Math.abs(a.b - c.b) <= 1)); }), 'botoes do album desalinhados na mesma fileira');
-      exigir(await v.evaluate(() => document.querySelectorAll('.figurinha .arte .selos').length === document.querySelectorAll('.figurinha .arte').length && !document.querySelector('.so-icones [title]')), 'a lista perdeu os icones dos aparelhos ou voltou a descricao'); }
+      exigir(await v.evaluate(() => document.querySelectorAll('.figurinha .arte .selos').length === 2 && document.querySelectorAll('.figurinha.so-no-computador .arte .selos').length === 2 && !document.querySelector('.so-icones [title]')), 'os icones dos aparelhos aparecem fora dos jogos so de computador, ou voltou a descricao'); }
     await c.close();
   }
   // Limite de tempo: escolhido no site, para a partida; cinco minutos a mais so uma vez.
@@ -518,7 +535,13 @@ try {
       await v.setViewportSize({ width, height: 740 }); const cobre = await v.evaluate(() => { const [a, c] = [...document.querySelectorAll('.painel .botao')].map(e => e.getBoundingClientRect()); return a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom; });
       exigir(!cobre, `em ${width}px, um botao de quem venceu cobre o outro`); } }
   await v.getByText('Vença outro desafio e ganhe também a carta').waitFor(); exigir(await v.locator('.painel .jogar').getAttribute('href') === `/jogar/drift-na-serra/#dia=${dia}&direto=1` && await v.locator('.outras a', { hasText: 'Jogar sem desafio' }).getAttribute('href') === '/jogar/drift-na-serra/#direto=1', `o desafio ou a partida livre do ${SERRA} abre o endereco errado`);
-  exigir(await v.locator('.final a').getAttribute('href') === `/jogar/defenda-o-fogo/#semente=${dia}&direto=1` && await v.locator('.final a').textContent() === `Jogar o desafio de ${FOGO}`, 'o fim da pagina nao abre o proximo desafio');
+  // O fim da pagina oferece outro jogo, facil e de outro tipo, e nao o do alto.
+  exigir(await v.locator('.final a').getAttribute('href') === `/jogar/resgate-no-temporal/#dia=${dia}&direto=1` && await v.locator('.final a').textContent() === `Jogar ${TEMPORAL}`, 'o fim da pagina repete o jogo do alto ou nao abre um desafio');
+  // O aviso as criancas acompanha o convite: para quem venceu e para quem so tentou. Sem carta para ganhar, o palco nao promete.
+  { const palco = () => v.locator('.palco').textContent(), aviso = 'Peça a um responsável'; exigir((await palco()).includes(aviso), 'o convite de quem venceu perdeu o aviso as criancas');
+    const antes = await v.evaluate(() => localStorage['jogarena.album']); await v.evaluate(d => { localStorage['defenda-o-fogo.desafio'] = `${d}:2`; dispatchEvent(new Event('jogarena:guardado')); }, dia); await trocarPara(v, FOGO); await v.locator('.outras a', { hasText: 'Desafiar no WhatsApp' }).waitFor({ timeout: 20000 }); exigir((await palco()).includes(aviso) && (await palco()).includes('ganhe uma carta surpresa'), 'quem so tentou ve o convite sem o aviso as criancas');
+    await v.evaluate(d => { const a = JSON.parse(localStorage['jogarena.album']); a.hoje = { dia: d, jogos: ['drift-na-serra', 'voo-na-costa'] }; localStorage['jogarena.album'] = JSON.stringify(a); dispatchEvent(new Event('jogarena:guardado')); }, dia); await v.waitForFunction(() => !document.querySelector('.palco').textContent.includes('carta surpresa'), null, { timeout: 5000 }).catch(() => { throw new Error('o palco promete carta a quem ja ganhou as duas do dia'); });
+    await v.evaluate(a => { localStorage['jogarena.album'] = a; localStorage.removeItem('defenda-o-fogo.desafio'); dispatchEvent(new Event('jogarena:guardado')); }, antes); await trocarPara(v, SERRA); }
   exigir(await v.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a pagina de quem ja jogou passa da largura');
   const doMes = new Date(dia * 86400000).getUTCDate() === 2 ? 1 : 2, tamanho = new Date(Date.UTC(new Date(dia * 86400000).getUTCFullYear(), new Date(dia * 86400000).getUTCMonth() + 1, 0)).getUTCDate();
   await v.getByRole('link', { name: `Minhas cartas (${doMes} de ${tamanho})` }).tap(); await v.locator('.carta.ganha', { hasText: 'Fogo que não apaga' }).waitFor({ timeout: 20000 });

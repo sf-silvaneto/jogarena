@@ -7,13 +7,15 @@ import { EsperaControle } from './EsperaControle';
 import { AvisoDoSite, Presentes } from './Presentes';
 import { escolherTema, useTema } from './tema';
 
-function BotaoTema() {
+/** No celular, o topo fica para Cartas e Ranking, e este botão vai para o rodapé, com o nome escrito. */
+function BotaoTema({ noRodape }: { noRodape?: boolean }) {
   const tema = useTema();
   // Os dois desenhos vão na página e o CSS escolhe, para o ícone certo aparecer desde o começo.
   return (
-    <button type="button" className="tema" aria-label="Tema escuro" aria-pressed={tema === 'escuro'} title="Trocar entre tema claro e escuro" onClick={() => escolherTema(tema === 'escuro' ? 'claro' : 'escuro')}>
+    <button type="button" className={noRodape ? 'tema no-rodape' : 'tema'} aria-label="Tema escuro" aria-pressed={tema === 'escuro'} title="Trocar entre tema claro e escuro" onClick={() => escolherTema(tema === 'escuro' ? 'claro' : 'escuro')}>
       <svg className="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z" /></svg>
       <svg className="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" /><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9" /></svg>
+      {noRodape && 'Trocar tema'}
     </button>
   );
 }
@@ -62,7 +64,7 @@ export function Topo({ atual }: { atual?: Atual }) {
       <nav aria-label="Principal">
         <a className="so-largo so-amplo" href="/#jogos" aria-current={atual === 'jogos' ? 'page' : undefined}>Jogos</a>
         <a href="/cartas/" aria-current={atual === 'cartas' ? 'page' : undefined}>Cartas</a>
-        <a className="so-largo" href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
+        <a href="/ranking/" aria-current={atual === 'ranking' ? 'page' : undefined}>Ranking</a>
         <a className="so-largo" href="/tempo/" aria-current={atual === 'tempo' ? 'page' : undefined}>Tempo de jogo</a>
       </nav>
       <a className={`eu${tem ? ' entrou' : ''}`} href="/progresso/" title="Meu progresso" aria-label="Eu, meu progresso" aria-current={atual === 'progresso' ? 'page' : undefined}>
@@ -117,6 +119,7 @@ export function Rodape() {
       <div className="assina">
         <p><Logo /></p>
         <p>Jogos grátis em português, com um desafio novo todo dia. Escolha o seu e aperte jogar: abre direto no navegador, sem instalar nada.</p>
+        <BotaoTema noRodape />
       </div>
       <nav aria-label="Rodapé">
         {grupos.map(([titulo, links]) => (

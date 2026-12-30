@@ -2,6 +2,7 @@ import { Realce } from '../Realce';
 import type { ReactNode } from 'react';
 import { Album } from '../Album';
 import { CartaDoDia, ChamadaFinal } from '../DesafioDoDia';
+import { AvisoDeFavorito } from '../Favoritos';
 import { muitosJogos } from '../jogos';
 import { MaisJogados } from '../MaisJogados';
 import { Moldura } from '../Moldura';
@@ -30,6 +31,7 @@ export function Inicio() {
         <Palco />
         <div className="faixa vitrine">
           <Album />
+          <AvisoDeFavorito />
           <CartaDoDia />
           <RankingGeral />
           {muitosJogos && <MaisJogados />}

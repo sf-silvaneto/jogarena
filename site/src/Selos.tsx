@@ -41,6 +41,9 @@ export function Peso({ mb }: { mb: number }) {
   );
 }
 
+/** Nas listas, só no toque e só para jogo pesado: quem está no pacote de dados sabe antes de abrir. */
+export const AvisoDePeso = ({ jogo }: { jogo: JogoPronto }) => (jogo.onde.celular && jogo.peso >= PESADO ? <p className="so-toque aviso-de-peso">{jogo.peso.toLocaleString('pt-BR')} MB: prefira o Wi-Fi</p> : null);
+
 /** O que o aparelho precisa ter, igual em todas as páginas de jogo. A faixa é uma estimativa até alguém jogar no aparelho de verdade. */
 export function OQuePrecisa({ id }: { id: Jogo }) {
   const { onde, peso, medio, precisa } = prontos.find(j => j.id === id)!, mb = peso.toLocaleString('pt-BR');

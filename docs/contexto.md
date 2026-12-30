@@ -45,9 +45,9 @@ O dono já jogou Defenda o Fogo, Drift no Lago e Resgate no Temporal com control
 | Recurso | Situação | Onde está |
 | --- | --- | --- |
 | Desafio do dia, cartas e conquistas | No ar | `jogos/comum/album.ts`, `/cartas/` |
-| "Jogar o desafio" abre o desafio de hoje até a pessoa vencer; depois, o botão vira "Partida livre" | No ar | `site/src/hoje.ts`, `public/tema.js` |
+| Na página inicial, "Jogar" abre o desafio de hoje; depois de vencer, "Jogar de novo". "Jogar sem desafio" abre a partida livre | No ar | `site/src/hoje.ts`, `public/tema.js` |
 | Jogar de novo o último jogo e favoritos | No ar | `site/src/Album.tsx` |
-| Busca, categorias e aparelho no álbum | Escondidos até haver 10 jogos prontos (`JOGOS_PARA_FILTRAR`) | `site/src/Album.tsx`, `site/src/jogos.ts` |
+| Busca e filtros na lista de jogos: novos, favoritos, fáceis, rápidos, categoria e leves | No ar | `site/src/Album.tsx`, `site/src/jogos.ts` |
 | Tempo de jogo e limite por dia | No ar | `/tempo/` |
 | Tutorial em cada jogo | No ar | `jogos/tutoriais.json` |
 | Mais jogados | Conta desde 2026-12-25; a lista fica escondida até haver 10 jogos prontos | `servidor/jogadas.ts` |

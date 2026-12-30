@@ -65,7 +65,7 @@ async function controle(id, letra) {
   if (letra !== 'A') { await p.screenshot({ path: join(fotos, 'controle-ps.png') }); await p.context().close(); return; }
 
   // Palco: comeca no botao de jogar, os botoes de cima e as setas passam de jogo.
-  await apertar(13); exigir((await foco()).startsWith('Jogar o desafio'), `comecou em "${await foco()}"`);
+  await apertar(13); exigir((await foco()).startsWith('Jogar '), `comecou em "${await foco()}"`);
   const nome = () => p.locator('.palco h2').textContent(), um = await nome(); await apertar(5); await p.waitForTimeout(100); const dois = await nome(); exigir(um !== dois && (await foco()).includes(dois), `RB: de ${um} para ${dois}, foco em "${await foco()}"`); await apertar(4); await p.waitForTimeout(100); exigir(await nome() === um, 'LB nao voltou');
   await apertar(3); await p.waitForFunction(() => !!localStorage.getItem('jogarena.favoritos'));
   await irPara('.troca [data-lado="1"]'); const antes = await nome(); await apertar(0, 2); await p.waitForTimeout(400); exigir(await nome() !== antes && await foco() === 'Próximo jogo', 'a seta nao trocou o palco ou perdeu o foco');

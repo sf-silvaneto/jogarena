@@ -79,6 +79,8 @@ export interface Ficha {
   dificuldade: 'fácil' | 'médio' | 'difícil'
   /** Quanto dura uma partida do desafio do dia, em poucas palavras. */
   dura: string
+  /** O que alguém escreveria na busca para achar este jogo e que não está no nome, no gênero nem na categoria. Separadas por espaço, sem marca de outros jogos. */
+  palavras: string
   /** Página do jogo no portal: o que os buscadores mostram e o que há na imagem do link. */
   descricao: string
   capaTexto: string
@@ -90,6 +92,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'Tem monstros e combate de fantasia, sem sangue. Os clarões podem ser suavizados no menu de pausa.',
     sentidos: 'Tem clarões, câmera que treme e som.',
     calmo: 'Suaviza os clarões', dificuldade: 'médio', dura: 'Sem fim',
+    palavras: 'torres monstros castelo mapa guerra fogueira',
     descricao: `Comandos, torres e terras de ${FOGO}, jogo grátis de defesa de torre em 3D no navegador.`,
     capaTexto: `Cena do jogo ${FOGO}: torres acesas ao longo de uma estrada de pedra, à noite`,
   },
@@ -99,6 +102,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não treme, não inclina e não abre com a velocidade', dificuldade: 'médio', dura: '2 a 3 minutos',
+    palavras: 'carro carrinho drift',
     descricao: `Comandos e dicas de ${SERRA}, jogo grátis de corrida na terra em 3D no navegador.`,
     capaTexto: `Cena do jogo ${SERRA}: um carro verde derrapa em uma estrada de terra vermelha`,
   },
@@ -109,6 +113,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É uma corrida de carro sozinho, sem outras pessoas na pista. Derrapar é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     calmo: 'A câmera não inclina nas curvas', dificuldade: 'difícil', dura: '2 a 3 minutos',
+    palavras: 'carro carrinho drift',
     descricao: `Comandos e requisitos de ${LAGO}, jogo grátis de derrapagem em 3D para computador.`,
     capaTexto: `Cena do jogo ${LAGO}: um carro azul derrapa na terra, com um lago e uma montanha nevada ao fundo`,
   },
@@ -118,6 +123,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É um salvamento no mar, e ninguém se fere. Os relâmpagos são fracos e podem ser desligados no menu de pausa.',
     sentidos: 'Tem relâmpagos fracos, balanço do mar e som.',
     calmo: 'Desliga os relâmpagos e deixa o mar mais calmo', dificuldade: 'fácil', dura: '2 a 3 minutos',
+    palavras: 'barco navio chuva farol salvar pescador',
     descricao: `Comandos e dicas de ${TEMPORAL}, jogo grátis de resgate no mar em 3D no navegador.`,
     capaTexto: `Cena do jogo ${TEMPORAL}: um barco azul e vermelho em um temporal, com um farol ao fundo`,
   },
@@ -127,6 +133,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É desenho e corrida de carros. Não tem violência nem conversa com outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'fácil', dura: '2 minutos',
+    palavras: 'carro carrinho desenho desenhar',
     descricao: `Comandos e dicas de ${DESENHE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${DESENHE}: carros de corrida em uma pista à beira do mar`,
   },
@@ -136,6 +143,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'Quem cai só se molha e volta a pular. A espada corta cercas e lanternas, nunca pessoas ou bichos.',
     sentidos: 'Tem altura, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'médio', dura: '2 minutos e meio',
+    palavras: 'ninja pular espada templo',
     descricao: `Comandos, regras e dicas de ${SAMURAI}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${SAMURAI}: um samurai em um pula-pula salta entre bambus altos sobre um lago`,
   },
@@ -145,6 +153,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É um passeio de avião contra o relógio. Quem bate volta ao último aro, sem explosão nem feridos.',
     sentidos: 'Tem velocidade, câmera que inclina e som.',
     calmo: 'A câmera não inclina junto com o avião', dificuldade: 'médio', dura: '1 a 2 minutos',
+    palavras: 'avião voar piloto mar',
     descricao: `Comandos e dicas de ${VOO}, jogo grátis de avião no navegador.`,
     capaTexto: `Cena do jogo ${VOO}: um avião vermelho a caminho de um aro dourado, sobre uma baía com ponte`,
   },
@@ -154,6 +163,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'O axolote atira tinta em bichinhos de desenho, que viram um borrão colorido. Não tem sangue nem armas de verdade. As cores são fortes e se mexem o tempo todo.',
     sentidos: 'Tem cores fortes, velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'fácil', dura: 'Até a primeira batida',
+    palavras: 'bicho animal correr cores pular',
     descricao: `Comandos e dicas de ${AXOLOTE}, jogo de corrida sem fim, grátis no navegador.`,
     capaTexto: `Cena do jogo ${AXOLOTE}: um axolote corre por uma pista de tinta colorida`,
   },
@@ -163,6 +173,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'O ciclista cai, balança e volta para a rua inteiro. Não tem sangue nem outras pessoas para enfrentar. Descer escadas e telhados é só no jogo: na rua, é perigoso.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'fácil', dura: '2 minutos',
+    palavras: 'bicicleta cidade manobras',
     descricao: `Comandos e dicas de ${BIKE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${BIKE}: uma bicicleta descendo entre casas coloridas, com o mar ao fundo`,
   },
@@ -172,6 +183,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É um voo pela montanha. Quem encosta no chão volta ao ar, sem machucado. Não tem violência nem outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'médio', dura: '3 minutos',
+    palavras: 'voar planar asas aros',
     descricao: `Comandos e dicas de ${RASANTE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${RASANTE}: uma pessoa com roupa de asas voa rente à neve, na direção de aros coloridos`,
   },
@@ -181,6 +193,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É uma descida de snowboard. Quem cai se levanta e continua, sem sangue nem ferimento. Não tem outras pessoas.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'médio', dura: '1 a 2 minutos',
+    palavras: 'prancha esqui gelo montanha',
     descricao: `Comandos, dicas e recordes de ${NEVE}, jogo grátis de snowboard no navegador.`,
     capaTexto: `Cena do jogo ${NEVE}: uma pessoa de snowboard salta sobre a neve, perto de balões coloridos`,
   },
@@ -190,6 +203,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'Os bichos jogam frutas e brinquedos uns nos outros. Quem é atingido roda e volta a correr: não há armas nem machucados.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'fácil', dura: '2 a 3 minutos',
+    palavras: 'carro carrinho animal',
     descricao: `Bichos, objetos e dicas de ${KART}, corrida grátis no navegador.`,
     capaTexto: `Cena do jogo ${KART}: bichos brasileiros disputam uma curva de kart na praia`,
   },
@@ -199,6 +213,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É uma corrida contra o relógio, sem rivais e sem ninguém na estrada. O carro não quebra nem machuca: quem sai da estrada volta para ela.',
     sentidos: 'Tem velocidade, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'médio', dura: '2 a 4 minutos',
+    palavras: 'carro carrinho rally copiloto',
     descricao: `Comandos, lugares e dicas de ${RALI}, jogo de corrida grátis no navegador.`,
     capaTexto: `Cena do jogo ${RALI}: o painel de um carro de rali e uma estrada molhada no meio da mata`,
   },
@@ -208,6 +223,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É um jogo de tiro: a agente Rin atira em robôs e drones, que explodem, e ela cai quando a vida acaba. Não tem sangue nem outras pessoas.',
     sentidos: 'Tem muita ação na tela, clarões, tremor e som.',
     calmo: 'Tira o tremor da câmera', dificuldade: 'difícil', dura: 'Mais de 10 minutos',
+    palavras: 'atirar luta lutar arma',
     descricao: `Comandos e dicas de ${ROBOS}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${ROBOS}: a agente Rin atira em robôs em um corredor alagado`,
   },
@@ -217,6 +233,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É corrida em estrada, com batidas que amassam o carro e soltam fumaça. Ninguém aparece ferido, e não há conversa com outras pessoas.',
     sentidos: 'Tem velocidade, batidas com barulho forte, chuva e som.',
     calmo: 'Tira o desfoque da velocidade', dificuldade: 'médio', dura: '2 a 3 minutos',
+    palavras: 'carro carrinho estrada chuva',
     descricao: `Comandos e dicas de ${FAROL}, jogo de corrida grátis no navegador.`,
     capaTexto: `Cena do jogo ${FAROL}: um carro esportivo em uma estrada de serra à beira de um lago`,
   },
@@ -226,6 +243,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É esporte radical. Quem erra o salto cai e rola no chão, sem sangue, e volta ao último ponto. Não há conversa com outras pessoas.',
     sentidos: 'Tem altura, câmera que balança e som.',
     calmo: 'A câmera não balança', dificuldade: 'difícil', dura: '1 a 2 minutos',
+    palavras: 'bike bicicleta rampa',
     descricao: `Comandos e manobras de ${CANION}, jogo de bicicleta grátis no navegador.`,
     capaTexto: `Cena do jogo ${CANION}: um ciclista no ar, com as pedras vermelhas do cânion ao fundo`,
   },
@@ -235,6 +253,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É combate de fantasia entre dragões, com fogo, explosões e quedas, sem sangue. Os rivais são do computador, e não há conversa com outras pessoas.',
     sentidos: 'Tem clarões, câmera que treme e som.',
     calmo: 'A câmera não treme', dificuldade: 'difícil', dura: '3 minutos',
+    palavras: 'dragão luta lutar voar fogo castelo atirar',
     descricao: `Comandos e dragões de ${DUELO}, jogo grátis de combate no ar no navegador.`,
     capaTexto: `Cena do jogo ${DUELO}: um dragão soltando fogo perto de um castelo gigante`,
   },
@@ -244,6 +263,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É uma ilha tranquila, sem violência e sem outras pessoas de verdade. As moedas são só do jogo: nada custa dinheiro.',
     sentidos: 'Tem movimento leve e som.',
     calmo: 'Não muda este jogo, que é visto de cima e não balança', dificuldade: 'fácil', dura: '3 minutos',
+    palavras: 'pescar pesca peixe inseto plantar fazenda decorar calmo',
     descricao: `Comandos e dicas de ${ILHA}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${ILHA}: uma vila com casas coloridas, árvores e praia`,
   },
@@ -254,6 +274,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É uma pescaria realista: os peixes são fisgados, guardados na caixa e vendidos. As moedas são do jogo e não custam dinheiro. Não tem conversa com outras pessoas.',
     sentidos: 'Tem movimento de câmera, balanço do mar e som.',
     calmo: 'Para a cena da abertura. Na pausa, há também “Câmera mais lenta”', dificuldade: 'médio', dura: '4 minutos',
+    palavras: 'pescar peixe barco baleia calmo',
     descricao: `Comandos e dicas de ${PESCA}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${PESCA}: um píer de madeira, um barco e o mar ao entardecer`,
   },
@@ -263,6 +284,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É corrida de moto em estrada fechada. Quem cai vê a tela escurecer e volta à pista, sem sangue. Não há conversa com outras pessoas. Correr assim é só no jogo: na rua, é perigoso e proibido.',
     sentidos: 'Tem muita velocidade, câmera que balança e som.',
     calmo: 'Para a cena da abertura. Na corrida, a vista do capacete continua se mexendo', dificuldade: 'difícil', dura: '2 minutos',
+    palavras: 'motocicleta motoqueiro estrada',
     descricao: `Comandos e trechos de ${MOTO}, jogo de corrida de moto grátis no navegador.`,
     capaTexto: `Cena do jogo ${MOTO}: o painel de uma moto em uma estrada estreita, com um rival na frente`,
   },
@@ -272,6 +294,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
     paraPais: 'É um monstro de desenho que engole lanches, carros, lojas e torres de uma cidade vazia. Não tem sangue nem gente. Não tem conversa com outras pessoas.',
     sentidos: 'Tem movimento rápido, câmera que balança um pouco e som.',
     calmo: 'A câmera não treme, e somem a poeira e as migalhas', dificuldade: 'fácil', dura: '45 segundos',
+    palavras: 'comer comida hambúrguer bicho',
     descricao: `Comandos e dicas de ${MONSTRO}, jogo grátis de comer a cidade, no navegador.`,
     capaTexto: `Cena do jogo ${MONSTRO}: um monstro cor-de-rosa de boca aberta na frente de um hambúrguer`,
   },
@@ -279,7 +302,7 @@ export const FICHAS: Record<Jogo, Ficha> = {
 
 export interface Opcao { id: string; nome: string; explica?: string; ligada?: boolean; escondida?: boolean }
 export interface Montagem {
-  /** Fundo das telas, do carregamento e do palco do site. `barra` é a cor da barra do navegador, se for outra. */
+  /** Fundo das telas, do carregamento e do palco do site. Escura: o texto por cima é branco e amarelo, e o teste mede o contraste. `barra` é a cor da barra do navegador, se for outra. */
   cor: string
   barra?: string
   /** Cabeçalho da página do jogo: o que vem depois do nome no título, a descrição para buscadores e a do link compartilhado. */
@@ -597,12 +620,12 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
     },
   },
 'monstro-guloso': {
-    cor: '#27b9ff',
+    cor: '#0b4a78',
     titulo: 'coma a cidade em 45 segundos',
     busca: `${MONSTRO} é um jogo grátis de ação em 3D, direto no navegador. Coma a cidade em 45 segundos, cresça e pegue o hambúrguer que foge.`,
     link: 'Coma a cidade em 45 segundos e pegue o hambúrguer que foge. Grátis, no celular ou no computador.',
     linkTexto: 'Um monstro cor-de-rosa devorando uma cidade à beira-mar',
-    capa: { nome: MONSTRO, frase: 'Comece nos lanches e devore a cidade inteira' },
+    capa: { nome: MONSTRO, frase: 'Comece nos lanches e devore a cidade inteira', cor: '#27b9ff' },
     dicas: ['Toque onde quiser ir, ou use WASD e setas. Espaço é o impulso.', 'O impulso atravessa a rua e volta em pouco mais de 2 segundos.', 'Coma só o que é do seu tamanho: a barra mostra o que vem depois.', 'A sequência multiplica os pontos até 5 vezes: não pare de mastigar.'],
     telas: {
       texto: 'Coma a cidade em 45 segundos e cresça até pegar o hambúrguer.',

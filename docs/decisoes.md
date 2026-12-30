@@ -2,6 +2,16 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: página inicial depois da sexta crítica (#341)
+- **Decisão:** no palco, o botão diz só "Jogar" e abre o desafio, com a meta e a carta logo abaixo. O amarelo fica para a ação principal: os cartões da lista têm botão de contorno. No celular, jogo de 10 MB ou mais avisa o tamanho e pede Wi-Fi também na página inicial. O dono escolheu as três e pediu a correção dos outros achados.
+- **Setas do palco:** ficam presas a uma distância fixa do alto, e a altura do palco não muda de um jogo para outro.
+- **Lista:** saem os filtros de aparelho, que devolviam quase todos os jogos, e entram Novos, Fáceis e Rápidos. A busca aceita palavras em qualquer ordem, plural, nível e uma letra errada, e usa `palavras`, de `jogos/cadastro.ts`. Os ícones de aparelho aparecem só nos jogos de computador.
+- **Jogo já vencido:** no cartão, o botão diz "Jogar de novo" e abre o desafio, como no palco. Substitui, na lista, a "Partida livre" depois da vitória; ela continua no palco e na página do jogo.
+- **Celular:** Ranking volta ao topo, ao lado de Cartas, e o botão do tema vai para o rodapé.
+- **Convite do WhatsApp:** o aviso às crianças aparece sempre que o convite aparece, como manda a #298, e não só para quem venceu.
+- **Motivo:** a crítica deu 26 de 40. O palco funcionava bem, mas escolher outro jogo era difícil.
+- **Consequência:** a cor de cada jogo precisa ser escura, porque o teste mede o contraste nos 21 palcos. Favoritar continua levando o jogo para o começo da lista na hora (#216), mas a tela fica onde está. O trailer com as animações do aparelho desligadas continua (#199).
+
 ## 2026-12-29: do Blind Crest novo entram imagem e câmera, e não a pilotagem (#339)
 - **Decisão:** Moto a Mil recebe o desempenho, o cenário e a câmera que o original publicou em 28/12. Os pneus que escorregam e os rivais que disputam mais ficam de fora. O dono deixou a escolha com quem desenvolve.
 - **Motivo:** a câmera só muda a vista, e a corrida continua idêntica. Pneus e rivais mudariam os pontos: as metas teriam de ser refeitas, e o ranking misturaria duas regras.
