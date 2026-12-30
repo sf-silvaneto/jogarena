@@ -1,5 +1,6 @@
 // Roda na montagem: transforma cada página em HTML pronto.
 import { StrictMode } from 'react';
+import type { ComponentType } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { Avatar } from './Avatar';
 import { LimiteDeErro } from './LimiteDeErro';
@@ -31,11 +32,19 @@ const blocoDeDados = (endereco?: string) => {
   return d.length ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': d }).replace(/</g, '\\u003c')}</script>` : '';
 };
 
-export function gerar(js: string, css: string[], fontes: string[]): { arquivo: string; conteudo: string }[] {
+/** O arquivo de cada tela em site/src/paginas/, que tem o mesmo nome do que ele exporta. */
+const telas = Object.entries(import.meta.glob<Record<string, ComponentType>>('./paginas/*.tsx', { eager: true }));
+function telaDe(id: string, Componente: ComponentType): string {
+  for (const [arquivo, m] of telas) { const nome = arquivo.slice('./paginas/'.length, -'.tsx'.length); if (m[nome] === Componente) return nome; }
+  throw new Error(`a página ${id} precisa de um arquivo em site/src/paginas/ com o mesmo nome do componente`);
+}
+
+/** `partes` diz os arquivos que a tela usa: o de entrada, e o que ele importa, para o navegador pedir todos de uma vez. */
+export function gerar(partes: (tela: string) => { js: string; junto: string[]; css: string[] }, fontes: string[]): { arquivo: string; conteudo: string }[] {
   padrao.desenho = renderToStaticMarkup(<Avatar valor="" />);
-  const saida = Object.entries(paginas).map(([id, p]) => ({
-    arquivo: p.arquivo,
-    conteudo: `<!doctype html>
+  const saida = Object.entries(paginas).map(([id, p]) => {
+    const { js, junto, css } = partes(telaDe(id, p.Componente));
+    return { arquivo: p.arquivo, conteudo: `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -64,14 +73,15 @@ ${p.pessoal ? '<meta name="robots" content="noindex">\n' : ''}${p.endereco ? `<l
 <link rel="manifest" href="/app.webmanifest">
 ${fontes.map(f => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 ${css.map(c => `<link rel="stylesheet" href="/${c}">`).join('\n')}
+${junto.map(f => `<link rel="modulepreload" href="/${f}">`).join('\n')}
 <script type="module" src="/${js}"></script>
 </head>
 <body>
 <div id="raiz" data-pagina="${id}">${renderToString(<StrictMode><LimiteDeErro><p.Componente /></LimiteDeErro></StrictMode>)}</div>
 </body>
 </html>
-`,
-  }));
+` };
+  });
   for (const j of prontos) if (!Object.values(paginas).some(p => p.endereco === j.detalhes)) throw new Error(`falta a página de ${j.nome} em site/src/paginas.ts`);
   // Só o que faz sentido achar em uma busca: a tela do jogo repete a página dele, e o progresso é de cada pessoa.
   const enderecos = Object.values(paginas).flatMap(p => (p.endereco && !p.pessoal ? p.endereco : []));

@@ -18,7 +18,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [ ] Ajustar as metas do desafio nos jogos e a dificuldade de Resgate no Temporal
 - [x] Melhorias de design e acessibilidade, lote 1: inicial, página do jogo, ranking, cartas, denúncias, 404, foco e menos movimento (#325).
 - [x] Lote 2: ranking sem piscar, Meu progresso com atalhos, Privacidade e Termos no celular, letra padrão e assinatura única (#327)
-- [ ] Lote 3: um catálogo só na inicial, pacote de JavaScript por página, Moldura nas páginas de jogo e cores em tokens, a partir da análise no computador do dono
+- [x] Lote 3, primeira parte: um arquivo de JavaScript por página (#329)
+- [ ] Lote 3, o resto: um catálogo só na inicial, Moldura nas páginas de jogo e cores em tokens, a partir da análise no computador do dono
 - [x] Medir visitas e retorno (#323: só somas, por hora e por dia, no painel do dono; o retorno se vê pelos aparelhos por dia)
 
 **Jogos e ideias**
