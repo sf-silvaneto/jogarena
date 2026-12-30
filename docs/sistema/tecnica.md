@@ -66,9 +66,12 @@ React com TypeScript em `site/`, montado pelo Vite. `ferramentas/montar/construi
 | `leitura-do-controle.ts`, `Controle.tsx`, `EsperaControle.tsx` | O site pelo controle: ler e andar, o que aparece na tela e a espera por um controle, que só então baixa o resto. O botão principal de jogar leva `data-jogar`. Teste: `testar-controle.mjs` |
 | `MeuAvatar.tsx` | O avatar de quem está usando, que `public/tema.js` desenha antes de a página aparecer. Para o avatar dos outros, `Avatar.tsx` |
 | `Regras.tsx` | Desenho comum de Sobre, Contato, Denúncias, Termos e Privacidade |
-| `Palco.tsx` | O jogo em tela cheia da página inicial e as setas que o trocam |
+| `Palco.tsx` | O jogo em tela cheia da página inicial e a fila de miniaturas que o troca |
+| `Abas.tsx` | As partes da página do jogo em abas; o endereço (`#comandos`, `#ranking`) abre a certa |
+| `Fotos.tsx` | A foto grande da página do jogo e as miniaturas que a trocam |
+| `Selos.tsx` | Aparelhos, nível, duração e tamanho de cada jogo |
 | `Filtros.tsx` | Grupo de botões em que um fica escolhido: períodos, categorias, conquistas e partes do avatar |
-| `arrastar.ts` | Arrastar para passar os jogos: a arte grande passa de jogo com o dedo ou o mouse |
+| `arrastar.ts` | Arrastar para passar os jogos: a arte grande passa de jogo com o dedo ou o mouse, e a fila de miniaturas corre com o mouse |
 | `Chamada.tsx` | `MolduraDoJogo`: os avisos, o alto e o fim da página de cada jogo, com o desafio em destaque, e o que oferecer no celular quando o jogo só abre no computador |
 | `DesafioDoDia.tsx` | A carta de hoje (virada até a primeira vitória do dia) e o fim da página |
 | `Logo.tsx` | O logo desenhado |

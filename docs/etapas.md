@@ -23,6 +23,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Lote 3, terceira parte: uma moldura só para as páginas de jogo (#333)
 - [x] Lote 3, última parte: cores da marca com nome e uma peça só de filtro (#335)
 - [x] Página inicial: achados da sexta crítica de design (#341)
+- [x] Desenho novo do site, com os modelos que o dono escolheu na demonstração (#343)
 - [x] Medir visitas e retorno (#323: só somas, por hora e por dia, no painel do dono; o retorno se vê pelos aparelhos por dia)
 
 **Jogos e ideias**
