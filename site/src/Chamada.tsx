@@ -1,16 +1,16 @@
 // O alto e o fim da página de cada jogo. Os jogos e o molde usam as mesmas peças, para o botão amarelo ser sempre o que vale a carta.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Jogo } from '../../jogos/cadastro';
 import { useProntos } from './ajustes';
 import { AntesDeJogar } from './Conforto';
+import { Creditos } from './Creditos';
 import { useGuardado, useSementeDoDia } from './desafio';
 import { abrirDesafio } from './hoje';
 import { tamanhosDaArte, type JogoPronto } from './jogos';
 import { MetaEmCores } from './MetaDeHoje';
-import { Topo } from './Moldura';
-import { AvisoDoSite } from './Presentes';
+import { Avisos, Rodape, Topo } from './Moldura';
 import { Recorde } from './Recorde';
-import { Jeito, Peso, Selos } from './Selos';
+import { Jeito, ParaPais, Peso, Selos } from './Selos';
 
 /** No celular, o jogo que só abre no computador oferece um parecido e leva o endereço para o outro aparelho. */
 export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | null }) {
@@ -32,11 +32,9 @@ export function OutroCaminho({ jogo, dia }: { jogo: JogoPronto; dia: number | nu
 
 const soNoComputador = (jogo: JogoPronto) => (jogo.onde.celular ? '' : ' so-computador');
 
-export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
+function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
   const dia = useSementeDoDia(), so = soNoComputador(jogo), frases = jogo.resumo.split(/(?<=\.) /), recorde = Number(useGuardado(jogo.chaveRecorde)) || 0;
   return (
-    <>
-    <AvisoDoSite />
     <div className={`capa de-${jogo.id}`}>
       <picture>
         <source media="(orientation:portrait),(max-width:640px)" srcSet={`/img/${jogo.id}-arte-celular.webp`} />
@@ -62,11 +60,10 @@ export function CapaDoJogo({ jogo }: { jogo: JogoPronto }) {
         </div>
       </main>
     </div>
-    </>
   );
 }
 
-export function FinalDoJogo({ jogo, titulo }: { jogo: JogoPronto; titulo: string }) {
+function FinalDoJogo({ jogo, titulo }: { jogo: JogoPronto; titulo: string }) {
   const dia = useSementeDoDia(), so = soNoComputador(jogo);
   return (
     <section className="faixa final">
@@ -74,5 +71,20 @@ export function FinalDoJogo({ jogo, titulo }: { jogo: JogoPronto; titulo: string
       <a className={`botao${so}`} {...abrirDesafio(jogo, dia)}>Jogar o desafio de {jogo.nome}</a>
       {so && <p className="so-toque">{jogo.nome} só abre no computador.</p>}
     </section>
+  );
+}
+
+/** A página inteira de um jogo: os avisos, a capa com o menu e o desafio, o que é só daquele jogo, e o fim igual para todos. */
+export function MolduraDoJogo({ jogo, titulo, children }: { jogo: JogoPronto; titulo: string; children: ReactNode }) {
+  return (
+    <>
+      <Avisos />
+      <CapaDoJogo jogo={jogo} />
+      {children}
+      <FinalDoJogo jogo={jogo} titulo={titulo} />
+      <ParaPais jogo={jogo} />
+      <Creditos jogo={jogo.id as Jogo} />
+      <Rodape />
+    </>
   );
 }

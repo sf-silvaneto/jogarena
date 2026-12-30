@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { canion } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -35,9 +32,7 @@ const escolhas = [
 
 export function SaltosNoCanion() {
   return (
-    <>
-      <CapaDoJogo jogo={canion} />
-
+    <MolduraDoJogo jogo={canion} titulo="Que nota os juízes dão?">
       <Tutorial jogo="saltos-no-canion" />
 
       <ListaDeRegras id="regras" titulo="Como ganhar *pontos*" regras={regras} />
@@ -57,11 +52,6 @@ export function SaltosNoCanion() {
       </section>
 
       <RankingDoJogo jogo={canion} />
-
-      <FinalDoJogo jogo={canion} titulo="Que nota os juízes dão?" />
-      <ParaPais jogo={canion} />
-      <Creditos jogo="saltos-no-canion" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

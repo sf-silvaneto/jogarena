@@ -1,12 +1,9 @@
 // A pagina do jogo no site. Fica aqui enquanto ele esta em construcao; na fase 5, vai para site/src/paginas/NomeDoMolde.tsx
 // e ganha uma linha em site/src/paginas.ts:   moldeId: doJogo(NomeDoMolde, prontos.find(j => j.id === 'molde-id')!),
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { prontos } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 // Os números saem de jogos/molde-id/src/partida.ts. Mudou lá, mude aqui.
@@ -19,19 +16,12 @@ const regras = [
 export function NomeDoMolde() {
   const jogo = prontos.find(j => (j.id as string) === 'molde-id')!;
   return (
-    <>
-      <CapaDoJogo jogo={jogo} />
-
+    <MolduraDoJogo jogo={jogo} titulo="Quantas você apanha?">
       <Tutorial jogo={jogo.id} />
 
       <ListaDeRegras titulo="Regras" regras={regras} />
 
       <RankingDoJogo jogo={jogo} />
-
-      <FinalDoJogo jogo={jogo} titulo="Quantas você apanha?" />
-      <ParaPais jogo={jogo} />
-      <Creditos jogo={jogo.id} />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

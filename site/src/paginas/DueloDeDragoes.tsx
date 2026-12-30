@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { duelo } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -33,9 +30,7 @@ const escolhas = [
 
 export function DueloDeDragoes() {
   return (
-    <>
-      <CapaDoJogo jogo={duelo} />
-
+    <MolduraDoJogo jogo={duelo} titulo="Quem manda no céu?">
       <Tutorial jogo="duelo-de-dragoes" />
 
       <ListaDeRegras id="regras" titulo="Como ganhar *pontos*" regras={regras} />
@@ -55,11 +50,6 @@ export function DueloDeDragoes() {
       </section>
 
       <RankingDoJogo jogo={duelo} />
-
-      <FinalDoJogo jogo={duelo} titulo="Quem manda no céu?" />
-      <ParaPais jogo={duelo} />
-      <Creditos jogo="duelo-de-dragoes" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

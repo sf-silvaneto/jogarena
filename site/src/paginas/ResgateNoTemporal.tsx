@@ -1,11 +1,8 @@
 import { Realce } from '../Realce';
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { temporal } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const lugares = [
@@ -25,9 +22,7 @@ const regras = [
 
 export function ResgateNoTemporal() {
   return (
-    <>
-      <CapaDoJogo jogo={temporal} />
-
+    <MolduraDoJogo jogo={temporal} titulo="Quantos pescadores você resgata?">
       <Tutorial jogo="resgate-no-temporal" />
 
       <ListaDeRegras titulo="Regras *do resgate*" regras={regras} />
@@ -46,11 +41,6 @@ export function ResgateNoTemporal() {
       </section>
 
       <RankingDoJogo jogo={temporal} />
-
-      <FinalDoJogo jogo={temporal} titulo="Quantos pescadores você resgata?" />
-      <ParaPais jogo={temporal} />
-      <Creditos jogo="resgate-no-temporal" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

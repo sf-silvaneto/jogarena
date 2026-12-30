@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { samurai } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -27,9 +24,7 @@ const regras = [
 
 export function SamuraiSaltador() {
   return (
-    <>
-      <CapaDoJogo jogo={samurai} />
-
+    <MolduraDoJogo jogo={samurai} titulo="Até que bambu você chega?">
       <Tutorial jogo="samurai-saltador" />
 
       <ListaDeRegras titulo="Regras *do bambuzal*" regras={regras} />
@@ -48,11 +43,6 @@ export function SamuraiSaltador() {
       </section>
 
       <RankingDoJogo jogo={samurai} />
-
-      <FinalDoJogo jogo={samurai} titulo="Até que bambu você chega?" />
-      <ParaPais jogo={samurai} />
-      <Creditos jogo="samurai-saltador" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

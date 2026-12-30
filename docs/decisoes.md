@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-29: uma moldura só para as páginas de jogo (#333)
+- **Decisão:** `MolduraDoJogo` (`site/src/Chamada.tsx`) monta avisos, capa, chamada final, texto para os pais, créditos e rodapé. Cada página de jogo escreve só o que é dela. O molde dos jogos novos já usa a peça.
+- **Motivo:** as 21 páginas repetiam essa montagem à mão e ficaram sem o aviso de navegador que não guarda nada e sem os presentes, justo onde se ganham recordes e cartas.
+- **Consequência:** aviso novo entra em `Avisos` (`site/src/Moldura.tsx`) e vale no site todo. Nas páginas de jogo, os avisos ficam acima do menu, que mora dentro da capa.
+
 ## 2026-12-29: uma lista só de jogos na página inicial (#331)
 - **Decisão:** a fileira de miniaturas do palco sai. O palco troca de jogo pelas setas, pelo arrasto ou pelo controle, e leva à lista completa, "Escolha seu jogo", a única da página. Substitui a parte da #204 que mantinha os jogos nos dois lugares.
 - **Motivo:** os mesmos vinte e um jogos apareciam duas vezes, e quem usa teclado ou leitor de tela passava por todos em dobro.

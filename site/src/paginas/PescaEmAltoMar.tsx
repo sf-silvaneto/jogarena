@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { pesca } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -45,9 +42,7 @@ const peixes = [
 
 export function PescaEmAltoMar() {
   return (
-    <>
-      <CapaDoJogo jogo={pesca} />
-
+    <MolduraDoJogo jogo={pesca} titulo="Vai voltar com que peixe?">
       <Tutorial jogo="pesca-em-alto-mar" />
 
       <ListaDeRegras id="regras" titulo="Vida de *pescador*" regras={vida} />
@@ -68,11 +63,6 @@ export function PescaEmAltoMar() {
       </section>
 
       <RankingDoJogo jogo={pesca} />
-
-      <FinalDoJogo jogo={pesca} titulo="Vai voltar com que peixe?" />
-      <ParaPais jogo={pesca} />
-      <Creditos jogo="pesca-em-alto-mar" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

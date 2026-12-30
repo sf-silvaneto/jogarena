@@ -1,11 +1,8 @@
 import { Realce } from '../Realce';
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { fogo } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 import { terras } from '../terras';
 
@@ -26,9 +23,7 @@ const regras = [
 ];
 export function DefendaOFogo() {
   return (
-    <>
-      <CapaDoJogo jogo={fogo} />
-
+    <MolduraDoJogo jogo={fogo} titulo="Até que onda você segura?">
       <Tutorial jogo="defenda-o-fogo" />
 
       <section className="faixa torres">
@@ -62,11 +57,6 @@ export function DefendaOFogo() {
       </section>
 
       <RankingDoJogo jogo={fogo} />
-
-      <FinalDoJogo jogo={fogo} titulo="Até que onda você segura?" />
-      <ParaPais jogo={fogo} />
-      <Creditos jogo="defenda-o-fogo" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }

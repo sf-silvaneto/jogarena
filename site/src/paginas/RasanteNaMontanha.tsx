@@ -1,11 +1,8 @@
-import { CapaDoJogo, FinalDoJogo } from '../Chamada';
-import { Creditos } from '../Creditos';
-import { Rodape } from '../Moldura';
+import { MolduraDoJogo } from '../Chamada';
 import { rasante } from '../jogos';
 import { ListaDeRegras } from '../ListaDeRegras';
 import { RankingDoJogo } from '../Ranking';
 import { Realce } from '../Realce';
-import { ParaPais } from '../Selos';
 import { Tutorial } from '../Tutorial';
 
 const cenas = [
@@ -27,9 +24,7 @@ const regras = [
 
 export function RasanteNaMontanha() {
   return (
-    <>
-      <CapaDoJogo jogo={rasante} />
-
+    <MolduraDoJogo jogo={rasante} titulo="Desce sem encostar?">
       <Tutorial jogo="rasante-na-montanha" />
 
       <ListaDeRegras titulo="Regras *do voo*" regras={regras} />
@@ -48,11 +43,6 @@ export function RasanteNaMontanha() {
       </section>
 
       <RankingDoJogo jogo={rasante} />
-
-      <FinalDoJogo jogo={rasante} titulo="Desce sem encostar?" />
-      <ParaPais jogo={rasante} />
-      <Creditos jogo="rasante-na-montanha" />
-      <Rodape />
-    </>
+    </MolduraDoJogo>
   );
 }
