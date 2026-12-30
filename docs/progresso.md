@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-30 | #347 | Foto trocada aparece na hora para todos, sem esperar a memória do navegador |
 | 2026-12-30 | #345 | Imagens novas nos 21 jogos: capas, miniaturas, fotos da página e imagem do link. São cenas mais animadas do próprio jogo, com luz, cor e nitidez acertadas. Os jogos não mudam e o site não fica mais pesado |
 | 2026-12-30 | #343 | Desenho novo do site. A página de cada jogo vira uma vitrine: fotos grandes que trocam pela miniatura, painel com aparelhos, nível, duração e tamanho, e o resto em abas. Na inicial, o palco troca de jogo por uma fila de miniaturas que se arrasta, e mostra as mesmas informações embaixo do Jogar. Os ícones dos aparelhos voltam a todos os cartões da lista. Minhas cartas vira um calendário; Meu progresso, quadros; Tempo de jogo, um relógio; e Ranking, textos e rodapé ficam mais curtos e fáceis de ler |
 | 2026-12-30 | #341 | Página inicial mais fácil de escolher: Monstro Guloso legível, setas sempre no mesmo lugar, botão "Jogar" com a meta explicada, busca que entende "carros" e "corrida moto", filtros Novos, Fáceis e Rápidos, amarelo só no palco, Ranking no topo do celular, aviso de Wi-Fi nos jogos pesados e aviso às crianças em todo convite |

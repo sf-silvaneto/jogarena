@@ -12,12 +12,12 @@ import { useGuardado } from './desafio';
 import { Coracao } from './Favoritos';
 import { useAlbum, useFavoritosDaChegada } from './guardados';
 import { abrirDesafio, conviteDe, porNoAlto, useDesafiosDeHoje } from './hoje';
-import { emOrdem, tamanhosDaArte, type JogoPronto } from './jogos';
+import { emOrdem, foto, tamanhosDaArte, type JogoPronto } from './jogos';
 import { lerJunto, metaDoDia } from './MetaDeHoje';
 import { Recorde } from './Recorde';
 import { comMaiuscula, FichaCurta, Selos } from './Selos';
 
-const capaDe = (j: JogoPronto) => `/img/${j.id}-arte`;
+const capaDe = (j: JogoPronto) => `${j.id}-arte`;
 export const Balao = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z" /></svg>;
 
 const Tocar = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z" /></svg>;
@@ -100,7 +100,7 @@ function Fila({ elenco, jogo, trocar }: { elenco: JogoPronto[]; jogo: JogoPronto
       <div className="miniaturas-do-palco" role="group" aria-label="Trocar o jogo em destaque" ref={fila} data-rola="">
         {elenco.map(j => (
           <button key={j.id} type="button" aria-pressed={j.id === jogo.id} onClick={() => trocar(j)}>
-            <img src={`${capaDe(j)}-mini.webp`} alt="" width={320} height={180} loading="lazy" draggable={false} />
+            <img src={foto(`${capaDe(j)}-mini`)} alt="" width={320} height={180} loading="lazy" draggable={false} />
             <span translate="no">{j.nome}</span>
           </button>
         ))}
@@ -133,8 +133,8 @@ export function Palco() {
   return (
       <section className="palco" id="desafio" data-jogo={jogo.id} aria-label="Desafio do dia" ref={palco}>
         <picture>
-          <source media="(max-width:40em)" srcSet={`${capa}-celular.webp`} />
-          <img src={`${capa}.webp`} srcSet={tamanhosDaArte(capa)} sizes="100vw" alt="" width={1600} height={900} fetchPriority="high" />
+          <source media="(max-width:40em)" srcSet={foto(`${capa}-celular`)} />
+          <img src={foto(capa)} srcSet={tamanhosDaArte(capa)} sizes="100vw" alt="" width={1600} height={900} fetchPriority="high" />
         </picture>
         <p className="so-leitor" role="status">{escolhido ? `${jogo.nome} escolhido. ${metaDoDia(jogo.id as Jogo, dia)}` : ''}</p>
         <Painel key={jogo.id} jogo={jogo} dia={dia} />

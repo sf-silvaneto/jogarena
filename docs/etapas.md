@@ -25,6 +25,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Página inicial: achados da sexta crítica de design (#341)
 - [x] Desenho novo do site, com os modelos que o dono escolheu na demonstração (#343)
 - [x] Imagens melhores nos 21 jogos, com acabamento leve (#345)
+- [x] Foto trocada aparece na hora, sem esperar a memória do navegador (#347)
 - [x] Medir visitas e retorno (#323: só somas, por hora e por dia, no painel do dono; o retorno se vê pelos aparelhos por dia)
 
 **Jogos e ideias**
