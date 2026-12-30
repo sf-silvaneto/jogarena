@@ -3,7 +3,15 @@
 import { Core, type Juiz, type Mesa, type Nivel, type Tacada } from './mesa/nucleo.js';
 
 export const NIVEIS: Nivel[] = ['barfly', 'regular', 'shark'];
-export const BOLA = 100, SEGUIDA = 50, VITORIA = 500, SOBRA = 50, FALTA = 50;
+export const BOLA = 100, SEGUIDA = 50, SOBRA = 50, FALTA = 50;
+/** Ganhar de quem joga melhor vale mais. */
+export const VITORIA: Record<Nivel, number> = { barfly: 300, regular: 500, shark: 800 };
+export interface Escolha { lugar: [number, number] | null; tacada: Tacada; rng: number }
+/** Onde por a branca, se ela esta na mao, e a tacada. Mexe na mesa recebida: passe uma copia. */
+export function escolher(m: Mesa, nivel: Nivel): Escolha {
+  const lugar = m.inHand ? Core.planPlacement(m, nivel) : null; if (lugar) Core.place(m, ...lugar);
+  const { shot } = Core.plan(m, nivel); return { lugar, tacada: shot, rng: m.rng };
+}
 export type Modo = 'computador' | 'dois';
 export interface Resultado extends Juiz { ganhou: number }
 
@@ -46,13 +54,12 @@ export class Partida {
     }
     if (this.modo === 'computador' && r.win === 0) {
       this.vitorias = 1; const dele = m.groups[1];
-      this.pontos += VITORIA + SOBRA * (fim && meu ? m.balls.filter(b => b.on && Core.groupOf(b.n) === dele).length : 0);
+      this.pontos += VITORIA[this.nivel] + SOBRA * (fim && meu ? m.balls.filter(b => b.on && Core.groupOf(b.n) === dele).length : 0);
     }
     return { ...r, ganhou: this.pontos - antes };
   }
   /** A jogada do computador, ou do piloto dos testes. Pensa em uma copia, para nao mexer na mesa. */
-  pensar(nivel = this.nivel): { lugar: [number, number] | null; tacada: Tacada } {
-    const m = Core.clone(this.mesa), lugar = m.inHand ? Core.planPlacement(m, nivel) : null; if (lugar) Core.place(m, ...lugar);
-    const { shot } = Core.plan(m, nivel); this.mesa.rng = m.rng; return { lugar, tacada: shot };
-  }
+  pensar(nivel = this.nivel): Escolha { const e = escolher(Core.clone(this.mesa), nivel); this.aceitar(e); return e; }
+  /** Poe a branca no lugar escolhido e guarda onde o sorteio parou. */
+  aceitar(e: Escolha) { this.mesa.rng = e.rng; if (e.lugar) Core.place(this.mesa, ...e.lugar); }
 }

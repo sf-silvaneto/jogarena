@@ -45,8 +45,10 @@ export async function conferirAbertura(p, exigir, jogo) {
   await p.evaluate(() => { window.__saiu = ''; addEventListener('click', e => { const a = e.target.closest('a[href="/"]'); if (a) { e.preventDefault(); window.__saiu += a.id; } }, true); });
   await p.keyboard.press('Escape'); exigir(await p.evaluate(() => window.__saiu) === 'voltar', `${jogo}: o Esc nao sai da abertura: ${await p.evaluate(() => window.__saiu)}`);
 }
-export async function conferirMenu(p, pausado, exigir) {
-  exigir((await seta(p)).every(c => c === 'none'), 'a setinha do mouse aparece durante a partida');
+/** comMouse: o jogo usa o mouse na partida, e a setinha tem de ficar a vista o tempo todo. */
+export async function conferirMenu(p, pausado, exigir, comMouse = false) {
+  const setaCerta = async () => (await seta(p)).every(c => (c === 'none') !== comMouse);
+  exigir(await setaCerta(), comMouse ? 'a setinha do mouse some durante a partida' : 'a setinha do mouse aparece durante a partida');
   await p.keyboard.press('Escape'); await p.locator('#pausa').waitFor({ timeout: 5000 }).catch(() => { throw new Error('Esc nao abre o menu de pausa'); });
   let m = await lerMenu(p); exigir(await pausado() && m.ids === ORDEM && m.saida === 'Sair' && m.foco === 'continuar', 'menu de pausa diferente dos outros jogos: ' + JSON.stringify(m));
   exigir(!(await seta(p)).includes('none'), 'a setinha do mouse nao volta no menu');
@@ -56,5 +58,5 @@ export async function conferirMenu(p, pausado, exigir) {
   const pergunta = () => p.textContent('#encerrar');
   await p.evaluate(() => document.activeElement.blur()); exigir(await pergunta() === 'Encerrar mesmo?', 'perder o foco desfez a pergunta de encerrar: no iPhone, a partida nunca encerra');
   await p.focus('#continuar'); exigir(await pergunta() !== 'Encerrar mesmo?', 'ir para outro item nao desfez a pergunta de encerrar: ' + await pergunta()); await p.focus('#encerrar'); await p.keyboard.press('Enter');
-  await p.keyboard.press('Escape'); exigir(!(await pausado()) && await p.isHidden('#pausa'), 'Esc nao volta ao jogo'); exigir(await pergunta() !== 'Encerrar mesmo?', 'a pergunta de encerrar ficou para a pausa seguinte'); exigir((await seta(p)).every(c => c === 'none'), 'a setinha ficou depois do menu');
+  await p.keyboard.press('Escape'); exigir(!(await pausado()) && await p.isHidden('#pausa'), 'Esc nao volta ao jogo'); exigir(await pergunta() !== 'Encerrar mesmo?', 'a pergunta de encerrar ficou para a pausa seguinte'); exigir(await setaCerta(), 'a setinha ficou errada depois do menu');
 }

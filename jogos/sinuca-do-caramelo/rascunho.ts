@@ -1,5 +1,4 @@
 // O que vai para o cadastro da Jogarena quando o jogo ficar pronto. Enquanto isso, o jogo le daqui e nao aparece no site.
-// Troque tudo o que fala de jabuticaba: sao os textos do jogo de exemplo. As regras de cada campo estao em docs/guias/padrao-dos-jogos.md.
 // Na fase 5: `regra`, `ficha` e `montagem` vao para jogos/cadastro.ts, `tutorial` vai para jogos/tutoriais.json, `plano` vai para jogos/comum/missoes.ts, e este arquivo sai.
 import type { Ficha, Montagem, Regra } from '../cadastro.ts'
 import type { Plano } from '../comum/missoes.ts'
@@ -9,64 +8,60 @@ const NOME = 'Sinuca do Caramelo'
 
 export const regra: Regra = {
   nome: NOME,
-  // 'em-teste' ate alguem jogar assim em um aparelho de verdade. Quem falta nao funciona.
   onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' },
-  unidade: ['jabuticaba', 'jabuticabas'],
-  verbo: ['Apanhe', 'apanhou', 'Apanhei'],
-  metas: [18, 22, 26, 22],
-  passo: 1,
-  teto: 999,
+  unidade: ['ponto', 'pontos'],
+  verbo: ['Faça', 'fez', 'Fiz'],
+  metas: [500, 700, 900, 600],
+  passo: 2,
+  teto: 5000,
 }
 
-// As estrelas do desafio e as missoes da partida livre. `mede` e um feito que o jogo conta (a funcao feitos, em src/jogo.ts), ou 'pontos'.
 export const plano: Plano = {
-  craque: 34,
-  doDia: [['sequencia', 8, 'Apanhe 8 seguidas'], ['sequencia', 12, 'Apanhe 12 seguidas'], ['sequencia', 10, 'Apanhe 10 seguidas'], ['sequencia', 14, 'Apanhe 14 seguidas'], ['sequencia', 9, 'Apanhe 9 seguidas']],
-  missoes: [['pontos', 5, 'Apanhe 5 jabuticabas'], ['sequencia', 4, 'Apanhe 4 seguidas'], ['pontos', 10, 'Apanhe 10 jabuticabas'], ['sequencia', 7, 'Apanhe 7 seguidas'], ['pontos', 16, 'Apanhe 16 jabuticabas'], ['sequencia', 11, 'Apanhe 11 seguidas'], ['pontos', 22, 'Apanhe 22 jabuticabas'], ['sequencia', 16, 'Apanhe 16 seguidas'], ['pontos', 28, 'Apanhe 28 jabuticabas'], ['sequencia', 24, 'Apanhe 24 seguidas']],
+  craque: 1500,
+  doDia: [['sequencia', 2, 'Encaçape 2 seguidas'], ['bolas', 4, 'Encaçape 4 bolas suas'], ['sequencia', 3, 'Encaçape 3 seguidas'], ['bolas', 5, 'Encaçape 5 bolas suas'], ['vitoria', 1, 'Ganhe a partida']],
+  missoes: [['bolas', 1, 'Encaçape uma bola sua'], ['pontos', 200, 'Faça 200 pontos'], ['sequencia', 2, 'Encaçape 2 seguidas'], ['bolas', 3, 'Encaçape 3 bolas suas'], ['pontos', 600, 'Faça 600 pontos'], ['bolas', 5, 'Encaçape 5 bolas suas'], ['sequencia', 3, 'Encaçape 3 seguidas'], ['vitoria', 1, 'Ganhe a partida'], ['pontos', 1500, 'Faça 1.500 pontos'], ['sequencia', 5, 'Encaçape 5 seguidas']],
 }
 
 export const ficha: Ficha = {
-  categoria: 'Aventura', genero: 'Reflexo no quintal', peso: 0.1,
-  resumo: 'Leve o cesto até as jabuticabas antes que elas caiam no chão. No fim da partida, elas caem mais juntas e mais rápido. Quem não deixa cair nenhuma faz a maior sequência.',
-  paraPais: 'É só um cesto e frutas caindo. Não tem violência nem outras pessoas.',
+  categoria: 'Estratégia', genero: 'Sinuca de bola 8', peso: 0.2,
+  resumo: 'Mire, puxe o taco e encaçape as suas sete bolas antes da bola 8. Do outro lado da mesa está o Novato, o Veterano, o Craque ou um amigo. Bolas seguidas e vitória fazem mais pontos.',
+  paraPais: 'É só uma mesa de sinuca. Não tem aposta, bebida nem conversa com outras pessoas.',
   sentidos: 'Tem movimento leve e som.',
-  calmo: 'As folhas param de balançar', dificuldade: 'fácil', dura: '45 segundos',
-  palavras: 'fruta árvore cesto pegar',
+  calmo: 'O brilho das caçapas não aparece', dificuldade: 'médio', dura: '3 a 6 minutos',
+  palavras: 'sinuca bilhar snooker pool taco bola 8 mesa dois jogadores',
   descricao: `Comandos e dicas de ${NOME}, jogo grátis no navegador.`,
-  capaTexto: `Cena do jogo ${NOME}: um cesto embaixo de uma jabuticabeira`,
+  capaTexto: `Cena do jogo ${NOME}: um taco mira a bola branca em uma mesa verde`,
 }
 
 export const montagem: Montagem = {
-  cor: '#153a2b',
-  titulo: 'apanhe as jabuticabas',
-  busca: `${NOME} é um jogo grátis de reflexo, direto no navegador. Leve o cesto até as jabuticabas antes do tempo acabar.`,
-  link: 'Apanhe as jabuticabas antes que caiam no chão. Grátis, no celular ou no computador.',
-  linkTexto: 'Um cesto embaixo de uma jabuticabeira',
-  capa: { nome: NOME, frase: 'Encha o cesto e passe a marca dos amigos' },
-  dicas: ['Vá primeiro na jabuticaba mais baixa.', 'No fim da partida, as jabuticabas caem mais rápido.', 'Deixar cair uma só zera a sequência, não os pontos.', 'Fique perto do meio enquanto espera a próxima.'],
+  cor: '#12382a',
+  titulo: 'sinuca grátis no navegador',
+  busca: `${NOME} é um jogo grátis de sinuca, direto no navegador. Jogue contra o computador ou com um amigo no mesmo aparelho.`,
+  link: 'Sinuca de bola 8 contra o computador ou um amigo. Grátis, no celular ou no computador.',
+  linkTexto: 'Um taco mira a bola branca em uma mesa de sinuca verde',
+  capa: { nome: NOME, frase: 'Encaçape tudo e ganhe na bola 8' },
+  dicas: ['O círculo branco mostra onde a bola branca vai bater.', 'Força demais espalha tudo. Quase sempre, menos é melhor.', 'Bater embaixo da branca faz ela voltar.', 'A bola 8 só pode cair depois das suas sete.'],
   telas: {
-    texto: 'Leve o cesto até as jabuticabas antes que elas caiam no chão.',
-    pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
+    texto: 'Mire, puxe o taco e encaçape as suas bolas antes da 8.',
+    pe: '<div id="escolha" role="group" aria-label="Contra quem"><b>Contra quem?</b><button type="button" data-nivel="barfly">Novato</button><button type="button" data-nivel="regular">Veterano</button><button type="button" data-nivel="shark">Craque</button><button type="button" data-nivel="dois">Amigo ao lado</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
     recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
-    // Chave de liga e desliga na pausa. O `id` precisa de codigo em src/jogo.ts.
-    opcoes: [{ id: 'vento', nome: 'Vento nas folhas', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    opcoes: [{ id: 'guia', nome: 'Guia de mira longa', ligada: true }, { id: 'azul', nome: 'Pano azul', ligada: false }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
   },
 }
 
 export const tutorial: (typeof tutoriais)['resgate-no-temporal'] = {
-  resumo: 'Jabuticabas caem do pé durante 45 segundos. Leve o cesto até elas.',
-  primeira: 'Fique embaixo das jabuticabas para apanhar. Você tem 45 segundos.',
+  resumo: 'Sinuca de bola 8: derrube as suas sete bolas, lisas ou listradas, e depois a 8.',
+  primeira: 'Derrube as suas sete bolas e depois a 8. A primeira que cair diz se você fica com as lisas ou as listradas.',
   passos: [
-    ['Olhe para cima.', 'As jabuticabas saem da copa e caem em linha reta.'],
-    ['Leve o cesto.', 'Basta estar embaixo quando elas chegarem.'],
-    ['Não deixe cair.', 'Cada uma que você apanha vale 1. No chão, a sequência volta a zero.'],
-    ['Aguente o fim.', 'Nos últimos segundos elas caem mais juntas e mais rápido.'],
+    ['Mire na sua bola.', 'O círculo branco mostra onde a branca vai bater, e o risco, para onde a sua bola vai.'],
+    ['Puxe e solte.', 'Quanto mais você puxa o taco, mais forte ele bate.'],
+    ['Encaçapou? Jogue de novo.', 'Cada bola vale 100 pontos, e as seguidas valem mais.'],
+    ['A 8 é a última.', 'Se ela cair antes das suas sete, ou junto com uma falta, você perde.'],
   ],
   comandos: {
-    toque: [['Setas na tela', 'Levam o cesto para os lados'], ['Botão de pausa', 'Pausa e ajusta o som']],
-    teclado: [['← → ou A D', 'Levam o cesto para os lados'], ['P ou Esc', 'Pausa'], ['M', 'Liga ou desliga o som']],
-    controle: [['Analógico esquerdo ou direcional', 'Leva o cesto para os lados'], ['Start ou Options', 'Pausa']],
+    toque: [['Arraste na mesa', 'Mira'], ['Barra do taco, ao lado', 'Puxe para baixo e solte para bater'], ['Roda abaixo da barra', 'Mira fina'], ['Bola branca, ao lado', 'Escolhe o efeito'], ['Botão de pausa', 'Pausa e ajusta o som']],
+    teclado: [['Mouse', 'Mira. Aperte, puxe para trás e solte para bater'], ['← →', 'Mira fina. Com Shift, gira rápido'], ['Espaço', 'Segure para dar força e solte'], ['W A S D', 'Efeito, ou leva a branca quando ela está na mão'], ['P ou Esc', 'Pausa'], ['M', 'Liga ou desliga o som']],
+    controle: [['Analógico esquerdo', 'Mira'], ['Direcional', 'Mira fina'], ['A ou RT', 'Segure para dar força e solte'], ['Analógico direito', 'Efeito, ou leva a branca quando ela está na mão'], ['Start ou Options', 'Pausa']],
   },
-  // Os comandos que aparecem na primeira vez, com o nome igual ao de cima.
-  essenciais: ['Setas na tela', '← → ou A D', 'Analógico esquerdo ou direcional'],
+  essenciais: ['Arraste na mesa', 'Barra do taco, ao lado', 'Mouse', 'Analógico esquerdo', 'A ou RT'],
 }

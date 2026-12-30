@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Sinuca do Caramelo. Se o jogo usa codigo ou arte de outra pessoa, diga aqui de quem e qual a licenca. Textos completos em /licencas.txt -->
+<!-- Sinuca do Caramelo. Usa partes de 8-Ball Pool (GPTGames), de Tobias Müller, na licença MIT. Textos completos em /licencas.txt -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -8,23 +8,30 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23153a2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc933'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2321684a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23141416'/%3E%3Ccircle cx='16' cy='14' r='4.6' fill='%23fff'/%3E%3C/svg%3E">
 <script type="module" src="./src/jogo.ts"></script>
 </head>
 <body>
-<canvas id="cena" aria-label="Uma jabuticabeira carregada e um cesto embaixo"></canvas>
+<canvas id="cena" aria-label="Mesa de sinuca vista de cima"></canvas>
+<canvas id="taco" aria-hidden="true"></canvas>
 <!--CARGA-->
 
 <div id="hud" hidden>
-  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">no cesto</span></div>
-  <strong id="resta">0:45</strong>
-  <p id="recado" role="status"></p>
-  <p id="falado" role="status"></p>
+  <div class="placar vez" id="l0"><b id="n0">Você</b><span class="numero"><strong id="pontos">0</strong> <span id="rotulo">pontos</span></span><span class="grupo" id="g0"></span><div class="bolas" id="b0" aria-hidden="true"></div></div>
+  <div class="placar" id="l1"><b id="n1"></b><span class="grupo" id="g1"></span><div class="bolas" id="b1" aria-hidden="true"></div></div>
   <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
 </div>
+<div id="borda" aria-hidden="true"></div>
+<div id="falas" hidden><p id="recado" role="status"></p><p id="falado" role="status"></p></div>
 <div id="toque" hidden>
-  <b data-lado="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></b>
-  <b data-lado="1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></b>
+  <div id="forca" role="slider" aria-label="Força da tacada: puxe para baixo e solte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="forca-cheia"></i><i id="forca-taco"></i></div>
+  <div id="fina" aria-label="Mira fina: arraste para cima ou para baixo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></div>
+  <button id="efeito" type="button" aria-label="Efeito na bola branca"><canvas id="efeito-mini"></canvas></button>
+</div>
+<div id="efeito-tela" role="dialog" aria-label="Efeito na bola branca" hidden>
+  <p>Onde o taco bate</p>
+  <canvas id="efeito-bola"></canvas>
+  <div><button id="efeito-meio" type="button">No meio</button><button id="efeito-ok" type="button">Pronto</button></div>
 </div>
 
 <!--ABERTURA-->
