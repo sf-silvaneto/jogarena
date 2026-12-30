@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Vinte e um no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Vinte e dois no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas no [painel](sistema/painel.md) |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-30 | #349 | Vigésimo segundo jogo, [Sinuca do Caramelo](jogos/sinuca-do-caramelo.md): sinuca de bola 8 contra três adversários do computador ou contra um amigo no mesmo aparelho, com a mesma mesa do dia para todos |
 | 2026-12-30 | #347 | Foto trocada aparece na hora para todos, sem esperar a memória do navegador |
 | 2026-12-30 | #345 | Imagens novas nos 21 jogos: capas, miniaturas, fotos da página e imagem do link. São cenas mais animadas do próprio jogo, com luz, cor e nitidez acertadas. Os jogos não mudam e o site não fica mais pesado |
 | 2026-12-30 | #343 | Desenho novo do site. A página de cada jogo vira uma vitrine: fotos grandes que trocam pela miniatura, painel com aparelhos, nível, duração e tamanho, e o resto em abas. Na inicial, o palco troca de jogo por uma fila de miniaturas que se arrasta, e mostra as mesmas informações embaixo do Jogar. Os ícones dos aparelhos voltam a todos os cartões da lista. Minhas cartas vira um calendário; Meu progresso, quadros; Tempo de jogo, um relógio; e Ranking, textos e rodapé ficam mais curtos e fáceis de ler |

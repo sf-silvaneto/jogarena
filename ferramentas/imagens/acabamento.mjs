@@ -9,6 +9,7 @@ const DE_CADA = {
   'manobras-na-neve': { brilho: .1, contraste: .16 },
   'rali-na-chuva': { luz: 1.18, brilho: .22 },
   'robos-no-subsolo': { luz: 1.22, brilho: .45 },
+  'sinuca-do-caramelo': { luz: 1.22, brilho: .15, cantos: .08 },
 };
 const naPagina = async ([b, w, h, q, a]) => {
   const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode();

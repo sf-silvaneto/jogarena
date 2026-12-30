@@ -57,6 +57,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Pesca em Alto-Mar | No celular, só o aviso. No computador, tempo da primeira carga, fluidez em placa de vídeo simples e se a briga com o peixe está justa |
 | Moto a Mil | Tempo da primeira carga no celular, fluidez e aquecimento, e se dá para virar com o polegar esquerdo e frear com o direito |
 | Monstro Guloso | Tempo da primeira carga no celular, fluidez e aquecimento, e se tocar no chão, arrastar e o raio respondem bem |
+| Sinuca do Caramelo | Se a mira com o dedo e a barra do taco são fáceis de acertar, e se o computador pensa sem travar a tela |
 
 ## Controle
 

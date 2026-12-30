@@ -130,12 +130,14 @@ function comecar() {
   // --- tamanho e nitidez: comeca nitido, desce um degrau se pesar, sobe quando sobra folga e lembra o que o aparelho aguentou. Ver docs/guias/nitidez-no-celular.md.
   const DEGRAUS = [{ pontos: 5e6, teto: 2.5 }, { pontos: 3e6, teto: 2 }, { pontos: 1.8e6, teto: 1.5 }, { pontos: 1e6, teto: 1.25 }, { pontos: 6e5, teto: 1 }];
   const nitidez = criarNitidez({ ultimo: DEGRAUS.length - 1, aplicar: () => medir(), ler: () => ler(`${ID}.nitidez`), gravar: n => gravar(`${ID}.nitidez`, n) });
+  /** So as fotos do site aproximam (ver `foto`, nos atalhos de teste). */
+  let lente = 1;
   function medir() {
-    const l = Math.max(1, document.documentElement.clientWidth), a = Math.max(1, document.documentElement.clientHeight), d = DEGRAUS[nitidez.nivel]!, pequena = l <= 640 || a <= 480;
+    const l = Math.max(1, document.documentElement.clientWidth) * lente, a = Math.max(1, document.documentElement.clientHeight) * lente, d = DEGRAUS[nitidez.nivel]!, pequena = l <= 640 || a <= 480;
     const borda = getComputedStyle($('borda')), px = (v: string) => parseFloat(v) || 0, topo = px(borda.paddingTop) + (pequena ? 58 : 78), e = px(borda.paddingLeft), dir = px(borda.paddingRight), pe = px(borda.paddingBottom);
     // A mesa e a coluna de comandos ficam juntas, no meio. Para canhotos, a coluna vai para a esquerda.
     const coluna = pequena ? 48 : 64, vao = pequena ? 5 : 16, canhoto = document.body.classList.contains('canhoto'), larg = l - e - dir - coluna - vao;
-    const m = cena.medir(l, a, Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(d.pontos / (l * a))), { x: e + (canhoto ? coluna + vao : 0), y: topo, w: larg, h: a - topo - pe });
+    const m = cena.medir(l, a, lente > 1 ? devicePixelRatio : Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(d.pontos / (l * a))), { x: e + (canhoto ? coluna + vao : 0), y: topo, w: larg, h: a - topo - pe });
     const c = $('toque').style, h = $('hud').style, x0 = Math.max(e, m.x - (canhoto ? coluna + vao : 0)); c.left = `${canhoto ? m.x - vao - coluna : m.x + m.w + vao}px`; c.top = `${m.y}px`; c.width = `${coluna}px`; c.height = `${m.h}px`;
     const larga = Math.min(l - e - dir, Math.max(340, m.w + coluna + vao)); h.left = `${Math.min(x0, l - dir - larga)}px`; h.width = `${larga}px`; h.top = `${px(borda.paddingTop)}px`;
     // Sobrando altura (celular em pe), o recado fica entre o placar e a mesa, e nao em cima das bolas.
@@ -344,6 +346,16 @@ function comecar() {
       cena.zerar(); if (partida.acabou) terminar(); else if (fase === 'jogo') { novaVez(); painel(); }
     },
     tacar(a: number, p: number, sx = 0, sy = 0) { if (pode()) bater({ a, p, sx, sy }); },
+    /** Aproxima a mesa, com esta bola (ou este ponto da mesa) no lugar [px, py] da tela, de 0 a 1. */
+    foto(zoom: number, alvo: number | [number, number], px = .5, py = .5) {
+      lente = zoom; const b = typeof alvo === 'number' ? [partida.mesa.balls[alvo]!.x, partida.mesa.balls[alvo]!.y] as const : alvo, L = document.documentElement.clientWidth, A = document.documentElement.clientHeight;
+      medir(); const [x, y] = cena.naTela(...b), prende = (v: number, sobra: number) => limitar(v, sobra, 0);
+      for (const id of ['cena', 'taco']) Object.assign($(id).style, { right: 'auto', bottom: 'auto', width: `${L * zoom}px`, height: `${A * zoom}px`, left: `${prende(L * px - x, L - L * zoom)}px`, top: `${prende(A * py - y, A - A * zoom)}px` });
+      desenhar();
+    },
+    /** Arma a tacada sem bater, para a foto. */
+    armar(a: number, p: number) { V.aim = a; mexerNaForca(p); V.cueA = 1; desenhar(); },
+    mesa: () => partida.mesa, facil: () => Core.candidates(partida.mesa)[0],
     naTela: (n: number) => cena.naTela(partida.mesa.balls[n]!.x, partida.mesa.balls[n]!.y),
     estado: () => ({ fase, pausado, pontos: partida.pontos, vez: partida.mesa.turn, tacadas: partida.mesa.shots, pode: pode(), rolando: rolava, forca, efeito, mira: V.aim, naMao: partida.mesa.inHand, modo: partida.modo, adversario: partida.nivel, venceu: partida.vitorias, bolas: partida.mesa.balls.map(b => [Math.round(b.x), Math.round(b.y), b.on]), pensaAParte: !!pensador, toque: cmd.toque, guia, pano, nivel: nitidez.nivel }),
   } });

@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { marca, montarAviso } from './aviso-de-originais.mjs';
+import { marca, montarAviso, soDoArquivo } from './aviso-de-originais.mjs';
 
 const pasta = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'originais');
 const lista = JSON.parse(readFileSync(join(pasta, 'originais.json'), 'utf8')), modo = process.argv[2] ?? 'ver';
@@ -18,6 +18,12 @@ const rodar = (programa, args, entrada) => {
   return r.stdout;
 };
 const chave = process.env.GH_TOKEN;
+const github = async endereco => {
+  const r = await fetch(`https://api.github.com/repos/${endereco}`, { headers: { accept: 'application/vnd.github+json', ...(chave ? { authorization: `Bearer ${chave}` } : {}) }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`o GitHub respondeu ${r.status}`); return r.json();
+};
+/** O que mudou. Em repositorio com muitos jogos, `arquivo` diz qual interessa, e o resto nao avisa. */
+const novidade = async o => o.arquivo ? soDoArquivo(o, await github(`${o.repo}/commits?per_page=30&path=${encodeURIComponent(o.arquivo)}`)) : github(`${o.repo}/compare/${o.conferido}...HEAD`);
 /** Uma tarefa por versao nova, mesmo que a anterior ja tenha sido fechada. */
 function abrirTarefa(o, aviso) {
   const tarefas = JSON.parse(rodar('gh', ['issue', 'list', '--state', 'all', '--label', 'decisão do dono', '--limit', '200', '--json', 'number,body']));
@@ -37,9 +43,7 @@ for (const o of lista) {
       else { rodar('git', ['-C', destino, 'fetch', '--quiet', '--depth', '1', 'origin', 'HEAD']); rodar('git', ['-C', destino, 'checkout', '--quiet', '--detach', 'FETCH_HEAD']); }
       console.log(`ok  ${o.id}: docs/originais/codigo/${o.id}, ao lado de ${nossos}`); continue;
     }
-    const r = await fetch(`https://api.github.com/repos/${o.repo}/compare/${o.conferido}...HEAD`, { headers: { accept: 'application/vnd.github+json', ...(chave ? { authorization: `Bearer ${chave}` } : {}) }, signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`o GitHub respondeu ${r.status}`);
-    const novo = await r.json(), aviso = montarAviso(o, novo);
+    const aviso = montarAviso(o, await novidade(o));
     if (!aviso) { console.log(`ok  ${o.id} (${nossos}): nada novo desde ${o.conferido}, conferido em ${o.em}`); continue; }
     console.log(`NOVO  ${o.id} (${nossos}): ${aviso.titulo}\n\n${aviso.texto}\n`);
     if (modo === 'avisar') abrirTarefa(o, aviso);

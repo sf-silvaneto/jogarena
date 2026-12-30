@@ -2,6 +2,20 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: Sinuca do Caramelo ganha pontos e joga o desafio contra o Veterano (#349)
+- **Decisão:** cada bola vale 100, e cada seguida, 50 a mais. Ganhar vale 300, 500 ou 800, conforme o adversário, mais 50 por bola que sobrou dele; falta tira 50. No desafio do dia e no convite, o adversário é sempre o Veterano, na mesma mesa. A partida contra um amigo não conta pontos.
+- **Motivo:** o original só tinha vitória e derrota, e o ranking precisa de um número que valha igual para todos. No mesmo aparelho, dois amigos poderiam combinar os pontos.
+- **Metas:** 400, 600, 800 e 500. Em 28 partidas simuladas por nível, quem joga como o Novato chega a 600 em uma de cada três; quem joga como o Veterano, em seis de cada sete. O servidor marca como suspeito quem passa de 5.000 ou de 1.200 + 50 por segundo.
+- **Consequência:** a partida guardada para continuar depois, que o original tinha, não veio.
+
+## 2026-12-30: categoria Esporte (#349)
+- **Decisão:** a sinuca abre a categoria Esporte. O filtro só aparece no site quando houver dois jogos nela, como já é a regra.
+- **Motivo:** ela não é corrida, aventura nem estratégia, e o próximo da fila é um jogo de basquete.
+
+## 2026-12-30: original dentro de uma coleção é vigiado por arquivo (#349)
+- **Decisão:** em `originais.json`, `arquivo` diz qual arquivo do repositório interessa, e a conferência semanal só avisa quando ele muda.
+- **Motivo:** o repositório da sinuca reúne mais de cem páginas e muda quase todo dia; o aviso viria toda semana sem ter a ver com o jogo.
+
 ## 2026-12-30: a foto trocada muda de endereço sozinha (#347)
 - **Decisão:** o endereço de cada foto de jogo no portal termina com uma marca (`?v=`), tirada dos arquivos das fotos daquele jogo ao montar o site. Trocou uma foto, a marca do jogo muda, e o navegador busca a nova.
 - **Motivo:** o navegador guarda `/img/` por um dia. Depois da #345, o dono abriu o site e viu as fotos antigas.

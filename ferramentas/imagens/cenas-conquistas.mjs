@@ -14,6 +14,7 @@ import { abrirRobos, cenaDosRobos } from './correr-robos-no-subsolo.mjs';
 import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
+import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
 import { abrirDuelo, cenaDoDuelo } from './correr-duelo-de-dragoes.mjs';
 import { abrirIlha, cenaDaIlha } from './morar-vida-na-ilha.mjs';
@@ -70,6 +71,14 @@ const JOGOS = {
     const c = cena => [cenaDaMoto, cena];
     return { chegada: c({ percurso: 11, quando: 'chegando', de: 30, mais: 30 }), salto: c({ percurso: 5, quando: 'ar', de: 5, mais: 0 }), podio: c({ percurso: 4, quando: 'atras', de: 10 }), limpa: c({ percurso: 7, quando: 'deitado', de: 12 }),
       vitoria: c({ percurso: 9, quando: 'atras', de: 15, rivais: 2 }), foguete: c({ percurso: 6, quando: 'rapido', de: 12 }), ouro: c({ volta: 6 }), volta: c({ percurso: 9, de: 30 }) };
+  })() },
+  'sinuca-do-caramelo': { abrir: abrirMesa, cenas: (() => {
+    // Bolas nos lugares dados, em partes da mesa, com o taco puxado no rumo da cacapa de um canto.
+    const c = cena => [cenaDaMesa, cena], ne = -Math.PI / 4, b = [0, .82, .36], x = [.89, .22];
+    return { primeira: c({ sobram: [b, [2, ...x], [11, .8, .1], [8, .96, .46]], armar: .03, rumo: ne, lente: [3.8, [.89, .22]] }), seguidas: c({ sobram: [b, [3, ...x], [1, .945, .11], [4, .915, .165], [13, .95, .4]], armar: .03, rumo: ne, lente: [3.8, [.89, .22]] }),
+      vitoria: c({ sobram: [b, [8, ...x]], armar: .03, rumo: ne, lente: [3.8, [.89, .22]] }), sete: c({ sobram: [[0, .72, .5], [1, .84, .2], [2, .87, .3], [3, .9, .4], [4, .93, .5], [5, .9, .6], [6, .87, .7], [7, .84, .8]], armar: .03, rumo: 0, lente: [2.4, [.84, .5]] }),
+      embalo: c({ sobram: [[0, .8, .5], [1, .87, .5], [2, .9, .44], [3, .9, .56], [4, .93, .38], [5, .93, .62]], armar: .03, rumo: 0, lente: [3, [.86, .5]] }), ouro: c({ sobram: [[0, .82, .5], [1, .9, .5], [9, .925, .43], [15, .925, .57], [10, .95, .5]], armar: .03, rumo: 0, lente: [4, [.88, .5]] }),
+      limpa: c({ sobram: [b, [6, ...x], [14, .84, .12], [12, .965, .4], [10, .9, .42]], armar: .03, rumo: ne, lente: [3.8, [.89, .24]] }), craque: c({ sobram: [[0, .885, .23], [8, .945, .11]], armar: .03, rumo: ne, lente: [5.5, [.92, .16]] }) };
   })() },
   'monstro-guloso': { abrir: abrirMonstro, cenas: (() => {
     const c = cena => [cenaDoMonstro, cena];

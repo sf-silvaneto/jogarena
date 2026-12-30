@@ -4,14 +4,12 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Partida, VITORIA } from '../../jogos/sinuca-do-caramelo/src/partida.ts';
 import { diaDeHoje, desafioDe, lerValor } from '../../jogos/comum/album.ts';
-import { carregarRascunho } from '../rascunhos.mjs';
 import { erroNoMeio } from './erro-de-teste.mjs';
 import { abrirTeste, raiz } from './jogo-de-teste.mjs';
 import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 
 const ID = 'sinuca-do-caramelo';
-await carregarRascunho(ID);
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const hoje = diaDeHoje();

@@ -4,7 +4,7 @@
 export type Entrada = 'celular' | 'computador' | 'controle'
 /** Quem falta não funciona. Use 'em-teste' enquanto ninguém jogou assim em um aparelho de verdade. */
 export type Compatibilidade = Partial<Record<Entrada, 'sim' | 'em-teste'>>
-export const categorias = ['Estratégia', 'Corrida', 'Aventura'] as const
+export const categorias = ['Estratégia', 'Corrida', 'Aventura', 'Esporte'] as const
 export type Categoria = (typeof categorias)[number]
 
 export interface Regra {
@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -46,6 +46,7 @@ const regras = {
   'pesca-em-alto-mar': { nome: PESCA, onde: { computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [260, 280, 380, 270], passo: 1, teto: 9000 },
   'moto-a-mil': { nome: MOTO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [3600, 3900, 4300, 3700], passo: 2, teto: 8000 },
   'monstro-guloso': { nome: MONSTRO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [800, 1100, 900, 1000], passo: 3, teto: 8000 },
+  'sinuca-do-caramelo': { nome: SINUCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [400, 600, 800, 500], passo: 2, teto: 5000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -297,6 +298,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'comer comida hambúrguer bicho',
     descricao: `Comandos e dicas de ${MONSTRO}, jogo grátis de comer a cidade, no navegador.`,
     capaTexto: `Cena do jogo ${MONSTRO}: um monstro cor-de-rosa de boca aberta na frente de um hambúrguer`,
+  },
+  'sinuca-do-caramelo': {
+    categoria: 'Esporte', genero: 'Sinuca de bola 8', peso: 0.15, desde: '2026-12-30',
+    resumo: 'Mire, puxe o taco e encaçape as suas sete bolas antes da bola 8. Do outro lado da mesa está o Novato, o Veterano, o Craque ou um amigo. Bolas seguidas e vitória fazem mais pontos.',
+    paraPais: 'É só uma mesa de sinuca. Não tem aposta, bebida nem conversa com outras pessoas.',
+    sentidos: 'Tem movimento leve e som.',
+    calmo: 'O brilho das caçapas não aparece', dificuldade: 'médio', dura: '3 a 6 minutos',
+    palavras: 'sinuca bilhar snooker pool taco bola 8 mesa dois jogadores',
+    descricao: `Comandos e dicas de ${SINUCA}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${SINUCA}: um taco mira a bola branca em uma mesa verde`,
   },
 }
 
@@ -632,6 +643,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'musica', nome: 'Música no menu', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'sinuca-do-caramelo': {
+    cor: '#12382a',
+    titulo: 'sinuca grátis no navegador',
+    busca: `${SINUCA} é um jogo grátis de sinuca, direto no navegador. Jogue contra o computador ou com um amigo no mesmo aparelho.`,
+    link: 'Sinuca de bola 8 contra o computador ou um amigo. Grátis, no celular ou no computador.',
+    linkTexto: 'Um taco mira a bola branca em uma mesa de sinuca verde',
+    capa: { nome: SINUCA, frase: 'Encaçape tudo e ganhe na bola 8' },
+    dicas: ['O círculo branco mostra onde a bola branca vai bater.', 'Força demais espalha tudo. Quase sempre, menos é melhor.', 'Bater embaixo da branca faz ela voltar.', 'A bola 8 só pode cair depois das suas sete.'],
+    telas: {
+      texto: 'Mire, puxe o taco e encaçape as suas bolas antes da 8.',
+      pe: '<div id="escolha" role="group" aria-label="Contra quem"><b>Contra quem?</b><button type="button" data-nivel="barfly">Novato</button><button type="button" data-nivel="regular">Veterano</button><button type="button" data-nivel="shark">Craque</button><button type="button" data-nivel="dois">Amigo ao lado</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'guia', nome: 'Guia de mira longa', ligada: true }, { id: 'azul', nome: 'Pano azul', ligada: false }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
 }

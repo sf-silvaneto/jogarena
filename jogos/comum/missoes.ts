@@ -74,6 +74,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'monstro-guloso': { craque: 1600,
     doDia: [['sequencia', 20, 'Emende 20 mordidas sem parar'], ['tamanho', 4, 'Chegue ao tamanho 4'], ['hamburguer', 1, 'Pegue o hambúrguer que foge'], ['mordidas', 60, 'Coma 60 coisas na mesma partida'], ['impulsos', 5, 'Dê 5 impulsos na mesma partida'], ['sequencia', 35, 'Emende 35 mordidas sem parar']],
     missoes: [['pontos', 100, 'Faça 100 pontos'], ['mordidas', 20, 'Coma 20 coisas na mesma partida'], ['tamanho', 2, 'Cresça para o tamanho 2'], ['sequencia', 10, 'Emende 10 mordidas sem parar'], ['impulsos', 3, 'Dê 3 impulsos na mesma partida'], ['pontos', 400, 'Faça 400 pontos'], ['tamanho', 3, 'Chegue ao tamanho 3'], ['sequencia', 25, 'Emende 25 mordidas sem parar'], ['mordidas', 60, 'Coma 60 coisas na mesma partida'], ['tamanho', 4, 'Chegue ao tamanho 4'], ['pontos', 1000, 'Faça 1.000 pontos'], ['hamburguer', 1, 'Pegue o hambúrguer que foge']] },
+  'sinuca-do-caramelo': { craque: 1500,
+    doDia: [['sequencia', 2, 'Encaçape 2 seguidas'], ['bolas', 4, 'Encaçape 4 bolas suas'], ['sequencia', 3, 'Encaçape 3 seguidas'], ['bolas', 5, 'Encaçape 5 bolas suas'], ['vitoria', 1, 'Ganhe a partida']],
+    missoes: [['bolas', 1, 'Encaçape uma bola sua'], ['pontos', 200, 'Faça 200 pontos'], ['sequencia', 2, 'Encaçape 2 seguidas'], ['bolas', 3, 'Encaçape 3 bolas suas'], ['pontos', 600, 'Faça 600 pontos'], ['bolas', 5, 'Encaçape 5 bolas suas'], ['sequencia', 3, 'Encaçape 3 seguidas'], ['vitoria', 1, 'Ganhe a partida'], ['pontos', 1500, 'Faça 1.500 pontos'], ['sequencia', 5, 'Encaçape 5 seguidas']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
