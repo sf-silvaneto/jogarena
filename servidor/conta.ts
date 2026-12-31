@@ -1,7 +1,7 @@
 // Entrar com Google, para o progresso valer em todos os aparelhos. O Google confirma quem é, e pedimos só o "openid":
 // chega um número de identificação, sem nome, e-mail nem foto. Guardamos o número embaralhado.
 // A entrada do painel é outra: pede também o e-mail, só para comparar com o do dono, e não o guarda. Volta pelo mesmo endereço, que é o cadastrado no Google.
-import { juntar, limpar, type Progresso } from '../jogos/comum/progresso.ts';
+import { juntar, limpar, type Progresso, TAMANHO_MAXIMO } from '../jogos/comum/progresso.ts';
 import { lerAjustes } from './ajustes.ts';
 import type { Banco, Consulta } from './banco.ts';
 import { atender, codigoNovo, diaDeHoje, Falha, lerCorpo, limitar, responder, resumo, type Contexto } from './ranking.ts';
@@ -140,7 +140,7 @@ export const verConta = atender(fechada, async ({ request, env }, banco) => {
 
 /** Recebe o progresso do aparelho, junta com o da conta e devolve o resultado. Nunca troca um melhor por um pior. */
 export const salvarConta = atender(fechada, async ({ request, env }, banco) => {
-  const agora = Date.now(), corpo = await lerCorpo(request, 12000), s = await quem(request, banco, agora);
+  const agora = Date.now(), corpo = await lerCorpo(request, TAMANHO_MAXIMO), s = await quem(request, banco, agora);
   if (!s) throw new Falha(401, 'saiu', 'Entre de novo para salvar.');
   await limitar(banco, request, 'salvar', agora);
   const c = await banco.prepare('SELECT progresso FROM contas WHERE id = ?').bind(s.conta).first<{ progresso: string }>();

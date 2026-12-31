@@ -665,6 +665,32 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ----------------------------------------
+
+Pingue-Pongue Relâmpago é uma versão modificada de Hyper Ping Pong (https://github.com/danjitosaka/hyper-ping-pong): foi traduzido para o português e ganhou desafio do dia, ranking, conquistas, controle e telas, e o adversário passou a poder errar. A arena, a mesa, a física, as raquetes e os sons vêm do original.
+
+MIT License
+
+Copyright (c) 2026 Danji Tosaka
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------
 Robôs no Subsolo é uma versão modificada de Hollowcore (https://github.com/kevintngo/hollowcore): ganhou desafio do dia, ranking, conquistas, missões, telas em português e ajustes para celular. Os andares, os robôs, as armas, as imagens, a música e os sons vêm do original.
 
 Partes do desenho da imagem são adaptadas destes trabalhos, também na licença MIT:

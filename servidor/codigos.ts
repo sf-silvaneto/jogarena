@@ -1,5 +1,5 @@
 // Código curto para levar o progresso a outro aparelho, sem conta. Vale por um dia e uma vez só: quem abre leva, e ele some do banco.
-import { limpar, vazio, type Progresso } from '../jogos/comum/progresso.ts';
+import { limpar, vazio, type Progresso, TAMANHO_MAXIMO } from '../jogos/comum/progresso.ts';
 import { lerMundo, MAIOR_NO_SERVIDOR, type MundoLido } from '../jogos/comum/mundos.ts';
 import { atender, Falha, lerCorpo, limitar, responder } from './ranking.ts';
 
@@ -17,7 +17,7 @@ function sortear(): string {
 const arrumar = (v: unknown) => (typeof v === 'string' ? v.toUpperCase().replace(/[\s-]/g, '') : '');
 
 export const criarCodigo = atender({ ligado: false } satisfies RespostaCodigo, async ({ request }, banco) => {
-  const agora = Date.now(), corpo = await lerCorpo(request, 12000 + MAIOR_NO_SERVIDOR * 4), progresso = limpar(corpo.progresso);
+  const agora = Date.now(), corpo = await lerCorpo(request, TAMANHO_MAXIMO + MAIOR_NO_SERVIDOR * 4), progresso = limpar(corpo.progresso);
   const mundos = (Array.isArray(corpo.mundos) ? corpo.mundos.slice(0, 2) : []).map(t => (typeof t === 'string' && t.length <= MAIOR_NO_SERVIDOR ? lerMundo(t) : null)).filter((m): m is MundoLido => !!m);
   if (vazio(progresso) && !mundos.length) throw new Falha(400, 'vazio', 'Ainda não há progresso para levar.');
   await limitar(banco, request, 'criarCodigo', agora);

@@ -107,9 +107,11 @@ export function paraCodigo(p: Progresso): string {
   return c + prova(c)
 }
 /** Aceita o código ou o link inteiro. Nulo quando está incompleto ou não é da Jogarena. */
+/** O maior código ou envio de progresso aceito. Cresce com o número de cartas: com 29 jogos, o de quem tem todas já passa de 12 mil. */
+export const TAMANHO_MAXIMO = 24_000
 export function deCodigo(texto: string): Progresso | null {
   const s = (/codigo=([\w-]+)/.exec(texto)?.[1] ?? texto).replace(/\s+/g, ''), c = s.slice(0, -4)
-  if (s.length > 12000 || !/^[\w-]{8,}$/.test(s) || prova(c) !== s.slice(-4)) return null
+  if (s.length > TAMANHO_MAXIMO || !/^[\w-]{8,}$/.test(s) || prova(c) !== s.slice(-4)) return null
   try {
     const t = atob(c.replace(/-/g, '+').replace(/_/g, '/')).split('|'), partes = (i: number) => (t[i] ?? '').split(',').filter(Boolean), pares = (i: number) => partes(i).map(x => x.split('.'))
     if (t[0] !== '1') return null

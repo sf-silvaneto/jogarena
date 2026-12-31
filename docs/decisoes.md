@@ -2,6 +2,16 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Pingue-Pongue Relâmpago, a partir de Hyper Ping Pong (#367)
+
+- **Decisão:** manter a arena, a mesa, a física, as raquetes, o telão, os quatro adversários, as três velocidades, as três câmeras e os sons, em português e com as telas da Jogarena.
+- **Adversário:** no original ele alcançava quase toda bola, e um set não terminava. Agora uma jogada forte, cruzada ou um rali comprido podem deixá-lo curto. No rali sem fim ele continua sem errar.
+- **Partida:** um set até 11 vale o ranking. Melhor de 5 e rali sem fim ficam como opções fora dele.
+- **Entrada:** o adversário inicial é o iniciante; desafio do dia e convite usam sempre um set, no iniciante, na velocidade normal.
+- **Progresso:** o código de quem tem todas as cartas passou de 12 mil caracteres com o 29º jogo; o limite subiu para 24 mil (`TAMANHO_MAXIMO`, em `jogos/comum/progresso.ts`).
+- **Saiu:** o modo de gravação de propaganda, o mouse travado e o nome da federação.
+- **Nome:** escolhido por nós. Fica a conferência no INPI.
+
 ## 2026-12-31: Pedra no Rio, a partir de Skip It (#363)
 
 - **Decisão:** manter o rio, o personagem, a física, as 16 pedras e os sons do original, em português e com as telas da Jogarena.

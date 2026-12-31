@@ -18,6 +18,7 @@ import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
 import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
 import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
+import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -108,6 +109,16 @@ const JOGOS = {
     voando: { pista: 1, ate: .8, pulo: .3 },
     rei: { podio: true, bicho: 2 },
   }).map(([k, c]) => [k, [cenaDaCorrida, c]])) },
+  'pingue-pongue-relampago': { abrir: abrirPingue, cenas: Object.fromEntries(Object.entries({
+    primeira: { tipo: 'saque', camera: 'FP' },
+    cortada: { tipo: 'cortada', vez: 1, seg: .05 },
+    troca: { tipo: 'rali', vez: 4, seg: .15, camera: 'DYNAMIC' },
+    set: { tipo: 'volta', seg: 4 },
+    cortador: { tipo: 'cortada', vez: 3, seg: .1, camera: 'FP', nivel: 'PRO' },
+    lavada: { tipo: 'volta', seg: 11 },
+    interminavel: { tipo: 'rali', vez: 9, seg: .4 },
+    rei: { tipo: 'cortada', vez: 4, seg: .09, camera: 'DYNAMIC', nivel: 'HYPER' },
+  }).map(([k, c]) => [k, [cenaDoPingue, c]])) },
   'pedra-no-rio': { abrir: abrirPedra, cenas: Object.fromEntries(Object.entries({
     primeira: { tipo: 'voo', seg: .45, pedra: 4 },
     giro: { tipo: 'mira', pedra: 7 },

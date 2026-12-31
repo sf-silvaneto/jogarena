@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, kart, rali, robos, farol, canion, duelo, ilha, pesca, moto, monstro, sinuca, basquete, golfe, trinca, pula, skate, pedraNoRio, type JogoPronto } from './jogos';
+import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, kart, rali, robos, farol, canion, duelo, ilha, pesca, moto, monstro, sinuca, basquete, golfe, trinca, pula, skate, pedraNoRio, pingue, type JogoPronto } from './jogos';
 import { DefendaOFogo } from './paginas/DefendaOFogo';
 import { Cartas } from './paginas/Cartas';
 import { DesenheECorra } from './paginas/DesenheECorra';
@@ -26,6 +26,7 @@ import { TrincaDoToto } from './paginas/TrincaDoToto';
 import { PulaPulaNasNuvens } from './paginas/PulaPulaNasNuvens';
 import { SkateNoExpediente } from './paginas/SkateNoExpediente';
 import { PedraNoRio } from './paginas/PedraNoRio';
+import { PinguePongueRelampago } from './paginas/PinguePongueRelampago';
 import { DriftNoLago } from './paginas/DriftNoLago';
 import { Contato } from './paginas/Contato';
 import { Denuncias } from './paginas/Denuncias';
@@ -97,6 +98,7 @@ export const paginas: Record<string, Pagina> = {
   pula: doJogo(PulaPulaNasNuvens, pula),
   skate: doJogo(SkateNoExpediente, skate),
   pedraNoRio: doJogo(PedraNoRio, pedraNoRio),
+  pingue: doJogo(PinguePongueRelampago, pingue),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

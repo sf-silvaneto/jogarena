@@ -95,6 +95,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'pedra-no-rio': { craque: 90,
     doDia: [['melhor', 15, 'Faça 15 quiques em um arremesso'], ['perfeitos', 2, 'Dê o giro perfeito 2 vezes'], ['melhor', 18, 'Faça 18 quiques em um arremesso'], ['perfeitos', 3, 'Dê o giro perfeito 3 vezes'], ['menor', 10, 'Faça 10 quiques ou mais em todos']],
     missoes: [['pontos', 25, 'Faça 25 quiques'], ['melhor', 10, 'Faça 10 quiques em um arremesso'], ['perfeitos', 1, 'Dê o giro perfeito uma vez'], ['pontos', 45, 'Faça 45 quiques'], ['melhor', 15, 'Faça 15 quiques em um arremesso'], ['perfeitos', 3, 'Dê o giro perfeito 3 vezes'], ['pontos', 65, 'Faça 65 quiques'], ['menor', 10, 'Faça 10 quiques ou mais em todos'], ['pontos', 80, 'Faça 80 quiques'], ['melhor', 22, 'Faça 22 quiques em um arremesso']] },
+  'pingue-pongue-relampago': { craque: 2200,
+    doDia: [['rali', 8, 'Faça um rali de 8 rebatidas'], ['feitos', 7, 'Marque 7 pontos'], ['cortadas', 2, 'Dê 2 cortadas'], ['vitorias', 1, 'Vença a partida'], ['rali', 12, 'Faça um rali de 12 rebatidas']],
+    missoes: [['feitos', 3, 'Marque 3 pontos'], ['rali', 6, 'Faça um rali de 6 rebatidas'], ['cortadas', 1, 'Dê uma cortada'], ['feitos', 8, 'Marque 8 pontos'], ['vitorias', 1, 'Vença uma partida'], ['rali', 12, 'Faça um rali de 12 rebatidas'], ['pontos', 2000, 'Faça 2.000 pontos'], ['cortadas', 4, 'Dê 4 cortadas'], ['rali', 20, 'Faça um rali de 20 rebatidas'], ['pontos', 4000, 'Faça 4.000 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

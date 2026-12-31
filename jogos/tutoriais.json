@@ -1035,5 +1035,91 @@
       "Analógico ou direcional",
       "A ou ✕"
     ]
+  },
+  "pingue-pongue-relampago": {
+    "resumo": "Tênis de mesa contra o computador. Quem fizer 11 pontos, com 2 de vantagem, vence o set.",
+    "primeira": "Leve a raquete até a bola. Um movimento rápido na rebatida vira cortada.",
+    "passos": [
+      [
+        "Saque.",
+        "Toque ou clique na mesa para colocar a bola em jogo."
+      ],
+      [
+        "Siga a bola.",
+        "A raquete vai junto com o dedo ou o mouse."
+      ],
+      [
+        "Dê efeito.",
+        "Mova rápido para os lados ou para cima na hora de rebater."
+      ],
+      [
+        "Faça 11.",
+        "O saque troca a cada dois pontos. Vence quem abrir 2 de vantagem."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Arrastar o dedo",
+          "Leva a raquete"
+        ],
+        [
+          "Tocar na mesa",
+          "Saca"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "Mouse",
+          "Leva a raquete e o clique saca"
+        ],
+        [
+          "← ↑ → ↓ ou W A S D",
+          "Levam a raquete"
+        ],
+        [
+          "Espaço",
+          "Saca"
+        ],
+        [
+          "C",
+          "Troca a câmera"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Analógico esquerdo",
+          "Leva a raquete"
+        ],
+        [
+          "A ou ✕",
+          "Saca"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Arrastar o dedo",
+      "Tocar na mesa",
+      "Mouse",
+      "Espaço",
+      "Analógico esquerdo",
+      "A ou ✕"
+    ]
   }
 }
