@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -53,6 +53,7 @@ const regras = {
   'pula-pula-nas-nuvens': { nome: PULA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1900, 2100, 2300, 2100], passo: 2, teto: 4000 },
   'skate-no-expediente': { nome: SKATE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [6000, 7000, 8000, 7000], passo: 1, teto: 200000 },
   'pedra-no-rio': { nome: PEDRA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['quique', 'quiques'], verbo: ['Faça', 'fez', 'Fiz'], metas: [55, 65, 75, 60], passo: 1, teto: 200 },
+  'pingue-pongue-relampago': { nome: PINGUE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [600, 700, 800, 700], passo: 1, teto: 100000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -374,6 +375,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'pedra rio água quicar lago arremesso',
     descricao: `Comandos e dicas de ${PEDRA}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${PEDRA}: um dinossauro na margem atirando uma pedra no rio ao pôr do sol`,
+  },
+  'pingue-pongue-relampago': {
+    categoria: 'Esporte', genero: 'Tênis de mesa em 3D', peso: 0.4, desde: '2026-12-31',
+    resumo: 'Leve a raquete com o mouse ou o dedo e rebata. Um movimento rápido vira cortada, para cima dá efeito e para o lado faz a bola curvar. São quatro adversários, do iniciante ao relâmpago.',
+    paraPais: 'É um jogo de tênis de mesa contra o computador. Não tem violência nem outras pessoas.',
+    sentidos: 'Tem movimento de câmera, um leve tremor nas cortadas e som.',
+    calmo: 'A câmera não treme nem gira', dificuldade: 'médio', dura: '3 minutos',
+    palavras: 'ping pong tênis de mesa raquete esporte',
+    descricao: `Comandos e dicas de ${PINGUE}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${PINGUE}: uma mesa de pingue-pongue iluminada em um ginásio, com duas raquetes`,
   },
 }
 
@@ -813,6 +824,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
     telas: {
       texto: 'Faça a pedra quicar no rio. São cinco arremessos.',
       pe: '<div id="escolha"><button type="button" id="trocar-pedra">Trocar pedra</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'pingue-pongue-relampago': {
+    cor: '#0b1f3a',
+    titulo: 'pingue-pongue em 3D contra o computador',
+    busca: `${PINGUE} é um jogo grátis de tênis de mesa em 3D, direto no navegador. Dê efeito, corte e vença o computador em quatro níveis.`,
+    link: 'Dê efeito, corte e vença o computador no pingue-pongue. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma mesa de pingue-pongue iluminada',
+    capa: { nome: PINGUE, frase: 'Quantos pontos você faz em um set?' },
+    dicas: ['Mova a raquete rápido na hora de rebater para a bola sair mais forte.', 'Suba a raquete para a bola cair mais cedo; desça para ela flutuar.', 'O anel azul na mesa mostra onde a bola vai quicar.', 'Adversário mais forte e bola mais rápida valem mais pontos.'],
+    telas: {
+      texto: 'Rebata, dê efeito e corte. Quem fizer 11 pontos vence.',
+      pe: '<div id="escolha"><button type="button" id="op-nivel"></button><button type="button" id="op-velocidade"></button><button type="button" id="op-modo"></button><button type="button" id="op-camera"></button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },

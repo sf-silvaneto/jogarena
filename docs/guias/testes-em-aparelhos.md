@@ -64,6 +64,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Pula-Pula nas Nuvens | Se dá para andar com um polegar e pular com o outro, e se o pulo duplo sai no tempo |
 | Skate no Expediente | Se o gesto do dedo direito (puxar e soltar) sai, se o jogo fica fluido e se o celular esquenta |
 | Pedra no Rio | Se segurar o botão de lançar não abre menu do navegador nem trava, e se os quiques vibram |
+| Pingue-Pongue Relâmpago | Se arrastar o dedo leva a raquete sem rolar a página, se dá para dar cortada com o dedo e se os quadros se mantêm |
 
 ## Controle
 

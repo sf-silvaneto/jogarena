@@ -32,6 +32,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Pula-Pula nas Nuvens](../jogos/pula-pula-nas-nuvens.md) | [Bounce Buds](bounce-buds.md) | `8ba16c9` | 2026-12-31 | Não | Não que se saiba: mesmas pistas, física, monstrinhos e música; saiu o online |
 | [Skate no Expediente](../jogos/skate-no-expediente.md) | [Big Butt Skateboarding](big-butt-skateboarding.md) | `b111655` | 2026-12-31 | Não | No celular, sim, um pouco: roupa mais simples e sem o espelho; no computador, só a malha menos densa |
 | [Pedra no Rio](../jogos/pedra-no-rio.md) | [Skip It](skip-it.md) | `33c648e` | 2026-12-31 | Não | Não: o desenho, a física e os sons são os do original |
+| [Pingue-Pongue Relâmpago](../jogos/pingue-pongue-relampago.md) | [Hyper Ping Pong](hyper-ping-pong.md) | `6e20530` | 2026-12-31 | Não | Não: a arena, a física e os sons são os do original |
 
 ## Conferência a cada 7 dias
 

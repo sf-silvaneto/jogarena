@@ -198,4 +198,10 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Como libero as pedras raras?', 'Com um arremesso longo: 5, 10, 15 e 20 quiques liberam as quatro. Elas ficam guardadas neste aparelho.'],
     ['Quantos arremessos são?', 'Cinco em cada partida, e vale a soma dos quiques.'],
   ],
+  'pingue-pongue-relampago': [
+    ['Como faço uma cortada?', 'Mova a raquete bem rápido no momento da rebatida. A bola sai mais forte e o adversário pode não alcançar.'],
+    ['Como dou efeito?', 'Suba a raquete para a bola cair mais cedo, desça para ela flutuar e vá para o lado para ela curvar.'],
+    ['Como saco?', 'Toque ou clique na mesa. No teclado, Espaço. No controle, o botão A ou ✕.'],
+    ['O que vale para o ranking?', 'Um set de 11 pontos. Adversário mais forte e bola mais rápida multiplicam os pontos.'],
+  ],
 };
