@@ -35,6 +35,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'pedra-no-rio': <>Baseado em <a href="https://github.com/Alisina-ai/skip-it">Skip It</a>, de Alisina-ai, na licença {MIT}: o rio, o personagem, a física, as pedras e os sons vêm de lá.</>,
   'pingue-pongue-relampago': <>Baseado em <a href="https://github.com/danjitosaka/hyper-ping-pong">Hyper Ping Pong</a>, de Danji Tosaka, na licença {MIT}: a arena, a mesa, a física, o adversário e os sons vêm de lá.</>,
   'sapo-estagiario': <>Baseado em <a href="https://github.com/AIhubmix/made-in-cloud/tree/main/games/gary-vs-gravity">Gary vs. Gravity</a>, de UESTC-NAD, na licença {MIT}: o paredão, o sapo, a língua, a física e os sons vêm de lá. As texturas de pedra são do <a href="https://polyhaven.com">Poly Haven</a> (CC0).</>,
+  'cata-certo': <>Baseado em <a href="https://github.com/snowmaker/recycling-sorter">Recycling Sorter</a>, de Jared Friedman: o código na licença {MIT}, e a arte e os sons na <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>. A Jogarena traduziu os textos, adaptou a cooperativa para o Brasil, mudou o letreiro e as cores da ponte e pôs as telas, o ranking e os comandos de controle.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

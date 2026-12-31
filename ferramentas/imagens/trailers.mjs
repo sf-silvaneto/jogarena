@@ -19,6 +19,7 @@ import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
 import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs';
 import { abrirSapo, cenaDoSapo } from './lancar-sapo-estagiario.mjs';
+import { abrirCata, cenaDoCata } from './lancar-cata-certo.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -89,6 +90,13 @@ const jogos = {
   // Um arremesso inteiro com a pedra do sol: a carga, o voo e os quiques.
   // Um rali com cortadas, visto da camera dinamica.
   'pingue-pongue-relampago': { hash: '#manual', async abrir(p, base) { await abrirPingue(p, base); await p.evaluate(cenaDoPingue, { tipo: 'cortada', vez: 1, seg: 0, camera: 'DYNAMIC' }); }, quadro: () => { __jogo.robo(1 / 30); __jogo.desenhar(); document.querySelectorAll('#hud,#aviso-tempo').forEach(e => { e.style.visibility = 'hidden'; }); } },
+  // A esteira andando, com um item indo para a cacamba a cada meio segundo.
+  'cata-certo': { hash: '#manual&dia=1', async abrir(p, base) { await abrirCata(p, base); await p.evaluate(cenaDoCata, { seg: 24, solta: 5 }); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => {
+    const q = window.__q++, e = window.__state(), aula = e.keyLesson;
+    if (aula.key) dispatchEvent(new KeyboardEvent('keydown', { key: String(aula.key), bubbles: true }));
+    else if (q % 14 === 6) { const it = e.items.find(x => x.id === e.focus && x.state === 'belt'); if (it) window.__sort(it.id, it.cat); }
+    __jogo.avancar(1 / 30); __jogo.desenhar(); document.querySelectorAll('#hud,#aviso-tempo,#recado,#hudL,#pausar,#route,#loupe,#slowLine,#keyTip,#log,#toast,#keyLesson').forEach(x => { x.style.visibility = 'hidden'; });
+  } },
   'sapo-estagiario': { hash: '#manual&dia=1', async abrir(p, base) { await abrirSapo(p, base); await p.evaluate(cenaDoSapo, { altura: 24.6, x: 4.4 }); }, quadro: () => {
     // Lambe a pedra mais alta que alcanca, puxa e solta, sem parar.
     const j = __jogo, e = j.escalada, n = (window.__n = (window.__n ?? 0) + 1) % 27;

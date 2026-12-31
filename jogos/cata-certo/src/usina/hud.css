@@ -1,0 +1,202 @@
+:root{
+ --layout:0;
+ --forest:#1d3a32;
+ --cream:#fff4d6;
+ --gold:#ffc348;
+ --u:clamp(10px,min(1.24vw,2.21vh),32px);
+ --edge:max(.925vw,10px);
+ --roof:max(1.8vh,8px);
+ --ink:#2d2a1d;
+}
+*{box-sizing:border-box}
+html,body,#view,#view canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden}
+body{background:#192a31;font:600 16px/1.24 'Trebuchet MS',system-ui,sans-serif;color:var(--cream);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body,button{font-variant-numeric:tabular-nums}
+button{color:inherit;background:none;padding:0;border:0;font:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+#game{position:absolute;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+#view canvas{position:fixed;inset:0;touch-action:none}
+#flash,#floaters,.overlay{position:absolute;inset:0;pointer-events:none}
+#flash{opacity:0}
+#flash.go{animation:flash .75s ease-out}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+.overlay{display:grid;place-items:center;pointer-events:auto;background:#172d3844}
+.hud,.floater,.tag3d{position:absolute;pointer-events:none}
+.hide,.clean .hud,.clean .overlay,.clean #floaters,.clean #flash{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mark{display:block;width:1.33em;height:1.33em;flex-shrink:0;filter:drop-shadow(0 .061em .036em #0004)}
+.instrument,.tag3d{
+ display:flex;align-items:center;white-space:nowrap;
+ font-size:var(--u);color:#fff5d8;line-height:1.2;font-weight:700;
+ border:.085em solid #f4dfa776;border-radius:.78em;
+ background:linear-gradient(163deg,#364a3cfa,#192e29f7 85%);
+ box-shadow:0 .16em .24em #361b0f4a,inset 0 .063em 0 #ffffe823,inset 0 -.095em 0 #110f0a1a;
+ text-shadow:0 .092em .076em #1c120e66;
+}
+.instrument{height:2.96em;top:var(--roof);padding:0 .72em}
+#hudL{left:calc(var(--edge) + env(safe-area-inset-left))}
+#hudL>span{display:flex;align-items:center;gap:.36em;letter-spacing:-.035em}
+#hudL>span+span{margin-left:.625em;padding-left:.625em;border-left:1px solid #ead08942}
+#time,#score{font-size:1.144em}
+#score{color:#ffdf7f}
+#time.closing{color:#ff937c}
+#route{right:calc(var(--edge) + env(safe-area-inset-right));gap:.605em;padding-right:1em}
+#route .mark{width:1.83em;height:1.83em}
+#route span{line-height:1.1}
+#route small{display:block;font-weight:800;font-size:.671em;letter-spacing:.102em;color:#ffda81}
+#district{letter-spacing:.01em}
+.floater{display:flex;align-items:center;gap:.224em;line-height:1.22;font-size:clamp(15px,min(1.62vw,2.91vh),36px);font-weight:900;text-shadow:0 .117em .19em #29180d88;white-space:nowrap;-webkit-text-stroke:.115em #3a2418;paint-order:stroke fill}
+.floater span{font-size:.774em;letter-spacing:-.017em}
+.floater .mark{display:none}
+@media(max-width:960px),(max-height:560px){
+ .floater span{display:none}
+ .floater .mark{display:block;width:1.082em;height:1.082em}
+}
+@media(max-width:370px){
+ .floater{font-size:4.058vw;gap:.14em}
+}
+.tag3d{left:50%;top:calc(29.25% - var(--layout)*2.1%);transform:translate(-50%,-50%);gap:.66em;
+ font-size:calc(.938*var(--u));padding:.455em .91em .455em .519em;border-radius:.688em}
+.tag3d[hidden]{display:none}
+.tag3d small{font-size:.775em;font-weight:900;letter-spacing:.048em;line-height:1;text-shadow:none;
+ padding:.38em .477em;border-radius:.38em;background:#ffd565;color:#443414}
+.tag3d i{font-style:normal;margin-right:.193em}
+#toast,#findCard{display:none}
+:is(#findCard,#toast).on{top:3.6%;left:calc(50% + min(4.6vw,8.18vh));transform:translateX(-50%);width:min(34.5vw,61.3vh);height:16.4%;display:flex;align-items:center;
+ gap:.884em;padding:.487em 1em .552em .625em;background:linear-gradient(145deg,#fff6d8,#ffe4ab);color:#372918;
+ font-size:clamp(9px,min(1.115vw,1.985vh),32px);line-height:1.193;box-shadow:0 .19em .563em #31160469,inset 0 0 0 .14em #be823d,inset 0 .32em .03em #ffffdf;
+ border-radius:.609em}
+#findCard img{flex:0 0 auto;width:21%;aspect-ratio:1;border-radius:.525em;background:#ffe8bd;box-shadow:inset 0 0 0 .1em #e0b981;object-fit:contain}
+#findCard small{color:#7b591e;font-size:.868em;font-weight:900;letter-spacing:.065em}
+#findCard p{margin:.16em 0 0;font-size:.958em;font-weight:570}
+#findCard b{display:block;font-size:1.134em;font-weight:850;line-height:1.163}
+@media(max-aspect-ratio: 7/5){
+ :is(#findCard,#toast).on{left:52%;width:40%;top:5.25%;height:15.22%;font-size:1.35vw}
+}
+@media(max-aspect-ratio: 6/5){
+ :root{--u:clamp(12px,1.79vw,28px)}
+ #route{height:2.71em}
+ #hudL{height:2.71em}
+ .tag3d{font-size:clamp(11px,1.5vw,19px)}
+ :is(#findCard,#toast).on{left:50%;width:54%;top:7.41%;height:14.35%;font-size:1.74vw}
+}
+@media(max-aspect-ratio: 9/10){
+ :root{--u:clamp(12px,2.41vw,25px)}
+ #hudL,#route{height:2.646em}
+ .tag3d{top:26.4%;font-size:clamp(11px,3.2vw,19px)}
+ :is(#findCard,#toast).on{width:min(86vw,54vh);top:8.28%;height:13.428%;font-size:min(3vw,1.837vh)}
+ #findCard img{width:21.5%}
+}
+@media(max-width:560px) and (orientation:portrait){
+ :root{--u:clamp(11px,3.446vw,18px)}
+ #hudL>span{gap:.241em}
+ #hudL>span+span{margin-left:.437em;padding-left:.437em}
+ #route{gap:.42em;padding:0 .6em}
+ #route .mark{width:1.54em;height:1.54em}
+ #district{font-size:.849em}
+ :is(#findCard,#toast).on{width:90vw;height:12.8%;top:8.23%;font-size:min(3.385vw,1.955vh)}
+ #findCard img{width:23%}
+}
+@media(max-height:460px) and (orientation:landscape){
+ :root{--u:clamp(9.5px,min(1.46vw,2.81vh),14px)}
+ #hudL>span+span{margin-left:.435em;padding-left:.435em}
+ #hudL,#route{height:2.82em}
+ .tag3d{font-size:clamp(9.5px,min(1.48vw,2.81vh),13px)}
+ :is(#findCard,#toast).on{width:min(39vw,72vh);height:19.68%;top:1.09%;font-size:min(1.416vw,2.71vh)}
+ #findCard img{width:19.75%}
+}
+@media(max-width:689px) and (orientation:landscape){
+ #hudL>span:last-child{display:none}
+}
+@media(max-width:640px) and (orientation:landscape){
+ :is(#findCard,#toast).on{font-size:min(1.627vw,3.05vh);padding:.31em .735em .36em .48em;gap:.63em;width:39.4vw;line-height:1.08}
+ #findCard small{font-size:.805em}
+ #findCard b{font-size:1.044em}
+ #findCard p{font-size:1.02em}
+}
+
+/* An enamel replacement panel in the sign mount. */
+#toast.on+#findCard{display:none}
+:is(#findCard,#toast).on::before,:is(#findCard,#toast).on::after{
+ content:'';position:absolute;bottom:calc(100% - .38em);left:5.5%;height:24vh;width:.54em;
+ background:linear-gradient(90deg,#644122,#d59231 31%,#ffda73 54%,#9b5b20 90%,#52340e) center bottom /100% .84em no-repeat,
+ linear-gradient(90deg,#54453d,#f9e3b4 20%,#968c7f 42%,#3f3935) center top/61% 100% no-repeat;
+ border-radius:0 0 .135em .135em;filter:drop-shadow(.041em .113em .045em #351f1755)
+}
+:is(#findCard,#toast).on::after{left:auto;right:5.5%}
+#toast.on{
+ justify-content:center;gap:1.09em;padding:.46em .7em;
+ color:#fff3d3;border-radius:.465em;
+ background:linear-gradient(166deg,#8f432c,#6b291f 64%,#522119);
+ box-shadow:0 .22em .46em #31160469,inset 0 0 0 .167em #e8ae4d,inset 0 .29em .069em #ffc67a,inset 0 -.267em .11em #9d5f23;
+ text-shadow:0 .1em .07em #47170b65
+}
+#toast>.mark{height:71%;width:auto;aspect-ratio:1;max-width:20%}
+#toast em{display:flex;align-items:center;gap:.29em;line-height:1;font-size:1.212em;padding:.453em .575em;
+ background:#421c15ab;box-shadow:inset 0 .11em .088em #230c0a63,0 .065em .064em #fa9c635c;
+ color:#ffdf9d;font-style:normal;border-radius:.52em;font-weight:800}
+#toast em .mark{width:1.029em;height:1.029em}
+#toast b,#toast span{display:block;white-space:nowrap}
+#toast b{font-size:1.73em;font-weight:890;letter-spacing:-.012em;line-height:1.16}
+#toast span{margin-top:.164em;font-size:1.174em;color:#ffdc83;font-weight:700}
+#toast i{display:block;position:absolute;bottom:.43em;left:3%;width:94%;height:.307em;border-radius:1em;background:#40170e80}
+#toast i::before{content:'';display:block;width:100%;height:100%;border-radius:inherit;background:#ffcc53;transform-origin:left;transform:scaleX(var(--remaining))}
+@media(max-height:460px) and (orientation:landscape){
+ #toast.on{gap:.62em;height:15.37%;top:3.6%;padding:.51em}
+ #toast b{font-size:1.235em}
+ #toast span{font-size:.984em}
+ #toast em{font-size:1em;padding:.395em}
+ #toast>.mark{height:80%}
+ #toast i{bottom:.3em;height:.24em}
+}
+
+@media(max-aspect-ratio: 9/10){
+ #toast.on{gap:.68em}
+ #toast b{font-size:1.313em}
+ #toast span{font-size:1.032em}
+ #toast em{font-size:1.105em}
+}
+@media(max-height:460px) and (min-aspect-ratio: 2/1){
+ #toast.on{width:61.47vh;left:calc(50% + 1.378vh)}
+}
+#hudL,#route,#pausar{z-index:1}
+/* Bound all three parts of an escape warning by the plate's inner width.
+   Even a mechanical keyboard needs room for the icon and the penalty. */
+#toast.escape.on{container-type:inline-size;gap:.656em}
+#toast.escape b{font-size:min(1.65em,4.36cqw)}
+#toast.escape span{font-size:min(1.127em,3.88cqw)}
+#toast.escape em{font-size:min(1.211em,3.97cqw)}
+@media(6/5 < aspect-ratio <= 7/5) and (min-height:461px){
+ #toast.on{left:54%;top:3.72%}
+ #hudL>span+span{margin-left:.412em;padding-left:.412em}
+}
+@media(max-width:820px) and (min-aspect-ratio:6/5){
+ #hudL>span:last-child{display:none}
+}
+@media(min-aspect-ratio: 7/5) and (min-height:461px){
+ :is(#findCard,#toast).on{left:calc(50% + min(2.75vw,4.89vh))}
+}
+
+/* Center the caption between the actual helmet silhouettes. A phone
+   turned sideways has a much smaller gap than its full width suggests. */
+@media(min-aspect-ratio: 6/5){
+ #findCard.on{left:calc(50% + min(.69vw,1.2vh));width:min(32.55vw,57.85vh)}
+}
+@media(min-aspect-ratio: 6/5) and (max-height:460px){
+ #findCard.on{padding:.328em .61em .39em .468em;gap:.59em;line-height:1.11;
+    font-size:min(1.488vw,2.672vh);height:18.69%;top:1.46%}
+ #findCard b{font-size:1.041em}
+ #findCard small{font-size:.808em}
+ #findCard img{width:19%}
+}
+#slowLine:not([hidden]){
+ top:calc(var(--roof) + 3.68 * var(--u));right:calc(var(--edge) + env(safe-area-inset-right));
+ display:flex;gap:.51em;align-items:center;background:#ffe298;color:#45391b;
+ border:.11em solid #795123;border-radius:1em;box-shadow:0 .14em .3em #30190750;
+ padding:.29em .7em;font-size:clamp(10px,min(1.17vw,2.06vh),24px);font-weight:830;
+}
+#slowLine svg{width:1.34em;height:.92em;animation:lineWatch 1.07s ease-in-out infinite alternate}
+@keyframes lineWatch{from{opacity:.48;translate:-.12em}to{opacity:1;translate:.07em}}
+@media(max-aspect-ratio:9/10){
+ #slowLine:not([hidden]){top:calc(var(--roof) + 3.1 * var(--u));font-size:min(3vw,17px)}
+}

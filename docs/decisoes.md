@@ -2,6 +2,15 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Cata-Certo, a partir de Recycling Sorter (#371)
+
+- **Decisão:** manter a esteira, os itens, os turnos, os achados, o álbum, o quadro de turnos, a equipe e os sons, em português e com as telas da Jogarena.
+- **Lugar:** a usina de São Francisco virou a Cooperativa Rio Limpo, com bairros genéricos; a ponte ao fundo e no cartão-postal ficou cinza, para não ser a Golden Gate.
+- **Caçambas:** metal, plástico, papel, rejeito, e pilhas e eletrônicos. As curiosidades foram reescritas como regras "desta cooperativa", sem citar lei de outra cidade.
+- **Desafio do dia:** vale o primeiro turno, com a mesma ordem de itens para todos.
+- **Pontos:** os do original; o ranking recusa pontos acima de 500 mais 150 por segundo.
+- **Nome:** escolhido por nós. Fica a conferência no INPI.
+
 ## 2026-12-31: Sapo Estagiário, a partir de Gary vs. Gravity (#369)
 
 - **Decisão:** manter o paredão, o sapo, a língua, a física, os pombos, as falas, o cartão do resultado e os sons, em português e com as telas da Jogarena.

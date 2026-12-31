@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Trinta no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Trinta e um no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas no [painel](sistema/painel.md) |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-31 | #371 | Trigésimo primeiro jogo, [Cata-Certo](jogos/cata-certo.md): separação de lixo reciclável a partir de Recycling Sorter, em português, em uma cooperativa brasileira, com controle, ranking e desafio do dia |
 | 2026-12-31 | #369 | Trigésimo jogo, [Sapo Estagiário](jogos/sapo-estagiario.md): escalada com a língua a partir de Gary vs. Gravity, em português, com toque, controle, ranking, desafio do dia e um modo com descanso |
 | 2026-12-31 | #367 | Vigésimo nono jogo, [Pingue-Pongue Relâmpago](jogos/pingue-pongue-relampago.md): tênis de mesa em 3D a partir de Hyper Ping Pong, em português, com um set de 11 no ranking, desafio do dia e controle. O adversário passou a poder errar |
 | 2026-12-31 | #363 | Vigésimo oitavo jogo, [Pedra no Rio](jogos/pedra-no-rio.md): pedras quicando na água, a partir de Skip It, em português, com cinco arremessos, pedras raras e desafio do dia |

@@ -1,0 +1,56 @@
+.arriving #start .controls{display:none}
+.arriving #start.hide{display:block!important}
+.arriving:not(.clean) #arrival{pointer-events:auto}
+.arriving #goBtn[aria-busy]{cursor:progress}
+.arriving #goBtn{top:29.25%}
+#arrival{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ background:linear-gradient(#448cca,#ffe1b3 56%,#ffb37b);
+}
+#arrival>canvas{position:absolute;width:100%;height:100%;inset:0}
+#gateSign{
+ --width:min(34.4vw,61.11vh);
+ position:absolute;top:11.85%;left:50.65%;transform:translate(-50%,-50%);
+ background:linear-gradient(137deg,#42664e,#20392f 77%);
+ width:var(--width);border-radius:.25em;
+ border:calc(.0056*var(--width)) solid #c6832e;
+ box-shadow:0 .133em .112em #4e2c1b44,inset 0 0 0 .145em #274231,inset 0 0 0 .216em #e2bd68;
+ padding:calc(.028*var(--width)) calc(.047*var(--width)) calc(.019*var(--width));
+}
+#gateSign:before,#gateSign:after{
+ content:'';position:absolute;left:9%;bottom:98%;height:21vh;
+ width:calc(.012*var(--width));border-radius:.4rem;
+ background:linear-gradient(to right,#382d1e,#d7b473 28%,#604638 49%,#2f271e);
+ box-shadow:0 .083em .049em #241c24;
+}
+#gateSign:after{left:auto;right:9%}
+#gateSign svg{display:block;filter:drop-shadow(0 .059em .04em #855212) drop-shadow(0 .146em .061em #111912)}
+#gateSign canvas{display:block;width:100%;height:auto;margin-top:2%}
+.arrivalRoad{
+ position:absolute;inset:89% 0 0;
+ background:repeating-linear-gradient(90deg,#ffcf80 0 3.8vw,transparent 3.8vw 7vw) 0 82% / auto .42vh no-repeat,
+ linear-gradient(100deg,#394854,#947469 35%,#44454b 85%);
+ border-top:.81vh solid #ffcf83;
+ box-shadow:inset 0 .71vh #664334,inset 0 1.35vh #1d12241d;
+}
+.arrivalRoad:before{
+ content:'';position:absolute;width:100%;top:-4.34vh;height:3.68vh;
+ border-top:.51vh solid #563e36;
+ box-shadow:0 -.247vh #ffd384;
+ background:repeating-linear-gradient(90deg,#533e38 0 .35vh,#bf8552 .4vh .51vh,transparent .53vh 8.4vh);
+}
+.arrivalTruck{
+ position:absolute;width:min(22vw,31.7vh);bottom:29%;left:50%;transform:translateX(-50%);
+ animation:driveIn .95s cubic-bezier(.2,.75,.42,1),goWest 5.8s linear .95s infinite;
+ animation-play-state:running,paused;
+}
+.rolling .arrivalTruck{animation-play-state:running,running}
+@keyframes driveIn{from{translate:-65vw 0}to{translate:0}}
+@keyframes goWest{0%,100%{translate:0}49.999%{translate:78vw 0}50%{translate:-78vw 0}}
+@media (max-aspect-ratio:4/3){#gateSign{--width:min(57vw,48vh);top:12.74%;left:50%}}
+@media (max-aspect-ratio:9/10){
+ #gateSign{--width:min(76vw,49vh);top:calc(13.83% + env(safe-area-inset-top)*.76)}
+ .arriving #goBtn,.arriving.tall #goBtn{font-size:min(4.85vw,3.16vh);top:27.97%}
+ .arrivalTruck{width:min(42vw,27vh)}
+}
+@media(prefers-reduced-motion:reduce){.arrivalTruck,.rolling .arrivalTruck{animation:none}}

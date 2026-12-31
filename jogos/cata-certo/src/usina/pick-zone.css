@@ -1,0 +1,29 @@
+#keyDeck{inset:0;pointer-events:none}
+#keyDeck[hidden],.interrupted #keyDeck{display:none}
+#keyDeck button{
+ pointer-events:auto;position:absolute;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:1.52em;height:1.20em;border-radius:.37em;
+ font:900 clamp(12px,min(2.76vw,4.36vh),76px)/1 Arial,sans-serif;
+ background:linear-gradient(#fffcee,#f7deb0);color:#392d21;border:.076em solid #503c2a;
+ text-shadow:0 .055em #fff;box-shadow:inset 0 .087em #fffcec,0 .125em #bd9462,0 .186em .049em #362b28,0 .188em .259em #23150d95;
+}
+#keyDeck button.pulse{animation:callKey .74s ease-in-out infinite alternate;border-color:#73500e;background:linear-gradient(#fffdd6,#ffcf35);box-shadow:inset 0 .094em #fffcec,0 .141em #c28010,0 .19em .036em #493218,0 0 .63em .16em #ffdc57}
+#keyDeck button:active{animation:none;translate:0 .11em}
+@keyframes callKey{from{scale:1.02}to{scale:1.105;translate:0 -.048em}}
+#keyDeck.tapped,#keyTip[hidden]{display:none}
+#keyTip{
+ height:2.38em;gap:.59em;top:calc(var(--roof) + var(--u) * 3.64);
+ left:calc(var(--edge) + env(safe-area-inset-left));color:#ffde85;
+ font-size:clamp(10px,1.14vw,23px);line-height:1;
+}
+#keyTip span{font-size:1.39em;line-height:.9;color:#fff3cc}
+@media(max-aspect-ratio:9/10){
+ #keyDeck button{font-size:clamp(11px,min(4.2vw,2.28vh),36px)}
+ #keyTip{left:50%;top:32%;transform:translate(-50%,-50%);font-size:clamp(10px,1.45vh,16px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #keyDeck button.pulse{animation:none}
+}
+
+#keyDeck button.signal{display:flex;align-items:center;justify-content:center;gap:.188em;width:3.035em}
+#keyDeck button.signal::before{content:"Press";font-size:.505em;letter-spacing:-.016em}

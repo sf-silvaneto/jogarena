@@ -34,6 +34,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Pedra no Rio](../jogos/pedra-no-rio.md) | [Skip It](skip-it.md) | `33c648e` | 2026-12-31 | Não | Não: o desenho, a física e os sons são os do original |
 | [Pingue-Pongue Relâmpago](../jogos/pingue-pongue-relampago.md) | [Hyper Ping Pong](hyper-ping-pong.md) | `6e20530` | 2026-12-31 | Não | Não: a arena, a física e os sons são os do original |
 | [Sapo Estagiário](../jogos/sapo-estagiario.md) | [Gary vs. Gravity](gary-vs-gravity.md) | `7849812` | 2026-12-31 | Não | Não: o paredão, a física e os sons são os do original |
+| [Cata-Certo](../jogos/cata-certo.md) | [Recycling Sorter](recycling-sorter.md) | `69d4d2c` | 2026-12-31 | Não | Não: a esteira, os itens e os turnos são os do original |
 
 ## Conferência a cada 7 dias
 

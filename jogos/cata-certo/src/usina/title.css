@@ -1,0 +1,22 @@
+body.title .hud,body.title #floaters,body.title #flash{display:none!important}
+body #start.overlay{background:transparent;display:block;pointer-events:none}
+#goBtn{position:absolute;left:50%;top:29.25%;transform:translate(-50%,-50%);pointer-events:auto}
+body .primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:.393em;
+  position:relative;height:2.35em;min-width:8.1em;padding:0 1em .046em;
+  border:.096em solid #724416;border-radius:1.2em;
+  color:#392e17;background:linear-gradient(#ffe27e 0%,#ffcf44 52%,#ffb735 100%);
+  text-shadow:0 .046em 0 #ffe89c;
+  box-shadow:inset 0 .119em .029em #fff2a8,inset 0 -.071em .048em #ffb11a,0 .15em 0 -.02em #b36418,0 .209em 0 -.01em #633a1e,0 .31em .267em #2b1b1266;
+  font:900 clamp(20px,min(2.184vw,3.916vh),58px)/1 'Trebuchet MS','Arial',sans-serif;
+  -webkit-text-stroke:.023em currentColor;
+  cursor:pointer;touch-action:manipulation;
+  transition:filter .14s,translate .14s,scale .14s;
+}
+body .primary svg{width:.876em;height:.876em;fill:currentColor;filter:drop-shadow(0 .049em #ffe888)}
+@media (hover:hover){body .primary:hover{filter:brightness(1.084);translate:0 -.054em;scale:1.029}}
+body .primary:active{translate:0 .114em;scale:.989;filter:brightness(.979)}
+button:focus-visible{outline:.14em solid #fff8cc;outline-offset:.32em}
+body .primary{white-space:nowrap}
+#goBtn{top:calc(29.25% - var(--layout)*2.1%);font-size:clamp(14px,min(2.27vw,3.9vh),58px)}
+body.tall #goBtn{top:calc(23.5% + var(--layout)*3.95%);font-size:clamp(18px,4.85vw,3.14vh);padding-inline:1em}

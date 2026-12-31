@@ -210,4 +210,10 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['O que vale para o ranking?', 'O modo Sem volta. Cada metro vale 10 pontos, e chegar ao topo dá bônus, maior quanto mais rápido.'],
     ['Por que a língua solta sozinha?', 'Ela cansa. No gelo, escorrega bem mais cedo.'],
   ],
+  'cata-certo': [
+    ['Como mando um item para a caçamba?', 'Toque na caçamba do item aceso, ou arraste o item até ela. No computador, use o mouse ou as teclas de 1 a 5.'],
+    ['Não sei onde vai um item.', 'Na primeira vez que ele aparece, o jogo mostra o nome e a caçamba certa.'],
+    ['Errei. Perdi o item?', 'Não: ele volta para a esteira. Errar só corta a sequência.'],
+    ['Como abro o próximo turno?', 'Acerte 70% dos itens de primeira para ganhar uma estrela.'],
+  ],
 };

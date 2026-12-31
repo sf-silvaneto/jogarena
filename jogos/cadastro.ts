@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago', SAPO = 'Sapo Estagiário'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago', SAPO = 'Sapo Estagiário', CATA = 'Cata-Certo'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -55,6 +55,7 @@ const regras = {
   'pedra-no-rio': { nome: PEDRA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['quique', 'quiques'], verbo: ['Faça', 'fez', 'Fiz'], metas: [55, 65, 75, 60], passo: 1, teto: 200 },
   'pingue-pongue-relampago': { nome: PINGUE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [600, 700, 800, 700], passo: 1, teto: 100000 },
   'sapo-estagiario': { nome: SAPO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [150, 220, 300, 200], passo: 1, teto: 5000 },
+  'cata-certo': { nome: CATA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [800, 1100, 1500, 1000], passo: 1, teto: 100000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -396,6 +397,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'sapo escalada montanha língua estagiário',
     descricao: `Comandos e dicas de ${SAPO}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${SAPO}: um sapo de gravata pendurado pela língua em um paredão de pedra`,
+  },
+  'cata-certo': {
+    categoria: 'Aventura', genero: 'Separar o lixo reciclável', peso: 0.8, desde: '2026-12-31',
+    resumo: 'Os itens chegam pela esteira e cada um tem a sua caçamba. São cinco: metal, plástico, papel, rejeito e pilhas. A Lupe ensina cada item novo, e a esteira acelera a cada turno.',
+    paraPais: 'É um jogo de separação de lixo reciclável, com curiosidades sobre o que vai em cada caçamba. Sem violência.',
+    sentidos: 'Tem movimento na tela, piscadas leves nos erros e som.',
+    calmo: 'Menos movimento', dificuldade: 'fácil', dura: '2 minutos',
+    palavras: 'reciclagem lixo coleta seletiva esteira separar',
+    descricao: `Comandos e dicas de ${CATA}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${CATA}: uma esteira de reciclagem com cinco caçambas coloridas`,
   },
 }
 
@@ -867,6 +878,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<img id="cartao" alt="Cartão do seu resultado" hidden><button type="button" id="salvar" hidden>Salvar imagem</button><button type="button" id="op-modo"></button><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Desistir',
       opcoes: [{ id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'cata-certo': {
+    cor: '#143730',
+    titulo: 'jogo de coleta seletiva em 3D, separe o lixo na esteira',
+    busca: `${CATA} é um jogo grátis de reciclagem em 3D, direto no navegador. Mande cada item da esteira para a caçamba certa.`,
+    link: 'Uma esteira, cinco caçambas e a Lupe para ensinar. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma esteira de reciclagem com cinco caçambas coloridas',
+    capa: { nome: CATA, frase: 'Você sabe onde jogar cada coisa?' },
+    dicas: ['O item aceso é o próximo: toque na caçamba dele.', 'Errar não perde o item: ele volta e você tenta de novo.', 'Sacola e plástico fino enroscam a máquina: vão no Rejeito.', 'Sequências longas multiplicam os pontos.'],
+    telas: {
+      texto: 'Cada coisa na sua caçamba. A Lupe mostra o que é novo.',
+      pe: '<button type="button" id="op-turnos">Escolher turno</button><button type="button" id="op-album">Álbum</button><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar o turno', encerrar: 'Encerrar o turno',
+      opcoes: [],
     },
   },
 }

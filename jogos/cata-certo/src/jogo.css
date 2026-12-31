@@ -1,0 +1,20 @@
+/* A esteira, as placas e o álbum são do original (usina/*.css). Aqui fica o que é da Jogarena: as telas comuns vêm de jogos/comum/telas.css. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#143730}
+[hidden]{display:none!important}
+/* a abertura, a pausa e o resultado do original dão lugar às telas comuns */
+#start,#pause,#result{display:none!important}
+/* o aviso e o leitor de tela */
+#hud{position:fixed;inset:0;z-index:30;pointer-events:none}
+#recado{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14a6;color:var(--ipe);font:800 clamp(18px,2.6vw,26px)/1.15 Rubik,system-ui,sans-serif;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+#recado.vivo{opacity:1}
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+#op-turnos,#op-album{display:block;width:min(420px,100%);min-height:46px;margin:0 auto 8px;border:2px solid #ffffff40;border-radius:12px;background:#0d0a14b8;color:#fff;font:800 14px/1.2 Rubik,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+/* o quadro de turnos e o álbum abrem por cima das telas comuns */
+#shifts,#book,#resetConfirm{z-index:60}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* o botao de pausa fica acima da aulinha do teclado */
+#pausar{z-index:25}
+/* O botão de pausa do original não aparece por cima do carregamento. */
+body:has(#carga:not([hidden])) #pausar{display:none}

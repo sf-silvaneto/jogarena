@@ -27,5 +27,6 @@
   { "id": "big-butt-skateboarding", "repo": "vkhrystych/big-butt-skateboarding", "arquivo": "src", "jogos": ["skate-no-expediente"], "partida": "b111655", "conferido": "b111655", "em": "2026-12-31" },
   { "id": "skip-it", "repo": "Alisina-ai/skip-it", "arquivo": "src", "jogos": ["pedra-no-rio"], "partida": "33c648e56f2f4be8858b6f214c6154319b826d7b", "conferido": "33c648e56f2f4be8858b6f214c6154319b826d7b", "em": "2026-12-31" },
   { "id": "hyper-ping-pong", "repo": "danjitosaka/hyper-ping-pong", "arquivo": "index.html", "jogos": ["pingue-pongue-relampago"], "partida": "6e20530edb9fc1ec79f848e0eb56fe76e24d007b", "conferido": "6e20530edb9fc1ec79f848e0eb56fe76e24d007b", "em": "2026-12-31" },
-  { "id": "gary-vs-gravity", "repo": "AIhubmix/made-in-cloud", "arquivo": "games/gary-vs-gravity/src/main.js", "jogos": ["sapo-estagiario"], "partida": "7849812b20a4c3944452c57d4a4ac20004166324", "conferido": "7849812b20a4c3944452c57d4a4ac20004166324", "em": "2026-12-31" }
+  { "id": "gary-vs-gravity", "repo": "AIhubmix/made-in-cloud", "arquivo": "games/gary-vs-gravity/src/main.js", "jogos": ["sapo-estagiario"], "partida": "7849812b20a4c3944452c57d4a4ac20004166324", "conferido": "7849812b20a4c3944452c57d4a4ac20004166324", "em": "2026-12-31" },
+  { "id": "recycling-sorter", "repo": "snowmaker/recycling-sorter", "arquivo": "web/game.js", "jogos": ["cata-certo"], "partida": "69d4d2c64dc93c977b435c5912c9c06219dd7bc7", "conferido": "69d4d2c64dc93c977b435c5912c9c06219dd7bc7", "em": "2026-12-31" }
 ]

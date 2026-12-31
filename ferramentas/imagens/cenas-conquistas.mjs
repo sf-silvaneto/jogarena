@@ -20,6 +20,7 @@ import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
 import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs';
 import { abrirSapo, cenaDoSapo } from './lancar-sapo-estagiario.mjs';
+import { abrirCata, cenaDoCata } from './lancar-cata-certo.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -120,6 +121,10 @@ const JOGOS = {
     interminavel: { tipo: 'rali', vez: 9, seg: .4 },
     rei: { tipo: 'cortada', vez: 4, seg: .09, camera: 'DYNAMIC', nivel: 'HYPER' },
   }).map(([k, c]) => [k, [cenaDoPingue, c]])) },
+  'cata-certo': { abrir: abrirCata, cenas: Object.fromEntries(Object.entries({
+    primeira: { seg: 4, solta: 1 }, turno: { seg: 30, solta: 4 }, mao: { seg: 19 }, estrelas: { seg: 80, solta: 1.5 },
+    achado: { seg: 37 }, fina: { seg: 52, solta: 3.5 }, mistura: { seg: 46, solta: 1.5 }, rei: { seg: 72, solta: 4 },
+  }).map(([k, c]) => [k, [cenaDoCata, c]])) },
   'sapo-estagiario': { abrir: abrirSapo, cenas: Object.fromEntries(Object.entries({
     primeira: { altura: 1.2, lingua: .3 },
     canion: { altura: 24.6, x: 4.4 },
