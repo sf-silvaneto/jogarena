@@ -11,6 +11,8 @@ import { conferirMenu, conferirVolume } from './menu-de-pausa.mjs';
 import { entrarNoRanking } from './ranking-de-teste.mjs';
 
 const ID = 'skate-no-expediente';
+// Sem placa de video, montar e desenhar esta cena passa de minutos: a partida roda sem imagem. A versao publicada, com imagem, abre em testar-publicados.mjs.
+const SEM_IMAGEM = process.env.SEM_GPU ? '&sem-cena=1' : '';
 const fotos = join(raiz, 'ferramentas', 'fotos'); mkdirSync(fotos, { recursive: true });
 const exigir = (ok, msg) => { if (!ok) throw new Error(msg); };
 const hoje = diaDeHoje();
@@ -38,7 +40,7 @@ const pronto = p => p.waitForFunction(() => window.__jogo && document.getElement
 async function abrir(viewport, celular, hash = '', { antes, primeiraVez, manual = true } = {}) {
   const c = await nav.newContext({ viewport, hasTouch: celular, isMobile: celular, primeiraVez }); if (antes) await c.addInitScript(antes);
   const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
-  await p.goto(`${base}#${manual ? 'manual' : 'livre'}${hash}`); await pronto(p);
+  await p.goto(`${base}#${manual ? 'manual' : 'livre'}${SEM_IMAGEM}${hash}`); await pronto(p);
   return { p, fim: async () => { exigir(!erros.length, 'erros no console: ' + erros.join(' | ')); await c.close(); } };
 }
 /** Tudo dentro da tela, sem um item em cima do outro, e o que se toca com 44 px ou mais. */

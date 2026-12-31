@@ -59,7 +59,7 @@ async function comecar() {
   const tutorial = criarTutorial(ID, () => cmd.temControle ? 'controle' : cmd.toque ? 'toque' : 'teclado');
   input.enabled = false;
 
-  const cena = await criarCena(tela, { toque: toqueNoAparelho, som, ouvir: {
+  const cena = await criarCena(tela, { toque: toqueNoAparelho, semImagem: TESTE && HASH.has('sem-cena'), som, ouvir: {
     agenda: () => partida.agenda, sala: () => SALAS[sala]!,
     manobra(m, linha) { if (!jogando()) return; partida.manobra(m.name, linha.items.length); const l = $('linha'); if (l.className) { l.className = ''; l.replaceChildren(); $('soma').textContent = ''; } const d = document.createElement('div'); d.textContent = m.name; l.append(d); while (l.children.length > 5) l.firstElementChild!.remove(); vibrar(.25, 14); },
     linha({ score, items }) { if (!jogando()) return; $('linha').className = 'guardada'; $('soma').textContent = `${items.length > 1 ? 'Linha completa, ' : ''}+${milhar(score)}`; limparEm = t + 2.2; },

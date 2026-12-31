@@ -19,4 +19,4 @@ export interface Cena {
   zerar(): void; jogar(): void; pausar(x: boolean): void; menu(): void; camera(): void; voltar(): void;
   medir(largura: number, altura: number): void;
 }
-export declare function criarCena(canvas: HTMLCanvasElement, o: { toque: boolean; som: import('./audio.js').Sound; ouvir: Ouvir }): Promise<Cena>;
+export declare function criarCena(canvas: HTMLCanvasElement, o: { semImagem?: boolean; toque: boolean; som: import('./audio.js').Sound; ouvir: Ouvir }): Promise<Cena>;

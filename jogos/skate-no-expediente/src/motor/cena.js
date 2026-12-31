@@ -21,9 +21,10 @@ import { Feel } from './feel.js';
 const STEP = 1 / 120, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, UP = V(0, 1, 0);
 
 /** ouvir: o que a partida quer saber (manobra, linha, queda, compromissos). som: os sons de ./audio.js. */
-export async function criarCena(canvas, { toque, som, ouvir }) {
-const stage = new Stage(canvas, toque ? 'low' : 'high'); if (toque) Object.assign(ROUPA, { iters: 4, sub: 2, passos: 1 });
-const models = await loadModels(), skin = await bakeTextures(stage.r, stage.q.tex, BASE), him = new Worker(stage.scene, models, makeMaterials(skin)), fx = new Particles(stage.scene), papers = new Papers(stage.scene), smear = new Smear(stage.scene);
+// semImagem: so nos testes sem placa de video. A partida roda inteira, com texturas minimas e sem desenhar nada.
+export async function criarCena(canvas, { toque, som, ouvir, semImagem = false }) {
+const stage = new Stage(canvas, toque || semImagem ? 'low' : 'high'); const tex = semImagem ? 32 : stage.q.tex; if (toque || semImagem) Object.assign(ROUPA, { iters: 4, sub: 2, passos: 1 });
+const models = await loadModels(), skin = await bakeTextures(stage.r, tex, BASE), him = new Worker(stage.scene, models, makeMaterials(skin)), fx = new Particles(stage.scene), papers = new Papers(stage.scene), smear = new Smear(stage.scene);
 let level, phys, room, sk, op, view, home;
 const line = new TrickLine((t, d) => { if (t === 'trick') { const a = ouvir.agenda(); a.names.push(d.name); a.len = Math.max(a.len, line.items.length); ouvir.manobra(d, line); } else if (t === 'banked') { ouvir.agenda().pairs = {}; ouvir.linha(d); } else { ouvir.agenda().pairs = {}; ouvir.perdeu(d.lost, d.reason); } });
 const feel = new Feel();
@@ -85,7 +86,7 @@ function frame(dt, { input, roteiro, desenhar = true }) {
   interpolate(G.acc / STEP);
   const bail = sk.state === 'bail' && G.rag; if (sdt > 1e-5) { if (bail) him.setRagdoll(fallen(G.acc / STEP), sdt); else him.pose(sdt, view, inp); him.draw(view, bail); const fl = phys.cast(V(him.J.pel.x, him.J.pel.y + 0.3, him.J.pel.z), V(0, -1, 0), 6); G.floor = fl ? him.J.pel.y + 0.3 - fl.d : 0; const v = bail ? (() => { const l = G.rag.B.pel.linvel(); return V(l.x, l.y, l.z); })() : sk.vel; him.simulate(sdt, v, G.floor, bail); papers.update(sdt, (p) => { const h = phys.cast(V(p.x, p.y + 0.05, p.z), V(0, -1, 0), 30); return h ? p.y + 0.05 - h.d : level.floor; }); effects(sdt); fx.update(sdt, G.floor); }
   if (playing) { som.update(sdt, sk, G.ts, feel); ouvir.passou(sdt); }
-  if (!desenhar) return;
+  if (!desenhar || semImagem) return;
   if (sdt > 0) room.tick(sdt, { sound: playing ? som : null, pos: view.pos, up: view.u, ground: sk.state === 'ground' });
   camera(dt); const p = bail ? G.rag.pos : view.pos; stage.follow(p, G.camF.clone().multiplyScalar(G.mode === 'menu' ? 0 : 9)); stage.film.uniforms.get('uFish').value = G.fish; G.eye = (G.eye ?? 1) + ((sk.surf === 'porcelain' && sk.state !== 'bail' ? level.light.squint : 1) - (G.eye ?? 1)) * Math.min(1, dt * 1.6); stage.r.toneMappingExposure = level.light.exposure * G.eye; // the eye squints at all that white
   if (stage.dof) stage.focus(G.focus || 3.4, G.cam === 1); stage.render(dt, G.time, level.glossy(p));
@@ -95,9 +96,9 @@ function frame(dt, { input, roteiro, desenhar = true }) {
 async function carregar(id) {
   if (!LEVELS[id]) id = 'bathroom'; const next = buildLevel(id), [world, things] = await Promise.all([createWorld(next), loadModels(id), loadGI(next.light.gi)]);
   if (G.rag) { G.rag.dispose(); G.rag = null; } room?.dispose(); phys?.world.free(); level = next; phys = world;
-  const own = await bakeTextures(stage.r, stage.q.tex, OWN[id]); room = buildRoom(stage.scene, level, makeMaterials({ ...skin, ...own }, id), { ...models, ...things }); const bin = room.dispose; room.dispose = () => { bin(); for (const t of Object.values(own)) t.free.forEach(f => f()); }; light(stage.scene);
+  const own = await bakeTextures(stage.r, tex, OWN[id]); room = buildRoom(stage.scene, level, makeMaterials({ ...skin, ...own }, id), { ...models, ...things }); const bin = room.dispose; room.dispose = () => { bin(); for (const t of Object.values(own)) t.free.forEach(f => f()); }; light(stage.scene);
   sk = new Skater(phys, level); view = Object.assign(Object.create(sk), { pos: V(), q: new THREE.Quaternion(), boardQ: new THREE.Quaternion(), f: V(), u: V(), x: V(), feel }); home = { pos: V(...level.spawn.pos), yaw: level.spawn.yaw }; op = new Operator(phys, level.bounds, G.camF); G.acc = 0; G.eye = 1; G.floor = 0;
-  api.zerar(); him.pose(STEP, view, NEUTRAL()); him.draw(view); him.simulate(STEP, sk.vel, 0); await stage.preparar(); stage.room(level, room, [...him.all, papers.mesh]); stage.follow(sk.pos, V());
+  api.zerar(); him.pose(STEP, view, NEUTRAL()); him.draw(view); him.simulate(STEP, sk.vel, 0); if (!semImagem) { await stage.preparar(); stage.room(level, room, [...him.all, papers.mesh]); } stage.follow(sk.pos, V());
   for (let i = 0; i < 50; i++) { him.pose(1 / 60, view, NEUTRAL()); him.simulate(1 / 60, sk.vel, 0); }
 }
 
