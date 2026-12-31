@@ -89,6 +89,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'pula-pula-nas-nuvens': { craque: 2900,
     doDia: [['chegou', 1, 'Chegue até o fim'], ['triplos', 2, 'Faça 2 piruetas triplas'], ['podio', 1, 'Chegue entre os três primeiros'], ['turbos', 2, 'Pise em 2 pisos amarelos'], ['semqueda', 1, 'Chegue sem cair']],
     missoes: [['bandeiras', 1, 'Passe pela primeira bandeira'], ['triplos', 1, 'Faça uma pirueta tripla'], ['chegou', 1, 'Chegue até o fim'], ['turbos', 2, 'Pise em 2 pisos amarelos'], ['podio', 1, 'Chegue entre os três primeiros'], ['pontos', 2200, 'Faça 2.200 pontos'], ['semqueda', 1, 'Chegue sem cair'], ['venceu', 1, 'Vença a corrida'], ['rapido', 1, 'Chegue em até 35 segundos'], ['pontos', 3200, 'Faça 3.200 pontos']] },
+  'skate-no-expediente': { craque: 15000,
+    doDia: [['metas', 2, 'Cumpra 2 compromissos'], ['flips', 4, 'Faça 4 flips'], ['sequencia', 3, 'Encaixe 3 manobras numa linha'], ['metas', 3, 'Cumpra 3 compromissos'], ['flips', 6, 'Faça 6 flips']],
+    missoes: [['metas', 1, 'Cumpra um compromisso'], ['pontos', 1500, 'Faça 1.500 pontos'], ['flips', 3, 'Faça 3 flips'], ['sequencia', 3, 'Encaixe 3 manobras numa linha'], ['metas', 3, 'Cumpra 3 compromissos'], ['pontos', 7000, 'Faça 7.000 pontos'], ['flips', 8, 'Faça 8 flips'], ['sequencia', 5, 'Encaixe 5 manobras numa linha'], ['metas', 5, 'Cumpra 5 compromissos'], ['pontos', 14000, 'Faça 14.000 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
