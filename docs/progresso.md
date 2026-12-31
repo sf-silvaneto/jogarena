@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-30 | #355 | O menu, a pausa e o tutorial de todos os jogos perdem o bloco escuro atrás dos botões: cada botão tem o próprio fundo, com canto redondo, e no tutorial só o texto rola |
 | 2026-12-30 | #351 | Vigésimo terceiro jogo, [Basquete no Terraço](jogos/basquete-no-terraco.md): cestas em um minuto no alto de um prédio, com três jeitos de arremessar, vento e os mesmos lugares do dia para todos. O filtro Esporte aparece no site |
 | 2026-12-30 | #349 | Vigésimo segundo jogo, [Sinuca do Caramelo](jogos/sinuca-do-caramelo.md): sinuca de bola 8 contra três adversários do computador ou contra um amigo no mesmo aparelho, com a mesma mesa do dia para todos |
 | 2026-12-30 | #347 | Foto trocada aparece na hora para todos, sem esperar a memória do navegador |

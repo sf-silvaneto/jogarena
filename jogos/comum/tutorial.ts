@@ -50,7 +50,7 @@ export function criarTutorial(jogo: Jogo, modo: () => Modo) {
       return d
     }))
     el.hidden = false
-    el.scrollTop = 0
+    $('tt-titulo').parentElement!.scrollTop = 0
     ok.focus({ preventScroll: true })
   }
   return {

@@ -2,6 +2,11 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: menu dos jogos sem bloco escuro atrás dos botões (#355)
+
+- **Decisão:** cada botão das telas comuns tem o próprio fundo, com canto redondo, e a sombra da tela é um degradê suave. Vale para todos os jogos, por `jogos/comum/telas.css`.
+- **Motivo:** o dono viu um quadrado escuro atrás de "Começar" e "Sair", que parecia erro, e aprovou o desenho novo.
+
 ## 2026-12-30: Basquete no Terraço vale igual nos três jeitos de arremessar (#351)
 
 - **Decisão:** adaptar Sunset Hoops inteiro, com os pontos do original: 2 no aro, 3 limpa, 4 de tabela, 1 a mais da terceira seguida em diante e 1 a mais nos últimos 20 segundos. No desafio do dia, os lugares e o vento são os mesmos para todos, e cada um arremessa como preferir.
