@@ -71,6 +71,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Vigésimo terceiro jogo: Basquete no Terraço, no ar (#351)
 - [x] Analisar o Fairway Golf Simulator (número 19 da pesquisa): física e cenário aproveitados
 - [x] Vigésimo quarto jogo: Golfe das Capivaras, no ar (#353)
+- [x] Menu, pausa e tutorial sem o bloco escuro atrás dos botões, em todos os jogos (#353)
 - [ ] Vigésimo quinto jogo: a partir de Rufus Crush (escolha 40 do dono)
 - [ ] Vigésimo sexto jogo: a partir de Gary vs. Gravity (escolha 298 do dono)
 - [x] Moto a Mil mais leve, para não fechar sozinho no celular (#270)

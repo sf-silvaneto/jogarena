@@ -715,7 +715,7 @@
       ],
       "teclado": [
         ["← → ou A D", "Viram a mira. Com o mouse, arraste"],
-        ["Espaço ou clique", "Começa a barra, trava a força e acerta a linha"],
+        ["Espaço, Enter ou clique", "Começa a barra, trava a força e acerta a linha"],
         ["↑ ↓ ou W S", "Trocam o taco"],
         ["V", "Mostra o buraco de cima"],
         ["Segurar Espaço", "Adianta a bola no ar"],
@@ -730,6 +730,6 @@
         ["Start ou Options", "Pausa"]
       ]
     },
-    "essenciais": ["Arrastar", "Botão Tacada", "← → ou A D", "Espaço ou clique", "Analógico esquerdo ou direcional", "A ou Cruz"]
+    "essenciais": ["Arrastar", "Botão Tacada", "← → ou A D", "Espaço, Enter ou clique", "Analógico esquerdo ou direcional", "A ou Cruz"]
   }
 }

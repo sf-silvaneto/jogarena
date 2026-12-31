@@ -64,10 +64,12 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 @media(max-width:560px){#meio{top:calc(var(--c) + 88px)}#recado{max-width:calc(100% - 130px)}#meio{width:calc(100% - 28px)}}
 /* celular deitado e computador: tudo em uma linha */
 @media(max-height:480px),(min-width:900px){#baixo{grid-template:"aula aula aula aula aula" "esq taco dir barra tacar" "onde onde onde onde onde"/48px 190px 48px 1fr 150px;align-items:center;width:min(900px,calc(100% - var(--e) - var(--d)))}#hud #tacar{height:52px}#mira-esq,#mira-dir{height:48px}}
-@media(max-height:480px){#onde{display:none}#aula{font-size:15px}#recado{font-size:20px}#pontos{font-size:26px}}
+@media(max-height:480px){#onde{display:none}#aula{justify-self:end;max-width:calc(50% - 34px);font-size:15px}#recado{font-size:20px}#pontos{font-size:26px}}
 @media(max-height:480px) and (max-width:700px){#baixo{grid-template-columns:44px 166px 44px 1fr 96px;gap:5px}#escolha{grid-template-columns:44px minmax(0,1fr) 44px}#hud #tacar{font-size:18px}#meio{max-width:calc(100% - 380px)}#recado{padding:6px 10px;font-size:17px}#recado small{font-size:14px}#vento{padding:6px 10px;font-size:15px}}
 @media(max-width:360px){#escolha{grid-template-columns:44px minmax(0,1fr) 44px}#escolha b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#veu{transition:none}}
 /* o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
 @media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+/* tela bem estreita: a distancia vai para baixo do ponto, porque em cima esta o vento */
+@media(max-width:359px){#alvo{margin-top:46px}#alvo::after{top:auto;bottom:100%;border-top-color:#0000;border-bottom-color:var(--ipe)}}

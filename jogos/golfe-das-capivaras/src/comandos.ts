@@ -1,5 +1,5 @@
 // Teclado, toque, mouse e controle viram os mesmos pedidos: mirar, trocar de taco, tacar, ver de cima e acelerar. Os botoes do controle nos menus tambem saem daqui.
-const DIREITA = ['KeyD', 'ArrowRight'], ESQUERDA = ['KeyA', 'ArrowLeft'], TECLAS = new Set([...DIREITA, ...ESQUERDA, 'KeyW', 'KeyS', 'ArrowUp', 'ArrowDown', 'Space', 'KeyV']);
+const DIREITA = ['KeyD', 'ArrowRight'], ESQUERDA = ['KeyA', 'ArrowLeft'], TECLAS = new Set([...DIREITA, ...ESQUERDA, 'KeyW', 'KeyS', 'ArrowUp', 'ArrowDown', 'Space', 'Enter', 'NumpadEnter', 'KeyV']);
 export interface Botoes { passo: -1 | 0 | 1; confirma: boolean; fecha: boolean; pausa: boolean; lado: number }
 export interface Pedidos { /** hora: quando a pessoa apertou, no relogio de performance.now(). */ tacar(hora: number): void; taco(passo: number): void; ver(): void; /** Quanto o dedo andou, em partes da largura da tela. */ arrastar(dx: number): void; /** A barra esta andando: o toque vale na hora em que encosta. */ correndo(): boolean }
 
@@ -9,7 +9,7 @@ export function criarComandos(jogando: () => boolean, tela: HTMLElement, p: Pedi
   const soltar = () => { teclas.clear(); dedo = null; segura = false; ladoDoDedo = 0; };
   addEventListener('keydown', e => {
     if (!TECLAS.has(e.code)) return; tocou = false; if (!jogando() || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); teclas.add(e.code); if (e.repeat) return;
-    if (e.code === 'Space') p.tacar(e.timeStamp); else if (e.code === 'KeyV') p.ver(); else if (e.code === 'KeyW' || e.code === 'ArrowUp') p.taco(-1); else if (e.code === 'KeyS' || e.code === 'ArrowDown') p.taco(1);
+    if (e.code === 'Space' || e.code.endsWith('Enter')) p.tacar(e.timeStamp); else if (e.code === 'KeyV') p.ver(); else if (e.code === 'KeyW' || e.code === 'ArrowUp') p.taco(-1); else if (e.code === 'KeyS' || e.code === 'ArrowDown') p.taco(1);
   });
   addEventListener('keyup', e => { teclas.delete(e.code); }); addEventListener('blur', soltar);
   // No campo: arrastar mira, tocar taca.
@@ -30,7 +30,7 @@ export function criarComandos(jogando: () => boolean, tela: HTMLElement, p: Pedi
     soltar,
     get toque() { return tocou; }, get temControle() { return !!controle(); },
     /** Quem segura durante o voo ve a bola chegar mais depressa. */
-    get acelera() { return segura || teclas.has('Space') || !!controle()?.buttons[0]?.pressed; },
+    get acelera() { return segura || teclas.has('Space') || teclas.has('Enter') || !!controle()?.buttons[0]?.pressed; },
     /** Para onde virar a mira, de -1 a 1. Comeca devagar, para o acerto fino, e ganha pressa em quem segura. */
     mirar(dt: number): number {
       const g = controle(), eixo = g?.axes[0] ?? 0, tem = (l: string[], b: number) => l.some(t => teclas.has(t)) || !!g?.buttons[b]?.pressed, lado = Number(tem(DIREITA, 15)) - Number(tem(ESQUERDA, 14)) || ladoDoDedo;

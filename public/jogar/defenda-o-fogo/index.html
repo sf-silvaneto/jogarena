@@ -43,8 +43,8 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 /* As telas dos jogos, com o mesmo desenho: abertura (#tela), tutorial, pausa e resultado (#tela ou #fim). O painel fica de um lado e o jogo aparece do outro.
    O fundo e o mesmo em todos: quase preto e transparente, forte atras das letras e leve do outro lado, para o jogo aparecer. A cor de cada jogo fica no carregamento e no site. Defenda o Fogo recebe este arquivo na montagem.
    .p-topo: titulo e textos. .p-lista: as acoes, com a principal em .p-um. .p-ajustes: som e opcoes. .p-pe: letra pequena. Os icones sao mascaras: pegam a cor do texto. */
-:root{--sombra-forte:rgb(13 10 20/.88);--sombra-meio:rgb(13 10 20/.5);--sombra-leve:rgb(13 10 20/.1)}
-:is(#pausa,#tela,#tutorial,#fim,#aviso){position:fixed;inset:0;display:flex;margin:0;padding:0;overflow:hidden;background:linear-gradient(90deg,var(--sombra-forte) 440px,var(--sombra-meio) 640px,var(--sombra-leve) 960px);color:#fff;font:500 17px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+:root{--sombra-forte:rgb(13 10 20/.88);--sombra-meio:rgb(13 10 20/.5)}
+:is(#pausa,#tela,#tutorial,#fim,#aviso){position:fixed;inset:0;display:flex;margin:0;padding:0;overflow:hidden;background:linear-gradient(90deg,var(--sombra-forte) 340px,rgb(13 10 20/.74) 470px,var(--sombra-meio) 600px,rgb(13 10 20/.24) 780px,rgb(13 10 20/.07) 960px,transparent 1140px);color:#fff;font:500 17px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
 :is(#pausa,#tela,#tutorial,#fim,#aviso)[hidden],:is(#pausa,#tela,#tutorial,#fim,#aviso) [hidden]{display:none!important}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) *{box-sizing:border-box}
 :is(#pausa,#tela,#tutorial,#fim,#aviso)>div{display:flex;flex-direction:column;width:min(100%,484px);height:100%;padding:clamp(14px,4.4vh,44px) 44px clamp(10px,2.6vh,28px) max(64px,env(safe-area-inset-left,0px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
@@ -54,11 +54,12 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #pausa-estado span{display:block}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(#esgotou,#sem-controle,#certeza){max-width:none;margin:0 0 10px;padding:0;color:#ffd76b;font-size:17px;font-weight:700}
 
-/* a lista: o item com o foco ganha a faixa */
+/* a lista: cada acao tem o seu corpo, claro e transparente, e o item com o foco ganha a faixa */
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista{flex:none}
-:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){display:flex;align-items:center;justify-content:flex-start;gap:14px;width:calc(100% + 40px);min-width:0;height:auto;min-height:clamp(44px,6.6vh,52px);margin:0 -20px 2px;padding:0 20px;border:0;border-radius:12px;background:none;color:#fff;font:650 21px/1.2 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){display:flex;align-items:center;justify-content:flex-start;gap:14px;width:calc(100% + 40px);min-width:0;height:auto;min-height:clamp(44px,6.6vh,52px);margin:0 -20px 6px;padding:0 20px;border:0;border-radius:14px;background:#ffffff14;color:#fff;font:650 21px/1.2 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:none}
 /* Pausa com cinco chaves ou mais: os botoes encolhem um pouco, para a ultima chave caber no celular. */
 #pausa>div:has(.p-chave:not([hidden])~.p-chave:not([hidden])~.p-chave:not([hidden])~.p-chave:not([hidden])~.p-chave:not([hidden])) .p-lista>:is(button,a){min-height:46px}
+@media(hover:hover){:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):not(:focus,.p-um):hover{background:#ffffff2e}}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus{outline:0!important;background:#ffc933;color:#1c0b28}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):active{transform:translateY(1px)}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a)::before,:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-som::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -77,7 +78,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista:not(:has(>:focus))>.p-um{background:#ffc933;color:#1c0b28}
 
 /* quem anda pelo teclado ve tambem um contorno, alem da faixa */
-:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus-visible,#pausar:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a):focus-visible,#pausar:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
 
 #tutorial{z-index:4}
 /* titulo e textos da abertura, do tutorial e do resultado */
@@ -102,9 +103,10 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #tt-comandos dt{justify-self:start;padding:2px 9px;border-radius:7px;background:#ffffff2b;font-weight:650}
 #tt-comandos dd{margin:0}
 #tutorial #tt-mais{margin-top:12px;font-size:14px;opacity:.9}
-/* os botoes do tutorial ficam a vista quando o texto rola */
-#tutorial:not([hidden])>div{padding-bottom:0}
-#tutorial .p-lista{position:sticky;bottom:0;margin-inline:-20px;padding:8px 20px max(14px,env(safe-area-inset-bottom,0px));background:linear-gradient(#0d0a1400,#0d0a14f0 12px)}
+/* no tutorial so o texto rola: os botoes ficam a vista, sem precisar de fundo atras deles */
+#tutorial:not([hidden])>div{overflow:hidden}
+#tutorial .p-topo{flex:0 1 auto;min-height:0;margin-bottom:0;padding-bottom:16px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;-webkit-mask:linear-gradient(#000 calc(100% - 16px),#0000);mask:linear-gradient(#000 calc(100% - 16px),#0000)}
+#tutorial .p-lista{padding-top:4px}
 /* o que ficou atras do tutorial nao aparece pela metade, com botoes que nao respondem */
 body:has(#tutorial:not([hidden])) :is(#tela,#pausa){visibility:hidden}
 /* o menu aberto durante o carregamento: o texto de tras nao vaza */
@@ -132,6 +134,19 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-pe kbd{display:inline-block;padding:1px 8px;border:0;border-radius:6px;background:#ffffff2b;color:inherit;font:650 14px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media(hover:none){:is(#pausa,#tela,#tutorial,#fim,#aviso) .so-teclado{display:none}}
 
+/* no computador e no tablet, o conteudo fica no meio da altura */
+@media(min-width:701px) and (min-height:481px){
+  :is(#pausa,#tela,#tutorial,#fim,#aviso)>div{justify-content:safe center}
+  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-ajustes{flex:none}
+}
+
+/* abertura com escolhas (trilha, carro, roupa) em janela baixa: titulo em uma linha e menos folga, para o som caber */
+@media(min-width:701px) and (min-height:481px) and (max-height:760px){
+  #tela:has(#escolha:not([hidden]))>div{padding-block:18px 10px}
+  #tela:has(#escolha:not([hidden])) h1{font-size:34px}
+  #tela:has(#escolha:not([hidden])) .p-lista>:is(button,a){margin-bottom:3px}
+}
+
 /* o nome para o ranking, dentro do resultado */
 :is(#pausa,#tela,#tutorial,#fim,#aviso) #ranking{box-sizing:border-box;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#ffffff17;color:#fff;font-size:16px;text-align:left}
 :is(#pausa,#tela,#tutorial,#fim,#aviso) #ranking p{margin:0;font-size:16px}
@@ -155,26 +170,26 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
 /* no computador, o tutorial completo abre mais: passos de um lado, comandos do outro */
 /* no computador, o resultado fica em duas colunas: o que voce fez de um lado e os botoes do outro */
 @media(min-width:1000px) and (min-height:481px) and (max-height:900px){
-  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim){background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
-  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim)>div{flex-direction:row;gap:0 64px;width:900px}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim){background:linear-gradient(90deg,var(--sombra-forte) 800px,rgb(13 10 20/.74) 930px,var(--sombra-meio) 1050px,rgb(13 10 20/.24) 1200px,rgb(13 10 20/.07) 1340px,transparent 1480px)}
+  :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim)>div{flex-direction:row;justify-content:flex-start;gap:0 64px;width:900px}
   :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-topo{flex:1 1 0;min-width:0;margin:0}
   :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-acoes{display:flex;flex-direction:column;flex:0 1 340px;min-width:0;min-height:100%;height:max-content;padding-top:8px}
   :is(#tela,#fim):has(#ranking:not([hidden]),h1.fim) .p-acoes>:is(.p-ajustes,.p-pe){margin-top:auto}
 }
 /* no computador com janela baixa, a pausa fica em duas colunas: as acoes de um lado, o som e as opcoes do outro, sem rolar */
 @media(min-width:900px) and (min-height:481px) and (max-height:760px){
-  #pausa{background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
-  #pausa>div{flex-direction:row;gap:0 64px;width:900px}
+  #pausa{background:linear-gradient(90deg,var(--sombra-forte) 800px,rgb(13 10 20/.74) 930px,var(--sombra-meio) 1050px,rgb(13 10 20/.24) 1200px,rgb(13 10 20/.07) 1340px,transparent 1480px)}
+  #pausa>div{flex-direction:row;align-items:safe center;justify-content:flex-start;gap:0 64px;width:900px}
   #pausa .p-lista{flex:1 1 0;min-width:0}
-  #pausa .p-ajustes{flex:0 1 340px;min-width:0;height:max-content;min-height:100%;margin:0;border:0}
+  #pausa .p-ajustes{flex:0 1 340px;min-width:0;height:max-content;margin:0;border:0}
 }
 @media(min-width:1000px) and (min-height:481px){
-  #tutorial:has(#tt-sair[hidden]){background:linear-gradient(90deg,var(--sombra-forte) 880px,var(--sombra-meio) 1080px,var(--sombra-leve) 1320px)}
+  #tutorial:has(#tt-sair[hidden]){background:linear-gradient(90deg,var(--sombra-forte) 800px,rgb(13 10 20/.74) 930px,var(--sombra-meio) 1050px,rgb(13 10 20/.24) 1200px,rgb(13 10 20/.07) 1340px,transparent 1480px)}
   #tutorial:has(#tt-sair[hidden])>div{width:900px}
   #tutorial:has(#tt-sair[hidden]) .p-topo{display:grid;grid-template-columns:1.15fr 1fr;gap:0 44px;align-items:start}
   #tutorial:has(#tt-sair[hidden]) .p-topo>:not(#tt-passos,#tt-comandos){grid-column:1/-1}
   #tutorial:has(#tt-sair[hidden]) #tt-comandos{padding:0;border:0}
-  #tutorial:has(#tt-sair[hidden]) .p-lista{margin-right:auto;width:376px;box-sizing:content-box}
+  #tutorial:has(#tt-sair[hidden]) .p-lista{width:376px}
 }
 
 /* celular em pe: a lista sobe de baixo, e o jogo aparece em cima */
@@ -186,13 +201,13 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
   #tt-passos{gap:7px;margin-top:12px}
   #tt-passos span,#tt-comandos{font-size:15px;line-height:1.35}
   #tt-comandos{gap:5px 14px;margin-top:12px;padding-top:10px}
-  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){width:calc(100% + 24px);margin-inline:-12px;padding-inline:14px;font-size:19px}
+  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){width:calc(100% + 24px);margin:0 -12px 3px;padding-inline:14px;font-size:19px}
 }
 @media(max-width:700px) and (max-height:620px) and (orientation:portrait){
   :is(#pausa,#tela,#tutorial,#fim,#aviso)>div{padding-top:28px;padding-bottom:8px;background:linear-gradient(0deg,var(--sombra-forte) calc(100% - 28px),transparent)}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(h1,h2){font-size:26px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) #pausa-estado{margin:2px 0 6px;font-size:16px}
-  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){margin-bottom:0}
+  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){margin-bottom:2px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-ajustes{margin-top:4px;padding-top:2px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-volume,.p-chave,.p-som){min-height:44px}
 }
@@ -207,14 +222,14 @@ body:has(#pausa:not([hidden])) .carga>div{visibility:hidden}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-acoes .p-ajustes{flex:1 0 auto;min-height:0;margin-top:6px}
   #tutorial .p-topo h2{font-size:24px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-topo>p{margin-top:4px;font-size:16px}
-  #tutorial:not([hidden])>div{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
-  #tutorial .p-lista{top:0;bottom:auto;align-self:start;margin-inline:0;padding:0;background:none}
+  #tutorial .p-topo{flex:1 1 0;max-height:100%}
+  #tutorial .p-lista{align-self:start;padding:0}
   #tt-comandos{gap:5px 12px;margin-top:8px;padding-top:8px;font-size:15px}
   #tutorial #tt-mais{margin-top:6px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-ajustes{flex:1 1 0;min-width:0;height:max-content;min-height:100%;margin:0;padding:0;border:0}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(h1,h2){font-size:28px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) #pausa-estado{margin:0 0 6px;font-size:15px}
-  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){width:calc(100% + 28px);min-height:44px;margin:0 -14px 1px;padding:0 14px;font-size:18px}
+  :is(#pausa,#tela,#tutorial,#fim,#aviso) .p-lista>:is(button,a){width:calc(100% + 28px);min-height:44px;margin:0 -14px 3px;padding:0 14px;font-size:18px}
   :is(#pausa,#tela,#tutorial,#fim,#aviso) :is(.p-volume,.p-chave,.p-som){min-height:44px}
 }
 @media(max-height:380px) and (orientation:landscape){#pausa h2,#tutorial #tt-mais{display:none}:is(#pausa,#tela,#tutorial,#fim,#aviso) .p-volume{gap:10px}}
@@ -5285,7 +5300,7 @@ function criarTutorial(jogo      , modo            ) {
       return d
     }))
     el.hidden = false
-    el.scrollTop = 0
+    $('tt-titulo').parentElement .scrollTop = 0
     ok.focus({ preventScroll: true })
   }
   return {

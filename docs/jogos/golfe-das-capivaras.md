@@ -42,6 +42,8 @@
 
 - **Partida curta:** três buracos, de par 3 e de par 4, em cerca de quatro minutos
 - **Tacada em três toques:** começar, força e linha. O taco já vem escolhido
+- **Capivara golfista**, de boné e camisa amarela, com madeira, ferro e putter na mão. O balanço acompanha a barra de força, e ela comemora a bola no buraco
+- **Bandeira** de mastro listrado e número legível dos dois lados, que ondula com o vento. No putt ela fica até a bola chegar perto e então sobe
 - **Capivaras** que pastam, sentam, olham a tacada e pulam quando a bola passa perto
 - **Passeio** pelo buraco antes da primeira tacada, que dá para pular, e vista de cima
 - Desafio do dia, ranking, oito conquistas com peças de avatar, missões, tutorial, volume e limite diário
@@ -102,8 +104,8 @@ O que cada linha pede está em [Melhorar sem pesar](../guias/otimizar.md#melhora
 | --- | --- | --- |
 | Imagem | Sombra, luz, formas redondas, brilho | Luz em degraus com sombra tingida, borda clara nas copas, listras de corte, areia com rastelo, tufos de mato e nuvens desenhadas. Longe, cada árvore é uma figura de dois triângulos |
 | Comandos | Botão apertado um instante antes vale | A barra lê a hora do toque, e não a do quadro; vale no dedo, no mouse, no teclado e no controle |
-| Resposta | Vibração, som e movimento em cada acerto e batida | Som e vibração na tacada, na mosca e no buraco; areia, água e grama respingam; as capivaras pulam |
-| Fluidez | Câmera e movimento sem tranco | A câmera desliza atrás da bola. As sombras saem uma vez por buraco, e as árvores trocam de modelo pelo tamanho na tela |
+| Resposta | Vibração, som e movimento em cada acerto e batida | Som e vibração na tacada, na mosca e no buraco; a câmera se aproxima um instante na batida; areia, água e grama respingam; confete no buraco; as capivaras pulam |
+| Fluidez | Câmera e movimento sem tranco | A câmera desliza atrás da bola e deixa a bola sempre acima dos botões, em qualquer tela. As sombras saem uma vez por buraco, e as árvores trocam de modelo pelo tamanho na tela |
 
 ## Como funciona por dentro
 
@@ -116,9 +118,10 @@ Em `jogos/golfe-das-capivaras/src/`:
 | `partida.ts` | Os três buracos, os tacos, o vento, os pontos e os feitos |
 | `barra.ts` | Os três toques |
 | `cena.ts` | Chão, água, morros, árvores, tufos, bola e capivaras |
+| `golfista.ts` | A capivara que joga, os três tacos e o balanço, que segue a barra |
 | `pintura.ts` | Luz em degraus, curva de cor, nuvens e textura da grama |
 | `camera.ts` | De onde se vê, a cada instante |
-| `comandos.ts` | Mouse, dedo, teclado e controle |
+| `comandos.ts` | Mouse, dedo, teclado (Espaço ou Enter) e controle |
 | `arquivos.ts` | Baixa só os três buracos e a paisagem da partida |
 | `jogo.ts` | Telas, recados, placar, desafio, ranking e tempo |
 | `som.ts` | Todos os sons, feitos em código |

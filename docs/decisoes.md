@@ -2,6 +2,18 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: ferramentas e skills de jogos testadas só no golfe (#353)
+
+- **Decisão:** três coleções abertas de instruções para jogos (awesome-gamedev-agent-skills, Apache-2.0; claude-game-skills e threejs-game-skills, MIT) foram lidas como lista de conferência. Nada delas foi instalado nem copiado para o projeto. A acessibilidade foi conferida com o axe-core, fora do projeto.
+- **Ficou de fora:** glTF Transform (os campos já usam formato próprio comprimido), efeitos de pós-processamento (pesam no celular), ZzFX e jsfxr (os sons já são feitos em código), nipplejs (o gesto do jogo é arrastar) e arte paga por IA.
+- **Motivo:** o ganho veio de olhar o jogo com a lista na mão: golfista, bandeira, câmera e resposta da batida. Mais biblioteca só traria peso.
+- **Consequência:** levar isso a outros jogos depende da escolha do dono.
+
+## 2026-12-30: menu dos jogos sem bloco escuro atrás dos botões (#353)
+
+- **Decisão:** cada botão das telas comuns tem o próprio fundo, com canto redondo, e a sombra da tela é um degradê suave. Vale para todos os jogos, por `jogos/comum/telas.css`.
+- **Motivo:** o dono viu um quadrado escuro atrás de "Começar" e "Sair", que parecia erro.
+
 ## 2026-12-30: Golfe das Capivaras usa campos já gravados e conta pontos (#353)
 
 - **Decisão:** aproveitar a física e o cenário do Fairway Golf Simulator em um jogo curto: três buracos, sete paisagens, tacada em três toques. Os 28 campos são gerados no nosso computador e gravados prontos.

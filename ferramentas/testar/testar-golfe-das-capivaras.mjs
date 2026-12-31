@@ -133,6 +133,8 @@ async function teclado() {
   const { mira } = e; await p.keyboard.down('ArrowRight'); await passar(p, .4); await p.keyboard.up('ArrowRight'); const vez = (await estado(p)).mira; exigir(vez < mira - .02, 'a seta direita nao mira para a direita'); await passar(p, .3); exigir((await estado(p)).mira === vez, 'a mira ficou presa'); await p.evaluate(m => { __jogo.partida().mira = m; }, mira);
   const { taco } = e; await p.keyboard.press('ArrowUp'); exigir((await estado(p)).taco === taco - 1, 'seta para cima nao pega o taco mais longo'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('v'); exigir((await estado(p)).deCima && (await estado(p)).taco === taco, 'V nao mostra de cima'); await p.keyboard.press('v');
   e = await tacada(p, espaco); exigir(e.momento === 'voo' && e.erro === 0, 'Espaco tres vezes nao da a tacada: ' + JSON.stringify(e));
+  // Enter vale o mesmo que Espaco.
+  { const o = await abrir(PC, false, '', { antes: SEMENTE }); await o.p.click('#jogar'); await passar(o.p, .5); await o.p.keyboard.press('Enter'); await passar(o.p, .1); const f = await tacada(o.p, () => o.p.keyboard.press('Enter')); exigir(f.momento === 'voo' && f.erro === 0, 'Enter tres vezes nao da a tacada: ' + JSON.stringify(f)); await o.fim(); }
   // Segurar durante o voo adianta a bola.
   const andar = async () => { const a = await p.evaluate(() => __jogo.estado().bola.z); await passar(p, .3); return await p.evaluate(() => __jogo.estado().bola.z) - a; }; await passar(p, .5); const normal = await andar(); await p.keyboard.down('Space'); const rapido = await andar(); await p.keyboard.up('Space'); exigir(rapido > normal * 1.6, `segurar nao acelera: ${normal} e ${rapido}`);
   // Ate o fim do buraco, so com o teclado: o putt sai com dois toques.

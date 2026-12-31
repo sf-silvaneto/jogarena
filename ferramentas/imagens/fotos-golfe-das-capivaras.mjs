@@ -8,16 +8,16 @@ import { capaDe, escreverCapa } from './capa-de-link.mjs';
 import { abrirTeste, raiz } from '../testar/jogo-de-teste.mjs';
 
 const id = 'golfe-das-capivaras', { nav, base, fechar } = await abrirTeste(id), img = 'public/img', jogo = `jogos/${id}`;
-const BANDO = [[-1.7, 3, 2.5, 'olha', 1.1], [.9, 3, -2.5, 'pasta', .85], [-2.6, .4, .9, 'pasta', 1], [2.7, -1.2, -1.2, 'pasta', 1]];
-/** A capivara de frente, com a bandeira e a mata atras. A capa deixa tudo a direita, longe do texto. */
-const PERTO = { dia: 5, olho: [-1.4, .95, 6.6], alvo: [-.2, 1.05, 0], bichos: BANDO }, CAPA = { dia: 4, olho: [-3.6, 1.5, 8.6], alvo: [-3, 1.5, 0], bichos: [[-1.6, 3.2, 2.6, 'olha', 1.15], [.9, 2.6, -2.4, 'pasta', .9], [-.4, -1.8, 1, 'pasta', 1], [2.6, .2, -1.2, 'pasta', 1]] };
+const TACADA = { bola: [0, 6], golfista: [.8, -.3], bichos: [[2.2, -1.5, 2.2, 'olha', 1], [3.4, -.4, -1.2, 'pasta', .85], [-3.2, -2.6, .9, 'pasta', 1]] }, BANDO = [[-1.7, 3, 2.5, 'olha', 1.1], [.9, 3, -2.5, 'pasta', .85], [-2.6, .4, .9, 'pasta', 1], [2.7, -1.2, -1.2, 'pasta', 1]];
+/** A capivara de taco para cima, com a bandeira e a mata atras. A capa deixa tudo a direita, longe do texto. */
+const PERTO = { ...TACADA, dia: 5, olho: [.9, 1, 8.2], alvo: [-3.1, 1.1, 1.3] }, CAPA = { ...TACADA, dia: 4, olho: [.9, 1, 8.2], alvo: [-4.5, 1.2, 2.3] };
 // pasta, nome, largura, altura, cena (ver cenaDoCampo)
 const fotos = [
-  [jogo, 'carga.webp', 1600, 900, { dia: 4, olho: [-6, 9, 44], alvo: [0, 3.5, 0] }], [jogo, 'carga-celular.webp', 800, 1200, { ...PERTO, olho: [-1, 1.5, 9], alvo: [-.2, 1.9, 0] }],
+  [jogo, 'carga.webp', 1600, 900, { dia: 4, olho: [-6, 9, 44], alvo: [0, 3.5, 0] }], [jogo, 'carga-celular.webp', 800, 1200, { ...PERTO, olho: [.7, 1.2, 10], alvo: [-1.4, 1.75, 2.2] }],
   [img, `${id}-figurinha.webp`, 1000, 750, PERTO],
   [img, `${id}-arte-grande.webp`, 2560, 1440, CAPA], [img, `${id}-arte.webp`, 1600, 900, CAPA],
-  [img, `${id}-arte-celular.webp`, 1200, 1200, { ...PERTO, olho: [-1.2, 1.2, 8], alvo: [-.2, 1.5, 0] }],
-  [img, `capa-${id}-link-3.jpg`, 1200, 630, { ...CAPA, olho: [-4.6, 1.5, 9.4], alvo: [-5.1, 1.5, 0], bichos: [[-.6, 2.4, 2.6, 'olha', 1.15], [-1, -2, -2.4, 'pasta', .9], [1.6, .2, -1.2, 'pasta', 1]] }],
+  [img, `${id}-arte-celular.webp`, 1200, 1200, { ...PERTO, olho: [1.1, 1.1, 9.4], alvo: [-2.6, 1.4, 1.9] }],
+  [img, `capa-${id}-link-3.jpg`, 1200, 630, { ...CAPA, olho: [.9, 1.2, 8.2], alvo: [-6.9, 1.3, 6.3] }],
   [img, `${id}-capivaras.webp`, 960, 640, { dia: 7, olho: [-1.4, 1.1, 7.4], alvo: [-.2, 1.15, 0], bichos: BANDO.slice(0, 2) }],
   [img, `${id}-tacada.webp`, 960, 640, { dia: 4, voo: 2.6, daBola: true, olho: [1.2, 1.2, 7], alvo: [-1.5, -2.2, -14] }],
   [img, `${id}-deserto.webp`, 960, 640, { dia: 3, olho: [22, 13, 50], alvo: [-8, 0, -14] }],

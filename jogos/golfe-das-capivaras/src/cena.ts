@@ -3,6 +3,7 @@
 import * as T from 'three';
 import { abrirGzip, CHAO, LONGE, partes, PASSO, RAIO, type Campo, type Especie } from './campo.ts';
 import { desenho, nuvens, texturaDaGrama, tingirSombra, type Grama } from './pintura.ts';
+import { criarGolfista } from './golfista.ts';
 import { sortear, type Capivara } from './partida.ts';
 
 type Cores = Record<'rough' | 'semi' | 'fairway' | 'fringe' | 'green' | 'sky' | 'sand' | 'water' | 'rock' | 'waterTint' | 'tree' | 'sunColor' | 'sombra' | 'volta', string> & { sun: number; exposicao: number; chaos: Record<string, string>; mata: string[] | null };
@@ -117,9 +118,9 @@ vec4 k=smoothstep(vec4(.41+(g3-.5)*.12),vec4(.59+(g3-.5)*.12),mk);float seco=smo
 vec3 cc=mata.rgb*(.80+.40*g1)*(1.+dMato*1.15);cc=mix(cc,cc*vec3(1.16,1.05,.74),seco*.55);
 vec3 semi=cSemi*(.93+.14*g1)*(1.+dMeio*.8);cc=mix(cc,semi,smoothstep(.41,.59,mk.a+mk.r+mk.g));
 float naSaida=1.-step(26.,distance(p,saida)),onda=mix((p.y*.96+p.x*.27)*.44,p.x*2.62,naSaida),fio=max(fwidth(onda),.03),faixa=clamp(sin(onda)/fio,-1.,1.)*(1.-smoothstep(.8,2.4,fio));
-vec3 fw=cFair*(.965+.115*faixa)*(.95+.1*g1)*(1.+dFino*.62);fw=mix(fw,fw*vec3(1.2,1.06,.72),seco*.4);cc=mix(cc,fw,k.r);
+float junto=1.-smoothstep(3.,16.,length(vViewPosition)),lamina=junto>0.?(texture2D(uGrama,p*2.1).g-.5)*.9+(texture2D(uGrama,p.yx*4.7+.2).g-.5)*.6:0.;vec3 fw=cFair*(.965+.115*faixa)*(.93+.14*g1)*(1.+dFino*.85+lamina*junto);fw=mix(fw,fw*vec3(1.2,1.06,.72),seco*.4);cc=mix(cc,fw,k.r);
 float franja=smoothstep(.05,.3,mk.g)*(1.-k.b);cc=mix(cc,cFranja*(1.+dMeio*.6),franja);
-float xad=smoothstep(-.2,.2,sin(p.x*2.1))+smoothstep(-.2,.2,sin(p.y*2.1))-1.;cc=mix(cc,cGreen*(1.+.055*xad)*(1.+dFino*.4),k.g);
+float xad=smoothstep(-.2,.2,sin(p.x*2.1))+smoothstep(-.2,.2,sin(p.y*2.1))-1.;cc=mix(cc,cGreen*(1.+.055*xad)*(1.+dFino*.45+lamina*junto*.5),k.g);float beirada=smoothstep(.3,.5,mk.r)*(1.-smoothstep(.5,.72,mk.r))*(1.-mk.g)*(1.-mk.b);cc*=1.-.2*beirada;
 float labio=smoothstep(.12,.42,mk.b)*(1.-smoothstep(.5,.62,mk.b));cc*=1.-.34*labio;
 float rastelo=sin((p.x*.55+p.y+g2*7.)*17.);vec3 ar=cAreia*(.93+.1*g2)*(1.+dAreia*.9)*(1.+.035*rastelo*(1.-smoothstep(12.,45.,length(vViewPosition))));ar*=1.-.2*(1.-smoothstep(.55,.95,mk.b));cc=mix(cc,ar,k.b);
 float funda=smoothstep(.2,.8,mata.a);cc=mix(cc,cc*vec3(.42,.47,.42),funda);diffuseColor.rgb=cc;`);
@@ -228,10 +229,18 @@ void main(){vec4 c=texture2D(uFolha,vU);float a=clamp((c.a-.42)/max(fwidth(c.a),
   const solto = new T.Group(); cena.add(solto);
   const disco = new T.CircleGeometry(1, 24); disco.rotateX(-Math.PI / 2); const sombra = new T.MeshBasicMaterial({ color: '#0b140a', transparent: true, opacity: .34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
   const cova = new T.Mesh(disco, new T.MeshBasicMaterial({ color: '#10160f', polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })), aro = new T.Mesh(new T.RingGeometry(1, 1.16, 28).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#fdfdf6', polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }));
-  const mastro = new T.Mesh(new T.CylinderGeometry(.018, .018, 2.4, 8).translate(0, 1.2, 0), new T.MeshLambertMaterial({ color: '#ffffff', emissive: '#555555' })), pano = new T.PlaneGeometry(.72, .46, 10, 4).translate(.36, 2.14, 0), uPano = { tempo }, matPano = new T.MeshLambertMaterial({ color: '#ffc933', emissive: '#a87400', side: T.DoubleSide });
-  matPano.onBeforeCompile = s => { Object.assign(s.uniforms, uPano); s.vertexShader = 'uniform float tempo;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.z+=sin(position.x*7.-tempo*6.)*.07*position.x*1.4;transformed.y-=position.x*position.x*.12;'); };
-  const bandeira = new T.Group(), haste = new T.Group(); haste.add(mastro, new T.Mesh(pano, matPano)); bandeira.add(haste, cova, aro); solto.add(bandeira);
+  // A bandeira: mastro listrado com uma bola na ponta, e o pano com o numero do buraco, de barra clara e ponta em V, ondulando com luz e sombra nas dobras.
+  const formaMastro = new T.CylinderGeometry(.017, .021, 2.5, 10, 10).toNonIndexed().translate(0, 1.25, 0); { const p = formaMastro.attributes.position!, c = new Float32Array(p.count * 3), t = new T.Color(); for (let i = 0; i < p.count; i += 3) { const y = (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3; t.set(Math.floor(y / .5) % 2 ? '#e8433f' : '#ffffff'); for (let k = 0; k < 3; k++) t.toArray(c, (i + k) * 3); } formaMastro.setAttribute('color', new T.BufferAttribute(c, 3)); }
+  const mastro = new T.Mesh(formaMastro, new T.MeshLambertMaterial({ vertexColors: true, emissive: '#3a3a3a' })), ponta = new T.Mesh(new T.SphereGeometry(.042, 14, 10).translate(0, 2.53, 0), new T.MeshLambertMaterial({ color: '#ffc933', emissive: '#7a5200' }));
+  // Um pano para cada lado: por tras o numero tambem se le certo.
+  const numeros = [1, -1].map(lado => { const tela = document.createElement('canvas'); tela.width = 256; tela.height = 160; const t = new T.CanvasTexture(tela); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return { lado, g: tela.getContext('2d')!, t }; });
+  const pintarPano = (n: number) => { for (const { lado, g, t } of numeros) { g.clearRect(0, 0, 256, 160); g.beginPath(); g.moveTo(0, 0); g.lineTo(256, 0); g.lineTo(212, 80); g.lineTo(256, 160); g.lineTo(0, 160); g.closePath(); g.fillStyle = '#ffc933'; g.fill(); g.save(); g.clip(); g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 256, 15); g.fillRect(0, 145, 256, 15); g.fillStyle = '#5b3fa0'; g.fillRect(0, 0, 16, 160); g.restore(); g.fillStyle = '#2a1745'; g.font = '800 104px Rubik, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(112, 86); g.scale(lado, 1); g.fillText(String(n), 0, 0); g.restore(); t.needsUpdate = true; } };
+  const pano = new T.PlaneGeometry(.96, .6, 18, 4).translate(.49, 2.17, 0), uPano = { tempo }, panos = numeros.map(({ lado, t }) => new T.MeshLambertMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .34, alphaTest: .5, side: lado > 0 ? T.FrontSide : T.BackSide }));
+  for (const p of panos) p.onBeforeCompile = s => { Object.assign(s.uniforms, uPano); s.vertexShader = 'uniform float tempo;varying float vDobra;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position;float f=position.x*7.5-tempo*5.5+position.y*.9;transformed.z+=(sin(f)*.05+sin(f*1.9+1.)*.014)*min(1.,position.x*1.8);transformed.y-=position.x*position.x*.1;vDobra=cos(f)*min(1.,position.x*1.8);'); s.fragmentShader = 'varying float vDobra;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight*=1.+vDobra*.2;\n#include <opaque_fragment>'); };
+  let fora = false; const bandeira = new T.Group(), haste = new T.Group(); haste.add(mastro, ponta, ...panos.map(p => new T.Mesh(pano, p))); bandeira.add(haste, cova, aro); solto.add(bandeira);
   const bola = new T.Mesh(new T.SphereGeometry(1, 20, 14), new T.MeshLambertMaterial({ color: '#ffffff', emissive: '#a5a5a5' })), sombraBola = new T.Mesh(disco, sombra); solto.add(bola, sombraBola);
+  const golfista = criarGolfista(), sombraDele = new T.Mesh(disco, sombra); solto.add(golfista.raiz, sombraDele); sombraDele.visible = false;
+  const marcos = new T.Group(), matMarco = desenho({ color: '#ffc933' }), formaMarco = new T.SphereGeometry(.075, 18, 12); for (let i = 0; i < 2; i++) marcos.add(new T.Mesh(formaMarco, matMarco), new T.Mesh(disco, sombra)); solto.add(marcos);
   const N = 90, fita = new T.BufferGeometry(), fitaPos = new Float32Array(N * 6), fitaCor = new Float32Array(N * 8); { const ind: number[] = []; for (let i = 0; i < N - 1; i++) ind.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); fita.setIndex(ind); fita.setAttribute('position', new T.BufferAttribute(fitaPos, 3)); fita.setAttribute('color', new T.BufferAttribute(fitaCor, 4)); }
   const rastro = new T.Mesh(fita, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false })); rastro.frustumCulled = false; solto.add(rastro);
   const pontos = new T.InstancedMesh(disco, new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6, fog: false, toneMapped: false }), 80), alvo = new T.Mesh(new T.RingGeometry(.86, 1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#ffc933', transparent: true, opacity: .95, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); pontos.frustumCulled = false; pontos.count = 0; alvo.renderOrder = 5; solto.add(pontos, alvo);
@@ -239,7 +248,7 @@ void main(){vec4 c=texture2D(uFolha,vU);float a=clamp((c.a-.42)/max(fwidth(c.a),
   const facho = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 10, 1, true).translate(0, .5, 0), new T.MeshBasicMaterial({ color: '#ffc933', transparent: true, opacity: .55, depthWrite: false, fog: false, toneMapped: false })); solto.add(facho);
   const bichos = new T.InstancedMesh(modeloDaCapivara(), desenho({ vertexColors: true }), 12), sombras = new T.InstancedMesh(disco, sombra, 12); bichos.frustumCulled = sombras.frustumCulled = false; solto.add(bichos, sombras);
   const bando: { x: number; z: number; rumo: number; pulo: number }[] = [];
-  const GOTAS = 60, gotas = new T.InstancedMesh(new T.SphereGeometry(1, 6, 5), new T.MeshLambertMaterial({ color: '#ffffff', emissive: '#333333' }), GOTAS); gotas.frustumCulled = false; gotas.count = 0; solto.add(gotas); let voando: { p: T.Vector3; v: T.Vector3; ate: number; r: number }[] = [];
+  const GOTAS = 120, gotas = new T.InstancedMesh(new T.SphereGeometry(1, 6, 5), new T.MeshLambertMaterial({ color: '#ffffff', emissive: '#333333' }), GOTAS); gotas.instanceColor = new T.InstancedBufferAttribute(new Float32Array(GOTAS * 3).fill(1), 3); gotas.frustumCulled = false; gotas.count = 0; solto.add(gotas); let voando: { p: T.Vector3; v: T.Vector3; ate: number; r: number; cor: T.Color; pesa: number }[] = [];
   const m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(), esc = new T.Vector3(), normal = new T.Vector3(), CIMA = new T.Vector3(0, 1, 0);
   const deitar = (x: number, z: number, passo = .4) => { const c = campo!; normal.set(c.altura(x - passo, z) - c.altura(x + passo, z), 2 * passo, c.altura(x, z - passo) - c.altura(x, z + passo)).normalize(); return q.setFromUnitVectors(CIMA, normal); };
 
@@ -247,24 +256,25 @@ void main(){vec4 c=texture2D(uFolha,vU);float a=clamp((c.a-.42)/max(fwidth(c.a),
     renderer, camera,
     medir(l: number, a: number, dpr: number, nivel: number) { renderer.setPixelRatio(dpr); renderer.setSize(l, a, false); camera.aspect = l / a; camera.fov = a > l ? 62 : 48; camera.updateProjectionMatrix(); uCorte.value = (leve ? 75 : 150) * [1, .9, .8, .65, .5][nivel]!; ultimaVista.p.x = 1e9; },
     /** Troca o buraco. As sombras do campo saem uma vez so: o sol nao anda. */
-    montar(c: Campo, a: Arvores) {
+    montar(c: Campo, a: Arvores, buraco = 1) {
       velhos.push(...soltar); soltar = []; cena.remove(grupo); grupo = new T.Group(); cena.add(grupo); campo = c; arvores = a; const { cores } = a, { nx, nz, x0, z0 } = c.dados;
       uCeu.baixo.value.set(cores.sky); uNevoa.cor.value.set(cores.sky); uBorda.value.set(cores.sky); (cena.fog as T.Fog).color.set(cores.sky); sol.color.set(cores.sunColor); uSolCor.value.set(cores.sunColor); uCeu.brilho.value.set(cores.sunColor); luz.groundColor.set('#777855').lerp(new T.Color(cores.volta), .5); tingirSombra(cores.sombra); renderer.toneMappingExposure = cores.exposicao;
       const alto = Math.max(34, Math.min(52, cores.sun + 12)) * Math.PI / 180; uSol.value.set(Math.cos(alto) * .8, Math.sin(alto), Math.cos(alto) * .6).normalize();
       const tCor = chaoPerto(c, cores); morros(c, cores); agua(c, cores, tCor); mata(c, a);
       const meio = z0 + nz * PASSO / 2, alcance = Math.max(nx, nz) * PASSO / 2 + 10; sol.target.position.set(0, c.terreno(0, meio), meio); sol.position.copy(uSol.value).multiplyScalar(420).add(sol.target.position); sol.target.updateMatrixWorld(); const s = sol.shadow.camera; s.left = -alcance; s.right = alcance; s.top = alcance * .8; s.bottom = -alcance * .8; s.near = 60; s.far = 900; s.updateProjectionMatrix(); void x0;
-      const b = c.bandeira, y = c.terreno(b.x, b.z); bandeira.position.set(b.x, y, b.z); for (const d of [cova, aro]) { d.quaternion.copy(deitar(b.x, b.z, .1)); d.scale.setScalar(.054); d.position.y = .002; }
-      bando.length = 0; voando = []; gotas.count = 0; repartir(true); renderer.shadowMap.needsUpdate = true;
+      const b = c.bandeira, y = c.terreno(b.x, b.z); bandeira.position.set(b.x, y, b.z); pintarPano(buraco); for (const d of [cova, aro]) { d.quaternion.copy(deitar(b.x, b.z, .1)); d.scale.setScalar(.054); d.position.y = .002; }
+      { const [tx, tz] = c.dados.tee; [-1, 1].forEach((l, i) => { const x = tx! + l * 1.7, z = tz! + .5, y = c.altura(x, z), [bolota, chao] = [marcos.children[i * 2]!, marcos.children[i * 2 + 1]!]; bolota.position.set(x, y + .055, z); chao.position.set(x + .02, y + .012, z + .02); chao.quaternion.copy(deitar(x, z)); chao.scale.setScalar(.09); }); }
+      golfista.esconder(); sombraDele.visible = false; bando.length = 0; voando = []; gotas.count = 0; repartir(true); renderer.shadowMap.needsUpdate = true;
     },
     /** Ate onde a bandeira vai, ja crescida pela distancia. */
     get topo() { return bandeira.position.y + 2.5 * haste.scale.y; },
     /** O desenho da grama, que chega junto com o campo. */
     grama(g: Grama) { const t = uGrama.value; if (t.image.width === g.lado) return; t.dispose(); t.image = { data: g.dados, width: g.lado, height: g.lado }; t.needsUpdate = true; },
     get pronta() { return !!campo && !!arvores; },
-    hasteDentro(x: boolean) { haste.visible = x; },
+    hasteDentro(x: boolean, ja = true) { fora = !x; if (ja) { haste.visible = x; haste.position.y = 0; } },
     /** De longe, a bandeira cresce um pouco, para dar para ver. */
     virarPano(x: number, z: number) { haste.rotation.y = Math.atan2(-z, x); },
-    bola(x: number, y: number, z: number, visivel = true) { bola.visible = sombraBola.visible = visivel; const d = camera.position.distanceTo(v.set(x, y, z)), r = Math.max(.0214, d * .0052); bola.position.set(x, y - .0214 + r, z); bola.scale.setScalar(r); const chao = campo!.altura(x, z), alto = Math.max(0, y - chao); sombraBola.position.set(x, chao + .004, z); sombraBola.quaternion.copy(deitar(x, z, .1)); sombraBola.scale.setScalar(r * 1.25 + Math.min(.5, alto * .02)); },
+    bola(x: number, y: number, z: number, visivel = true) { bola.visible = sombraBola.visible = visivel; const d = camera.position.distanceTo(v.set(x, y, z)), r = Math.max(.0214, d * .0066); bola.position.set(x, y - .0214 + r, z); bola.scale.setScalar(r); const chao = campo!.altura(x, z), alto = Math.max(0, y - chao); sombraBola.position.set(x, chao + .004, z); sombraBola.quaternion.copy(deitar(x, z, .1)); sombraBola.scale.setScalar(r * 1.25 + Math.min(.5, alto * .02)); },
     /** O rastro da bola: os ultimos pontos, do mais velho para o mais novo. */
     rastro(l: { x: number; y: number; z: number }[]) {
       rastro.visible = l.length > 1; if (!rastro.visible) return; const n = Math.min(N, l.length), de = l.length - n; let px = 0, pz = 1;
@@ -287,14 +297,21 @@ void main(){vec4 c=texture2D(uFolha,vU);float a=clamp((c.a-.42)/max(fwidth(c.a),
         m.compose(v.set(b.x, y - (senta ? .1 : 0) - come * .1 + salta + (anda ? Math.abs(Math.sin(t * 9 + i)) * .03 : 0), b.z), q.setFromEuler(e), esc.setScalar(k.tamanho)); bichos.setMatrixAt(i, m); m.compose(v.set(b.x, y + .02, b.z), deitar(b.x, b.z), esc.set(.38 * k.tamanho, 1, .5 * k.tamanho)); sombras.setMatrixAt(i, m);
       }); bichos.instanceMatrix.needsUpdate = sombras.instanceMatrix.needsUpdate = true; bichos.boundingSphere = null;
     },
+    /** A capivara que joga. Fica do lado esquerdo da mira; `perto`: em tela estreita ela encolhe, para nao tapar o jogo. */
+    golfista: {
+      por(b: { x: number; y: number; z: number }, mira: number, tipo: 'madeira' | 'ferro' | 'putter') { const c = campo!, escala = camera.aspect < 1 ? .92 : 1.12, x = b.x + Math.cos(mira) * .92 * escala, z = b.z - Math.sin(mira) * .92 * escala, y = c.altura(b.x, b.z), y2 = c.altura(x, z); golfista.por(b.x, y, b.z, mira, tipo, escala, Math.max(-.25, Math.min(.25, y2 - y))); sombraDele.visible = true; sombraDele.position.set(x, y2 + .01, z); sombraDele.quaternion.copy(deitar(x, z)); sombraDele.scale.set(.36 * escala, 1, .36 * escala); },
+      esconder() { golfista.esconder(); sombraDele.visible = false; }, preparar: golfista.preparar, bater: golfista.bater, festejar: golfista.festejar, passar: golfista.passar,
+    },
+    /** Papel picado no buraco. */
+    festa(x: number, y: number, z: number, quantas: number) { const CORES = ['#ffc933', '#ffffff', '#e0457b', '#5b3fa0', '#39b36b']; for (let i = 0; i < quantas; i++) { const a = Math.random() * 6.28, f = 1 + Math.random() * 1.6; voando.push({ p: new T.Vector3(x, y, z), v: new T.Vector3(Math.sin(a) * f, 3 + Math.random() * 2.6, Math.cos(a) * f), ate: 1.5 + Math.random(), r: .022 + Math.random() * .02, cor: new T.Color(CORES[i % CORES.length]), pesa: .55 }); } voando = voando.slice(-GOTAS); },
     pular(x: number, z: number) { let i = -1, d = 9; bando.forEach((b, k) => { const e = Math.hypot(b.x - x, b.z - z); if (e < d) { d = e; i = k; } }); if (i >= 0) bando[i]!.pulo = .6; },
-    respingar(x: number, y: number, z: number, cor: string, forca: number, quantas = 18) { (gotas.material as T.MeshLambertMaterial).color.set(cor); for (let i = 0; i < quantas; i++) { const a = Math.random() * 6.28, f = forca * (.3 + Math.random() * .7); voando.push({ p: new T.Vector3(x, y, z), v: new T.Vector3(Math.sin(a) * f * .5, f * (1 + Math.random()), Math.cos(a) * f * .5), ate: .7 + Math.random() * .5, r: .02 + Math.random() * .035 }); } voando = voando.slice(-GOTAS); },
+    respingar(x: number, y: number, z: number, cor: string, forca: number, quantas = 18, tam = 1) { const tinta = new T.Color(cor); for (let i = 0; i < quantas; i++) { const a = Math.random() * 6.28, f = forca * (.3 + Math.random() * .7); voando.push({ p: new T.Vector3(x, y, z), v: new T.Vector3(Math.sin(a) * f * .5, f * (1 + Math.random()), Math.cos(a) * f * .5), ate: .7 + Math.random() * .5, r: (.02 + Math.random() * .035) * tam, cor: tinta, pesa: 1 }); } voando = voando.slice(-GOTAS); },
     /** Vista de cima: sem nevoa e com todas as arvores. */
     longe(x: boolean) { const f = cena.fog as T.Fog; if ((f.near > 1000) === x) return; f.near = x ? 2000 : PERTO_NEVOA; f.far = x ? 9000 : LONGE_NEVOA; uNevoa.faixa.value.set(f.near, f.far); deCima = x; uDeCima.value = x ? 1 : 0; ultimaVista.p.x = 1e9; },
     projetar(x: number, y: number, z: number) { v.set(x, y, z).project(camera); return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, frente: v.z < 1 }; },
     desenhar(t: number, dt = 0, preparando = false) {
-      if (!campo) return; tempo.value = t; camera.updateMatrixWorld(); if (renderer.shadowMap.needsUpdate) { renderer.render(cena, camera); } repartir(); ceu.position.copy(camera.position); haste.scale.setScalar(Math.max(1, Math.min(2.6, camera.position.distanceTo(bandeira.position) * .014)));
-      for (const g of voando) { g.ate -= dt; g.v.y -= 9.8 * dt; g.p.addScaledVector(g.v, dt); } voando = voando.filter(g => g.ate > 0); gotas.count = voando.length; voando.forEach((g, i) => { m.makeScale(g.r, g.r, g.r).setPosition(g.p); gotas.setMatrixAt(i, m); }); gotas.instanceMatrix.needsUpdate = true; renderer.render(cena, camera); if (velhos.length && !preparando) { for (const f of velhos) f(); velhos = []; }
+      if (!campo) return; tempo.value = t; camera.updateMatrixWorld(); if (renderer.shadowMap.needsUpdate) { renderer.render(cena, camera); } repartir(); ceu.position.copy(camera.position); if (fora && haste.visible) { haste.position.y += dt * 5; if (haste.position.y > 2.6) haste.visible = false; } haste.scale.setScalar(Math.max(1, Math.min(2.6, camera.position.distanceTo(bandeira.position) * .014)));
+      for (const g of voando) { g.ate -= dt; g.v.y -= 9.8 * g.pesa * dt; if (g.pesa < 1) g.v.multiplyScalar(1 - dt * 1.4); g.p.addScaledVector(g.v, dt); } voando = voando.filter(g => g.ate > 0); gotas.count = voando.length; voando.forEach((g, i) => { m.makeScale(g.r, g.r, g.r).setPosition(g.p); gotas.setMatrixAt(i, m); gotas.setColorAt(i, g.cor); }); gotas.instanceMatrix.needsUpdate = true; gotas.instanceColor!.needsUpdate = true; renderer.render(cena, camera); if (velhos.length && !preparando) { for (const f of velhos) f(); velhos = []; }
     },
   };
 }

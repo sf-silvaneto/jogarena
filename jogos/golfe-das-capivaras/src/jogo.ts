@@ -63,7 +63,7 @@ async function comecar() {
     larg = Math.max(1, document.documentElement.clientWidth); alt = Math.max(1, document.documentElement.clientHeight); const d = DEGRAUS[nitidez.nivel]!;
     cena.medir(larg, alt, Math.min(devicePixelRatio || 1, d.teto, Math.sqrt(d.pontos / (larg * alt))), nitidez.nivel);
   }
-  addEventListener('resize', () => { medir(); if (pausado) desenhar(); }); medir();
+  addEventListener('resize', () => { medir(); if (fase === 'jogo') acharFundo(); if (pausado) desenhar(); }); medir();
   // O aparelho pode tirar a placa de video do jogo: pausa, e o campo volta com ela.
   tela.addEventListener('webglcontextlost', e => { e.preventDefault(); if (jogando()) pausar(true); });
   tela.addEventListener('webglcontextrestored', () => { cena.renderer.shadowMap.needsUpdate = true; medir(); desenhar(); });
@@ -113,12 +113,14 @@ async function comecar() {
     if (deCima) { deCima = false; jaCamera = true; if (barra.fase === 'parada') return; } if (barra.fase === 'parada') { barra.comecar(hora, partida.ePutt); som.toque(true); return; }
     const sai = barra.tocar(hora); if (sai) soltar(sai); else if (barra.fase === 'linha') { som.trava(); vibrar(.2, 10); }
   }
-  function mirar() { ir('mira'); jaCamera = true; deCima = false; barra.parar(); bola = noChao(); feita = ''; cena.hasteDentro(!partida.noGreen); som.vento(Math.hypot(...partida.vento)); }
+  /** Onde comecam os botoes, em partes da altura da tela, ja com o lugar da dica: a camera poe a bola acima daqui. */
+  let fundo = .8; const acharFundo = () => { const b = $('baixo'), antes = b.hidden; b.hidden = false; const y = $('escolha').getBoundingClientRect().top; b.hidden = antes; if (y > 0) fundo = (y - (alt <= 480 ? 6 : 58)) / alt; };
+  function mirar() { acharFundo(); ir('mira'); jaCamera = true; deCima = false; barra.parar(); bola = noChao(); feita = ''; cena.hasteDentro(!partida.ePutt || partida.distancia > 2.5); som.vento(Math.hypot(...partida.vento)); }
   const noChao = () => { const { x, z } = partida.bola; return { x, y: partida.campo.altura(x, z) + .0214, z }; };
   function soltar({ parte, erro }: { parte: number; erro: number }) {
-    const putt = partida.ePutt, bichos = partida.capivaras.map(k => ({ ...k })), avisos = partida.bater(parte, erro), [a] = avisos; if (a?.tipo !== 'tacada') return; barra.parar(); erroDaLinha = putt ? null : erro;
+    const putt = partida.ePutt, bichos = partida.capivaras.map(k => ({ ...k })), avisos = partida.bater(parte, erro), [a] = avisos; if (a?.tipo !== 'tacada') return; barra.parar(); cena.golfista.bater(); if (!calmo && !putt) camera.impacto(.45 + parte * .55); erroDaLinha = putt ? null : erro;
     voo = { r: a.r, avisos: avisos.slice(1), t: 0, i: 0, toque: 0, putt, bichos, parte }; ir('voo'); som.tacada(putt ? parte : parte * Math.min(1, TACOS.indexOf(a.taco) < PUTTER - 2 ? 1 : .7), putt); vibrar(putt ? .2 : .35 + parte * .4, putt ? 12 : 28);
-    if (!putt) { const chao = partida.campo.chao(bola.x, bola.z); if (chao === 'sand') cena.respingar(bola.x, bola.y, bola.z, '#ead9ae', 4, 26); else if (chao !== 'tee') cena.respingar(bola.x, bola.y, bola.z, '#5c8a3a', 2.6, 9); if (!erro) { som.mosca(); recado('Na mosca!', 1.1, '', 'bom'); } else if (Math.abs(erro) > .45) recado(erro < 0 ? 'Cedo demais: foi para a esquerda' : 'Tarde demais: foi para a direita', 1.6); }
+    if (!putt) { const chao = partida.campo.chao(bola.x, bola.z); if (chao === 'sand') cena.respingar(bola.x, bola.y, bola.z, '#ead9ae', 4, 26); else cena.respingar(bola.x, bola.y, bola.z, '#5c8a3a', chao === 'tee' ? 1.8 : 2.6, chao === 'tee' ? 8 : 14, .45); if (!erro) { som.mosca(); recado('Na mosca!', 1.1, '', 'bom'); } else if (Math.abs(erro) > .45) recado(erro < 0 ? 'Cedo demais: foi para a esquerda' : 'Tarde demais: foi para a direita', 1.6); }
   }
 
   /** A bola anda pelo caminho ja calculado; os toques soltam som e respingo na hora certa. */
@@ -128,13 +130,14 @@ async function comecar() {
     for (; w.toque < toques.length && toques[w.toque]!.t <= w.t; w.toque++) {
       const q = toques[w.toque]!; som.chao(q.oque, q.forca); if (q.oque === 'water') { cena.respingar(q.x, partida.campo.altura(q.x, q.z), q.z, '#dff2fb', 5, 34); vibrar(.5, 60); } else if (q.oque === 'sand') cena.respingar(q.x, q.y, q.z, '#ead9ae', Math.min(4, q.forca * .25), 16); else if (q.oque === 'folhas') cena.respingar(q.x, q.y, q.z, '#4c7a35', 1.6, 10); else if (q.oque === 'capivara') { cena.pular(q.x, q.z); recado('Quase acordou a capivara!', 1.8); vibrar(.4, 40); } else if (q.oque === 'haste') vibrar(.4, 25);
     }
+    if (w.putt && Math.hypot(bola.x - partida.campo.bandeira.x, bola.z - partida.campo.bandeira.z) < 2) cena.hasteDentro(false, false);
     camera.seguir(partida.campo, bola, v, w.putt, dt, calmo); if (w.t >= l.at(-1)!.t) { bola = { ...l.at(-1)! }; ir('fim-da-tacada'); chegou(w.avisos, w.r); }
   }
   let feito: Feito | null = null;
   function chegou(avisos: Aviso[], r: Resultado) {
     feito = null; for (const a of avisos) {
       if (a.tipo === 'agua') recado('Na água!', 2.2, 'Mais uma tacada na conta'); else if (a.tipo === 'fora') recado('Fora do campo!', 2.2, 'Mais uma tacada na conta, do mesmo lugar'); else if (a.tipo === 'parou' && r.noGreen && !voo!.putt) recado('No green!', 1.4, `${metros(Math.hypot(r.fim.x - partida.campo.bandeira.x, r.fim.z - partida.campo.bandeira.z))} até o buraco`, 'bom'); else if (a.tipo === 'parou' && r.raspou) recado('Raspou na borda!', 1.4);
-      else if (a.tipo === 'buraco') { feito = a.feito; const s = feito.tacadas - feito.par, antes = mostrados; mostrados = partida.pontos; som.buraco(feito.desistiu ? 3 : s); if (r.naCova) vibrar(.7, 80);
+      else if (a.tipo === 'buraco') { feito = a.feito; const s = feito.tacadas - feito.par, antes = mostrados; mostrados = partida.pontos; som.buraco(feito.desistiu ? 3 : s); if (!feito.desistiu) { cena.golfista.festejar(); if (!calmo) { const f = partida.campo.bandeira; cena.festa(f.x, partida.campo.altura(f.x, f.z) + .1, f.z, s < 0 ? 90 : s === 0 ? 60 : 24); } } if (r.naCova) vibrar(.7, 80);
         const nome = feito.desistiu ? 'Próximo buraco' : feito.tacadas === 1 ? 'Buraco em uma!' : `${NOMES[s] ?? tacadas(feito.tacadas)}${s <= 0 ? '!' : ''}`; recado(`${nome}${feito.pontos ? ` +${feito.pontos}` : ''}`, 60, [feito.desistiu ? 'Limite de tacadas neste buraco' : tacadas(feito.tacadas), ...a.premios].join(' · '), s <= 0 && !feito.desistiu ? 'bom' : ''); $('falado').textContent = $('recado').textContent;
         if (ALVO && mostrados >= ALVO && antes < ALVO) som.nota(1047, .5, .12, .9); }
     }
@@ -143,7 +146,7 @@ async function comecar() {
   // --- partida
   const missoes = criarMissoes(ID, DIA);
   const ranking = criarRanking(ID, $('ganhou'));
-  function montar() { cena.grama(material.grama); cena.montar(partida.campo, material.arvores); bola = noChao(); cena.virarPano(partida.vento[0], partida.vento[2] || .01); }
+  function montar() { cena.grama(material.grama); cena.montar(partida.campo, material.arvores, partida.buraco + 1); bola = noChao(); cena.virarPano(partida.vento[0], partida.vento[2] || .01); }
   async function iniciar() {
     if (naTela() || abrindo) return; som.abrir(); const p = proxima;
     if (!p.material) {
@@ -238,13 +241,13 @@ async function comecar() {
 
   // --- cada quadro
   function mover(dt: number) {
-    noMomento += dt; if (fase !== 'jogo') { camera.sobrevoar(partida.campo, calmo ? .3 : .5 - Math.cos(t * .07 + 1.1) * .34, .7); return; }
+    noMomento += dt; camera.passar(dt); if (fase !== 'jogo') { camera.sobrevoar(partida.campo, calmo ? .3 : .5 - Math.cos(t * .07 + 1.1) * .34, .7); return; }
     som.ambiente(dt);
     if (momento === 'passeio') { camera.sobrevoar(partida.campo, Math.min(1, noMomento / 4.4)); if (noMomento > 4.7) mirar(); }
     else if (momento === 'mira') {
       const lado = barra.fase === 'parada' ? cmd.mirar(dt) : 0; if (lado) virar(-lado * dt * (partida.ePutt ? .5 : .75));
       const sai = barra.passar(relogio()); if (sai === 'cancelou') recado('Tacada cancelada', 1); else if (sai) soltar(sai);
-      if (momento === 'mira') { if (deCima) camera.deCima(partida.campo, bola); else camera.mirar(partida.campo, bola, partida.mira, partida.ePutt, dt, jaCamera || calmo); jaCamera = false; }
+      if (momento === 'mira') { if (deCima) camera.deCima(partida.campo, bola); else camera.mirar(partida.campo, bola, partida.mira, partida.ePutt, dt, jaCamera || calmo, fundo); jaCamera = false; }
     } else if (momento === 'voo') voar(dt);
     else if (momento === 'fim-da-tacada') { camera.seguir(partida.campo, bola, { x: 0, y: 0, z: 0 }, voo!.putt, dt, calmo); if (noMomento > (feito ? .5 : voo!.avisos.some(a => a.tipo !== 'parou') ? 1.7 : .9)) { if (feito) ir('buraco'); else mirar(); } }
     else if (momento === 'buraco') { if (noMomento > 3.4) { recadoAte = t; partida.proximo(); if (partida.acabou) { terminar(); return; } ir('troca'); $('veu').className = 'fechado'; } }
@@ -258,11 +261,12 @@ async function comecar() {
     mover(dt); if (recadoAte && t > recadoAte) { $('recado').classList.remove('vivo'); recadoAte = 0; } cenario(dt); if (fase === 'jogo') painel();
   }
   /** So as fotos do site trocam a camera. */
-  let pose: { olho: [number, number, number]; alvo: [number, number, number] } | null = null;
+  let pose: { olho: [number, number, number]; alvo: [number, number, number]; golfista?: [number, number] } | null = null;
   function cenario(dt: number) {
     const mira = fase === 'jogo' && momento === 'mira', andando = fase === 'jogo' && (momento === 'voo' || momento === 'fim-da-tacada' || momento === 'buraco');
     if (TESTE && pose) { cena.camera.up.set(0, 1, 0); cena.camera.position.set(...pose.olho); cena.camera.lookAt(...pose.alvo); } cena.camera.updateMatrixWorld(); cena.longe(mira && deCima);
-    cena.bola(bola.x, bola.y, bola.z, !(andando && voo!.r.naCova && momento !== 'voo')); cena.capivaras(andando ? voo!.bichos : partida.capivaras, calmo ? 0 : t, dt, bola);
+    cena.bola(bola.x, bola.y, bola.z, !(andando && voo!.r.naCova && momento !== 'voo')); const g = cena.golfista; if (mira && !deCima) { const putt = partida.ePutt; g.por(bola, partida.mira, putt ? 'putter' : partida.taco < 2 ? 'madeira' : 'ferro'); g.preparar(barra.fase === 'parada' ? 0 : Math.max(0, barra.lugar(relogio())), putt, calmo ? 0 : t * 2); g.passar(dt, putt, null); if (TESTE && pose?.golfista) { g.preparar(pose.golfista[0], putt, 0); for (let i = 0; i < 40; i++) g.passar(.05, putt, pose.golfista[1]); } } else if (andando && voo) g.passar(dt, voo.putt, 1.15); else g.esconder();
+    cena.capivaras(andando ? voo!.bichos : partida.capivaras, calmo ? 0 : t, dt, bola);
     if (andando && voo) { const l = voo.r.pontos, n = Math.min(80, voo.i + 1), q = Array.from({ length: n }, (_, k) => l[Math.floor(k * voo!.i / Math.max(1, n - 1))]!); q.push(bola as (typeof l)[number]); cena.rastro(q); } else cena.rastro([]);
     if (mira && barra.fase !== 'linha' && !pose) { const s = sugestao(), d = Math.min(partida.distancia, partida.alcance() * 1.05), b = partida.bola; cena.mira(s.pontos, partida.ePutt ? null : { x: b.x + Math.sin(partida.mira) * d, z: b.z + Math.cos(partida.mira) * d, r: Math.max(1.2, d * .03) }); } else cena.mira([], null);
   }
