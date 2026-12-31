@@ -97,6 +97,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'golfe-das-capivaras') return pontos > 1200 || pontos > 200 + segundos * 6;
   // Vinte jogadas: em 2.400 partidas do robo, a melhor fez 30.700. Reacao longa rende mais, e tambem demora mais.
   if (jogo === 'trinca-do-toto') return pontos > 45_000 || pontos > 4_000 + segundos * 400;
+  // Noventa segundos: o caminho vale 1.000, e quem chega em uns 28 s na frente de todos faz perto de 3.600.
+  if (jogo === 'pula-pula-nas-nuvens') return pontos > 3_700 || pontos > 600 + segundos * 120;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

@@ -2,6 +2,14 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Pula-Pula nas Nuvens, a partir de Bounce Buds (#359)
+
+- **Decisão:** passar o jogo para TypeScript com a mesma física, pistas, monstrinhos e música, em português e com nome próprio. O modo online saiu, e o tempo por corrida ficou fixo em 90 segundos.
+- **Pontos:** caminho (até 1.000), mais 30 por segundo que sobrou e 150 por rival atrás. O original só classificava por tempo, e o ranking do site precisa de um número que cresce e que valha também para quem não chega.
+- **Desafio do dia:** a pista do dia, com os obstáculos começando em um ponto que muda a cada dia.
+- **Motivo:** o online punha crianças em sala com desconhecidos e dependia de um servidor de outra pessoa.
+- **Consequência:** as escolhas foram feitas sem o dono, que autorizou publicar os jogos da fila; ele pode trocar o que quiser.
+
 ## 2026-12-30: Trinca do Totó, a partir de Rufus Crush, com duas formas de jogar (#357)
 
 - **Decisão:** passar o jogo inteiro do Rust para TypeScript, com nomes próprios (Totó, Disparada, Latidão, Totó Dourado) e sem a palavra "Crush". Ficam as 1.036 fases e entra uma partida rápida de 20 jogadas, a única que vale recorde, desafio do dia e ranking.

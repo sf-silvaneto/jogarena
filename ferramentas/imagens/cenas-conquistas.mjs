@@ -16,6 +16,7 @@ import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
 import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
+import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
@@ -95,6 +96,16 @@ const JOGOS = {
     ouro: { fase: 18, poe: [[3, 3, 'dourado']], faz: [3, 3, 4, 3], seg: .55, foco: [[3, 3], 1.9] },
     dupla: { fase: 30, poe: [[2, 3, 'dourado'], [3, 3, 'dourado'], [1, 3, 0], [4, 3, 2]], foco: [[2, 3], 3, -.06] },
   }).map(([k, c]) => [k, [cenaDoTabuleiro, c]])) },
+  'pula-pula-nas-nuvens': { abrir: abrirCorrida, cenas: Object.fromEntries(Object.entries({
+    chegada: { ate: .985 },
+    pirueta: { ate: .12, pulo: .3 },
+    podio: { podio: true },
+    acrobata: { pista: 1, ate: .5, pulo: .35 },
+    campeao: { podio: true, bicho: 5 },
+    inteiro: { pista: 2, ate: .33 },
+    voando: { pista: 1, ate: .8, pulo: .3 },
+    rei: { podio: true, bicho: 2 },
+  }).map(([k, c]) => [k, [cenaDaCorrida, c]])) },
   'sinuca-do-caramelo': { abrir: abrirMesa, cenas: (() => {
     // Bolas nos lugares dados, em partes da mesa, com o taco puxado no rumo da cacapa de um canto.
     const c = cena => [cenaDaMesa, cena], ne = -Math.PI / 4, b = [0, .82, .36], x = [.89, .22];

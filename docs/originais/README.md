@@ -29,6 +29,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Basquete no Terraço](../jogos/basquete-no-terraco.md) | [Sunset Hoops](sunset-hoops.md) | `71c004d` | 2026-12-30 | Não | Não que se saiba: mesma quadra, física, arremessos e sons |
 | [Golfe das Capivaras](../jogos/golfe-das-capivaras.md) | [Fairway Golf Simulator](fairway-golf-simulator.md) | `a9dfafb` | 2026-12-30 | Não | Sim, de propósito: campos já prontos e bem mais leves |
 | [Trinca do Totó](../jogos/trinca-do-toto.md) | [Rufus Crush](rufus-crush.md) | `ccd18d8` | 2026-12-30 | Não | Pouco: mesmas fases, desenhos, efeitos e sons; saiu o álbum de histórias |
+| [Pula-Pula nas Nuvens](../jogos/pula-pula-nas-nuvens.md) | [Bounce Buds](bounce-buds.md) | `8ba16c9` | 2026-12-31 | Não | Não que se saiba: mesmas pistas, física, monstrinhos e música; saiu o online |
 
 ## Conferência a cada 7 dias
 

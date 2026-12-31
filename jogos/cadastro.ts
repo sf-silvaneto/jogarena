@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -50,6 +50,7 @@ const regras = {
   'basquete-no-terraco': { nome: BASQUETE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [20, 25, 30, 25], passo: 1, teto: 140 },
   'golfe-das-capivaras': { nome: GOLFE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [220, 260, 300, 260], passo: 10, teto: 1200 },
   'trinca-do-toto': { nome: TRINCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [7000, 8000, 9000, 8000], passo: 3, teto: 60000 },
+  'pula-pula-nas-nuvens': { nome: PULA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1900, 2100, 2300, 2100], passo: 2, teto: 4000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -341,6 +342,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'combinar três match 3 quebra-cabeça puzzle cachorro doce peças coloridas cãozinho',
     descricao: `Comandos, poderes e dicas de ${TRINCA}, jogo grátis de juntar três no navegador.`,
     capaTexto: `Cena do jogo ${TRINCA}: um cachorro preto ao lado de um tabuleiro de bolinhas, meias e esquilos`,
+  },
+  'pula-pula-nas-nuvens': {
+    categoria: 'Corrida', genero: 'Corrida de obstáculos', peso: 0.1, desde: '2026-12-31',
+    resumo: 'Corra e pule com um monstrinho em plataformas no meio das nuvens. Barras giratórias e bolas saltadoras derrubam quem vacila. Chegar cedo e na frente rende mais pontos.',
+    paraPais: 'São monstrinhos coloridos em uma corrida. Quem cai volta para a bandeira. Não tem violência, compras nem conversa com outras pessoas.',
+    sentidos: 'Tem movimento, música e som.',
+    calmo: 'O monstrinho não gira no ar e a câmera acompanha mais devagar', dificuldade: 'médio', dura: '1 minuto',
+    palavras: 'monstrinho obstáculo pulo plataforma festa corrida 3d',
+    descricao: `Comandos, pulos e dicas de ${PULA}, corrida de obstáculos grátis no navegador.`,
+    capaTexto: `Cena do jogo ${PULA}: monstrinhos coloridos pulando em plataformas no meio das nuvens`,
   },
 }
 
@@ -735,6 +746,22 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Junte três iguais e deixe o Totó cuidar do resto.',
       pe: '<div id="escolha" role="group" aria-label="Como jogar"><button type="button" data-modo="fases">Fases</button><button type="button" data-modo="rapida">Partida rápida</button><button type="button" id="ver-fases"></button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'pula-pula-nas-nuvens': {
+    cor: '#1b4f8f',
+    titulo: 'corrida de obstáculos com monstrinhos',
+    busca: `${PULA} é um jogo grátis de corrida de obstáculos, direto no navegador. Pule entre plataformas nas nuvens e chegue antes dos outros monstrinhos.`,
+    link: 'Corra, pule e dê piruetas nas nuvens. Grátis, no celular ou no computador.',
+    linkTexto: 'Monstrinhos coloridos pulando entre plataformas',
+    capa: { nome: PULA, frase: 'Chegue antes da turma e passe a marca dos amigos' },
+    dicas: ['Aperte pulo de novo assim que pousar: o segundo é mais alto, e o terceiro tem pirueta.', 'Pisos amarelos dão um embalo.', 'Caiu? Você volta para a última bandeira.', 'Nem todo buraco pede pirueta: pulo alto demais pode passar do outro lado.'],
+    telas: {
+      texto: 'Corra entre as nuvens e chegue antes dos outros monstrinhos.',
+      pe: '<div id="escolha"><button type="button" id="trocar-bicho">Jujuba</button><button type="button" id="trocar-pista">Pista: Sorvete</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      // Chave de liga e desliga na pausa. O `id` precisa de codigo em src/jogo.ts.
       opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
