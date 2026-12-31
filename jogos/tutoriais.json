@@ -764,5 +764,91 @@
       ]
     },
     "essenciais": ["Arrastar uma peça", "Barra da disparada", "Arrastar com o mouse", "Espaço", "E", "Analógico ou direcional", "A ou Cruz", "X ou Quadrado"]
+  },
+  "pula-pula-nas-nuvens": {
+    "resumo": "Corra, pule e chegue antes dos outros monstrinhos.",
+    "primeira": "Corra até a linha quadriculada. Pule de novo ao pousar para ir mais alto.",
+    "passos": [
+      [
+        "Siga em frente.",
+        "São três bandeiras até a chegada. Quem cai volta para a última."
+      ],
+      [
+        "Pule em cadeia.",
+        "Pule assim que pousar: o segundo pulo é mais alto, e o terceiro dá uma pirueta."
+      ],
+      [
+        "Desvie.",
+        "Barras que giram e bolas jogam você para longe."
+      ],
+      [
+        "Chegue cedo.",
+        "Os pontos contam o caminho, o tempo que sobrou e quem ficou para trás."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Círculo da esquerda",
+          "Arraste para andar"
+        ],
+        [
+          "Botão PULO",
+          "Pula"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "Setas ou W A S D",
+          "Andam"
+        ],
+        [
+          "Espaço",
+          "Pula"
+        ],
+        [
+          "R",
+          "Volta para a bandeira"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Analógico esquerdo ou direcional",
+          "Anda"
+        ],
+        [
+          "A ou Cruz",
+          "Pula"
+        ],
+        [
+          "Y ou Triângulo",
+          "Volta para a bandeira"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Círculo da esquerda",
+      "Botão PULO",
+      "Setas ou W A S D",
+      "Espaço",
+      "Analógico esquerdo ou direcional",
+      "A ou Cruz"
+    ]
   }
 }

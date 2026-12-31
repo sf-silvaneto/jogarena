@@ -178,4 +178,11 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Dá para deixar as fases mais fáceis?', 'Dá. Em "Ver todas", escolha Fácil, Normal ou Difícil. Muda só o número de jogadas, e você pode trocar quando quiser.'],
     ['As fases que venci ficam guardadas?', 'Ficam neste aparelho. Com conta, elas também acompanham você em outros.'],
   ],
+  'pula-pula-nas-nuvens': [
+    ['Como faço o pulo mais alto?', 'Aperte pulo de novo assim que os pés tocarem o chão. O segundo pulo é mais alto, e o terceiro é o mais alto de todos, com uma pirueta.'],
+    ['Caí. E agora?', 'Você volta para a última bandeira por onde passou e continua correndo. O relógio não para.'],
+    ['Como os pontos contam?', 'O caminho vale até 1.000. Quem chega ganha ainda 30 por segundo que sobrou e 150 por monstrinho que ficou para trás.'],
+    ['Quais são as pistas?', 'Passarela de Sorvete, Rebuliço da Manga e Vielas de Neon, cada uma mais difícil que a anterior. No desafio do dia, a pista é a mesma para todos.'],
+    ['Dá para jogar com outras pessoas ao mesmo tempo?', 'Não. Os rivais são do computador. Para competir com amigos, use o desafio do dia, o convite e o ranking.'],
+  ],
 };

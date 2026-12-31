@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, kart, rali, robos, farol, canion, duelo, ilha, pesca, moto, monstro, sinuca, basquete, golfe, trinca, type JogoPronto } from './jogos';
+import { desenhe, samurai, fogo, lago, temporal, serra, voo, axolote, bike, rasante, neve, kart, rali, robos, farol, canion, duelo, ilha, pesca, moto, monstro, sinuca, basquete, golfe, trinca, pula, type JogoPronto } from './jogos';
 import { DefendaOFogo } from './paginas/DefendaOFogo';
 import { Cartas } from './paginas/Cartas';
 import { DesenheECorra } from './paginas/DesenheECorra';
@@ -23,6 +23,7 @@ import { SinucaDoCaramelo } from './paginas/SinucaDoCaramelo';
 import { BasqueteNoTerraco } from './paginas/BasqueteNoTerraco';
 import { GolfeDasCapivaras } from './paginas/GolfeDasCapivaras';
 import { TrincaDoToto } from './paginas/TrincaDoToto';
+import { PulaPulaNasNuvens } from './paginas/PulaPulaNasNuvens';
 import { DriftNoLago } from './paginas/DriftNoLago';
 import { Contato } from './paginas/Contato';
 import { Denuncias } from './paginas/Denuncias';
@@ -91,6 +92,7 @@ export const paginas: Record<string, Pagina> = {
   basquete: doJogo(BasqueteNoTerraco, basquete),
   golfe: doJogo(GolfeDasCapivaras, golfe),
   trinca: doJogo(TrincaDoToto, trinca),
+  pula: doJogo(PulaPulaNasNuvens, pula),
   cartas: {
     Componente: Cartas, arquivo: 'cartas/index.html', endereco: '/cartas/', ...capaDoSite,
     titulo: 'Minhas cartas | Jogarena',

@@ -39,6 +39,7 @@ No ar em https://jogarena.pages.dev.
 | Basquete no Terraço | Arremessos de basquete em um minuto, 0,2 MB | Celular, computador, controle, em teste | TypeScript e JavaScript com WebGL próprio, `jogos/basquete-no-terraco/` |
 | Golfe das Capivaras | Três buracos de golfe em sete paisagens, até 1,5 MB por partida | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/golfe-das-capivaras/` |
 | Trinca do Totó | Três peças iguais em linha com um labrador preto, em 1.036 fases ou em uma partida de 20 jogadas, 0,3 MB | Celular, computador, controle, em teste | TypeScript e WebGL em 2D, `jogos/trinca-do-toto/` |
+| Pula-Pula nas Nuvens | Corrida de obstáculos com monstrinhos em plataformas nas nuvens, três pistas, 0,1 MB | Celular, computador, controle, em teste | TypeScript com WebGL próprio, `jogos/pula-pula-nas-nuvens/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -138,6 +139,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `basquete-no-terraco.*` | Recorde, jeito de arremessar, câmera, nitidez, missões, desafio do dia e o tutorial visto |
 | `golfe-das-capivaras.*` | Recorde, passeio pelo buraco, nitidez, missões, desafio do dia e o tutorial visto |
 | `trinca-do-toto.*` | Patinhas das fases (também vão para a conta de quem entra), recorde, modo, dificuldade, música, nitidez, missões, desafio do dia e o tutorial visto |
+| `pula-pula-nas-nuvens.*` | Recorde, pista, monstrinho, música, nitidez, missões, desafio do dia e o tutorial visto |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.site`, `jogarena.presentes`, `jogarena.passe` | Jogos fora do ar, manutenção, aviso e destaque; o último presente visto; e, só no aparelho do dono, ver tudo aberto ([painel.md](sistema/painel.md)) |

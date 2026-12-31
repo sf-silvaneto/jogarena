@@ -1,6 +1,6 @@
 # Desempenho dos jogos
 
-Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 25 jogos.
+Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 26 jogos.
 
 Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <id> -- --anotar`, e o teste não passa se um jogo novo ficar de fora ou se um número estiver velho.
 
@@ -23,6 +23,7 @@ Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <
 | [Monstro Guloso](jogos/monstro-guloso.md) | 1,5 s | 240 | 0,7 s | 240 | 2,1 s | 139 |
 | [Moto a Mil](jogos/moto-a-mil.md) | 13,1 s* | 65 | 7,1 s* | 111 | 22,0 s* | 18* |
 | [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) | 11,8 s* | 140 | só computador | - | - | - |
+| [Pula-Pula nas Nuvens](jogos/pula-pula-nas-nuvens.md) | 0,6 s | 240 | 0,3 s | 240 | 0,4 s | 227 |
 | [Rali na Chuva](jogos/rali-na-chuva.md) | 3,4 s | 169 | 1,7 s | 240 | 7,9 s | 164 |
 | [Rasante na Montanha](jogos/rasante-na-montanha.md) | 5,2 s* | 183 | 3,0 s | 199 | 11,2 s | 80 |
 | [Resgate no Temporal](jogos/resgate-no-temporal.md) | 2,5 s | 183 | 0,5 s | 240 | 1,7 s | 59 |
@@ -61,6 +62,7 @@ O asterisco (*) marca o que está fora do alvo. O motivo está na ficha do jogo.
 | [Monstro Guloso](jogos/monstro-guloso.md) | 0,4 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |
 | [Moto a Mil](jogos/moto-a-mil.md) | 24 MB | 10 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |
 | [Pesca em Alto-Mar](jogos/pesca-em-alto-mar.md) | 20 MB | 8 s | computador (em teste), controle (em teste) | 29/12/2026 |
+| [Pula-Pula nas Nuvens](jogos/pula-pula-nas-nuvens.md) | 0,1 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 31/12/2026 |
 | [Rali na Chuva](jogos/rali-na-chuva.md) | 0,3 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Rasante na Montanha](jogos/rasante-na-montanha.md) | 0,5 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Resgate no Temporal](jogos/resgate-no-temporal.md) | 0,35 MB | menos de 1 s | computador, celular, controle | 29/12/2026 |

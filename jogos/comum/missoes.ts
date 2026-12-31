@@ -86,6 +86,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'trinca-do-toto': { craque: 14000,
     doDia: [['cadeia', 5, 'Faça uma reação de 5 em cadeia'], ['tarefa', 1, 'Limpe toda a lama'], ['tarefa', 1, 'Abra todas as caixas'], ['tarefa', 1, 'Entregue todos os ossos'], ['disparadas', 4, 'Use a disparada 4 vezes']],
     missoes: [['fases', 1, 'Vença a primeira fase'], ['poderes', 1, 'Junte 4 em linha'], ['pontos', 5000, 'Faça 5.000 pontos na partida rápida'], ['bombas', 1, 'Junte em L ou em T e solte o Latidão'], ['disparadas', 2, 'Use a disparada 2 vezes na mesma partida'], ['fases', 6, 'Vença 6 fases'], ['dourados', 1, 'Junte 5 em linha e crie o Totó Dourado'], ['cadeia', 6, 'Faça uma reação de 6 em cadeia'], ['tres', 3, 'Ganhe as 3 patinhas em 3 fases'], ['pontos', 12000, 'Faça 12.000 pontos na partida rápida'], ['trocas', 1, 'Troque um poder com outro poder'], ['fases', 24, 'Vença 24 fases']] },
+  'pula-pula-nas-nuvens': { craque: 2900,
+    doDia: [['chegou', 1, 'Chegue até o fim'], ['triplos', 2, 'Faça 2 piruetas triplas'], ['podio', 1, 'Chegue entre os três primeiros'], ['turbos', 2, 'Pise em 2 pisos amarelos'], ['semqueda', 1, 'Chegue sem cair']],
+    missoes: [['bandeiras', 1, 'Passe pela primeira bandeira'], ['triplos', 1, 'Faça uma pirueta tripla'], ['chegou', 1, 'Chegue até o fim'], ['turbos', 2, 'Pise em 2 pisos amarelos'], ['podio', 1, 'Chegue entre os três primeiros'], ['pontos', 2200, 'Faça 2.200 pontos'], ['semqueda', 1, 'Chegue sem cair'], ['venceu', 1, 'Vença a corrida'], ['rapido', 1, 'Chegue em até 35 segundos'], ['pontos', 3200, 'Faça 3.200 pontos']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
