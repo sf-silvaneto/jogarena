@@ -102,7 +102,9 @@ async function telas() {
     const { p, fim } = await abrir({ width, height }, width < 1000, '&meta=40'); exigir((await p.textContent('#texto')).includes(`mais de ${lerValor(ID, 40)}`), 'o desafio nao mostra a meta'); await conferirTela(p, `${width}x${height} abertura`, TELA);
     await p.click('#jogar'); await parar(p); await conferirTela(p, `${width}x${height}`, PAINEL); await conferirTabuleiro(p, `${width}x${height}`); await p.screenshot({ path: join(fotos, `${ID}-tela-${width}.png`) }); await fim();
   }
-  const { p, fim } = await abrir(EM_PE, true); await p.tap('#jogar'); await passar(p, .2); await p.setViewportSize({ width: 844, height: 390 }); await passar(p, .2); await conferirTabuleiro(p, 'girado'); await fim();
+  const { p, fim } = await abrir(EM_PE, true); await p.tap('#jogar'); await passar(p, .2); await p.setViewportSize({ width: 844, height: 390 });
+  // O jogo so fica sabendo que a tela girou no proximo desenho do navegador: espera por ele antes de conferir.
+  await p.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)))); await passar(p, .2); await conferirTabuleiro(p, 'girado'); await fim();
   console.log(`ok  ${ID} em telas pequenas, deitado e girando`);
 }
 async function tutorial() { // abre sozinho so na primeira vez, com a meta, e nao volta
