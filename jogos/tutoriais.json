@@ -1203,5 +1203,87 @@
       "Analógico esquerdo",
       "A ou RT"
     ]
+  },
+  "cata-certo": {
+    "resumo": "Mande cada item da esteira para a caçamba certa antes que ele chegue ao fim.",
+    "primeira": "Toque na caçamba do item aceso, ou arraste o item até ela.",
+    "passos": [
+      [
+        "Olhe o item aceso.",
+        "Ele é o próximo a decidir."
+      ],
+      [
+        "Escolha a caçamba.",
+        "Metal, plástico, papel, rejeito ou pilhas e eletrônicos."
+      ],
+      [
+        "Aprenda com a Lupe.",
+        "Ela aponta a caçamba de cada item novo."
+      ],
+      [
+        "Capriche.",
+        "Acertar 70% de primeira dá uma estrela e abre o próximo turno."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Tocar na caçamba",
+          "Manda o item aceso"
+        ],
+        [
+          "Arrastar o item",
+          "Leva até a caçamba"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "1 a 5 ou A S D F G",
+          "Manda o item aceso para a caçamba"
+        ],
+        [
+          "Mouse",
+          "Clique na caçamba ou arraste o item"
+        ],
+        [
+          "Espaço",
+          "Deixa o item passar"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Direcional ou analógico",
+          "Escolhe a caçamba"
+        ],
+        [
+          "A",
+          "Manda o item aceso"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Tocar na caçamba",
+      "Arrastar o item",
+      "1 a 5 ou A S D F G",
+      "Mouse",
+      "Direcional ou analógico",
+      "A"
+    ]
   }
 }

@@ -1,0 +1,226 @@
+/* One fixed station instrument. The live picture is in the same WebGL
+   canvas as the line. This rim is transparent and cannot take input. */
+#game{
+ --lens-top:calc(var(--roof) + 3.81 * var(--u));
+ --lens-side:min(17.5vw,25vh,280px);
+ --lens-left:calc(var(--edge) + env(safe-area-inset-left) + 4px);
+}
+#loupe{
+ top:var(--lens-top);left:var(--lens-left);width:var(--lens-side);aspect-ratio:1;
+ border-radius:18%;z-index:1;
+ box-shadow:inset 0 2px 6px #0717168a,inset 0 0 0 1px #172b22,
+   0 0 0 2px #ffe29d,0 1px 0 4px #315047,0 2px 0 5px #152e29,
+   0 6px 13px #17160977;
+}
+#loupe::before{
+ content:"";position:absolute;inset:1px;border-radius:inherit;
+ background:linear-gradient(131deg,#fffedd1e,transparent 31% 88%,#e6fdfa0d);
+ box-shadow:inset 0 2px #fffdd724;
+}
+#loupe svg{
+ position:absolute;bottom:-4%;right:-4%;width:20%;padding:2.55%;aspect-ratio:1;
+ color:#294338;border-radius:50%;background:linear-gradient(#ffe69d,#f5bc45);
+ box-shadow:0 0 0 2px #19372e,inset 0 1px 1px #fffad8,0 3px 6px #0715126b;
+}
+#loupeSetting{
+ display:flex;align-items:center;justify-content:center;gap:.21em;font-size:.926em;
+ border-radius:2em;background:#e6c79475;box-shadow:inset 0 1px 2px #7953232e;
+ padding:.228em .29em;margin:0 auto 1.2em;
+}
+#loupeSetting b{flex:1;text-align:left;padding-left:1em;color:#594125;font-weight:840}
+#loupeSetting button{border-radius:2em;min-width:4.4em;padding:.673em .87em;color:#765225;font-weight:780}
+#loupeSetting button:hover{background:#fff3d6}
+#loupeSetting button[aria-pressed=true]{
+ color:#fff3cd;background:linear-gradient(#386146,#214034);box-shadow:0 .093em .189em #56320c69;
+}
+@media(max-height:520px) and (orientation:landscape){
+ #pause .paper{font-size:min(3.07vh,3.15vw)}
+ #pauseStats{margin:.8em auto;padding:.6em 0}
+ #loupeSetting{margin-bottom:.8em}
+}
+@media(min-aspect-ratio:9/10){
+ .inspecting #keyTip{left:auto;right:calc(var(--edge) + env(safe-area-inset-right))}
+ .inspecting #game:has(#keyTip:not([hidden])) #slowLine{margin-top:2.8em}
+}
+@media(max-aspect-ratio:6/5){
+ #game{--lens-side:min(19vw,21.4vh)}
+}
+@media(max-aspect-ratio:9/10){
+ #game{--lens-side:min(37vw,17.1vh);--lens-top:calc(var(--roof) + 3.72 * var(--u))}
+ .inspecting .tag3d{top:max(27.85%,calc(var(--lens-top) + var(--lens-side) + 2.43em))}
+ .inspecting :is(#findCard,#toast).on{
+  top:var(--lens-top);right:var(--edge);left:calc(var(--lens-left) + var(--lens-side) + 16px);
+  width:auto;transform:none;height:var(--lens-side);font-size:min(3.2vw,1.55vh);padding:.61em;
+ }
+ .inspecting #findCard.fact p{font-size:1.075em}
+ .inspecting #findCard.fact b{font-size:1.12em}
+ .inspecting #findCard.find.on{font-size:min(2.9vw,1.356vh);line-height:1.16}
+ .inspecting #findCard.find img{display:none}
+ .inspecting #toast.on{gap:.425em;justify-content:center;flex-wrap:wrap;text-align:center;align-content:center}
+ .inspecting #toast.on b,.inspecting #toast.on span{white-space:normal}
+ .inspecting #toast.on:not(.rush) b{font-size:1.26em}
+ .inspecting #toast.on span{font-size:1em}
+ .inspecting #toast>.mark{height:30%}
+ .inspecting #toast.rush.on b{font-size:2.24em}
+ .inspecting #slowLine:not([hidden]){
+  top:max(30.5%,calc(var(--lens-top) + var(--lens-side) + 4.4em));right:50%;transform:translateX(50%)
+ }
+ .inspecting #game:has(#keyTip:not([hidden])) #slowLine{
+  top:var(--roof);right:calc(var(--edge) + var(--u)*3.32);transform:none;height:calc(var(--u)*2.8)
+ }
+ .inspecting #game:has(#keyTip:not([hidden])):has(#slowLine:not([hidden])) #route{visibility:hidden}
+}
+
+/* The comparison is part of the hanging sign. It is separate from the
+   magnifier and never owns input. Safety messages have first use of it. */
+#toast.on~#spotCard,.comparing #findCard.on,.key-training #spotCard:not([hidden]){display:none}
+#spotCard:not([hidden]){
+ top:1.85%;left:52.4%;transform:translateX(-50%);width:min(34vw,60vh);
+ height:18%;display:flex;flex-direction:column;align-items:stretch;
+ background:linear-gradient(138deg,#fff8dc,#ffe6b3);
+ border:.166em solid #c18437;border-radius:.77em;overflow:hidden;
+ box-shadow:0 .21em .4em #26140d5e,inset 0 .15em .09em #fffef0;
+ font-size:min(1.042vw,1.85vh);text-align:center;color:#203d32;
+}
+#spotCard:not([hidden])>strong{
+ color:#fff3ce;letter-spacing:-.018em;font-size:1.265em;line-height:1.63;
+ background:linear-gradient(#365846,#1c3a33);font-weight:860;
+}
+#spotCard strong::before,#spotCard strong::after{content:'✦';margin:0 .79em;color:#ffc446;font-size:.86em}
+.pairViews{display:grid;grid-template-columns:1fr 1fr;min-height:0;width:100%}
+.sample-pair{min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.sample-pair span{
+ display:block;aspect-ratio:1;position:relative;border-radius:19%;
+ background:radial-gradient(ellipse at 43% 61%,#739194,#345551);
+ box-shadow:inset 0 .1em .29em #152c286e,0 0 0 1px #193e35,0 0 0 .17em #ffc365;
+}
+.sample-pair img{
+ width:95%;height:95%;position:absolute;inset:2.5%;object-fit:contain;
+ filter:drop-shadow(0 .197em .137em #082b2b85);
+}
+.sample-pair b{font-weight:880;line-height:1.13;letter-spacing:-.025em}
+.sample-pair small{font-weight:685;color:#654326;line-height:1.14;text-wrap:balance}
+#spotCard .pairViews{flex:1;margin:.48em 0 .59em}
+#spotCard .sample-pair{padding:0 .78em;gap:.24em;min-height:0}
+#spotCard .sample-pair+.sample-pair{border-left:1px dashed #bf843a}
+#spotCard .sample-pair b{font-size:1.095em}
+#spotCard .sample-pair small{font-size:1em}
+@media(min-aspect-ratio:9/10){
+ #spotCard .sample-pair{
+  display:grid;grid-template-columns:max-content 1fr;grid-template-rows:1fr 1fr;
+  gap:.24em .74em;text-align:left;
+ }
+ #spotCard .sample-pair span{grid-row:span 2;width:5.17em}
+ #spotCard .sample-pair b{align-self:end}
+ #spotCard .sample-pair small{align-self:start}
+}
+@media(max-aspect-ratio:7/5){
+ #spotCard:not([hidden]){left:52%;width:39vw;top:5.1%;height:15.45%;font-size:1.255vw}
+}
+@media(max-aspect-ratio:6/5){
+ #spotCard:not([hidden]){
+  left:50%;width:51vw;top:max(6.97%,calc(var(--roof) + 3.19 * var(--u)));
+  height:14.65%;font-size:min(1.57vw,1.742vh)
+ }
+}
+@media(max-height:536px) and (orientation:landscape){
+ #spotCard:not([hidden]){top:1.4%;height:19.7%;left:52%;width:min(39vw,77vh);font-size:min(1.23vw,2.17vh)}
+ #spotCard .sample-pair span{width:4.86em}
+ #spotCard:not([hidden])>strong{line-height:1.49}
+}
+@media(max-aspect-ratio:9/10){
+ #spotCard:not([hidden]){
+  width:auto;top:var(--lens-top);height:var(--lens-side);transform:none;
+  left:calc(var(--lens-left) + var(--lens-side) + 16px);right:var(--edge);
+  font-size:min(2.96vw,1.49vh);
+ }
+ #spotCard .pairViews{margin:.42em 0 .39em}
+ #spotCard .sample-pair{padding:0 .29em;gap:.18em;justify-content:start}
+ #spotCard .sample-pair span{height:52%;margin:0 auto .23em}
+ #spotCard .sample-pair b{font-size:1em}
+ #spotCard .sample-pair small{font-size:.948em}
+ #spotCard:not([hidden])>strong{font-size:1.17em;line-height:1.57}
+ #spotCard strong::before,#spotCard strong::after{margin:0 .53em}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .tag3d{font-size:3.16vw;gap:.54em;padding-inline:.49em .7em}
+}
+
+/* The regular fourteen Facts remain the first page of the tab. */
+#factTools:not([hidden]),#pairPages:not([hidden]){
+ display:flex;justify-content:center;align-items:center;gap:.76em;
+}
+#factTools:not([hidden]){margin-top:1.15em}
+#factTools button{
+ display:flex;align-items:center;justify-content:center;gap:.63em;
+ color:#fff5d4;font-weight:800;background:linear-gradient(#395e48,#214337);
+ border-radius:.72em;padding:.536em .983em;box-shadow:0 .15em .28em #6838084f;
+}
+#factTools button:hover{filter:brightness(1.16)}
+#factTools b{
+ padding:.16em .49em;border-radius:.86em;min-width:1.62em;
+ color:#ffda6c;background:#152e29;box-shadow:inset 0 .11em .11em #15201299;
+}
+#bookTitle button{white-space:nowrap}
+#count{text-wrap:balance}
+@media(max-aspect-ratio:19/20){
+ #bookTitle{font-size:1.315em}
+ #bookTitle button{padding-inline:.514em}
+}
+#factTools .mark{width:1em;height:1em;filter:none}
+#pairPages button{padding:.635em}
+#pairPages button:disabled{opacity:.44}
+#pairPage{min-width:3.2em;color:#784d23;font-size:.937em}
+#book.pairs #index{
+ grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+ gap:.83em;height:17.35em;
+}
+#book.pairs #index button{
+ display:flex;align-items:center;justify-content:center;align-self:stretch;gap:.15em;
+ background:linear-gradient(#fff9de,#ffda9e);border:.131em solid #d9ac6c;
+ border-radius:.71em;box-shadow:0 .162em .148em #58300c33;
+}
+#book.pairs #index button[aria-pressed=true]{
+ background:radial-gradient(ellipse,#749794,#244941);
+ border-color:#faba4d;outline:.165em solid #284e39;
+}
+.pairSlot{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:.09em;
+ background:#dcad6430;border:.109em dashed #bf904d73;border-radius:.77em;
+}
+.pairSlot i{
+ display:grid;place-items:center;border-radius:24%;color:#8961389e;background:#ba8b5136;
+ font-style:normal;font-size:1.26em;font-weight:900;width:37%;aspect-ratio:1;transform:rotate(-7deg);
+}
+.pairSlot i+i{transform:rotate(7deg)}
+#book.pairs #index img{
+ position:static;width:47%;height:auto;aspect-ratio:1;filter:drop-shadow(0 .104em .122em #3b240965)
+}
+#book.pairs #index p{grid-area:1/1/4/4;align-self:center;color:#74562d}
+#book.pairs #folio h3{
+ font-size:1.83em;line-height:1.08;letter-spacing:-.045em;
+ color:#284939;font-weight:900;margin:.2em auto 1em;
+}
+#folio .sample-pair{gap:.327em;justify-content:start;padding:0 .358em}
+#folio .sample-pair span{width:97%;margin-bottom:.528em}
+#folio .sample-pair b{font-size:1.202em;color:#233f32}
+#folio .sample-pair small{font-size:1.046em}
+@media(max-height:530px) and (orientation:landscape){
+ #book:has(#factTools:not([hidden])) .album{font-size:min(1.46vw,2.48vh)}
+}
+
+/* Short screens have room for two lines between the helmets. A single
+   long name and destination can otherwise cover both faces. */
+@media(min-aspect-ratio:9/10) and (max-height:536px),
+ (min-aspect-ratio:9/10) and (max-aspect-ratio:7/5){
+ .inspecting .tag3d:not([hidden]){
+  display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;
+  top:27.05%;gap:.057em .57em;padding:.288em .78em .32em .433em;line-height:1.068
+ }
+ .inspecting .tag3d small{grid-row:span 2}
+}
+@media(max-height:536px) and (orientation:landscape){
+ #spotCard:not([hidden]){left:50%;width:min(38vw,72vh);font-size:min(1.287vw,2.26vh)}
+ #spotCard .sample-pair{gap:.19em .61em;padding-inline:.66em}
+ #spotCard .sample-pair small{font-size:1.066em}
+}

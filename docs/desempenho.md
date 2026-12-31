@@ -1,6 +1,6 @@
 # Desempenho dos jogos
 
-Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 30 jogos.
+Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 31 jogos.
 
 Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <id> -- --anotar`, e o teste não passa se um jogo novo ficar de fora ou se um número estiver velho.
 
@@ -11,6 +11,7 @@ Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <
 | [Axolote na Tinta](jogos/axolote-na-tinta.md) | 3,3 s | 201 | 1,6 s | 235 | 7,7 s | 199 |
 | [Basquete no Terraço](jogos/basquete-no-terraco.md) | 0,7 s | 240 | 0,3 s | 240 | 0,6 s | 240 |
 | [Bike na Ladeira](jogos/bike-na-ladeira.md) | 5,6 s* | 239 | 3,9 s | 240 | 13,5 s | 98 |
+| [Cata-Certo](jogos/cata-certo.md) | 3,8 s | 190 | 1,5 s | 221 | 6,3 s | 39 |
 | [Defenda o Fogo](jogos/defenda-o-fogo.md) | 1,0 s | 238 | 0,6 s | 240 | 2,5 s | 231 |
 | [Desenhe e Corra](jogos/desenhe-e-corra.md) | 0,6 s | 238 | 0,3 s | 240 | 0,9 s | 239 |
 | [Do Lago ao Farol](jogos/do-lago-ao-farol.md) | 7,8 s* | 235 | 2,3 s | 240 | 9,2 s | 120 |
@@ -54,6 +55,7 @@ O asterisco (*) marca o que está fora do alvo. O motivo está na ficha do jogo.
 | [Axolote na Tinta](jogos/axolote-na-tinta.md) | 0,5 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Basquete no Terraço](jogos/basquete-no-terraco.md) | 0,2 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
 | [Bike na Ladeira](jogos/bike-na-ladeira.md) | 0,9 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
+| [Cata-Certo](jogos/cata-certo.md) | 0,8 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 31/12/2026 |
 | [Defenda o Fogo](jogos/defenda-o-fogo.md) | 0,5 MB | menos de 1 s | computador, celular, controle | 29/12/2026 |
 | [Desenhe e Corra](jogos/desenhe-e-corra.md) | 0,9 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Do Lago ao Farol](jogos/do-lago-ao-farol.md) | 40 MB | 16 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |

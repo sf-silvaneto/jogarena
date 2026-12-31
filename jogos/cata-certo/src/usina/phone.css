@@ -1,0 +1,233 @@
+/* The canvas extends into the cutouts. Controls and projection remain
+   inside the smaller safe rectangle in both orientations. */
+html.touch {
+ --safe-l:env(safe-area-inset-left,0px);
+ --safe-r:env(safe-area-inset-right,0px);
+ --safe-t:env(safe-area-inset-top,0px);
+ --safe-b:env(safe-area-inset-bottom,0px);
+ --roof:clamp(6px,1.48dvh,14px);
+ --edge:clamp(8px,2.16vmin,14px);
+ --inset-height:calc(100dvh - var(--safe-t) - var(--safe-b));
+ --inset-width:calc(100vw - var(--safe-l) - var(--safe-r));
+}
+html.touch,.touch body {
+ height:100dvh;overscroll-behavior:none;touch-action:none;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none;
+}
+.touch #game{inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)}
+.touch #view canvas,.touch #arrival{width:100vw;height:100dvh}
+.touch #game,.touch button{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.touch #keyDeck,.touch #keyLesson,.touch #keyTip{display:none!important}
+#loadBar,#reconnect{display:none}
+.touch body.arriving #loadBar{
+ display:block;position:absolute;left:50%;transform:translateX(-50%);top:calc(14.9% + min(15vw,10dvh));
+ width:min(59vw,256px);height:12px;border-radius:12px;padding:2px;
+ background:#17392f;border:1px solid #ffda8a;box-shadow:0 2px 3px #2b170c66;
+}
+#loadBar i{display:block;width:6%;height:100%;background:linear-gradient(#ffeda6,#ffbd32);border-radius:inherit;transition:width .23s}
+.touch #reconnect:not([hidden]){
+ display:grid;place-content:center;position:fixed;inset:0;z-index:1000;
+ color:#fff9df;background:#14382cec;text-align:center;gap:.6em;
+}
+#reconnect strong{font-size:1.4em}
+#reconnect p{margin:0;max-width:80vw}
+/* The start action sits over the apron. Leave the skyline, both crew
+   members and the incoming delivery entirely in view. */
+.touch #start{--base:clamp(14px,4.4dvh,46px)}
+.touch body:not(.arriving) #start::before{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,#0f241ff7 0%,#0f241ff5 calc(var(--base) + 48px),#0f241f80 calc(var(--base) + 84px),transparent calc(var(--base) + 180px));
+}
+.touch #start #goBtn{
+ top:auto;bottom:calc(var(--base) + 68px);transform:translateX(-50%);
+ font-size:clamp(20px,5.48vmin,27px);min-width:10em;height:max(56px,2.6em);
+}
+.touch .arriving #start #goBtn{bottom:18.25%}
+@media(min-aspect-ratio:9/10){
+ .touch body.arriving #loadBar{top:24%;width:min(33vw,46dvh);height:10px}
+ .touch .arriving #start #goBtn{bottom:22%}
+}
+.touch body:not(.arriving) #start .controls{
+ display:flex;position:absolute;inset:auto 0 var(--base);justify-content:center;align-items:center;
+ gap:clamp(5px,1.9vmin,12px);
+}
+.touch #start .controls button{
+ position:relative;inset:auto;font-size:clamp(12px,3.48vmin,17px);height:50px;
+ padding-inline:.78em;gap:.49em;min-width:48px;
+}
+.touch #start .controls .round{padding:0;width:50px}
+.touch button:focus:not(:focus-visible){outline:0}
+.touch .instrument:enabled:active{filter:brightness(1.16);translate:0 2px}
+.touch #pausar{right:var(--edge);width:48px;height:48px}
+.touch #route,.touch #game #slowLine:not([hidden]){right:calc(var(--edge) + 55px)}
+/* Borrow the district plate while the belt gives a thumb more time.
+   Keep the notice clear of the pause button, clue and warning beacon. */
+.touch body:not(.examining) #game:has(#slowLine:not([hidden])) #route{visibility:hidden}
+.touch #game #slowLine:not([hidden]){
+ top:var(--roof);transform:none;white-space:nowrap;
+ height:clamp(29px,2.8 * var(--u),46px);padding-inline:.5em;
+ font-size:clamp(10px,min(3vw,3.36dvh),16px);
+}
+@media(max-width:350px){
+ .touch #slowLine svg{display:none}
+}
+@media(max-aspect-ratio:7/5){
+ .touch #hudL>span:last-child{display:none}
+ .touch .examining #hudL>span:nth-last-child(2){display:none}
+}
+.touch #hudL{left:var(--edge)}
+.touch #game{--lens-left:calc(var(--edge) + 4px)}
+@media(max-width:370px){
+ .touch #start .controls button{font-size:12px;gap:.3em;padding-inline:.62em}
+ .touch #start .controls .round{width:48px;height:48px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ .touch #start{--base:clamp(12px,5dvh,26px)}
+ .touch body:not(.arriving) #start::before{
+  background:linear-gradient(0deg,#0f241ff7 0%,#0f241ff5 calc(var(--base) + 55px),transparent calc(var(--base) + 94px));
+ }
+ .touch #start #goBtn{bottom:var(--base);font-size:clamp(17px,4.6dvh,22px);min-width:9em;height:52px}
+ .touch body:not(.arriving) #start .controls{
+  width:calc(100% - 28px);max-width:840px;margin-inline:auto;display:grid;
+  grid-template-columns:50px auto minmax(170px,1fr) auto 50px;
+ }
+ .touch #start .controls button{font-size:clamp(12px,1.99vw,15px)}
+ .touch #start .controls #coverBookBtn{grid-column:4}
+ .touch #start .controls:not(:has(.fullScreen)){
+  grid-template-columns:50px auto minmax(168px,1fr) auto;
+  max-width:min(calc(100% - 32px),687px);
+ }
+}
+@media(max-width:608px) and (orientation:landscape){
+ .touch #start .controls button{font-size:12px;gap:.37em;padding-inline:.51em}
+ .touch #start .controls #coverBoardBtn .mark,.touch #start .controls #coverBookBtn .mark{display:none}
+}
+
+.touch :is(#pause,#resetConfirm,#book,#shifts,#result){
+ padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+}
+.touch #pause .paper{
+ width:min(406px,calc(var(--inset-width) - 26px));font-size:clamp(13px,3.72vmin,17px);
+ padding:30px clamp(12px,4.5vmin,25px) 7px;
+}
+.touch #pause button,.touch #resetConfirm button{min-height:48px;min-width:48px}
+.touch #pausePlace{font-size:clamp(11px,3.18vmin,15px)}
+.touch #paused{font-size:2.26em}
+.touch #pauseStats{margin:14px auto;padding:13px 0}
+.touch #loupeSetting{gap:1px;font-size:clamp(12px,3.4vmin,15px);margin:0 auto 18px;padding:3px}
+.touch #loupeSetting b{padding-left:.81em}
+.touch #loupeSetting button{padding-inline:.83em;min-width:50px}
+.touch #pause .pauseTools{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;font-size:clamp(12px,3.33vmin,15px);margin:0 auto 18px;
+}
+.touch #pause .pauseTools:not(:has(.fullScreen)){grid-template-columns:1fr 1.28fr 1fr}
+.touch #pause .pauseTools button{
+ gap:.33em;padding:0 .38em;min-width:48px;white-space:normal;
+ border-radius:1.13em;font-weight:795;
+}
+.touch #pause .fullScreen .mark{width:1.39em}
+.touch #pause #resumeBtn{width:88%;height:54px;margin:0 auto .52em;font-size:clamp(18px,4.58vmin,22px)}
+.touch #pause #resetProgress{display:block;margin:0 auto;font-size:13px;padding:0 16px}
+.touch #resetConfirm .paper{font-size:clamp(12px,3.46vmin,16px);width:min(385px,calc(var(--inset-width) - 28px));padding:1.65em 1.46em .6em}
+.touch #resetConfirm button{margin:.67em auto}
+.touch #diagnostics kbd,.touch #debugShifts>span b{display:none!important}
+@media(max-height:525px) and (orientation:landscape){
+ .touch #pause .paper{
+  width:min(calc(var(--inset-width) - 32px),686px);font-size:clamp(12px,3.31dvh,16px);
+  display:grid;align-items:center;gap:5px clamp(10px,3.3vw,26px);
+  grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  grid-template-areas:"heading tools" "stats tools" "lens resume" "reset resume";
+  padding:clamp(21px,7.6dvh,34px) clamp(12px,3.76dvh,24px) 8px;
+ }
+ .touch #paused{grid-area:heading}
+ .touch #pauseStats{grid-area:stats;width:100%;margin:4px auto 8px;padding:9px 0}
+ .touch #pause #resetProgress{grid-area:reset;font-size:12px}
+ .touch #pause #loupeSetting{grid-area:lens;width:100%;margin:0 auto;font-size:clamp(11px,2.94dvh,14px)}
+ .touch #pause #loupeSetting button{padding:0 .65em;flex:1}
+ .touch #pause #resumeBtn{grid-area:resume;width:100%;font-size:clamp(17px,4.5dvh,21px)}
+ .touch #pause .pauseTools,.touch #pause .pauseTools:not(:has(.fullScreen)){
+  width:100%;grid-area:tools;grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(12px,3.18dvh,15px);margin:0;
+ }
+ .touch #pause .pauseTools:not(:has(.fullScreen)) #pauseAudio{grid-column:1 / 3}
+ .touch #resetConfirm .paper{padding-top:1.26em;width:min(450px,calc(var(--inset-width) - 26px))}
+}
+@media (max-width:338px){
+ .touch #start .controls #coverBoardBtn .mark{display:none}
+ .touch #start .controls #coverBookBtn .mark{display:none}
+ .touch #pause .pauseTools button{gap:.2em;padding-inline:2px}
+}
+
+/* A brief, hands-free invitation, leaving the lit cart fully exposed. */
+#swipeTip[hidden]{display:none}
+#swipeTip{
+ left:50%;top:auto;height:auto;bottom:1.24%;transform:translateX(-50%);display:block;
+ padding:.38em 1.04em;border-radius:2em;font-size:clamp(12px,3.58vmin,17px);
+}
+#swipeTip b{color:#ffdb72;font-weight:830}
+#swipeArrow{inset:0 auto auto 0;width:clamp(25px,8.7vmin,45px)}
+#swipeArrow svg{display:block;border-radius:100%;border:2px solid #21372d;background:#ffd45a;padding:13%;width:100%;aspect-ratio:1;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 2px 2px #18120ad9)}
+@media(min-aspect-ratio:3/4){
+ #swipeTip{top:var(--roof);bottom:auto;font-size:clamp(11px,2.94vmin,16px);padding:.56em .85em}
+ .comparing #swipeTip,#toast.on~#swipeTip,#findCard.on~#swipeTip{display:none}
+}
+
+/* Only the glass is interactive. The whole magnifier and the close
+   badge form one large button. The same five physical carts still work. */
+.touch #loupe svg{min-width:25px}
+#inspect{pointer-events:auto;position:absolute;inset:-4%;border-radius:18%;cursor:zoom-in}
+.examining #inspect{cursor:grab}
+.examining #inspect:active{cursor:grabbing}
+.examining #inspect::before{
+ content:"×";display:grid;place-items:center;position:absolute;right:0;top:0;
+ width:46px;height:46px;border-radius:50%;font:800 30px/1 system-ui;
+ color:#233e33;background:linear-gradient(#ffe6a0,#f5b436);
+ border:2px solid #1f392d;box-shadow:0 2px 6px #16140b89,inset 0 2px #fffbde;
+}
+.examining #game{
+ --glass:min(74%,calc(var(--inset-height)*.58 - 143px),376px);
+}
+.examining #loupe{
+ top:calc(var(--roof) + 68px);left:50%;transform:translateX(-50%);
+ width:var(--glass);z-index:2;
+ box-shadow:inset 0 3px 8px #0717168a,0 0 0 3px #ffe29d,0 1px 0 7px #315047,0 2px 0 8px #152e29,0 9px 23px #141608ae;
+}
+.examining :is(#loupe svg,#spotCard,#floaters,#findCard,#toast,#slowLine){visibility:hidden}
+.examining #loupe::before,.examining #loupe::after,.examining #inspect::after{
+ position:absolute;inset:auto auto auto 50%;border-radius:1.15em;
+ transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+ color:var(--cream);font-size:clamp(13px,3.78vmin,17px);text-align:center;
+ padding:.38em .91em;background:linear-gradient(#354f40,#18392d);
+ box-shadow:0 2px 5px #1819098c,inset 0 0 0 1px #f7dea3b0;
+}
+.examining #loupe::before{
+ content:attr(data-name);top:-.97em;
+ font-size:clamp(15px,4.85vmin,20px);font-weight:850;color:#ffdd7f;
+}
+.examining #loupe[data-clue]:not([data-clue=""])::after{content:attr(data-clue);bottom:-1.38em}
+.examining #inspect::after{content:"Drag to turn  ·  Tap a cart";top:calc(100% + 1.28em)}
+@media(min-aspect-ratio:9/10){
+ .examining #game{--glass:min(42vw,calc(var(--inset-height)*.52 - 37px),340px)}
+ .examining #loupe{top:calc(var(--roof) + 18px)}
+ .examining #inspect::before{top:13%;right:-8%;width:45px;height:45px;font-size:25px}
+ .examining #inspect::after{top:76%;left:calc(100% + 18px);width:8.1em;white-space:pre-wrap;content:"Drag to turn\A Tap a cart";transform:translateY(-50%);font-size:clamp(12px,3.4dvh,15px);padding:.57em}
+ .examining #loupe::before{font-size:clamp(14px,3.67dvh,18px);top:-1.16em}
+ .examining #loupe[data-clue]:not([data-clue=""])::after{font-size:clamp(12px,3.31dvh,16px);bottom:-1.26em}
+}
+@media(min-aspect-ratio:3/4) and (max-width:635px){
+ .touch #game:has(#swipeTip:not([hidden])) #hudL>span:last-child{display:none}
+}
+@media(max-aspect-ratio:9/10) and (min-aspect-ratio:51/100){
+ .touch #swipeTip{
+  top:calc(var(--lens-top) + var(--lens-side)*.5);bottom:auto;
+  left:calc(var(--lens-left) + var(--lens-side) + 17px);right:var(--edge);transform:translateY(-50%);
+  white-space:normal;line-height:1.42;text-align:center;text-wrap:balance;
+  font-size:clamp(13px,3.8vmin,17px);padding:.64em .56em;
+ }
+ .touch #swipeTip b:last-child::before{content:"\A";white-space:pre}
+ .touch .comparing #swipeTip,.touch #toast.on~#swipeTip,.touch #findCard.on~#swipeTip{display:none}
+ .touch .inspecting .tag3d{top:max(27%,calc(var(--lens-top) + var(--lens-side) + 1.95em))}
+}
+@media(max-aspect-ratio:9/10){
+ .touch #game{--lens-top:calc(var(--roof) + max(54px,3.72 * var(--u)))}
+}

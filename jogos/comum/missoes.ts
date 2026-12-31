@@ -101,6 +101,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'sapo-estagiario': { craque: 500,
     doDia: [['metros', 22, 'Chegue ao Cânion dos Servidores'], ['lambidas', 40, 'Dê 40 lambidas'], ['metros', 15, 'Suba 15 metros'], ['pombos', 1, 'Lamba um pombo'], ['firme', 15, 'Suba 15 metros sem cair']],
     missoes: [['metros', 8, 'Suba 8 metros'], ['lambidas', 20, 'Dê 20 lambidas'], ['metros', 22, 'Chegue ao Cânion dos Servidores'], ['pombos', 1, 'Lamba um pombo'], ['firme', 15, 'Suba 15 metros sem cair'], ['metros', 47, 'Chegue ao Penhasco do Placar'], ['lambidas', 100, 'Dê 100 lambidas em uma escalada'], ['metros', 76, 'Chegue à Geleira do Limite de Uso'], ['metros', 102, 'Chegue ao Pico da Empolgação'], ['topo', 1, 'Chegue ao topo']] },
+  'cata-certo': { craque: 3000,
+    doDia: [['itens', 40, 'Separe 40 itens'], ['sequencia', 15, 'Acerte 15 seguidas'], ['certos', 45, 'Acerte 45 de primeira'], ['achados', 1, 'Guarde um achado curioso'], ['sequencia', 25, 'Acerte 25 seguidas']],
+    missoes: [['itens', 10, 'Separe 10 itens'], ['sequencia', 10, 'Acerte 10 seguidas'], ['estrelas', 1, 'Ganhe uma estrela em um turno'], ['itens', 50, 'Separe 50 itens em um turno'], ['sequencia', 25, 'Acerte 25 seguidas'], ['estrelas', 2, 'Ganhe 2 estrelas em um turno'], ['achados', 1, 'Guarde um achado curioso'], ['pontos', 2000, 'Faça 2.000 pontos'], ['estrelas', 3, 'Ganhe 3 estrelas em um turno'], ['sequencia', 50, 'Acerte 50 seguidas']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

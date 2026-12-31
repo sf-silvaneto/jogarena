@@ -1,0 +1,157 @@
+/* Fixed thumb targets, flexible artwork. The book has exactly three
+   rows of stickers on each page, including a full page of pairs. */
+.touch :is(#book,#shifts,#result) button{min-width:48px;min-height:48px}
+.touch :is(#closeBoard,#closeBook){width:48px;height:48px;right:-12px;top:-12px;z-index:2}
+.touch #book .album{
+ width:min(964px,calc(var(--inset-width) - 26px));
+ height:min(566px,calc(var(--inset-height) - 32px));
+ min-height:0;font-size:clamp(12px,3.47vmin,18px);
+ display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr);border-width:5px;
+}
+.touch #book .shelf{
+ min-height:0;display:grid;grid-template-rows:max-content minmax(0,1fr) max-content;
+ padding:clamp(7px,2.77vmin,21px) clamp(8px,3.2vmin,24px);
+ gap:clamp(6px,1.88vmin,13px);
+}
+.touch #book .shelf header{flex-direction:row;justify-content:space-between;gap:4px}
+.touch #bookTitle{font-size:clamp(15px,4.33vmin,23px);gap:2px}
+.touch #bookTitle button{padding:0 .57em}
+.touch #count{font-size:clamp(11px,2.99vmin,15px);line-height:1.19}
+.touch #book #index{
+ margin:0;height:100%;min-height:0;
+ grid-template-columns:repeat(5,minmax(48px,1fr));
+ grid-template-rows:repeat(3,minmax(48px,1fr));
+ gap:clamp(4px,1.39vmin,9px);
+}
+.touch #book.pairs #index{grid-template-columns:repeat(3,minmax(48px,1fr))}
+.touch #book #index button{align-self:stretch;min-height:48px;max-height:100%}
+.touch #book:not(.pairs) #index button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+}
+.touch #index .sticker{
+ flex:auto;height:0;max-height:8em;width:100%;max-width:8em;aspect-ratio:auto;
+}
+.touch #index .sticker img{object-fit:contain}
+.touch #index .name{margin:0;font-size:clamp(10px,2.66vmin,14px);line-height:1.03}
+.touch #book.pairs #index img{height:94%;width:46%;object-fit:contain}
+.touch #factTools:not([hidden]){margin:0;gap:8px}
+.touch #factTools button{font-size:clamp(12px,3.35vmin,17px);padding:0 .86em}
+.touch #pairPages:not([hidden]){gap:4px}
+.touch #pairPage{font-size:1em}
+.touch #book #folio{
+ padding:clamp(12px,4vmin,32px) 1.3em;min-height:0;height:auto;
+ gap:.45em;
+}
+.touch #book #folio .stamped{
+ height:min(41%,14em);width:66%;min-height:0;margin:.4em 0 .2em;
+}
+.touch #folio .legend{min-height:0;max-width:26em}
+.touch #folio .legend h3{font-size:1.4em;margin:.26em auto .3em}
+.touch #folio .legend p{font-size:1em;line-height:1.21;max-width:25em}
+.touch #folio .legend .why{font-size:.93em;margin-top:.54em}
+.touch #folio .legend small{margin-top:.6em;font-size:.85em}
+.touch #book.pairs #folio h3{font-size:1.38em;margin:0 auto .54em}
+.touch #book.pairs .sample-pair span{width:min(92%,calc(var(--inset-height)*.35))}
+.touch #book.pairs .sample-pair b{font-size:1.12em}
+.touch #book.pairs .sample-pair small{font-size:1em}
+.touch #book .stamped.empty{overflow:hidden}
+.touch #book .stamped.empty svg{max-height:92%}
+@media(max-aspect-ratio:19/20){
+ .touch #book .album{
+  --shelf:max(305px,53%);
+  width:min(538px,calc(var(--inset-width) - 24px));
+  height:min(794px,calc(var(--inset-height) - 34px));
+  grid-template-columns:minmax(0,1fr);grid-template-rows:var(--shelf) minmax(0,1fr);
+ }
+ .touch #book .shelf{padding:11px clamp(7px,2.37vw,16px) 18px}
+ .touch #book .shelf header{padding-right:31px}
+ .touch #bookTitle button{padding:0 .41em}
+ .touch #book .binding{top:var(--shelf);bottom:auto;transform:translate(-50%,-50%)}
+ .touch #book #folio{padding:19px 1em .74em}
+ .touch #book.pairs .sample-pair span{width:min(95%,calc(var(--inset-height)*.192))}
+ .touch #book #folio .stamped{width:58%}
+ .touch #book .legend p{line-height:1.27}
+}
+@media(max-height:400px) and (orientation:landscape){
+ .touch #book .album{height:calc(var(--inset-height) - 28px);border-width:4px}
+ .touch #book .shelf{padding:6px clamp(6px,2.51vmin,12px);gap:5px}
+ .touch #bookTitle button{padding-inline:.52em}
+ .touch #book #index{gap:4px}
+ .touch #index .name{font-size:10px}
+ .touch #book #folio .stamped{margin-top:1.33em}
+}
+@media(max-width:350px) and (orientation:portrait){
+ .touch #book .shelf{gap:4px;padding-block:6px 14px}
+ .touch #book #index{gap:4px}
+ .touch #book #folio{padding:15px .53em 5px;gap:.16em}
+ .touch #book #folio .stamped{height:34%}
+ .touch #bookTitle button{padding-inline:.28em}
+ .touch #count{font-size:10px}
+}
+
+/* Keep all eight cards and the career total in one view. */
+.touch #shifts .roster{
+ width:min(988px,calc(var(--inset-width) - 32px));
+ font-size:min(calc(var(--inset-width)*.0157),calc(var(--inset-height)*.0248),18px);
+}
+.touch #shifts .roster header{padding-right:36px}
+.touch #shiftGrid strong{font-weight:880}
+.touch #shiftGrid .outcome{min-height:1.58em}
+@media(max-aspect-ratio:19/20){
+ .touch #shifts .roster{
+  width:min(520px,calc(var(--inset-width) - 30px));
+  font-size:min(calc(var(--inset-width)*.0316),calc(var(--inset-height)*.01565),17px);
+ }
+ .touch #shiftGrid strong{font-size:1.22em}
+ .touch #shifts #rosterNote,.touch #shiftGrid small{font-size:1em}
+}
+@media(max-height:536px) and (orientation:landscape){
+ .touch #shifts .roster{font-size:min(calc(var(--inset-width)*.0177),calc(var(--inset-height)*.028))}
+ .touch #shiftGrid{margin:.68em 0;gap:.67em}
+ .touch #shiftGrid .model{height:3.8em}
+ .touch #shiftGrid strong{font-size:1.2em}
+ .touch #shiftGrid small{padding:.29em 0;font-size:1em}
+ .touch #shifts .roster header{padding-bottom:.58em}
+ .touch #shifts #rosterNote{font-size:1.08em}
+}
+
+/* Grade tickets keep the three actual misses above the navigation. */
+.touch #result .actions{margin:0 auto;gap:8px}
+.touch #result .actions button{font-size:clamp(13px,3.5vmin,17px);padding-inline:.68em}
+.touch #result .actions #againBtn{font-size:clamp(17px,4.67vmin,24px);margin:0;min-height:52px}
+@media(orientation:portrait){
+ .touch #result .report{
+  width:min(526px,calc(var(--inset-width) - 25px));
+  font-size:min(calc(var(--inset-width)*.0336),calc(var(--inset-height)*.0198),18px);
+  padding:2.17em 1.06em 1.23em;gap:.76em;
+ }
+ .touch #result .actions{width:100%;max-width:400px;gap:12px 8px}
+ .touch #result .actions #againBtn{width:100%}
+ .touch #resStats{padding-inline:.36em}
+ .touch #resHero div+div{flex:1.25}
+}
+@media(max-height:529px) and (orientation:landscape){
+ .touch #result .report{
+  width:min(863px,calc(var(--inset-width) - 26px));
+  font-size:min(calc(var(--inset-width)*.01985),calc(var(--inset-height)*.0353));
+  gap:.44em 1.15em;padding:2.12em 1.21em 1em;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+ }
+ .touch #result .actions{width:100%;align-self:center;gap:9px 6px}
+ .touch #result .actions #againBtn{min-height:48px;width:92%;justify-self:center}
+ .touch #result .actions button{padding-inline:.48em;font-size:clamp(12px,3.4dvh,16px)}
+ .touch #resFinds .sample{height:3.72em}
+ .touch .endless #postcard{width:min(100%,calc(var(--inset-height)*1.17));justify-self:center}
+}
+
+@media(min-aspect-ratio:19/20){
+ .touch #book .album{--fold:max(285px,50%);grid-template-columns:var(--fold) minmax(0,1fr)}
+ .touch #book .binding{left:var(--fold)}
+ .touch #book .shelf{padding-right:clamp(19px,4.8vmin,31px)}
+}
+@media(min-aspect-ratio:19/20) and (max-height:400px){
+ .touch #book .shelf{padding-left:clamp(9px,3.7vmin,15px)}
+ .touch #book .legend p{font-size:1.065em}
+ .touch #book .legend small{font-size:.93em}
+}

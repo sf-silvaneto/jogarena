@@ -14,6 +14,7 @@ const DE_CADA = {
   'skate-no-expediente': { brilho: .08, contraste: .06, cor: .06, nitidez: .2, cantos: .06 },
   'pedra-no-rio': { brilho: .03, contraste: .06, cor: .08, nitidez: .2, cantos: .08 },
   'pingue-pongue-relampago': { brilho: .08, contraste: .06, cor: .08, nitidez: .2, cantos: .08 },
+  'cata-certo': { brilho: .02, contraste: .05, cor: .06, nitidez: .2, cantos: .08 },
   'sapo-estagiario': { brilho: .06, contraste: .08, cor: .1, nitidez: .2, cantos: .1 },
   'trinca-do-toto': { brilho: .14, contraste: .08, cor: .08, cantos: .08 },
   'sinuca-do-caramelo': { luz: 1.22, brilho: .15, cantos: .08 },

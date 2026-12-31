@@ -1,0 +1,61 @@
+/* The cutout tracks the sample and ends at the projected back cart rail. */
+#keyLesson{position:absolute;inset:0;z-index:5;touch-action:none;pointer-events:auto}
+#keyLesson[hidden]{display:none}
+#keyLesson .shade{
+ position:absolute;inset:0 0 auto;height:var(--line);
+ background:radial-gradient(ellipse var(--spot-w) var(--spot-h) at var(--spot-x) var(--spot-y),transparent 0 48%,#061719b5 99%);
+ mask-image:radial-gradient(ellipse var(--teacher-width) var(--teacher-height) at var(--teacher-x) var(--teacher-y),#0001 43%,#000 94%),linear-gradient(#000 0 97%,transparent);
+ mask-composite:intersect;
+}
+#keyMessage{
+ font-size:clamp(13px,min(2.37vw,4.26vh),68px);
+ position:absolute;top:1.31%;left:50%;transform:translateX(-50%);
+ color:#fff5d8;white-space:nowrap;text-align:center;
+ padding:.251em .99em .48em;border-radius:.68em;border:.078em solid #ffcf62;
+ background:linear-gradient(156deg,#315c4a,#112e29 86%);
+ box-shadow:inset 0 .062em 0 #fff3b646,0 .13em #725022,0 .29em .73em #0a1514b8;
+}
+#keyMessage p{margin:0;letter-spacing:-.032em;font-weight:780;text-shadow:0 .08em .08em #0d2423;line-height:1.47}
+#keyMessage b{font-weight:890;color:#ffdc7b}
+#keyMessage kbd{
+ display:inline-grid;place-items:center;width:1.3em;height:1.18em;margin:0 .074em;
+ background:linear-gradient(#fff6bb,#ffd453);border-radius:.24em;
+ border:.044em solid #ffec8c;color:#332614;text-shadow:0 .04em #ffffca;
+ font:900 1.335em/1 Arial,sans-serif;box-shadow:inset 0 .045em #fffdde,0 .091em #c68921,0 .142em #211b15;
+}
+#keyMessage .steps{display:flex;gap:.207em;justify-content:center;margin-bottom:.229em}
+#keyMessage i{width:1.02em;height:.151em;background:#c2d7c35c;border-radius:1em}
+#keyMessage .current{background:#ffce58;box-shadow:0 0 .28em #ffb92375}
+#keyMessage .done{background:#94edac}
+#keyMessage.success{border-color:#acedae;padding-bottom:.5em}
+#keyMessage.nudge{animation:nudgeKey .285s ease-out}
+@keyframes nudgeKey{20%,60%{translate:-.22em 0}40%,80%{translate:.18em 0}}
+.key-training :is(#toast,#findCard,#keyTip,#floaters,#slowLine,#diagnostics){visibility:hidden}
+.key-training #hudL>span:nth-of-type(n+4){display:none}
+.key-training #keyDeck{z-index:6}
+.key-training #keyDeck button{pointer-events:none}
+.key-training #keyDeck button.pulse{
+ animation:practiceKey .53s ease-in-out infinite alternate;
+ color:#241605;border-color:#62410f;background:linear-gradient(#fffcbd,#ffbf21);
+ box-shadow:inset 0 .06em #fffedc,0 .11em #b76d0f,0 .15em #392010,0 0 .57em .182em #ffe06b;
+}
+@keyframes practiceKey{
+ from{transform:translate(-50%,-53%) scale(1.19)}
+ to{transform:translate(-50%,-57%) scale(1.47)}
+}
+@media(min-aspect-ratio:2/1){
+ #keyMessage{top:.9%}
+}
+@media(max-aspect-ratio:7/5){
+ #keyMessage{top:7.4%;font-size:2.61vw}
+}
+@media(max-aspect-ratio:9/10){
+ #keyMessage{top:14%;font-size:3.52vw}
+}
+@media(max-width:720px){
+ .key-training :is(#hudL,#route,#pausar){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .key-training #keyDeck button.pulse{animation:none;transform:translate(-50%,-55%) scale(1.34)}
+ #keyMessage.nudge{animation:none;border-color:#ff966b}
+}

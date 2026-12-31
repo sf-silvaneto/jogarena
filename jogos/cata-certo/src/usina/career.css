@@ -1,0 +1,91 @@
+/* Pinboard notes, stamps and the second book tab. */
+.shelf{padding-inline:1.733em}
+.shelf header{gap:.624em}
+#bookTitle{display:inline-flex;align-items:center;gap:.41em;font-size:1.574em}
+#bookTitle button{font-weight:900;letter-spacing:-.04em;padding:.384em .642em;color:#856038;line-height:1.04}
+#bookTitle button[aria-pressed=true]{
+ color:#ffedbb;background:linear-gradient(166deg,#365d45,#1e3e33);border-radius:.473em;
+ box-shadow:inset 0 .061em #648060,0 .091em .122em #44250b61
+}
+#index{grid-template-columns:repeat(5,1fr);gap:1.113em .526em;margin-top:1.244em}
+#index .name{margin-top:.487em;white-space:normal;font-size:.791em;font-weight:800;letter-spacing:-.024em;line-height:1.144}
+#index .sticker{padding:.147em;position:relative}
+#index img{position:absolute;inset:5.5%;width:89%;height:89%}
+#index button{align-self:start}
+.legend .why{font-weight:690;font-size:.922em;margin-top:.892em;color:#4c442e}
+.legend small{display:inline-flex;align-items:center;gap:.34em;font-size:.748em;color:#727148;margin-top:1.27em;font-weight:710}
+.legend .leaf{height:1.55em}
+#findCard.fact.on{container-type:inline-size;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.353em;
+ padding:.483em .518em .628em;background:linear-gradient(144deg,#ffffdf,#f8e5aa)}
+#findCard.fact b{display:flex;align-items:center;justify-content:center;gap:.338em;color:#27553d;font-size:1.33em}
+#findCard.fact img.leaf{height:1.67em;width:1.67em;background:none;border:0;box-shadow:none;filter:drop-shadow(0 .053em .124em #42672c29)}
+#findCard.fact p{font-size:1.084em;font-size:min(1.084em,3.93cqw);font-weight:667;margin:0;letter-spacing:-.015em;line-height:1.21;text-wrap:balance;color:#493717}
+#findCard.find.on{font-size:min(1.052vw,1.87vh);gap:.738em;line-height:1.117}
+#findCard.find small{font-size:.781em}
+#findCard.find .why{font-size:.888em;font-weight:690;color:#665638;margin-top:.28em}
+#findCard.find .why .dest{padding:.218em .52em .273em;line-height:1.093}
+#combo{display:inline-block;color:#fff0bc;background:#0c261f;border-radius:.536em;
+ font-size:.918em;padding:.196em .406em .23em;font-weight:900;letter-spacing:.017em;box-shadow:inset 0 .062em .11em #080a0657,0 .048em #8199735c}
+#combo.hot{background:#ffce65;color:#332812;text-shadow:none}
+#combo.boost{animation:boost .34s ease-out}
+@keyframes boost{25%{scale:1.29;rotate:-6deg}}
+#hudL>span[hidden]{display:none}
+#hudL .lives{display:flex;align-items:center;gap:.172em}
+#hudL .lives i{display:block;width:.556em;height:1.092em;background:linear-gradient(#f9ffb9,#94da77);
+ border-radius:.166em;box-shadow:0 .062em #3b5a35}
+#hudL .lives .lost{background:#182321;box-shadow:inset 0 .081em .11em #0e1a168a,0 .061em #ffffff2a}
+#route.rush{background:linear-gradient(#934622,#7c2e1e);border-color:#fcc679}
+#route.rush #district{color:#ffec9a;letter-spacing:.084em}
+#toast.rush.on{background-image:linear-gradient(161deg,#b74a23,#913112);overflow:visible}
+#toast.rush b{display:flex;align-items:center;gap:.21em;font-style:italic;letter-spacing:-.041em;font-size:3.2em;color:#ffe685;
+ text-shadow:0 .067em .055em #682411}
+#toast.rush b:before,#toast.rush b:after{content:"";width:1em;aspect-ratio:1.314;
+ background:repeating-linear-gradient(118deg,transparent 0 16%,#ffd054 17% 30%);transform:skewX(-7deg)}
+@media(max-aspect-ratio: 7/5){
+ #findCard.find.on{font-size:1.26vw}
+}
+@media(max-aspect-ratio:6/5){
+ #findCard.find.on{font-size:1.79vw}
+}
+@media(max-aspect-ratio:19/20){
+ .shelf{padding-inline:1.145em}
+ .shelf header{justify-content:space-between}
+ #bookTitle{font-size:1.396em;gap:.16em}
+ #count{font-size:.866em}
+ #index{gap:.874em .503em}
+ #index .name{font-size:.881em}
+ #folio{padding:2.04em .811em 1em;height:26.8em}
+ .binding{bottom:26.6em}
+ .stamped{width:13.892em;height:10.564em;margin-bottom:1em}
+ .legend{min-height:10.463em}
+ .legend h3{font-size:1.593em}
+ .legend p{font-size:1.052em;max-width:21.64em}
+ .legend .why{margin-top:.672em;font-size:1em}
+ .legend small{margin-top:.657em;font-size:.829em}
+}
+@media(max-aspect-ratio:9/10){
+ #findCard.find.on{font-size:min(3vw,1.821vh)}
+ #toast.rush b{font-size:2.74em}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #hudL>span:nth-last-child(2){display:none}
+ #combo{font-size:.847em}
+ #hudL>span+span{margin-left:.346em;padding-left:.346em}
+ #route .mark{display:none}
+ #route small{letter-spacing:.016em}
+ #district{font-size:.89em}
+}
+@media(max-width:689px) and (orientation:landscape){
+ #hudL>span:nth-last-child(2){display:none}
+ #toast.rush b{font-size:2.727em}
+}
+@media(max-height:460px) and (orientation:landscape){
+ #findCard.find.on{font-size:min(1.338vw,2.425vh)}
+ #findCard.find img{width:17.4%}
+ #findCard.fact.on{gap:.21em}
+ #findCard.fact b{font-size:1.235em}
+ #findCard.fact p{font-size:min(1.021em,3.93cqw)}
+ #hudL>span:last-child{display:none}
+ #toast.rush b{font-size:2.34em}
+}
+@media(prefers-reduced-motion:reduce){#combo.boost{animation:none}}
