@@ -1,0 +1,75 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#153a2b;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#cena{cursor:grab}
+#cena:active{cursor:grabbing}
+/* cinza-escuro transparente em todos os jogos: nada de cor viva por cima da partida; o amarelo fica para os recados e a mira */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+#hud button{display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;font:inherit;pointer-events:auto;cursor:pointer;touch-action:none}
+#hud svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.placar{position:absolute;left:var(--e);top:var(--c);padding:6px 12px 8px;border-radius:12px;background:#0d0a14a6;font-size:15px;font-weight:650;line-height:1.25;font-variant-numeric:tabular-nums}
+.placar span{display:block}
+#pontos{display:block;font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#meio{position:absolute;left:50%;top:var(--c);display:grid;justify-items:center;gap:8px;width:max-content;max-width:min(560px,calc(100% - 28px));transform:translateX(-50%)}
+#vento{display:flex;align-items:center;gap:7px;margin:0;padding:7px 14px;border-radius:12px;background:#0d0a14a6;font-size:17px;font-weight:700;white-space:nowrap}
+#seta{width:22px;color:var(--ipe)}
+#recado{margin:0;padding:7px 16px;border-radius:12px;background:#0d0a14a6;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance}
+#recado:not(.vivo){display:none}
+#recado.bom{color:var(--ipe)}
+#recado small{display:block;color:#fff;font-size:15px;font-weight:600}
+/* a bandeira ao longe: a distancia flutua em cima dela */
+#alvo{position:absolute;left:0;top:0;padding:2px 9px;border-radius:9px;background:#0d0a14a6;font-size:15px;font-weight:750;white-space:nowrap;will-change:transform}
+#alvo::after{content:"";position:absolute;left:50%;top:100%;border:6px solid #0000;border-top-color:var(--ipe);translate:-50% 0}
+#hud #pausar,#hud #ver{position:absolute;right:var(--d);top:var(--c);width:48px;height:48px;touch-action:manipulation}
+#hud #ver{top:calc(var(--c) + 56px)}
+#hud #ver[aria-pressed=true]{background:var(--ipe);color:#17240f}
+#pausar svg{width:26px;stroke-width:4}
+/* embaixo: a dica, a mira com o taco, a barra e o botao */
+#baixo{position:absolute;left:50%;bottom:var(--b);display:grid;grid-template:"aula aula aula" "esq taco dir" "barra barra barra" "tacar tacar tacar" "onde onde onde"/48px minmax(0,1fr) 48px;gap:8px;width:min(400px,calc(100% - var(--e) - var(--d)));transform:translateX(-50%)}
+#aula{grid-area:aula;justify-self:center;margin:0;padding:4px 14px;border-radius:12px;background:#0d0a14a6;font-size:17px;font-weight:650;line-height:1.3;text-align:center;text-wrap:balance}
+#aula:empty{display:none}
+#mira-esq{grid-area:esq}#mira-dir{grid-area:dir}
+#escolha{grid-area:taco;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;height:48px;border-radius:12px;background:#0d0a14a6;text-align:center;line-height:1.1}
+#hud #escolha button{height:48px;background:none}
+#escolha b,#escolha small{display:block;white-space:nowrap}
+#escolha b{font-size:17px;font-weight:750}#escolha small{font-size:15px;font-variant-numeric:tabular-nums}
+#barra{grid-area:barra;position:relative;height:30px;border-radius:10px;background:#0d0a14c4}
+#barra i{position:absolute;top:0;bottom:0}
+#cheio{left:10.7%;background:linear-gradient(90deg,#fff6,#fffc)}
+#mosca{border-radius:3px;background:var(--ipe);opacity:.6}
+#barra[data-fase=linha] #mosca{opacity:1}
+#marca{width:0}
+#marca svg{position:absolute;left:-3px;bottom:0;width:20px!important;height:34px;color:var(--ipe);stroke-width:2.6;fill:var(--ipe)}
+#ponteiro{width:5px;margin:-5px 0 -5px -2.5px;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px #0d0a14}
+#hud #tacar{grid-area:tacar;height:60px;border-radius:16px;background:var(--ipe);color:#17240f;font-size:21px;font-weight:800;text-shadow:none}
+#hud #tacar:active{filter:brightness(.88)}
+#onde{grid-area:onde;margin:0;font-size:15px;font-weight:650;line-height:1.2;text-align:center}
+#veu{position:fixed;inset:0;background:var(--sombra);opacity:0;pointer-events:none;transition:opacity .25s}
+#veu.fechado{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#toque b{position:absolute;bottom:var(--b);display:grid;place-items:center;width:min(34vw,124px);height:76px;border:2px solid #ffffff66;border-radius:20px;background:#0d0a1494;color:#fff;pointer-events:auto;touch-action:none}
+#toque b:first-child{left:var(--e)}
+#toque b:last-child{right:var(--d)}
+#toque svg{width:34px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#toque .aceso{background:#ffffffe0;color:#0d0a14;text-shadow:none}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+/* celular em pe: o vento e os recados comecam abaixo do placar, que fica ao lado */
+@media(max-width:560px){#meio{top:calc(var(--c) + 88px)}#recado{max-width:calc(100% - 130px)}#meio{width:calc(100% - 28px)}}
+/* celular deitado e computador: tudo em uma linha */
+@media(max-height:480px),(min-width:900px){#baixo{grid-template:"aula aula aula aula aula" "esq taco dir barra tacar" "onde onde onde onde onde"/48px 190px 48px 1fr 150px;align-items:center;width:min(900px,calc(100% - var(--e) - var(--d)))}#hud #tacar{height:52px}#mira-esq,#mira-dir{height:48px}}
+@media(max-height:480px){#onde{display:none}#aula{justify-self:end;max-width:calc(50% - 34px);font-size:15px}#recado{font-size:20px}#pontos{font-size:26px}}
+@media(max-height:480px) and (max-width:700px){#baixo{grid-template-columns:44px 166px 44px 1fr 96px;gap:5px}#escolha{grid-template-columns:44px minmax(0,1fr) 44px}#hud #tacar{font-size:18px}#meio{max-width:calc(100% - 380px)}#recado{padding:6px 10px;font-size:17px}#recado small{font-size:14px}#vento{padding:6px 10px;font-size:15px}}
+@media(max-width:360px){#escolha{grid-template-columns:44px minmax(0,1fr) 44px}#escolha b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#veu{transition:none}}
+/* o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+/* tela bem estreita: a distancia vai para baixo do ponto, porque em cima esta o vento */
+@media(max-width:359px){#alvo{margin-top:46px}#alvo::after{top:auto;bottom:100%;border-top-color:#0000;border-bottom-color:var(--ipe)}}

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Golfe das Capivaras. Usa partes modificadas de Fairway Golf Simulator, Copyright (c) 2026 Dustin Oberloh, licenca MIT. Texto completo em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23153a2b'/%3E%3Cpath d='M12 27V5l13 5-13 5' fill='%23ffc933' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='21' cy='24' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Campo de golfe com a bandeira ao longe, árvores e capivaras"></canvas>
+<!--CARGA-->
+
+<div id="hud" role="region" aria-label="Partida" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">Buraco 1 de 3</span><span id="tacadas"></span></div>
+  <div id="meio">
+    <p id="vento" hidden><svg id="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg><span id="forca-do-vento"></span></p>
+    <p id="recado" role="status"></p>
+  </div>
+  <div id="alvo" hidden><span id="ate"></span></div>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="ver" type="button" aria-label="Ver o buraco de cima" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <div id="baixo" hidden>
+    <p id="aula"></p>
+    <button id="mira-esq" type="button" aria-label="Virar para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <div id="escolha" role="group" aria-label="Taco">
+      <button id="taco-menos" type="button" aria-label="Taco mais curto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <span><b id="taco"></b><small id="alcance"></small></span>
+      <button id="taco-mais" type="button" aria-label="Taco mais longo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <button id="mira-dir" type="button" aria-label="Virar para a direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    <div id="barra" aria-hidden="true"><i id="cheio"></i><i id="mosca"></i><i id="marca" hidden><svg viewBox="0 0 16 24"><path d="M3 24V2l11 5-11 5"/></svg></i><i id="ponteiro"></i></div>
+    <button id="tacar" type="button"><span id="tacar-texto">Tacada</span></button>
+    <p id="onde"></p>
+  </div>
+  <p id="falado" role="status"></p>
+</div>
+<div id="veu"></div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

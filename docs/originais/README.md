@@ -27,6 +27,7 @@ Cada jogo nosso ao lado do jogo de onde ele partiu: o que o dono do original mud
 | [Monstro Guloso](../jogos/monstro-guloso.md) | [Eat Everything](eat-everything.md) | `bb09886` | 2026-12-28 | Não | Não que se saiba: mesma cidade, monstro e sons |
 | [Sinuca do Caramelo](../jogos/sinuca-do-caramelo.md) | [8-Ball Pool](8-ball-pool.md) | `f5e49c0` | 2026-12-30 | Não | Não que se saiba: mesma mesa, física, adversários e sons |
 | [Basquete no Terraço](../jogos/basquete-no-terraco.md) | [Sunset Hoops](sunset-hoops.md) | `71c004d` | 2026-12-30 | Não | Não que se saiba: mesma quadra, física, arremessos e sons |
+| [Golfe das Capivaras](../jogos/golfe-das-capivaras.md) | [Fairway Golf Simulator](fairway-golf-simulator.md) | `a9dfafb` | 2026-12-30 | Não | Sim, de propósito: campos já prontos e bem mais leves |
 
 ## Conferência a cada 7 dias
 

@@ -1,0 +1,149 @@
+{
+ "bosque": {
+  "nome": "Bosque",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 131
+   },
+   {
+    "par": 3,
+    "comprimento": 164
+   },
+   {
+    "par": 4,
+    "comprimento": 305
+   },
+   {
+    "par": 4,
+    "comprimento": 309
+   }
+  ]
+ },
+ "palmeiras": {
+  "nome": "Palmeiral",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 157
+   },
+   {
+    "par": 3,
+    "comprimento": 159
+   },
+   {
+    "par": 4,
+    "comprimento": 339
+   },
+   {
+    "par": 4,
+    "comprimento": 339
+   }
+  ]
+ },
+ "ilha": {
+  "nome": "Ilha",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 140
+   },
+   {
+    "par": 3,
+    "comprimento": 167
+   },
+   {
+    "par": 4,
+    "comprimento": 298
+   },
+   {
+    "par": 4,
+    "comprimento": 352
+   }
+  ]
+ },
+ "cactos": {
+  "nome": "Vale dos Cactos",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 140
+   },
+   {
+    "par": 3,
+    "comprimento": 167
+   },
+   {
+    "par": 4,
+    "comprimento": 300
+   },
+   {
+    "par": 4,
+    "comprimento": 328
+   }
+  ]
+ },
+ "floresta": {
+  "nome": "Floresta Alta",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 159
+   },
+   {
+    "par": 3,
+    "comprimento": 157
+   },
+   {
+    "par": 4,
+    "comprimento": 325
+   },
+   {
+    "par": 4,
+    "comprimento": 339
+   }
+  ]
+ },
+ "montanha": {
+  "nome": "Montanha",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 140
+   },
+   {
+    "par": 3,
+    "comprimento": 167
+   },
+   {
+    "par": 4,
+    "comprimento": 298
+   },
+   {
+    "par": 4,
+    "comprimento": 352
+   }
+  ]
+ },
+ "campina": {
+  "nome": "Campina",
+  "buracos": [
+   {
+    "par": 3,
+    "comprimento": 140
+   },
+   {
+    "par": 3,
+    "comprimento": 167
+   },
+   {
+    "par": 4,
+    "comprimento": 298
+   },
+   {
+    "par": 4,
+    "comprimento": 328
+   }
+  ]
+ }
+}

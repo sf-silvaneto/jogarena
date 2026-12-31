@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -48,6 +48,7 @@ const regras = {
   'monstro-guloso': { nome: MONSTRO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [800, 1100, 900, 1000], passo: 3, teto: 8000 },
   'sinuca-do-caramelo': { nome: SINUCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [400, 600, 800, 500], passo: 2, teto: 5000 },
   'basquete-no-terraco': { nome: BASQUETE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [20, 25, 30, 25], passo: 1, teto: 140 },
+  'golfe-das-capivaras': { nome: GOLFE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [220, 260, 300, 260], passo: 10, teto: 1200 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -319,6 +320,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'basquete basquetebol cesta bola arremesso lance livre quadra basketball',
     descricao: `Comandos e dicas de ${BASQUETE}, jogo grátis de basquete no navegador.`,
     capaTexto: `Cena do jogo ${BASQUETE}: a bola voa para a cesta em uma quadra no alto de um prédio, ao pôr do sol`,
+  },
+  'golfe-das-capivaras': {
+    categoria: 'Esporte', genero: 'Golfe em três buracos', peso: 1.4, desde: '2026-12-30',
+    resumo: 'Leve a bola até o buraco em poucas tacadas, cada uma com três toques. São três buracos por partida, em sete paisagens. O vento muda, e as capivaras passeiam pela grama.',
+    paraPais: 'É só golfe, com capivaras na grama. Não tem violência, compra nem conversa com outras pessoas.',
+    sentidos: 'Tem câmera que acompanha a bola e som.',
+    calmo: 'A câmera não segue a bola no ar', dificuldade: 'médio', dura: '4 minutos',
+    palavras: 'golfe golf taco bola buraco green capivara capivaras campo tacada minigolfe esporte',
+    descricao: `Comandos e dicas de ${GOLFE}, jogo grátis de golfe no navegador.`,
+    capaTexto: `Cena do jogo ${GOLFE}: uma capivara na grama ao lado da bandeira amarela, em um campo de golfe`,
   },
 }
 
@@ -684,6 +695,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'camera', nome: 'Câmera acompanha a bola', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'golfe-das-capivaras': {
+    cor: '#17402c',
+    titulo: 'golfe grátis no navegador',
+    busca: `${GOLFE} é um jogo grátis de golfe em 3D, direto no navegador. Três buracos, sete paisagens, vento e capivaras na grama.`,
+    link: 'Três buracos de golfe em 3D, com vento e capivaras na grama. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma capivara na grama ao lado da bandeira amarela, em um campo de golfe com árvores',
+    capa: { nome: GOLFE, frase: 'Três buracos para passar os amigos' },
+    dicas: ['A bandeirinha na barra mostra a força até o buraco, sem contar o vento.', 'Vento de lado: mire um pouco para o outro.', 'O botão do olho mostra o buraco de cima.', 'Na areia e na grama alta a bola vai mais curta.', 'Segure a tela enquanto a bola voa para ela chegar mais depressa.'],
+    telas: {
+      texto: 'Leve a bola até o buraco em poucas tacadas. São três buracos, e as capivaras estão olhando.',
+      pe: '<p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'passeio', nome: 'Voo sobre o buraco', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
 }

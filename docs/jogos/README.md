@@ -29,6 +29,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Monstro Guloso](monstro-guloso.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Sinuca do Caramelo](sinuca-do-caramelo.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Basquete no Terraço](basquete-no-terraco.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
+| [Golfe das Capivaras](golfe-das-capivaras.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 
 ## Na fila
 

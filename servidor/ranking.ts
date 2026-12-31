@@ -94,6 +94,7 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'sinuca-do-caramelo') return pontos > 5_000 || pontos > 1_200 + segundos * 50;
   // Cada arremesso leva 2,4 segundos entre sair da mao e a bola voltar: cabem 26 em um minuto, de 6 pontos no maximo.
   if (jogo === 'basquete-no-terraco') return pontos > 140 || pontos > 6 + segundos * 2.5;
+  if (jogo === 'golfe-das-capivaras') return pontos > 1200 || pontos > 200 + segundos * 6;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

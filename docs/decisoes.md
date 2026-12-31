@@ -2,6 +2,21 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: ferramentas e skills de jogos testadas só no golfe (#353)
+
+- **Decisão:** três coleções abertas de instruções para jogos (awesome-gamedev-agent-skills, Apache-2.0; claude-game-skills e threejs-game-skills, MIT) foram lidas como lista de conferência. Nada delas foi instalado nem copiado para o projeto. A acessibilidade foi conferida com o axe-core, fora do projeto.
+- **Ficou de fora:** glTF Transform (os campos já usam formato próprio comprimido), efeitos de pós-processamento (pesam no celular), ZzFX e jsfxr (os sons já são feitos em código), nipplejs (o gesto do jogo é arrastar) e arte paga por IA.
+- **Motivo:** o ganho veio de olhar o jogo com a lista na mão: golfista, bandeira, câmera e resposta da batida. Mais biblioteca só traria peso.
+- **Consequência:** levar isso a outros jogos depende da escolha do dono.
+
+## 2026-12-30: Golfe das Capivaras usa campos já gravados e conta pontos (#353)
+
+- **Decisão:** aproveitar a física e o cenário do Fairway Golf Simulator em um jogo curto: três buracos, sete paisagens, tacada em três toques. Os 28 campos são gerados no nosso computador e gravados prontos.
+- **Motivo:** o original gera o campo no aparelho, o que leva mais de um minuto em alguns celulares, e desenha de 4 a 10 milhões de triângulos por quadro. O nosso abre em cerca de um segundo e usa de 60 a 300 mil.
+- **Visual:** o pedido do dono foi ficar o mais parecido possível com o original, sem pesar. Luz, sombra tingida, paleta, nuvens e modelos são os dele; ao longe, cada árvore vira uma figura de dois triângulos.
+- **Pontos em vez de tacadas:** o ranking do site ordena do maior para o menor, e no golfe vence quem tem menos. Birdie vale 160, par 100 e bogey 60, mais bônus.
+- **Metas:** 220, 260, 300 e 260, tiradas de partidas simuladas. O servidor marca como suspeito quem passa de 1.200 ou de 200 + 6 por segundo.
+
 ## 2026-12-30: menu dos jogos sem bloco escuro atrás dos botões (#355)
 
 - **Decisão:** cada botão das telas comuns tem o próprio fundo, com canto redondo, e a sombra da tela é um degradê suave. Vale para todos os jogos, por `jogos/comum/telas.css`.

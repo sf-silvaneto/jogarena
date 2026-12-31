@@ -9,6 +9,7 @@ const DE_CADA = {
   'manobras-na-neve': { brilho: .1, contraste: .16 },
   'rali-na-chuva': { luz: 1.18, brilho: .22 },
   'robos-no-subsolo': { luz: 1.22, brilho: .45 },
+  'golfe-das-capivaras': { luz: 1.08, brilho: .12, contraste: .06, cor: .05, cantos: .08 },
   'sinuca-do-caramelo': { luz: 1.22, brilho: .15, cantos: .08 },
   'basquete-no-terraco': { brilho: .16, contraste: .08, cor: .08, cantos: .1 },
 };
