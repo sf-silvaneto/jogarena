@@ -1,0 +1,43 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#2b4a63;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+/* cinza-escuro transparente em todos os jogos: nada de cor viva por cima da partida; o amarelo fica para os recados */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+.placar{position:absolute;left:var(--e);top:var(--c);min-width:76px;padding:6px 12px 8px;border-radius:12px;background:#0d0a14a6;font-weight:700;font-size:13px;line-height:1.1}
+#pontos{display:block;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#marcador{position:absolute;left:50%;top:var(--c);transform:translateX(-50%);padding:5px 12px;border-radius:12px;background:#0d0a14a6;text-align:center;line-height:1.1}
+#marcador strong{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+#resta.pouco{color:#ffc2b8}
+#vidas{font-size:17px;letter-spacing:.1em;color:#ff8a7a}
+#enunciado{position:absolute;left:50%;top:calc(var(--c) + 66px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 14px;border-radius:999px;background:var(--ipe);color:#211337;text-shadow:none;font-weight:800;text-align:center;line-height:1.2}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#recado{position:absolute;left:50%;top:46%;width:max-content;max-width:calc(100% - 28px);margin:0;padding:8px 18px;border-radius:14px;background:#0d0a14d9;color:var(--ipe);font-size:clamp(22px,3.4vw,32px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#acoes{position:absolute;left:50%;bottom:var(--b);transform:translateX(-50%);display:flex;gap:10px}
+#acoes button{min-height:48px;padding:0 18px;border:2px solid #ffffff66;border-radius:14px;background:#0d0a14b8;color:#fff;font:700 16px/1.1 Rubik,system-ui,sans-serif;white-space:nowrap;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#acoes button:disabled{opacity:.45}
+#promo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 28px));padding:14px;border-radius:16px;background:#0d0a14f0;text-align:center;pointer-events:auto}
+#promo div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#promo button{min-height:52px;border:2px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font:800 18px Rubik,system-ui,sans-serif;cursor:pointer}
+#escolha{display:grid;gap:8px;margin:0 0 10px;text-align:left}
+#escolha div{display:flex;flex-wrap:wrap;gap:6px}
+#escolha b{font-size:14px}
+#escolha button{flex:1 1 28%;min-height:46px;padding:4px;border:2px solid #ffffff40;border-radius:12px;background:#0d0a14b8;color:#fff;font:700 15px/1.15 Rubik,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#escolha button[aria-pressed=true]{border-color:var(--ipe);background:#5c4a12}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+/* Deitado e baixo: o enunciado e os botões vão para os lados, para o tabuleiro ficar grande. */
+@media(max-height:480px){#enunciado{left:var(--e);top:auto;bottom:calc(var(--b) + 4px);transform:none;max-width:24vw;border-radius:12px}#acoes{left:auto;right:var(--d);transform:none;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}

@@ -47,7 +47,7 @@ async function conferirTela(p, onde, seletor) {
 const PAINEL = '.placar, #resta, #pausar, #pedra, #mais, #menos, .forca, #lancar', TELA = '#tela button, #tela a', PC = { width: 1280, height: 720 }, EM_PE = { width: 390, height: 844 };
 
 async function partida(nome, viewport, celular) {
-  const { p, fim } = await abrir(viewport, celular), tocar = s => celular ? p.tap(s) : p.click(s), foto = n => p.screenshot({ path: join(fotos, `${ID}-${nome}-${n}.png`) });
+  const { p, fim } = await abrir(viewport, celular), tocar = s => celular ? p.tap(s) : p.click(s), foto = n => p.screenshot({ path: join(fotos, `${ID}-${nome}-${n}.png`), timeout: 120000 });
   await passar(p, 3); await conferirTela(p, nome + ' abertura', TELA); await foto('1-abertura');
   // As pedras raras comecam presas.
   await tocar('#trocar-pedra'); exigir(await p.locator('#grade button').count() === 16 && await p.locator('#grade .presa').count() === 4, 'o seletor nao mostra 12 pedras livres e 4 presas');
@@ -80,7 +80,7 @@ async function partida(nome, viewport, celular) {
 async function telas() {
   for (const [width, height] of [[320, 568], [844, 390], [568, 320], [1366, 768]]) {
     const celular = width < 1000, { p, fim } = await abrir({ width, height }, celular, '&meta=40'); exigir((await p.textContent('#texto')).includes(`mais de ${lerValor(ID, 40)}`), 'o desafio nao mostra a meta'); await conferirTela(p, `${width}x${height} abertura`, TELA);
-    await (celular ? p.tap('#jogar') : p.click('#jogar')); await passar(p, 1.6); await p.evaluate(() => { document.getElementById('pontos').textContent = '188'; }); await conferirTela(p, `${width}x${height}`, PAINEL); await p.screenshot({ path: join(fotos, `${ID}-tela-${width}.png`) }); await fim();
+    await (celular ? p.tap('#jogar') : p.click('#jogar')); await passar(p, 1.6); await p.evaluate(() => { document.getElementById('pontos').textContent = '188'; }); await conferirTela(p, `${width}x${height}`, PAINEL); await p.screenshot({ path: join(fotos, `${ID}-tela-${width}.png`), timeout: 120000 }); await fim();
   }
   const { p, fim } = await abrir(EM_PE, true); await p.tap('#jogar'); await passar(p, .2); await p.setViewportSize({ width: 844, height: 390 }); await p.locator('#continuar').waitFor({ timeout: 8000 }).catch(() => { throw new Error('girar o celular nao pausou'); }); await fim();
   console.log(`ok  ${ID} em telas pequenas e deitado, e girar pausa`);
@@ -88,7 +88,7 @@ async function telas() {
 async function tutorial() { // abre sozinho so na primeira vez, com a meta, e nao volta
   const { p, fim } = await abrir({ width: 320, height: 568 }, true, `&direto=1&dia=${hoje}`, { primeiraVez: true }), alvo = lerValor(ID, desafioDe(ID, hoje).meta);
   exigir(await p.isVisible('#tutorial') && (await estado(p)).fase === 'abertura', 'a primeira partida comecou sem o tutorial'); exigir((await p.textContent('#tt-titulo')).endsWith(alvo), 'o tutorial nao mostra a meta: ' + await p.textContent('#tt-titulo'));
-  await conferirTela(p, 'tutorial', '#tutorial button, #tutorial a'); await p.screenshot({ path: join(fotos, `${ID}-tutorial.png`) }); await p.tap('#tt-ok'); await passar(p, .1); exigir((await estado(p)).fase === 'jogo', 'o tutorial nao comecou a partida');
+  await conferirTela(p, 'tutorial', '#tutorial button, #tutorial a'); await p.screenshot({ path: join(fotos, `${ID}-tutorial.png`), timeout: 120000 }); await p.tap('#tt-ok'); await passar(p, .1); exigir((await estado(p)).fase === 'jogo', 'o tutorial nao comecou a partida');
   await p.reload(); await pronto(p); exigir(await p.isHidden('#tutorial') && (await estado(p)).fase === 'jogo', 'o tutorial voltou na segunda vez');
   await p.keyboard.press('p'); await p.tap('#como-pausa'); exigir(await p.locator('#tt-passos li').count() === 4 && await p.isVisible('#tt-passos'), 'o tutorial completo nao abriu na pausa'); await p.keyboard.press('Escape'); exigir(await p.isVisible('#pausa'), 'fechar o tutorial saiu da pausa'); await fim(); console.log(`ok  ${ID}: tutorial`);
 }

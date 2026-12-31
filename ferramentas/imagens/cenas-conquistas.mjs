@@ -21,6 +21,7 @@ import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs';
 import { abrirSapo, cenaDoSapo } from './lancar-sapo-estagiario.mjs';
 import { abrirCata, cenaDoCata } from './lancar-cata-certo.mjs';
+import { abrirXadrez, cenaDoXadrez } from './lancar-xadrez-de-caderno.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -121,6 +122,10 @@ const JOGOS = {
     interminavel: { tipo: 'rali', vez: 9, seg: .4 },
     rei: { tipo: 'cortada', vez: 4, seg: .09, camera: 'DYNAMIC', nivel: 'HYPER' },
   }).map(([k, c]) => [k, [cenaDoPingue, c]])) },
+  'xadrez-de-caderno': { abrir: abrirXadrez, cenas: Object.fromEntries(Object.entries({
+    primeira: { modo: 'problemas' }, fila: { modo: 'problemas', resolve: 5 }, dez: { modo: 'problemas', resolve: 10 }, xeques: { n: 12 },
+    captura: { n: 24 }, vitoria: { linha: 'pastor', n: 7 }, chines: { modo: 'xiangqi', linha: 'chines', n: 12 }, rei: { n: 2, marca: [6, 0] },
+  }).map(([k, c]) => [k, [cenaDoXadrez, c]])) },
   'cata-certo': { abrir: abrirCata, cenas: Object.fromEntries(Object.entries({
     primeira: { seg: 4, solta: 1 }, turno: { seg: 30, solta: 4 }, mao: { seg: 19 }, estrelas: { seg: 80, solta: 1.5 },
     achado: { seg: 37 }, fina: { seg: 52, solta: 3.5 }, mistura: { seg: 46, solta: 1.5 }, rei: { seg: 72, solta: 4 },

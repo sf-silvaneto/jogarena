@@ -216,4 +216,10 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Errei. Perdi o item?', 'Não: ele volta para a esteira. Errar só corta a sequência.'],
     ['Como abro o próximo turno?', 'Acerte 70% dos itens de primeira para ganhar uma estrela.'],
   ],
+  'xadrez-de-caderno': [
+    ['Não sei jogar xadrez. Consigo?', 'Toque em uma peça: o jogo marca para onde ela pode ir. Comece pelos problemas, que têm Iniciante e fáceis primeiro.'],
+    ['O que é xadrez chinês?', 'Um primo do xadrez, jogado nos cruzamentos das linhas, com um rio no meio e o canhão, que captura pulando.'],
+    ['O que vale para o ranking?', 'Só os pontos dos problemas. A partida contra o computador ou um amigo não entra no ranking.'],
+    ['Posso voltar uma jogada?', 'Na partida, sim, com o botão Voltar jogada. Nos problemas, não.'],
+  ],
 };

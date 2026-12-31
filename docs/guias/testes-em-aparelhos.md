@@ -67,6 +67,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Pingue-Pongue Relâmpago | Se arrastar o dedo leva a raquete sem rolar a página, se dá para dar cortada com o dedo e se os quadros se mantêm |
 | Sapo Estagiário | Se arrastar o dedo puxa o sapo sem rolar a página, se dá para mirar em pedras pequenas e se o paredão abre rápido em celular simples |
 | Cata-Certo | Se tocar e arrastar o item funcionam sem rolar a página, se os rótulos das caçambas dão para ler em tela pequena e se abre rápido em celular simples |
+| Xadrez de Caderno | Se o toque acerta a casa certa em tela pequena, se os bichos deixam claro qual é cada peça e se o computador no nível Mestre não trava o celular |
 
 ## Controle
 

@@ -1,0 +1,51 @@
+Forest Friends pieces — chess and xiangqi
+Copyright (c) 2026 hehehai (Paper Generals)
+
+The SVG files in the folders chess/ and xiangqi/ of this package, and the
+preview pictures in previews/, are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+You may copy, share and adapt them, for any purpose, including commercial
+use, as long as you give appropriate credit, provide a link to the license
+and indicate if changes were made. Suggested credit:
+
+  Forest Friends pieces by Paper Generals (papergenerals.com/pieces), CC BY 4.0 – creativecommons.org/licenses/by/4.0/
+
+You may not add terms or technical measures (such as DRM) that stop others
+from doing what the license allows. The files are provided as they are,
+without warranty of any kind.
+
+Not covered by this license: the names "Paper Generals" and "纸上谈兵",
+the Paper Generals logo, the other piece sets, stickers and artwork on
+papergenerals.com, and the website's code. Using these pieces does not mean
+that Paper Generals endorses you or your product.
+
+Source: https://papergenerals.com/pieces
+Contact: york@papergenerals.com
+
+——
+
+森林套装棋子（国际象棋和中国象棋）
+版权所有 (c) 2026 hehehai (Paper Generals)
+
+本包中 chess/ 和 xiangqi/ 文件夹里的 SVG 文件，以及 previews/ 里的预览图，
+采用知识共享 署名 4.0 协议国际版（CC BY 4.0）授权。
+许可全文：https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans
+
+只要注明出处、附上许可链接、说明是否改动过，就可以复制、分享、修改，
+用于任何用途，包括商业用途。署名示例：
+
+  森林套装棋子 by Paper Generals (papergenerals.com/pieces)，CC BY 4.0 – creativecommons.org/licenses/by/4.0/deed.zh-hans
+
+不能另加条款或技术措施（比如 DRM），去限制别人做许可允许的事。
+文件按现状提供，不作任何担保。
+
+不在许可范围内：「纸上谈兵」和「Paper Generals」这两个名字、logo，
+网站上的其他套装、贴纸和美术，以及网站代码。使用这些棋子不代表
+纸上谈兵认可或推荐你和你的产品。
+
+来源：https://papergenerals.com/zh/pieces
+联系：york@papergenerals.com
