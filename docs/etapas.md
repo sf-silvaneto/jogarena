@@ -9,7 +9,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
 - [ ] Jogar Desenhe e Corra, Samurai Saltador, Voo na Costa, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Rali na Chuva, Robôs no Subsolo, Do Lago ao Farol, Saltos no Cânion, Duelo de Dragões e Vida na Ilha em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
-- [ ] Conferir no INPI os nomes dos vinte e nove jogos e o do site
+- [ ] Conferir no INPI os nomes dos trinta jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
@@ -77,8 +77,8 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Vigésimo sétimo jogo: Skate no Expediente, no ar (#361)
 - [x] Vigésimo oitavo jogo: Pedra no Rio, no ar (#363)
 - [x] Vigésimo nono jogo: Pingue-Pongue Relâmpago, no ar (#367)
-- [ ] Depois dele, pedido do dono: 298 (Gary vs. Gravity)
-- [ ] Vigésimo sétimo jogo: a partir de Gary vs. Gravity (escolha 298 do dono)
+- [x] Trigésimo jogo: Sapo Estagiário, a partir de Gary vs. Gravity (escolha 298 do dono), no ar (#369)
+- [ ] Depois dele, pedido do dono: 43 (King Betrayer: Inverse Chess)
 - [x] Moto a Mil mais leve, para não fechar sozinho no celular (#270)
 - [x] Página inicial: passar os jogos arrastando (#272)
 - [x] Chave Música na pausa dos oito jogos com música que não a tinham (#274)

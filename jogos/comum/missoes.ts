@@ -98,6 +98,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'pingue-pongue-relampago': { craque: 2200,
     doDia: [['rali', 8, 'Faça um rali de 8 rebatidas'], ['feitos', 7, 'Marque 7 pontos'], ['cortadas', 2, 'Dê 2 cortadas'], ['vitorias', 1, 'Vença a partida'], ['rali', 12, 'Faça um rali de 12 rebatidas']],
     missoes: [['feitos', 3, 'Marque 3 pontos'], ['rali', 6, 'Faça um rali de 6 rebatidas'], ['cortadas', 1, 'Dê uma cortada'], ['feitos', 8, 'Marque 8 pontos'], ['vitorias', 1, 'Vença uma partida'], ['rali', 12, 'Faça um rali de 12 rebatidas'], ['pontos', 2000, 'Faça 2.000 pontos'], ['cortadas', 4, 'Dê 4 cortadas'], ['rali', 20, 'Faça um rali de 20 rebatidas'], ['pontos', 4000, 'Faça 4.000 pontos']] },
+  'sapo-estagiario': { craque: 500,
+    doDia: [['metros', 22, 'Chegue ao Cânion dos Servidores'], ['lambidas', 40, 'Dê 40 lambidas'], ['metros', 15, 'Suba 15 metros'], ['pombos', 1, 'Lamba um pombo'], ['firme', 15, 'Suba 15 metros sem cair']],
+    missoes: [['metros', 8, 'Suba 8 metros'], ['lambidas', 20, 'Dê 20 lambidas'], ['metros', 22, 'Chegue ao Cânion dos Servidores'], ['pombos', 1, 'Lamba um pombo'], ['firme', 15, 'Suba 15 metros sem cair'], ['metros', 47, 'Chegue ao Penhasco do Placar'], ['lambidas', 100, 'Dê 100 lambidas em uma escalada'], ['metros', 76, 'Chegue à Geleira do Limite de Uso'], ['metros', 102, 'Chegue ao Pico da Empolgação'], ['topo', 1, 'Chegue ao topo']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

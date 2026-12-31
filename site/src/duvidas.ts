@@ -204,4 +204,10 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Como saco?', 'Toque ou clique na mesa. No teclado, Espaço. No controle, o botão A ou ✕.'],
     ['O que vale para o ranking?', 'Um set de 11 pontos. Adversário mais forte e bola mais rápida multiplicam os pontos.'],
   ],
+  'sapo-estagiario': [
+    ['Como faço o sapo subir?', 'Segure em uma pedra para lançar a língua, arraste para o lado que quer ir e solte para ele voar.'],
+    ['Caí. E agora?', 'No modo Sem volta, você sobe de novo de onde parou. No modo Com descanso, uma queda grande volta ao começo do último trecho.'],
+    ['O que vale para o ranking?', 'O modo Sem volta. Cada metro vale 10 pontos, e chegar ao topo dá bônus, maior quanto mais rápido.'],
+    ['Por que a língua solta sozinha?', 'Ela cansa. No gelo, escorrega bem mais cedo.'],
+  ],
 };

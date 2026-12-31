@@ -43,6 +43,7 @@ No ar em https://jogarena.pages.dev.
 | Skate no Expediente | Skate em um banheiro, uma mesa e uma cozinha gigantes, 9 MB | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/skate-no-expediente/` |
 | Pedra no Rio | Pedras quicando na água ao pôr do sol | Celular, computador, controle, em teste | TypeScript e JavaScript em 2D, `jogos/pedra-no-rio/` |
 | Pingue-Pongue Relâmpago | Tênis de mesa em 3D contra o computador | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/pingue-pongue-relampago/` |
+| Sapo Estagiário | Escalada em que um sapo usa só a língua | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/sapo-estagiario/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -146,6 +147,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `skate-no-expediente.*` | Recorde, cômodo, agenda na tela, nitidez, missões, desafio do dia e o tutorial visto |
 | `pedra-no-rio.*` | Recorde, melhor arremesso (libera pedras), pedra escolhida, nitidez, missões, desafio do dia e o tutorial visto |
 | `pingue-pongue-relampago.*` | Recorde, maior rali, adversário, velocidade, modo, câmera, nitidez, missões, desafio do dia e o tutorial visto |
+| `sapo-estagiario.*` | Recorde, maior altura, modo, nitidez, missões, desafio do dia e o tutorial visto |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.site`, `jogarena.presentes`, `jogarena.passe` | Jogos fora do ar, manutenção, aviso e destaque; o último presente visto; e, só no aparelho do dono, ver tudo aberto ([painel.md](sistema/painel.md)) |

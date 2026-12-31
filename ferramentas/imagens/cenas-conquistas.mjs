@@ -19,6 +19,7 @@ import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
 import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs';
+import { abrirSapo, cenaDoSapo } from './lancar-sapo-estagiario.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -119,6 +120,16 @@ const JOGOS = {
     interminavel: { tipo: 'rali', vez: 9, seg: .4 },
     rei: { tipo: 'cortada', vez: 4, seg: .09, camera: 'DYNAMIC', nivel: 'HYPER' },
   }).map(([k, c]) => [k, [cenaDoPingue, c]])) },
+  'sapo-estagiario': { abrir: abrirSapo, cenas: Object.fromEntries(Object.entries({
+    primeira: { altura: 1.2, lingua: .3 },
+    canion: { altura: 24.6, x: 4.4 },
+    pombo: { altura: 33.5, x: 4.3, lingua: .5 },
+    placar: { altura: 58.1, x: -3, lingua: .35, lado: -1 },
+    firme: { altura: 54.8, x: -4.5 },
+    geleira: { altura: 80, x: -1.6, lingua: .35, lado: -1 },
+    topo: { altura: 116.8, x: -1.6, topo: true },
+    rei: { altura: 93.7, x: 4.6, lingua: .35 },
+  }).map(([k, c]) => [k, [cenaDoSapo, c]])) },
   'pedra-no-rio': { abrir: abrirPedra, cenas: Object.fromEntries(Object.entries({
     primeira: { tipo: 'voo', seg: .45, pedra: 4 },
     giro: { tipo: 'mira', pedra: 7 },

@@ -2,6 +2,15 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Sapo Estagiário, a partir de Gary vs. Gravity (#369)
+
+- **Decisão:** manter o paredão, o sapo, a língua, a física, os pombos, as falas, o cartão do resultado e os sons, em português e com as telas da Jogarena.
+- **Humor:** as piadas sobre empresas de inteligência artificial foram mantidas, traduzidas e sem nomes de marca.
+- **Modos:** "Sem volta" é o do original e o único que vale recorde e ranking. "Com descanso" é novo: uma queda grande volta ao começo do último trecho.
+- **Pontos:** 10 por metro da maior altura; o topo vale 1.000 e mais um ponto por segundo que sobrar de 30 minutos.
+- **Saiu:** o botão de publicar em rede social e o nome do site de origem na tela. O crédito fica na página do jogo.
+- **Nome:** escolhido por nós. Fica a conferência no INPI.
+
 ## 2026-12-31: Pingue-Pongue Relâmpago, a partir de Hyper Ping Pong (#367)
 
 - **Decisão:** manter a arena, a mesa, a física, as raquetes, o telão, os quatro adversários, as três velocidades, as três câmeras e os sons, em português e com as telas da Jogarena.

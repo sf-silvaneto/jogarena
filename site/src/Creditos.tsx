@@ -34,6 +34,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'skate-no-expediente': <>Baseado em <a href="https://github.com/vkhrystych/big-butt-skateboarding">Big Butt Skateboarding</a>, de Vladyslav Khrystych, na licença {MIT}: os cômodos, a física, as manobras, a roupa e os sons vêm de lá.</>,
   'pedra-no-rio': <>Baseado em <a href="https://github.com/Alisina-ai/skip-it">Skip It</a>, de Alisina-ai, na licença {MIT}: o rio, o personagem, a física, as pedras e os sons vêm de lá.</>,
   'pingue-pongue-relampago': <>Baseado em <a href="https://github.com/danjitosaka/hyper-ping-pong">Hyper Ping Pong</a>, de Danji Tosaka, na licença {MIT}: a arena, a mesa, a física, o adversário e os sons vêm de lá.</>,
+  'sapo-estagiario': <>Baseado em <a href="https://github.com/AIhubmix/made-in-cloud/tree/main/games/gary-vs-gravity">Gary vs. Gravity</a>, de UESTC-NAD, na licença {MIT}: o paredão, o sapo, a língua, a física e os sons vêm de lá. As texturas de pedra são do <a href="https://polyhaven.com">Poly Haven</a> (CC0).</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {
