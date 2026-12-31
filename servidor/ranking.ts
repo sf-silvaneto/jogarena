@@ -109,6 +109,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'sapo-estagiario') return pontos > 300 + segundos * 80;
   // Cada item vale dezenas de pontos, e a esteira entrega poucos por segundo.
   if (jogo === 'cata-certo') return pontos > 500 + segundos * 150;
+  // Cada problema vale no máximo 400 pontos, e ninguém resolve um por segundo.
+  if (jogo === 'xadrez-de-caderno') return pontos > 800 + segundos * 120;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

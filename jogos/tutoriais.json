@@ -1285,5 +1285,103 @@
       "Direcional ou analógico",
       "A"
     ]
+  },
+  "xadrez-de-caderno": {
+    "resumo": "Nos problemas, ache a melhor jogada antes do tempo acabar. Na partida, dê xeque-mate no outro rei.",
+    "primeira": "Toque em uma peça e depois na casa marcada.",
+    "passos": [
+      [
+        "Escolha a peça.",
+        "As casas para onde ela pode ir ficam marcadas em verde."
+      ],
+      [
+        "Leve até a casa.",
+        "Toque na marca. Para desistir da escolha, toque fora."
+      ],
+      [
+        "Resolva os problemas.",
+        "São 3 minutos e 3 chances. Mais difícil, mais pontos."
+      ],
+      [
+        "Ou jogue uma partida.",
+        "Contra o computador ou com um amigo no mesmo aparelho."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Tocar na peça",
+          "Mostra para onde ela pode ir"
+        ],
+        [
+          "Tocar na casa marcada",
+          "Faz a jogada"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "Mouse",
+          "Clique na peça e na casa"
+        ],
+        [
+          "Setas e Enter",
+          "Movem o cursor e escolhem"
+        ],
+        [
+          "Z",
+          "Volta a jogada"
+        ],
+        [
+          "H",
+          "Pede uma dica"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Direcional ou analógico",
+          "Move o cursor"
+        ],
+        [
+          "A",
+          "Escolhe"
+        ],
+        [
+          "B",
+          "Solta a peça"
+        ],
+        [
+          "X",
+          "Volta a jogada"
+        ],
+        [
+          "Y",
+          "Pede uma dica"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Tocar na peça",
+      "Tocar na casa marcada",
+      "Mouse",
+      "Setas e Enter",
+      "Direcional ou analógico",
+      "A"
+    ]
   }
 }

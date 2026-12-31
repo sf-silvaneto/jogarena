@@ -2,6 +2,15 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Xadrez de Caderno, a partir de Paper Generals (#373)
+
+- **Decisão:** aproveitar do original as regras, o computador, os problemas e as peças Forest Friends; o resto é reservado pelo autor e não veio.
+- **Tela:** o original é 2D e on-line; fizemos um tabuleiro 3D leve, em folha de caderno, sem salas nem contas.
+- **Modos:** problemas contra o relógio (o modo do ranking e do desafio do dia), xadrez e xadrez chinês contra quatro níveis ou um amigo no mesmo aparelho.
+- **Pontos:** 100, 200 ou 300 por problema, com bônus de sequência; o ranking recusa acima de 800 mais 120 por segundo.
+- **Categoria:** Estratégia.
+- **Nome:** escolhido por nós. Fica a conferência no INPI.
+
 ## 2026-12-31: Cata-Certo, a partir de Recycling Sorter (#371)
 
 - **Decisão:** manter a esteira, os itens, os turnos, os achados, o álbum, o quadro de turnos, a equipe e os sons, em português e com as telas da Jogarena.

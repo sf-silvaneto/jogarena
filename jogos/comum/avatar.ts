@@ -38,6 +38,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'pingo', nome: 'Pingo', carta: 'pingue-pongue-relampago-rei' },
   { id: 'ze-sapo', nome: 'Zé', carta: 'sapo-estagiario-rei' },
   { id: 'dora', nome: 'Dora', carta: 'cata-certo-rei' },
+  { id: 'nina', nome: 'Nina', carta: 'xadrez-de-caderno-rei' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -74,6 +75,7 @@ export const PARTES = {
     { id: 'ginasio-do-clube', nome: 'Ginásio do clube', carta: 'pingue-pongue-relampago-primeira' }, { id: 'mesa-azul', nome: 'Mesa azul', carta: 'pingue-pongue-relampago-cortada' },
     { id: 'paredao', nome: 'Paredão', carta: 'sapo-estagiario-primeira' }, { id: 'pico-gelado', nome: 'Pico gelado', carta: 'sapo-estagiario-canion' },
     { id: 'esteira', nome: 'Esteira', carta: 'cata-certo-primeira' }, { id: 'fardos', nome: 'Fardos', carta: 'cata-certo-turno' },
+    { id: 'folha-de-caderno', nome: 'Folha de caderno', carta: 'xadrez-de-caderno-primeira' }, { id: 'quadro-negro', nome: 'Quadro-negro', carta: 'xadrez-de-caderno-fila' },
     { id: 'beira-do-rio', nome: 'Beira do rio', carta: 'pedra-no-rio-primeira' }, { id: 'sol-no-rio', nome: 'Sol no rio', carta: 'pedra-no-rio-giro' },
   ] as Peca[],
   enfeite: [
@@ -109,6 +111,7 @@ export const PARTES = {
     { id: 'faixa-de-atleta', nome: 'Faixa de atleta', carta: 'pingue-pongue-relampago-troca' }, { id: 'viseira-do-clube', nome: 'Viseira do clube', carta: 'pingue-pongue-relampago-set' },
     { id: 'cracha-na-testa', nome: 'Crachá na testa', carta: 'sapo-estagiario-pombo' }, { id: 'capacete-de-escalada', nome: 'Capacete de escalada', carta: 'sapo-estagiario-placar' },
     { id: 'capacete-de-obra', nome: 'Capacete de obra', carta: 'cata-certo-mao' }, { id: 'latinha-na-cabeca', nome: 'Latinha na cabeça', carta: 'cata-certo-achado' },
+    { id: 'coroa-de-papel', nome: 'Coroa de papel', carta: 'xadrez-de-caderno-dez' }, { id: 'oculos-na-testa', nome: 'Óculos na testa', carta: 'xadrez-de-caderno-xeques' },
     { id: 'chapeu-de-palha-do-rio', nome: 'Chapéu de pescador', carta: 'pedra-no-rio-quinze' }, { id: 'vitoria-regia', nome: 'Vitória-régia', carta: 'pedra-no-rio-constante' },
   ] as Peca[],
   moldura: [
@@ -144,6 +147,7 @@ export const PARTES = {
     { id: 'raquetes', nome: 'Raquetes', carta: 'pingue-pongue-relampago-cortador' }, { id: 'rede-de-mesa', nome: 'Rede de mesa', carta: 'pingue-pongue-relampago-lavada' }, { id: 'bolas-em-jogo', nome: 'Bolas em jogo', carta: 'pingue-pongue-relampago-interminavel' }, { id: 'relampagos', nome: 'Relâmpagos', carta: 'pingue-pongue-relampago-rei' },
     { id: 'cordas', nome: 'Cordas', carta: 'sapo-estagiario-firme' }, { id: 'gelo-fino', nome: 'Gelo fino', carta: 'sapo-estagiario-geleira' }, { id: 'gravatas', nome: 'Gravatas', carta: 'sapo-estagiario-topo' }, { id: 'moscas', nome: 'Moscas', carta: 'sapo-estagiario-rei' },
     { id: 'cacambas', nome: 'Caçambas', carta: 'cata-certo-estrelas' }, { id: 'latinhas', nome: 'Latinhas', carta: 'cata-certo-fina' }, { id: 'garrafas', nome: 'Garrafas', carta: 'cata-certo-mistura' }, { id: 'coleta-de-ouro', nome: 'Coleta de ouro', carta: 'cata-certo-rei' },
+    { id: 'casas', nome: 'Casas', carta: 'xadrez-de-caderno-captura' }, { id: 'giz-de-cera', nome: 'Giz de cera', carta: 'xadrez-de-caderno-vitoria' }, { id: 'rio', nome: 'Rio', carta: 'xadrez-de-caderno-chines' }, { id: 'coroas', nome: 'Coroas', carta: 'xadrez-de-caderno-rei' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES
