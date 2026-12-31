@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Pedra no Rio e uma versao modificada de Skip It, de Alisina-ai. MIT License, Copyright (c) 2026 Alisina-ai. Textos completos em /licencas.txt -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!--CABECALHO-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23153a2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc933'/%3E%3C/svg%3E">
+<script type="module" src="./src/jogo.ts"></script>
+</head>
+<body>
+<canvas id="cena" aria-label="Um rio entre os morros, com um personagem na margem"></canvas>
+<canvas id="efeitos" aria-hidden="true"></canvas>
+<!--CARGA-->
+
+<div id="hud" hidden>
+  <div class="placar"><strong id="pontos">0</strong><span id="rotulo">quiques</span></div>
+  <strong id="resta">1/5</strong>
+  <p id="recado" role="status"></p>
+  <p id="falado" role="status"></p>
+  <button id="pausar" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="pedra" type="button"><canvas id="pedra-atual" width="92" height="52" aria-hidden="true"></canvas><span id="pedra-nome">Ardósia</span></button>
+  <div id="contador" hidden><strong id="quiques">0</strong><span id="quiques-rotulo">QUIQUES</span></div>
+  <p id="aviso" hidden></p>
+  <div id="depois" hidden>
+    <strong id="depois-n"></strong><span id="depois-motivo"></span>
+    <button id="proximo" type="button">Próximo arremesso</button>
+  </div>
+  <div id="base" hidden>
+    <p id="dica-mira" hidden></p>
+    <div id="controles">
+      <div class="angulo"><div><button id="mais" type="button" aria-label="Aumentar o ângulo">▲</button><p><strong id="graus">20°</strong><small>ÂNGULO</small></p><button id="menos" type="button" aria-label="Diminuir o ângulo">▼</button></div><small>Ideal: 15–25°</small></div>
+      <div class="forca"><p><span>FORÇA</span><strong id="forca-n">0%</strong></p><div class="barra"><i id="cheio"></i><i class="certa"></i><i id="agulha"></i></div><p><span id="forca-dica">Segure e solte</span><b>GIRO</b></p></div>
+      <button id="lancar" type="button" aria-label="Segure para carregar e solte para lançar"><svg viewBox="0 0 60 35" aria-hidden="true"><path d="M5 26Q19 1 37 20M3 31h19m-13-5h12"/><ellipse cx="43" cy="17" rx="13" ry="5" transform="rotate(-19 43 17)"/></svg><b>LANÇAR</b></button>
+    </div>
+  </div>
+</div>
+
+<div id="pedras" role="dialog" aria-modal="true" aria-labelledby="pedras-titulo" hidden>
+  <div class="painel">
+    <header><h2 id="pedras-titulo">Escolha a pedra</h2><button id="pedras-fechar" type="button" aria-label="Fechar">×</button></header>
+    <div class="colunas">
+      <div><div id="grade"></div><p id="colecao"></p></div>
+      <div class="ficha">
+        <div class="vitrine"><canvas id="previa" aria-label="Pedra em 3D: arraste para girar"></canvas></div>
+        <p class="nome"><strong id="ficha-nome"></strong><span id="ficha-rara"></span></p>
+        <p id="ficha-texto"></p>
+        <div id="ficha-barras"></div>
+        <button id="usar" type="button">Usar esta pedra</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--ABERTURA-->
+
+<!--PAUSA-->
+<!--TUTORIAL-->
+</body>
+</html>

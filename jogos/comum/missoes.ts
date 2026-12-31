@@ -92,6 +92,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'skate-no-expediente': { craque: 15000,
     doDia: [['metas', 2, 'Cumpra 2 compromissos'], ['flips', 4, 'Faça 4 flips'], ['sequencia', 3, 'Encaixe 3 manobras numa linha'], ['metas', 3, 'Cumpra 3 compromissos'], ['flips', 6, 'Faça 6 flips']],
     missoes: [['metas', 1, 'Cumpra um compromisso'], ['pontos', 1500, 'Faça 1.500 pontos'], ['flips', 3, 'Faça 3 flips'], ['sequencia', 3, 'Encaixe 3 manobras numa linha'], ['metas', 3, 'Cumpra 3 compromissos'], ['pontos', 7000, 'Faça 7.000 pontos'], ['flips', 8, 'Faça 8 flips'], ['sequencia', 5, 'Encaixe 5 manobras numa linha'], ['metas', 5, 'Cumpra 5 compromissos'], ['pontos', 14000, 'Faça 14.000 pontos']] },
+  'pedra-no-rio': { craque: 90,
+    doDia: [['melhor', 15, 'Faça 15 quiques em um arremesso'], ['perfeitos', 2, 'Dê o giro perfeito 2 vezes'], ['melhor', 18, 'Faça 18 quiques em um arremesso'], ['perfeitos', 3, 'Dê o giro perfeito 3 vezes'], ['menor', 10, 'Faça 10 quiques ou mais em todos']],
+    missoes: [['pontos', 25, 'Faça 25 quiques'], ['melhor', 10, 'Faça 10 quiques em um arremesso'], ['perfeitos', 1, 'Dê o giro perfeito uma vez'], ['pontos', 45, 'Faça 45 quiques'], ['melhor', 15, 'Faça 15 quiques em um arremesso'], ['perfeitos', 3, 'Dê o giro perfeito 3 vezes'], ['pontos', 65, 'Faça 65 quiques'], ['menor', 10, 'Faça 10 quiques ou mais em todos'], ['pontos', 80, 'Faça 80 quiques'], ['melhor', 22, 'Faça 22 quiques em um arremesso']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */
