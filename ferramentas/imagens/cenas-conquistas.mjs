@@ -15,6 +15,7 @@ import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
+import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
@@ -84,6 +85,16 @@ const JOGOS = {
     ouro: { dia: 3, olho: [1.9, 1.5, 7], alvo: [-.1, 1.2, 0], bichos: [[1.1, 1.6, -2.4, 'olha', 1.1], [-1.5, -1, 1.7, 'pasta', .9]] },
     rei: { dia: 4, bola: [0, 6], golfista: [.95, -.35], olho: [.35, .95, 8], alvo: [-2.6, 1, 4.2], bichos: [] },
   }).map(([k, c]) => [k, [cenaDoCampo, c]])) },
+  'trinca-do-toto': { abrir: abrirTabuleiro, cenas: Object.fromEntries(Object.entries({
+    fase: { fase: 0, humor: 'feliz', foco: ['toto', 2.1, 0, -.08] },
+    latido: { fase: 7, poe: [[3, 3, 'bomba'], [3, 4, 'bomba']], faz: [3, 3, 3, 4], seg: .36, foco: [[3, 3], 1.9] },
+    dourado: { fase: 0, poe: [[3, 2, 'dourado'], [2, 2, 3], [4, 2, 0]], foco: [[3, 2], 3.6] },
+    passeio: { fase: 12, humor: 'feliz', foco: ['toto', 1.9, 0, -.1] },
+    cadeia: { fase: 6, poe: [[2, 3, [3, 'linha']], [3, 3, [3, 'coluna']]], faz: [2, 3, 3, 3], seg: .42, foco: [[3, 3], 1.9] },
+    patas: { fase: 24, humor: 'feliz', foco: ['toto', 1.9, 0, -.1] },
+    ouro: { fase: 18, poe: [[3, 3, 'dourado']], faz: [3, 3, 4, 3], seg: .55, foco: [[3, 3], 1.9] },
+    dupla: { fase: 30, poe: [[2, 3, 'dourado'], [3, 3, 'dourado'], [1, 3, 0], [4, 3, 2]], foco: [[2, 3], 3, -.06] },
+  }).map(([k, c]) => [k, [cenaDoTabuleiro, c]])) },
   'sinuca-do-caramelo': { abrir: abrirMesa, cenas: (() => {
     // Bolas nos lugares dados, em partes da mesa, com o taco puxado no rumo da cacapa de um canto.
     const c = cena => [cenaDaMesa, cena], ne = -Math.PI / 4, b = [0, .82, .36], x = [.89, .22];

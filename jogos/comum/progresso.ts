@@ -9,7 +9,9 @@ export interface Progresso {
   recordes: Record<string, number>; cartas: Record<string, number>; dias: number[]; vencidos: number
   hoje: { dia: number; jogos: string[] }; desafios: Record<string, { dia: number; valor: number }>
   favoritos: string[]; favoritosEm: number; meses: Record<string, number>; /** Vazio enquanto a pessoa não montar um. */ avatar: string; avatarEm: number
+  /** As fases vencidas de Trinca do Totó: um algarismo por fase, de 1 a 3 patinhas. */ fases?: string
 }
+const CHAVE_DAS_FASES = 'trinca-do-toto.fases', FASES = 1036
 /** Até quanto um recorde faz sentido, em cada jogo. */
 export const TETOS: Record<string, number> = Object.fromEntries(IDS.map(j => [j, REGRAS[j].teto]))
 const JOGOS: string[] = IDS, CARTAS = [...BICHOS.map(b => b.id), ...CONQUISTAS.map(c => c.id), ...APOSENTADAS], PRIMEIRO_DIA = 20000
@@ -32,6 +34,7 @@ export function limpar(v: unknown, hoje = diaDeHoje()): Progresso {
   p.dias = [...new Set(Array.isArray(o.dias) ? o.dias.map(dia).filter(Boolean) : [])].sort((a, b) => a - b).slice(-60)
   if (Array.isArray(o.favoritos)) p.favoritos = [...new Set(o.favoritos.filter((f): f is string => JOGOS.includes(f as string)))]
   if (!p.hoje.dia) p.hoje.jogos = []
+  const fases = typeof o.fases === 'string' ? /^[1-3]*/.exec(o.fases)![0].slice(0, FASES) : ''; if (fases) p.fases = fases
   return p
 }
 
@@ -46,6 +49,7 @@ export function juntar(a: Progresso, b: Progresso): Progresso {
   p.dias = [...new Set([...a.dias, ...b.dias])].sort((x, y) => x - y).slice(-60)
   p.hoje = a.hoje.dia === b.hoje.dia ? { dia: a.hoje.dia, jogos: JOGOS.filter(j => a.hoje.jogos.includes(j) || b.hoje.jogos.includes(j)) } : a.hoje.dia > b.hoje.dia ? a.hoje : b.hoje
   p.vencidos = Math.max(a.vencidos, b.vencidos)
+  const x = a.fases ?? '', y = b.fases ?? ''; if (x || y) p.fases = [...(x.length > y.length ? x : y)].map((_, i) => Math.max(Number(x[i] ?? 0), Number(y[i] ?? 0))).join('')
   // Favorito também se tira: vale a lista mexida por último. Sem data dos dois lados, soma.
   if (a.favoritosEm === b.favoritosEm) p.favoritos = [...new Set([...a.favoritos, ...b.favoritos])]
   else [p.favoritos, p.favoritosEm] = a.favoritosEm > b.favoritosEm ? [a.favoritos, a.favoritosEm] : [b.favoritos, b.favoritosEm]
@@ -58,7 +62,7 @@ export function lerDoAparelho(): Progresso {
   const g = abrirGuardado(ler('jogarena.album')), par = (j: string) => { const [dia, valor] = ler(`${j}.desafio`).split(':').map(Number); return { dia, valor } }
   return limpar({
     ...g, recordes: Object.fromEntries(JOGOS.map(j => [j, Math.floor(Number(ler(`${j}.recorde`)))])), desafios: Object.fromEntries(JOGOS.map(j => [j, par(j)])),
-    favoritos: ler('jogarena.favoritos').split(','), favoritosEm: Number(ler('jogarena.favoritos-em')), avatar: ler('jogarena.avatar'), avatarEm: Number(ler('jogarena.avatar-em')),
+    favoritos: ler('jogarena.favoritos').split(','), favoritosEm: Number(ler('jogarena.favoritos-em')), avatar: ler('jogarena.avatar'), avatarEm: Number(ler('jogarena.avatar-em')), fases: ler(CHAVE_DAS_FASES),
   })
 }
 /** Devolve falso se o navegador não deixou guardar. */
@@ -70,11 +74,12 @@ export function gravarNoAparelho(p: Progresso): boolean {
     if (p.avatar) { localStorage.setItem('jogarena.avatar', p.avatar); localStorage.setItem('jogarena.avatar-em', String(p.avatarEm)) }
     localStorage.setItem('jogarena.favoritos', p.favoritos.join(','))
     if (p.favoritosEm) localStorage.setItem('jogarena.favoritos-em', String(p.favoritosEm))
+    if (p.fases) localStorage.setItem(CHAVE_DAS_FASES, p.fases)
     return true
   } catch { return false }
 }
 export function apagarDoAparelho(): void {
-  try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.avatar', 'jogarena.avatar-em', 'jogarena.ultimo', 'jogarena.mundos', ...Object.values(CHAVE_DO_MUNDO).flatMap(c => [c, `${c}.bak`]), ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
+  try { for (const c of ['jogarena.album', 'jogarena.favoritos', 'jogarena.favoritos-em', 'jogarena.avatar', 'jogarena.avatar-em', 'jogarena.ultimo', 'jogarena.mundos', CHAVE_DAS_FASES, ...Object.values(CHAVE_DO_MUNDO).flatMap(c => [c, `${c}.bak`]), ...JOGOS.flatMap(j => [`${j}.recorde`, `${j}.desafio`])]) localStorage.removeItem(c) } catch { /* nada guardado */ }
 }
 
 /** Se a chave é nossa. Os quatro últimos são códigos usados até 26/12/2026, que ainda podem estar no navegador de alguém. */
@@ -96,7 +101,7 @@ export function paraCodigo(p: Progresso): string {
   const t = [
     1, Object.entries(p.recordes).map(([j, n]) => `${j}.${n36(n)}`), Object.entries(p.cartas).map(([c, d]) => `${c}.${n36(d)}`), p.dias.map(n36), n36(p.vencidos),
     [n36(p.hoje.dia), ...p.hoje.jogos], Object.entries(p.desafios).map(([j, d]) => `${j}.${n36(d.dia)}.${n36(d.valor)}`), p.favoritos, n36(p.favoritosEm),
-    Object.entries(p.meses).map(([m, n]) => `${m}.${n36(n)}`), p.avatar, n36(p.avatarEm),
+    Object.entries(p.meses).map(([m, n]) => `${m}.${n36(n)}`), p.avatar, n36(p.avatarEm), p.fases ?? '',
   ].map(x => Array.isArray(x) ? x.join(',') : x).join('|')
   const c = btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
   return c + prova(c)
@@ -113,7 +118,7 @@ export function deCodigo(texto: string): Progresso | null {
       recordes: Object.fromEntries(pares(1).map(([j, n]) => [j, de36(n)])), cartas: Object.fromEntries(pares(2).map(([k, d]) => [k, de36(d)])), dias: partes(3).map(de36), vencidos: de36(t[4]),
       hoje: { dia: de36(dia), jogos }, desafios: Object.fromEntries(pares(6).map(([j, d, v]) => [j, { dia: de36(d), valor: de36(v) }])), favoritos: partes(7), favoritosEm: de36(t[8]),
       // Código de antes do álbum do mês não tem estes três; os meses saem das cartas.
-      meses: Object.fromEntries(pares(9).map(([m, n]) => [m, de36(n)])), avatar: t[10] ?? '', avatarEm: de36(t[11]),
+      meses: Object.fromEntries(pares(9).map(([m, n]) => [m, de36(n)])), avatar: t[10] ?? '', avatarEm: de36(t[11]), fases: t[12] ?? '',
     })
   } catch { return null }
 }

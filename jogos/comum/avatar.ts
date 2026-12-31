@@ -31,6 +31,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'bola-oito', nome: 'Bola Oito', carta: 'sinuca-do-caramelo-craque' },
   { id: 'caixa-dagua', nome: 'Caixa-d’Água', carta: 'basquete-no-terraco-rei' },
   { id: 'bola-de-golfe', nome: 'Bolinha de Golfe', carta: 'golfe-das-capivaras-rei' },
+  { id: 'toto', nome: 'Totó', carta: 'trinca-do-toto-dupla' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -61,6 +62,7 @@ export const PARTES = {
     { id: 'pano-verde', nome: 'Pano verde', carta: 'sinuca-do-caramelo-primeira' }, { id: 'luz-da-mesa', nome: 'Luz da mesa', carta: 'sinuca-do-caramelo-seguidas' },
     { id: 'terraco', nome: 'Terraço', carta: 'basquete-no-terraco-primeira' }, { id: 'cerca-da-quadra', nome: 'Cerca da quadra', carta: 'basquete-no-terraco-limpas' },
     { id: 'gramado', nome: 'Gramado', carta: 'golfe-das-capivaras-primeira' }, { id: 'banca-de-areia', nome: 'Banca de areia', carta: 'golfe-das-capivaras-par' },
+    { id: 'quintal', nome: 'Quintal', carta: 'trinca-do-toto-fase' }, { id: 'estouro', nome: 'Estouro', carta: 'trinca-do-toto-latido' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -89,6 +91,7 @@ export const PARTES = {
     { id: 'triangulo', nome: 'Triângulo de bolas', carta: 'sinuca-do-caramelo-vitoria' }, { id: 'giz-azul', nome: 'Giz azul', carta: 'sinuca-do-caramelo-sete' },
     { id: 'cesta-na-cabeca', nome: 'Cesta na cabeça', carta: 'basquete-no-terraco-tabela' }, { id: 'testeira', nome: 'Testeira', carta: 'basquete-no-terraco-seguidas' },
     { id: 'viseira-de-golfe', nome: 'Viseira de golfe', carta: 'golfe-das-capivaras-birdie' }, { id: 'bandeirinha', nome: 'Bandeirinha', carta: 'golfe-das-capivaras-putt' },
+    { id: 'orelhas-do-toto', nome: 'Orelhas do Totó', carta: 'trinca-do-toto-dourado' }, { id: 'bolinha-na-cabeca', nome: 'Bolinha na cabeça', carta: 'trinca-do-toto-passeio' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -116,6 +119,7 @@ export const PARTES = {
     { id: 'tabela-de-madeira', nome: 'Tabela de madeira', carta: 'sinuca-do-caramelo-limpa' }, { id: 'tacos-de-ouro', nome: 'Tacos de ouro', carta: 'sinuca-do-caramelo-ouro' }, { id: 'giro-de-bolas', nome: 'Giro de bolas', carta: 'sinuca-do-caramelo-embalo' }, { id: 'oitos', nome: 'Roda da oito', carta: 'sinuca-do-caramelo-craque' },
     { id: 'rede-da-cesta', nome: 'Rede da cesta', carta: 'basquete-no-terraco-vento' }, { id: 'bolas-de-ouro', nome: 'Bolas de ouro', carta: 'basquete-no-terraco-ouro' }, { id: 'refletores', nome: 'Refletores', carta: 'basquete-no-terraco-buzina' }, { id: 'couro-da-bola', nome: 'Couro da bola', carta: 'basquete-no-terraco-rei' },
     { id: 'pinos', nome: 'Pinos de golfe', carta: 'golfe-das-capivaras-mosca' }, { id: 'bolinhas', nome: 'Roda de bolinhas', carta: 'golfe-das-capivaras-longe' }, { id: 'bandeiras-de-ouro', nome: 'Bandeiras de ouro', carta: 'golfe-das-capivaras-ouro' }, { id: 'capim', nome: 'Capim alto', carta: 'golfe-das-capivaras-rei' },
+    { id: 'varal', nome: 'Varal de meias', carta: 'trinca-do-toto-cadeia' }, { id: 'pegadas', nome: 'Pegadas', carta: 'trinca-do-toto-patas' }, { id: 'ossinhos', nome: 'Roda de ossinhos', carta: 'trinca-do-toto-ouro' }, { id: 'coleira', nome: 'Coleira', carta: 'trinca-do-toto-dupla' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

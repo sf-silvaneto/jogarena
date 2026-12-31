@@ -36,7 +36,7 @@ export function Privacidade() {
         <p>Entrar é opcional e fica em <a href="/progresso/">Meu progresso</a>. Você joga tudo sem conta. O Google confirma que é você e nos manda um número de identificação. Não pedimos seu nome, e-mail, foto nem contatos. Guardamos:</p>
         <ul>
           <li>esse número, embaralhado, para reconhecer você na próxima vez;</li>
-          <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos e avatar;</li>
+          <li>recordes, resultados do desafio do dia, cartas, dias em que venceu, favoritos, avatar e fases vencidas;</li>
           <li>a sua ilha em Vida na Ilha, com os nomes que você escreveu para a pessoa e para a ilha, e a sua vida de pescador em Pesca em Alto-Mar;</li>
           <li>o último dia em que a conta foi usada.</li>
         </ul>
@@ -44,7 +44,7 @@ export function Privacidade() {
         <p><strong>Para apagar:</strong> em <a href="/progresso/">Meu progresso</a>, toque em “Apagar minha conta” ou, para tirar também o perfil e os pontos do ranking, em “Apagar o que é meu”. Some na hora do banco em uso; cópias de segurança da Cloudflare podem levar até 30 dias. Conta parada por um ano também é apagada. Usamos esses dados só para prestar o serviço que você pediu, que é guardar o seu progresso.</p>
         </> },
         { id: 'codigo', titulo: 'Código para outro aparelho', corpo: <>
-        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos, avatar, da sua ilha e da sua vida de pescador, para o outro aparelho buscar. Na ilha vão os nomes que você escreveu nela: use nomes inventados. Fora isso, não vai nada que diga quem é você. Quem tiver o código consegue copiar tudo isso. Ele funciona uma vez só, e a cópia é apagada na hora em que alguém o abre. Se ninguém abrir, ele deixa de valer em 24 horas, e a cópia sai quando alguém volta a usar o serviço depois disso.</p>
+        <p>Só se você tocar em “Criar código”, guardamos uma cópia dos seus recordes, cartas, dias em que venceu, favoritos, avatar, fases vencidas, da sua ilha e da sua vida de pescador, para o outro aparelho buscar. Na ilha vão os nomes que você escreveu nela: use nomes inventados. Fora isso, não vai nada que diga quem é você. Quem tiver o código consegue copiar tudo isso. Ele funciona uma vez só, e a cópia é apagada na hora em que alguém o abre. Se ninguém abrir, ele deixa de valer em 24 horas, e a cópia sai quando alguém volta a usar o serviço depois disso.</p>
         </> },
         { id: 'contagem', titulo: 'Contagem de visitas e partidas', corpo: <>
         <p>Para saber quantas pessoas usam o site, quais páginas abrem, de onde vêm e o que quebra, o site manda avisos ao servidor e nós só somamos. Não usamos cookies de medição, não há número de visita nem anúncios, e o que é guardado não permite saber quem visitou.</p>

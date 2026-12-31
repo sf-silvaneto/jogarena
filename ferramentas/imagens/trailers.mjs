@@ -14,6 +14,7 @@ import { abrirLago, cenaDoLago } from './correr-do-lago-ao-farol.mjs';
 import { abrirMoto, cenaDaMoto } from './correr-moto-a-mil.mjs';
 import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
+import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
 import { abrirCanion, cenaDoCanion } from './correr-saltos-no-canion.mjs';
@@ -76,6 +77,8 @@ const jogos = {
   // A saida, vista de perto, e as bolas se espalhando.
   // Uma tacada da saida ate o green, com a camera do jogo.
   'golfe-das-capivaras': { hash: '#manual&dia=1', async abrir(p, base) { await abrirCampo(p, base); await p.evaluate(async () => { await __jogo.cena(4, 4, 0, 0); window.__q = 0; }); }, quadro: () => { const e = __jogo.estado(), toca = () => document.getElementById('tacar').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); if (e.momento === 'mira' && (e.barra === 'parada' ? window.__q++ === 8 : e.barra === 'forca' ? e.lugar >= e.marca - .01 : e.lugar <= .012)) toca(); __jogo.avancar(1 / 30); __jogo.desenhar(); } },
+  // Um Latidao duplo, uma disparada do medidor e as jogadas seguintes.
+  'trinca-do-toto': { hash: '#manual', async abrir(p, base) { await abrirTabuleiro(p, base); await p.evaluate(cenaDoTabuleiro, { fase: 6, poe: [[3, 4, [0, 'bomba']], [4, 4, [2, 'bomba']]] }); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => { const J = __jogo, D = J.tela.dan, q = window.__q++; if (q === 10) D.trocar(4 * 7 + 3, 4 * 7 + 4); else if (q > 60 && D.livre) { if (q < 110) { J.encherMedidor(); D.disparar(); } else { const j = J.dica(); if (j) D.trocar(j.a, j.b); } } J.avancar(1 / 30); J.desenhar(); } },
   'sinuca-do-caramelo': { hash: '#manual&dia=1', async abrir(p, base) { await abrirMesa(p, base); console.log(await p.evaluate(cenaDaMesa, { armar: .9, rumo: 0, lente: [1.25, [.6, .5]] })); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => { const q = window.__q++; if (q < 20) __jogo.armar(0, q / 20); else if (q === 20) __jogo.tacar(0, 1); __jogo.avancar(1 / 30); __jogo.desenhar(); } },
   // Tres arremessos do piloto, com a camera do jogo.
   'basquete-no-terraco': { hash: '#manual&dia=1', async abrir(p, base) { await abrirQuadra(p, base); await p.evaluate(() => { __jogo.robo(8.1); }); }, quadro: () => { __jogo.robo(1 / 30); __jogo.desenhar(); } },

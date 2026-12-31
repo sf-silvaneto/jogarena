@@ -2,6 +2,14 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-30: Trinca do Totó, a partir de Rufus Crush, com duas formas de jogar (#357)
+
+- **Decisão:** passar o jogo inteiro do Rust para TypeScript, com nomes próprios (Totó, Disparada, Latidão, Totó Dourado) e sem a palavra "Crush". Ficam as 1.036 fases e entra uma partida rápida de 20 jogadas, a única que vale recorde, desafio do dia e ranking.
+- **Saiu:** o álbum que conta a história do cachorro de verdade, por ser a vida de uma pessoa de fora.
+- **Conta:** o caminho das fases (um algarismo de 1 a 3 por fase) acompanha a conta de quem entra, junto com o resto do progresso. A página de privacidade diz isso.
+- **Motivo:** as fases dão muitas horas de jogo, mas não servem para comparar pessoas no mesmo dia.
+- **Consequência:** as escolhas foram feitas sem o dono, que autorizou publicar os jogos da fila; ele pode trocar o que quiser.
+
 ## 2026-12-30: ferramentas e skills de jogos testadas só no golfe (#353)
 
 - **Decisão:** três coleções abertas de instruções para jogos (awesome-gamedev-agent-skills, Apache-2.0; claude-game-skills e threejs-game-skills, MIT) foram lidas como lista de conferência. Nada delas foi instalado nem copiado para o projeto. A acessibilidade foi conferida com o axe-core, fora do projeto.

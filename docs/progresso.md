@@ -9,7 +9,7 @@ Onde o projeto está e o que cada entrega trouxe. O plano fica em [etapas.md](et
 | Frente | Situação | Falta |
 | --- | --- | --- |
 | Portal | No ar | iPhone e Android simples (#7); revisão jurídica dos termos e da privacidade, recomendada (#6) |
-| Jogos | Vinte e quatro no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
+| Jogos | Vinte e cinco no ar: [situação de cada um](jogos/README.md) | Mais aparelhos de verdade (#7) |
 | Desafio do dia e cartas | No ar em todos os jogos | Ajustar as metas depois de gente jogar |
 | Mais jogados | Contando desde 2026-12-25; a lista volta à página inicial com 10 jogos prontos | Acompanhar a contagem |
 | Ranking do desafio | No ar desde 2026-12-25, um por jogo e o geral | Gente jogando; olhar denúncias e pontuações escondidas no [painel](sistema/painel.md) |
@@ -29,6 +29,7 @@ A mais nova fica no topo. O número é o da tarefa no GitHub.
 
 | Data | Tarefa | O que mudou para quem joga ou desenvolve |
 | --- | --- | --- |
+| 2026-12-30 | #357 | Vigésimo quinto jogo, [Trinca do Totó](jogos/trinca-do-toto.md): juntar três peças com um labrador preto, com as 1.036 fases de Rufus Crush, partida rápida de 20 jogadas e desafio do dia. O caminho das fases acompanha a conta. O filtro Estratégia aparece no site |
 | 2026-12-30 | #353 | Vigésimo quarto jogo, [Golfe das Capivaras](jogos/golfe-das-capivaras.md): três buracos por partida, sete paisagens, vento, tacada em três toques e uma capivara golfista com os tacos na mão, com a física e o cenário do Fairway Golf Simulator. |
 | 2026-12-30 | #355 | O menu, a pausa e o tutorial de todos os jogos perdem o bloco escuro atrás dos botões: cada botão tem o próprio fundo, com canto redondo, e no tutorial só o texto rola |
 | 2026-12-30 | #351 | Vigésimo terceiro jogo, [Basquete no Terraço](jogos/basquete-no-terraco.md): cestas em um minuto no alto de um prédio, com três jeitos de arremessar, vento e os mesmos lugares do dia para todos. O filtro Esporte aparece no site |
