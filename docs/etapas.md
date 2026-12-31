@@ -9,7 +9,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
 - [ ] Jogar Desenhe e Corra, Samurai Saltador, Voo na Costa, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Rali na Chuva, Robôs no Subsolo, Do Lago ao Farol, Saltos no Cânion, Duelo de Dragões e Vida na Ilha em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
-- [ ] Conferir no INPI os nomes dos trinta e dois jogos e o do site
+- [ ] Conferir no INPI os nomes dos trinta e três jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
@@ -80,7 +80,9 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Trigésimo jogo: Sapo Estagiário, a partir de Gary vs. Gravity (escolha 298 do dono), no ar (#369)
 - [x] Trigésimo primeiro jogo: Cata-Certo, a partir de Recycling Sorter (escolha 125 do dono), no ar (#371)
 - [x] Trigésimo segundo jogo: Xadrez de Caderno, a partir de Paper Generals (escolha 48 do dono), no ar (#373)
-- [ ] Depois dele, pedidos do dono, nesta ordem: 60 (Inkland), 43 (King Betrayer: Inverse Chess) e 142 (DUSTLINE)
+- [x] Trigésimo terceiro jogo: Rei Cansado, a ideia de King Betrayer: Inverse Chess refeita do zero (escolha 43 do dono), no ar (#375)
+- [ ] 60 (Inkland): esperando o dono decidir, porque o autor trocou a licença MIT por uma não comercial em 29/12/2026
+- [ ] Depois, pedido do dono: 142 (DUSTLINE)
 - [x] Moto a Mil mais leve, para não fechar sozinho no celular (#270)
 - [x] Página inicial: passar os jogos arrastando (#272)
 - [x] Chave Música na pausa dos oito jogos com música que não a tinham (#274)

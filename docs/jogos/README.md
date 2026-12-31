@@ -38,6 +38,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Sapo Estagiário](sapo-estagiario.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Cata-Certo](cata-certo.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Xadrez de Caderno](xadrez-de-caderno.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
+| [Rei Cansado](rei-cansado.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 
 ## Na fila
 

@@ -46,6 +46,7 @@ No ar em https://jogarena.pages.dev.
 | Sapo Estagiário | Escalada em que um sapo usa só a língua | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/sapo-estagiario/` |
 | Cata-Certo | Separar o lixo reciclável que chega pela esteira | Celular, computador, controle, em teste | TypeScript e JavaScript com three.js, `jogos/cata-certo/` |
 | Xadrez de Caderno | Resolver problemas de xadrez contra o relógio, ou jogar xadrez e xadrez chinês | Celular, computador, controle, em teste | TypeScript com three.js, `jogos/xadrez-de-caderno/` |
+| Rei Cansado | Obrigar o adversário a dar o mate em você | Celular, computador, controle, em teste | TypeScript com three.js, `jogos/rei-cansado/` |
 
 Até 2026-12-25 os quatro primeiros se chamavam Brasa, Poeira, Cerejeira Drift e Mar Bravo. Hoje só o nome atual vale, em tudo; os endereços antigos levam aos novos.
 
@@ -152,6 +153,7 @@ Estas chaves são de quem está jogando. Os outros perfis do navegador esperam i
 | `sapo-estagiario.*` | Recorde, maior altura, modo, nitidez, missões, desafio do dia e o tutorial visto |
 | `cata-certo.*` | Recorde, turnos abertos, álbum de achados, missões, desafio do dia e o tutorial visto |
 | `xadrez-de-caderno.*` | Recorde, modo e adversário escolhidos, missões, desafio do dia e o tutorial visto |
+| `rei-cansado.*` | Recorde, modo e adversário escolhidos, missões, desafio do dia e o tutorial visto |
 | `jogarena.avatar`, `jogarena.avatar-em`, `jogarena.nome` | Avatar montado, quando mudou e o apelido escolhido |
 | `jogarena.jogador`, `jogarena.apelido` | Só de quem entrou no ranking |
 | `jogarena.site`, `jogarena.presentes`, `jogarena.passe` | Jogos fora do ar, manutenção, aviso e destaque; o último presente visto; e, só no aparelho do dono, ver tudo aberto ([painel.md](sistema/painel.md)) |
