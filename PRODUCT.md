@@ -16,7 +16,7 @@ Todos os públicos, no Brasil. O dono do projeto não definiu uma faixa principa
 
 ## Product Purpose
 
-Portal de jogos grátis de navegador, em português, com vinte e nove jogos. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
+Portal de jogos grátis de navegador, em português, com trinta jogos. Esta versão existe para descobrir se as pessoas voltam, antes de investir nos jogos mais caros de fazer. A ambição é ter vários jogos e ser um site completo.
 
 ## Positioning
 
@@ -35,7 +35,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 
 **Existe hoje**
 
-- Vinte e nove jogos, vinte e cinco deles em 3D:
+- Trinta jogos, vinte e seis deles em 3D:
 
 | Jogo | O que é | O que pontua | Onde funciona |
 | --- | --- | --- | --- |
@@ -68,6 +68,7 @@ O ranking completa essa proposta. Está no ar desde 2026-12-25, é opcional e ai
 | Skate no Expediente | Skate | Manobras em linha e compromissos cumpridos em dois minutos | Celular, computador e controle |
 | Pedra no Rio | Mira e força | Quiques somados em cinco arremessos | Celular, computador e controle |
 | Pingue-Pongue Relâmpago | Rebater e dar efeito | Pontos de um set de 11 | Celular, computador e controle |
+| Sapo Estagiário | Lamber, puxar e soltar | Altura alcançada e chegada ao topo | Celular, computador e controle |
 
 - Desafio do dia em todos os jogos, cartas do mês, conquistas e avatar.
 - Ranking por jogo e geral, por dia, semana, mês e desde o começo.

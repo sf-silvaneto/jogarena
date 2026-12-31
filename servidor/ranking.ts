@@ -105,6 +105,8 @@ export function suspeita(jogo: Jogo, pontos: number, segundos: number): boolean 
   if (jogo === 'pedra-no-rio') return pontos > 190 || pontos > 40 + segundos * 8;
   // Um set tem pelo menos 11 pontos jogados um a um: muitos pontos em poucos segundos não saem de uma partida.
   if (jogo === 'pingue-pongue-relampago') return pontos > segundos * 300 || pontos > 7400 + segundos * 110;
+  // Cada metro vale 10 pontos e é subido língua a língua: ninguém chega alto em poucos segundos.
+  if (jogo === 'sapo-estagiario') return pontos > 300 + segundos * 80;
   return pontos > 60_000 || pontos > segundos * 350;
 }
 /** No geral, bater a meta do dia vale 100 e o dobro dela vale 200, o máximo por jogo: assim nenhum jogo pesa mais que o outro. */

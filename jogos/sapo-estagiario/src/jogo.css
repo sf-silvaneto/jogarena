@@ -1,0 +1,42 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#153a2b;--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--c:max(12px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+/* cinza-escuro transparente em todos os jogos: nada de cor viva por cima da partida; o amarelo fica para os recados */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 2px #0d0a14b3}
+.placar{position:absolute;left:var(--e);top:var(--c);padding:6px 12px 8px;border-radius:12px;background:#0d0a14a6;font-weight:700;line-height:1.1}
+#pontos{display:block;font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14a6;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#recado{position:absolute;left:50%;top:calc(var(--c) + 92px);width:max-content;max-width:calc(100% - 28px);margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14a6;color:var(--ipe);font-size:clamp(20px,3vw,30px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial) :focus{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#recado{transition:none}}
+/* na partida, a setinha do mouse some; o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+.sem-seta,.sem-seta *{cursor:none!important}
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) #hud{visibility:hidden}
+
+/* a montanha ocupa a tela, como no original */
+:root{--sombra:#2c342b}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#recado{position:absolute;left:50%;top:calc(var(--c) + 84px)}
+#quanto{position:absolute;left:50%;top:var(--c);transform:translateX(-50%);text-align:center;text-shadow:0 1px 6px #000a;white-space:nowrap}
+#quanto strong{display:block;font:400 40px/1 Impact,Rubik,sans-serif;font-variant-numeric:tabular-nums}
+#quanto span{font-size:13px;font-weight:700}
+/* em tela estreita, a altura desce para baixo do placar */
+@media(max-width:420px){#quanto{top:calc(var(--c) + 76px)}#recado{top:calc(var(--c) + 146px)}}
+#fala{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(92vw,820px);margin:0;text-align:center;font:400 clamp(19px,3.2vw,30px)/1.25 Georgia,serif;text-shadow:0 2px 4px #000,0 0 18px #000c;opacity:0;transition:opacity .2s}
+#fala.vivo{opacity:1}
+#cartao{display:block;width:min(420px,100%);margin:0 auto 8px;border-radius:8px}
+#op-modo,#salvar{display:block;width:min(420px,100%);min-height:46px;margin:0 auto 8px;border:2px solid #ffffff40;border-radius:12px;background:#0d0a14b8;color:#fff;font:800 14px/1.2 Rubik,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#op-modo:disabled{opacity:.55;cursor:default}
+#cartao[hidden],#salvar[hidden],#op-modo[hidden]{display:none}
+@media(max-height:600px){#dica{display:none}#cartao{width:min(240px,60%)}}

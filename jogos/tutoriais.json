@@ -1121,5 +1121,87 @@
       "Analógico esquerdo",
       "A ou ✕"
     ]
+  },
+  "sapo-estagiario": {
+    "resumo": "Suba o paredão usando só a língua. Cada metro vale 10 pontos, e chegar ao topo vale bônus.",
+    "primeira": "Segure em uma pedra, arraste para puxar o sapo e solte para ele voar.",
+    "passos": [
+      [
+        "Lamba.",
+        "Segure em uma pedra ao alcance. O anel amarelo mostra onde a língua gruda."
+      ],
+      [
+        "Puxe.",
+        "Arraste para o lado que quer ir. O sapo pega embalo."
+      ],
+      [
+        "Solte.",
+        "Ele voa. Lamba a próxima pedra antes de cair."
+      ],
+      [
+        "Cuidado.",
+        "A língua cansa, o gelo escorrega e não há onde descansar."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Segurar na pedra",
+          "Lança a língua"
+        ],
+        [
+          "Arrastar e soltar",
+          "Puxa e voa"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "Mouse",
+          "Aponta: segure para lamber, arraste e solte"
+        ],
+        [
+          "← ↑ → ↓ ou W A S D",
+          "Apontam e puxam"
+        ],
+        [
+          "Espaço",
+          "Segurar lambe, soltar voa"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Analógico esquerdo",
+          "Aponta e puxa"
+        ],
+        [
+          "A ou RT",
+          "Segurar lambe, soltar voa"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Segurar na pedra",
+      "Arrastar e soltar",
+      "Mouse",
+      "Espaço",
+      "Analógico esquerdo",
+      "A ou RT"
+    ]
   }
 }

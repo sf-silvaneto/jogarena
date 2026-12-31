@@ -1,6 +1,6 @@
 # Desempenho dos jogos
 
-Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 29 jogos.
+Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 30 jogos.
 
 Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <id> -- --anotar`, e o teste não passa se um jogo novo ficar de fora ou se um número estiver velho.
 
@@ -32,6 +32,7 @@ Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <
 | [Robôs no Subsolo](jogos/robos-no-subsolo.md) | 2,4 s | 240 | 0,9 s | 240 | 4,0 s | 77 |
 | [Saltos no Cânion](jogos/saltos-no-canion.md) | 4,2 s | 240 | 3,2 s | 240 | 14,2 s | 201 |
 | [Samurai Saltador](jogos/samurai-saltador.md) | 1,6 s | 239 | 1,1 s | 240 | 4,1 s | 82 |
+| [Sapo Estagiário](jogos/sapo-estagiario.md) | 1,9 s | 239 | 1,2 s | 238 | 4,6 s | 221 |
 | [Sinuca do Caramelo](jogos/sinuca-do-caramelo.md) | 0,8 s | 239 | 0,4 s | 238 | 1,0 s | 237 |
 | [Skate no Expediente](jogos/skate-no-expediente.md) | 7,5 s* | 110 | 1,7 s | 222 | 5,5 s | 35 |
 | [Trinca do Totó](jogos/trinca-do-toto.md) | 1,0 s | 240 | 0,3 s | 240 | 0,5 s | 240 |
@@ -74,6 +75,7 @@ O asterisco (*) marca o que está fora do alvo. O motivo está na ficha do jogo.
 | [Robôs no Subsolo](jogos/robos-no-subsolo.md) | 20 MB | 8 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Saltos no Cânion](jogos/saltos-no-canion.md) | 0,5 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |
 | [Samurai Saltador](jogos/samurai-saltador.md) | 0,5 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
+| [Sapo Estagiário](jogos/sapo-estagiario.md) | 1,3 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 31/12/2026 |
 | [Sinuca do Caramelo](jogos/sinuca-do-caramelo.md) | 0,15 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
 | [Skate no Expediente](jogos/skate-no-expediente.md) | 9 MB | 4 s | computador (em teste), celular (em teste), controle (em teste) | 31/12/2026 |
 | [Trinca do Totó](jogos/trinca-do-toto.md) | 0,3 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |

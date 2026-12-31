@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago', SAPO = 'Sapo Estagiário'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -54,6 +54,7 @@ const regras = {
   'skate-no-expediente': { nome: SKATE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [6000, 7000, 8000, 7000], passo: 1, teto: 200000 },
   'pedra-no-rio': { nome: PEDRA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['quique', 'quiques'], verbo: ['Faça', 'fez', 'Fiz'], metas: [55, 65, 75, 60], passo: 1, teto: 200 },
   'pingue-pongue-relampago': { nome: PINGUE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [600, 700, 800, 700], passo: 1, teto: 100000 },
+  'sapo-estagiario': { nome: SAPO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [150, 220, 300, 200], passo: 1, teto: 5000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -385,6 +386,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'ping pong tênis de mesa raquete esporte',
     descricao: `Comandos e dicas de ${PINGUE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${PINGUE}: uma mesa de pingue-pongue iluminada em um ginásio, com duas raquetes`,
+  },
+  'sapo-estagiario': {
+    categoria: 'Aventura', genero: 'Escalada com a língua', peso: 1.3, desde: '2026-12-31',
+    resumo: 'O Zé é um sapo estagiário que precisa subir 116 metros de paredão usando só a língua. Segure em uma pedra, arraste para puxar e solte para voar. Sem caminho de volta: caiu, caiu.',
+    paraPais: 'É um jogo de escalada com um sapo. As quedas são de desenho animado e não há outras pessoas.',
+    sentidos: 'Tem movimento de câmera, um leve tremor nas quedas e som.',
+    calmo: 'A câmera não treme', dificuldade: 'difícil', dura: '10 minutos',
+    palavras: 'sapo escalada montanha língua estagiário',
+    descricao: `Comandos e dicas de ${SAPO}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${SAPO}: um sapo de gravata pendurado pela língua em um paredão de pedra`,
   },
 }
 
@@ -840,6 +851,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       texto: 'Rebata, dê efeito e corte. Quem fizer 11 pontos vence.',
       pe: '<div id="escolha"><button type="button" id="op-nivel"></button><button type="button" id="op-velocidade"></button><button type="button" id="op-modo"></button><button type="button" id="op-camera"></button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'sapo-estagiario': {
+    cor: '#2c342b',
+    titulo: 'escalada em 3D em que um sapo usa só a língua',
+    busca: `${SAPO} é um jogo grátis de escalada em 3D, direto no navegador. Suba 116 metros usando só a língua de um sapo estagiário.`,
+    link: 'Um sapo, um paredão de 116 metros e uma língua. Grátis, no celular ou no computador.',
+    linkTexto: 'Um sapo de gravata pendurado pela língua em um paredão',
+    capa: { nome: SAPO, frase: 'Até onde a sua língua aguenta?' },
+    dicas: ['Arraste para o lado antes de soltar para o sapo pegar embalo.', 'A língua cansa: não fique pendurado muito tempo.', 'No gelo ela escorrega bem mais cedo.', 'Não lamba os pombos. Ou lamba, e veja o que acontece.'],
+    telas: {
+      texto: 'Suba o paredão usando só a língua. Caiu, caiu.',
+      pe: '<img id="cartao" alt="Cartão do seu resultado" hidden><button type="button" id="salvar" hidden>Salvar imagem</button><button type="button" id="op-modo"></button><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Desistir',
       opcoes: [{ id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },

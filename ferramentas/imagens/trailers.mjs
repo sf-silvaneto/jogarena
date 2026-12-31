@@ -18,6 +18,7 @@ import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
 import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs';
+import { abrirSapo, cenaDoSapo } from './lancar-sapo-estagiario.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -88,6 +89,14 @@ const jogos = {
   // Um arremesso inteiro com a pedra do sol: a carga, o voo e os quiques.
   // Um rali com cortadas, visto da camera dinamica.
   'pingue-pongue-relampago': { hash: '#manual', async abrir(p, base) { await abrirPingue(p, base); await p.evaluate(cenaDoPingue, { tipo: 'cortada', vez: 1, seg: 0, camera: 'DYNAMIC' }); }, quadro: () => { __jogo.robo(1 / 30); __jogo.desenhar(); document.querySelectorAll('#hud,#aviso-tempo').forEach(e => { e.style.visibility = 'hidden'; }); } },
+  'sapo-estagiario': { hash: '#manual&dia=1', async abrir(p, base) { await abrirSapo(p, base); await p.evaluate(cenaDoSapo, { altura: 24.6, x: 4.4 }); }, quadro: () => {
+    // Lambe a pedra mais alta que alcanca, puxa e solta, sem parar.
+    const j = __jogo, e = j.escalada, n = (window.__n = (window.__n ?? 0) + 1) % 27;
+    if (n === 1) { e.soltar(); for (const a of [75, 105, 60, 120, 45, 135, 90]) { const r = a * Math.PI / 180; e.cur.x = e.p.x + Math.cos(r) * 3.6; e.cur.y = e.p.y + Math.sin(r) * 3.6; if (e.mira(false).pedra && e.mira(false).d > 1.4) break; } e.apertar(); }
+    if (n === 8) e.cur.y += 1.2;
+    if (n === 20) e.soltar();
+    j.avancar(1 / 30); j.desenhar(); document.querySelectorAll('#hud,#aviso-tempo,#fala').forEach(x => { x.style.visibility = 'hidden'; });
+  } },
   'pedra-no-rio': { hash: '#manual', async abrir(p, base) { await abrirPedra(p, base); await p.evaluate(cenaDaPedra, { tipo: 'mira' }); }, quadro: () => { window.__q = (window.__q ?? 0) + 1; if (window.__q === 8) dispatchEvent(new KeyboardEvent('keyup', { code: 'Space' })); __jogo.avancar(1 / 30); __jogo.desenhar(); document.querySelectorAll('#hud,#aviso-tempo').forEach(e => { e.style.visibility = 'hidden'; }); } },
   'skate-no-expediente': { hash: '#manual&dia=1', async abrir(p, base) { await abrirSkate(p, base); await p.evaluate(cenaDoSkate, { sala: 0, seg: .5 }); }, quadro: () => { __jogo.robo(1 / 30); } },
   'trinca-do-toto': { hash: '#manual', async abrir(p, base) { await abrirTabuleiro(p, base); await p.evaluate(cenaDoTabuleiro, { fase: 6, poe: [[3, 4, [0, 'bomba']], [4, 4, [2, 'bomba']]] }); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => { const J = __jogo, D = J.tela.dan, q = window.__q++; if (q === 10) D.trocar(4 * 7 + 3, 4 * 7 + 4); else if (q > 60 && D.livre) { if (q < 110) { J.encherMedidor(); D.disparar(); } else { const j = J.dica(); if (j) D.trocar(j.a, j.b); } } J.avancar(1 / 30); J.desenhar(); } },
