@@ -185,4 +185,11 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Quais são as pistas?', 'Passarela de Sorvete, Rebuliço da Manga e Vielas de Neon, cada uma mais difícil que a anterior. No desafio do dia, a pista é a mesma para todos.'],
     ['Dá para jogar com outras pessoas ao mesmo tempo?', 'Não. Os rivais são do computador. Para competir com amigos, use o desafio do dia, o convite e o ranking.'],
   ],
+  'skate-no-expediente': [
+    ['Como faço o skate pular?', 'No celular, o dedo direito puxa para baixo e solta para cima. No teclado, segure Espaço e solte. No controle, leve o analógico direito para baixo e para cima.'],
+    ['Como faço um flip?', 'Solte o pulo para um dos lados. No teclado, aperte uma seta logo depois do pulo.'],
+    ['O que é a linha?', 'São manobras feitas em sequência, sem parar muito entre elas. Quanto maior a linha, mais ela multiplica. Um tombo perde a linha que estava de pé.'],
+    ['O que é a agenda?', 'São nove desafios escritos como compromissos, diferentes em cada cômodo. Cada um cumprido vale 1.000 pontos.'],
+    ['Quanto tempo dura?', 'Dois minutos. No desafio do dia, o cômodo é o mesmo para todos.'],
+  ],
 };

@@ -850,5 +850,112 @@
       "Analógico esquerdo ou direcional",
       "A ou Cruz"
     ]
+  },
+  "skate-no-expediente": {
+    "resumo": "Ande de skate por dois minutos, faça manobras e cumpra os compromissos da agenda.",
+    "primeira": "Reme, pule e gire o skate. Cada compromisso da agenda vale 1.000 pontos.",
+    "passos": [
+      [
+        "Pegue velocidade.",
+        "Reme para ir mais rápido e vire para escolher o caminho."
+      ],
+      [
+        "Pule.",
+        "Carregue o pulo e solte. Para os lados, o skate gira."
+      ],
+      [
+        "Emende as manobras.",
+        "Sem parar muito entre elas, a linha vale mais. No tombo, ela se perde."
+      ],
+      [
+        "Cumpra a agenda.",
+        "São nove compromissos em cada cômodo."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Dedo esquerdo",
+          "Para cima rema, para os lados vira, para baixo freia"
+        ],
+        [
+          "Dedo direito",
+          "Puxe para baixo e solte para cima para pular"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "W",
+          "Rema"
+        ],
+        [
+          "A e D",
+          "Viram"
+        ],
+        [
+          "Espaço",
+          "Segure e solte para pular"
+        ],
+        [
+          "Setas",
+          "Flips"
+        ],
+        [
+          "S",
+          "Freia"
+        ],
+        [
+          "C",
+          "Troca a câmera"
+        ],
+        [
+          "Tab",
+          "Agenda"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "Analógico esquerdo",
+          "Anda e vira"
+        ],
+        [
+          "Analógico direito",
+          "Para baixo e para cima: pula"
+        ],
+        [
+          "A",
+          "Rema"
+        ],
+        [
+          "B",
+          "Freia"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Dedo esquerdo",
+      "Dedo direito",
+      "W",
+      "A e D",
+      "Espaço",
+      "Analógico esquerdo",
+      "Analógico direito"
+    ]
   }
 }

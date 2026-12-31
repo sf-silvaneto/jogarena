@@ -2,6 +2,15 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Skate no Expediente, a partir de Big Butt Skateboarding (#361)
+
+- **Decisão:** manter os três cômodos, a física, as manobras, os tombos, a roupa e os sons do original, em português e com nome próprio.
+- **Quadril:** o original é a piada de um traseiro enorme. O dono pediu para reduzir, e ele ficou de proporção comum, com um balanço discreto.
+- **Partida:** o original não tem fim. Para o ranking, a partida dura dois minutos, e valem as manobras guardadas mais 1.000 por compromisso cumprido. A lista de tarefas virou a agenda do dia.
+- **Peso no celular:** roupa com menos contas e triângulos, sem o reflexo do espelho, sombra e texturas menores; no computador fica como no original. Os modelos foram gerados com malha menos densa e comprimidos (a abertura inteira, com o motor, fica em cerca de 9 MB).
+- **Segurança:** a física usa WebAssembly; só a pasta deste jogo libera `wasm-unsafe-eval` em `public/_headers`.
+- **Abertura no computador:** de 6 a 8 s, acima do alvo de 5, por causa da compilação dos materiais na primeira vez. Ficou assim para não mexer no desenho do original.
+
 ## 2026-12-31: Pula-Pula nas Nuvens, a partir de Bounce Buds (#359)
 
 - **Decisão:** passar o jogo para TypeScript com a mesma física, pistas, monstrinhos e música, em português e com nome próprio. O modo online saiu, e o tempo por corrida ficou fixo em 90 segundos.

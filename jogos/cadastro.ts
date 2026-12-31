@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -51,6 +51,7 @@ const regras = {
   'golfe-das-capivaras': { nome: GOLFE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [220, 260, 300, 260], passo: 10, teto: 1200 },
   'trinca-do-toto': { nome: TRINCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [7000, 8000, 9000, 8000], passo: 3, teto: 60000 },
   'pula-pula-nas-nuvens': { nome: PULA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1900, 2100, 2300, 2100], passo: 2, teto: 4000 },
+  'skate-no-expediente': { nome: SKATE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [6000, 7000, 8000, 7000], passo: 1, teto: 200000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -352,6 +353,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'monstrinho obstáculo pulo plataforma festa corrida 3d',
     descricao: `Comandos, pulos e dicas de ${PULA}, corrida de obstáculos grátis no navegador.`,
     capaTexto: `Cena do jogo ${PULA}: monstrinhos coloridos pulando em plataformas no meio das nuvens`,
+  },
+  'skate-no-expediente': {
+    categoria: 'Aventura', genero: 'Skate em cômodos gigantes', peso: 9, desde: '2026-12-31',
+    resumo: 'Um funcionário foge das reuniões de skate em um banheiro, uma mesa e uma cozinha gigantes. Cada cômodo tem nove compromissos. Valem as manobras de dois minutos.',
+    paraPais: 'É um jogo de skate com humor de escritório. O personagem cai de vez em quando, sem sangue nem violência, e não há outras pessoas.',
+    sentidos: 'Tem movimento de câmera e som.',
+    calmo: 'A câmera e os efeitos continuam iguais', dificuldade: 'difícil', dura: '2 minutos',
+    palavras: 'skate manobra escritório banheiro cozinha',
+    descricao: `Comandos e dicas de ${SKATE}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${SKATE}: um homem de gravata dando uma manobra de skate em um banheiro gigante`,
   },
 }
 
@@ -763,6 +774,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       // Chave de liga e desliga na pausa. O `id` precisa de codigo em src/jogo.ts.
       opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'skate-no-expediente': {
+    cor: '#153a2b',
+    titulo: 'skate no banheiro, na mesa e na cozinha',
+    busca: `${SKATE} é um jogo grátis de skate em 3D, direto no navegador. Faça manobras em um banheiro, uma mesa e uma cozinha gigantes.`,
+    link: 'Falte à reunião e ande de skate na pia do banheiro. Grátis, no celular ou no computador.',
+    linkTexto: 'Um homem de gravata andando de skate na pia',
+    capa: { nome: SKATE, frase: 'Falte à reunião e mande manobras' },
+    dicas: ['Puxe o comando para baixo antes de soltar para cima: o pulo sai mais alto.', 'Manobras seguidas, sem parar, valem mais.', 'Cada compromisso da agenda vale 1.000 pontos.', 'Entre rápido na pia para voar pela borda.'],
+    telas: {
+      texto: 'Dois minutos para faltar às reuniões: faça manobras e cumpra a agenda do cômodo.',
+      pe: '<div id="escolha"><button type="button" id="trocar-sala">Banheiro · Segunda</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'agenda-fixa', nome: 'Agenda na tela', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
 }
