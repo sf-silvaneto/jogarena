@@ -9,11 +9,6 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 - **Motivo:** o ganho veio de olhar o jogo com a lista na mão: golfista, bandeira, câmera e resposta da batida. Mais biblioteca só traria peso.
 - **Consequência:** levar isso a outros jogos depende da escolha do dono.
 
-## 2026-12-30: menu dos jogos sem bloco escuro atrás dos botões (#353)
-
-- **Decisão:** cada botão das telas comuns tem o próprio fundo, com canto redondo, e a sombra da tela é um degradê suave. Vale para todos os jogos, por `jogos/comum/telas.css`.
-- **Motivo:** o dono viu um quadrado escuro atrás de "Começar" e "Sair", que parecia erro.
-
 ## 2026-12-30: Golfe das Capivaras usa campos já gravados e conta pontos (#353)
 
 - **Decisão:** aproveitar a física e o cenário do Fairway Golf Simulator em um jogo curto: três buracos, sete paisagens, tacada em três toques. Os 28 campos são gerados no nosso computador e gravados prontos.
@@ -21,6 +16,11 @@ O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as a
 - **Visual:** o pedido do dono foi ficar o mais parecido possível com o original, sem pesar. Luz, sombra tingida, paleta, nuvens e modelos são os dele; ao longe, cada árvore vira uma figura de dois triângulos.
 - **Pontos em vez de tacadas:** o ranking do site ordena do maior para o menor, e no golfe vence quem tem menos. Birdie vale 160, par 100 e bogey 60, mais bônus.
 - **Metas:** 220, 260, 300 e 260, tiradas de partidas simuladas. O servidor marca como suspeito quem passa de 1.200 ou de 200 + 6 por segundo.
+
+## 2026-12-30: menu dos jogos sem bloco escuro atrás dos botões (#355)
+
+- **Decisão:** cada botão das telas comuns tem o próprio fundo, com canto redondo, e a sombra da tela é um degradê suave. Vale para todos os jogos, por `jogos/comum/telas.css`.
+- **Motivo:** o dono viu um quadrado escuro atrás de "Começar" e "Sair", que parecia erro, e aprovou o desenho novo.
 
 ## 2026-12-30: Basquete no Terraço vale igual nos três jeitos de arremessar (#351)
 
