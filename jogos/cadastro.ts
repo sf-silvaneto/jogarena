@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago', SAPO = 'Sapo Estagiário', CATA = 'Cata-Certo', XADREZ = 'Xadrez de Caderno'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio', PINGUE = 'Pingue-Pongue Relâmpago', SAPO = 'Sapo Estagiário', CATA = 'Cata-Certo', XADREZ = 'Xadrez de Caderno', REI = 'Rei Cansado'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -57,6 +57,7 @@ const regras = {
   'sapo-estagiario': { nome: SAPO, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [150, 220, 300, 200], passo: 1, teto: 5000 },
   'cata-certo': { nome: CATA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [800, 1100, 1500, 1000], passo: 1, teto: 100000 },
   'xadrez-de-caderno': { nome: XADREZ, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [600, 1000, 1600, 1000], passo: 1, teto: 30000 },
+  'rei-cansado': { nome: REI, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [500, 900, 1400, 900], passo: 1, teto: 30000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -418,6 +419,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'xadrez chines xiangqi problemas xeque mate tabuleiro caderno',
     descricao: `Comandos e dicas de ${XADREZ}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${XADREZ}: peças em forma de bichos em um tabuleiro desenhado em folha de caderno`,
+  },
+  'rei-cansado': {
+    categoria: 'Estratégia', genero: 'Xadrez ao contrário', peso: 0.4, desde: '2026-12-31',
+    resumo: 'O rei quer se aposentar e só sai com um xeque-mate. Obrigue o adversário a dar o mate em você. Tem desafios contra o relógio e a partida inteira.',
+    paraPais: 'É um jogo de tabuleiro em que vence quem levar o xeque-mate. Sem conversa com outras pessoas e sem violência.',
+    sentidos: 'Tem movimento leve das peças e som.',
+    calmo: 'Menos movimento', dificuldade: 'difícil', dura: '3 minutos',
+    palavras: 'xadrez invertido contrario mate rei tabuleiro desafio',
+    descricao: `Comandos e dicas de ${REI}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${REI}: reis de touca de dormir em um tabuleiro de madeira`,
   },
 }
 
@@ -917,6 +928,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
     telas: {
       texto: 'Problemas de xadrez contra o relógio, ou uma partida no seu caderno.',
       pe: '<div id="escolha"><div role="group" aria-label="Modo"><button type="button" data-modo="problemas">Problemas</button><button type="button" data-modo="chess">Xadrez</button><button type="button" data-modo="xiangqi">Chinês</button></div><div id="rivais" role="group" aria-label="Adversário"><button type="button" data-rival="novice">Iniciante</button><button type="button" data-rival="normal">Aprendiz</button><button type="button" data-rival="expert">Craque</button><button type="button" data-rival="master">Mestre</button><button type="button" data-rival="amigo">Amigo</button></div></div><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar a partida',
+      opcoes: [],
+    },
+  },
+  'rei-cansado': {
+    cor: '#2d1b33',
+    titulo: 'xadrez ao contrário em 3D, com desafios do dia',
+    busca: `${REI} é um jogo grátis de xadrez ao contrário, direto no navegador: vence quem levar o xeque-mate.`,
+    link: 'No xadrez ao contrário, vence quem levar o xeque-mate. Grátis, no celular ou no computador.',
+    linkTexto: 'Um tabuleiro de xadrez de madeira com um rei de touca de dormir',
+    capa: { nome: REI, frase: 'Você consegue perder de propósito?' },
+    dicas: ['Procure primeiro os xeques que deixam o outro com uma só saída.', 'Feche a fuga do seu próprio rei.', 'Cuidado para não dar o mate: aí quem vence é ele.', 'Na partida, peça a mais costuma atrapalhar.'],
+    telas: {
+      texto: 'O rei quer se aposentar, e só sai com um xeque-mate. Faça o adversário dar o mate em você.',
+      pe: '<div id="escolha"><div role="group" aria-label="Modo"><button type="button" data-modo="desafios">Desafios</button><button type="button" data-modo="partida">Partida</button></div><div id="rivais" role="group" aria-label="Adversário"><button type="button" data-rival="1">Aprendiz</button><button type="button" data-rival="2">Nobre</button><button type="button" data-rival="3">Conselheiro</button><button type="button" data-rival="amigo">Amigo</button></div></div><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar a partida',
       opcoes: [],
     },

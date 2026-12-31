@@ -222,4 +222,10 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['O que vale para o ranking?', 'Só os pontos dos problemas. A partida contra o computador ou um amigo não entra no ranking.'],
     ['Posso voltar uma jogada?', 'Na partida, sim, com o botão Voltar jogada. Nos problemas, não.'],
   ],
+  'rei-cansado': [
+    ['Como assim, levar mate é ganhar?', 'É o xadrez ao contrário: o seu rei quer sair do jogo. Vence quem levar o xeque-mate, e dar o mate é perder.'],
+    ['Não entendi os desafios.', 'Faça uma jogada que deixe o adversário sem escolha: tudo o que ele puder jogar tem de dar mate em você.'],
+    ['O que vale para o ranking?', 'Só os pontos dos desafios. A partida contra o computador ou um amigo não entra no ranking.'],
+    ['Posso voltar uma jogada?', 'Na partida, sim, com o botão Voltar jogada. Nos desafios, não.'],
+  ],
 };

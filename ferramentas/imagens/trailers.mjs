@@ -21,6 +21,7 @@ import { abrirPingue, cenaDoPingue } from './lancar-pingue-pongue-relampago.mjs'
 import { abrirSapo, cenaDoSapo } from './lancar-sapo-estagiario.mjs';
 import { abrirCata, cenaDoCata } from './lancar-cata-certo.mjs';
 import { abrirXadrez, cenaDoXadrez } from './lancar-xadrez-de-caderno.mjs';
+import { abrirRei, cenaDoRei } from './lancar-rei-cansado.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -97,6 +98,12 @@ const jogos = {
     if (aula.key) dispatchEvent(new KeyboardEvent('keydown', { key: String(aula.key), bubbles: true }));
     else if (q % 14 === 6) { const it = e.items.find(x => x.id === e.focus && x.state === 'belt'); if (it) window.__sort(it.id, it.cat); }
     __jogo.avancar(1 / 30); __jogo.desenhar(); document.querySelectorAll('#hud,#aviso-tempo,#recado,#hudL,#pausar,#route,#loupe,#slowLine,#keyTip,#log,#toast,#keyLesson').forEach(x => { x.style.visibility = 'hidden'; });
+  } },
+  // A abertura italiana em Rei Cansado, uma jogada a cada segundo.
+  'rei-cansado': { hash: '#manual', async abrir(p, base) { await abrirRei(p, base); await p.evaluate(cenaDoRei, { n: 4 }); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => {
+    const q = window.__q++, linha = 'c2c3,g8f6,d2d4,e5d4,c3d4,c5b4'.split(','), t = linha[Math.floor(q / 30)];
+    const i = q % 30 === 0 ? 0 : q % 30 === 12 ? 2 : -1; if (t && i >= 0) __jogo.escolher((Number(t[i + 1]) - 1) * 8 + t.charCodeAt(i) - 97);
+    __jogo.avancar(1 / 30); __jogo.desenhar();
   } },
   // A abertura italiana, uma jogada a cada segundo.
   'xadrez-de-caderno': { hash: '#manual', async abrir(p, base) { await abrirXadrez(p, base); await p.evaluate(cenaDoXadrez, { n: 4 }); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => {

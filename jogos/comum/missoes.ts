@@ -107,6 +107,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'xadrez-de-caderno': { craque: 2400,
     doDia: [['resolvidos', 4, 'Resolva 4 problemas'], ['sequencia', 3, 'Acerte 3 seguidos'], ['resolvidos', 6, 'Resolva 6 problemas'], ['xeques', 2, 'Dê 2 xeques'], ['sequencia', 5, 'Acerte 5 seguidos']],
     missoes: [['resolvidos', 1, 'Resolva um problema'], ['sequencia', 3, 'Acerte 3 problemas seguidos'], ['capturas', 3, 'Capture 3 peças em uma partida'], ['resolvidos', 5, 'Resolva 5 problemas'], ['vitorias', 1, 'Vença uma partida'], ['xeques', 3, 'Dê 3 xeques'], ['sequencia', 6, 'Acerte 6 problemas seguidos'], ['pontos', 1000, 'Faça 1.000 pontos'], ['resolvidos', 10, 'Resolva 10 problemas'], ['chines', 1, 'Vença no xadrez chinês']] },
+  'rei-cansado': { craque: 2000,
+    doDia: [['resolvidos', 4, 'Resolva 4 desafios'], ['sequencia', 3, 'Acerte 3 seguidos'], ['duplas', 1, 'Resolva um de 2 jogadas'], ['resolvidos', 6, 'Resolva 6 desafios'], ['sequencia', 5, 'Acerte 5 seguidos']],
+    missoes: [['resolvidos', 1, 'Resolva um desafio'], ['sequencia', 3, 'Acerte 3 desafios seguidos'], ['duplas', 1, 'Resolva um de 2 jogadas'], ['resolvidos', 5, 'Resolva 5 desafios'], ['xeques', 3, 'Dê 3 xeques em uma partida'], ['entregues', 8, 'Leve 8 xeques-mates'], ['sequencia', 6, 'Acerte 6 desafios seguidos'], ['pontos', 1000, 'Faça 1.000 pontos'], ['resolvidos', 10, 'Resolva 10 desafios'], ['vitorias', 1, 'Vença uma partida']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

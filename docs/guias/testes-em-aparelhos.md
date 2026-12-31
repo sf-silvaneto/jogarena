@@ -68,6 +68,7 @@ Achou um problema? Abra uma tarefa do tipo Defeito com aparelho, navegador, o qu
 | Sapo Estagiário | Se arrastar o dedo puxa o sapo sem rolar a página, se dá para mirar em pedras pequenas e se o paredão abre rápido em celular simples |
 | Cata-Certo | Se tocar e arrastar o item funcionam sem rolar a página, se os rótulos das caçambas dão para ler em tela pequena e se abre rápido em celular simples |
 | Xadrez de Caderno | Se o toque acerta a casa certa em tela pequena, se os bichos deixam claro qual é cada peça e se o computador no nível Mestre não trava o celular |
+| Rei Cansado | Se os desafios ficam claros para quem nunca jogou ao contrário, se as peças se distinguem em tela pequena e se roda liso em celular simples |
 
 ## Controle
 

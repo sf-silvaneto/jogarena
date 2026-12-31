@@ -2,6 +2,20 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Rei Cansado, o xadrez ao contrário (#375)
+
+- **Decisão:** refazer do zero a ideia de King Betrayer: Inverse Chess, sem usar o código em Godot, a música nem o logo.
+- **Modo principal:** desafios gerados por nós, em que o adversário fica obrigado a dar o mate, em uma ou duas jogadas. A partida inteira quase sempre acaba empatada contra quem se defende, e não serve para ranking.
+- **Regras:** motor próprio, conferido pelas contagens conhecidas do xadrez, para gerar os desafios e jogar a partida.
+- **Pontos:** 100 ou 300 por desafio, com bônus de sequência; o ranking recusa acima de 800 mais 120 por segundo.
+- **Cara:** salão de palácio, peças torneadas em código e reis de touca de dormir.
+- **Nome:** escolhido por nós. Fica a conferência no INPI.
+
+## 2026-12-31: o 60 (Inkland) espera o dono
+
+- O autor publicou sob MIT e, em 29/12/2026, trocou para PolyForm Noncommercial. A versão antiga continua sob MIT, mas usá-la contraria o que o autor quer agora.
+- Opções: usar a versão MIT com crédito, fazer um jogo nosso com a mesma ideia, ou pular.
+
 ## 2026-12-31: Xadrez de Caderno, a partir de Paper Generals (#373)
 
 - **Decisão:** aproveitar do original as regras, o computador, os problemas e as peças Forest Friends; o resto é reservado pelo autor e não veio.
