@@ -17,6 +17,7 @@ import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
 import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
+import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -107,6 +108,16 @@ const JOGOS = {
     voando: { pista: 1, ate: .8, pulo: .3 },
     rei: { podio: true, bicho: 2 },
   }).map(([k, c]) => [k, [cenaDaCorrida, c]])) },
+  'pedra-no-rio': { abrir: abrirPedra, cenas: Object.fromEntries(Object.entries({
+    primeira: { tipo: 'voo', seg: .45, pedra: 4 },
+    giro: { tipo: 'mira', pedra: 7 },
+    quinze: { tipo: 'voo', seg: 1.3, pedra: 12 },
+    constante: { tipo: 'mira', pedra: 0, angulo: 15 },
+    firme: { tipo: 'voo', seg: .35, pedra: 14 },
+    longe: { tipo: 'voo', seg: 2, pedra: 15 },
+    certeiro: { tipo: 'voo', seg: .9, pedra: 10 },
+    rei: { tipo: 'voo', seg: .55, pedra: 15 },
+  }).map(([k, c]) => [k, [cenaDaPedra, c]])) },
   'skate-no-expediente': { abrir: abrirSkate, cenas: (() => {
     const c = (sala, seg, lente = [-2.5, .6, 1.45, .6, 43]) => [cenaDoSkate, { sala, seg, lente, ar: true, mais: 6 }];
     return { primeira: c(0, 1.7), flip: c(0, .8), linha: c(1, 1.7), manha: c(1, 1.7, [2.2, .95, 2.1, .6, 42]), giro: c(2, 4.3), intacto: c(2, 1.7, null), cheia: c(1, 4.3), rei: c(2, 1.7) };

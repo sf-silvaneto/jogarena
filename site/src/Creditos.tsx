@@ -32,6 +32,7 @@ const creditos: Record<Jogo, ReactNode> = {
   'trinca-do-toto': <>Baseado em <a href="https://github.com/bhoult/phone-games">Rufus Crush</a>, de Brandon Hoult, na licença {MIT}: as fases, os desenhos e os sons vêm de lá.</>,
   'pula-pula-nas-nuvens': <>Baseado em <a href="https://github.com/stekhub/webrtc-games">Bounce Buds</a>, de stekhub, na licença {MIT}: as pistas, a física, os monstrinhos e a música vêm de lá.</>,
   'skate-no-expediente': <>Baseado em <a href="https://github.com/vkhrystych/big-butt-skateboarding">Big Butt Skateboarding</a>, de Vladyslav Khrystych, na licença {MIT}: os cômodos, a física, as manobras, a roupa e os sons vêm de lá.</>,
+  'pedra-no-rio': <>Baseado em <a href="https://github.com/Alisina-ai/skip-it">Skip It</a>, de Alisina-ai, na licença {MIT}: o rio, o personagem, a física, as pedras e os sons vêm de lá.</>,
 };
 
 export function Creditos({ jogo }: { jogo: Jogo }) {

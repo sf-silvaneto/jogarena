@@ -2,6 +2,14 @@
 
 O que foi decidido e por quê. Entradas novas vão **no topo**. Não apague as antigas: se algo mudar, escreva outra entrada dizendo qual ela substitui.
 
+## 2026-12-31: Pedra no Rio, a partir de Skip It (#363)
+
+- **Decisão:** manter o rio, o personagem, a física, as 16 pedras e os sons do original, em português e com as telas da Jogarena.
+- **Partida:** o original é um arremesso por vez, sem fim. Para o ranking, são cinco arremessos, e vale a soma dos quiques.
+- **Pedras raras:** continuam liberadas pelo melhor arremesso feito no aparelho (5, 10, 15 e 20 quiques).
+- **Saiu:** o ranking e o servidor próprios do original e a medição de visitas.
+- **Nome:** escolhido por nós. Fica a conferência no INPI.
+
 ## 2026-12-31: Skate no Expediente, a partir de Big Butt Skateboarding (#361)
 
 - **Decisão:** manter os três cômodos, a física, as manobras, os tombos, a roupa e os sons do original, em português e com nome próprio.

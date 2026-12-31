@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó', PULA = 'Pula-Pula nas Nuvens', SKATE = 'Skate no Expediente', PEDRA = 'Pedra no Rio'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -52,6 +52,7 @@ const regras = {
   'trinca-do-toto': { nome: TRINCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [7000, 8000, 9000, 8000], passo: 3, teto: 60000 },
   'pula-pula-nas-nuvens': { nome: PULA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [1900, 2100, 2300, 2100], passo: 2, teto: 4000 },
   'skate-no-expediente': { nome: SKATE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [6000, 7000, 8000, 7000], passo: 1, teto: 200000 },
+  'pedra-no-rio': { nome: PEDRA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['quique', 'quiques'], verbo: ['Faça', 'fez', 'Fiz'], metas: [55, 65, 75, 60], passo: 1, teto: 200 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -363,6 +364,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'skate manobra escritório banheiro cozinha',
     descricao: `Comandos e dicas de ${SKATE}, jogo grátis no navegador.`,
     capaTexto: `Cena do jogo ${SKATE}: um homem de gravata dando uma manobra de skate em um banheiro gigante`,
+  },
+  'pedra-no-rio': {
+    categoria: 'Aventura', genero: 'Pedra quicando no rio', peso: 0.5, desde: '2026-12-31',
+    resumo: 'Escolha uma pedra chata, acerte o ângulo e solte na hora certa para ela quicar na água. São cinco arremessos, e vale a soma dos quiques. Quem faz um arremesso longo libera pedras raras.',
+    paraPais: 'É um jogo calmo de atirar pedras na água de um rio. Não tem violência nem outras pessoas.',
+    sentidos: 'Tem movimento, um leve tremor de tela nos quiques, música suave e som.',
+    calmo: 'A tela não treme e não há confete', dificuldade: 'fácil', dura: '1 minuto',
+    palavras: 'pedra rio água quicar lago arremesso',
+    descricao: `Comandos e dicas de ${PEDRA}, jogo grátis no navegador.`,
+    capaTexto: `Cena do jogo ${PEDRA}: um dinossauro na margem atirando uma pedra no rio ao pôr do sol`,
   },
 }
 
@@ -789,6 +800,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<div id="escolha"><button type="button" id="trocar-sala">Banheiro · Segunda</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'agenda-fixa', nome: 'Agenda na tela', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'pedra-no-rio': {
+    cor: '#153a2b',
+    titulo: 'faça a pedra quicar no rio',
+    busca: `${PEDRA} é um jogo grátis de atirar pedras na água, direto no navegador. Acerte o ângulo e a força e conte os quiques.`,
+    link: 'Faça a pedra quicar no rio. Grátis, no celular ou no computador.',
+    linkTexto: 'Uma pedra quicando na água ao pôr do sol',
+    capa: { nome: PEDRA, frase: 'Quantas vezes a sua pedra quica?' },
+    dicas: ['Mire entre 15 e 25 graus.', 'Solte com a barra na faixa verde para o giro perfeito.', 'Segurar demais tira um pouco do giro.', 'Cada pedra voa de um jeito: teste as doze primeiras.'],
+    telas: {
+      texto: 'Faça a pedra quicar no rio. São cinco arremessos.',
+      pe: '<div id="escolha"><button type="button" id="trocar-pedra">Trocar pedra</button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
 }

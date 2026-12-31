@@ -16,6 +16,7 @@ import { abrirMonstro, cenaDoMonstro } from './correr-monstro-guloso.mjs';
 import { abrirCampo, cenaDoCampo } from './tacar-golfe-das-capivaras.mjs';
 import { abrirTabuleiro, cenaDoTabuleiro } from './soltar-trinca-do-toto.mjs';
 import { abrirSkate, cenaDoSkate } from './pular-skate-no-expediente.mjs';
+import { abrirPedra, cenaDaPedra } from './lancar-pedra-no-rio.mjs';
 import { abrirCorrida, cenaDaCorrida } from './soltar-pula-pula-nas-nuvens.mjs';
 import { abrirMesa, cenaDaMesa } from './tacar-sinuca-do-caramelo.mjs';
 import { abrirQuadra, cenaDaQuadra } from './arremessar-basquete-no-terraco.mjs';
@@ -83,6 +84,8 @@ const jogos = {
   // A largada e os primeiros obstaculos, com o piloto correndo.
   'pula-pula-nas-nuvens': { hash: '#manual', async abrir(p, base) { await abrirCorrida(p, base); await p.evaluate(cenaDaCorrida, { seg: 8 }); }, quadro: () => { __jogo.robo(1 / 30); __jogo.desenhar(); } },
   // O comeco do banheiro, com a camera do jogo e o piloto remando e pulando.
+  // Um arremesso inteiro com a pedra do sol: a carga, o voo e os quiques.
+  'pedra-no-rio': { hash: '#manual', async abrir(p, base) { await abrirPedra(p, base); await p.evaluate(cenaDaPedra, { tipo: 'mira' }); }, quadro: () => { window.__q = (window.__q ?? 0) + 1; if (window.__q === 8) dispatchEvent(new KeyboardEvent('keyup', { code: 'Space' })); __jogo.avancar(1 / 30); __jogo.desenhar(); document.querySelectorAll('#hud,#aviso-tempo').forEach(e => { e.style.visibility = 'hidden'; }); } },
   'skate-no-expediente': { hash: '#manual&dia=1', async abrir(p, base) { await abrirSkate(p, base); await p.evaluate(cenaDoSkate, { sala: 0, seg: .5 }); }, quadro: () => { __jogo.robo(1 / 30); } },
   'trinca-do-toto': { hash: '#manual', async abrir(p, base) { await abrirTabuleiro(p, base); await p.evaluate(cenaDoTabuleiro, { fase: 6, poe: [[3, 4, [0, 'bomba']], [4, 4, [2, 'bomba']]] }); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => { const J = __jogo, D = J.tela.dan, q = window.__q++; if (q === 10) D.trocar(4 * 7 + 3, 4 * 7 + 4); else if (q > 60 && D.livre) { if (q < 110) { J.encherMedidor(); D.disparar(); } else { const j = J.dica(); if (j) D.trocar(j.a, j.b); } } J.avancar(1 / 30); J.desenhar(); } },
   'sinuca-do-caramelo': { hash: '#manual&dia=1', async abrir(p, base) { await abrirMesa(p, base); console.log(await p.evaluate(cenaDaMesa, { armar: .9, rumo: 0, lente: [1.25, [.6, .5]] })); await p.evaluate(() => { window.__q = 0; }); }, quadro: () => { const q = window.__q++; if (q < 20) __jogo.armar(0, q / 20); else if (q === 20) __jogo.tacar(0, 1); __jogo.avancar(1 / 30); __jogo.desenhar(); } },

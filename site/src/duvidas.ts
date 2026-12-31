@@ -192,4 +192,10 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['O que é a agenda?', 'São nove desafios escritos como compromissos, diferentes em cada cômodo. Cada um cumprido vale 1.000 pontos.'],
     ['Quanto tempo dura?', 'Dois minutos. No desafio do dia, o cômodo é o mesmo para todos.'],
   ],
+  'pedra-no-rio': [
+    ['Como faço a pedra quicar mais?', 'Mire entre 15 e 25 graus e solte com a barra de força na faixa verde, que dá o giro perfeito.'],
+    ['Como mudo o ângulo?', 'No celular, arraste o dedo na água ou use os botões de seta. No teclado, use as setas. No controle, o analógico.'],
+    ['Como libero as pedras raras?', 'Com um arremesso longo: 5, 10, 15 e 20 quiques liberam as quatro. Elas ficam guardadas neste aparelho.'],
+    ['Quantos arremessos são?', 'Cinco em cada partida, e vale a soma dos quiques.'],
+  ],
 };

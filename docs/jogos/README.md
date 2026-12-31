@@ -33,6 +33,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Trinca do Totó](trinca-do-toto.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Pula-Pula nas Nuvens](pula-pula-nas-nuvens.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Skate no Expediente](skate-no-expediente.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
+| [Pedra no Rio](pedra-no-rio.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 
 ## Na fila
 

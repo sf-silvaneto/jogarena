@@ -34,6 +34,7 @@ export const PERSONAGENS: Peca[] = [
   { id: 'toto', nome: 'Totó', carta: 'trinca-do-toto-dupla' },
   { id: 'jujuba', nome: 'Jujuba', carta: 'pula-pula-nas-nuvens-rei' },
   { id: 'osvaldo', nome: 'Seu Osvaldo', carta: 'skate-no-expediente-rei' },
+  { id: 'ossinho', nome: 'Ossinho', carta: 'pedra-no-rio-rei' },
 ]
 export const PARTES = {
   bicho: [{ id: 'caramelo', nome: 'Caramelo' }, { id: 'gato', nome: 'Gato' }, { id: 'galinha', nome: 'Galinha' }, ...PERSONAGENS, ...BICHOS.map(b => ({ ...b, carta: b.id }))] as Peca[],
@@ -67,6 +68,7 @@ export const PARTES = {
     { id: 'quintal', nome: 'Quintal', carta: 'trinca-do-toto-fase' }, { id: 'estouro', nome: 'Estouro', carta: 'trinca-do-toto-latido' },
     { id: 'ceu-de-nuvens', nome: 'Céu de nuvens', carta: 'pula-pula-nas-nuvens-chegada' }, { id: 'passarela', nome: 'Passarela', carta: 'pula-pula-nas-nuvens-pirueta' },
     { id: 'azulejos', nome: 'Azulejos', carta: 'skate-no-expediente-primeira' }, { id: 'escritorio', nome: 'Escritório', carta: 'skate-no-expediente-flip' },
+    { id: 'beira-do-rio', nome: 'Beira do rio', carta: 'pedra-no-rio-primeira' }, { id: 'sol-no-rio', nome: 'Sol no rio', carta: 'pedra-no-rio-giro' },
   ] as Peca[],
   enfeite: [
     { id: 'nada', nome: 'Sem enfeite' }, { id: 'bone', nome: 'Boné', carta: 'desafio-1' }, { id: 'festa', nome: 'Chapéu de festa', carta: 'dupla' }, { id: 'palha', nome: 'Chapéu de palha', carta: 'dias-3' }, { id: 'pescador', nome: 'Chapéu de pescador', carta: 'resgate-no-temporal-cheio' },
@@ -98,6 +100,7 @@ export const PARTES = {
     { id: 'orelhas-do-toto', nome: 'Orelhas do Totó', carta: 'trinca-do-toto-dourado' }, { id: 'bolinha-na-cabeca', nome: 'Bolinha na cabeça', carta: 'trinca-do-toto-passeio' },
     { id: 'chifrinhos', nome: 'Chifrinhos', carta: 'pula-pula-nas-nuvens-podio' }, { id: 'balao', nome: 'Balão', carta: 'pula-pula-nas-nuvens-acrobata' },
     { id: 'bigode', nome: 'Bigode', carta: 'skate-no-expediente-linha' }, { id: 'oculos-de-escritorio', nome: 'Óculos de escritório', carta: 'skate-no-expediente-manha' },
+    { id: 'chapeu-de-palha-do-rio', nome: 'Chapéu de pescador', carta: 'pedra-no-rio-quinze' }, { id: 'vitoria-regia', nome: 'Vitória-régia', carta: 'pedra-no-rio-constante' },
   ] as Peca[],
   moldura: [
     { id: 'papel', nome: 'Papel' }, { id: 'muralha', nome: 'Muralha', carta: 'defenda-o-fogo-chefe' }, { id: 'selo', nome: 'Selo', carta: 'explorador' },
@@ -128,6 +131,7 @@ export const PARTES = {
     { id: 'varal', nome: 'Varal de meias', carta: 'trinca-do-toto-cadeia' }, { id: 'pegadas', nome: 'Pegadas', carta: 'trinca-do-toto-patas' }, { id: 'ossinhos', nome: 'Roda de ossinhos', carta: 'trinca-do-toto-ouro' }, { id: 'coleira', nome: 'Coleira', carta: 'trinca-do-toto-dupla' },
     { id: 'linha-de-chegada', nome: 'Linha de chegada', carta: 'pula-pula-nas-nuvens-campeao' }, { id: 'nuvenzinhas', nome: 'Nuvenzinhas', carta: 'pula-pula-nas-nuvens-inteiro' }, { id: 'piruetas', nome: 'Piruetas', carta: 'pula-pula-nas-nuvens-voando' }, { id: 'algodao-doce', nome: 'Algodão-doce', carta: 'pula-pula-nas-nuvens-rei' },
     { id: 'post-it', nome: 'Recados', carta: 'skate-no-expediente-giro' }, { id: 'cracha', nome: 'Crachá', carta: 'skate-no-expediente-intacto' }, { id: 'clipes', nome: 'Clipes', carta: 'skate-no-expediente-cheia' }, { id: 'gravata-listrada', nome: 'Gravata listrada', carta: 'skate-no-expediente-rei' },
+    { id: 'ondas-do-rio', nome: 'Ondas do rio', carta: 'pedra-no-rio-firme' }, { id: 'seixos', nome: 'Seixos', carta: 'pedra-no-rio-longe' }, { id: 'juncos', nome: 'Juncos', carta: 'pedra-no-rio-certeiro' }, { id: 'circulos-na-agua', nome: 'Círculos na água', carta: 'pedra-no-rio-rei' },
   ] as Peca[],
 }
 export type Parte = keyof typeof PARTES

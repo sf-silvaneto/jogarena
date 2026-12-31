@@ -957,5 +957,83 @@
       "Analógico esquerdo",
       "Analógico direito"
     ]
+  },
+  "pedra-no-rio": {
+    "resumo": "Faça a pedra quicar na água. São cinco arremessos, e vale a soma dos quiques.",
+    "primeira": "Segure o botão de lançar e solte quando a barra estiver no verde. São 5 arremessos.",
+    "passos": [
+      [
+        "Mire.",
+        "Entre 15 e 25 graus a pedra quica mais."
+      ],
+      [
+        "Segure para carregar.",
+        "A barra de força enche em pouco mais de um segundo."
+      ],
+      [
+        "Solte no verde.",
+        "É o giro perfeito, e rende bem mais quiques."
+      ],
+      [
+        "Junte pedras.",
+        "Um arremesso longo libera pedras raras."
+      ]
+    ],
+    "comandos": {
+      "toque": [
+        [
+          "Arrastar na água",
+          "Muda o ângulo"
+        ],
+        [
+          "Botão Lançar",
+          "Segure e solte"
+        ],
+        [
+          "Botão de pausa",
+          "Pausa e ajusta o som"
+        ]
+      ],
+      "teclado": [
+        [
+          "Espaço",
+          "Segure e solte para lançar"
+        ],
+        [
+          "↑ ↓",
+          "Mudam o ângulo"
+        ],
+        [
+          "P ou Esc",
+          "Pausa"
+        ],
+        [
+          "M",
+          "Liga ou desliga o som"
+        ]
+      ],
+      "controle": [
+        [
+          "A ou ✕",
+          "Segure e solte para lançar"
+        ],
+        [
+          "Analógico ou direcional",
+          "Muda o ângulo"
+        ],
+        [
+          "Start ou Options",
+          "Pausa"
+        ]
+      ]
+    },
+    "essenciais": [
+      "Arrastar na água",
+      "Botão Lançar",
+      "↑ ↓",
+      "Espaço",
+      "Analógico ou direcional",
+      "A ou ✕"
+    ]
   }
 }
