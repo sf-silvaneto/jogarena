@@ -169,4 +169,13 @@ export const DUVIDAS: Record<Jogo, readonly (readonly [pergunta: string, respost
     ['Pode acertar uma capivara?', 'A bola encosta, a capivara dá um pulinho e segue pastando. Ela não se machuca, mas a sua bola para por ali.'],
     ['O desafio do dia é igual para todos?', 'É. Os buracos, as bandeiras, o vento e as capivaras são os mesmos para todo mundo naquele dia. A paisagem muda a cada dia da semana.'],
   ],
+  'trinca-do-toto': [
+    ['Qual a diferença entre as fases e a partida rápida?', 'Cada fase tem um pedido, como limpar a lama ou abrir as caixas, e um número de jogadas. Na partida rápida são 20 jogadas para fazer o máximo de pontos, e é ela que vale recorde e desafio do dia.'],
+    ['Como nascem os poderes?', 'Quatro em linha viram uma disparada, que limpa uma fileira ou uma coluna. Em L ou em T nasce o Latidão, que derruba tudo em volta. Cinco em linha viram o Totó Dourado, que busca todas as peças iguais à que você trocar com ele.'],
+    ['Trocar dois poderes faz alguma coisa?', 'Faz, e muito. Dois Latidões derrubam uma área bem maior, e dois Totós Dourados limpam o tabuleiro inteiro.'],
+    ['O que é o medidor embaixo da tela?', 'Ele enche a cada peça que some. Cheio, solta o Totó correndo em três fileiras ou colunas, e isso não gasta jogada.'],
+    ['Acabaram as jogadas. Perdi a fase?', 'Se faltava pouco, o Totó pede e você ganha mais três jogadas, uma vez por fase. Se não der, é só tentar de novo: não há vidas nem espera.'],
+    ['Dá para deixar as fases mais fáceis?', 'Dá. Em "Ver todas", escolha Fácil, Normal ou Difícil. Muda só o número de jogadas, e você pode trocar quando quiser.'],
+    ['As fases que venci ficam guardadas?', 'Ficam neste aparelho. Com conta, elas também acompanham você em outros.'],
+  ],
 };

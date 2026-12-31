@@ -731,5 +731,38 @@
       ]
     },
     "essenciais": ["Arrastar", "Botão Tacada", "← → ou A D", "Espaço, Enter ou clique", "Analógico esquerdo ou direcional", "A ou Cruz"]
+  },
+  "trinca-do-toto": {
+    "resumo": "Troque duas peças vizinhas para juntar três ou mais iguais. As jogadas são contadas.",
+    "primeira": "Troque duas peças vizinhas e junte três iguais. As jogadas são contadas.",
+    "passos": [
+      ["Junte três iguais.", "Elas somem e as de cima caem. O que cair junto vale mais."],
+      ["Junte quatro ou cinco.", "Quatro em linha limpam uma fileira. Em L ou T, tudo em volta. Cinco em linha buscam todas as iguais."],
+      ["Encha o medidor.", "Cheio, ele solta o Totó em disparada e não gasta jogada."],
+      ["Cumpra a tarefa.", "Junte em cima da lama, do lado da caixa, e leve o osso até embaixo."]
+    ],
+    "comandos": {
+      "toque": [
+        ["Arrastar uma peça", "Troca com a do lado"],
+        ["Tocar em duas vizinhas", "Também troca"],
+        ["Barra da disparada", "Solta o Totó, quando está cheia"],
+        ["Botão de pausa", "Pausa e ajusta o som"]
+      ],
+      "teclado": [
+        ["Arrastar com o mouse", "Troca a peça com a do lado"],
+        ["Setas ou W A S D", "Levam o cursor"],
+        ["Espaço", "Pega a peça; depois, uma seta troca"],
+        ["E", "Solta a disparada, com o medidor cheio"],
+        ["P ou Esc", "Pausa"],
+        ["M", "Liga ou desliga o som"]
+      ],
+      "controle": [
+        ["Analógico ou direcional", "Leva o cursor"],
+        ["A ou Cruz", "Pega a peça; depois, o direcional troca"],
+        ["X ou Quadrado", "Solta a disparada, com o medidor cheio"],
+        ["Start ou Options", "Pausa"]
+      ]
+    },
+    "essenciais": ["Arrastar uma peça", "Barra da disparada", "Arrastar com o mouse", "Espaço", "E", "Analógico ou direcional", "A ou Cruz", "X ou Quadrado"]
   }
 }

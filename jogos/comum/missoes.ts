@@ -83,6 +83,9 @@ export const PLANOS: Record<Jogo, Plano> = {
   'golfe-das-capivaras': { craque: 380,
     doDia: [['green', 2, 'Chegue ao green no tempo do par em 2 buracos'], ['pares', 2, 'Faça o par em 2 buracos'], ['birdies', 1, 'Faça um birdie, uma tacada abaixo do par'], ['mosca', 2, 'Acerte 2 tacadas seguidas na mosca'], ['pares', 3, 'Faça o par nos 3 buracos']],
     missoes: [['buracos', 1, 'Termine um buraco'], ['pontos', 100, 'Faça 100 pontos'], ['green', 1, 'Chegue ao green no tempo do par'], ['pares', 1, 'Faça um par'], ['pontos', 200, 'Faça 200 pontos'], ['putt', 4, 'Acerte um putt de 4 metros'], ['birdies', 1, 'Faça um birdie'], ['pares', 3, 'Faça o par nos 3 buracos'], ['perto', 1, 'Chegue ao green a menos de 3 metros do buraco'], ['pontos', 400, 'Faça 400 pontos']] },
+  'trinca-do-toto': { craque: 14000,
+    doDia: [['cadeia', 5, 'Faça uma reação de 5 em cadeia'], ['tarefa', 1, 'Limpe toda a lama'], ['tarefa', 1, 'Abra todas as caixas'], ['tarefa', 1, 'Entregue todos os ossos'], ['disparadas', 4, 'Use a disparada 4 vezes']],
+    missoes: [['fases', 1, 'Vença a primeira fase'], ['poderes', 1, 'Junte 4 em linha'], ['pontos', 5000, 'Faça 5.000 pontos na partida rápida'], ['bombas', 1, 'Junte em L ou em T e solte o Latidão'], ['disparadas', 2, 'Use a disparada 2 vezes na mesma partida'], ['fases', 6, 'Vença 6 fases'], ['dourados', 1, 'Junte 5 em linha e crie o Totó Dourado'], ['cadeia', 6, 'Faça uma reação de 6 em cadeia'], ['tres', 3, 'Ganhe as 3 patinhas em 3 fases'], ['pontos', 12000, 'Faça 12.000 pontos na partida rápida'], ['trocas', 1, 'Troque um poder com outro poder'], ['fases', 24, 'Vença 24 fases']] },
 }
 
 /** Os tres alvos do dia, na ordem das estrelas. */

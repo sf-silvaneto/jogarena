@@ -30,6 +30,7 @@ Uma ficha por jogo. O caminho completo, com o que cada fase pede, está em [novo
 | [Sinuca do Caramelo](sinuca-do-caramelo.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Basquete no Terraço](basquete-no-terraco.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 | [Golfe das Capivaras](golfe-das-capivaras.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
+| [Trinca do Totó](trinca-do-toto.md) | Pronto | Pronto | Pronto | Pronto | Falta celular de verdade | No ar |
 
 ## Na fila
 

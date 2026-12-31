@@ -1,0 +1,112 @@
+/* As telas (abertura, tutorial, pausa e resultado) ja vem prontas de jogos/comum/telas.css. Aqui fica so o que aparece durante a partida e a tela das fases. */
+@font-face{font-family:Rubik;src:url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:"Lilita One";src:url('../../../node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{--ipe:#ffc933;--sombra:#14431f;--e:max(12px,env(safe-area-inset-left,0px));--d:max(12px,env(safe-area-inset-right,0px));--c:max(10px,env(safe-area-inset-top,0px));--b:max(10px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sombra);color:#fff;font:500 17px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cena,#letras{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#cena{touch-action:none;cursor:pointer}
+#letras{pointer-events:none}
+/* as bordas seguras do aparelho, lidas por medir() */
+#borda{position:fixed;visibility:hidden;padding:var(--c) var(--d) var(--b) var(--e)}
+#hud{position:fixed;inset:0;pointer-events:none}
+/* em pe: o Toto fica na esquerda do palco, e o placar ao lado dele */
+#placa{position:absolute;top:var(--c);right:calc(var(--d) + 56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:min(300px,calc(100% - var(--e) - var(--d) - 56px - 92px));padding:7px 10px 9px;border-radius:14px;background:#0d0a14b8;line-height:1.1}
+#alvos{display:flex;align-items:center;gap:6px;min-width:0;min-height:48px}
+.alvo{display:grid;justify-items:center;flex:0 1 46px;min-width:0;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.alvo img{width:30px;height:30px;object-fit:contain}
+.alvo.pulou img{animation:pula .28s}
+.alvo.feito b{width:17px;height:17px;color:#0000;background:var(--pata) center/contain no-repeat}
+.alvo-texto{font-size:14px;font-weight:650;line-height:1.2;text-wrap:balance}
+#jogadas{display:grid;justify-items:center;align-content:center;min-width:52px;padding-left:10px;border-left:1px solid #ffffff2e}
+#resta{font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#jogadas span{font-size:12px;opacity:.85}
+#jogadas.pouco #resta{color:#ff9c8c}
+#conta{grid-column:1/-1;font-size:14px;white-space:nowrap}
+#pontos{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+#trilho{position:relative;grid-column:1/-1;height:8px;margin:3px 6px 1px 0;border-radius:4px;background:#ffffff2e}
+#cheio{position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);min-width:8px;border-radius:4px;background:var(--ipe)}
+#trilho img{position:absolute;top:50%;width:19px;height:19px;margin:-10px 0 0 -10px;filter:grayscale(1) brightness(.75)}
+#trilho img.ganha{filter:none}
+#pausar{position:absolute;right:var(--d);top:var(--c);display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:#0d0a14b8;color:#fff;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#pausar svg{width:26px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+/* o que fazer nesta fase: some sozinho, ou no primeiro toque */
+#cartao{position:absolute;left:var(--meio,50%);top:var(--alto,50%);display:grid;gap:4px;width:min(330px,calc(100% - 32px));padding:14px 18px 16px;border-radius:18px;background:#0d0a14e0;line-height:1.3;text-align:center;text-wrap:balance;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s}
+#cartao.vivo{opacity:1}
+#cartao small{color:var(--ipe);font-size:15px;font-weight:700}
+#cartao b{font-size:20px;font-weight:750;line-height:1.2}
+#cartao span{font-size:15px}
+#recado{position:absolute;left:var(--recado,50%);top:var(--faixa,40%);width:max-content;max-width:min(420px,calc(100% - 28px));margin:0;padding:6px 16px;border-radius:12px;background:#0d0a14e0;color:var(--ipe);font-size:clamp(18px,2.4vw,26px);font-weight:800;line-height:1.15;text-align:center;text-wrap:balance;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+#recado.vivo{opacity:1}
+/* dito so para o leitor de tela */
+#falado{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* o medidor da disparada: um Totozinho corre conforme enche. Cheio, vira botao. */
+#barra{position:fixed;left:var(--e);right:var(--d);bottom:var(--b);max-width:560px;margin:auto}
+#disparada{position:relative;display:block;width:100%;height:50px;padding:0;border:3px solid #ffffff4d;border-radius:25px;background:#0d0a14b8;color:#fff;font:400 18px/1 "Lilita One",Rubik,sans-serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation}
+#medidor{position:absolute;inset:3px auto 3px 3px;width:max(38px,calc(var(--p,0)*(100% - 6px)));border-radius:19px;background:linear-gradient(#ffb23e,#f0802a);opacity:min(1,calc(var(--p,0)*40));transition:width .25s}
+#corredor{position:absolute;left:calc(var(--p,0)*(100% - 74px));bottom:-1px;width:74px;height:46px;transition:left .25s;pointer-events:none}
+#disparada-nome{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;width:62%;text-shadow:0 0 3px #121c40,0 2px 0 #121c40;transition:width .25s}
+#disparada.passou #disparada-nome{inset:0 auto 0 0}
+#disparada.pronta{border-color:#fff;background:#f0802a;font-size:20px;animation:chama .7s infinite alternate}
+#disparada.pronta #medidor{background:linear-gradient(#ffe06a,#ff9d2e);opacity:1}
+@keyframes chama{to{transform:scale(1.025);filter:brightness(1.12)}}
+@keyframes pula{40%{transform:scale(1.35)}}
+/* abertura: fases ou partida rapida */
+#escolha{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+#escolha button{min-height:46px;padding:4px 10px;border:2px solid #ffffff40;border-radius:12px;background:#ffffff14;color:#fff;font:650 16px/1.15 Rubik,system-ui,sans-serif;cursor:pointer}
+#escolha button[aria-pressed=true]{border-color:var(--ipe);background:#ffc93329}
+#escolha #ver-fases{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+#ver-fases span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+#ver-fases b{font-weight:750}
+#ver-fases i{flex:none;font-style:normal;text-decoration:underline;text-underline-offset:3px}
+/* resultado de uma fase: as patinhas ganhas */
+#patas{display:flex;gap:8px;margin:10px 0 2px}
+#patas img{width:46px;height:46px}
+#patas img:nth-child(2){margin-top:-6px;width:54px;height:54px}
+#patas .falta{filter:grayscale(1) brightness(.6);opacity:.6}
+/* as fases */
+#mapa{position:fixed;inset:0;z-index:3;display:grid;grid-template-rows:auto minmax(0,1fr);background:#10131cf2}
+#mapa header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 14px;width:min(760px,100%);margin:0 auto;padding:var(--c) var(--d) 10px var(--e)}
+#mapa h2{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+#mapa h2 small{font-size:15px;font-weight:500;opacity:.85}
+#mapa header button{min-height:46px;padding:4px 16px;border:2px solid #ffffff40;border-radius:12px;background:#ffffff14;color:#fff;font:650 16px/1.15 Rubik,system-ui,sans-serif;cursor:pointer}
+#nivel{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#nivel button[aria-pressed=true]{border-color:var(--ipe);background:#ffc93329}
+#nivel-diz{grid-column:1/-1;margin:0;font-size:15px;line-height:1.3}
+#mapa-lista{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px var(--d) calc(var(--b) + 12px) var(--e);scrollbar-width:thin}
+#mapa-lista section{width:min(760px,100%);margin:0 auto 12px;padding:10px 12px 14px;border-radius:18px;background:linear-gradient(var(--cima),var(--baixo));content-visibility:auto;contain-intrinsic-size:auto 132px}
+#mapa-lista h3{margin:0 0 8px;font:400 20px/1.15 "Lilita One",Rubik,sans-serif;text-shadow:0 0 3px #121c40,0 2px 0 #121c4099}
+#mapa-lista h3 small{display:block;font:650 13px/1.3 Rubik,system-ui,sans-serif}
+.nos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.nos button{display:grid;justify-items:center;align-content:center;gap:2px;height:56px;padding:0;border:0;border-radius:14px;background:#fffaec;color:#3a2412;cursor:pointer;touch-action:manipulation}
+.nos b{font-size:17px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.nos i{height:12px;background:var(--pata) 0 0/12px 12px repeat-x}
+.nos .agora{background:var(--ipe);box-shadow:0 0 0 3px #fff}
+.nos button:disabled{background:#0d0a1459;color:#ffffffa8;cursor:default}
+:focus{outline:none}
+:focus-visible,body[data-controle] :is(#tela,#pausa,#tutorial,#mapa) :focus{outline:3px solid #fff;outline-offset:3px}
+/* deitado e computador: placar em cima, na coluna do Toto, e a barra embaixo dele */
+@media(min-aspect-ratio:95/100){
+  #placa{left:var(--e);right:auto;width:clamp(230px,27vw,400px)}
+  #barra{right:auto;width:min(var(--coluna,300px),460px);margin:0}
+  #recado{max-width:var(--coluna,300px)}
+}
+@media(min-aspect-ratio:95/100) and (min-height:600px),(min-width:700px) and (min-height:600px){
+  #placa{width:clamp(230px,40vw,400px);gap:6px 16px;padding:14px 18px 16px;border-radius:18px}
+  #alvos{min-height:66px;gap:12px}.alvo{flex-basis:60px;font-size:19px}.alvo img{width:44px;height:44px}.alvo-texto{font-size:18px}
+  #resta{font-size:46px}#jogadas{min-width:78px;padding-left:16px}#jogadas span{font-size:15px}#conta{font-size:17px}#pontos{font-size:28px}#trilho{height:11px}#trilho img{width:25px;height:25px;margin:-13px 0 0 -13px}
+  #disparada{height:60px;border-radius:30px;font-size:22px}#medidor{border-radius:24px}#corredor{width:92px;height:57px;left:calc(var(--p,0)*(100% - 92px))}#disparada.pronta{font-size:25px}
+  #cartao{width:400px;padding:20px 26px 22px}#cartao b{font-size:25px}#cartao span{font-size:17px}
+  #pausar{width:56px;height:56px}
+}
+@media(max-width:350px){#placa{width:calc(100% - var(--e) - var(--d) - 56px - 80px);padding:6px 8px 8px;gap:2px 6px}#jogadas{min-width:46px;padding-left:6px}.alvo img{width:26px;height:26px}#rotulo{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#recado,#cartao,#medidor,#corredor,#disparada-nome{transition:none}#disparada.pronta,.alvo.pulou img{animation:none}}
+.calmo #disparada.pronta,.calmo .alvo.pulou img{animation:none}
+/* o botao de pausa lembra a tecla; na pausa, o menu ja diz os pontos */
+@media(hover:hover){#pausar{align-content:center;gap:1px}#pausar::after{content:"Esc";font:700 12px/1.1 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body:has(#pausa:not([hidden])) :is(#hud,#barra){visibility:hidden}
+/* no olhar pidao, so ele importa */
+.pidao :is(#placa,#barra){opacity:.35}
+.pidao :is(#cartao,#recado){visibility:hidden}

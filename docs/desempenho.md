@@ -1,6 +1,6 @@
 # Desempenho dos jogos
 
-Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 24 jogos.
+Quanto cada jogo demora para abrir e quantos quadros por segundo (FPS) ele faz. São 25 jogos.
 
 Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <id> -- --anotar`, e o teste não passa se um jogo novo ficar de fora ou se um número estiver velho.
 
@@ -30,6 +30,7 @@ Este arquivo é gerado: não edite à mão. Ele se atualiza com `npm run medir <
 | [Saltos no Cânion](jogos/saltos-no-canion.md) | 4,2 s | 240 | 3,2 s | 240 | 14,2 s | 201 |
 | [Samurai Saltador](jogos/samurai-saltador.md) | 1,6 s | 239 | 1,1 s | 240 | 4,1 s | 82 |
 | [Sinuca do Caramelo](jogos/sinuca-do-caramelo.md) | 0,8 s | 239 | 0,4 s | 238 | 1,0 s | 237 |
+| [Trinca do Totó](jogos/trinca-do-toto.md) | 1,0 s | 240 | 0,3 s | 240 | 0,5 s | 240 |
 | [Vida na Ilha](jogos/vida-na-ilha.md) | 0,7 s | 240 | 0,4 s | 240 | 1,4 s | 139 |
 | [Voo na Costa](jogos/voo-na-costa.md) | 2,4 s | 159 | 1,1 s | 186 | 4,4 s | 81 |
 
@@ -67,6 +68,7 @@ O asterisco (*) marca o que está fora do alvo. O motivo está na ficha do jogo.
 | [Saltos no Cânion](jogos/saltos-no-canion.md) | 0,5 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |
 | [Samurai Saltador](jogos/samurai-saltador.md) | 0,5 MB | menos de 1 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 | [Sinuca do Caramelo](jogos/sinuca-do-caramelo.md) | 0,15 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
+| [Trinca do Totó](jogos/trinca-do-toto.md) | 0,3 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 30/12/2026 |
 | [Vida na Ilha](jogos/vida-na-ilha.md) | 0,3 MB | menos de 1 s | computador (em teste), celular (em teste), controle (em teste) | 29/12/2026 |
 | [Voo na Costa](jogos/voo-na-costa.md) | 11 MB | 4 s | computador, celular (em teste), controle (em teste) | 29/12/2026 |
 

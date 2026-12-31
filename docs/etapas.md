@@ -9,7 +9,7 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [ ] Testar em iPhone, em Android simples, em computador sem placa de vídeo e Drift na Serra com controle (#7)
 - [ ] Revisão jurídica dos termos, da privacidade e do ECA Digital, recomendada (#6)
 - [ ] Jogar Desenhe e Corra, Samurai Saltador, Voo na Costa, Axolote na Tinta, Bike na Ladeira, Rasante na Montanha, Manobras na Neve, Kart dos Bichos, Rali na Chuva, Robôs no Subsolo, Do Lago ao Farol, Saltos no Cânion, Duelo de Dragões e Vida na Ilha em iPhone, Android simples e controle, e dizer se as metas estão boas (#7)
-- [ ] Conferir no INPI os nomes dos vinte e quatro jogos e o do site
+- [ ] Conferir no INPI os nomes dos vinte e cinco jogos e o do site
 - [ ] Trocar o segredo antigo do login do Google
 - [ ] Divulgar
 
@@ -72,8 +72,9 @@ O que falta, primeiro; o que já foi feito, depois. O plano original está em [e
 - [x] Vigésimo terceiro jogo: Basquete no Terraço, no ar (#351)
 - [x] Analisar o Fairway Golf Simulator (número 19 da pesquisa): física e cenário aproveitados
 - [x] Vigésimo quarto jogo: Golfe das Capivaras, no ar (#353)
-- [ ] Vigésimo quinto jogo: a partir de Rufus Crush (escolha 40 do dono)
-- [ ] Vigésimo sexto jogo: a partir de Gary vs. Gravity (escolha 298 do dono)
+- [x] Vigésimo quinto jogo: Trinca do Totó, no ar (#357)
+- [ ] Vigésimo sexto jogo: a partir de Bounce Buds (escolha 88 do dono)
+- [ ] Vigésimo sétimo jogo: a partir de Gary vs. Gravity (escolha 298 do dono)
 - [x] Moto a Mil mais leve, para não fechar sozinho no celular (#270)
 - [x] Página inicial: passar os jogos arrastando (#272)
 - [x] Chave Música na pausa dos oito jogos com música que não a tinham (#274)

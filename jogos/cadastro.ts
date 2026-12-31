@@ -23,7 +23,7 @@ export interface Regra {
   teto: number
 }
 /** Os nomes. Ficam soltos para a montagem deixar de fora dos jogos os textos que eles não usam. */
-const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras'
+const FOGO = 'Defenda o Fogo', SERRA = 'Drift na Serra', LAGO = 'Drift no Lago', TEMPORAL = 'Resgate no Temporal', DESENHE = 'Desenhe e Corra', SAMURAI = 'Samurai Saltador', VOO = 'Voo na Costa', AXOLOTE = 'Axolote na Tinta', BIKE = 'Bike na Ladeira', RASANTE = 'Rasante na Montanha', NEVE = 'Manobras na Neve', KART = 'Kart dos Bichos', RALI = 'Rali na Chuva', ROBOS = 'Robôs no Subsolo', FAROL = 'Do Lago ao Farol', CANION = 'Saltos no Cânion', DUELO = 'Duelo de Dragões', ILHA = 'Vida na Ilha', PESCA = 'Pesca em Alto-Mar', MOTO = 'Moto a Mil', MONSTRO = 'Monstro Guloso', SINUCA = 'Sinuca do Caramelo', BASQUETE = 'Basquete no Terraço', GOLFE = 'Golfe das Capivaras', TRINCA = 'Trinca do Totó'
 const regras = {
   'defenda-o-fogo': { nome: FOGO, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['onda', 'ondas'], verbo: ['Chegue à', 'chegou à', 'Cheguei à'], metas: [6, 7, 8, 7], passo: 0, teto: 999 },
   'drift-na-serra': { nome: SERRA, onde: { celular: 'sim', computador: 'sim', controle: 'sim' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [4500, 5500, 7000, 6000], passo: 1, largadaMuda: true, teto: 999999 },
@@ -49,6 +49,7 @@ const regras = {
   'sinuca-do-caramelo': { nome: SINUCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [400, 600, 800, 500], passo: 2, teto: 5000 },
   'basquete-no-terraco': { nome: BASQUETE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [20, 25, 30, 25], passo: 1, teto: 140 },
   'golfe-das-capivaras': { nome: GOLFE, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [220, 260, 300, 260], passo: 10, teto: 1200 },
+  'trinca-do-toto': { nome: TRINCA, onde: { celular: 'em-teste', computador: 'em-teste', controle: 'em-teste' }, unidade: ['ponto', 'pontos'], verbo: ['Faça', 'fez', 'Fiz'], metas: [7000, 8000, 9000, 8000], passo: 3, teto: 60000 },
 } satisfies Record<string, Regra>
 export type Jogo = keyof typeof regras
 export const REGRAS: Record<Jogo, Regra> = regras
@@ -330,6 +331,16 @@ export const FICHAS: Record<Jogo, Ficha> = {
     palavras: 'golfe golf taco bola buraco green capivara capivaras campo tacada minigolfe esporte',
     descricao: `Comandos e dicas de ${GOLFE}, jogo grátis de golfe no navegador.`,
     capaTexto: `Cena do jogo ${GOLFE}: uma capivara na grama ao lado da bandeira amarela, em um campo de golfe`,
+  },
+  'trinca-do-toto': {
+    categoria: 'Estratégia', genero: 'Juntar três iguais', peso: 0.3, desde: '2026-12-30',
+    resumo: 'Troque as peças e junte três ou mais iguais. Há lama, caixas e ossos pelo caminho das 1.036 fases. Juntar quatro ou cinco faz o Totó correr, latir e render muitos pontos.',
+    paraPais: 'É só um cachorro, brinquedos e peças coloridas. Não tem violência, compras nem conversa com outras pessoas.',
+    sentidos: 'Tem movimento, tremor leve, música e som.',
+    calmo: 'A tela não treme, não pisca e voam menos pedacinhos', dificuldade: 'fácil', dura: '20 jogadas',
+    palavras: 'combinar três match 3 quebra-cabeça puzzle cachorro doce peças coloridas cãozinho',
+    descricao: `Comandos, poderes e dicas de ${TRINCA}, jogo grátis de juntar três no navegador.`,
+    capaTexto: `Cena do jogo ${TRINCA}: um cachorro preto ao lado de um tabuleiro de bolinhas, meias e esquilos`,
   },
 }
 
@@ -710,6 +721,21 @@ export const MONTAGEM: Record<Jogo, Montagem> = {
       pe: '<p id="tela-tempo" hidden></p>',
       recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
       opcoes: [{ id: 'passeio', nome: 'Voo sobre o buraco', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
+    },
+  },
+  'trinca-do-toto': {
+    cor: '#1f6b2e',
+    titulo: 'jogo de juntar três grátis',
+    busca: `${TRINCA} é um jogo grátis de juntar três peças iguais, direto no navegador. São 1.036 fases, no celular ou no computador, sem baixar nada.`,
+    link: 'Junte três iguais e solte o Totó. São 1.036 fases, grátis, no celular ou no computador.',
+    linkTexto: 'Um cachorro preto ao lado de um tabuleiro de peças coloridas',
+    capa: { nome: TRINCA, frase: 'Junte três e solte o Totó' },
+    dicas: ['Quatro em linha viram uma disparada, que limpa a fileira toda.', 'Em L ou em T nasce o Latidão, que derruba tudo em volta.', 'Junte embaixo: as peças que caem podem formar outra trinca.', 'O medidor cheio solta três corridas e não gasta jogada.', 'Troque dois poderes de lugar para um estrago bem maior.'],
+    telas: {
+      texto: 'Junte três iguais e deixe o Totó cuidar do resto.',
+      pe: '<div id="escolha" role="group" aria-label="Como jogar"><button type="button" data-modo="fases">Fases</button><button type="button" data-modo="rapida">Partida rápida</button><button type="button" id="ver-fases"></button></div><p id="dica"></p><p id="tela-tempo" hidden></p>',
+      recomecar: 'Recomeçar', encerrar: 'Encerrar partida',
+      opcoes: [{ id: 'musica', nome: 'Música', ligada: true }, { id: 'vibracao', nome: 'Vibração', ligada: true, escondida: true }],
     },
   },
 }
