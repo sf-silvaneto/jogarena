@@ -110,3 +110,4 @@ Em `jogos/pedra-no-rio/src/`:
 | Data | Tarefa | Mudança |
 | --- | --- | --- |
 | 2026-12-31 | #363 | Jogo criado e no ar |
+| 2026-12-31 | #365 | Liberado em `public/_headers` o áudio silencioso que faz o iPhone tocar som com a chave de silencioso ligada |
